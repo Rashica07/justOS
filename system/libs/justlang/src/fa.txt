@@ -1,0 +1,7873 @@
+# fa: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+حساب این رایانه
+
+Utente
+کاربر
+
+Togli dalla scrivania
+حذف از دسکتاپ
+
+Aggiungi alla scrivania
+افزودن به دسکتاپ
+
+Impostazioni di sistema…
+تنظیمات سیستم…
+
+Schermata
+تصویر صفحه
+
+Blocca schermo
+قفل صفحه
+
+Sospendi
+خواب
+
+Rilascia qui
+اینجا رها کنید
+
+Con JustOS Link
+با JustOS Link
+
+Zip accanto al file
+فایل zip در کنار فایل
+
+Negli appunti
+به کلیپ‌بورد
+
+Cerca negli appunti
+جستجو در کلیپ‌بورد
+
+Quello che copi resta qui, anche dal telefono con Link.
+هر چه کپی کنید اینجا می‌ماند، حتی از گوشی‌تان با Link.
+
+Prova con altre parole.
+واژه‌های دیگری را امتحان کنید.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter جای‌گذاری · Del حذف · همگام با Link
+
+Sulla scrivania
+روی دسکتاپ
+
+Suggerite
+پیشنهادی
+
+Nessun risultato per “{}”
+نتیجه‌ای برای «{}» نیست
+
+Notifiche
+اعلان‌ها
+
+Notifica silenziata
+اعلان بی‌صدا شد
+
+premi un tasto per sbloccare
+برای باز کردن قفل کلیدی را بزنید
+
+premi un tasto per entrare
+برای ورود کلیدی را بزنید
+
+Bentornato
+خوش برگشتید
+
+Password errata
+گذرواژه نادرست است
+
+Scrivi la password
+گذرواژه را وارد کنید
+
+Non connesso
+متصل نیست
+
+Nessun adattatore
+بدون آداپتور
+
+Disattivato
+خاموش
+
+Attivo
+روشن
+
+Non disturbare
+مزاحم نشوید
+
+Nessuna musica
+موسیقی‌ای نیست
+
+Apri Musica
+باز کردن موسیقی
+
+Riavvia
+راه‌اندازی مجدد
+
+Spegni
+خاموش کردن
+
+In carica
+در حال شارژ
+
+Carica bassa
+باتری کم است
+
+Batteria
+باتری
+
+Alimentazione
+توان
+
+Corrente
+متصل به برق
+
+Nessuna batteria
+بدون باتری
+
+Programmi aperti · metti in pausa quelli che non usi
+برنامه‌های باز · آن‌هایی را که استفاده نمی‌کنید متوقف کنید
+
+Nessun programma in esecuzione
+هیچ برنامه‌ای در حال اجرا نیست
+
+Le app di sistema non si mettono in pausa.
+برنامه‌های سیستمی را نمی‌توان متوقف کرد.
+
+Gestione attività…
+مدیر وظایف…
+
+Nessuna notifica
+اعلانی نیست
+
+Le notifiche che arrivano restano qui.
+اعلان‌هایی که می‌رسند اینجا می‌مانند.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (برای بیشتر بچرخانید)
+
+Reti disponibili
+شبکه‌های موجود
+
+Nessuna rete trovata
+شبکه‌ای پیدا نشد
+
+Il Bluetooth è disattivato
+بلوتوث خاموش است
+
+Nessun dispositivo
+دستگاهی نیست
+
+Impostazioni Wi-Fi…
+تنظیمات Wi-Fi…
+
+Impostazioni Bluetooth…
+تنظیمات بلوتوث…
+
+Spegnere il computer?
+رایانه خاموش شود؟
+
+Le app aperte verranno chiuse.
+برنامه‌های باز بسته می‌شوند.
+
+Windows non è pronto
+Windows آماده نیست
+
+{} si apre da solo
+{} خودبه‌خود باز می‌شود
+
+Calcolo il tempo che manca…
+در حال برآورد زمان باقی‌مانده…
+
+Riprova
+تلاش دوباره
+
+Da {}
+از {}
+
+Installata
+نصب‌شده
+
+Download in corso
+در حال دانلود
+
+Solo questa volta
+فقط همین بار
+
+Ancora
+دوباره
+
+Trascina per scegliere un'area · Esc per uscire
+برای انتخاب ناحیه بکشید · Esc برای خروج
+
+Fai clic su una finestra · Esc per uscire
+روی یک پنجره کلیک کنید · Esc برای خروج
+
+Fai clic per catturare lo schermo · Esc per uscire
+برای گرفتن تصویر صفحه کلیک کنید · Esc برای خروج
+
+Ritaglio salvato
+برش ذخیره شد
+
+Ritaglio non salvato
+برش ذخیره نشد
+
+Batteria al {}%
+باتری {}%
+
+Collega l'alimentatore
+شارژر را وصل کنید
+
+Pronti da installare
+آمادهٔ نصب
+
+Disco quasi pieno
+دیسک تقریباً پر است
+
+Connesso
+متصل
+
+Aggiungi widget
+افزودن ابزارک
+
+Fine
+تمام
+
+Widget
+ابزارک‌ها
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+جای دیگری روی دسکتاپ نیست: یک ابزارک را حذف یا کوچک‌تر کنید.
+
+Non si può espellere: qualcosa la sta usando.
+خارج کردن ممکن نیست: چیزی از آن استفاده می‌کند.
+
+Buongiorno
+صبح بخیر
+
+Buon pomeriggio
+بعدازظهر بخیر
+
+Buonasera
+عصر بخیر
+
+Buonanotte
+شب بخیر
+
+Prossimi eventi
+رویدادهای پیش رو
+
+Nessun evento questa settimana
+این هفته رویدادی نیست
+
+Memoria {} su {}
+حافظه {} از {}
+
+Acceso da {} h {} min
+روشن از {} ساعت و {} دقیقه پیش
+
+Con la batteria
+با باتری
+
+Collegata all'alimentatore
+متصل به برق
+
+Quasi scarica
+تقریباً خالی
+
+Carica sufficiente
+شارژ کافی
+
+Alimentazione di rete
+برق شهر
+
+Spazio
+فضای ذخیره‌سازی
+
+Niente in riproduzione
+چیزی پخش نمی‌شود
+
+Aggiungi un widget
+افزودن ابزارک
+
+Clic per aggiungerlo
+برای افزودن کلیک کنید
+
+Sulla scrivania ci sono già tutti.
+همه از قبل روی دسکتاپ هستند.
+
+Applicazioni
+برنامه‌ها
+
+Non installato: {}
+نصب نشده: {}
+
+Nessuna app può aprire questo tipo di file.
+هیچ برنامه‌ای نمی‌تواند این نوع فایل را باز کند.
+
+Non si è potuto avviare: {}
+اجرا نشد: {}
+
+«{}» si è chiuso per un errore.
+«{}» به‌دلیل خطا بسته شد.
+
+Non si è avviato.
+اجرا نشد.
+
+non trovo la voce di avvio di Windows
+ورودی راه‌اندازی Windows پیدا نشد
+
+Non riesco a riavviare in Windows
+راه‌اندازی مجدد در Windows ممکن نیست
+
+Schermata salvata
+تصویر صفحه ذخیره شد
+
+Schermata non salvata
+تصویر صفحه ذخیره نشد
+
+Svuota cestino
+خالی کردن سطل زباله
+
+Mostra
+نمایش
+
+Nuova finestra
+پنجرهٔ جدید
+
+Rimuovi dal dock
+حذف از داک
+
+Mantieni nel dock
+نگه داشتن در داک
+
+Impostazioni del dock…
+تنظیمات داک…
+
+Il Cestino è già vuoto.
+سطل زباله از قبل خالی است.
+
+Cestino svuotato
+سطل زباله خالی شد
+
+Cestino non svuotato
+سطل زباله خالی نشد
+
+Esci da schermo intero
+خروج از تمام‌صفحه
+
+Schermo intero
+تمام‌صفحه
+
+Riduci nel dock\tJust+M
+کمینه کردن در داک\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+میانبرهای صفحه‌کلید\tJust+K
+
+Chiudi la finestra\tJust+W
+بستن پنجره\tJust+W
+
+Chiudi l'app\tJust+Q
+خروج از برنامه\tJust+Q
+
+Non apre {}.
+{} باز نمی‌شود.
+
+Nessuna finestra su questo desktop
+پنجره‌ای روی این دسکتاپ نیست
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+برای انتخاب پنجره کلیک کنید · برای جابه‌جایی آن را روی یک دسکتاپ بکشید · Esc برای خروج
+
+Nascondi i widget
+پنهان کردن ابزارک‌ها
+
+Mostra i widget
+نمایش ابزارک‌ها
+
+Cambia sfondo
+تغییر کاغذدیواری
+
+Impostazioni Schermo…
+تنظیمات نمایشگر…
+
+Info su justOS
+دربارهٔ justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+با Just+Space «از Windows به justOS» را باز کنید
+
+Finestra
+پنجره
+
+Chiudi l'app
+خروج از برنامه
+
+Riduci nel dock
+کمینه کردن در داک
+
+Affianca
+چیدن کنار هم
+
+Just+Su, Giù
+Just+بالا، پایین
+
+Il primo menu
+اولین منو
+
+Cerca e apri
+جستجو و باز کردن
+
+Desktop e finestre
+دسکتاپ‌ها و پنجره‌ها
+
+Finestra successiva
+پنجرهٔ بعدی
+
+Queste scorciatoie
+این میانبرها
+
+Blocca
+قفل
+
+Mostra la scrivania
+نمایش دسکتاپ
+
+Emoji e simboli
+اموجی و نمادها
+
+Cronologia degli appunti
+تاریخچهٔ کلیپ‌بورد
+
+Istantanea dello schermo
+تصویر صفحه
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+برای دیدنشان Just را نگه دارید
+
+Saluto
+خوشامدگویی
+
+Eventi
+رویدادها
+
+Il saluto e la data
+خوشامدگویی و تاریخ
+
+Oggi, o tutto il mese
+امروز یا کل ماه
+
+Memoria, rete e da quanto è acceso
+حافظه، شبکه و زمان روشن بودن
+
+Il brano che suona, con i comandi
+آهنگ در حال پخش، با دکمه‌های کنترل
+
+L'ultima nota
+آخرین یادداشت
+
+Le cose da fare
+کارهای شما
+
+La carica della batteria
+شارژ باتری
+
+Lo spazio libero dei dischi
+فضای خالی دیسک‌ها
+
+Le app di una cartella del launchpad
+برنامه‌های یک پوشهٔ لانچ‌پد
+
+Piccolo
+کوچک
+
+Medio
+متوسط
+
+Grande
+بزرگ
+
+justOS si è dovuto fermare
+justOS ناچار به توقف شد
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+مشکلی رخ داد که سیستم خودش نمی‌تواند رفعش کند.
+
+Spegni e riaccendi il computer.
+رایانه را خاموش و دوباره روشن کنید.
+
+Tramonto
+غروب
+
+Notte
+شب
+
+giù
+پایین
+
+paggiù
+pgdn
+
+Su
+بالا
+
+Giù
+پایین
+
+Sinistra
+چپ
+
+Destra
+راست
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} پوشه نیست
+
+{}: non si può spostare un volume
+{}: درایو را نمی‌توان جابه‌جا کرد
+
+{} non c'è più
+{} دیگر وجود ندارد
+
+{} non può andare dentro sé stessa
+{} نمی‌تواند به درون خودش برود
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+یادداشت‌ها
+
+Promemoria
+یادآورها
+
+Foto
+عکس‌ها
+
+Negozio
+فروشگاه
+
+Impostazioni
+تنظیمات
+
+Gestione attività
+مدیر وظایف
+
+Terminale
+پایانه
+
+Tastiera su schermo
+صفحه‌کلید لمسی
+
+Lente d'ingrandimento
+ذره‌بین
+
+Strumento di cattura
+ابزار برش
+
+Registratore di suoni
+ضبط صدا
+
+Da Windows a justOS
+از Windows به justOS
+
+Produttività
+بهره‌وری
+
+Multimedia
+چندرسانه‌ای
+
+Giochi
+بازی‌ها
+
+Sviluppatori
+توسعه‌دهندگان
+
+Ufficio
+اداری
+
+Creatività
+خلاقیت
+
+Internet
+اینترنت
+
+Strumenti
+ابزارها
+
+Altre
+سایر
+
+Le app per macOS non funzionano su justOS.
+برنامه‌های macOS در justOS کار نمی‌کنند.
+
+Si sta avviando: la finestra arriva tra poco.
+در حال اجرا: پنجره به‌زودی ظاهر می‌شود.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox از قبل باز است: نشانی را از همان‌جا باز کنید، یا آن را ببندید و دوباره تلاش کنید.
+
+Serve Firefox per aprire le pagine web.
+برای باز کردن صفحه‌های وب به Firefox نیاز است.
+
+Si avvia con Wine…
+در حال اجرا با Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine نتوانست آن را اجرا کند.
+
+Un'altra installazione è ancora in corso.
+نصب دیگری هنوز در حال اجراست.
+
+L'installazione non è riuscita (codice {}).
+نصب ناموفق بود (کد {}).
+
+L'installazione non è partita.
+نصب آغاز نشد.
+
+Installo «{}»…
+در حال نصب «{}»…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+برای باز کردن این فایل Windows به Wine نیاز است که روی این سیستم نیست.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+این نوع AppImage (نوع اول که دیگر منسوخ است) در justOS باز نمی‌شود.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+برای باز کردن AppImage، ابتدا آن را در پوشه‌ای در Home کپی کنید.
+
+Si estrae, ci vuole un po'…
+در حال استخراج، کمی طول می‌کشد…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+این AppImage اجرا نشد: justOS به برنامه‌های Wayland بدون FUSE نیاز دارد.
+
+Questo file .desktop non dice quale programma avviare.
+این فایل .desktop مشخص نمی‌کند کدام برنامه اجرا شود.
+
+Il programma «{}» non è in questo sistema.
+برنامهٔ «{}» روی این سیستم نیست.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox از قبل باز است: صفحه را از همان‌جا باز کنید (Ctrl+O)، یا آن را ببندید و دوباره تلاش کنید.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+وصله‌های .msp در justOS کار نمی‌کنند: به برنامهٔ به‌روزرسانی‌شده همراه با نصب‌کننده‌اش نیاز دارید.
+
+I pacchetti .msix non funzionano su justOS.
+بسته‌های .msix در justOS کار نمی‌کنند.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+کلیپ‌بورد از {} دریافت شد
+
+Link aperto da {}
+پیوند از {} باز شد
+
+vuole collegarsi a questo computer
+می‌خواهد به این رایانه متصل شود
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+این کد را در گوشی وارد کنید. اگر شما نبودید، رد کنید.
+
+Scrivi lettere, tesi e documenti Word.
+نامه، پایان‌نامه و سند Word بنویسید.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+واژه‌پرداز LibreOffice: فایل‌های Microsoft Word (.docx, .doc) و OpenDocument را با سبک‌ها، جدول‌ها، تصویرها و PDF باز و ذخیره می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Ritocca foto e disegna, come Photoshop.
+عکس‌ها را روتوش کنید و نقاشی بکشید، مانند Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 عکس و تصویر را ویرایش می‌کند: لایه، ماسک، فیلتر، قلم‌مو، متن؛ فایل‌های Photoshop (.psd) را هم باز می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+گرافیک برداری: لوگو، آیکون، تصویرسازی.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape گرافیک برداری می‌کشد و مانند Illustrator به SVG، PDF و PNG ذخیره می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Modellazione, animazione e rendering in 3D.
+مدل‌سازی، پویانمایی و رندر سه‌بعدی.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS مدل‌سازی، مجسمه‌سازی، پویانمایی و رندر سه‌بعدی (EEVEE و Cycles) همراه با گره‌ها، شبیه‌سازی و ویرایش ویدیو انجام می‌دهد. نسخهٔ رسمی blender.org است که با جمع SHA-256 بررسی شده؛ با پردازنده رسم می‌کند (Mesa llvmpipe)، پس بدون کارت گرافیک هم کار می‌کند. EEVEE دست‌کم ۴ گیگابایت حافظه می‌خواهد.
+
+Apre le app Android (.apk) con un doppio clic.
+برنامه‌های Android (.apk) را با دوبار کلیک باز می‌کند.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Android Translation Layer را نصب می‌کند: محیط اجرای Android (ART) با چارچوبی که بر پایهٔ GTK 4 بازنویسی شده، تا هر برنامهٔ Android مانند بقیه در پنجرهٔ justOS باز شود. پس از نصب، دوبار کلیک روی فایل .apk آن را باز می‌کند. از بسته‌های Alpine Linux می‌آید که با امضایشان بررسی شده‌اند. بسیاری از برنامه‌ها از بخش‌هایی از Android استفاده می‌کنند که هنوز وجود ندارد: آن‌ها با یک پیام بسته می‌شوند.
+
+Cerca gli accordi, trasponili e suona.
+آکورد پیدا کنید، گام را عوض کنید و بنوازید.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+برنامهٔ JustApps برای نوازندگان، ویژهٔ justOS: آکوردهای ترانه را در Ultimate Guitar و Accordi e Spartiti پیدا می‌کند، روی متن ترانه نشان می‌دهد، جابه‌جایشان می‌کند (گام و کاپو)، به‌صورت C D E یا Do Re Mi می‌نویسد و ترانه‌ها را در کتابخانه نگه می‌دارد. با justScript نوشته شده: فروشگاه آن را از پوشهٔ justos/ مخزنش دانلود می‌کند.
+
+Le clip migliori di una live, dalla chat.
+بهترین کلیپ‌های یک پخش زنده، از روی گفتگویش.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+پیوند یک ویدیوی Twitch را بچسبانید: JustClip گفتگو را می‌خواند، لحظه‌های پرهیجانش (خنده، شور، اموجی، حروف بزرگ) را پیدا می‌کند و با FFmpeg، که فروشگاه نصبش می‌کند، از آن‌ها کلیپ افقی یا عمودی می‌سازد. با justScript نوشته شده: فروشگاه آن را از پوشهٔ justos/ مخزنش دانلود می‌کند.
+
+Converti video, audio, immagini e documenti.
+تبدیل ویدیو، صدا، تصویر و سند.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+فایل و قالب دلخواه را انتخاب کنید: JustConvert برای صدا و ویدیو از FFmpeg، برای تصویر از ImageMagick و برای سند از Pandoc و LibreOffice استفاده می‌کند و JSON و CSV را خودش تبدیل می‌کند. می‌گوید کدام برنامه‌ها کم هستند و فروشگاه نصبشان می‌کند. با justScript نوشته شده: فروشگاه آن را از پوشهٔ justos/ مخزنش دانلود می‌کند.
+
+Un assistente AI che lavora nei tuoi progetti.
+دستیار هوش مصنوعی که در پروژه‌های شما کار می‌کند.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+از JustCode بخواهید فایل‌های پروژه را بخواند، بنویسد یا اصلاح کند: از مدل دلخواه شما (Gemini، Groq، OpenRouter، OpenAI یا سرور سازگار) با کلید خودتان استفاده می‌کند و هر تغییر و فرمان ابتدا از تأیید شما می‌گذرد. با justScript نوشته شده: فروشگاه آن را از پوشهٔ justos/ مخزنش دانلود می‌کند.
+
+La posta elettronica, con calendario e rubrica.
+ایمیل، همراه با تقویم و مخاطبان.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird نامه‌های هر حسابی (Gmail، Outlook، حساب خودتان) را با فیلتر، تقویم و مخاطبان می‌خواند و می‌نویسد. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Legge PDF e documenti da stampare.
+PDF و اسناد چاپی را می‌خواند.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince فایل‌های PDF، PostScript، DjVu و کتاب مصور (.cbz) را با جستجو، نشانک و حاشیه‌نویسی باز می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Fogli di calcolo leggeri, apre i file Excel.
+صفحه‌گسترده‌ای سبک؛ فایل‌های Excel را باز می‌کند.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric صفحه‌گسترده‌ای سریع است: فرمول و نمودار؛ فایل‌های Excel (.xlsx, .xls) را باز و ذخیره می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Appunti a mano e firme sui PDF.
+یادداشت دست‌نویس و امضا روی PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ یادداشت دست‌آزاد برمی‌دارد و روی PDF می‌نویسد یا امضا می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Un editor di testo semplice e veloce.
+ویرایشگر متنی ساده و سریع.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad فایل‌های متنی را با زبانه‌ها، جستجو و رنگ‌آمیزی کد باز و ویرایش می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Un ambiente per scrivere codice, leggero.
+محیطی سبک برای کدنویسی.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany به ده‌ها زبان کد می‌نویسد، با رنگ‌آمیزی، تکمیل خودکار و ساخت. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Trasferisce file con FTP e SFTP.
+انتقال فایل با FTP و SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla رایانه را به سرور FTP، FTPS یا SFTP وصل می‌کند و فایل‌ها را دوطرفه کپی می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Controlla da qui un altro computer.
+رایانهٔ دیگری را از اینجا کنترل کنید.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina دسکتاپ رایانهٔ دیگر را از راه RDP (Windows)، VNC یا SSH باز می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Guarda le foto, veloce.
+تماشای سریع عکس‌ها.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto تصویرهای یک پوشه را یکی پس از دیگری، تمام‌صفحه یا بندانگشتی نشان می‌دهد. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Oltre ottanta solitari con le carte.
+بیش از هشتاد بازی ورق تک‌نفره.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike، FreeCell، Spider و هشتاد بازی تک‌نفرهٔ دیگر. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Cerca testo in migliaia di file, velocissimo.
+جستجوی متن در هزاران فایل، بسیار سریع.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep عبارت منظم را در همهٔ فایل‌های یک پوشه جستجو می‌کند و .gitignore را رعایت می‌کند. مثال: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+پیدا کردن فایل و پوشه با نام.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+جایگزینی ساده و سریع برای find. مثال: fd .txt
+
+Mostra i file con i colori della sintassi.
+نمایش فایل با رنگ‌آمیزی نحوی.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+مانند cat، اما با رنگ‌آمیزی نحوی و شمارهٔ خط. مثال: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+نمایشگر رنگی شانزده‌شانزدهی.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+محتوای دودویی فایل را در مبنای شانزده، رنگی بر اساس نوع بایت، نشان می‌دهد.
+
+Trova e sostituisci, facile.
+یافتن و جایگزینی، آسان.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+متن را در فایل‌ها با نحوی ساده جایگزین می‌کند. مثال: sd old new file.txt
+
+Ricerca approssimata interattiva.
+جستجوی تقریبی تعاملی.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+فهرست‌های متنی را هنگام تایپ پالایش می‌کند. مثال: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+آچار فرانسهٔ JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+داده‌های JSON را از خط فرمان می‌خواند، پالایش و تبدیل می‌کند.
+
+jq per YAML, JSON e XML.
+jq برای YAML، JSON و XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+فایل‌های YAML، JSON، XML و TOML را می‌خواند و ویرایش می‌کند.
+
+Richieste web dal terminale.
+درخواست وب از پایانه.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+کارخواه HTTP کاربرپسند: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+خواندن Markdown در پایانه.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+فایل‌های Markdown را با عنوان‌ها، فهرست‌ها و رنگ نشان می‌دهد. مثال: glow README.md
+
+Quanto spazio occupano le cartelle.
+پوشه‌ها چقدر جا می‌گیرند.
+
+Un du più chiaro, con barre: dust sys:/home
+du واضح‌تر، با نوار: dust sys:/home
+
+Conta le righe di codice.
+خطوط کد را می‌شمارد.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+آمار پروژه به تفکیک زبان: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+فهرست فایل مدرن.
+
+Come ls, con colori, icone e albero: eza --tree
+مانند ls، با رنگ، آیکون و درخت: eza --tree
+
+Differenze tra file, leggibili.
+تفاوت خوانای فایل‌ها.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+تفاوت دو فایل را با رنگ و برجسته‌سازی نشان می‌دهد.
+
+Esempi pratici dei comandi.
+مثال‌های کاربردی از فرمان‌ها.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+صفحه‌های tldr: مثال‌های کوتاه برای صدها فرمان. مثال: tldr tar
+
+Un editor di testo nel terminale.
+ویرایشگر متن در پایانه.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+ویرایشگری مدرن با پشتیبانی ماوس و میانبرهای آشنا (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+مدیر فایل در پایانه.
+
+Sfoglia le cartelle con la tastiera.
+پوشه‌ها را با صفحه‌کلید مرور کنید.
+
+La versione Windows di jq.
+نسخهٔ Windows از jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+همان jq، ساخته‌شده برای Windows: justOS آن را با winrun اجرا می‌کند.
+
+ripgrep compilato per Windows.
+ripgrep کامپایل‌شده برای Windows.
+
+La versione Windows (MinGW) di ripgrep.
+نسخهٔ Windows (MinGW) از ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+ضبط و ویرایش صدا، شیار به شیار.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity از میکروفون یا کارت صدا ضبط می‌کند، شیارها را می‌برد، می‌چسباند و ترکیب می‌کند، نویز را حذف می‌کند، سرعت و زیروبمی را تغییر می‌دهد و WAV، MP3، OGG و FLAC ذخیره می‌کند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Scrivi spartiti e ascoltali.
+نت موسیقی بنویسید و گوش دهید.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore برای هر سازی نت می‌نویسد: نت، آکورد، شعر، تبلچر گیتار؛ آن‌ها را با صداهای خودش می‌نوازد، چاپ می‌کند و PDF، MusicXML و MIDI خروجی می‌دهد. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Converte e taglia audio e video.
+تبدیل و برش صدا و ویدیو.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg تقریباً هر قالب صدا و ویدیو (MP4، MKV، WebM، MP3، WAV…) را تبدیل می‌کند، می‌برد، تغییر اندازه می‌دهد و ویدیوهای پخش آنلاین را دانلود می‌کند. پنجره ندارد: برنامه‌ها (مانند JustClip و JustConvert) و پایانه از آن استفاده می‌کنند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Converte e ridimensiona le immagini.
+تبدیل و تغییر اندازهٔ تصویرها.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick تصویرها را بین PNG، JPEG، WebP، GIF، TIFF و قالب‌های دیگر تبدیل می‌کند، تغییر اندازه می‌دهد، می‌چرخاند و فشرده می‌کند. پنجره ندارد: برنامه‌ها (مانند JustClip و JustConvert) و پایانه از آن استفاده می‌کنند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Converte i documenti tra Markdown, Word e HTML.
+تبدیل سند بین Markdown، Word و HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc سندها را بین Markdown، Word (.docx)، OpenDocument، HTML، EPUB، LaTeX و قالب‌های بسیار دیگر تبدیل می‌کند. پنجره ندارد: برنامه‌ها (مانند JustClip و JustConvert) و پایانه از آن استفاده می‌کنند. از بایگانی Debian 13 با امضای Debian: فروشگاه بسته‌های لازم را هم دانلود و با dpkg نصب می‌کند.
+
+Scopri tutte le caselle senza far saltare una mina.
+همهٔ خانه‌ها را باز کنید بی‌آنکه مینی منفجر شود.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+با ماوس نقاشی کنید: قلم‌مو، شکل، رنگ و سطل رنگ.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+معمای معروف عددی: کاشی‌های برابر را ادغام کنید تا به ۲۰۴۸ برسید.
+
+Mangia le mele e cresci, senza morderti la coda.
+سیب‌ها را بخورید و بزرگ شوید، بی‌آنکه دمتان را گاز بگیرید.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+هر سطر، ستون و خانهٔ بزرگ با عددهای ۱ تا ۹.
+
+Il gioco del tris contro il computer.
+دوز با رایانه.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} می‌خواست {} را برایتان بفرستد، اما فضای کافی نیست
+
+Registrazione
+در حال ضبط
+
+Invia al telefono
+ارسال به گوشی
+
+Invio a {}
+در حال ارسال به {}
+
+Roma
+رم
+
+Londra
+لندن
+
+Lisbona
+لیسبون
+
+Parigi
+پاریس
+
+Berlino
+برلین
+
+Zurigo
+زوریخ
+
+Atene
+آتن
+
+Bucarest
+بخارست
+
+Mosca
+مسکو
+
+Il Cairo
+قاهره
+
+Pechino
+پکن
+
+San Paolo
+سائوپائولو
+
+parola
+واژه
+
+parole
+واژه
+
+carattere
+نویسه
+
+caratteri
+نویسه
+
+riga
+خط
+
+righe
+خط
+
+processore
+پردازنده
+
+processori
+پردازنده
+
+volta
+بار
+
+volte
+بار
+
+brano
+آهنگ
+
+brani
+آهنگ
+
+Invia a {}
+ارسال به {}
+
+Invia appunti
+ارسال کلیپ‌بورد
+
+Appunti inviati al telefono
+کلیپ‌بورد به گوشی ارسال شد
+
+gli appunti sono vuoti
+کلیپ‌بورد خالی است
+
+testo troppo lungo
+متن بیش از حد بلند است
+
+CONNESSI
+متصل
+
+ABBINATI
+جفت‌شده
+
+batteria {}% in carica
+باتری {}% در حال شارژ
+
+batteria {}%
+باتری {}%
+
+guarda lo schermo
+صفحه را تماشا می‌کند
+
+elenca i comandi, o ne spiega uno
+فرمان‌ها را فهرست می‌کند یا یکی را توضیح می‌دهد
+
+elenca i file di una cartella (anche: dir)
+فایل‌های یک پوشه را فهرست می‌کند (همچنین: dir)
+
+cambia la cartella corrente
+پوشهٔ جاری را عوض می‌کند
+
+mostra un file di testo (anche: type)
+یک فایل متنی را نشان می‌دهد (همچنین: type)
+
+mostra i byte di un file in esadecimale
+بایت‌های فایل را در مبنای شانزده نشان می‌دهد
+
+riscrive un file con un testo
+فایل را با یک متن بازنویسی می‌کند
+
+aggiunge una riga di testo a un file
+یک خط متن به فایل اضافه می‌کند
+
+crea una cartella (anche quelle intermedie)
+پوشه می‌سازد (و پوشه‌های میانی را)
+
+elimina un file o una cartella (anche: del)
+فایل یا پوشه را حذف می‌کند (همچنین: del)
+
+rinomina o sposta dentro lo stesso volume
+تغییر نام یا انتقال در همان درایو
+
+copia un file
+فایل را کپی می‌کند
+
+elenca i volumi montati
+درایوهای سوارشده را فهرست می‌کند
+
+elenca dischi e partizioni
+دیسک‌ها و پارتیشن‌ها را فهرست می‌کند
+
+crea un volume JustFS su un disco
+یک درایو JustFS روی دیسک می‌سازد
+
+cerca errori in un volume
+خطاهای یک درایو را بررسی می‌کند
+
+smonta un volume (prima di togliere il disco)
+درایو را پیاده می‌کند (پیش از برداشتن دیسک)
+
+elenca i dispositivi e i loro driver
+دستگاه‌ها و راه‌اندازهایشان را فهرست می‌کند
+
+gestisce i driver
+راه‌اندازها را مدیریت می‌کند
+
+mostra o cambia il layout della tastiera
+چیدمان صفحه‌کلید را نشان می‌دهد یا تغییر می‌دهد
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+بلوتوث: آداپتور، دستگاه‌ها، جفت‌سازی
+
+quanta memoria è in uso
+میزان حافظهٔ در حال استفاده
+
+programmi e thread in esecuzione
+برنامه‌ها و رشته‌های در حال اجرا
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+سیگنال‌های در انتظار و ماسک رشته‌های یک برنامهٔ Linux (بدون pid: برنامه‌های دارای سیگنال در انتظار)
+
+termina un programma
+به یک برنامه پایان می‌دهد
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+برنامه‌هایی که با Ctrl+Z معلق شده یا با bg ادامه یافته‌اند
+
+riprende in primo piano un programma sospeso
+برنامهٔ معلق را در پیش‌زمینه ادامه می‌دهد
+
+fa ripartire un programma sospeso senza aspettarlo
+برنامهٔ معلق را ادامه می‌دهد بی‌آنکه منتظرش بماند
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+کاری که هر پردازنده اجرا می‌کند و تخلیه‌های TLB ناشی از برنامه‌ها
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+جاهایی که هسته منتظر قفل‌ها ماند و mutexها را بیشتر نگه داشت
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+نمونه‌برداری از جایی که رشتهٔ برنامهٔ Linux است (library+offset)؛ busy: چهار رشتهٔ پرکارتر
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+طی چند ثانیه (2): زمان بیکاری هر پردازنده، پرکارترین رشته‌ها و فراخوان‌های سیستمی برنامه‌های Linux
+
+le porte di messaggi con un nome, e di chi sono
+درگاه‌های پیام نام‌دار و مالک آن‌ها
+
+cosa possono usare le app fuori dalla loro sandbox
+آنچه برنامه‌ها بیرون از محیط ایزوله می‌توانند استفاده کنند
+
+gli aggiornamenti delle app installate
+به‌روزرسانی برنامه‌های نصب‌شده
+
+gli aggiornamenti di justOS: i due slot di sistema
+به‌روزرسانی‌های justOS: دو جایگاه سیستم
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+ورودی‌های راه‌اندازی میان‌افزار UEFI؛ next: ورودی راه‌اندازی بعدی، یک بار
+
+installa justOS su un disco di questo computer, cancellandolo
+justOS را روی دیسکی از این رایانه نصب می‌کند و آن را پاک می‌کند
+
+prova a spostare e copiare file come quando li trascini
+جابه‌جایی و کپی فایل‌ها را مانند کشیدنشان آزمایش می‌کند
+
+avvia un programma (basta anche: <programma>)
+برنامه‌ای را اجرا می‌کند (<program> تنها هم کافی است)
+
+le linee di interrupt e gli interrupt a messaggio
+خطوط وقفه و وقفه‌های پیامی
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+رابط‌ها و نشانی‌های شبکه؛ نشانی دستی یا از DHCP
+
+manda richieste ICMP echo
+درخواست‌های ICMP echo می‌فرستد
+
+reti Wi-Fi: cerca, connetti, dimentica
+شبکه‌های Wi-Fi: جستجو، اتصال، فراموشی
+
+cerca l'indirizzo di un nome di host
+نشانی یک نام میزبان را پیدا می‌کند
+
+scarica dal web (http e https)
+از وب دانلود می‌کند (http و https)
+
+la somma SHA-256 di un file
+جمع SHA-256 یک فایل
+
+informazioni su questo computer
+اطلاعات این رایانه
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+باتری، دماها و میان‌افزار (ACPI)؛ sim: باتری ساختگی برای آزمودن رابط
+
+data e ora
+تاریخ و ساعت
+
+il fuso orario e l'ora dalla rete
+منطقهٔ زمانی و ساعت از شبکه
+
+da quanto tempo il computer è acceso
+مدت روشن بودن رایانه
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+گزارش سیستم، از جمله نشست قبلی یا خرابی؛ save آن را روی حافظه‌های USB می‌نویسد
+
+mostra sullo schermo i messaggi di debug
+پیام‌های اشکال‌زدایی را روی صفحه نشان می‌دهد
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+فراخوان‌های سیستمی برنامه‌های Linux را در گزارش می‌نویسد: فقط ناموفق‌ها، فقط برخی، فقط مال یک رشته
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+محیط برنامه‌های Linux که از این پس اجرا می‌شوند
+
+scrive un testo
+متنی را چاپ می‌کند
+
+mostra una notifica sulla scrivania
+اعلانی روی دسکتاپ نشان می‌دهد
+
+rallenta le animazioni della barra (per filmarle)
+پویانمایی‌های نوار را کند می‌کند (برای فیلم گرفتن)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+حافظهٔ USB ساختگی روی دسکتاپ (برای تصویر صفحه)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+مانند سه انگشت روی صفحهٔ لمسی، جابه‌جا به اندازهٔ dx و dy µm (راست و پایین مثبت)؛ end آن‌ها را برمی‌دارد
+
+mostra il testo degli appunti, o ci mette quello dato
+متن کلیپ‌بورد را نشان می‌دهد یا متن داده‌شده را در آن می‌گذارد
+
+pulisce lo schermo (anche: cls)
+صفحه را پاک می‌کند (همچنین: cls)
+
+riavvia il computer (anche: reboot)
+رایانه را دوباره راه‌اندازی می‌کند (همچنین: reboot)
+
+spegne il computer (anche: off)
+رایانه را خاموش می‌کند (همچنین: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+تعلیق با حفظ برق حافظه (همچنین: sleep): در RAM (S3) یا با برق روشن (s2idle)؛ با کلید، دکمهٔ روشن یا پس از ثانیه‌های داده‌شده بیدار می‌شود
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+برنامه‌ای را از فروشگاه نصب می‌کند (همچنین: pkg)؛ فایل .deb به dpkg سپرده می‌شود
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+بسته‌های Debian: یک .deb را با نیازمندی‌هایش از بایگانی Debian نصب می‌کند (مانند apt)، یا بسته‌ای را با نام؛ دوبار کلیک روی .deb همین کار را با پنجره انجام می‌دهد
+
+rimuove un programma installato dal Negozio
+برنامهٔ نصب‌شده از فروشگاه را حذف می‌کند
+
+riproduce un file audio
+یک فایل صوتی پخش می‌کند
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+یک نت می‌نوازد (بدون مقدار: 440 Hz به مدت 500 ms)
+
+mostra o cambia il volume
+صدا را نشان می‌دهد یا تغییر می‌دهد
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+خروجی‌های صدا (بلندگو، هدفون بلوتوث): فهرستشان می‌کند یا محل پخش سیستم را انتخاب می‌کند
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: دستگاه‌های نزدیک، ارسال فایل و متن به آن‌ها، پذیرش یا رد دریافتی‌ها
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: گوشی‌های متصل و جفت‌شده، کد جفت‌سازی، ارسال فایل و زنگ به گوشی
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+نام رایانه: نشانش می‌دهد، تغییرش می‌دهد یا بستهٔ DHCP فرستندهٔ آن را بررسی می‌کند
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+متن‌های رسم‌شده‌ای که در فهرست ترجمهٔ رابط نیستند (برای آزمون ترجمه)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+راه‌اندازی نخستین: تا کجا پیش رفته، یا آن را بدون پرسش انجام‌شده علامت می‌زند (برای آزمون خودکار)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+نمایه‌ها (Base، Studio، Dev Kit): کدام‌ها هستند و کدام انتخاب شده، پیشرفت نصب برنامه‌هایشان؛ یکی را می‌افزاید یا برنامه‌های ناموفق را دوباره امتحان می‌کند
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+وضوح‌های صفحه را فهرست می‌کند، به یکی می‌رود، اندازهٔ رابط یا چیدمان نمایشگرها را تغییر می‌دهد
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+تعداد فریم‌های رسم‌شدهٔ رابط در ثانیهٔ گذشته؛ یا بیشینهٔ فریم در ثانیه را تعیین می‌کند
+
+<disco> <etichetta>
+<دیسک> <برچسب>
+
+<file> <testo>
+<فایل> <متن>
+
+<host> [numero]
+<میزبان> [تعداد]
+
+<nome>
+<نام>
+
+<percorso>
+<مسیر>
+
+<programma> [argomenti]
+<برنامه> [آرگومان‌ها]
+
+<testo>
+<متن>
+
+<tid>|busy [campioni]
+<tid>|busy [نمونه]
+
+<titolo> <testo> [icona]
+<عنوان> <متن> [آیکون]
+
+[-r] <percorso>
+[-r] <مسیر>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[نام=مقدار | نام=]
+
+[add <profilo> | retry]
+[add <profile> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[فرمان]
+
+[idle | ram] [secondi] | check
+[idle | ram] [ثانیه] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <دیسک> [--yes-erase <کد>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zone> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <ورودی>]
+
+[nome | check]
+[نام | check]
+
+[nome]
+[نام]
+
+[numero]
+[عدد]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[مسیر]
+
+[righe]
+[خط]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[ثانیه]
+
+[testo]
+[متن]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <times> | normal
+
+usb <nome> | usb off
+usb <name> | usb off
+
+Menu Start
+منوی شروع
+
+troppi file
+فایل‌ها بیش از حدند
+
+troppi processi
+پردازش‌ها بیش از حدند
+
+{} ({} file)
+{} ({} فایل)
+
+{} file
+{} فایل
+
+nessuna risposta
+پاسخی نیست
+
+file cambiato
+فایل تغییر کرده
+
+niente da inviare
+چیزی برای ارسال نیست
+
+non ricevuto
+دریافت نشد
+
+risposta strana
+پاسخ غیرمنتظره
+
+spazio esaurito
+فضا تمام شد
+
+Scaricati pieno
+دانلودها پر است
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git، SSH، Geany، مترجم‌ها (C، C++، Rust، Go، Java، Python، JavaScript و بیشتر: compila <file> می‌سازد و اجرا می‌کند) و ابزارهای پایانه (ripgrep، fd، delta، jq). به‌زودی: پایانهٔ کشویی، بازرس رابط، وضعیت Git در پوشه‌های فایل‌ها و کلیدهای SSH در تنظیمات.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+نشان justOS و اطلاعات سیستم (همچنین: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+نور پس‌زمینهٔ صفحه‌کلید، اگر میان‌افزار اجازهٔ تنظیم بدهد
+
+[livello | on | off | up | down]
+[سطح | on | off | up | down]
+
+Widget di {}
+ابزارک {}
+
+Il widget di un'app
+ابزارک یک برنامه
+
+L'app non lo mostra più
+برنامه دیگر آن را نشان نمی‌دهد
+
+Pacchetti Debian: {}.
+بسته‌های Debian: {}.
+
+Pacchetti Debian: {} e altri {}.
+بسته‌های Debian: {} و {} مورد دیگر.
+
+Pacchetti aggiornati
+بسته‌ها به‌روز شدند
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+بسته‌های Debian با نسخهٔ جدید: {}. در پایانه: deb upgrade.
+
+Cavo scollegato
+کابل جدا شده
+
+[previous | crash] [righe] | save
+[previous | crash] [lines] | save
+
+justOS si era bloccato
+justOS از کار افتاده بود
+
+justOS non è stato spento
+justOS خاموش نشده بود
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+گزارش دفعهٔ قبل در sys:/system/log/crash.log است
+
+Non è un file audio che si può ascoltare
+فایل صوتی قابل پخش نیست
+
+Questo tipo di file audio non è supportato
+این نوع فایل صوتی پشتیبانی نمی‌شود
+
+Il file audio è rovinato
+فایل صوتی خراب است
+
+programmi Linux sul disco di installazione: {}
+برنامه‌های Linux روی دیسک نصب: {}
+
+i programmi Linux non sono aperti
+برنامه‌های Linux باز نیستند
+
+programmi Linux: {}: {}
+برنامه‌های Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+مربوط به نمایشگر اصلی: بقیه از تنظیم خود استفاده می‌کنند
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+سکتورهای {} بایتی: justOS روی دیسک‌هایی با سکتور 512 یا 4096 بایتی نصب می‌شود
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+سکتورهای 4096 بایتی: رایانه فقط در حالت UEFI از آن بالا می‌آید، و justOS اکنون از BIOS راه‌اندازی شده
+
+justOS userà i primi {} dei {} del disco
+justOS از {} نخستِ {} فضای دیسک استفاده می‌کند
+
+Panoramica
+نمای کلی
+
+Memoria
+حافظه
+
+Archiviazione
+فضای ذخیره‌سازی
+
+Dispositivi
+دستگاه‌ها
+
+Aggiornamenti
+به‌روزرسانی‌ها
+
+Sistema
+سیستم
+
+Processore
+پردازنده
+
+Schermo
+نمایشگر
+
+Grafica
+گرافیک
+
+Framebuffer del firmware
+فریم‌بافر میان‌افزار
+
+Nessuno
+هیچ‌کدام
+
+Energia
+توان
+
+Avvio sicuro
+Secure Boot
+
+Spento
+خاموش
+
+Acceso da
+روشن از
+
+  {}: {} liberi su {} ({})\n
+  {}: {} آزاد از {} ({})\n
+
+Copiate
+کپی شد
+
+Copia le informazioni
+کپی اطلاعات
+
+Scritto da zero, in Rust · © just
+از صفر با Rust نوشته شده · © just
+
+{} in tutto
+در کل {}
+
+In uso
+در حال استفاده
+
+Quello che il sistema e le app tengono.
+آنچه سیستم و برنامه‌ها نگه داشته‌اند.
+
+Cache dei dischi
+حافظهٔ نهان دیسک
+
+File letti di recente: si libera da sola quando serve.
+فایل‌های تازه خوانده‌شده: در صورت نیاز خودبه‌خود آزاد می‌شود.
+
+Libera
+آزاد
+
+Pronta per le app.
+آماده برای برنامه‌ها.
+
+{} volumi · {} liberi su {}
+{} درایو · {} آزاد از {}
+
+{} liberi su {}{}
+{} آزاد از {}{}
+
+In memoria: si svuota allo spegnimento
+در حافظه: با خاموش شدن خالی می‌شود
+
+{} dispositivi, tutti con un driver
+{} دستگاه، همه دارای راه‌انداز
+
+Tutti
+همه
+
+Senza driver
+بدون راه‌انداز
+
+Tutti hanno un driver
+همه راه‌انداز دارند
+
+Ogni dispositivo di questo computer funziona con justOS.
+همهٔ دستگاه‌های این رایانه با justOS کار می‌کنند.
+
+Classe
+رده
+
+Revisione
+بازنگری
+
+Nessun driver per questo dispositivo.
+برای این دستگاه راه‌اندازی نیست.
+
+gestito dal sistema
+توسط سیستم مدیریت می‌شود
+
+Non ancora controllato
+هنوز بررسی نشده
+
+Cerca se c'è una versione nuova di justOS.
+بررسی وجود نسخهٔ جدید justOS.
+
+justOS è aggiornato
+justOS به‌روز است
+
+La {} è l'ultima versione.
+نسخهٔ {} تازه‌ترین است.
+
+C'è una versione nuova
+نسخهٔ جدیدی موجود است
+
+justOS {} è pronto da installare.
+justOS {} آمادهٔ نصب است.
+
+justOS {} è nelle release su GitHub.
+justOS {} در انتشارهای GitHub است.
+
+Scarico
+در حال دانلود
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} از {} ({}%)
+
+Installo
+در حال نصب
+
+Scrivo justOS {} accanto a questo sistema… {}%
+در حال نوشتن justOS {} در کنار این سیستم… {}%
+
+Pronto al riavvio
+آمادهٔ راه‌اندازی مجدد
+
+justOS {} parte al prossimo riavvio.
+justOS {} در راه‌اندازی بعدی اجرا می‌شود.
+
+Non riuscito
+ناموفق
+
+Riavvia ora
+اکنون راه‌اندازی مجدد کن
+
+Cerca aggiornamenti
+بررسی به‌روزرسانی
+
+Annulla
+لغو
+
+Passa a
+رفتن به
+
+Torna a
+بازگشت به
+
+Le due copie di justOS
+دو نسخهٔ justOS
+
+ (in prova: se non parte, si torna indietro)
+ (آزمایشی: اگر بالا نیاید، برمی‌گردد)
+
+L'altra
+دیگری
+
+Al riavvio
+در راه‌اندازی مجدد
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+به‌روزرسانی روی نسخهٔ دیگر نوشته می‌شود: نسخهٔ در حال استفاده دست‌نخورده می‌ماند.
+
+Modifica
+ویرایش
+
+Vista
+نما
+
+Info sistema
+دربارهٔ این رایانه
+
+Associa solo se il dispositivo mostra lo stesso codice.
+فقط در صورتی جفت کنید که دستگاه همان کد را نشان دهد.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+کد را در دستگاه وارد کنید و Enter را بزنید. این پنجره خودبه‌خود بسته می‌شود.
+
+Scrivi il codice che mostra il dispositivo.
+کدی را که دستگاه نشان می‌دهد وارد کنید.
+
+Associa
+جفت‌سازی
+
+Errore
+خطا
+
+Troppo grande
+بیش از حد بزرگ
+
+Non si divide per zero
+تقسیم بر صفر ممکن نیست
+
+Solo interi da 0 a 40
+فقط عددهای صحیح از ۰ تا ۴۰
+
+Base
+ساده
+
+Scientifica
+علمی
+
+Cronologia
+تاریخچه
+
+un clic riprende il risultato.
+برای استفادهٔ دوباره از نتیجه کلیک کنید.
+
+Cancella la cronologia
+پاک کردن تاریخچه
+
+Calcolatrice
+ماشین‌حساب
+
+Copia il risultato
+کپی نتیجه
+
+Incolla
+جای‌گذاری
+
+Cancella
+پاک کردن
+
+Lunedì
+دوشنبه
+
+Martedì
+سه‌شنبه
+
+Mercoledì
+چهارشنبه
+
+Giovedì
+پنج‌شنبه
+
+Venerdì
+جمعه
+
+Sabato
+شنبه
+
+Domenica
+یکشنبه
+
+Blu
+آبی
+
+Verde
+سبز
+
+Arancio
+نارنجی
+
+Viola
+بنفش
+
+Rosso
+قرمز
+
+Giallo
+زرد
+
+Tutto il giorno
+تمام روز
+
+Capodanno
+روز سال نو
+
+Epifania
+خاج‌شویان
+
+Festa della Liberazione
+روز آزادی
+
+Festa del Lavoro
+روز کارگر
+
+Festa della Repubblica
+روز جمهوری
+
+Ferragosto
+عید عروج مریم
+
+Ognissanti
+روز همهٔ قدیسان
+
+Immacolata
+لقاح مطهر
+
+Natale
+کریسمس
+
+Pasqua
+عید پاک
+
+Lunedì dell'Angelo
+دوشنبهٔ عید پاک
+
+Oggi
+امروز
+
+Domani
+فردا
+
+Scrivi un titolo
+عنوانی بنویسید
+
+L'ora d'inizio non va (es. 9:30)
+ساعت شروع معتبر نیست (مثلاً 9:30)
+
+Nessun evento
+رویدادی نیست
+
+Invio per aggiungerne uno
+برای افزودن Enter را بزنید
+
+Nuovo evento
+رویداد جدید
+
+Mese
+ماه
+
+Settimana
+هفته
+
+Modifica evento
+ویرایش رویداد
+
+Titolo
+عنوان
+
+Giorno
+روز
+
+A un'ora
+در ساعت مشخص
+
+Dura tutto il giorno, senza un orario.
+تمام روز طول می‌کشد، بدون ساعت.
+
+Dalle
+از
+
+Colore
+رنگ
+
+Elimina
+حذف
+
+Salva
+ذخیره
+
+Evento
+رویداد
+
+Vai a oggi
+رفتن به امروز
+
+Calendario
+تقویم
+
+Fotocamera
+دوربین
+
+Non salvata: {}
+ذخیره نشد: {}
+
+Usare la fotocamera?
+از دوربین استفاده شود؟
+
+Fotocamera la usa solo mentre la finestra è aperta.
+«دوربین» فقط وقتی پنجره‌اش باز است از آن استفاده می‌کند.
+
+Consenti
+اجازه دادن
+
+Non consentire
+اجازه ندادن
+
+La fotocamera non è consentita
+دوربین مجاز نیست
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+می‌توانید این را در تنظیمات › حریم خصوصی › دوربین تغییر دهید.
+
+Nessuna fotocamera trovata
+دوربینی پیدا نشد
+
+La fotocamera si sta avviando…
+دوربین در حال راه‌اندازی است…
+
+Collega una webcam USB: si accende da sola.
+یک وب‌کم USB وصل کنید: خودبه‌خود روشن می‌شود.
+
+Sono le {}.
+ساعت {} است.
+
+Sveglia
+زنگ
+
+Ora del mondo
+ساعت جهانی
+
+Sveglie
+زنگ‌ها
+
+Cronometro
+زمان‌سنج
+
+Timer
+تایمر
+
+lunedì
+دوشنبه
+
+martedì
+سه‌شنبه
+
+mercoledì
+چهارشنبه
+
+giovedì
+پنج‌شنبه
+
+venerdì
+جمعه
+
+sabato
+شنبه
+
+domenica
+یکشنبه
+
+Una volta
+یک بار
+
+Ogni giorno
+هر روز
+
+Giorni feriali
+روزهای هفته
+
+Fine settimana
+آخر هفته
+
+tra meno di un minuto
+تا کمتر از یک دقیقه دیگر
+
+Il tempo è scaduto.
+زمان تمام شد.
+
+Nessuna città
+شهری نیست
+
+1 città
+۱ شهر
+
+{} città
+{} شهر
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+با دکمهٔ + (یا Ctrl+N) شهری اضافه کنید.
+
+Ieri
+دیروز
+
+Aggiungi una città
+افزودن شهر
+
+Cerca una città
+جستجوی شهر
+
+Nessuna città trovata
+شهری پیدا نشد
+
+La prossima suona alle {}, {}
+زنگ بعدی ساعت {}، {} به صدا درمی‌آید
+
+Nessuna sveglia
+زنگی نیست
+
+Nessuna sveglia attiva
+زنگ فعالی نیست
+
+Aggiungine una con il tasto + (o Ctrl+N).
+با دکمهٔ + (یا Ctrl+N) یکی اضافه کنید.
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+زنگ‌ها تا وقتی «ساعت» باز باشد (حتی کمینه) به صدا درمی‌آیند.
+
+Modifica sveglia
+ویرایش زنگ
+
+Nuova sveglia
+زنگ جدید
+
+Ora non valida
+ساعت نامعتبر
+
+Ora
+ساعت
+
+Nome
+نام
+
+Ripeti
+تکرار
+
+Ferma
+توقف
+
+In corso
+در حال اجرا
+
+Premi Spazio per partire
+برای شروع Space را بزنید
+
+Fermo
+متوقف
+
+Giro
+دور
+
+Azzera
+بازنشانی
+
+Stop
+توقف
+
+Avvia
+شروع
+
+Tempo del giro
+زمان دور
+
+Totale
+مجموع
+
+Il tempo è scaduto
+وقت تمام شد
+
+In pausa
+مکث‌شده
+
+Pausa
+مکث
+
+Riprendi
+ادامه
+
+Non valido: prova 7:30 o 90
+معتبر نیست: 7:30 یا 90 را امتحان کنید
+
+File
+فایل
+
+Aggiungi una città o una sveglia
+افزودن شهر یا زنگ
+
+Orologio
+ساعت
+
+Spento: i telefoni non trovano questo computer
+خاموش: گوشی‌ها این رایانه را پیدا نمی‌کنند
+
+Codice per abbinare {}
+کد جفت‌سازی {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+JustOS Link را روی گوشی که در همان شبکهٔ Wi-Fi است باز کنید و روی این رایانه بزنید.
+
+Accendi Link per collegare un telefono.
+برای جفت کردن گوشی، Link را روشن کنید.
+
+ · guarda lo schermo
+ · به صفحه نگاه کنید
+
+Invia file
+ارسال فایل
+
+Squilla
+زنگ زدن
+
+{} {} · {} di {}
+{} {} · {} از {}
+
+Invio
+در حال ارسال
+
+Ricezione
+در حال دریافت
+
+Dimentica
+فراموش کردن
+
+L'app per Android: justos.dev/link
+برنامهٔ Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+در مرورگر: http://{}:{} · برنامه: justos.dev/link
+
+telefono non connesso
+گوشی متصل نیست
+
+percorso non valido
+مسیر نامعتبر
+
+file non trovato
+فایل پیدا نشد
+
+{} è connesso
+{} متصل است
+
+Codice per {}: {}
+کد {}: {}
+
+{} non inviato
+{} ارسال نشد
+
+{} non trovato
+{} پیدا نشد
+
+ci mette troppo
+بیش از حد طول می‌کشد
+
+non riesco a preparare la cartella di lavoro
+آماده کردن پوشهٔ کاری ممکن نیست
+
+dpkg non c'è in questo sistema
+dpkg روی این سیستم نیست
+
+dpkg non parte: {}
+dpkg اجرا نمی‌شود: {}
+
+{}: non è una cartella dello store
+{}: پوشهٔ فروشگاه نیست
+
+non riesco a estrarre l'archivio: {}
+استخراج بایگانی ممکن نیست: {}
+
+non riesco a togliere {}: {}
+حذف {} ممکن نیست: {}
+
+Non riesco a leggere il pacchetto: {}.
+خواندن بسته ممکن نیست: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+فایل، بستهٔ Debian معتبری نیست یا آسیب دیده است.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+این بسته برای برنامه‌های ۳۲بیتی (i386) است: justOS فقط بسته‌های amd64 یا «all» را نصب می‌کند.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+این بسته برای نوع دیگری از پردازنده ({}) است: justOS فقط بسته‌های amd64 یا «all» را نصب می‌کند.
+
+nome di pacchetto non valido
+نام بسته نامعتبر
+
+«{}» fa parte del sistema: non si toglie
+«{}» بخشی از سیستم است: قابل حذف نیست
+
+«{}» non è installato
+«{}» نصب نیست
+
+un'altra installazione è in corso
+نصب دیگری در حال اجراست
+
+dpkg è finito con {}: {}
+dpkg با {} پایان یافت: {}
+
+Si scarica dall'archivio di Debian: {}
+دانلود از بایگانی Debian: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+۱ بستهٔ دیگر هم لازم است، {} برای دانلود
+
+Servono anche {} pacchetti, {} da scaricare
+{} بستهٔ دیگر هم لازم است، {} برای دانلود
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+CD زنده فضای کافی ندارد (حدود {} فضای خالی لازم است): برای افزودن برنامه، justOS را روی دیسک نصب کنید.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+فضا کافی نیست: حدود {} فضای خالی لازم است.
+
+«{}» è già installato, nella versione più recente ({})
+«{}» از قبل و با تازه‌ترین نسخه ({}) نصب است
+
+non riesco a creare la cartella dei pacchetti
+ساخت پوشهٔ بسته‌ها ممکن نیست
+
+Scarico {} ({} di {})…
+در حال دانلود {} ({} از {})…
+
+Non riesco ad avviare l'installazione: {}.
+آغاز نصب ممکن نیست: {}.
+
+Copio i file…
+در حال کپی فایل‌ها…
+
+Un'altra installazione è in corso: aspetta che finisca.
+نصب دیگری در حال اجراست: منتظر پایانش بمانید.
+
+Lo scaricamento non è riuscito: {}.
+دانلود ناموفق بود: {}.
+
+«{}» non risulta installato dopo dpkg.
+پس از dpkg، «{}» نصب‌شده نشان داده نمی‌شود.
+
+Fatto
+انجام شد
+
+non trovo il file
+فایل پیدا نشد
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+کپی بسته به سیستم ممکن نیست (فضا تمام شده؟)
+
+Scarico l'indice di {}: {} di {}
+در حال دانلود نمایهٔ {}: {} از {}
+
+Leggo l'indice dei pacchetti…
+در حال خواندن نمایهٔ بسته‌ها…
+
+un altro pacchetto
+بستهٔ دیگری
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+یکی از فایل‌های این بسته ({}) از قبل متعلق به «{}» است: بازنویسی‌اش نمی‌کنم.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+نصب ممکن نیست: به {} وابسته است که با این سیستم سازگار نیستند.
+
+Non va d'accordo con «{}», che è già installato.
+با «{}» که از قبل نصب است تداخل دارد.
+
+Lo spazio è finito durante l'installazione.
+هنگام نصب فضا تمام شد.
+
+Il pacchetto è per un altro tipo di processore.
+این بسته برای نوع دیگری از پردازنده است.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+یکی از مراحل نصب (اسکریپت بسته) ناموفق بود.
+
+L'installazione non è riuscita.
+نصب ناموفق بود.
+
+«{}» è installato
+«{}» نصب شد
+
+Lo trovi nel launcher.
+آن را در راه‌انداز برنامه‌ها می‌یابید.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+پنجره ندارد: از پایانه با فرمان «{}» استفاده کنید.
+
+Non ha una finestra né un comando da avviare.
+نه پنجره دارد و نه فرمانی برای اجرا.
+
+«{}» è installato: lo trovi nel launcher.
+«{}» نصب شد: آن را در راه‌انداز برنامه‌ها می‌یابید.
+
+«{}» è installato. {}
+«{}» نصب شد. {}
+
+Reinstalla
+نصب دوباره
+
+Aggiorna
+به‌روزرسانی
+
+Installa
+نصب
+
+Chiudi
+بستن
+
+Apri
+باز کردن
+
+È già installato, nella stessa versione.
+همین نسخه از قبل نصب است.
+
+Ora c'è la versione {}: verrà sostituita.
+نسخهٔ {} اکنون نصب است: جایگزین می‌شود.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+از بایگانی Debian: نمایهٔ امضاشده، فایل‌های بررسی‌شده.
+
+Installazione di «{}»
+نصب «{}»
+
+Installazione
+نصب
+
+Leggo il pacchetto…
+در حال خواندن بسته…
+
+Cerco quello che gli serve…
+در حال یافتن نیازمندی‌ها…
+
+«{}» non si installa
+«{}» قابل نصب نیست
+
+Non posso aprire il pacchetto
+باز کردن بسته ممکن نیست
+
+Un momento.
+یک لحظه.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+برخی بسته‌های لازم موجود نیست: در بایگانی Debian جستجو می‌شوند.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+نمایهٔ {} امضای معتبری از کلیدش ندارد: استفاده نمی‌شود
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+نمایهٔ {} امضای معتبر Debian ندارد: استفاده نمی‌شود
+
+l'indice di {} non è firmato: non lo uso
+نمایهٔ {} امضا نشده: استفاده نمی‌شود
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+نمایهٔ {} منقضی شده (یا ساعت جلو است)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+نمایهٔ بستهٔ {} با نمایهٔ امضاشده همخوان نیست
+
+l'indice di {} è danneggiato
+نمایهٔ {} آسیب دیده است
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+کلیدهای بایگانی Debian (debian-archive-keyring) موجود نیست: آنچه دانلود می‌کنم قابل بررسی نیست
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+«{}» به «{}» نیاز دارد که نه روی سیستم است و نه در بایگانی Debian.
+
+, che è installato
+، که نصب است
+
+non va d'accordo con
+تداخل دارد با
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+«{}» {} «{}»{}: برای جا باز کردن، بسته‌ای را حذف نمی‌کنم.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+نسخهٔ تازه‌تری از «{}» لازم است، اما «{}» به نسخهٔ نصب‌شده ({}) نیاز دارد.
+
+«{}» è per un altro tipo di processore ({}).
+«{}» برای نوع دیگری از پردازنده ({}) است.
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+«{}» بستهٔ مجازی است: چند بسته آن را فراهم می‌کنند، یکی را انتخاب کنید
+
+«{}» non c'è nell'archivio di Debian
+«{}» در بایگانی Debian نیست
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+نمایه برای «{}» جمع SHA-256 ندارد: دانلود نمی‌شود
+
+«{}» scaricato non corrisponde all'indice firmato
+«{}» دانلودشده با نمایهٔ امضاشده همخوان نیست
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+ذخیرهٔ بسته‌های دانلودشده ممکن نیست (فضا تمام شده؟)
+
+Immagini
+تصویرها
+
+Anteprima
+پیش‌نمایش
+
+Pagine web
+صفحه‌های وب
+
+Editor di testo
+ویرایشگر متن
+
+Apri con Anteprima
+باز کردن با پیش‌نمایش
+
+Apri con Paint
+باز کردن با Paint
+
+Apri con Editor di testo
+باز کردن با ویرایشگر متن
+
+Virtuale
+مجازی
+
+Nessuna
+هیچ‌کدام
+
+Gestione disco
+مدیریت دیسک
+
+Dischi
+دیسک‌ها
+
+Nessun disco
+دیسکی نیست
+
+{} · {} · liberi {} su {}
+{} · {} · {} آزاد از {}
+
+Espelli
+خارج کردن
+
+Sconosciuta
+ناشناخته
+
+{} · non montata
+{} · سوار نشده
+
+{}: non espulso ({})
+{}: خارج نشد ({})
+
+Faccine
+شکلک‌ها
+
+Persone
+افراد
+
+Cuori
+قلب‌ها
+
+Natura
+طبیعت
+
+Cibo
+غذا
+
+Attività
+فعالیت‌ها
+
+Viaggi
+سفر
+
+Oggetti
+اشیا
+
+Simboli
+نمادها
+
+Le emoji che scegli compaiono qui
+اموجی‌هایی که انتخاب کنید اینجا می‌آیند
+
+Niente negli appunti
+کلیپ‌بورد خالی است
+
+Quello che copi resta qui finché non spegni
+آنچه کپی کنید تا زمان خاموش کردن اینجا می‌ماند
+
+Emoji e appunti
+اموجی و کلیپ‌بورد
+
+Appunti
+کلیپ‌بورد
+
+Cancella tutto
+پاک کردن همه
+
+Home
+Home
+
+Scrivania
+دسکتاپ
+
+Documenti
+اسناد
+
+Scaricati
+دانلودها
+
+Musica
+موسیقی
+
+Video
+ویدیوها
+
+Cestino
+سطل زباله
+
+Immagine
+تصویر
+
+Documento di testo
+سند متنی
+
+Archivio
+بایگانی
+
+Codice sorgente
+کد منبع
+
+Applicazione
+برنامه
+
+Cartella
+پوشه
+
+Non si può spostare nel Cestino: {}
+انتقال به سطل زباله ممکن نیست: {}
+
+Non si può eliminare: {}
+حذف ممکن نیست: {}
+
+Nuova cartella
+پوشهٔ جدید
+
+Nuova cartella {}
+پوشهٔ جدید {}
+
+Non si può creare: {}
+ساخت ممکن نیست: {}
+
+Il file è vuoto
+فایل خالی است
+
+Ovunque
+همه‌جا
+
+Nessun risultato
+نتیجه‌ای نیست
+
+Cerca nei file
+جستجوی فایل‌ها
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+بر اساس نام، حتی فقط حروف اول یا با غلط تایپی. داخل گیومه، عین واژه‌ها. فایل‌های متنی بر اساس محتوا نیز.
+
+Nulla si chiama così o lo dice, in nessun disco.
+در هیچ دیسکی چیزی به این نام یا با این محتوا نیست.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+در «{}» چیزی به این نام یا با این محتوا نیست. جستجو در «همه‌جا» را امتحان کنید.
+
+Progetti
+پروژه‌ها
+
+Nuova scheda
+زبانهٔ جدید
+
+Chiudi la scheda
+بستن زبانه
+
+Rinomina
+تغییر نام
+
+Sposta nel cestino
+انتقال به سطل زباله
+
+Seleziona tutto
+انتخاب همه
+
+Cerca
+جستجو
+
+Vai
+رفتن
+
+Cartella superiore
+پوشهٔ بالاتر
+
+Scheda successiva
+زبانهٔ بعدی
+
+Risorse
+مکان‌ها
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+آنچه حذف می‌کنید تا خالی کردن سطل زباله اینجا می‌ماند.
+
+Il cestino è vuoto
+سطل زباله خالی است
+
+Trascina qui i file da copiare.
+برای کپی، فایل‌ها را اینجا بکشید.
+
+La cartella è vuota
+پوشه خالی است
+
+Elimina definitivamente
+حذف دائمی
+
+Sposta nel Cestino
+انتقال به سطل زباله
+
+Apri in una nuova scheda
+باز کردن در زبانهٔ جدید
+
+Mostra nella cartella
+نمایش در پوشه
+
+Svuota il Cestino
+خالی کردن سطل زباله
+
+Tutti i tipi
+همهٔ انواع
+
+Cartelle
+پوشه‌ها
+
+Archivi
+بایگانی‌ها
+
+Codice
+کد
+
+Processi
+پردازش‌ها
+
+Rete
+شبکه
+
+Disco
+دیسک
+
+App
+برنامه‌ها
+
+Programmi
+برنامه‌ها
+
+Termina
+پایان دادن
+
+ (nel dock)
+ (در داک)
+
+Niente si chiama «{}».
+چیزی به نام «{}» نیست.
+
+Nessun processo
+پردازشی نیست
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · حافظه {} از {} · شبکه {}/s · دیسک {}/s · روشن از {} ساعت و {} دقیقه
+
+Utilizzo
+مصرف
+
+Del sistema
+سیستم
+
+Cambi di contesto
+تعویض زمینه
+
+Dei programmi
+برنامه‌ها
+
+Di justOS
+justOS
+
+Ne usa di più
+بیشترین مصرف
+
+Nessuna scheda di rete
+آداپتور شبکه‌ای نیست
+
+1 scheda di rete
+۱ آداپتور شبکه
+
+{} schede di rete
+{} آداپتور شبکه
+
+Ricevuti
+دریافتی
+
+Inviati
+ارسالی
+
+Stato
+وضعیت
+
+Connessa
+متصل
+
+Non connessa
+متصل نیست
+
+Indirizzo fisico
+نشانی فیزیکی
+
+Letti
+خوانده‌شده
+
+Scritti
+نوشته‌شده
+
+Lettura
+خواندن
+
+Scrittura
+نوشتن
+
+Cache
+حافظهٔ نهان
+
+Spazio in tutto
+کل فضا
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+برنامه فوراً بسته می‌شود: هر چه ذخیره نشده از دست می‌رود.
+
+Processo
+پردازش
+
+Passa all'app
+رفتن به برنامه
+
+Chiudi la finestra
+بستن پنجره
+
+Termina il programma
+پایان دادن به برنامه
+
+Nascondi i thread
+پنهان کردن رشته‌ها
+
+Mostra i thread
+نمایش رشته‌ها
+
+La mia musica
+موسیقی من
+
+Suoni di justOS
+صداهای justOS
+
+Tutti i brani
+همهٔ آهنگ‌ها
+
+Preferiti
+برگزیده‌ها
+
+Nessuna scheda audio: collegane una per ascoltare
+کارت صدایی نیست: برای شنیدن یکی وصل کنید
+
+Libreria
+کتابخانه
+
+In riproduzione
+در حال پخش
+
+Riproduci
+پخش
+
+Casuale
+درهم
+
+Cerca un brano
+جستجوی آهنگ
+
+Nessun brano
+آهنگی نیست
+
+Nessun preferito
+برگزیده‌ای نیست
+
+Premi il cuore accanto a un brano (o L).
+قلب کنار آهنگ را بزنید (یا L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+فایل‌های MP3، FLAC یا WAV را در پوشهٔ موسیقی بگذارید.
+
+Scegli un brano
+آهنگی انتخاب کنید
+
+Controlli
+کنترل‌ها
+
+Riproduci o metti in pausa
+پخش یا مکث
+
+Brano successivo
+آهنگ بعدی
+
+Brano precedente
+آهنگ قبلی
+
+Avanti di 10 secondi
+۱۰ ثانیه جلو
+
+Indietro di 10 secondi
+۱۰ ثانیه عقب
+
+Alza il volume
+افزایش صدا
+
+Abbassa il volume
+کاهش صدا
+
+Brano
+آهنگ
+
+Aggiungi ai preferiti
+افزودن به برگزیده‌ها
+
+Nuova nota
+یادداشت جدید
+
+Nessun altro testo
+متن دیگری نیست
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+به «یادداشت‌ها» خوش آمدید\n\nایده‌هایتان را اینجا بنویسید: خط اول عنوان می‌شود و همه چیز خودبه‌خود ذخیره می‌شود.\n\nچند میانبر:\n• Ctrl+N یادداشت جدید\n• Ctrl+F جستجو در همهٔ یادداشت‌ها\n• Ctrl+L فهرست نشانه‌دار می‌سازد\n• Ctrl+P یادداشت را بالا سنجاق می‌کند\n
+
+Scrivi una nota…
+یادداشتی بنویسید…
+
+Fissate
+سنجاق‌شده
+
+Prima
+قدیمی‌تر
+
+Nota
+یادداشت
+
+Cerca nelle note
+جستجوی یادداشت‌ها
+
+Nessuna nota
+یادداشتی نیست
+
+Premi Nuova nota per cominciare.
+برای شروع «یادداشت جدید» را بزنید.
+
+Nessuna nota aperta
+یادداشتی باز نیست
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+یکی را از سمت چپ انتخاب کنید، یا فقط بنویسید: یادداشت خودش ساخته می‌شود.
+
+Nota fissata
+یادداشت سنجاق‌شده
+
+Ultima modifica
+آخرین ویرایش
+
+Salvata
+ذخیره شد
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+یادداشت به سطل زباله می‌رود: هنوز می‌توان از آنجا بازیابی‌اش کرد.
+
+Fissa in alto
+سنجاق به بالا
+
+Elimina la nota
+حذف یادداشت
+
+Taglia
+برش
+
+Copia
+کپی
+
+Elenco puntato
+فهرست نشانه‌دار
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+مداد
+
+Pennello
+قلم‌مو
+
+Evidenziatore
+ماژیک
+
+Gomma
+پاک‌کن
+
+Riempimento
+پر کردن
+
+Linea
+خط
+
+Rettangolo
+مستطیل
+
+Ellisse
+بیضی
+
+Contagocce
+قطره‌چکان
+
+Impossibile aprire l'immagine
+باز کردن تصویر ممکن نیست
+
+Non salvato: {}
+ذخیره نشد: {}
+
+Senza titolo
+بدون عنوان
+
+Nuovo
+جدید
+
+Apri…
+باز کردن…
+
+Salva con nome…
+ذخیره به‌عنوان…
+
+Tutte le foto
+همهٔ عکس‌ها
+
+Preferite
+برگزیده‌ها
+
+Le mie immagini
+تصویرهای من
+
+Sfondi
+کاغذدیواری‌ها
+
+È lo sfondo ora
+اکنون کاغذدیواری است
+
+Sfondo
+کاغذدیواری
+
+Piccole
+کوچک
+
+Medie
+متوسط
+
+Grandi
+بزرگ
+
+Nessuna preferita
+برگزیده‌ای نیست
+
+Apri una foto e premi il cuore (o F).
+عکسی را باز کنید و قلب را بزنید (یا F).
+
+Nessuno sfondo
+کاغذدیواری‌ای نیست
+
+Gli sfondi di sistema non ci sono.
+کاغذدیواری‌های سیستم موجود نیست.
+
+Nessuna foto
+عکسی نیست
+
+{} di {}
+{} از {}
+
+Immagine non leggibile
+تصویر ناخوانا
+
+Il file è rovinato o è troppo grande.
+فایل خراب یا بیش از حد بزرگ است.
+
+Tipo
+نوع
+
+Pixel
+پیکسل
+
+Dimensione
+اندازه
+
+Modificata
+ویرایش‌شده
+
+Dove
+مکان
+
+Dettagli
+جزئیات
+
+Miniature più grandi
+تصاویر بندانگشتی بزرگ‌تر
+
+Miniature più piccole
+تصاویر بندانگشتی کوچک‌تر
+
+Aggiungi alle preferite
+افزودن به برگزیده‌ها
+
+Informazioni
+اطلاعات
+
+Chiudi la foto
+بستن عکس
+
+Salva come
+ذخیره به‌عنوان
+
+Nome del file
+نام فایل
+
+Nessun file
+فایلی نیست
+
+{}: salva
+{}: ذخیره
+
+{}: apri
+{}: باز کردن
+
+Mai
+هرگز
+
+Auto
+خودکار
+
+Automatica
+خودکار
+
+Non riuscito: {}
+ناموفق: {}
+
+Il tuo nome
+نام شما
+
+Nome del dispositivo
+نام دستگاه
+
+Configurazione iniziale
+راه‌اندازی اولیه
+
+Risoluzione
+وضوح
+
+Fuso orario
+منطقهٔ زمانی
+
+Indirizzo automatico
+نشانی خودکار
+
+Disposizione
+چیدمان
+
+Duplica
+بازتاب
+
+Dimensione interfaccia
+اندازهٔ رابط
+
+Disposizione dei tasti
+چیدمان صفحه‌کلید
+
+Generale
+عمومی
+
+Aspetto
+ظاهر
+
+Suono
+صدا
+
+Tastiera
+صفحه‌کلید
+
+Data e ora
+تاریخ و ساعت
+
+Blocco e password
+قفل و گذرواژه
+
+Accessibilità
+دسترس‌پذیری
+
+App predefinite
+برنامه‌های پیش‌فرض
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+صفحه‌کلید و ماوس بی‌سیم. دستگاه را پس از گذاشتن در حالت جفت‌سازی (معمولاً با نگه داشتن یک دکمه) جستجو کنید.
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+برنامه‌ها تا اجازه ندهید هیچ مجوزی ندارند: بار اول که نیاز داشته باشند از شما می‌پرسند. اینجا می‌توانید نظرتان را عوض کنید.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+ساعت با وجود شبکه خودبه‌خود دقیق می‌ماند، حتی هنگام تغییر ساعت تابستانی.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+برای بهتر دیدن صفحه و استفاده از justOS بدون صفحه‌کلید فیزیکی.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+به‌روزرسانی روی نسخهٔ دیگر justOS نوشته می‌شود: نسخهٔ فعلی تا راه‌اندازی مجدد دست‌نخورده می‌ماند و اگر نسخهٔ جدید بالا نیاید خودش برمی‌گردد.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+برنامه‌ای که هر نوع فایل را با دوبار کلیک باز می‌کند. فقط برای یک بار: در «فایل‌ها»، کلیک راست › باز کردن با.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+گذرواژهٔ شبکه‌هایی که به آن‌ها وصل می‌شوید روی این رایانه می‌ماند و برنامه‌ها به آن دسترسی ندارند. بدون اتصال، justOS خودش به قوی‌ترین شبکهٔ شناخته‌شده وصل می‌شود.
+
+Collega
+اتصال
+
+Scollega
+قطع اتصال
+
+Neutro
+خنثی
+
+Turchese
+فیروزه‌ای
+
+Arancione
+نارنجی
+
+Rosa
+صورتی
+
+Consentito
+مجاز
+
+Negato una volta: lo chiederà ancora una volta
+یک بار رد شد: یک بار دیگر می‌پرسد
+
+Negato
+رد شده
+
+Non ancora chiesto: lo chiederà quando serve
+هنوز پرسیده نشده: هنگام نیاز می‌پرسد
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+اگر این رایانه داشته باشد، justOS هنوز راه‌اندازش را ندارد.
+
+{} a {} · in attesa di un indirizzo
+{} به {} · در انتظار نشانی
+
+Ricerca delle reti…
+در حال جستجوی شبکه‌ها…
+
+Rete conosciuta
+شبکهٔ شناخته‌شده
+
+Dal router: {}/{}
+از روتر: {}/{}
+
+Lo chiede al router appena c'è la rete
+به محض برقراری شبکه از روتر می‌پرسد
+
+Scritto a mano qui sotto
+در پایین دستی وارد شده
+
+Con il prefisso: 192.168.1.50/24
+همراه پیشوند: 192.168.1.50/24
+
+Il router della rete
+روتر شبکه
+
+Vuoto: il router
+خالی: روتر
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+نشانی نامعتبر: مثلاً 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+با نشانی واردشده سازگار نیست
+
+Indirizzo salvato
+نشانی ذخیره شد
+
+Come ti saluta justOS
+شیوهٔ خوشامدگویی justOS
+
+La rifai al prossimo avvio
+در راه‌اندازی بعدی دوباره اجرا شود
+
+Versione
+نسخه
+
+Tema
+پوسته
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+پنجره‌ها، داک و نوار. خودکار: روشن از ۷ صبح تا ۷ عصر
+
+Colore d'accento
+رنگ تأکیدی
+
+Pulsanti, interruttori e ciò che è selezionato
+دکمه‌ها، کلیدها و موارد انتخاب‌شده
+
+Barra
+نوار
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+پنهان‌شونده: زیر پنجره کنار می‌رود و با بردن اشاره‌گر به پایین برمی‌گردد
+
+Dietro le finestre e nella schermata di blocco
+پشت پنجره‌ها و روی صفحهٔ قفل
+
+Scelta dal firmware: nessun driver video la può cambiare.
+میان‌افزار انتخابش کرده: هیچ راه‌انداز ویدیویی نمی‌تواند تغییرش دهد.
+
+Testo e finestre più grandi
+متن و پنجره‌های بزرگ‌تر
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+۱۲۵٪ به صفحه‌ای دست‌کم ۱۰۰۰ × ۷۵۰ نیاز دارد
+
+Fluidità
+روانی
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+بیشینهٔ فریم در ثانیه (خودکار: {} Hz)
+
+Tutti mostrano la stessa scrivania
+همه یک دسکتاپ را نشان می‌دهند
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+روی نمایشگری بزنید تا اصلی شود: ساعت و داک آنجا هستند
+
+Il monitor a sinistra passa a destra
+نمایشگر چپ به راست می‌رود
+
+Tutti i monitor mostrano la stessa cosa
+همهٔ نمایشگرها یک چیز نشان می‌دهند
+
+Volume
+بلندی صدا
+
+Suono di prova
+صدای آزمایشی
+
+Un breve tono al volume scelto
+آهنگی کوتاه با بلندی انتخاب‌شده
+
+Suono all'avvio
+صدای راه‌اندازی
+
+Quando compare la scrivania
+هنگام ظاهر شدن دسکتاپ
+
+Scheda audio
+کارت صدا
+
+Volume e suoni compaiono quando ce n'è una.
+بلندی و صداها وقتی کارتی باشد ظاهر می‌شوند.
+
+Questa foto non si può modificare
+این عکس قابل ویرایش نیست
+
+Gli sfondi di sistema non si eliminano
+کاغذدیواری‌های سیستم قابل حذف نیستند
+
+Nel Cestino
+به سطل زباله رفت
+
+Copia salvata
+کپی ذخیره شد
+
+Libero
+آزاد
+
+Luce
+نور
+
+Contrasto
+کنتراست
+
+Calore
+گرمی
+
+Salva una copia
+ذخیرهٔ یک کپی
+
+manca la memoria
+حافظه کافی نیست
+
+Manca la memoria
+حافظه کافی نیست
+
+Ruota e specchia
+چرخاندن و وارونه کردن
+
+Ritaglia
+برش تصویر
+
+Ripristina
+بازنشانی
+
+la foto non si legge
+عکس خوانده نمی‌شود
+
+la foto è cambiata nel frattempo
+عکس در این فاصله تغییر کرده
+
+modificata
+ویرایش‌شده
+
+Riduci movimento
+کاهش حرکت
+
+Finestre e barra cambiano subito, senza animazioni
+پنجره‌ها و نوار بی‌درنگ و بدون پویانمایی تغییر می‌کنند
+
+Contrasto elevato
+کنتراست بالا
+
+Finestre opache, testo e bordi più netti
+پنجره‌های مات، متن و حاشیه‌های واضح‌تر
+
+Segue il puntatore. Anche con Just + e Just -
+اشاره‌گر را دنبال می‌کند. همچنین با Just + و Just -
+
+Scrivi con il mouse o con il tocco
+تایپ با ماوس یا لمس
+
+Cerca se c'è una versione nuova di justOS
+بررسی وجود نسخهٔ جدید justOS
+
+Chiedo l'ultima versione
+در حال پرسیدن تازه‌ترین نسخه
+
+La {} è l'ultima versione
+نسخهٔ {} تازه‌ترین است
+
+justOS {} è pronto da installare
+justOS {} آمادهٔ نصب است
+
+justOS {} è nelle release su GitHub
+justOS {} در انتشارهای GitHub است
+
+{}%, accanto a questo sistema
+{}%، در کنار این سیستم
+
+justOS {} parte al prossimo riavvio
+justOS {} در راه‌اندازی بعدی اجرا می‌شود
+
+Le app del Negozio sono aggiornate
+برنامه‌های فروشگاه به‌روزند
+
+1 app da aggiornare
+۱ برنامه برای به‌روزرسانی
+
+{} app da aggiornare
+{} برنامه برای به‌روزرسانی
+
+Copia in uso
+نسخهٔ در حال استفاده
+
+Quella che parte adesso
+آنکه اکنون اجرا می‌شود
+
+L'altra copia
+نسخهٔ دیگر
+
+Per tornare indietro: Info sistema › Aggiornamenti
+برای بازگشت: دربارهٔ این رایانه › به‌روزرسانی‌ها
+
+Firefox si installa dal Negozio
+Firefox از فروشگاه نصب می‌شود
+
+Si aprono con un doppio clic in File
+با دوبار کلیک در «فایل‌ها» باز می‌شوند
+
+Le lettere e i simboli dei tasti
+حروف و نمادهای کلیدها
+
+Presa dalla rete
+از شبکه
+
+Dalla rete, appena c'è la connessione
+از شبکه، به محض برقراری اتصال
+
+Dall'orologio del computer
+از ساعت رایانه
+
+Ora automatica
+تنظیم خودکار ساعت
+
+Con l'ora legale dove c'è
+با ساعت تابستانی در جایی که رایج است
+
+Orologio del computer in UTC
+ساعت رایانه به وقت UTC
+
+Lascialo spento se sul computer c'è anche Windows
+اگر Windows هم روی این رایانه است، خاموش بگذارید
+
+Chiesta per sbloccare il computer
+برای باز کردن قفل رایانه پرسیده می‌شود
+
+Nessuna: il computer si sblocca senza
+هیچ: رایانه بدون آن باز می‌شود
+
+Blocca dopo
+قفل پس از
+
+Senza usare il computer
+بی‌استفاده ماندن رایانه
+
+Compare qui quando justOS ne trova uno.
+وقتی justOS یکی پیدا کند اینجا می‌آید.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+چند ثانیه: صفحه‌کلید، ماوس و دستگاه‌های نزدیک دیگر
+
+Cerca dispositivi
+جستجوی دستگاه‌ها
+
+non associato
+جفت‌نشده
+
+Nessuna app ha ancora chiesto qualcosa.
+هنوز هیچ برنامه‌ای چیزی نخواسته است.
+
+Quando un'app lo chiederà, la troverai qui.
+وقتی برنامه‌ای بخواهد، اینجا می‌بینیدش.
+
+Tutti i permessi
+همهٔ مجوزها
+
+Nessuna app l'ha chiesto
+هیچ برنامه‌ای نخواسته است
+
+{} app, non ancora chiesto
+{} برنامه، هنوز نپرسیده
+
+Scuro
+تیره
+
+Chiaro
+روشن
+
+Automatico
+خودکار
+
+Sempre visibile
+همیشه نمایان
+
+Si nasconde
+پنهان‌شونده
+
+Spenta
+خاموش
+
+Prova
+آزمایش
+
+Chiedi di nuovo
+دوباره بپرس
+
+Indietro
+بازگشت
+
+Apri il Negozio
+باز کردن فروشگاه
+
+Scambia
+جابه‌جا کردن
+
+Disconnetti
+قطع اتصال
+
+Connetti
+اتصال
+
+Risultati per “{}”
+نتایج «{}»
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+برنامه‌هایی که می‌توانند درخواست {} کنند. خاموش: رد می‌شود، بدون پرسش دوباره.
+
+Imposta
+تنظیم
+
+Nuova password
+گذرواژهٔ جدید
+
+Togli
+حذف
+
+Usa
+استفاده
+
+Password della rete
+گذرواژهٔ شبکه
+
+Principale
+اصلی
+
+Non si può cambiare ora
+اکنون قابل تغییر نیست
+
+Password tolta
+گذرواژه حذف شد
+
+Password impostata
+گذرواژه تنظیم شد
+
+Nome salvato
+نام ذخیره شد
+
+Al prossimo avvio
+در راه‌اندازی بعدی
+
+Monitor principale cambiato
+نمایشگر اصلی تغییر کرد
+
+Monitor scambiati
+نمایشگرها جابه‌جا شدند
+
+Monitor affiancati
+نمایشگرها کنار هم
+
+Monitor duplicati
+نمایشگرها بازتابی
+
+Risoluzione non disponibile
+وضوح در دسترس نیست
+
+Dimensione non disponibile
+اندازه در دسترس نیست
+
+Di nuovo dal router
+دوباره از روتر
+
+Fuso orario cambiato
+منطقهٔ زمانی تغییر کرد
+
+Tastiera cambiata
+صفحه‌کلید تغییر کرد
+
+Bluetooth spento
+بلوتوث خاموش
+
+Bluetooth acceso
+بلوتوث روشن
+
+Nessun dispositivo trovato
+دستگاهی پیدا نشد
+
+Trovato un dispositivo
+دستگاهی پیدا شد
+
+Associato e collegato
+جفت و متصل شد
+
+Collegato
+متصل
+
+Scollegato
+اتصال قطع شد
+
+Dimenticato: per usarlo di nuovo va associato
+فراموش شد: برای استفاده دوباره جفتش کنید
+
+Sezione precedente
+بخش قبلی
+
+Sezione successiva
+بخش بعدی
+
+Risoluzione dello schermo
+وضوح صفحه
+
+Blocco automatico
+قفل خودکار
+
+Processi e uso del processore
+پردازش‌ها و مصرف پردازنده
+
+App e aggiornamenti
+برنامه‌ها و به‌روزرسانی‌ها
+
+File eliminati
+فایل‌های حذف‌شده
+
+Calcolo
+محاسبه
+
+Invio per copiarlo
+برای کپی Enter را بزنید
+
+App di justOS
+برنامه‌های justOS
+
+Inizio
+خانه
+
+Contenuto
+محتوا
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+میکروفون مجاز نیست: آن را در تنظیمات › حریم خصوصی تغییر دهید
+
+Nessun microfono collegato: si registra silenzio
+میکروفونی متصل نیست: سکوت ضبط می‌شود
+
+Non si sente: {}
+پخش ممکن نیست: {}
+
+Impossibile leggere la registrazione
+خواندن ضبط‌شده ممکن نیست
+
+Registrazioni
+ضبط‌ها
+
+Nessuna registrazione
+ضبطی نیست
+
+Premi il tasto rosso per cominciare.
+برای شروع دکمهٔ قرمز را بزنید.
+
+Usare il microfono?
+از میکروفون استفاده شود؟
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+«ضبط صدا» فقط تا وقتی دکمه را می‌فشارید از میکروفون ضبط می‌کند.
+
+Interrompi
+توقف
+
+Registra
+ضبط
+
+Senza il microfono non si registra
+بدون میکروفون نمی‌توان ضبط کرد
+
+Programmati
+زمان‌بندی‌شده
+
+Contrassegnati
+نشان‌دار
+
+Completati
+انجام‌شده
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+برنامه‌های justOS را امتحان کنید\nدر تنظیمات کاغذدیواری انتخاب کنید\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+برنامه‌های justOS را امتحان کنید\nدر تنظیمات کاغذدیواری انتخاب کنید\n[x] justOS را راه بیندازید\n
+
+Le mie liste
+فهرست‌های من
+
+Nome della lista
+نام فهرست
+
+Nuova lista
+فهرست جدید
+
+Niente da fare
+کاری نیست
+
+1 da fare
+۱ کار
+
+{} da fare
+{} کار
+
+Nuovo promemoria (Invio per aggiungerlo)
+یادآور جدید (برای افزودن Enter)
+
+Nessuno completato
+هیچ‌کدام انجام نشده
+
+Quello che spunti finisce qui.
+آنچه تیک بزنید به اینجا می‌آید.
+
+Niente per oggi
+برای امروز چیزی نیست
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+یادآورهای موعد امروز (یا قبل‌تر) اینجا هستند.
+
+Niente in programma
+چیزی زمان‌بندی نشده
+
+Dai un giorno a un promemoria: compare qui.
+برای یادآوری روزی تعیین کنید: اینجا دیده می‌شود.
+
+Nessun contrassegno
+مورد نشان‌داری نیست
+
+Contrassegna un promemoria con F.
+یادآور را با F نشان‌دار کنید.
+
+Niente da fare. Ottimo!
+کاری نمانده. عالی!
+
+Scrivi sopra per aggiungere un promemoria.
+برای افزودن یادآور، بالا بنویسید.
+
+Nuovo promemoria
+یادآور جدید
+
+Contrassegna
+نشان‌دار کردن
+
+Scadenza
+موعد
+
+Tra una settimana
+یک هفتهٔ دیگر
+
+Scopri
+کشف کنید
+
+Installate
+نصب‌شده‌ها
+
+Tutte
+همه
+
+Risultati
+نتایج
+
+In evidenza
+برگزیده
+
+Tutte le app
+همهٔ برنامه‌ها
+
+Nessuna app installata dal Negozio
+برنامه‌ای از فروشگاه نصب نشده
+
+Nessuna app
+برنامه‌ای نیست
+
+Cerca «{}» su GitHub
+جستجوی «{}» در GitHub
+
+Aggiorno il catalogo…
+در حال به‌روزرسانی فهرست…
+
+Ottieni
+دریافت
+
+La trovi tra le applicazioni.
+آن را میان برنامه‌ها می‌یابید.
+
+Si usa nel Terminale.
+در پایانه استفاده می‌شود.
+
+Installazione non riuscita: {}
+نصب ناموفق: {}
+
+Serve una connessione a internet.
+اتصال اینترنت لازم است.
+
+Controlla ora
+اکنون بررسی کن
+
+Aggiorna tutte
+به‌روزرسانی همه
+
+Aggiorna le app automaticamente
+به‌روزرسانی خودکار برنامه‌ها
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+هر شش ساعت؛ برنامهٔ باز هنگام بستن به‌روز می‌شود
+
+Le tue app sono aggiornate
+برنامه‌هایتان به‌روزند
+
+Chiede anche: {}
+همچنین درخواست می‌کند: {}
+
+Si installa quando chiudi l'app
+هنگام بستن برنامه نصب می‌شود
+
+Scaricato
+دانلود شد
+
+Aggiornata
+به‌روز شد
+
+Puoi installarla di nuovo quando vuoi.
+هر وقت بخواهید می‌توانید دوباره نصبش کنید.
+
+Non si è potuta rimuovere: {}
+حذف ممکن نشد: {}
+
+Cerco su GitHub…
+در حال جستجو در GitHub…
+
+GitHub non risponde
+GitHub پاسخ نمی‌دهد
+
+«{}» su GitHub
+«{}» در GitHub
+
+Nessun progetto trovato
+پروژه‌ای پیدا نشد
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+در این انتشار نسخه‌ای برای justOS (Linux ایستا، Windows x64 یا Android) نیست.
+
+app per justOS
+برنامهٔ justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+برنامه‌های GitHub را justOS تأیید نکرده است: فقط پروژه‌های مورداعتماد را نصب کنید.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+پیوند یک پروژه را بچسبانید: justOS نسخهٔ درست را پیدا می‌کند و می‌پرسد نصب شود یا نه.
+
+Incolla un link con Ctrl+V
+پیوند را با Ctrl+V بچسبانید
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+فایل‌های انتشار باید شامل برنامه‌های Linux (ایستا)، برنامه‌های Windows x64 یا برنامه‌های Android باشند.
+
+Questo non sembra un link di GitHub
+این شبیه پیوند GitHub نیست
+
+Un link è fatto così: github.com/autore/progetto
+پیوند این شکلی است: github.com/author/project
+
+Cerco una versione di {} per justOS…
+در جستجوی نسخه‌ای از {} برای justOS…
+
+{} non ha ancora pubblicato release.
+{} هنوز هیچ انتشاری ندارد.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+هیچ انتشاری از {} (تازه‌ترین: {}) برنامه‌ای برای Linux ایستا، Windows x64 یا Android ندارد.
+
+Nessuna versione per justOS
+نسخه‌ای برای justOS نیست
+
+Nessuna descrizione
+بدون توضیح
+
+{} · app per justOS
+{} · برنامهٔ justOS
+
+È installata.
+نصب شده است.
+
+La sto installando…
+در حال نصب آن…
+
+Altri file di questa versione
+فایل‌های دیگر این نسخه
+
+Rimuovi
+حذف
+
+{} · {} di {}
+{} · {} از {}
+
+Ultima
+تازه‌ترین
+
+Provenienza
+خاستگاه
+
+Fonte
+منبع
+
+Licenza
+پروانه
+
+Novità
+تازه‌ها
+
+Descrizione
+توضیحات
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nمجوزها: ممکن است درخواست {} کند. بار اول شما تصمیم می‌گیرید و می‌توانید در تنظیمات، بخش حریم خصوصی برنامه‌ها، تغییرش دهید.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nنسخهٔ {} موجود است (شما {} دارید).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nدر پایانه با فرمان «{}» استفاده می‌شود.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nبرنامهٔ Windows است: justOS آن را با winrun اجرا می‌کند که بخشی از توابع Windows را می‌شناسد.
+
+Controlla gli aggiornamenti
+بررسی به‌روزرسانی
+
+Categorie
+دسته‌ها
+
+Cerca app
+جستجوی برنامه
+
+il catalogo non è disponibile ({})
+فهرست در دسترس نیست ({})
+
+il catalogo è danneggiato
+فهرست آسیب دیده است
+
+il catalogo è vuoto
+فهرست خالی است
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub می‌خواهد پیش از جستجوی دوباره کمی صبر کنید
+
+GitHub ha mandato una risposta illeggibile
+GitHub پاسخی ناخوانا فرستاد
+
+la firma dell'indice è illeggibile
+امضای نمایه ناخواناست
+
+la firma dell'indice non è valida
+امضای نمایه معتبر نیست
+
+l'indice è illeggibile
+نمایه ناخواناست
+
+l'indice ({}) è più vecchio di uno già visto ({})
+نمایه ({}) قدیمی‌تر از نمایه‌ای است که قبلاً دیده شده ({})
+
+il file scaricato non corrisponde all'indice
+فایل دانلودشده با نمایه همخوان نیست
+
+l'aggiornamento non è scaricato
+به‌روزرسانی دانلود نشده است
+
+sto già controllando
+از قبل در حال بررسی
+
+È disponibile una nuova versione di {}.
+نسخهٔ جدیدی از {} موجود است.
+
+{} app hanno una nuova versione.
+{} برنامه نسخهٔ جدید دارند.
+
+Aggiornamenti disponibili
+به‌روزرسانی موجود است
+
+{} Apri il Negozio.
+{} فروشگاه را باز کنید.
+
+nessun aggiornamento per questa app
+برای این برنامه به‌روزرسانی‌ای نیست
+
+{} è aggiornata
+{} به‌روز شد
+
+Ora c'è la versione {}.
+اکنون نسخهٔ {} نصب است.
+
+Aggiornamento non riuscito
+به‌روزرسانی ناموفق بود
+
+solo il sistema può farlo
+فقط سیستم می‌تواند این کار را بکند
+
+scaricato, aspetta il tuo consenso
+دانلود شد، منتظر رضایت شماست
+
+scaricato, si installa alla chiusura
+دانلود شد، هنگام بستن نصب می‌شود
+
+non riuscito: {}
+ناموفق: {}
+
+Altro
+سایر
+
+Copiato
+کپی شد
+
+Schermo copiato
+تصویر صفحه کپی شد
+
+Cerca un comando
+جستجوی فرمان
+
+Nessun comando trovato
+فرمانی پیدا نشد
+
+Pulisci
+پاک کردن
+
+Copia tutto
+کپی همه
+
+Pulisci lo schermo
+پاک کردن صفحه
+
+Interrompi il comando
+قطع فرمان
+
+Non si può aprire: {}
+باز کردن ممکن نیست: {}
+
+File troppo grande (limite: 4 MiB)
+فایل بیش از حد بزرگ است (حد: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+فایل متنی نیست (UTF-8 نامعتبر یا بایت NUL)
+
+Niente da sostituire
+چیزی برای جایگزینی نیست
+
+Testo più grande
+متن بزرگ‌تر
+
+Testo più piccolo
+متن کوچک‌تر
+
+Carattere monospaziato
+قلم هم‌عرض
+
+Numeri di riga
+شمارهٔ خطوط
+
+Recenti
+اخیر
+
+I file che apri o salvi compaiono qui.
+فایل‌هایی که باز یا ذخیره کنید اینجا می‌آیند.
+
+Apri un file…
+باز کردن فایل…
+
+Non ancora salvato
+هنوز ذخیره نشده
+
+Vai alla riga (1–{})
+رفتن به خط (1–{})
+
+Trova
+یافتن
+
+Sostituisci con
+جایگزینی با
+
+Sostituisci
+جایگزینی
+
+Modificato
+ویرایش‌شده
+
+Salvato
+ذخیره‌شده
+
+Trova successivo
+یافتن بعدی
+
+Vai alla riga…
+رفتن به خط…
+
+Ingrandisci il testo
+بزرگ‌نمایی
+
+Riduci il testo
+کوچک‌نمایی
+
+Dimensione normale
+اندازهٔ واقعی
+
+Il file non c'è più
+فایل دیگر وجود ندارد
+
+Il testo è stato salvato in Documenti come «{}».
+متن در «اسناد» با نام «{}» ذخیره شد.
+
+ · {} di {}
+ · {} از {}
+
+Adatta
+برازش
+
+Il file è rovinato o in un formato che justOS non legge.
+فایل آسیب دیده یا در قالبی است که justOS نمی‌خواند.
+
+Dimensioni
+ابعاد
+
+Sullo schermo
+روی صفحه
+
+girata di {}°
+{}° چرخیده
+
+Peso
+حجم فایل
+
+Adatta alla finestra
+برازش با پنجره
+
+Dimensioni reali
+اندازهٔ واقعی
+
+Ingrandisci
+بزرگ‌نمایی
+
+Riduci
+کوچک‌نمایی
+
+Ruota a destra
+چرخش به راست
+
+Ruota a sinistra
+چرخش به چپ
+
+Immagine precedente
+تصویر قبلی
+
+Immagine successiva
+تصویر بعدی
+
+Tasto Just, o Just+Spazio per cercare e aprire
+کلید Just، یا Just+Space برای جستجو و باز کردن
+
+Barra delle applicazioni
+نوار وظیفه
+
+Il dock in basso: le app aperte e quelle che tieni
+داک پایین: برنامه‌های باز و آن‌هایی که نگه می‌دارید
+
+Esplora file (Win+E)
+کاوشگر فایل (Win+E)
+
+File, con Just+E
+فایل‌ها، با Just+E
+
+Pannello di controllo
+پنل کنترل
+
+Impostazioni, con Just+,
+تنظیمات، با Just+,
+
+Gestione attività, con gli stessi tasti
+مدیر وظایف، با همان کلیدها
+
+Uguali: la finestra dopo, chiudi la finestra
+همان‌ها: پنجرهٔ بعدی، بستن پنجره
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D دسکتاپ را نشان می‌دهد، Just+L قفل می‌کند
+
+Visualizzazione attività (Win+Tab)
+نمای وظایف (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: پنجره‌ها و دسکتاپ‌ها
+
+Strumento di cattura (Win+Maiusc+S)
+ابزار برش (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S؛ PrtSc برای کل صفحه
+
+Si aprono con un doppio clic (Wine è già dentro)
+با دوبار کلیک باز می‌شوند (Wine از پیش موجود است)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS، FAT32 و exFAT خوانده و نوشته می‌شوند
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+تنظیمات › دسترس‌پذیری: ذره‌بین، کنتراست، صفحه‌کلید لمسی
+
+Arrivi da Windows?
+از Windows می‌آیید؟
+
+Ecco dove trovi quello che usavi.
+اینجا می‌بینید آنچه استفاده می‌کردید کجاست.
+
+Ho capito
+فهمیدم
+
+non parte: {}
+اجرا نمی‌شود: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot با {} پایان یافت، پیشوند کامل: {}
+
+meno di un minuto
+کمتر از یک دقیقه
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+استفاده از دوربین
+
+Microfono
+میکروفون
+
+usare il microfono
+استفاده از میکروفون
+
+Posizione
+موقعیت مکانی
+
+conoscere la tua posizione
+دانستن موقعیت شما
+
+usare la rete
+استفاده از شبکه
+
+usare il Bluetooth
+استفاده از بلوتوث
+
+Cartella {}
+پوشهٔ {}
+
+accedere al disco {}:
+دسترسی به دیسک {}:
+
+accedere alla cartella {}
+دسترسی به پوشهٔ {}
+
+Consentire a {} di {}?
+به {} اجازهٔ {} داده شود؟
+
+Potrà scattare foto e registrare video.
+می‌تواند عکس بگیرد و ویدیو ضبط کند.
+
+Potrà registrare l'audio.
+می‌تواند صدا ضبط کند.
+
+Potrà sapere dove si trova il computer.
+می‌تواند بداند رایانه کجاست.
+
+Potrà collegarsi a Internet.
+می‌تواند به اینترنت وصل شود.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+می‌تواند دستگاه‌های بلوتوث را جستجو، جفت و متصل کند.
+
+Potrà mostrarti avvisi sulla scrivania.
+می‌تواند روی دسکتاپ به شما هشدار نشان دهد.
+
+Potrà leggere e cambiare i file che ci sono.
+می‌تواند فایل‌های آنجا را بخواند و تغییر دهد.
+
+Ho capito, cancella questo disco
+متوجه‌ام، این دیسک را پاک کن
+
+la chiavetta
+حافظهٔ USB
+
+dal CD
+از CD
+
+il CD
+CD
+
+dalla scheda di memoria
+از کارت حافظه
+
+la scheda
+کارت
+
+da un disco esterno
+از دیسک خارجی
+
+il disco esterno
+دیسک خارجی
+
+dal disco esterno
+از دیسک خارجی
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox از پیش نصب است: مانند هر برنامه، فایل یا تنظیم، با Ctrl+Space پیدایش کنید.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space برنامه‌ها، فایل‌ها و تنظیمات را جستجو می‌کند و حساب هم می‌کند.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+برنامه‌های Windows و Linux با دوبار کلیک باز می‌شوند: Wine از پیش نصب است.
+
+I programmi per Linux si aprono con un doppio clic.
+برنامه‌های Linux با دوبار کلیک باز می‌شوند.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+به‌روزرسانی‌های justOS در جایگاه دوم سیستم نصب می‌شوند: اگر نسخهٔ جدید بالا نیاید، رایانه خودبه‌خود به قبلی برمی‌گردد.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+فروشگاه بازی‌هایی مانند 2048 و سودوکو و ابزارهایی مانند BusyBox و Lua دارد.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+پوستهٔ روشن یا تیره را در تنظیمات انتخاب کنید.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 همهٔ پنجره‌ها و دسکتاپ‌های مجازی را نشان می‌دهد.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L صفحه را قفل می‌کند؛ PrtSc تصویر صفحه را در «تصویرها» ذخیره می‌کند.
+
+Manca meno di un minuto
+کمتر از یک دقیقه مانده
+
+Manca circa un minuto
+حدود یک دقیقه مانده
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+دیسک «{}» تغییر کرده: بررسی و دوباره انتخابش کنید.
+
+Il disco «{}» non c'è più.
+دیسک «{}» دیگر نیست.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+دیسک «{}» تغییر کرده یا دیگر نیست: بررسی و دوباره انتخاب کنید.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS اکنون از {} اجرا می‌شود. آن را روی دیسکی از این رایانه نصب کنید: سریع‌تر از آنجا بالا می‌آید و دیگر به {} نیازی نیست.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+چند دقیقه طول می‌کشد، سپس {} را بردارید و راه‌اندازی مجدد کنید.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+دیسکی دست‌کم {} لازم است. پیش از پاک کردنش می‌پرسم.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+اگر فقط امتحان کردن را انتخاب کنید، به هیچ دیسکی دست زده نمی‌شود.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+از CD، سیستم CD بدون Firefox و Wine نصب می‌شود.
+
+Scegli il disco
+دیسک را انتخاب کنید
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+روی دیسک‌های دارای فضای آزاد می‌توانید آن را کنار محتویات موجود نصب کنید.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+همهٔ محتویات دیسک انتخابی پاک می‌شود.
+
+Non trovo dischi su cui installare justOS
+دیسکی برای نصب justOS پیدا نمی‌شود
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+دیسکی که justOS از آن اجرا می‌شود ({}) اینجا نشان داده نمی‌شود. دیسک دیگری وصل کنید: خودبه‌خود می‌آید.
+
+{} dischi: scorri per vederli tutti
+{} دیسک: برای دیدن همه بچرخانید
+
+Come installare justOS?
+justOS چگونه نصب شود؟
+
+Sul disco «{}» · {} · {}
+روی دیسک «{}» · {} · {}
+
+Accanto a quello che c'è
+کنار محتویات موجود
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+چیزی پاک نمی‌شود: justOS در {} فضای آزاد دیسک قرار می‌گیرد. هنگام روشن کردن، سیستم را انتخاب می‌کنید.
+
+Su tutto il disco
+روی کل دیسک
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+دیسک {}: همه چیز پاک می‌شود و فقط justOS می‌ماند.
+
+Consigliato
+پیشنهادشده
+
+Cancellare questo disco?
+این دیسک پاک شود؟
+
+Questo disco {}.
+این دیسک {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS در {} فضای آزاد دیسک و در پارتیشن خودش قرار می‌گیرد: به محتویات موجود دست زده نمی‌شود. در راه‌اندازی مجدد justOS باز می‌شود؛ پس از آن رایانه مثل همیشه بالا می‌آید و justOS را از منوی راه‌اندازی انتخاب می‌کنید (بلافاصله پس از روشن کردن F12، F11 یا Esc).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+اگر ادامه دهید، همه چیز روی این دیسک برای همیشه پاک می‌شود: فایل‌ها، عکس‌ها، برنامه‌ها و سیستم‌عامل‌های دیگر. قابل بازیابی نیست.
+
+su «{}» · {}
+روی «{}» · {}
+
+Passo {} di {}
+گام {} از {}
+
+Lo sapevi?
+می‌دانستید؟
+
+Non spegnere il computer e non togliere {}.
+رایانه را خاموش نکنید و {} را برندارید.
+
+justOS è installato
+justOS نصب شد
+
+il disco
+دیسک
+
+Togli {} e riavvia: si aprirà justOS.
+{} را بردارید و راه‌اندازی مجدد کنید: justOS باز می‌شود.
+
+Togli {} e riavvia: il computer partirà da {}.
+{} را بردارید و راه‌اندازی مجدد کنید: رایانه از {} بالا می‌آید.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+پس از آن رایانه مثل همیشه بالا می‌آید: برای اجرای justOS آن را از منوی راه‌اندازی انتخاب کنید که معمولاً بلافاصله پس از روشن کردن با F12، F11 یا Esc باز می‌شود.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+اگر {} دوباره بالا آمد یا justOS پیدا نشد، {} را از منوی راه‌اندازی رایانه انتخاب کنید: معمولاً بلافاصله پس از روشن کردن با F12، F11 یا Esc باز می‌شود.
+
+L'installazione non è riuscita
+نصب ناموفق بود
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+به محتویات دیسک دست زده نشد. می‌توانید دوباره تلاش کنید.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+دیسک {} تا حدی نوشته شد: محتوای قبلی از بین رفته و در این وضع بالا نمی‌آید. می‌توانید دوباره تلاش کنید.
+
+Sul disco non è stato scritto niente: è com'era prima.
+چیزی روی دیسک نوشته نشد: مثل قبل است.
+
+Cancella e installa
+پاک کردن و نصب
+
+Avanti
+بعدی
+
+Prova senza installare
+امتحان بدون نصب
+
+Continua a provare
+ادامهٔ امتحان
+
+Preparo il disco
+در حال آماده‌سازی دیسک
+
+Copio il sistema
+در حال کپی سیستم
+
+Copio le applicazioni
+در حال کپی برنامه‌ها
+
+Verifico la copia
+در حال تأیید کپی
+
+Ultimi ritocchi
+ریزه‌کاری‌های پایانی
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: خواندن سکتور {} ممکن نیست (خطای {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: نوشتن سکتور {} ممکن نیست (خطای {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: دیسک نوشتن را تأیید نمی‌کند (خطای {})
+
+è vuoto
+خالی است
+
+contiene dati che justOS non riconosce
+داده‌هایی دارد که justOS نمی‌شناسد
+
+Windows (cifrato con BitLocker)
+Windows (رمزشده با BitLocker)
+
+dati di justOS («{}»)
+داده‌های justOS («{}»)
+
+dati che justOS non riconosce
+داده‌هایی که justOS نمی‌شناسد
+
+contiene solo una partizione di avvio
+فقط یک پارتیشن راه‌اندازی دارد
+
+protetto da scrittura
+محافظت‌شده در برابر نوشتن
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+سکتورهای {} بایتی: justOS فعلاً فقط روی دیسک‌های با سکتور 512 بایتی نصب می‌شود
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS از 2.2 TB نخستِ {} فضای دیسک استفاده می‌کند
+
+Disco senza nome
+دیسک بی‌نام
+
+l'immagine del sistema non ha un'intestazione valida
+تصویر سیستم سرآیند معتبری ندارد
+
+l'immagine del sistema è danneggiata
+تصویر سیستم آسیب دیده است
+
+manca {}, che serve all'avvio sicuro
+{} موجود نیست که Secure Boot به آن نیاز دارد
+
+i caricatori del disco di avvio non sono validi
+بارکننده‌های دیسک راه‌اندازی معتبر نیستند
+
+il disco di avvio non ha il caricatore BIOS di justOS
+دیسک راه‌اندازی، بارکنندهٔ BIOS مربوط به justOS را ندارد
+
+la partizione di avvio finisce prima
+پارتیشن راه‌اندازی زودتر تمام می‌شود
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} موجود نیست: این نسخهٔ justOS نمی‌تواند خودش را نصب کند
+
+{}: i caricatori non sono validi
+{}: بارکننده‌ها معتبر نیستند
+
+il caricatore UEFI non è valido
+بارکنندهٔ UEFI معتبر نیست
+
+un'installazione è già in corso
+نصبی از قبل در حال اجراست
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} دیسکی برای نصب justOS نیست (دیسک سیستمِ در حال اجرا هرگز نیست)
+
+{} non si può usare: {}
+{} قابل استفاده نیست: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: دیسک خیلی کوچک است: دست‌کم {} لازم است
+
+la partizione di avvio non ha posto
+پارتیشن راه‌اندازی جا ندارد
+
+non riesco a staccare il volume {}: dal disco: {}
+جدا کردن درایو {}: از دیسک ممکن نیست: {}
+
+inizio del disco
+ابتدای دیسک
+
+il disco è troppo piccolo
+دیسک خیلی کوچک است
+
+partizione di avvio
+پارتیشن راه‌اندازی
+
+controllo della partizione di avvio
+بررسی پارتیشن راه‌اندازی
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+بارکنندهٔ BIOS بازخوانده‌شده همخوان نیست: دیسک مشکل دارد
+
+volume di sistema
+درایو سیستم
+
+il volume scritto non si rilegge
+درایو نوشته‌شده قابل بازخوانی نیست
+
+{}: riletto non è una cartella
+{}: پس از بازخوانی، پوشه نیست
+
+{}: il collegamento riletto non corrisponde
+{}: پیوند بازخوانده‌شده همخوان نیست
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: فایل بازخوانده‌شده از دیسک همخوان نیست: دیسک مشکل دارد
+
+controllo del volume
+بررسی درایو
+
+il controllo del volume scritto ha trovato {} problemi
+بررسی درایو نوشته‌شده {} مشکل پیدا کرد
+
+non riesco ad avviare l'installazione
+آغاز نصب ممکن نیست
+
+il disco di avvio non ha la partizione EFI
+دیسک راه‌اندازی پارتیشن EFI ندارد
+
+la partizione EFI esce dal disco
+پارتیشن EFI از دیسک بیرون می‌زند
+
+nella partizione EFI manca {}
+{} در پارتیشن EFI نیست
+
+{} non è valido
+{} معتبر نیست
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+جدول پارتیشن دیسک (GPT) سالم نیست: به آن دست نمی‌زنم
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+نسخهٔ پشتیبان GPT همخوان نیست: ابتدا با Windows (یا برنامهٔ پارتیشن‌بندی) درستش کنید
+
+la GPT riletta non corrisponde: il disco ha problemi
+GPT بازخوانده‌شده همخوان نیست: دیسک مشکل دارد
+
+il disco è protetto da scrittura
+دیسک در برابر نوشتن محافظت شده است
+
+il disco ha settori da {} byte
+دیسک سکتورهای {} بایتی دارد
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+دیسک پارتیشن EFI ندارد: محتویاتش در حالت UEFI بالا نمی‌آید
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+روی دیسک فضای آزاد نیست: با کوچک کردن یک پارتیشن جا باز کنید (در Windows: مدیریت دیسک، «Shrink Volume»)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+فضای آزاد دیسک {} است و دست‌کم {} لازم است: با کوچک کردن یک پارتیشن جا باز کنید (در Windows: مدیریت دیسک، «Shrink Volume»)
+
+{} non è un disco su cui installare justOS
+{} دیسکی برای نصب justOS نیست
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+کد تأیید {}، {} نیست: دیسک تغییر کرده یا کد اشتباه است
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS در حالت BIOS بالا آمده: راه‌اندازی مجدد کنید و ورودی UEFI حافظهٔ USB را انتخاب کنید
+
+la partizione EFI è sparita
+پارتیشن EFI ناپدید شده است
+
+la partizione EFI supera il limite LBA a 32 bit
+پارتیشن EFI از حد 32 بیتی LBA فراتر است
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: پارتیشن EFI {} فضای آزاد دارد، حدود {} لازم است
+
+la GPT del disco non ha più posti per una partizione
+GPT دیسک دیگر جایی برای پارتیشن ندارد
+
+lo spazio libero esce dal disco
+فضای آزاد از دیسک بیرون می‌زند
+
+controllo della partizione EFI
+بررسی پارتیشن EFI
+
+{} non si ritrova nella partizione EFI
+{} دوباره در پارتیشن EFI پیدا نمی‌شود
+
+{}: la dimensione riletta non corrisponde
+{}: اندازهٔ بازخوانده‌شده همخوان نیست
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+بارکنندهٔ UEFI بازخوانده‌شده همخوان نیست: دیسک مشکل دارد
+
+{} riletto non corrisponde: il disco ha problemi
+{} بازخوانده‌شده همخوان نیست: دیسک مشکل دارد
+
+i caricatori BIOS riletti non corrispondono
+بارکننده‌های BIOS بازخوانده‌شده همخوان نیستند
+
+BOOT.CTL riletto non corrisponde
+BOOT.CTL بازخوانده‌شده همخوان نیست
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+یک جایگاه سیستمِ بازخوانده‌شده همخوان نیست: دیسک مشکل دارد
+
+tabella delle partizioni
+جدول پارتیشن
+
+l'MBR riletto non corrisponde: il disco ha problemi
+MBR بازخوانده‌شده همخوان نیست: دیسک مشکل دارد
+
+voce di avvio
+ورودی راه‌اندازی
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS نصب شد، اما میان‌افزار ورودی راه‌اندازی را نپذیرفت ({}): از منوی راه‌اندازی رایانه با انتخاب فایل {} اجرایش کنید
+
+il disco «{}» è stato scollegato durante l'installazione
+دیسک «{}» هنگام نصب جدا شد
+
+{}: non è un nome 8.3
+{}: نام 8.3 نیست
+
+la partizione di avvio è piena
+پارتیشن راه‌اندازی پر است
+
+una partizione di avvio di {} MiB non può essere FAT16
+پارتیشن راه‌اندازی {} MiB نمی‌تواند FAT16 باشد
+
+troppi file nella partizione di avvio
+فایل‌های پارتیشن راه‌اندازی بیش از حدند
+
+la partizione di avvio non è FAT
+پارتیشن راه‌اندازی FAT نیست
+
+la partizione di avvio non è FAT16
+پارتیشن راه‌اندازی FAT16 نیست
+
+la FAT della partizione di avvio gira in tondo
+FAT پارتیشن راه‌اندازی حلقه دارد
+
+la FAT della partizione di avvio è danneggiata
+FAT پارتیشن راه‌اندازی آسیب دیده است
+
+un file della partizione di avvio ha meno dati della sua dimensione
+فایلی در پارتیشن راه‌اندازی داده‌ای کمتر از اندازه‌اش دارد
+
+{} non c'è nella partizione di avvio
+{} در پارتیشن راه‌اندازی نیست
+
+{} è una cartella
+{} یک پوشه است
+
+{}: non è un nome breve FAT
+{}: نام کوتاه FAT نیست
+
+la partizione EFI non è FAT32
+پارتیشن EFI از نوع FAT32 نیست
+
+la partizione EFI ha settori da {} byte
+پارتیشن EFI سکتورهای {} بایتی دارد
+
+la partizione EFI ha un settore di avvio non valido
+پارتیشن EFI سکتور راه‌اندازی نامعتبر دارد
+
+la partizione EFI ha una catena di cluster che gira in tondo
+پارتیشن EFI زنجیرهٔ خوشهٔ حلقه‌دار دارد
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+پارتیشن EFI فضای آزاد پیوستهٔ کافی ندارد
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} از قبل در پارتیشن EFI هست، اما پوشه نیست
+
+{} c'è già nella partizione EFI
+{} از قبل در پارتیشن EFI هست
+
+la partizione EFI ha cartelle troppo annidate
+پارتیشن EFI پوشه‌های تودرتوی بیش از حد دارد
+
+{}: errore del disco ({})
+{}: خطای دیسک ({})
+
+non c'è il volume di sistema
+درایو سیستم وجود ندارد
+
+il disco di sistema non c'è
+دیسک سیستم موجود نیست
+
+il disco di sistema non ha settori da 512 byte
+دیسک سیستم سکتور 512 بایتی ندارد
+
+il disco di sistema non ha gli slot di justOS
+دیسک سیستم جایگاه‌های justOS را ندارد
+
+BOOT.CTL è danneggiato
+BOOT.CTL آسیب دیده است
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL با دیسک همخوان نیست
+
+questo sistema non è partito da uno slot
+این سیستم از یک جایگاه بالا نیامده است
+
+lo slot in uso non ha un'intestazione valida
+جایگاه در حال استفاده سرآیند معتبری ندارد
+
+lo slot in uso è più grande del suo spazio
+جایگاه در حال استفاده از فضای خودش بزرگ‌تر است
+
+lo slot in uso è danneggiato sul disco
+جایگاه در حال استفاده روی دیسک آسیب دیده است
+
+sto già cambiando gli slot di sistema
+از قبل در حال تغییر جایگاه‌های سیستم
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+این سیستم از جایگاه بالا نیامده (CD یا دیسک بدون جایگاه)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+این نسخه هنوز آزمایشی است: چند ثانیهٔ دیگر دوباره تلاش کنید
+
+non è un'immagine di sistema di justOS
+تصویر سیستم justOS نیست
+
+l'immagine di sistema è troncata
+تصویر سیستم ناقص است
+
+l'immagine di sistema è danneggiata
+تصویر سیستم آسیب دیده است
+
+l'immagine ({}) non entra nello slot ({})
+تصویر ({}) در جایگاه ({}) جا نمی‌شود
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+جایگاه بازخوانده‌شده از دیسک همخوان نیست: دیسک مشکل دارد
+
+l'intestazione dello slot non si rilegge
+سرآیند جایگاه قابل بازخوانی نیست
+
+non c'è nessun cambio in attesa
+تغییری در انتظار نیست
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+این نسخه هنوز آزمایشی است: اگر کار نکند، justOS خودش برمی‌گردد
+
+nell'altro slot non c'è una versione che ha funzionato
+جایگاه دیگر نسخه‌ای که کار کرده باشد ندارد
+
+La nuova versione non è partita: justOS è tornato alla {}.
+نسخهٔ جدید بالا نیامد: justOS به {} برگشت.
+
+Scegli la tastiera
+صفحه‌کلید را انتخاب کنید
+
+Potrai cambiarla dopo nelle Impostazioni.
+بعداً می‌توانید در تنظیمات تغییرش دهید.
+
+justOS cerca da solo la rete.
+justOS خودش شبکه را پیدا می‌کند.
+
+Il tuo account
+حساب شما
+
+Il nome compare sulla scrivania. La password è facoltativa.
+نام روی دسکتاپ نشان داده می‌شود. گذرواژه اختیاری است.
+
+Così il computer si chiama in casa e in rete.
+نام رایانه در خانه و شبکه.
+
+Controlla che l'orologio sia giusto.
+بررسی کنید ساعت درست باشد.
+
+Privacy e aggiornamenti
+حریم خصوصی و به‌روزرسانی
+
+Decidi che cosa può fare da solo.
+تعیین کنید خودش چه کارهایی بکند.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+پوسته، اندازه، نوار و کاغذدیواری: بعداً هم می‌توانید تغییرشان دهید.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+گوشی را جفت کنید: فایل‌ها، اعلان‌ها و تماس‌ها روی رایانه.
+
+Scegli i profili
+انتخاب نمایه‌ها
+
+Anche più d'uno: i programmi si installano da soli.
+بیش از یکی هم می‌شود: برنامه‌ها خودشان نصب می‌شوند.
+
+Aggiornamenti automatici
+به‌روزرسانی خودکار
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+برنامه‌ها خودبه‌خود و بدون پرسیدن هر بار به‌روز می‌شوند.
+
+Un breve suono quando appare la scrivania.
+صدایی کوتاه هنگام ظاهر شدن دسکتاپ.
+
+Widget sulla scrivania
+ابزارک‌های دسکتاپ
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+خوشامدگویی، تقویم و سیستم؛ از منوی دسکتاپ مرتبشان کنید.
+
+Password debole: più lunga è meglio
+گذرواژهٔ ضعیف: بلندتر بهتر است
+
+Password discreta
+گذرواژهٔ متوسط
+
+Password buona
+گذرواژهٔ خوب
+
+Nessuna risposta: il cavo è collegato?
+پاسخی نیست: کابل وصل است؟
+
+Cerco la rete…
+در جستجوی شبکه…
+
+Iniziamo
+شروع کنیم
+
+Inizia
+شروع
+
+Continua senza rete
+ادامه بدون شبکه
+
+Salta
+رد شدن
+
+Prepariamo il computer in pochi passi.
+بیایید رایانه را در چند گام آماده کنیم.
+
+Ci vuole meno di un minuto.
+کمتر از یک دقیقه طول می‌کشد.
+
+Layout italiano
+چیدمان ایتالیایی
+
+Prova a scrivere qui
+اینجا تایپ را امتحان کنید
+
+Scrivi qualcosa
+چیزی بنویسید
+
+Ripeti la password
+تکرار گذرواژه
+
+Senza password: chiunque può aprire il computer.
+بدون گذرواژه: هر کسی می‌تواند رایانه را باز کند.
+
+Le password non coincidono.
+گذرواژه‌ها یکسان نیستند.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+حروف لاتین بدون علامت، رقم و خط تیره. روتر، رایانه‌های دیگر و برنامه‌های Linux آن را می‌بینند.
+
+Anno
+سال
+
+Ore
+ساعت
+
+Minuti
+دقیقه
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+ساعت را بررسی کنید: اگر نادرست است با + و - درستش کنید. منطقهٔ زمانی را در تنظیمات می‌توان تغییر داد.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+برنامه‌های فروشگاه فقط پوشهٔ خودشان را می‌بینند: اگر بیشتر بخواهند اجازه می‌گیرند (تنظیمات، حریم خصوصی).
+
+Tutto pronto, {}!
+همه چیز آماده است، {}!
+
+Dispositivo
+دستگاه
+
+Impostata
+تنظیم‌شده
+
+Nessuna rete
+بدون شبکه
+
+Telefono
+گوشی
+
+Non abbinato
+جفت‌نشده
+
+Profili
+نمایه‌ها
+
+Normali
+عادی
+
+Resta in basso; le finestre si fermano sopra di lei.
+پایین می‌ماند؛ پنجره‌ها بالای آن متوقف می‌شوند.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+زیر پنجره کنار می‌رود: با بردن اشاره‌گر به پایین برمی‌گردد.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+گوشی رایانه را در شبکهٔ خانگی می‌جوید: کابل را وصل کنید و اینجا برگردید.
+
+Scrivi questo codice su «{}»
+این کد را در «{}» وارد کنید
+
+Così il telefono sa che è proprio questo computer.
+تا گوشی بداند واقعاً همین رایانه است.
+
+File, notifiche e chiamate del telefono arrivano qui.
+فایل‌ها، اعلان‌ها و تماس‌های گوشی به اینجا می‌رسند.
+
+Apri JustOS Link sul telefono
+JustOS Link را روی گوشی باز کنید
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+در فهرست رایانه‌ها روی «{}» بزنید: کدی اینجا ظاهر می‌شود.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+بعداً هم می‌توانید از تنظیمات انجامش دهید.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+نمایه‌ها روی دیسک پیدا نمی‌شوند: فقط سیستم پایه هست.
+
+Sempre incluso
+همیشه همراه
+
+Niente da scaricare: è già tutto sul computer.
+چیزی برای دانلود نیست: همه چیز از قبل روی رایانه است.
+
+1 programma si installerà da solo, in sottofondo.
+۱ برنامه خودش در پس‌زمینه نصب می‌شود.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} برنامه خودشان در پس‌زمینه نصب می‌شوند.
+
+{} Appena c'è la rete.
+{} به محض برقراری شبکه.
+
+Manca il driver, oppure il computer non ne ha una.
+راه‌انداز موجود نیست، یا رایانه چنین سخت‌افزاری ندارد.
+
+Nessuna connessione
+بدون اتصال
+
+Internet funziona
+اینترنت کار می‌کند
+
+Rete locale soltanto
+فقط شبکهٔ محلی
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+کابل شبکه وصل کنید، یا در تنظیمات شبکهٔ Wi-Fi انتخاب کنید.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+بدون شبکه هم می‌توانید ادامه دهید: بعداً وصلش کنید.
+
+Configurazione
+پیکربندی
+
+Benvenuto
+خوش آمدید
+
+Account
+حساب
+
+Profilo
+نمایه
+
+Scrivi il tuo nome.
+نامتان را وارد کنید.
+
+Le due password non sono uguali.
+دو گذرواژه یکسان نیستند.
+
+Dai un nome al computer.
+نامی برای رایانه بگذارید.
+
+Profili pronti
+نمایه‌ها آماده‌اند
+
+Un programma non si è installato
+یک برنامه نصب نشد
+
+{} programmi non si sono installati
+{} برنامه نصب نشدند
+
+Installo {} di {}
+در حال نصب {} از {}
+
+In attesa: {} di {}
+در انتظار: {} از {}
+
+manca il segno =
+علامت = جا افتاده است
+
+order non è un numero
+order عدد نیست
+
+nome di pacchetto non valido: {}
+نام بستهٔ نامعتبر: {}
+
+id {} già usato
+شناسهٔ {} از قبل استفاده شده
+
+serve un solo profilo con required=yes
+دقیقاً یک نمایه با required=yes لازم است
+
+Ricerca della rete…
+در جستجوی شبکه…
+
+Verifica della password…
+در حال بررسی گذرواژه…
+
+nome di rete non valido
+نام شبکهٔ نامعتبر
+
+rete non trovata
+شبکه پیدا نشد
+
+serve la password
+گذرواژه لازم است
+
+tipo di rete non supportato
+نوع شبکه پشتیبانی نمی‌شود
+
+rifiutato dal router (stato {})
+روتر رد کرد (وضعیت {})
+
+la scheda Wi-Fi si è fermata
+کارت Wi-Fi از کار افتاد
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi با کلید رایانه خاموش شد
+
+il router non risponde
+روتر پاسخ نمی‌دهد
+
+disconnesso dal router (motivo {})
+روتر قطع کرد (دلیل {})
+
+il certificato del server non è quello atteso
+گواهی سرور همان گواهی مورد انتظار نیست
+
+il server di autenticazione non risponde come dovrebbe
+سرور احراز هویت درست پاسخ نمی‌دهد
+
+un altro dispositivo audio è già collegato
+دستگاه صوتی دیگری از قبل متصل است
+
+il dispositivo non riceve audio (A2DP)
+دستگاه صدا دریافت نمی‌کند (A2DP)
+
+il dispositivo non apre lo stream audio
+دستگاه جریان صدا را باز نمی‌کند
+
+il dispositivo non elenca i suoi stream (codice {})
+دستگاه جریان‌هایش را فهرست نمی‌کند (کد {})
+
+il dispositivo non apre lo stream (codice {})
+دستگاه جریان را باز نمی‌کند (کد {})
+
+il controller non si collega (codice {})
+کنترلر وصل نمی‌شود (کد {})
+
+il dispositivo non risponde: è acceso e vicino?
+دستگاه پاسخ نمی‌دهد: روشن و نزدیک است؟
+
+collegamento non riuscito (codice {})
+اتصال ناموفق (کد {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+کلید رد شد: دستگاه باید دوباره جفت شود
+
+associazione non riuscita (codice {})
+جفت‌سازی ناموفق (کد {})
+
+il dispositivo si è scollegato
+دستگاه قطع شد
+
+cifratura non riuscita
+رمزنگاری ناموفق بود
+
+il dispositivo non ha il servizio HID
+دستگاه سرویس HID ندارد
+
+manca la mappa dei report HID
+نقشهٔ گزارش HID موجود نیست
+
+mappa dei report illeggibile (codice {})
+نقشهٔ گزارش ناخوانا (کد {})
+
+il dispositivo non manda input
+دستگاه ورودی نمی‌فرستد
+
+il dispositivo non apre il canale
+دستگاه کانال را باز نمی‌کند
+
+il dispositivo rifiuta il canale
+دستگاه کانال را رد می‌کند
+
+il dispositivo non configura il canale
+دستگاه کانال را پیکربندی نمی‌کند
+
+configurazione del canale rifiutata
+پیکربندی کانال رد شد
+
+il controller non accetta la ricerca
+کنترلر جستجو را نمی‌پذیرد
+
+Bluetooth è occupato con un'altra operazione
+بلوتوث مشغول کار دیگری است
+
+Bluetooth è spento
+بلوتوث خاموش است
+
+indirizzo non valido
+نشانی نامعتبر
+
+dispositivo non trovato: cercalo prima
+دستگاه پیدا نشد: اول جستجویش کنید
+
+dispositivo non associato
+دستگاه جفت نشده
+
+il dispositivo non risponde
+دستگاه پاسخ نمی‌دهد
+
+il dispositivo non vuole associarsi
+دستگاه نمی‌خواهد جفت شود
+
+conferma non valida
+تأیید نامعتبر
+
+il dispositivo non regge la sicurezza richiesta
+دستگاه امنیت لازم را پشتیبانی نمی‌کند
+
+il dispositivo ha già troppe associazioni
+دستگاه از قبل جفت‌سازی‌های زیادی دارد
+
+i numeri non coincidono
+عددها یکسان نیستند
+
+la crittografia non funziona su questo sistema
+رمزنگاری روی این سیستم کار نمی‌کند
+
+chiave pubblica non valida
+کلید عمومی نامعتبر
+
+verifica della chiave non riuscita
+تأیید کلید ناموفق بود
+
+il dispositivo non dà una chiave
+دستگاه کلیدی نمی‌دهد
+
+cifratura non riuscita (codice {})
+رمزنگاری ناموفق (کد {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+کلیدی نیست: دستگاه باید دوباره جفت شود
+
+Password
+گذرواژه
+
+Router
+روتر
+
+Monitor
+نمایشگر
+
+Privacy
+حریم خصوصی
+
+Emoji
+اموجی
+
+Bus
+Bus
+
+Audio
+صدا
+
+Thread
+رشته‌ها
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+میانبرهای صفحه‌کلید
+
+Mac
+Mac
+
+richiesta sconosciuta
+درخواست ناشناخته
+
+scarico {}%
+در حال دانلود {}%
+
+{}: solo indirizzi http e https
+{}: فقط نشانی‌های http و https
+
+archivio sconosciuto
+بایگانی ناشناخته
+
+nessuno stream SBC libero sul dispositivo
+جریان SBC آزادی روی دستگاه نیست
+
+configurazione audio rifiutata (codice {})
+پیکربندی صدا رد شد (کد {})
+
+collegamento audio perso
+اتصال صدا قطع شد
+
+Cuffie Bluetooth
+هدفون بلوتوث
+
+autenticazione rifiutata (codice {})
+احراز هویت رد شد (کد {})
+
+tempo scaduto
+مهلت تمام شد
+
+cifratura rifiutata (codice {})
+رمزنگاری رد شد (کد {})
+
+collegamento perso
+اتصال از دست رفت
+
+tastiera e mouse
+صفحه‌کلید و ماوس
+
+cuffie o cassa
+هدفون یا بلندگو
+
+nessun adattatore Bluetooth
+آداپتور بلوتوث نیست
+
+risposta inattesa ({})
+پاسخ غیرمنتظره ({})
+
+codice sbagliato
+کد اشتباه
+
+associazione rifiutata (codice {})
+جفت‌سازی رد شد (کد {})
+
+chiave troppo corta
+کلید خیلی کوتاه است
+
+associazione annullata
+جفت‌سازی لغو شد
+
+cifratura: tempo scaduto
+رمزنگاری: مهلت تمام شد
+
+nessun telefono connesso
+گوشی‌ای متصل نیست
+
+{} inviato
+{} ارسال شد
+
+{} ({} libera)
+{} ({} آزاد)
+
+Batteria {}%{}
+باتری {}%{}
+
+, collegata
+، متصل به برق
+
+Attivo (UEFI Secure Boot)
+روشن (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nدستگاه: {}\n
+
+senza driver
+بدون راه‌انداز
+
+Versione {}
+نسخهٔ {}
+
+Dispositivo: {}
+دستگاه: {}
+
+ · sola lettura
+ · فقط‌خواندنی
+
+{} dispositivi, 1 senza driver
+{} دستگاه، ۱ دستگاه بدون راه‌انداز
+
+{} dispositivi, {} senza driver
+{} دستگاه، {} دستگاه بدون راه‌انداز
+
+Nessun driver: {}
+بدون راه‌انداز: {}
+
+Driver: {}
+راه‌انداز: {}
+
+Controllo…
+در حال بررسی…
+
+Installa {}
+نصب {}
+
+Scarico… {}%
+در حال دانلود… {}%
+
+Installo… {}%
+در حال نصب… {}%
+
+justOS {}, funzionante
+justOS {}، درست کار می‌کند
+
+Associare {}?
+{} جفت شود؟
+
+I calcoli fatti compaiono qui:
+محاسبه‌هایتان اینجا می‌آیند:
+
+Aggiungi (M+)
+افزودن (M+)
+
+Sottrai (M−)
+کم کردن (M−)
+
+Richiama (MR)
+فراخوانی (MR)
+
+Santo Stefano
+روز استفان قدیس
+
+{} alle {}
+{} ساعت {}
+
+altri {}
+{} مورد دیگر
+
+stessa ora
+همان ساعت
+
+tra {} min
+{} دقیقه دیگر
+
+tra {} h
+{} ساعت دیگر
+
+tra {} h {} min
+{} ساعت و {} دقیقه دیگر
+
+Qui · {}
+اینجا · {}
+
+Posticipa ({} min)
+چرت ({} دقیقه)
+
+Fermo · {} giri
+متوقف · {} دور
+
+I giri compaiono qui (L o Invio mentre corre).
+دورها اینجا می‌آیند (L یا Enter هنگام اجرا).
+
+Giro {}
+دور {}
+
+Suona alle {}:{}
+ساعت {}:{} زنگ می‌زند
+
+Scegli quanto e premi Avvia
+مدت را انتخاب کنید و «شروع» را بزنید
+
+Altro: 7:30, 90 o 1:15:00
+دیگر: 7:30، 90 یا 1:15:00
+
+nessuna rete
+بدون شبکه
+
+ · batteria {}%{}
+ · باتری {}%{}
+
+{} (aggiornato)
+{} (به‌روزشده)
+
+Configuro…
+در حال پیکربندی…
+
+Leggo i pacchetti…
+در حال خواندن بسته‌ها…
+
+altri pacchetti
+بسته‌های دیگر
+
+Memoria insufficiente.
+حافظه کافی نیست.
+
+Preparo…
+در حال آماده‌سازی…
+
+Installare «{}»?
+«{}» نصب شود؟
+
+Versione {} · occupa {}
+نسخهٔ {} · {} جا می‌گیرد
+
+Rimovibile (USB)
+جداشدنی (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · پارتیشن‌ها: {}
+
+{}: espulso, puoi scollegarlo
+{}: خارج شد، می‌توانید جدایش کنید
+
+Documento PDF
+سند PDF
+
+Programma Windows
+برنامهٔ Windows
+
+Pacchetto Debian
+بستهٔ Debian
+
+Invio apre · Spazio chiude
+Enter باز می‌کند · Space می‌بندد
+
+Cerco…
+در حال جستجو…
+
+{} trovati…
+{} مورد پیدا شد…
+
+1 risultato
+۱ نتیجه
+
+{} risultati
+{} نتیجه
+
+1 elemento
+۱ مورد
+
+{} elementi
+{} مورد
+
+Installazione finita.
+نصب تمام شد.
+
+{} app · {} programmi
+{} برنامه · {} برنامه
+
+{} app aperte · {} programmi · {} thread
+{} برنامهٔ باز · {} برنامه · {} رشته
+
+1 disco
+۱ دیسک
+
+{} dischi
+{} دیسک
+
+Terminare «{}»?
+«{}» پایان یابد؟
+
+1 minuto
+۱ دقیقه
+
+{} ore e {} minuti
+{} ساعت و {} دقیقه
+
+{} minuti
+{} دقیقه
+
+Nessun brano contiene «{}».
+هیچ آهنگی «{}» را ندارد.
+
+Ultimi 7 giorni
+۷ روز اخیر
+
+Ultimi 30 giorni
+۳۰ روز اخیر
+
+Nessuna nota contiene «{}».
+هیچ یادداشتی «{}» را ندارد.
+
+Salvataggio…
+در حال ذخیره…
+
+Eliminare «{}»?
+«{}» حذف شود؟
+
+Salvato: {}
+ذخیره شد: {}
+
+ — modificato
+ — ویرایش‌شده
+
+{} × {} pixel
+{} × {} پیکسل
+
+Aggiunta alle Preferite
+به برگزیده‌ها افزوده شد
+
+Tolta dalle Preferite
+از برگزیده‌ها حذف شد
+
+1 foto
+۱ عکس
+
+{} foto
+{} عکس
+
+Immagine {}
+تصویر {}
+
+Indirizzo IP
+نشانی IP
+
+Rete e Wi-Fi
+شبکه و Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+آداپتور Wi-Fi پیدا نشد.
+
+Connessa · {}
+متصل · {}
+
+{} · conosciuta
+{} · شناخته‌شده
+
+Nessuna scheda audio trovata.
+کارت صدایی پیدا نشد.
+
+Scarico justOS {}
+در حال دانلود justOS {}
+
+Installo justOS {}
+در حال نصب justOS {}
+
+Nessun adattatore Bluetooth trovato.
+آداپتور بلوتوث پیدا نشد.
+
+Nessun dispositivo.
+دستگاهی نیست.
+
+Quelli associati e quelli trovati compaiono qui.
+دستگاه‌های جفت‌شده و پیداشده اینجا می‌آیند.
+
+Nessuna app l'ha chiesto.
+هیچ برنامه‌ای نخواسته است.
+
+Monitor {}
+نمایشگر {}
+
+Spengo…
+در حال خاموش کردن…
+
+Accendo…
+در حال روشن کردن…
+
+Trovati {} dispositivi
+{} دستگاه پیدا شد
+
+Associo…
+در حال جفت‌سازی…
+
+Collego…
+در حال اتصال…
+
+Scollego…
+در حال قطع اتصال…
+
+Dimentico…
+در حال فراموش کردن…
+
+Nessuna impostazione trovata.
+تنظیمی پیدا نشد.
+
+1 completato
+۱ انجام‌شده
+
+{} completati
+{} انجام‌شده
+
+Tra 7 giorni
+۷ روز دیگر
+
+Processore, memoria, versione
+پردازنده، حافظه، نسخه
+
+oggi alle {}:{}
+امروز ساعت {}:{}
+
+{}/{} alle {}:{}
+{}/{} ساعت {}:{}
+
+{} installata
+{} نصب شد
+
+Ultimo controllo: {}
+آخرین بررسی: {}
+
+Versione {} (prima {})
+نسخهٔ {} (قبلی {})
+
+Scarico…
+در حال دانلود…
+
+{} rimossa
+{} حذف شد
+
+Ultima versione {}
+تازه‌ترین نسخه {}
+
+Vuoi installarla?
+می‌خواهید نصبش کنید؟
+
+justOS e justScript
+justOS و justScript
+
+Scrivi qui…
+اینجا بنویسید…
+
+Senza titolo.txt
+بدون عنوان.txt
+
+1 sostituzione
+۱ جایگزینی
+
+{} sostituzioni
+{} جایگزینی
+
+{} trovati
+{} مورد پیدا شد
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+خط {}، ستون {} · {} {} · {} {} · {} {}
+
+Trova…
+یافتن…
+
+Sostituisci…
+جایگزینی…
+
+{} — modificato
+{} — ویرایش‌شده
+
+Immagine PNG
+تصویر PNG
+
+Immagine JPEG
+تصویر JPEG
+
+Immagine GIF
+تصویر GIF
+
+Immagine QOI
+تصویر QOI
+
+{} × {} pixel · 
+{} × {} پیکسل · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+مدیر وظایف (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+تاریخچهٔ کلیپ‌بورد (Win+V)
+
+Programmi .exe
+برنامه‌های .exe
+
+Dischi NTFS e chiavette
+دیسک‌ها و حافظه‌های USB با NTFS
+
+sito web
+وب‌سایت
+
+memoria insufficiente
+حافظه کافی نیست
+
+circa 1 minuto
+حدود ۱ دقیقه
+
+circa {} minuti
+حدود {} دقیقه
+
+1 elemento eliminato.
+۱ مورد حذف شد.
+
+{} elementi eliminati.
+{} مورد حذف شد.
+
+Modifica i widget…
+ویرایش ابزارک‌ها…
+
+Just+Sinistra, Destra
+Just+چپ، راست
+
+Ingrandisci, ripristina
+بیشینه کردن، بازگردانی
+
+Negozio…
+فروشگاه…
+
+Desktop e finestre (F3)
+دسکتاپ‌ها و پنجره‌ها (F3)
+
+Riavvia…
+راه‌اندازی مجدد…
+
+Spegni…
+خاموش کردن…
+
+{} righe
+{} خط
+
+Invio incolla · Canc toglie
+Enter جای‌گذاری · Del حذف
+
+{} copiato negli appunti.
+{} در کلیپ‌بورد کپی شد.
+
+1 app
+۱ برنامه
+
+{} app
+{} برنامه
+
+1 notifica · {}
+۱ اعلان · {}
+
+{} notifiche · {}
+{} اعلان · {}
+
+PIN errato
+PIN نادرست
+
+1 notifica
+۱ اعلان
+
+{} notifiche
+{} اعلان
+
+I miei dispositivi
+دستگاه‌های من
+
+Nessun adattatore Wi-Fi
+آداپتور Wi-Fi نیست
+
+Nessun adattatore Bluetooth
+آداپتور بلوتوث نیست
+
+Aggiorno i programmi Windows
+در حال به‌روزرسانی برنامه‌های Windows
+
+Preparo i programmi Windows
+در حال آماده‌سازی برنامه‌های Windows
+
+«{}» e altri {}
+«{}» و {} مورد دیگر
+
+Puoi riprovare ({})
+می‌توانید دوباره تلاش کنید ({})
+
+Annullo…
+در حال لغو…
+
+Ultimi ritocchi…
+ریزه‌کاری‌های پایانی…
+
+{} rimasti
+{} باقی مانده
+
+Verso {}
+به {}
+
+Sveglia · {}
+زنگ · {}
+
+Posticipa (9 min)
+چرت (۹ دقیقه)
+
+Chiavetta · {}
+حافظهٔ USB · {}
+
+1 aggiornamento
+۱ به‌روزرسانی
+
+{} aggiornamenti
+{} به‌روزرسانی
+
+Liberi {}
+{} آزاد
+
+{} espulsa
+{} خارج شد
+
+Ora puoi scollegarla.
+اکنون می‌توانید جدایش کنید.
+
+Rete {}
+شبکهٔ {}
+
+{} liberi
+{} آزاد
+
+Altre {}
+{} مورد دیگر
+
+I prossimi eventi
+رویدادهای پیش رو
+
+dalla chiavetta USB
+از حافظهٔ USB
+
+dalla chiavetta
+از حافظهٔ USB
+
+dalla scheda
+از کارت
+
+nessuna partizione
+بدون پارتیشن
+
+1 partizione
+۱ پارتیشن
+
+{} partizioni
+{} پارتیشن
+
+Mancano circa {} minuti
+حدود {} دقیقه مانده
+
+scheda SD
+کارت SD
+
+Installa justOS sul computer
+نصب justOS روی رایانه
+
+{} · {} · {} liberi
+{} · {} · {} آزاد
+
+Installare accanto?
+در کنار آن نصب شود؟
+
+Installo justOS
+در حال نصب justOS
+
+Installa justOS
+نصب justOS
+
+Rete cablata {}
+شبکهٔ سیمی {}
+
+Rete cablata · {}
+شبکهٔ سیمی · {}
+
+Connesso · indirizzo {} (DHCP)
+متصل · نشانی {} (DHCP)
+
+Lingua: Italiano
+زبان: ایتالیایی
+
+Password (facoltativa)
+گذرواژه (اختیاری)
+
+Sfondo · {}
+کاغذدیواری · {}
+
+Controllo Internet…
+در حال بررسی اینترنت…
+
+partizione EFI
+پارتیشن EFI
+
+{}: percorso vuoto
+{}: مسیر خالی
+
+swap Linux
+swap لینوکس
+
+dati ({} «{}»)
+داده ({} «{}»)
+
+dati ({})
+داده ({})
+
+contiene {}
+شامل {}
+
+contiene {} e {}
+شامل {} و {}
+
+troppo piccolo: servono almeno {}
+خیلی کوچک: دست‌کم {} لازم است
+
+caricatore BIOS
+بارکنندهٔ BIOS
+
+Connessione…
+در حال اتصال…
+
+atteso {}
+مورد انتظار: {}
+
+inviarti notifiche
+ارسال اعلان به شما
+
+Disco {}:
+دیسک {}:
+
+GitHub ha risposto {}
+GitHub پاسخ {} داد
+
+riga {}: {}
+خط {}: {}
+
+{} senza valore
+{} بدون مقدار
+
+{} ripetuto
+{} تکراری
+
+order ripetuto
+order تکراری
+
+required ripetuto
+required تکراری
+
+funzione sconosciuta: {}
+تابع ناشناخته: {}
+
+chiave sconosciuta: {}
+کلید ناشناخته: {}
+
+manca {}
+{} موجود نیست
+
+password errata
+گذرواژهٔ نادرست
+
+segnale perso
+سیگنال قطع شد
+
+Lingua
+زبان
+
+Menu, finestre e app di justOS
+منوها، پنجره‌ها و برنامه‌های justOS
+
+Lingua cambiata
+زبان تغییر کرد
+
+\nDischi:\n
+\nدیسک‌ها:\n
+
+\nDispositivi:\n
+\nدستگاه‌ها:\n
+
+Chiedo a GitHub l'ultima versione.
+در حال پرسیدن تازه‌ترین نسخه از GitHub.
+
+Torna a Privacy
+بازگشت به حریم خصوصی
+
+Programmi Linux e Windows dai progetti open source
+برنامه‌های Linux و Windows از پروژه‌های متن‌باز
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} بایت
+
+required vale yes o no
+required باید yes یا no باشد
+
+Salvata in Immagini › Rullino
+در «تصویرها › Camera Roll» ذخیره شد
+
+In corso · {} giri
+در حال اجرا · {} دور
+
+ in carica
+ در حال شارژ
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+تصویرها (PNG، JPEG، GIF، QOI) را در «تصویرها»، «دسکتاپ» یا «دانلودها» بگذارید.
+
+In rete: {}
+در شبکه: {}
+
+Salvata in Musica › Registrazioni
+در «موسیقی › Recordings» ذخیره شد
+
+Installazione in corso…
+در حال نصب…
+
+Riavvia in Windows
+راه‌اندازی مجدد در Windows
+
+1 in pausa
+۱ متوقف
+
+In pausa · {}
+متوقف · {}
+
+in carica
+در حال شارژ
+
+Benvenuto in justOS
+به justOS خوش آمدید
+
+Nome in rete: {}
+نام شبکه: {}
+
+connessa
+متصل
+
+assente
+هیچ‌کدام
+
+Layout tedesco
+چیدمان آلمانی
+
+Condividi
+هم‌رسانی
+
+In attesa…
+در انتظار…
+
+Da accettare
+در انتظار پذیرش
+
+Invio…
+در حال ارسال…
+
+Inviato
+ارسال شد
+
+Ricevuto
+دریافت شد
+
+Rifiutato
+رد شد
+
+Nessuna rete: collegati a una rete per condividere
+شبکه‌ای نیست: برای هم‌رسانی به شبکه وصل شوید
+
+Visibile come
+قابل مشاهده با نام
+
+Nascosto: gli altri non vedono questo computer
+پنهان: دیگران این رایانه را نمی‌بینند
+
+Scegli un file, poi un dispositivo. O il contrario.
+فایلی و سپس دستگاهی انتخاب کنید. یا برعکس.
+
+Scegli file
+انتخاب فایل
+
+{} file pronti da inviare
+{} فایل آمادهٔ ارسال
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+در جستجوی دستگاه‌های نزدیک… JustShare را در گوشی یا رایانهٔ دیگری با justOS، در همان شبکه باز کنید.
+
+Computer
+رایانه
+
+Testo
+متن
+
+Codice {} {}
+کد {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare برای Android و مرورگر: share.justapps.it
+
+vuole condividere un testo
+می‌خواهد متنی هم‌رسانی کند
+
+vuole condividere un file
+می‌خواهد فایلی هم‌رسانی کند
+
+vuole condividere {} file
+می‌خواهد {} فایل هم‌رسانی کند
+
+e altri {}
+و {} مورد دیگر
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+فقط اگر دستگاه دیگر همان کد را نشان می‌دهد بپذیرید. فایل‌ها به «دانلودها» می‌روند.
+
+Rifiuta
+رد
+
+Accetta
+پذیرش
+
+VICINI
+نزدیک
+
+TRASFERIMENTI
+انتقال‌ها
+
+{} vuole inviarti {}
+{} می‌خواهد {} برایتان بفرستد
+
+{} da {} è in Scaricati
+{} از {} در «دانلودها» است
+
+{} file da {} sono in Scaricati
+{} فایل از {} در «دانلودها» است
+
+Testo da {} copiato negli appunti
+متنِ {} در کلیپ‌بورد کپی شد
+
+annullato
+لغو شد
+
+interrotto
+قطع شد
+
+non raggiungibile
+دسترس‌ناپذیر
+
+Cambia
+تغییر
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+برای بازگرداندن Firefox: در پایانه deb get firefox-esr
+
+Ricevuto {} in Scaricati
+{} در «دانلودها» دریافت شد
+
+Layout persiano
+چیدمان فارسی
+
+Tastiera persiana
+صفحه‌کلید فارسی
+
+Tastiera inglese
+صفحه‌کلید انگلیسی
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+حروف لاتین تایپ می‌کنید: Alt+Shift به فارسی برمی‌گرداند
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+فارسی تایپ می‌کنید: Alt+Shift به حروف لاتین تغییر می‌دهد
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+دیسک پارتیشن‌بندی قدیمی (MBR) دارد، نه GPT
+
+altri dati
+داده‌های دیگر
+
+Accanto a quello che c'è: non si può
+کنار محتویات موجود: ممکن نیست
+
+Resta com'è: {}
+به همین شکل می‌ماند: {}
+
+justOS prende {} di spazio libero
+justOS {} از فضای آزاد را می‌گیرد
+
+Linux (cifrato con LUKS)
+Linux (رمزشده با LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD یا Linux (ZFS)
+
+Converti
+تبدیل
+
+Azioni
+اقدامات
+
+Dimezza
+نصف کردن
+
+Specchia
+آینه کردن
+
+Bianco e nero
+سیاه و سفید
+
+Quadrata
+مربع
+
+Estrai
+استخراج
+
+Comprimi
+فشرده‌سازی
+
+Copia percorso
+کپی مسیر
+
+compressa
+فشرده‌شده
+
+ruotata
+چرخانده‌شده
+
+specchiata
+آینه‌شده
+
+quadrata
+مربع
+
+bianco e nero
+سیاه و سفید
+
+dimezzata
+نصف‌شده
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Shift برای تبدیل، Ctrl برای ابزارها، Alt برای اقدامات
+
+Niente per questi file
+برای این فایل‌ها کاری نیست
+
+Percorso copiato
+مسیر کپی شد
+
+Non c'è abbastanza memoria.
+حافظه کافی نیست.
+
+il file non c'è più
+فایل دیگر وجود ندارد
+
+{} è nel cestino.
+{} در سطل زباله است.
+
+{} elementi sono nel cestino.
+{} مورد در سطل زباله است.
+
+{} ha una copia accanto.
+{} یک کپی در کنارش دارد.
+
+{} copie accanto agli originali.
+{} کپی در کنار اصل‌ها.
+
+Fatto: {}
+انجام شد: {}
+
+Fatti {} file.
+{} فایل ساخته شد.
+
+l'audio non si legge
+صدا خوانده نمی‌شود
+
+è troppo lungo per la memoria libera
+برای حافظهٔ آزاد بیش از حد طولانی است
+
+il volume è già al massimo
+صدا همین حالا هم بیشینه است
+
+non c'è testo da leggere
+متنی برای خواندن نیست
+
+è già compatta così
+همین حالا هم تا حد ممکن کوچک است
+
+la foto è troppo grande
+عکس بیش از حد بزرگ است
+
+la foto non si legge, o è troppo grande
+عکس خوانده نمی‌شود یا بیش از حد بزرگ است
+
+è troppo grande per la memoria libera
+برای حافظهٔ آزاد بیش از حد بزرگ است
+
+ci sono troppe cartelle una dentro l'altra
+پوشه‌های تودرتو بیش از حدند
+
+non è un archivio che si legge, o è troppo grande
+بایگانی خواندنی نیست یا بیش از حد بزرگ است
+
+Volume al massimo
+صدای بیشینه
+
+Crea una copia
+ساخت یک کپی
+
+ora
+اکنون
+
+Troppe schede aperte
+زبانه‌های باز بیش از حدند
+
+Un programma è in corso: chiudi ancora per fermarlo
+برنامه‌ای در حال اجراست: برای توقفش دوباره ببندید
+
+Nuovo file
+فایل جدید
+
+Serve un browser: Point è nel Negozio.
+مرورگر لازم است: Point در فروشگاه است.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+پیوند magnet بچسبانید، یا فیلم، موسیقی و کتاب آزاد جستجو کنید
+
+La ricerca non risponde.
+جستجو پاسخ نمی‌دهد.
+
+La ricerca risponde con l'errore {}.
+جستجو با خطای {} پاسخ داد.
+
+La ricerca non risponde: {}
+جستجو پاسخ نمی‌دهد: {}
+
+Cerco chi ce l'ha… · {} connessi
+در جستجوی دارندگان… · {} متصل
+
+Controllo i file · {}
+در حال بررسی فایل‌ها · {}
+
+ · {} min
+ · {} دقیقه
+
+ · {} ore
+ · {} ساعت
+
+Finito · {}
+تمام شد · {}
+
+Nessun download
+دانلودی نیست
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+پیوند magnet بچسبانید یا فایل .torrent باز کنید: فایل‌ها به «دانلودها» می‌روند.
+
+Libro
+کتاب
+
+Programma
+برنامه
+
+Scarica
+دانلود
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+جستجو در Internet Archive، کتابخانه‌ای از آثار آزاد، انجام می‌شود.
+
+Apri Scaricati
+باز کردن دانلودها
+
+Torna ai download
+بازگشت به دانلودها
+
+Dall'Internet Archive: materiale libero, per nome.
+از Internet Archive: آثار آزاد، بر اساس نام.
+
+Scarica solo ciò che hai il diritto di avere.
+فقط چیزی را دانلود کنید که حق داشتنش را دارید.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point مرورگر justOS است: سبک و بدون تبلیغ. Firefox در فروشگاه است.
+
+Il browser completo, per i siti che chiedono JavaScript.
+مرورگر کامل، برای سایت‌هایی که JavaScript لازم دارند.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR هر سایتی را باز می‌کند: ویدیو، ایمیل، بانک. از Point، مرورگر justOS، سنگین‌تر است: برای سایت‌هایی که Point نشان نمی‌دهد به کارش ببرید. برای باز کردن پیوندها با Firefox: تنظیمات › برنامه‌های پیش‌فرض.
+
+Apre i programmi per Windows (.exe e .msi).
+برنامه‌های Windows (.exe و .msi) را باز می‌کند.
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+با Wine، دوبار کلیک روی فایل .exe یا .msi برنامه یا نصب‌کننده‌اش را باز می‌کند. این Wine مربوط به Debian است و فقط برای برنامه‌های ۶۴بیتی: برخی برنامه‌های بزرگ اجرا نمی‌شوند و بازی‌های سه‌بعدی کندند.
+
+Un disegno al volo, o due frecce su una schermata.
+یک طرح سریع، یا دو فلش روی تصویر صفحه.
+
+Sfoglia, ordina e ritocca le foto.
+مرور، مرتب‌سازی و روتوش عکس‌ها.
+
+Sviluppa le foto RAW, come Lightroom.
+عکس‌های RAW را ظاهر کنید، مانند Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable عکس‌های RAW را بدون دست زدن به اصلشان فهرست‌بندی و ظاهر می‌کند. رایانه‌ای با دست‌کم ۴ گیگابایت حافظه می‌خواهد.
+
+Lo sviluppo dei RAW, nei dettagli.
+ظاهرسازی RAW، تا جزئیات.
+
+Sceglie un colore e ne dà il codice.
+رنگی را بردارید و کدش را بگیرید.
+
+Guarda, confronta e gestisce i caratteri.
+دیدن، مقایسه و مدیریت قلم‌ها.
+
+Scrive documenti, leggerissimo.
+نوشتن سند، بسیار سبک.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord نامه و سند می‌نویسد و فایل‌های .doc و .odt را باز می‌کند، روی رایانه‌هایی که LibreOffice برایشان سنگین است.
+
+La contabilità di casa o di una piccola impresa.
+حساب‌وکتاب خانه یا کسب‌وکار کوچک.
+
+Le spese di casa, con grafici chiari.
+خرج خانه، با نمودارهای روشن.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank درآمد و خرج را ثبت می‌کند و نشان می‌دهد پول کجا می‌رود. فایل‌های بانک (QIF, OFX, CSV) را وارد می‌کند.
+
+Appunti collegati tra loro, come un wiki.
+یادداشت‌های پیوندخورده به هم، مانند ویکی.
+
+Unisce, divide e riordina i PDF.
+ادغام، تقسیم و مرتب‌سازی PDF.
+
+L'albero genealogico di famiglia.
+شجره‌نامهٔ خانواده.
+
+La posta elettronica, veloce e leggera.
+ایمیل، سریع و سبک.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail صندوق‌های IMAP و POP را می‌خواند و در یک لحظه باز می‌شود، حتی روی رایانه‌های قدیمی.
+
+Le notizie dei siti che segui (RSS).
+خبرهای سایت‌هایی که دنبال می‌کنید (RSS).
+
+Sistema titoli e copertine della musica.
+اصلاح عنوان و جلد موسیقی.
+
+Converte la musica in un altro formato.
+تبدیل موسیقی به قالب دیگر.
+
+Confronta file e cartelle, fianco a fianco.
+مقایسهٔ فایل‌ها و پوشه‌ها، کنار هم.
+
+Guarda e cambia i byte di un file.
+دیدن و تغییر بایت‌های فایل.
+
+La storia di un progetto Git, a colori.
+تاریخچهٔ پروژهٔ Git، رنگی.
+
+Apre e modifica i database SQLite.
+باز کردن و ویرایش پایگاه داده‌های SQLite.
+
+Il sudoku, da facile a molto difficile.
+سودوکو، از آسان تا بسیار سخت.
+
+Il campo minato.
+میدان مین.
+
+Il solitario con le tessere del mahjong.
+بازی تک‌نفره با کاشی‌های ماهجونگ.
+
+Gli scacchi, contro il computer o un amico.
+شطرنج، با رایانه یا دوست.
+
+I blocchi che cadono.
+بلوک‌های در حال سقوط.
+
+Il serpente che mangia e cresce.
+ماری که می‌خورد و بزرگ می‌شود.
+
+Forza quattro.
+چهار در یک ردیف.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+بلوک‌ها را جابه‌جا کنید و بلوک اصلی را آزاد کنید.
+
+Svuota la tavola a gruppi di colore.
+صفحه را با گروه‌های همرنگ خالی کنید.
+
+Le versioni del tuo codice.
+نسخه‌های کد شما.
+
+Il linguaggio Python 3.
+زبان Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript بیرون از مرورگر، با npm.
+
+I compilatori C e C++.
+مترجم‌های C و C++.
+
+Il linguaggio Go.
+زبان Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+زبان Rust، همان زبان justOS.
+
+Il linguaggio Ruby.
+زبان Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+زبان PHP، با یک سرور کوچک.
+
+Un database in un solo file.
+پایگاه داده در یک فایل.
+
+L'editor Vim, rifatto.
+ویرایشگر Vim، از نو ساخته‌شده.
+
+Processi e memoria, nel Terminale.
+پردازش‌ها و حافظه، در پایانه.
+
+Più terminali in uno.
+چند پایانه در یکی.
+
+Due cartelle affiancate, nel Terminale.
+دو پوشه کنار هم، در پایانه.
+
+Apre e crea archivi 7z, zip e molti altri.
+باز کردن و ساخت 7z، zip و بسیاری بایگانی دیگر.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+در پایانه: 7z x archive.7z بازش می‌کند، 7z a new.7z folder می‌سازدش.
+
+Copia solo ciò che è cambiato.
+کپی فقط آنچه تغییر کرده.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF از پایانه: ادغام، تقسیم، برداشتن گذرواژه.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+مثال: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+خواندن متن درون تصویر (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+مثال: tesseract photo.png text -l ita آنچه عکس می‌گوید را در text.txt می‌نویسد.
+
+I dati nascosti nelle foto.
+داده‌های پنهان در عکس‌ها.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg دوربین، تاریخ و مکان را می‌گوید؛ exiftool -all= photo.jpg آن‌ها را پاک می‌کند.
+
+Scarica video e audio da molti siti.
+دانلود ویدیو و صدا از سایت‌های بسیار.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+مثال: yt-dlp address. فقط چیزی را دانلود کنید که حق داشتنش را دارید.
+
+Cosa c'è sulla tua rete.
+چه چیزهایی در شبکهٔ شماست.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap رایانه‌ها و درگاه‌های باز را فهرست می‌کند. فقط روی شبکه‌های خودتان یا با اجازه استفاده کنید.
+
+Entra in un altro computer (SSH).
+ورود به رایانه‌ای دیگر (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer پایانه‌ای روی رایانهٔ دیگر باز می‌کند؛ scp فایل‌ها را به آنجا کپی می‌کند.
+
+Il tuo computer in una schermata.
+رایانه‌تان در یک صفحه.
+
+La pioggia di Matrix nel Terminale.
+باران Matrix در پایانه.
+
+Il browser di justOS: leggero e senza pubblicità.
+مرورگر justOS: سبک و بدون تبلیغ.
+
+Crea
+ساختن
+
+Metti
+افزودن
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+ابزارک را بکشید تا روی دسکتاپ جابه‌جا شود. اینجا ابزارک خودتان را می‌سازید: متن، شمارش معکوس، فایل، ساعت.
+
+Calendario, sistema, note e i tuoi
+تقویم، سیستم، یادداشت‌ها و مال شما
+
+Nuovo widget
+ابزارک جدید
+
+Cosa mostra
+چه نشان دهد
+
+Il testo in grande
+متن درشت
+
+Il giorno: 30/6/2027
+روز: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+فایل: /home/Documenti/lista.txt
+
+Simbolo
+نماد
+
+Un clic apre
+با کلیک باز می‌شود
+
+Un'app, un indirizzo o un file. Vuoto: niente
+برنامه، نشانی یا فایل. خالی: هیچ
+
+Il widget non si può scrivere sul disco
+ابزارک را نمی‌توان روی دیسک نوشت
+
+Vacanze
+تعطیلات
+
+calendario
+تقویم
+
+Data
+تاریخ
+
+Conto alla rovescia
+شمارش معکوس
+
+File di testo
+فایل متنی
+
+Scrivi il testo da mostrare
+متن نمایشی را بنویسید
+
+Scrivi una data, per esempio 30/6/2027
+تاریخی بنویسید، مثلاً 30/6/2027
+
+Questo file non c'è
+این فایل وجود ندارد
+
+giorno che manca
+روز مانده
+
+giorni che mancano
+روز مانده
+
+giorno passato
+روز پیش
+
+giorni passati
+روز پیش
+
+di memoria in uso
+حافظه در حال استفاده
+
+liberi
+آزاد
+
+Creato da te
+ساختهٔ شما
+
+Non c'è un'app che si chiama {}
+برنامه‌ای به نام {} نیست
+
+dice a un SSD quali blocchi sono liberi
+به SSD می‌گوید کدام بلوک‌ها آزادند
+
+Fa parte di justOS: non si può eliminare.
+بخشی از justOS است: حذف نمی‌شود.
+
+«{}» è aperta: chiudila e riprova.
+«{}» باز است: ببندید و دوباره تلاش کنید.
+
+Non disinstallata: {}
+حذف نصب نشد: {}
+
+Disinstallata, con {} di dati.
+حذف نصب شد، همراه با {} داده.
+
+Disinstallata.
+حذف نصب شد.
+
+Si apre il suo programma di disinstallazione.
+برنامهٔ حذف نصب خودش باز می‌شود.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+میانبر حذف شد: فایل‌هایش هنوز روی درایو C: در Wine است.
+
+Elimina app
+حذف برنامه
+
+Spostare «{}» nel Cestino?
+«{}» به سطل زباله برود؟
+
+Spostare {} app nel Cestino?
+{} برنامه به سطل زباله برود؟
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+با خالی کردن سطل زباله حذف نصب می‌شود. تا آن زمان می‌توانید بازیابی‌اش کنید.
+
+Elimina anche i suoi dati
+داده‌هایش هم حذف شود
+
+Impostazioni, salvataggi e cache
+تنظیمات، ذخیره‌ها و حافظه‌های نهان
+
+Nessun dato trovato
+داده‌ای پیدا نشد
+
+Impostazioni, salvataggi e cache: {}
+تنظیمات، ذخیره‌ها و حافظه‌های نهان: {}
+
+Questa app non è più installata.
+این برنامه دیگر نصب نیست.
+
+Conferma nella finestra che si è aperta.
+در پنجرهٔ بازشده تأیید کنید.
+
+Rimetti a posto
+بازگرداندن
+
+Scarica con BitTorrent: link magnet e file .torrent.
+دانلود با BitTorrent: پیوند magnet و فایل .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+برای باز کردن آن، Torrent را از فروشگاه نصب کنید.
+
+I siti vedono questo PC come
+سایت‌ها این رایانه را چنین می‌بینند
+
+Dal prossimo avvio del browser
+از اجرای بعدی مرورگر
+
+Cerca o indirizzo
+جستجو یا نشانی
+
+Ricarica
+بارگذاری دوباره
+
+Segnalibro
+نشانک
+
+Segnalibri
+نشانک‌ها
+
+Apri con un altro browser
+باز کردن با مرورگر دیگر
+
+Schede
+زبانه‌ها
+
+Chiudi scheda
+بستن زبانه
+
+Elementi bloccati: {}
+موارد مسدودشده: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+وب، سبک: تبلیغ‌ها پیش از بارگذاری مسدود می‌شوند.
+
+Nessun segnalibro
+هنوز نشانکی نیست
+
+Apri una pagina e premi la stella.
+صفحه‌ای باز کنید و ستاره را بزنید.
+
+Nessuna pagina visitata
+هنوز صفحه‌ای دیده نشده
+
+Cancella cronologia
+پاک کردن تاریخچه
+
+Mostra altro
+نمایش بیشتر
+
+Mostra tutto
+نمایش همه
+
+Esegue gli script delle pagine
+اسکریپت‌های صفحه‌ها را اجرا می‌کند
+
+JavaScript non è disponibile su questo sistema.
+JavaScript روی این سیستم در دسترس نیست.
+
+Estensioni
+افزونه‌ها
+
+Blocco pubblicità
+مسدودکنندهٔ تبلیغ
+
+Pubblicità, tracciamento e avvisi sui cookie
+تبلیغ، ردیاب و پیام کوکی
+
+Aggiungi le tue in {}
+مال خودتان را در {} بیفزایید
+
+Caricamento…
+در حال بارگذاری…
+
+Impossibile aprire la pagina
+باز کردن صفحه ممکن نشد
+
+È un file, non una pagina.
+این یک فایل است، نه صفحه.
+
+Salva in Scaricati
+ذخیره در دانلودها
+
+Salvato in Scaricati: {}
+در دانلودها ذخیره شد: {}
+
+Cerca nella pagina
+یافتن در صفحه
+
+Solo il testo
+فقط متن
+
+Tutta la pagina
+نمایش کامل صفحه
+
+Risultati: {}
+نتایج: {}
+
+Niente da leggere
+چیزی برای خواندن نیست
+
+Questa pagina non ha testo da leggere.
+این صفحه متن خواندنی ندارد.
+
+Il server ha risposto con l'errore {}.
+سرور با خطای {} پاسخ داد.
+
+Point non apre i link {}:
+Point پیوندهای {}: را باز نمی‌کند
+
+Schede in alto
+زبانه‌ها در بالا
+
+Schede di lato
+زبانه‌ها در کنار
+
+In una riga sopra la pagina, non nella barra laterale
+در یک ردیف بالای صفحه، نه در نوار کناری
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+رایانه آن را می‌بیند، اما هنگام خواندن پاسخ نمی‌دهد. درگاه دیگری را امتحان کنید.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+رایانه آن را می‌بیند، اما قالبی ندارد که justOS بشناسد.
+
+Barra laterale
+نوار کناری
+
+Hello
+سلام
+
+giorno {} di 365
+روز {} از ۳۶۵
+
+Mancano
+باقی‌مانده
+
+{} giorni
+{} روز
+
+Messaggio
+پیام
+
+Riapri la scheda chiusa
+باز کردن دوبارهٔ زبانهٔ بسته
+
+Salva la pagina
+ذخیرهٔ صفحه
+
+Trova nella pagina
+یافتن در صفحه
+
+Vista lettura
+نمای خواندن
+
+Rimpicciolisci
+کوچک‌نمایی
+
+Pagina iniziale
+صفحهٔ خانه
+
+Impostazioni di Point
+تنظیمات Point
+
+Ci sono già 8 schede: chiudine una.
+هم‌اکنون ۸ زبانه باز است: یکی را ببندید.
+
+Aggiunta ai segnalibri
+به نشانک‌ها افزوده شد
+
+Tolta dai segnalibri
+از نشانک‌ها حذف شد
+
+Niente apre questo collegamento.
+چیزی این پیوند را باز نمی‌کند.
+
+Sto scaricando…
+در حال دانلود…
+
+Non scaricato: errore {}
+دانلود نشد: خطای {}
+
+Non scaricato: {}
+دانلود نشد: {}
+
+In Scaricati:
+در دانلودها:
+
+Dati dei siti cancellati
+داده‌های سایت‌ها پاک شد
+
+Copia l'indirizzo del collegamento
+کپی نشانی پیوند
+
+Scarica il collegamento
+دانلود پیوند
+
+Apri l'immagine
+باز کردن تصویر
+
+Salva l'immagine
+ذخیرهٔ تصویر
+
+Cerca il testo sul web
+جستجوی متن در وب
+
+Cerca o scrivi un indirizzo
+جستجو یا نوشتن نشانی
+
+Point non ha il permesso di usare la rete.
+Point اجازهٔ استفاده از شبکه را ندارد.
+
+Il server non ha risposto in tempo.
+سرور به‌موقع پاسخ نداد.
+
+Il server non si raggiunge.
+دسترسی به سرور ممکن نیست.
+
+Il sito rimanda sempre a un altro indirizzo.
+سایت مدام به نشانی دیگری هدایت می‌کند.
+
+Riapri le schede dell'ultima volta
+باز کردن دوبارهٔ زبانه‌های نشست قبل
+
+Scrivi un indirizzo o qualcosa da cercare.
+نشانی یا چیزی برای جستجو بنویسید.
+
+Nessuna pagina visitata.
+صفحه‌ای دیده نشده.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+نشانکی نیست: ستارهٔ کنار نشانی یکی می‌افزاید.
+
+Pagine
+صفحه‌ها
+
+Senza, le pagine sono più leggere ma molte non funzionano
+بدون آن صفحه‌ها سبک‌ترند اما بسیاری کار نمی‌کنند
+
+Blocco della pubblicità
+مسدود کردن تبلیغ
+
+Dati
+داده‌ها
+
+Cancella cookie, dati dei siti e cache
+پاک کردن کوکی‌ها، داده‌های سایت و حافظهٔ نهان
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+اینکه Point خود را به سایت‌ها چه معرفی کند (justOS، Windows، Mac، Linux یا Android) در تنظیمات سیستم انتخاب می‌شود.
+
+Pagina non aperta
+صفحه باز نشد
+
+La pagina non si apre
+صفحه باز نمی‌شود
+
+Lista di filtri
+فهرست پالایه‌ها
+
+Ad blocker
+مسدودکنندهٔ تبلیغ
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+تبلیغ، ردیابی و پیام کوکی را متوقف می‌کند
+
+Point non apre questo tipo di indirizzo.
+Point این نوع نشانی را باز نمی‌کند.
+
+Questo sito non si lascia mostrare dentro un altro.
+این سایت اجازه نمی‌دهد درون سایت دیگری نشان داده شود.
+
+Il server ha risposto con l'errore
+سرور با خطا پاسخ داد
+
+Non c'è abbastanza memoria per questa pagina.
+حافظه برای این صفحه کافی نیست.
+
+La pagina continua a mandare altrove: fermata.
+صفحه مدام به جای دیگر هدایت می‌کند: متوقف شد.
+
+Il file non si legge.
+فایل خوانده نمی‌شود.
+
+Il file è troppo grande per questa pagina.
+فایل برای این صفحه بیش از حد بزرگ است.
+
+In questa pagina non c'è un testo da leggere.
+این صفحه متنی برای خواندن ندارد.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+مرورگر justOS: سبک، سریع و بدون تبلیغ.
+
+Link è spento
+Link خاموش است
+
+Nessun telefono
+گوشی‌ای نیست
+
+Solo file, non cartelle
+فقط فایل، نه پوشه
+
+Niente da comprimere
+چیزی برای فشرده‌سازی نیست
+
+Niente da comprimere.
+چیزی برای فشرده‌سازی نیست.
+
+Estrai testo
+استخراج متن
+
+Nessun testo
+متنی نیست
+
+Nessun file da inviare.
+فایلی برای ارسال نیست.
+
+Non inviato: {}.
+ارسال نشد: {}.
+
+Il file va al telefono.
+فایل در راه گوشی است.
+
+{} file vanno al telefono.
+{} فایل در راه گوشی هستند.
+
+Troppi file per un archivio.
+فایل‌ها برای یک بایگانی بیش از حدند.
+
+Non si legge {}.
+{} خوانده نمی‌شود.
+
+Troppo grande per un archivio (oltre 512 MB).
+برای بایگانی بیش از حد بزرگ است (بیش از 512 MB).
+
+Non si scrive l'archivio qui.
+نوشتن بایگانی در اینجا ممکن نیست.
+
+Nessun testo in questi file.
+در این فایل‌ها متنی نیست.
+
+Troppo grande (oltre 512 MB).
+بیش از حد بزرگ (بیش از 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+متن خواندنی نیست (شاید اسکن است).
+
+Testo copiato, ma non si salva qui.
+متن کپی شد، اما اینجا ذخیره نمی‌شود.
+
+{} parole copiate negli appunti e in {}.
+{} واژه در کلیپ‌بورد و در {} کپی شد.
+
+{} parole copiate negli appunti.
+{} واژه در کلیپ‌بورد کپی شد.
+
+il sistema non si mette in pausa
+سیستم را نمی‌توان متوقف کرد
+
+il programma non c'è più
+برنامه دیگر وجود ندارد
+
+Scrivi un nome
+نامی بنویسید
+
+Al massimo 63 caratteri
+حداکثر ۶۳ نویسه
+
+Non può iniziare o finire con un trattino
+نمی‌تواند با خط تیره شروع یا تمام شود
+
+Solo lettere senza accenti, cifre e trattini
+فقط حروف لاتین بدون علامت، رقم و خط تیره
+
+dispositivo non trovato
+دستگاه پیدا نشد
+
+non si può scrivere in Scaricati
+نوشتن در «دانلودها» ممکن نیست
+
+disco pieno
+دیسک پر است
+
+lettura non riuscita
+خواندن ناموفق بود
+
+Sospensione non riuscita
+تعلیق ممکن نشد
+
+L'app si è chiusa per un errore.
+برنامه به‌دلیل خطا بسته شد.
+
+Non è un file torrent valido.
+فایل torrent معتبر نیست.
+
+Il link magnet non è valido.
+پیوند magnet معتبر نیست.
+
+Non si scarica: {}
+دانلود ممکن نیست: {}
+
+Il server risponde con l'errore {}.
+سرور با خطای {} پاسخ داد.
+
+Un file scaricato è più corto di prima.
+یک فایل دانلودشده کوتاه‌تر از قبل است.
+
+Non si scrive sul disco: {}
+نوشتن روی دیسک ممکن نیست: {}
+
+Questo torrent non si può leggere.
+این torrent خوانده نمی‌شود.
+
+Servono {} liberi sul disco, ce ne sono {}.
+{} فضای آزاد روی دیسک لازم است، {} موجود است.
+
+Il download è finito: è in Scaricati.
+دانلود تمام شد: در «دانلودها» است.
+
+{} · {} · {} connessi
+{} · {} · {} متصل
+
+{} · {} · {} connessi{}
+{} · {} · {} متصل{}
+
+Finito · {} · condivido a {}
+تمام شد · {} · هم‌رسانی با {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+برنامهٔ torrent مربوط به justOS. آثار آزاد Internet Archive را جستجو می‌کند، پیوند magnet و فایل .torrent را (از مرورگر هم) باز می‌کند و دانلودها را پس از راه‌اندازی مجدد ادامه می‌دهد. فایل‌ها به «دانلودها» می‌روند. از قبل بخشی از سیستم است: نصبش فقط روشنش می‌کند، بدون دانلود چیزی. هنوز ترافیک را رمز نمی‌کند و اتصال ورودی نمی‌پذیرد.
+
+Aggiornamento disponibile
+به‌روزرسانی موجود است
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} منتشر شده: در انتشارهای GitHub است.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} منتشر شده: این رایانه از دیسک دارای جایگاه بالا نیامده، پس دستی نصبش کنید.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} آمادهٔ نصب است: در «دربارهٔ این رایانه» است.
+
+nessun aggiornamento di sistema
+به‌روزرسانی سیستم نیست
+
+sto già aggiornando
+از قبل در حال به‌روزرسانی
+
+justOS {} è pronto
+justOS {} آماده است
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+در راه‌اندازی بعدی اجرا می‌شود: هر وقت خواستید راه‌اندازی مجدد کنید.
+
+Aggiornamento di sistema non riuscito
+به‌روزرسانی سیستم ناموفق بود
+
+Campo minato
+مین‌روب
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+عدد نشان می‌دهد چند مین به خانه چسبیده است. برای باز کردن کلیک و برای گذاشتن پرچم کلیک راست (یا F) کنید. سه سطح: آسان، متوسط و سخت. حرکت اول هرگز مین نیست.
+
+Partita
+بازی
+
+Livello
+سطح
+
+Nuova partita
+بازی جدید
+
+Metti o togli la bandierina
+گذاشتن یا برداشتن پرچم
+
+Facile
+آسان
+
+Difficile
+سخت
+
+Hai vinto!
+بردید!
+
+Boom!
+بوم!
+
+In {} secondi
+در {} ثانیه
+
+Mancavano {} celle
+{} خانه باقی مانده بود
+
+Clic per un'altra partita
+برای بازی دوباره کلیک کنید
+
+Disegno
+نقاشی
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+مداد، قلم‌مو و پاک‌کن در سه اندازه، خط، مستطیل و دایره، سطل رنگ برای پر کردن و پالتی با چهارده رنگ. آخرین گام‌ها را برگردانید و نقاشی‌ها را در پوشهٔ «تصویرها» ذخیره کنید که برنامهٔ «عکس‌ها» بازشان می‌کند.
+
+Cerchio
+دایره
+
+Riempi
+پر کردن
+
+ in Immagini
+ در تصویرها
+
+Salvato come «{}»
+با نام «{}» ذخیره شد
+
+Salvato{} come «{}»
+{} با نام «{}» ذخیره شد
+
+Aperto «{}»
+«{}» باز شد
+
+Non è un'immagine QOI
+تصویر QOI نیست
+
+Disegno apre le immagini QOI
+«نقاشی» تصویرهای QOI را باز می‌کند
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+همهٔ کاشی‌ها را با کلیدهای جهت‌نما بلغزانید: وقتی دو کاشی هم‌عدد به هم برسند، یکی با دو برابر ارزش می‌شوند. هر حرکت کاشی تازه‌ای می‌آورد. می‌توانید به 2048 برسید؟ بهترین امتیازتان ذخیره می‌شود.
+
+PUNTI
+امتیاز
+
+RECORD
+رکورد
+
+Unisci le tessere fino a 2048
+کاشی‌ها را تا 2048 ادغام کنید
+
+Continua per un punteggio più alto
+برای امتیاز بالاتر ادامه دهید
+
+Premi un tasto freccia
+یک کلید جهت‌نما بزنید
+
+Fine partita
+پایان بازی
+
+{} punti
+{} امتیاز
+
+Invio per ricominciare
+برای شروع دوباره Enter
+
+Serpente
+مار
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+بازی کلاسیک مار: با کلیدهای جهت‌نما هدایت کنید و با فاصله مکث کنید. هرچه سیب بیشتری بخورید، مار درازتر و تندتر می‌شود.
+
+Pronto?
+آماده‌اید؟
+
+Premi una freccia per partire
+برای شروع یک کلید جهت‌نما بزنید
+
+Spazio per riprendere
+برای ادامه Space
+
+{} mele
+{} سیب
+
+Invio o clic per ricominciare
+برای شروع دوباره Enter یا کلیک
+
+Sudoku
+سودوکو
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+هر بازی تازه است و تنها یک جواب دارد. سه سطح دشواری، مداد برای یادداشت، خطاها با رنگ قرمز و زمان‌سنج.
+
+TEMPO
+زمان
+
+Errori: {}
+خطاها: {}
+
+Matita: sì
+مداد: روشن
+
+Matita: no
+مداد: خاموش
+
+Risolto!
+حل شد!
+
+In {}:{} con {} errori
+در {}:{} با {} خطا
+
+Clic per una nuova partita
+برای بازی جدید کلیک کنید
+
+Tris
+دوز
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+پیش از آنکه justOS سه O ردیف کند، سه X ردیف کنید. در سطح آسان رایانه گاهی اشتباه می‌کند؛ در سطح سخت هرگز نمی‌بازد.
+
+Pareggio
+مساوی
+
+Vince justOS
+justOS برد
+
+Tocca a te (X)
+نوبت شماست (X)
+
+justOS ci pensa…
+justOS فکر می‌کند…
+
+vuota
+خالی
+
+gestito
+مدیریت‌شده
+
+alle
+ساعت
+
+ieri
+دیروز
+
+oggi
+امروز
+
+collegato
+متصل
+
+associato
+جفت‌شده
+
+tastiera
+صفحه‌کلید
+
+mouse
+ماوس
+
+dispositivo
+دستگاه
+
+cuffie
+هدفون
+
+Mouse
+ماوس
+
+Tastiera e mouse
+صفحه‌کلید و ماوس
+
+Cuffie o cassa
+هدفون یا بلندگو
+
+aperta
+باز
+
+disponibile
+موجود
+
+installato
+نصب‌شده
+
+scaricato
+دانلودشده
+
+scarico
+در حال دانلود
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+سیب {}   ·   رکورد {}
+
+TEMPO DEL GIRO
+زمان دور
+
+TOTALE
+مجموع
+
+Ho guardato in {} cartelle.
+{} پوشه بررسی شد.
+
+PIN
+PIN
+
+{} in pausa
+{} متوقف
+
+memoria
+حافظه
+
+batteria
+باتری
+
+Abbinato a «{}»
+با «{}» جفت شد
+
+romperebbe
+خراب می‌کند
+
+disco
+دیسک
+
+altro
+دیگر
+
+formattazione
+قالب‌بندی
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+سیستم پاک: Point، «فایل‌ها» و «مدیریت دیسک». به‌زودی: نقشهٔ فضای دیسک، نسخه‌های قبلی فایل‌ها و حذف نصب کامل.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords برای نواختن (آکورد، کوک، مترونوم و حالت صحنه)، Audacity برای ضبط و ویرایش صدا، MuseScore برای نت‌نویسی.
+
+School Kit
+بستهٔ مدرسه
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice، «نمایشگر سند»، Xournal++ برای یادداشت دست‌نویس و Tesseract برای متن درون تصویر. به‌زودی: حالت تمرکز با تایمر پومودورو، ذخیرهٔ دسکتاپ‌ها به‌صورت نشست و حاشیه‌نویسی روی تصویر صفحه.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+جلو
+
+India
+هند
+
+Mine {}
+مین {}
+
+Salvato in Immagini come «{}»
+در «تصویرها» با نام «{}» ذخیره شد
+
+Tu {}  ·  Pari {}  ·  justOS {}
+شما {}  ·  مساوی {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+موتور اختصاصی خودش را دارد که همراه سیستم با Rust نوشته شده: سبک‌های مدرن، تصویرها، فرم‌ها و اسکریپت صفحه‌ها، از جمله برنامه‌های وب. با زبانه، نشانک، تاریخچه، جستجو در صفحه، نمای خواندن، بزرگ‌نمایی و دانلود؛ تبلیغ‌ها و پیام کوکی پیش از بارگذاری مسدود می‌شوند. ویدیو درون صفحه پخش نمی‌شود: با یک کلیک دانلود می‌شود.
+
+{}; {}
+{}؛ {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+هرگز
+
+consentita
+مجاز
+
+consentite
+مجاز
+
+negata
+رد شده
+
+negate
+رد شده
+
+telefono
+گوشی
+
+altri
+دیگر
+
+{} · {} core
+{} · {} هسته
+
+{} × {} · {} monitor
+{} × {} · {} نمایشگر
+
+{} min
+{} دقیقه
+
+{} min {} s
+{} دقیقه و {} ثانیه
+
+Aggiungo…
+در حال افزودن…
+
+In Immagini: {}
+در تصویرها: {}
+
+In Immagini › Ritagli
+در تصویرها › Snips
+
+l'id va scritto in minuscolo, senza spazi
+شناسه باید با حروف کوچک و بدون فاصله باشد
+
+Alpe di Siusi
+آلپه دی سیوسی
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+JustOS Connect را روی گوشی که در همان شبکهٔ Wi-Fi است باز کنید و روی این رایانه بزنید.
+
+Accendi Connect per collegare un telefono.
+برای جفت کردن گوشی، Connect را روشن کنید.
+
+L'app per Android: justos.dev/connect
+برنامهٔ Android: justos.dev/connect
+
+Bem-vindo.txt
+Welcome.txt
+
+Nessuna rete trovata.
+شبکه‌ای پیدا نشد.
+
+chiavetta USB
+حافظهٔ USB
+
+scheda di memoria
+کارت حافظه
+
+un disco esterno
+دیسک خارجی
+
+{}/Disegno {}.qoi
+{}/Drawing {}.qoi
+
+Disegno.qoi
+Drawing.qoi
+
+{} app consentita
+{} برنامه مجاز
+
+{} app consentite
+{} برنامه مجاز
+
+{} negata
+{} رد شده
+
+{} negate
+{} رد شده
+
+{} app consentita, {} negata
+{} برنامه مجاز، {} رد شده
+
+{} app consentita, {} negate
+{} برنامه مجاز، {} رد شده
+
+{} app consentite, {} negata
+{} برنامه مجاز، {} رد شده
+
+{} app consentite, {} negate
+{} برنامه مجاز، {} رد شده
+
+Visualizzatore di documenti
+نمایشگر سند
+
+Solitario
+ورق تک‌نفره
+
+App Android
+برنامه‌های Android
+
+@Shift+
+Shift+
+
+@Space
+Space
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+بالا
+
+@Down
+پایین
+
+@Left
+چپ
+
+@Right
+راست
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+در حال ارسال
+
+@Receiving
+در حال دریافت
+
+@Sent
+ارسال شد
+
+@Latest
+تازه‌ترین
+
+@to
+به
+
+@app allowed
+برنامه مجاز
+
+@apps allowed
+برنامه مجاز
+
+@denied
+رد شده
+
+@First
+اول
+
+@Last
+آخر
+
+@of
+از
+
+@at
+ساعت
+
+@lunedì
+دوشنبه
+
+@martedì
+سه‌شنبه
+
+@mercoledì
+چهارشنبه
+
+@giovedì
+پنج‌شنبه
+
+@venerdì
+جمعه
+
+@sabato
+شنبه
+
+@domenica
+یکشنبه
+
+@letter0
+د
+
+@letter1
+س
+
+@letter2
+چ
+
+@letter3
+پ
+
+@letter4
+ج
+
+@letter5
+ش
+
+@letter6
+ی
+
+@gennaio
+ژانویه
+
+@febbraio
+فوریه
+
+@marzo
+مارس
+
+@aprile
+آوریل
+
+@maggio
+مه
+
+@giugno
+ژوئن
+
+@luglio
+ژوئیه
+
+@agosto
+اوت
+
+@settembre
+سپتامبر
+
+@ottobre
+اکتبر
+
+@novembre
+نوامبر
+
+@dicembre
+دسامبر
+
+@app File
+فایل‌ها
+
+@reminders
+برنامه‌های justOS را امتحان کنید\nدر تنظیمات کاغذدیواری انتخاب کنید\n[x] justOS را راه بیندازید\n
+
+@notes welcome
+به «یادداشت‌ها» خوش آمدید\n\nایده‌هایتان را اینجا بنویسید: خط اول عنوان می‌شود و همه چیز خودبه‌خود ذخیره می‌شود.\n\nچند میانبر:\n• Ctrl+N یادداشت جدید\n• Ctrl+F جستجو در همهٔ یادداشت‌ها\n• Ctrl+L فهرست نشانه‌دار\n• Ctrl+P سنجاق کردن یادداشت به بالا\n

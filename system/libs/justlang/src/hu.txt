@@ -1,0 +1,7873 @@
+# hu: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+A számítógép fiókja
+
+Utente
+Felhasználó
+
+Togli dalla scrivania
+Eltávolítás az asztalról
+
+Aggiungi alla scrivania
+Hozzáadás az asztalhoz
+
+Impostazioni di sistema…
+Rendszerbeállítások…
+
+Schermata
+Képernyőkép
+
+Blocca schermo
+Képernyő zárolása
+
+Sospendi
+Alvó állapot
+
+Rilascia qui
+Húzza ide
+
+Con JustOS Link
+JustOS Link segítségével
+
+Zip accanto al file
+Zip a fájl mellé
+
+Negli appunti
+Vágólapra
+
+Cerca negli appunti
+Keresés a vágólapon
+
+Quello che copi resta qui, anche dal telefono con Link.
+Amit másol, itt marad, a telefonról is, a Link révén.
+
+Prova con altre parole.
+Próbáljon más szavakat.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter beilleszt · Del töröl · Linkkel szinkronizálva
+
+Sulla scrivania
+Az asztalon
+
+Suggerite
+Javasolt
+
+Nessun risultato per “{}”
+Nincs találat erre: „{}”
+
+Notifiche
+Értesítések
+
+Notifica silenziata
+Értesítés némítva
+
+premi un tasto per sbloccare
+nyomjon le egy billentyűt a feloldáshoz
+
+premi un tasto per entrare
+nyomjon le egy billentyűt a belépéshez
+
+Bentornato
+Üdv újra
+
+Password errata
+Hibás jelszó
+
+Scrivi la password
+Írja be a jelszavát
+
+Non connesso
+Nincs kapcsolat
+
+Nessun adattatore
+Nincs adapter
+
+Disattivato
+Ki
+
+Attivo
+Be
+
+Non disturbare
+Ne zavarjanak
+
+Nessuna musica
+Nincs zene
+
+Apri Musica
+Zene megnyitása
+
+Riavvia
+Újraindítás
+
+Spegni
+Leállítás
+
+In carica
+Töltés
+
+Carica bassa
+Alacsony töltöttség
+
+Batteria
+Akkumulátor
+
+Alimentazione
+Energia
+
+Corrente
+Hálózatról
+
+Nessuna batteria
+Nincs akkumulátor
+
+Programmi aperti · metti in pausa quelli che non usi
+Futó programok · szüneteltesse, amit nem használ
+
+Nessun programma in esecuzione
+Nincs futó program
+
+Le app di sistema non si mettono in pausa.
+A rendszeralkalmazások nem szüneteltethetők.
+
+Gestione attività…
+Feladatkezelő…
+
+Nessuna notifica
+Nincs értesítés
+
+Le notifiche che arrivano restano qui.
+A beérkező értesítések itt maradnak.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (görgetéssel több)
+
+Reti disponibili
+Elérhető hálózatok
+
+Nessuna rete trovata
+Nem található hálózat
+
+Il Bluetooth è disattivato
+A Bluetooth ki van kapcsolva
+
+Nessun dispositivo
+Nincs eszköz
+
+Impostazioni Wi-Fi…
+Wi-Fi beállítások…
+
+Impostazioni Bluetooth…
+Bluetooth beállítások…
+
+Spegnere il computer?
+Leállítja a számítógépet?
+
+Le app aperte verranno chiuse.
+A megnyitott alkalmazások bezárulnak.
+
+Windows non è pronto
+A Windows nem áll készen
+
+{} si apre da solo
+{} magától megnyílik
+
+Calcolo il tempo che manca…
+Hátralévő idő becslése…
+
+Riprova
+Újra
+
+Da {}
+Feladó: {}
+
+Installata
+Telepítve
+
+Download in corso
+Letöltés
+
+Solo questa volta
+Csak most
+
+Ancora
+Ismét
+
+Trascina per scegliere un'area · Esc per uscire
+Húzással jelöljön ki területet · Esc: kilépés
+
+Fai clic su una finestra · Esc per uscire
+Kattintson egy ablakra · Esc: kilépés
+
+Fai clic per catturare lo schermo · Esc per uscire
+Kattintson a képernyő rögzítéséhez · Esc: kilépés
+
+Ritaglio salvato
+Kivágás elmentve
+
+Ritaglio non salvato
+A kivágás nincs elmentve
+
+Batteria al {}%
+Akkumulátor: {}%
+
+Collega l'alimentatore
+Csatlakoztassa a töltőt
+
+Pronti da installare
+Telepítésre kész
+
+Disco quasi pieno
+A lemez majdnem megtelt
+
+Connesso
+Csatlakoztatva
+
+Aggiungi widget
+Modulok hozzáadása
+
+Fine
+Kész
+
+Widget
+Modulok
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Nincs több hely az asztalon: távolítson el egy modult, vagy kicsinyítse.
+
+Non si può espellere: qualcosa la sta usando.
+Nem adható ki: valami használja.
+
+Buongiorno
+Jó reggelt
+
+Buon pomeriggio
+Jó napot
+
+Buonasera
+Jó estét
+
+Buonanotte
+Jó éjszakát
+
+Prossimi eventi
+Közelgő események
+
+Nessun evento questa settimana
+Nincs esemény ezen a héten
+
+Memoria {} su {}
+Memória: {} / {}
+
+Acceso da {} h {} min
+Fut: {} ó {} perce
+
+Con la batteria
+Akkumulátorról
+
+Collegata all'alimentatore
+Hálózathoz csatlakoztatva
+
+Quasi scarica
+Majdnem lemerült
+
+Carica sufficiente
+Töltöttség rendben
+
+Alimentazione di rete
+Hálózati áram
+
+Spazio
+Tárhely
+
+Niente in riproduzione
+Nincs lejátszás
+
+Aggiungi un widget
+Modul hozzáadása
+
+Clic per aggiungerlo
+Kattintson a hozzáadáshoz
+
+Sulla scrivania ci sono già tutti.
+Már mind az asztalon van.
+
+Applicazioni
+Alkalmazások
+
+Non installato: {}
+Nincs telepítve: {}
+
+Nessuna app può aprire questo tipo di file.
+Egy alkalmazás sem tudja megnyitni ezt a fájltípust.
+
+Non si è potuto avviare: {}
+Nem sikerült elindítani: {}
+
+«{}» si è chiuso per un errore.
+A(z) „{}” hiba miatt kilépett.
+
+Non si è avviato.
+Nem indult el.
+
+non trovo la voce di avvio di Windows
+nem található a Windows rendszerindítási bejegyzése
+
+Non riesco a riavviare in Windows
+Nem lehet Windowsba újraindítani
+
+Schermata salvata
+Képernyőkép elmentve
+
+Schermata non salvata
+A képernyőkép nincs elmentve
+
+Svuota cestino
+Kuka ürítése
+
+Mostra
+Megjelenítés
+
+Nuova finestra
+Új ablak
+
+Rimuovi dal dock
+Eltávolítás a Dockról
+
+Mantieni nel dock
+Megtartás a Dockban
+
+Impostazioni del dock…
+Dock beállításai…
+
+Il Cestino è già vuoto.
+A Kuka már üres.
+
+Cestino svuotato
+Kuka kiürítve
+
+Cestino non svuotato
+A Kuka nincs kiürítve
+
+Esci da schermo intero
+Kilépés a teljes képernyőből
+
+Schermo intero
+Teljes képernyő
+
+Riduci nel dock\tJust+M
+Kicsinyítés a Dockba\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Billentyűparancsok\tJust+K
+
+Chiudi la finestra\tJust+W
+Ablak bezárása\tJust+W
+
+Chiudi l'app\tJust+Q
+Kilépés\tJust+Q
+
+Non apre {}.
+Nem nyitható meg: {}.
+
+Nessuna finestra su questo desktop
+Nincs ablak ezen az asztalon
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Kattintson egy ablakra · húzza egy asztalra az áthelyezéshez · Esc: kilépés
+
+Nascondi i widget
+Modulok elrejtése
+
+Mostra i widget
+Modulok megjelenítése
+
+Cambia sfondo
+Háttérkép módosítása
+
+Impostazioni Schermo…
+Kijelzőbeállítások…
+
+Info su justOS
+A justOS névjegye
+
+Apri «Da Windows a justOS» con Just+Spazio
+A „Windowsról justOS-ra” megnyitása: Just+Szóköz
+
+Finestra
+Ablak
+
+Chiudi l'app
+Kilépés
+
+Riduci nel dock
+Kicsinyítés a Dockba
+
+Affianca
+Csempézés
+
+Just+Su, Giù
+Just+Fel, Le
+
+Il primo menu
+Az első menü
+
+Cerca e apri
+Keresés és megnyitás
+
+Desktop e finestre
+Asztalok és ablakok
+
+Finestra successiva
+Következő ablak
+
+Queste scorciatoie
+Ezek a billentyűparancsok
+
+Blocca
+Zárolás
+
+Mostra la scrivania
+Asztal megjelenítése
+
+Emoji e simboli
+Emoji és szimbólumok
+
+Cronologia degli appunti
+Vágólapelőzmények
+
+Istantanea dello schermo
+Képernyőkép
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Tartsa lenyomva a Just billentyűt
+
+Saluto
+Üdvözlet
+
+Eventi
+Események
+
+Il saluto e la data
+Az üdvözlet és a dátum
+
+Oggi, o tutto il mese
+A mai nap vagy az egész hónap
+
+Memoria, rete e da quanto è acceso
+Memória, hálózat és üzemidő
+
+Il brano che suona, con i comandi
+A szóló dal, vezérlőkkel
+
+L'ultima nota
+A legutóbbi jegyzet
+
+Le cose da fare
+Teendői
+
+La carica della batteria
+Az akkumulátor töltöttsége
+
+Lo spazio libero dei dischi
+Szabad hely a lemezeken
+
+Le app di una cartella del launchpad
+Egy indítópult-mappa alkalmazásai
+
+Piccolo
+Kicsi
+
+Medio
+Közepes
+
+Grande
+Nagy
+
+justOS si è dovuto fermare
+A justOS kénytelen volt leállni
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Olyan hiba történt, amelyet a rendszer nem tud magától kijavítani.
+
+Spegni e riaccendi il computer.
+Kapcsolja ki, majd újra be a számítógépet.
+
+Tramonto
+Naplemente
+
+Notte
+Éjszaka
+
+giù
+le
+
+paggiù
+pgdn
+
+Su
+Fel
+
+Giù
+Le
+
+Sinistra
+Balra
+
+Destra
+Jobbra
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} nem mappa
+
+{}: non si può spostare un volume
+{}: kötet nem helyezhető át
+
+{} non c'è più
+{} már nincs meg
+
+{} non può andare dentro sé stessa
+{} nem kerülhet önmagába
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Jegyzetek
+
+Promemoria
+Emlékeztetők
+
+Foto
+Fényképek
+
+Negozio
+Áruház
+
+Impostazioni
+Beállítások
+
+Gestione attività
+Feladatkezelő
+
+Terminale
+Terminál
+
+Tastiera su schermo
+Képernyő-billentyűzet
+
+Lente d'ingrandimento
+Nagyító
+
+Strumento di cattura
+Képmetsző
+
+Registratore di suoni
+Hangrögzítő
+
+Da Windows a justOS
+Windowsról justOS-ra
+
+Produttività
+Hatékonyság
+
+Multimedia
+Multimédia
+
+Giochi
+Játékok
+
+Sviluppatori
+Fejlesztők
+
+Ufficio
+Iroda
+
+Creatività
+Kreativitás
+
+Internet
+Internet
+
+Strumenti
+Eszközök
+
+Altre
+Egyéb
+
+Le app per macOS non funzionano su justOS.
+A macOS-alkalmazások nem működnek justOS-en.
+
+Si sta avviando: la finestra arriva tra poco.
+Indítás: az ablak hamarosan megjelenik.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+A Firefox már fut: nyissa meg ott a címet, vagy zárja be és próbálja újra.
+
+Serve Firefox per aprire le pagine web.
+Weboldalak megnyitásához Firefox szükséges.
+
+Si avvia con Wine…
+Indítás Wine-nal…
+
+Wine non è riuscito ad avviarlo.
+A Wine nem tudta elindítani.
+
+Un'altra installazione è ancora in corso.
+Még fut egy másik telepítés.
+
+L'installazione non è riuscita (codice {}).
+A telepítés nem sikerült (kód: {}).
+
+L'installazione non è partita.
+A telepítés nem indult el.
+
+Installo «{}»…
+„{}” telepítése…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+A Windows-fájl megnyitásához Wine kell, amely nincs a rendszeren.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Ez az AppImage-fajta (az első, elavult) nem nyílik meg justOS-en.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+AppImage megnyitásához előbb másolja a Saját mappa egyik mappájába.
+
+Si estrae, ci vuole un po'…
+Kicsomagolás, ez eltart egy ideig…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Az AppImage nem indult el: a justOS-nek FUSE nélküli Wayland-programok kellenek.
+
+Questo file .desktop non dice quale programma avviare.
+Ez a .desktop fájl nem adja meg, melyik programot indítsa.
+
+Il programma «{}» non è in questo sistema.
+A(z) „{}” program nincs a rendszeren.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+A Firefox már fut: nyissa meg ott az oldalt (Ctrl+O), vagy zárja be és próbálja újra.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Az .msp javítócsomagok nem működnek justOS-en: a frissítendő program telepítője kell.
+
+I pacchetti .msix non funzionano su justOS.
+Az .msix csomagok nem működnek justOS-en.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Vágólap érkezett innen: {}
+
+Link aperto da {}
+Hivatkozás megnyitva innen: {}
+
+vuole collegarsi a questo computer
+csatlakozni szeretne ehhez a számítógéphez
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Írja be ezt a kódot a telefonon. Ha nem Ön volt, utasítsa el.
+
+Scrivi lettere, tesi e documenti Word.
+Levelek, szakdolgozatok és Word-dokumentumok írása.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A LibreOffice szövegszerkesztője: Microsoft Word- (.docx, .doc) és OpenDocument-fájlokat nyit meg és ment, stílusokkal, táblázatokkal, képekkel és PDF-fel. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Ritocca foto e disegna, come Photoshop.
+Fényképek retusálása és rajzolás, mint a Photoshopban.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A GIMP 3 fényképeket és képeket szerkeszt: rétegek, maszkok, szűrők, ecsetek, szöveg; Photoshop-fájlokat (.psd) is megnyit. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektorgrafika: logók, ikonok, illusztrációk.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Az Inkscape vektorgrafikát rajzol, és SVG, PDF, PNG formátumba ment, mint az Illustrator. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Modellazione, animazione e rendering in 3D.
+3D modellezés, animáció és renderelés.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+A Blender 5.2 LTS 3D-ben modellez, szobrászkodik, animál és renderel (EEVEE és Cycles), csomópontokkal, szimulációkkal és videóvágással. A blender.org hivatalos kiadása, SHA-256 összeggel ellenőrizve; a processzorral rajzol (Mesa llvmpipe), így videokártya nélkül is működik. Az EEVEE-hez legalább 4 GB memória kell.
+
+Apre le app Android (.apk) con un doppio clic.
+Android-alkalmazások (.apk) megnyitása dupla kattintással.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Telepíti az Android Translation Layert: az Android futtatókörnyezetét (ART) a GTK 4-re átírt keretrendszerrel, így minden Android-alkalmazás justOS-ablakban nyílik meg, mint a többi. Telepítés után az .apk fájl dupla kattintással megnyílik. Az Alpine Linux csomagjaiból származik, aláírásaik ellenőrzésével. Sok alkalmazás az Android még hiányzó részeit használja: ezek üzenettel bezárulnak.
+
+Cerca gli accordi, trasponili e suona.
+Akkordok keresése, transzponálása és játék.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+A JustApps alkalmazása zenészeknek, justOS-re: megkeresi egy dal akkordjait az Ultimate Guitar és az Accordi e Spartiti oldalon, a dalszöveg fölött mutatja, transzponálja (hangnem és capo), C D E vagy Do Re Mi alakban írja, és a dalokat egy könyvtárban őrzi. justScriptben készült: az Áruház a tárolója justos/ mappájából tölti le.
+
+Le clip migliori di una live, dalla chat.
+Egy élő adás legjobb klipjei a csevegésből.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Illessze be egy Twitch-videó hivatkozását: a JustClip elolvassa a csevegést, megtalálja a csúcspontokat (nevetés, hype, emoji, nagybetűk), és FFmpeggel vízszintes vagy függőleges klipeket készít belőlük; az FFmpeget az Áruház telepíti. justScriptben készült: az Áruház a tárolója justos/ mappájából tölti le.
+
+Converti video, audio, immagini e documenti.
+Videók, hangok, képek és dokumentumok átalakítása.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Válasszon fájlt és formátumot: a JustConvert FFmpeget használ hanghoz és videóhoz, ImageMagicket képekhez, Pandocot és LibreOffice-t dokumentumokhoz, a JSON-t és a CSV-t pedig maga alakítja át. Megmondja, mely programok hiányoznak, és az Áruház telepíti őket. justScriptben készült: az Áruház a tárolója justos/ mappájából tölti le.
+
+Un assistente AI che lavora nei tuoi progetti.
+MI-asszisztens, amely a projektjeiben dolgozik.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Kérje meg a JustCode-ot, hogy olvassa, írja vagy javítsa egy projekt fájljait: az Ön által választott modellt (Gemini, Groq, OpenRouter, OpenAI vagy kompatibilis kiszolgáló) használja az Ön kulcsával, és minden módosítás és parancs előbb Önhöz kerül. justScriptben készült: az Áruház a tárolója justos/ mappájából tölti le.
+
+La posta elettronica, con calendario e rubrica.
+E-mail naptárral és névjegyekkel.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Thunderbird bármely fiók (Gmail, Outlook, saját) leveleit olvassa és írja, szűrőkkel, naptárral és névjegyekkel. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Legge PDF e documenti da stampare.
+PDF-ek és nyomtatható dokumentumok olvasása.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Az Evince PDF, PostScript, DjVu fájlokat és képregényeket (.cbz) nyit meg, kereséssel, könyvjelzőkkel és megjegyzésekkel. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Könnyű táblázatkezelő; Excel-fájlokat is megnyit.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Gnumeric gyors táblázatkezelő: képletek, diagramok; Excel-fájlokat (.xlsx, .xls) nyit meg és ment. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Appunti a mano e firme sui PDF.
+Kézírásos jegyzetek és aláírások PDF-eken.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Xournal++ szabadkézi jegyzeteket készít, és PDF-ekre ír vagy aláír. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Un editor di testo semplice e veloce.
+Egyszerű, gyors szövegszerkesztő.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Mousepad szövegfájlokat nyit meg és szerkeszt, lapokkal, kereséssel és kódszínezéssel. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Un ambiente per scrivere codice, leggero.
+Könnyű környezet kódíráshoz.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Geany több tucat nyelven ír kódot, színezéssel, kiegészítéssel és fordítással. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Trasferisce file con FTP e SFTP.
+Fájlátvitel FTP-n és SFTP-n.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A FileZilla FTP-, FTPS- vagy SFTP-kiszolgálóhoz kapcsolja a gépet, és mindkét irányba másol fájlokat. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Controlla da qui un altro computer.
+Másik számítógép vezérlése innen.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Remmina egy másik gép asztalát nyitja meg RDP-n (Windows), VNC-n vagy SSH-n. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Guarda le foto, veloce.
+Fényképek nézegetése, gyorsan.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Ristretto egy mappa képeit mutatja egymás után, teljes képernyőn vagy bélyegképekként. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Oltre ottanta solitari con le carte.
+Több mint nyolcvan pasziánsz.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider és még nyolcvan pasziánsz. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Cerca testo in migliaia di file, velocissimo.
+Szövegkeresés több ezer fájlban, nagyon gyorsan.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+A ripgrep reguláris kifejezést keres egy mappa minden fájljában, a .gitignore figyelembevételével. Példa: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Fájlok és mappák keresése név szerint.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+A find egyszerű, gyors alternatívája. Példa: fd .txt
+
+Mostra i file con i colori della sintassi.
+Fájlok megjelenítése szintaxisszínekkel.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Mint a cat, de szintaxiskiemeléssel és sorszámokkal. Példa: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Színes hexa megjelenítő.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+A fájl bináris tartalmát hexadecimálisan mutatja, bájttípus szerint színezve.
+
+Trova e sostituisci, facile.
+Keresés és csere egyszerűen.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Szöveget cserél fájlokban egyszerű szintaxissal. Példa: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interaktív fuzzy kereső.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Gépelés közben szűri a szöveglistákat. Példa: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+A JSON svájci bicskája.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+JSON-adatokat olvas, szűr és alakít át parancssorból.
+
+jq per YAML, JSON e XML.
+jq YAML-hez, JSON-hoz és XML-hez.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+YAML, JSON, XML és TOML fájlok olvasása és szerkesztése.
+
+Richieste web dal terminale.
+Webes kérések a terminálból.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Barátságos HTTP-kliens: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Markdown olvasása a terminálban.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Markdown-fájlokat mutat címsorokkal, listákkal és színekkel. Példa: glow README.md
+
+Quanto spazio occupano le cartelle.
+Mennyi helyet foglalnak a mappák.
+
+Un du più chiaro, con barre: dust sys:/home
+Átláthatóbb du, sávokkal: dust sys:/home
+
+Conta le righe di codice.
+Kódsorok számlálása.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Egy projekt statisztikája nyelvek szerint: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Modern fájllista.
+
+Come ls, con colori, icone e albero: eza --tree
+Mint az ls, színekkel, ikonokkal és fanézettel: eza --tree
+
+Differenze tra file, leggibili.
+Jól olvasható fájlkülönbségek.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Két fájl különbségeit mutatja színekkel és kiemeléssel.
+
+Esempi pratici dei comandi.
+Gyakorlati parancspéldák.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr oldalak: rövid példák több száz parancshoz. Példa: tldr tar
+
+Un editor di testo nel terminale.
+Szövegszerkesztő a terminálban.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Modern szerkesztő egértámogatással és ismerős billentyűparancsokkal (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Fájlkezelő a terminálban.
+
+Sfoglia le cartelle con la tastiera.
+Mappák böngészése billentyűzettel.
+
+La versione Windows di jq.
+A jq Windows-változata.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Ugyanaz a jq Windowsra fordítva: a justOS winrunnal futtatja.
+
+ripgrep compilato per Windows.
+Windowsra fordított ripgrep.
+
+La versione Windows (MinGW) di ripgrep.
+A ripgrep Windows (MinGW) változata.
+
+Registra e modifica l'audio, traccia per traccia.
+Hang felvétele és szerkesztése sávonként.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Az Audacity mikrofonról vagy hangkártyáról vesz fel, sávokat vág, fűz össze és kever, zajt szűr, sebességet és hangmagasságot változtat, és WAV, MP3, OGG, FLAC formátumba ment. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Scrivi spartiti e ascoltali.
+Kotta írása és meghallgatása.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A MuseScore bármely hangszerre ír kottát: hangok, akkordok, dalszöveg, gitártabulatúra; saját hangjaival lejátssza, kinyomtatja, és PDF, MusicXML, MIDI formátumba exportál. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Converte e taglia audio e video.
+Hang és videó átalakítása és vágása.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Az FFmpeg szinte minden hang- és videóformátumot átalakít (MP4, MKV, WebM, MP3, WAV…), vág, átméretez és letölti a streamelt videókat. Nincs ablaka: alkalmazások (például a JustClip és a JustConvert) és a Terminál használja. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Converte e ridimensiona le immagini.
+Képek átalakítása és átméretezése.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Az ImageMagick PNG, JPEG, WebP, GIF, TIFF és más formátumok között alakítja a képeket, átméretezi, forgatja és tömöríti őket. Nincs ablaka: alkalmazások (például a JustClip és a JustConvert) és a Terminál használja. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Converte i documenti tra Markdown, Word e HTML.
+Dokumentumok átalakítása Markdown, Word és HTML között.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+A Pandoc Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX és sok más formátum között alakítja a dokumentumokat. Nincs ablaka: alkalmazások (például a JustClip és a JustConvert) és a Terminál használja. A Debian 13 archívumából, a Debian aláírásával: az Áruház a szükséges csomagokat is letölti, és dpkg-vel telepíti.
+
+Scopri tutte le caselle senza far saltare una mina.
+Fedje fel az összes mezőt aknarobbanás nélkül.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Rajzoljon és fessen egérrel: ecsetek, alakzatok, színek és festékesvödör.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+A híres számrejtvény: egyesítse az egyforma lapkákat 2048-ig.
+
+Mangia le mele e cresci, senza morderti la coda.
+Egye meg az almákat és nőjön, a farkába harapás nélkül.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Minden sorban, oszlopban és négyzetben 1-től 9-ig a számok.
+
+Il gioco del tris contro il computer.
+Amőba a számítógép ellen.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} ezt akarta küldeni Önnek: {}, de nincs elég hely
+
+Registrazione
+Felvétel
+
+Invia al telefono
+Küldés telefonra
+
+Invio a {}
+Küldés ide: {}
+
+Roma
+Róma
+
+Londra
+London
+
+Lisbona
+Lisszabon
+
+Parigi
+Párizs
+
+Berlino
+Berlin
+
+Zurigo
+Zürich
+
+Atene
+Athén
+
+Bucarest
+Bukarest
+
+Mosca
+Moszkva
+
+Il Cairo
+Kairó
+
+Pechino
+Peking
+
+San Paolo
+São Paulo
+
+parola
+szó
+
+parole
+szó
+
+carattere
+karakter
+
+caratteri
+karakter
+
+riga
+sor
+
+righe
+sor
+
+processore
+processzor
+
+processori
+processzor
+
+volta
+találat
+
+volte
+találat
+
+brano
+dal
+
+brani
+dal
+
+Invia a {}
+Küldés ide: {}
+
+Invia appunti
+Vágólap küldése
+
+Appunti inviati al telefono
+Vágólap elküldve a telefonra
+
+gli appunti sono vuoti
+a vágólap üres
+
+testo troppo lungo
+a szöveg túl hosszú
+
+CONNESSI
+KAPCSOLÓDVA
+
+ABBINATI
+PÁROSÍTVA
+
+batteria {}% in carica
+akkumulátor {}% töltés alatt
+
+batteria {}%
+akkumulátor {}%
+
+guarda lo schermo
+a képernyőt nézi
+
+elenca i comandi, o ne spiega uno
+felsorolja a parancsokat, vagy elmagyaráz egyet
+
+elenca i file di una cartella (anche: dir)
+egy mappa fájljainak listája (még: dir)
+
+cambia la cartella corrente
+az aktuális mappa váltása
+
+mostra un file di testo (anche: type)
+szövegfájl megjelenítése (még: type)
+
+mostra i byte di un file in esadecimale
+egy fájl bájtjai hexadecimálisan
+
+riscrive un file con un testo
+fájl felülírása szöveggel
+
+aggiunge una riga di testo a un file
+szövegsor hozzáadása fájlhoz
+
+crea una cartella (anche quelle intermedie)
+mappa létrehozása (a köztesekkel együtt)
+
+elimina un file o una cartella (anche: del)
+fájl vagy mappa törlése (még: del)
+
+rinomina o sposta dentro lo stesso volume
+átnevezés vagy áthelyezés egy köteten belül
+
+copia un file
+fájl másolása
+
+elenca i volumi montati
+a csatolt kötetek listája
+
+elenca dischi e partizioni
+lemezek és partíciók listája
+
+crea un volume JustFS su un disco
+JustFS kötet létrehozása egy lemezen
+
+cerca errori in un volume
+hibakeresés egy köteten
+
+smonta un volume (prima di togliere il disco)
+kötet leválasztása (a lemez eltávolítása előtt)
+
+elenca i dispositivi e i loro driver
+az eszközök és illesztőprogramjaik listája
+
+gestisce i driver
+az illesztőprogramok kezelése
+
+mostra o cambia il layout della tastiera
+billentyűzetkiosztás megjelenítése vagy váltása
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adapter, eszközök, párosítás
+
+quanta memoria è in uso
+mennyi memória van használatban
+
+programmi e thread in esecuzione
+futó programok és szálak
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+egy Linux-program függő jelzései és szálmaszkjai (pid nélkül: a függő jelzéssel bíró programok)
+
+termina un programma
+program leállítása
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+a Ctrl+Z-vel felfüggesztett vagy bg-vel folytatott programok
+
+riprende in primo piano un programma sospeso
+felfüggesztett program folytatása előtérben
+
+fa ripartire un programma sospeso senza aspettarlo
+felfüggesztett program folytatása várakozás nélkül
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+mit futtat az egyes processzor, és a programok okozta TLB-ürítések
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+hol várt a kernel zárra, és hol tartotta legtovább a mutexeit
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+hol jár egy Linux-program egy szála (könyvtár+eltolás), mintavétellel; busy: a négy legforgalmasabb
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+néhány másodperc alatt (2): mennyit volt tétlen minden processzor, a legforgalmasabb szálak, a Linux-programok rendszerhívásai
+
+le porte di messaggi con un nome, e di chi sono
+a névvel bíró üzenetportok és tulajdonosaik
+
+cosa possono usare le app fuori dalla loro sandbox
+mit használhatnak az alkalmazások a homokozón kívül
+
+gli aggiornamenti delle app installate
+a telepített alkalmazások frissítései
+
+gli aggiornamenti di justOS: i due slot di sistema
+a justOS frissítései: a két rendszerhely
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+az UEFI firmware rendszerindítási bejegyzései; next: a következő indításhoz, egyszer
+
+installa justOS su un disco di questo computer, cancellandolo
+a justOS telepítése a gép egyik lemezére, törléssel
+
+prova a spostare e copiare file come quando li trascini
+fájlok áthelyezésének és másolásának próbája, mint húzáskor
+
+avvia un programma (basta anche: <programma>)
+program indítása (<program> is elég)
+
+le linee di interrupt e gli interrupt a messaggio
+a megszakítási vonalak és az üzenetalapú megszakítások
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+hálózati csatolók és címek; a cím kézzel vagy DHCP-ből
+
+manda richieste ICMP echo
+ICMP echo kéréseket küld
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi hálózatok: keresés, csatlakozás, elfelejtés
+
+cerca l'indirizzo di un nome di host
+egy állomásnév címének lekérdezése
+
+scarica dal web (http e https)
+letöltés a webről (http és https)
+
+la somma SHA-256 di un file
+egy fájl SHA-256 összege
+
+informazioni su questo computer
+információ erről a számítógépről
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+akkumulátor, hőmérsékletek és firmware (ACPI); sim: álakkumulátor a felület kipróbálásához
+
+data e ora
+dátum és idő
+
+il fuso orario e l'ora dalla rete
+az időzóna és az idő a hálózatról
+
+da quanto tempo il computer è acceso
+mióta van bekapcsolva a gép
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+a rendszernapló, a legutóbbi munkamenet vagy összeomlás is; save: az USB-meghajtókra írja
+
+mostra sullo schermo i messaggi di debug
+a hibakereső üzenetek a képernyőn
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+a Linux-programok rendszerhívásait a naplóba írja: csak a sikerteleneket, csak néhányat, csak egy szálét
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+a mostantól indított Linux-programok környezete
+
+scrive un testo
+szöveget ír ki
+
+mostra una notifica sulla scrivania
+értesítést jelenít meg az asztalon
+
+rallenta le animazioni della barra (per filmarle)
+lelassítja a sáv animációit (filmezéshez)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+ál USB-meghajtó az asztalon (képernyőképekhez)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+mint három ujj az érintőpadon, dx és dy µm-rel mozgatva (jobbra és le pozitív); end: felemeli őket
+
+mostra il testo degli appunti, o ci mette quello dato
+a vágólap szövegét mutatja, vagy az ott megadottat teszi rá
+
+pulisce lo schermo (anche: cls)
+a képernyő törlése (még: cls)
+
+riavvia il computer (anche: reboot)
+a gép újraindítása (még: reboot)
+
+spegne il computer (anche: off)
+a gép leállítása (még: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+alvás, a memória tápellátásával (még: sleep): RAM-ba (S3) vagy bekapcsolva (s2idle); billentyű, bekapcsológomb vagy a megadott másodpercek ébresztik fel
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+program telepítése az Áruházból (még: pkg); a .deb a dpkg-hez kerül
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian-csomagok: a .deb telepítése a Debian archívumából szükséges csomagokkal (mint az apt), vagy csomag név szerint; a .deb dupla kattintása ugyanez, ablakkal
+
+rimuove un programma installato dal Negozio
+az Áruházból telepített program eltávolítása
+
+riproduce un file audio
+hangfájl lejátszása
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+hang lejátszása (érték nélkül: 440 Hz, 500 ms)
+
+mostra o cambia il volume
+a hangerő megjelenítése vagy módosítása
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+a hangkimenetek (hangszórók, Bluetooth fejhallgató): listázza, vagy kiválasztja, hol szóljon a rendszer
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: a közeli eszközök, fájlok és szövegek küldése, a beérkezők elfogadása vagy elutasítása
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: a csatlakozott és párosított telefonok, a párosító kód, fájlok és csengetés a telefonra
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+a gép neve: megjeleníti, módosítja, vagy ellenőrzi a küldő DHCP-csomagot
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+a kirajzolt, de a felület nyelvi katalógusából hiányzó szövegek (a fordítás teszteléséhez)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+az első indítás beállítása: hol tart, vagy kérdés nélkül késznek jelöli (automatikus tesztekhez)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+a profilok (Base, Studio, Dev Kit): melyek vannak és melyek kiválasztottak, hol tart a programjaik telepítése; hozzáad egyet, vagy újrapróbálja a sikerteleneket
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+a képernyőfelbontások listája, váltás, a felület méretének vagy a monitorok elrendezésének módosítása
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+hány képkockát rajzolt a felület az elmúlt másodpercben; vagy beállítja a másodpercenkénti maximumot
+
+<disco> <etichetta>
+<lemez> <címke>
+
+<file> <testo>
+<fájl> <szöveg>
+
+<host> [numero]
+<gazdagép> [darab]
+
+<nome>
+<név>
+
+<percorso>
+<útvonal>
+
+<programma> [argomenti]
+<program> [argumentumok]
+
+<testo>
+<szöveg>
+
+<tid>|busy [campioni]
+<tid>|busy [minták]
+
+<titolo> <testo> [icona]
+<cím> <szöveg> [ikon]
+
+[-r] <percorso>
+[-r] <útvonal>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NÉV=érték | NÉV=]
+
+[add <profilo> | retry]
+[add <profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[parancs]
+
+[idle | ram] [secondi] | check
+[idle | ram] [másodperc] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <lemez> [--yes-erase <kód>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zóna> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <bejegyzés>]
+
+[nome | check]
+[név | check]
+
+[nome]
+[név]
+
+[numero]
+[szám]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[útvonal]
+
+[righe]
+[sorok]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[másodperc]
+
+[testo]
+[szöveg]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <szorzó> | normal
+
+usb <nome> | usb off
+usb <név> | usb off
+
+Menu Start
+Start menü
+
+troppi file
+túl sok fájl
+
+troppi processi
+túl sok folyamat
+
+{} ({} file)
+{} ({} fájl)
+
+{} file
+{} fájl
+
+nessuna risposta
+nincs válasz
+
+file cambiato
+a fájl megváltozott
+
+niente da inviare
+nincs mit küldeni
+
+non ricevuto
+nem érkezett meg
+
+risposta strana
+váratlan válasz
+
+spazio esaurito
+nincs több hely
+
+Scaricati pieno
+a Letöltések megtelt
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, fordítóprogramok (C, C++, Rust, Go, Java, Python, JavaScript és mások: a compila <file> lefordítja és futtatja) és terminálos eszközök (ripgrep, fd, delta, jq). Hamarosan: legördülő terminál, felületvizsgáló, Git-állapot a Fájlok mappáiban és SSH-kulcsok a Beállításokban.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+a justOS logója és a rendszer adatai (még: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+a billentyűzet háttérvilágítása, ha a firmware engedi
+
+[livello | on | off | up | down]
+[szint | on | off | up | down]
+
+Widget di {}
+{} modulja
+
+Il widget di un'app
+Egy alkalmazás modulja
+
+L'app non lo mostra più
+Az alkalmazás már nem jeleníti meg
+
+Pacchetti Debian: {}.
+Debian-csomagok: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian-csomagok: {} és még {}.
+
+Pacchetti aggiornati
+Csomagok frissítve
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Új verziójú Debian-csomagok: {}. A terminálban: deb upgrade.
+
+Cavo scollegato
+A kábel kihúzva
+
+[previous | crash] [righe] | save
+[previous | crash] [sorok] | save
+
+justOS si era bloccato
+A justOS összeomlott
+
+justOS non è stato spento
+A justOS nem lett leállítva
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+A legutóbbi napló itt van: sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Nem lejátszható hangfájl
+
+Questo tipo di file audio non è supportato
+Ez a hangfájltípus nem támogatott
+
+Il file audio è rovinato
+A hangfájl sérült
+
+programmi Linux sul disco di installazione: {}
+Linux-programok a telepítőlemezen: {}
+
+i programmi Linux non sono aperti
+a Linux-programok nincsenek megnyitva
+
+programmi Linux: {}: {}
+Linux-programok: {}: {}
+
+Del monitor principale: gli altri usano la loro
+A fő monitoré: a többi a sajátját használja
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{} bájtos szektorok: a justOS 512 vagy 4096 bájtos szektorú lemezre kerülhet
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096 bájtos szektorok: a gép csak UEFI módban tudja indítani, a justOS viszont most BIOS-ból indult
+
+justOS userà i primi {} dei {} del disco
+a justOS a lemez {} / {} helyét fogja használni
+
+Panoramica
+Áttekintés
+
+Memoria
+Memória
+
+Archiviazione
+Tárhely
+
+Dispositivi
+Eszközök
+
+Aggiornamenti
+Frissítések
+
+Sistema
+Rendszer
+
+Processore
+Processzor
+
+Schermo
+Kijelző
+
+Grafica
+Grafika
+
+Framebuffer del firmware
+Firmware framebuffer
+
+Nessuno
+Nincs
+
+Energia
+Energia
+
+Avvio sicuro
+Biztonságos rendszerindítás
+
+Spento
+Ki
+
+Acceso da
+Bekapcsolva
+
+  {}: {} liberi su {} ({})\n
+  {}: {} szabad / {} ({})\n
+
+Copiate
+Másolva
+
+Copia le informazioni
+Információk másolása
+
+Scritto da zero, in Rust · © just
+Az alapoktól írva, Rust nyelven · © just
+
+{} in tutto
+összesen {}
+
+In uso
+Használatban
+
+Quello che il sistema e le app tengono.
+Amit a rendszer és az alkalmazások foglalnak.
+
+Cache dei dischi
+Lemezgyorsítótár
+
+File letti di recente: si libera da sola quando serve.
+Nemrég olvasott fájlok: szükség esetén magától felszabadul.
+
+Libera
+Szabad
+
+Pronta per le app.
+Alkalmazásoknak elérhető.
+
+{} volumi · {} liberi su {}
+{} kötet · {} szabad / {}
+
+{} liberi su {}{}
+{} szabad / {}{}
+
+In memoria: si svuota allo spegnimento
+A memóriában: leállításkor kiürül
+
+{} dispositivi, tutti con un driver
+{} eszköz, mindegyikhez van illesztőprogram
+
+Tutti
+Mind
+
+Senza driver
+Illesztőprogram nélkül
+
+Tutti hanno un driver
+Mindegyiknek van illesztőprogramja
+
+Ogni dispositivo di questo computer funziona con justOS.
+A számítógép minden eszköze működik justOS-szel.
+
+Classe
+Osztály
+
+Revisione
+Változat
+
+Nessun driver per questo dispositivo.
+Ehhez az eszközhöz nincs illesztőprogram.
+
+gestito dal sistema
+a rendszer kezeli
+
+Non ancora controllato
+Még nincs ellenőrizve
+
+Cerca se c'è una versione nuova di justOS.
+Keressen új justOS-verziót.
+
+justOS è aggiornato
+A justOS naprakész
+
+La {} è l'ultima versione.
+A(z) {} a legújabb verzió.
+
+C'è una versione nuova
+Új verzió érhető el
+
+justOS {} è pronto da installare.
+A justOS {} telepítésre kész.
+
+justOS {} è nelle release su GitHub.
+A justOS {} elérhető a GitHub kiadásai között.
+
+Scarico
+Letöltés
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} ({}%)
+
+Installo
+Telepítés
+
+Scrivo justOS {} accanto a questo sistema… {}%
+A justOS {} írása e rendszer mellé… {}%
+
+Pronto al riavvio
+Újraindításra kész
+
+justOS {} parte al prossimo riavvio.
+A justOS {} a következő újraindításkor indul.
+
+Non riuscito
+Sikertelen
+
+Riavvia ora
+Újraindítás most
+
+Cerca aggiornamenti
+Frissítések keresése
+
+Annulla
+Mégse
+
+Passa a
+Váltás erre:
+
+Torna a
+Visszatérés ide:
+
+Le due copie di justOS
+A justOS két példánya
+
+ (in prova: se non parte, si torna indietro)
+ (próbaidőben: ha nem indul el, visszaáll)
+
+L'altra
+A másik
+
+Al riavvio
+Újraindításkor
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+A frissítés a másik példányra íródik: a használatban lévő változatlan marad.
+
+Modifica
+Szerkesztés
+
+Vista
+Nézet
+
+Info sistema
+A számítógép névjegye
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Csak akkor párosítson, ha az eszköz ugyanazt a kódot mutatja.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Írja be a kódot az eszközön, majd nyomjon Entert. Ez az ablak magától bezárul.
+
+Scrivi il codice che mostra il dispositivo.
+Írja be az eszközön látható kódot.
+
+Associa
+Párosítás
+
+Errore
+Hiba
+
+Troppo grande
+Túl nagy
+
+Non si divide per zero
+Nullával nem lehet osztani
+
+Solo interi da 0 a 40
+Csak egész számok 0 és 40 között
+
+Base
+Alap
+
+Scientifica
+Tudományos
+
+Cronologia
+Előzmények
+
+un clic riprende il risultato.
+kattintással újra használhatja az eredményt.
+
+Cancella la cronologia
+Előzmények törlése
+
+Calcolatrice
+Számológép
+
+Copia il risultato
+Eredmény másolása
+
+Incolla
+Beillesztés
+
+Cancella
+Törlés
+
+Lunedì
+Hétfő
+
+Martedì
+Kedd
+
+Mercoledì
+Szerda
+
+Giovedì
+Csütörtök
+
+Venerdì
+Péntek
+
+Sabato
+Szombat
+
+Domenica
+Vasárnap
+
+Blu
+Kék
+
+Verde
+Zöld
+
+Arancio
+Narancs
+
+Viola
+Lila
+
+Rosso
+Piros
+
+Giallo
+Sárga
+
+Tutto il giorno
+Egész nap
+
+Capodanno
+Újév
+
+Epifania
+Vízkereszt
+
+Festa della Liberazione
+A felszabadulás ünnepe
+
+Festa del Lavoro
+A munka ünnepe
+
+Festa della Repubblica
+A köztársaság ünnepe
+
+Ferragosto
+Nagyboldogasszony
+
+Ognissanti
+Mindenszentek
+
+Immacolata
+Szeplőtelen fogantatás
+
+Natale
+Karácsony
+
+Pasqua
+Húsvét
+
+Lunedì dell'Angelo
+Húsvéthétfő
+
+Oggi
+Ma
+
+Domani
+Holnap
+
+Scrivi un titolo
+Adjon meg címet
+
+L'ora d'inizio non va (es. 9:30)
+A kezdési idő nem érvényes (pl. 9:30)
+
+Nessun evento
+Nincs esemény
+
+Invio per aggiungerne uno
+Enter: új hozzáadása
+
+Nuovo evento
+Új esemény
+
+Mese
+Hónap
+
+Settimana
+Hét
+
+Modifica evento
+Esemény szerkesztése
+
+Titolo
+Cím
+
+Giorno
+Nap
+
+A un'ora
+Időpontban
+
+Dura tutto il giorno, senza un orario.
+Egész nap tart, időpont nélkül.
+
+Dalle
+Kezdete
+
+Colore
+Szín
+
+Elimina
+Törlés
+
+Salva
+Mentés
+
+Evento
+Esemény
+
+Vai a oggi
+Ugrás a mai napra
+
+Calendario
+Naptár
+
+Fotocamera
+Kamera
+
+Non salvata: {}
+Nincs elmentve: {}
+
+Usare la fotocamera?
+Használja a kamerát?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+A Kamera csak nyitott ablak mellett használja.
+
+Consenti
+Engedélyezés
+
+Non consentire
+Tiltás
+
+La fotocamera non è consentita
+A kamera nincs engedélyezve
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Ezt a Beállítások › Adatvédelem › Kamera alatt módosíthatja.
+
+Nessuna fotocamera trovata
+Nem található kamera
+
+La fotocamera si sta avviando…
+A kamera indul…
+
+Collega una webcam USB: si accende da sola.
+Csatlakoztasson USB-webkamerát: magától bekapcsol.
+
+Sono le {}.
+{} van.
+
+Sveglia
+Ébresztő
+
+Ora del mondo
+Világóra
+
+Sveglie
+Ébresztők
+
+Cronometro
+Stopper
+
+Timer
+Időzítő
+
+lunedì
+hétfő
+
+martedì
+kedd
+
+mercoledì
+szerda
+
+giovedì
+csütörtök
+
+venerdì
+péntek
+
+sabato
+szombat
+
+domenica
+vasárnap
+
+Una volta
+Egyszer
+
+Ogni giorno
+Minden nap
+
+Giorni feriali
+Hétköznapokon
+
+Fine settimana
+Hétvégén
+
+tra meno di un minuto
+kevesebb mint egy perc múlva
+
+Il tempo è scaduto.
+Lejárt az idő.
+
+Nessuna città
+Nincs város
+
+1 città
+1 város
+
+{} città
+{} város
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Adjon hozzá várost a + gombbal (vagy Ctrl+N).
+
+Ieri
+Tegnap
+
+Aggiungi una città
+Város hozzáadása
+
+Cerca una città
+Város keresése
+
+Nessuna città trovata
+Nem található város
+
+La prossima suona alle {}, {}
+A következő ekkor szól: {}, {}
+
+Nessuna sveglia
+Nincs ébresztő
+
+Nessuna sveglia attiva
+Nincs bekapcsolt ébresztő
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Adjon hozzá egyet a + gombbal (vagy Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Az ébresztők akkor szólnak, ha az Óra nyitva van, akár kicsinyítve is.
+
+Modifica sveglia
+Ébresztő szerkesztése
+
+Nuova sveglia
+Új ébresztő
+
+Ora non valida
+Érvénytelen időpont
+
+Ora
+Idő
+
+Nome
+Név
+
+Ripeti
+Ismétlés
+
+Ferma
+Leállítás
+
+In corso
+Fut
+
+Premi Spazio per partire
+Indítás: Szóköz
+
+Fermo
+Leállítva
+
+Giro
+Kör
+
+Azzera
+Nullázás
+
+Stop
+Stop
+
+Avvia
+Indítás
+
+Tempo del giro
+Köridő
+
+Totale
+Összesen
+
+Il tempo è scaduto
+Lejárt az idő
+
+In pausa
+Szüneteltetve
+
+Pausa
+Szünet
+
+Riprendi
+Folytatás
+
+Non valido: prova 7:30 o 90
+Érvénytelen: próbálja 7:30 vagy 90
+
+File
+Fájl
+
+Aggiungi una città o una sveglia
+Város vagy ébresztő hozzáadása
+
+Orologio
+Óra
+
+Spento: i telefoni non trovano questo computer
+Ki: a telefonok nem találják ezt a gépet
+
+Codice per abbinare {}
+Kód a párosításhoz: {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Nyissa meg a JustOS Linket a telefonon, ugyanazon a Wi-Fi hálózaton, és koppintson erre a gépre.
+
+Accendi Link per collegare un telefono.
+Kapcsolja be a Linket telefon összekapcsolásához.
+
+ · guarda lo schermo
+ · nézze a képernyőt
+
+Invia file
+Fájl küldése
+
+Squilla
+Csengetés
+
+{} {} · {} di {}
+{} {} · {} / {}
+
+Invio
+Küldés
+
+Ricezione
+Fogadás
+
+Dimentica
+Elfelejtés
+
+L'app per Android: justos.dev/link
+Az Android-alkalmazás: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Böngészőben: http://{}:{} · alkalmazás: justos.dev/link
+
+telefono non connesso
+a telefon nincs csatlakoztatva
+
+percorso non valido
+érvénytelen útvonal
+
+file non trovato
+a fájl nem található
+
+{} è connesso
+{} csatlakozott
+
+Codice per {}: {}
+Kód ehhez: {}: {}
+
+{} non inviato
+{} nincs elküldve
+
+{} non trovato
+{} nem található
+
+ci mette troppo
+túl sokáig tart
+
+non riesco a preparare la cartella di lavoro
+nem készíthető el a munkamappa
+
+dpkg non c'è in questo sistema
+a dpkg nincs a rendszeren
+
+dpkg non parte: {}
+a dpkg nem indul: {}
+
+{}: non è una cartella dello store
+{}: nem áruházmappa
+
+non riesco a estrarre l'archivio: {}
+nem bontható ki az archívum: {}
+
+non riesco a togliere {}: {}
+nem távolítható el: {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Nem olvasható a csomag: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+A fájl nem érvényes Debian-csomag, vagy sérült.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Ez a csomag 32 bites programokhoz (i386) való: a justOS csak amd64 vagy „all” csomagot telepít.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Ez a csomag más processzorhoz ({}) való: a justOS csak amd64 vagy „all” csomagot telepít.
+
+nome di pacchetto non valido
+érvénytelen csomagnév
+
+«{}» fa parte del sistema: non si toglie
+A(z) „{}” a rendszer része: nem távolítható el
+
+«{}» non è installato
+A(z) „{}” nincs telepítve
+
+un'altra installazione è in corso
+egy másik telepítés fut
+
+dpkg è finito con {}: {}
+a dpkg {} kóddal ért véget: {}
+
+Si scarica dall'archivio di Debian: {}
+Letöltve a Debian archívumából: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+1 további csomag is kell, letöltendő: {}
+
+Servono anche {} pacchetti, {} da scaricare
+{} további csomag is kell, letöltendő: {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+A Live CD-n nincs elég hely (kb. {} szabad hely kell): programok hozzáadásához telepítse a justOS-t lemezre.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Nincs elég hely: kb. {} szabad hely kell.
+
+«{}» è già installato, nella versione più recente ({})
+A(z) „{}” már telepítve van, a legújabb verzióban ({})
+
+non riesco a creare la cartella dei pacchetti
+nem hozható létre a csomagmappa
+
+Scarico {} ({} di {})…
+{} letöltése ({} / {})…
+
+Non riesco ad avviare l'installazione: {}.
+Nem indítható a telepítés: {}.
+
+Copio i file…
+Fájlok másolása…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Egy másik telepítés fut: várja meg, amíg befejeződik.
+
+Lo scaricamento non è riuscito: {}.
+A letöltés nem sikerült: {}.
+
+«{}» non risulta installato dopo dpkg.
+A(z) „{}” a dpkg után sem látszik telepítettnek.
+
+Fatto
+Kész
+
+non trovo il file
+a fájl nem található
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+a csomag nem másolható a rendszerbe (elfogyott a hely?)
+
+Scarico l'indice di {}: {} di {}
+{} indexének letöltése: {} / {}
+
+Leggo l'indice dei pacchetti…
+Csomagindex beolvasása…
+
+un altro pacchetto
+egy másik csomag
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+A csomag egyik fájlja ({}) már a(z) „{}” csomaghoz tartozik: nem írom felül.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Nem telepíthető: ezektől függ, amelyek nem illenek a rendszerbe: {}.
+
+Non va d'accordo con «{}», che è già installato.
+Ütközik a már telepített „{}” csomaggal.
+
+Lo spazio è finito durante l'installazione.
+A telepítés közben elfogyott a hely.
+
+Il pacchetto è per un altro tipo di processore.
+A csomag más processzortípushoz való.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+A telepítés egyik lépése (a csomag egy parancsfájlja) sikertelen volt.
+
+L'installazione non è riuscita.
+A telepítés nem sikerült.
+
+«{}» è installato
+A(z) „{}” telepítve
+
+Lo trovi nel launcher.
+Megtalálja az indítóban.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Nincs ablaka: a Terminálban használja, a „{}” paranccsal.
+
+Non ha una finestra né un comando da avviare.
+Nincs ablaka, sem indítható parancsa.
+
+«{}» è installato: lo trovi nel launcher.
+A(z) „{}” telepítve: megtalálja az indítóban.
+
+«{}» è installato. {}
+A(z) „{}” telepítve. {}
+
+Reinstalla
+Újratelepítés
+
+Aggiorna
+Frissítés
+
+Installa
+Telepítés
+
+Chiudi
+Bezárás
+
+Apri
+Megnyitás
+
+È già installato, nella stessa versione.
+Már telepítve van, ugyanebben a verzióban.
+
+Ora c'è la versione {}: verrà sostituita.
+Most a(z) {} verzió van telepítve: le lesz cserélve.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+A Debian archívumából: aláírt index, ellenőrzött fájlok.
+
+Installazione di «{}»
+„{}” telepítése
+
+Installazione
+Telepítés
+
+Leggo il pacchetto…
+Csomag beolvasása…
+
+Cerco quello che gli serve…
+Szükséges csomagok keresése…
+
+«{}» non si installa
+A(z) „{}” nem telepíthető
+
+Non posso aprire il pacchetto
+A csomag nem nyitható meg
+
+Un momento.
+Egy pillanat.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Hiányzik néhány szükséges csomag: keresés a Debian archívumában.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{} indexén nincs a kulcsától érvényes aláírás: nem használom
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{} indexén nincs érvényes Debian-aláírás: nem használom
+
+l'indice di {} non è firmato: non lo uso
+{} indexe nincs aláírva: nem használom
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{} indexe lejárt (vagy az óra siet)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{} csomagindexe nem egyezik az aláírttal
+
+l'indice di {} è danneggiato
+{} indexe sérült
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+hiányoznak a Debian archívum kulcsai (debian-archive-keyring): a letöltés nem ellenőrizhető
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+A(z) „{}” csomaghoz „{}” kell, amely sem a rendszeren, sem a Debian archívumában nincs.
+
+, che è installato
+, amely telepítve van
+
+non va d'accordo con
+ütközik ezzel:
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}” {} „{}”{}: nem távolítok el csomagokat, hogy helyet csináljak neki.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+A(z) „{}” újabb verziója kellene, de a(z) „{}” a telepítettet ({}) igényli.
+
+«{}» è per un altro tipo di processore ({}).
+A(z) „{}” más processzorhoz való ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+A(z) „{}” virtuális csomag: több csomag nyújtja, válasszon egyet
+
+«{}» non c'è nell'archivio di Debian
+A(z) „{}” nincs a Debian archívumában
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+az index nem ad SHA-256 összeget ehhez: „{}”, nem töltöm le
+
+«{}» scaricato non corrisponde all'indice firmato
+a letöltött „{}” nem egyezik az aláírt indexszel
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+nem menthetők a letöltött csomagok (elfogyott a hely?)
+
+Immagini
+Képek
+
+Anteprima
+Előnézet
+
+Pagine web
+Weboldalak
+
+Editor di testo
+Szövegszerkesztő
+
+Apri con Anteprima
+Megnyitás az Előnézettel
+
+Apri con Paint
+Megnyitás a Painttel
+
+Apri con Editor di testo
+Megnyitás Szövegszerkesztővel
+
+Virtuale
+Virtuális
+
+Nessuna
+Nincs
+
+Gestione disco
+Lemezkezelés
+
+Dischi
+Lemezek
+
+Nessun disco
+Nincs lemez
+
+{} · {} · liberi {} su {}
+{} · {} · {} szabad / {}
+
+Espelli
+Kiadás
+
+Sconosciuta
+Ismeretlen
+
+{} · non montata
+{} · nincs csatolva
+
+{}: non espulso ({})
+{}: nincs kiadva ({})
+
+Faccine
+Arcok
+
+Persone
+Emberek
+
+Cuori
+Szívek
+
+Natura
+Természet
+
+Cibo
+Étel
+
+Attività
+Tevékenységek
+
+Viaggi
+Utazás
+
+Oggetti
+Tárgyak
+
+Simboli
+Szimbólumok
+
+Le emoji che scegli compaiono qui
+A választott emojik itt jelennek meg
+
+Niente negli appunti
+A vágólap üres
+
+Quello che copi resta qui finché non spegni
+Amit másol, leállításig itt marad
+
+Emoji e appunti
+Emoji és vágólap
+
+Appunti
+Vágólap
+
+Cancella tutto
+Összes törlése
+
+Home
+Saját mappa
+
+Scrivania
+Asztal
+
+Documenti
+Dokumentumok
+
+Scaricati
+Letöltések
+
+Musica
+Zene
+
+Video
+Videók
+
+Cestino
+Kuka
+
+Immagine
+Kép
+
+Documento di testo
+Szöveges dokumentum
+
+Archivio
+Tömörített fájl
+
+Codice sorgente
+Forráskód
+
+Applicazione
+Alkalmazás
+
+Cartella
+Mappa
+
+Non si può spostare nel Cestino: {}
+Nem helyezhető a Kukába: {}
+
+Non si può eliminare: {}
+Nem törölhető: {}
+
+Nuova cartella
+Új mappa
+
+Nuova cartella {}
+Új mappa {}
+
+Non si può creare: {}
+Nem hozható létre: {}
+
+Il file è vuoto
+A fájl üres
+
+Ovunque
+Mindenhol
+
+Nessun risultato
+Nincs találat
+
+Cerca nei file
+Fájlok keresése
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Név szerint, akár kezdőbetűkkel vagy elírással. Idézőjelben a pontos szavak. Szövegfájlokban tartalom szerint is.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Egy lemezen sincs ilyen nevű vagy tartalmú elem.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+A(z) „{}” mappában nincs ilyen nevű vagy tartalmú elem. Keressen mindenhol.
+
+Progetti
+Projektek
+
+Nuova scheda
+Új lap
+
+Chiudi la scheda
+Lap bezárása
+
+Rinomina
+Átnevezés
+
+Sposta nel cestino
+Áthelyezés a Kukába
+
+Seleziona tutto
+Az összes kijelölése
+
+Cerca
+Keresés
+
+Vai
+Ugrás
+
+Cartella superiore
+Szülőmappa
+
+Scheda successiva
+Következő lap
+
+Risorse
+Helyek
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Amit töröl, itt marad, amíg ki nem üríti a Kukát.
+
+Il cestino è vuoto
+A Kuka üres
+
+Trascina qui i file da copiare.
+Húzza ide a másolandó fájlokat.
+
+La cartella è vuota
+A mappa üres
+
+Elimina definitivamente
+Végleges törlés
+
+Sposta nel Cestino
+Áthelyezés a Kukába
+
+Apri in una nuova scheda
+Megnyitás új lapon
+
+Mostra nella cartella
+Megjelenítés a mappában
+
+Svuota il Cestino
+Kuka ürítése
+
+Tutti i tipi
+Minden típus
+
+Cartelle
+Mappák
+
+Archivi
+Tömörített fájlok
+
+Codice
+Kód
+
+Processi
+Folyamatok
+
+Rete
+Hálózat
+
+Disco
+Lemez
+
+App
+Alkalmazások
+
+Programmi
+Programok
+
+Termina
+Befejezés
+
+ (nel dock)
+ (a Dockban)
+
+Niente si chiama «{}».
+Semmit sem hívnak így: „{}”.
+
+Nessun processo
+Nincsenek folyamatok
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Memória {} / {} · Hálózat {}/s · Lemez {}/s · fut {} ó {} perce
+
+Utilizzo
+Kihasználtság
+
+Del sistema
+Rendszer
+
+Cambi di contesto
+Kontextusváltások
+
+Dei programmi
+Programok
+
+Di justOS
+justOS
+
+Ne usa di più
+Legtöbbet használja
+
+Nessuna scheda di rete
+Nincs hálózati adapter
+
+1 scheda di rete
+1 hálózati adapter
+
+{} schede di rete
+{} hálózati adapter
+
+Ricevuti
+Fogadott
+
+Inviati
+Küldött
+
+Stato
+Állapot
+
+Connessa
+Csatlakoztatva
+
+Non connessa
+Nincs csatlakoztatva
+
+Indirizzo fisico
+Fizikai cím
+
+Letti
+Olvasott
+
+Scritti
+Írt
+
+Lettura
+Olvasás
+
+Scrittura
+Írás
+
+Cache
+Gyorsítótár
+
+Spazio in tutto
+Teljes hely
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+A program azonnal bezárul: minden el nem mentett adat elvész.
+
+Processo
+Folyamat
+
+Passa all'app
+Váltás az alkalmazásra
+
+Chiudi la finestra
+Ablak bezárása
+
+Termina il programma
+Program leállítása
+
+Nascondi i thread
+Szálak elrejtése
+
+Mostra i thread
+Szálak megjelenítése
+
+La mia musica
+Saját zene
+
+Suoni di justOS
+justOS hangok
+
+Tutti i brani
+Összes dal
+
+Preferiti
+Kedvencek
+
+Nessuna scheda audio: collegane una per ascoltare
+Nincs hangkártya: csatlakoztasson egyet a hallgatáshoz
+
+Libreria
+Zenetár
+
+In riproduzione
+Most szól
+
+Riproduci
+Lejátszás
+
+Casuale
+Keverés
+
+Cerca un brano
+Dal keresése
+
+Nessun brano
+Nincs dal
+
+Nessun preferito
+Nincs kedvenc
+
+Premi il cuore accanto a un brano (o L).
+Nyomja meg a szívet egy dal mellett (vagy L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Tegye MP3, FLAC vagy WAV fájljait a Zene mappába.
+
+Scegli un brano
+Válasszon dalt
+
+Controlli
+Vezérlők
+
+Riproduci o metti in pausa
+Lejátszás vagy szünet
+
+Brano successivo
+Következő dal
+
+Brano precedente
+Előző dal
+
+Avanti di 10 secondi
+Előre 10 másodpercet
+
+Indietro di 10 secondi
+Vissza 10 másodpercet
+
+Alza il volume
+Hangerő fel
+
+Abbassa il volume
+Hangerő le
+
+Brano
+Dal
+
+Aggiungi ai preferiti
+Hozzáadás a kedvencekhez
+
+Nuova nota
+Új jegyzet
+
+Nessun altro testo
+Nincs további szöveg
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Üdv a Jegyzetekben\n\nÍrja ide ötleteit: az első sor lesz a cím, és minden magától mentődik.\n\nNéhány billentyűparancs:\n• Ctrl+N új jegyzet\n• Ctrl+F keresés minden jegyzetben\n• Ctrl+L felsorolás\n• Ctrl+P a jegyzet rögzítése felülre\n
+
+Scrivi una nota…
+Írjon jegyzetet…
+
+Fissate
+Rögzítettek
+
+Prima
+Korábbiak
+
+Nota
+Jegyzet
+
+Cerca nelle note
+Keresés a jegyzetekben
+
+Nessuna nota
+Nincs jegyzet
+
+Premi Nuova nota per cominciare.
+Kezdéshez nyomja meg az Új jegyzet gombot.
+
+Nessuna nota aperta
+Nincs megnyitott jegyzet
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Válasszon egyet bal oldalt, vagy csak gépeljen: a jegyzet magától létrejön.
+
+Nota fissata
+Rögzített jegyzet
+
+Ultima modifica
+Utoljára módosítva
+
+Salvata
+Mentve
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+A jegyzet a Kukába kerül: onnan még visszaállítható.
+
+Fissa in alto
+Rögzítés felülre
+
+Elimina la nota
+Jegyzet törlése
+
+Taglia
+Kivágás
+
+Copia
+Másolás
+
+Elenco puntato
+Felsorolás
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Ceruza
+
+Pennello
+Ecset
+
+Evidenziatore
+Kiemelő
+
+Gomma
+Radír
+
+Riempimento
+Kitöltés
+
+Linea
+Vonal
+
+Rettangolo
+Téglalap
+
+Ellisse
+Ellipszis
+
+Contagocce
+Pipetta
+
+Impossibile aprire l'immagine
+A kép nem nyitható meg
+
+Non salvato: {}
+Nincs elmentve: {}
+
+Senza titolo
+Névtelen
+
+Nuovo
+Új
+
+Apri…
+Megnyitás…
+
+Salva con nome…
+Mentés másként…
+
+Tutte le foto
+Összes fénykép
+
+Preferite
+Kedvencek
+
+Le mie immagini
+Saját képek
+
+Sfondi
+Háttérképek
+
+È lo sfondo ora
+Mostantól ez a háttérkép
+
+Sfondo
+Háttérkép
+
+Piccole
+Kicsi
+
+Medie
+Közepes
+
+Grandi
+Nagy
+
+Nessuna preferita
+Nincs kedvenc
+
+Apri una foto e premi il cuore (o F).
+Nyisson meg egy fényképet, és nyomja meg a szívet (vagy F).
+
+Nessuno sfondo
+Nincs háttérkép
+
+Gli sfondi di sistema non ci sono.
+A rendszer háttérképei hiányoznak.
+
+Nessuna foto
+Nincs fénykép
+
+{} di {}
+{} / {}
+
+Immagine non leggibile
+Olvashatatlan kép
+
+Il file è rovinato o è troppo grande.
+A fájl sérült vagy túl nagy.
+
+Tipo
+Típus
+
+Pixel
+Képpont
+
+Dimensione
+Méret
+
+Modificata
+Módosítva
+
+Dove
+Hely
+
+Dettagli
+Részletek
+
+Miniature più grandi
+Nagyobb bélyegképek
+
+Miniature più piccole
+Kisebb bélyegképek
+
+Aggiungi alle preferite
+Hozzáadás a kedvencekhez
+
+Informazioni
+Információ
+
+Chiudi la foto
+Fénykép bezárása
+
+Salva come
+Mentés másként
+
+Nome del file
+Fájlnév
+
+Nessun file
+Nincs fájl
+
+{}: salva
+{}: mentés
+
+{}: apri
+{}: megnyitás
+
+Mai
+Soha
+
+Auto
+Auto
+
+Automatica
+Automatikus
+
+Non riuscito: {}
+Sikertelen: {}
+
+Il tuo nome
+Az Ön neve
+
+Nome del dispositivo
+Eszköznév
+
+Configurazione iniziale
+Kezdeti beállítás
+
+Risoluzione
+Felbontás
+
+Fuso orario
+Időzóna
+
+Indirizzo automatico
+Automatikus cím
+
+Disposizione
+Elrendezés
+
+Duplica
+Tükrözés
+
+Dimensione interfaccia
+Felület mérete
+
+Disposizione dei tasti
+Billentyűzetkiosztás
+
+Generale
+Általános
+
+Aspetto
+Megjelenés
+
+Suono
+Hang
+
+Tastiera
+Billentyűzet
+
+Data e ora
+Dátum és idő
+
+Blocco e password
+Zárolás és jelszó
+
+Accessibilità
+Kisegítő lehetőségek
+
+App predefinite
+Alapértelmezett alkalmazások
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Vezeték nélküli billentyűzetek és egerek. Keresés előtt kapcsolja az eszközt párosítási módba (többnyire egy gomb nyomva tartásával).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Az alkalmazásoknak nincs engedélyük, amíg meg nem adja: először rákérdeznek. Itt meggondolhatja magát.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Az idő magától pontos marad, ha van hálózat, akkor is, ha változik a nyári időszámítás.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+A jobb látáshoz és a justOS fizikai billentyűzet nélküli használatához.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+A frissítés a justOS másik példányára íródik: a használatban lévő az újraindításig változatlan marad, és ha az új nem indul el, magától visszaáll.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Az alkalmazás, amely dupla kattintásra megnyitja az egyes fájltípusokat. Egyszeri megnyitás: a Fájlokban jobb kattintás › Társítás.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+A hálózatok jelszavai ezen a gépen maradnak, ahol az alkalmazások nem érik el. Ha nincs kapcsolat, a justOS magától a legerősebb ismert hálózathoz csatlakozik.
+
+Collega
+Csatlakozás
+
+Scollega
+Leválasztás
+
+Neutro
+Semleges
+
+Turchese
+Türkiz
+
+Arancione
+Narancs
+
+Rosa
+Rózsaszín
+
+Consentito
+Engedélyezve
+
+Negato una volta: lo chiederà ancora una volta
+Egyszer elutasítva: még egyszer megkérdezi
+
+Negato
+Elutasítva
+
+Non ancora chiesto: lo chiederà quando serve
+Még nem kérdezett rá: szükség esetén megkérdezi
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Ha a gépben van ilyen, a justOS-nek még nincs hozzá illesztőprogramja.
+
+{} a {} · in attesa di un indirizzo
+{} – {} · címre várakozás
+
+Ricerca delle reti…
+Hálózatok keresése…
+
+Rete conosciuta
+Ismert hálózat
+
+Dal router: {}/{}
+Az útválasztótól: {}/{}
+
+Lo chiede al router appena c'è la rete
+Lekéri az útválasztótól, amint van hálózat
+
+Scritto a mano qui sotto
+Lent kézzel megadva
+
+Con il prefisso: 192.168.1.50/24
+Előtaggal: 192.168.1.50/24
+
+Il router della rete
+A hálózat útválasztója
+
+Vuoto: il router
+Üres: az útválasztó
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Érvénytelen cím: például 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Nem illik a megadott címhez
+
+Indirizzo salvato
+Cím elmentve
+
+Come ti saluta justOS
+Hogyan köszöntse a justOS
+
+La rifai al prossimo avvio
+Újrafuttatás a következő indításkor
+
+Versione
+Verzió
+
+Tema
+Téma
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Ablakok, Dock és sáv. Automatikus: reggel 7-től este 7-ig világos
+
+Colore d'accento
+Kiemelőszín
+
+Pulsanti, interruttori e ciò che è selezionato
+Gombok, kapcsolók és a kijelölt elemek
+
+Barra
+Sáv
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Elrejtés: félreáll egy ablak alatt; visszajön, ha a mutató alulra ér
+
+Dietro le finestre e nella schermata di blocco
+Az ablakok mögött és a zárolási képernyőn
+
+Scelta dal firmware: nessun driver video la può cambiare.
+A firmware választotta: videó-illesztőprogram nem módosíthatja.
+
+Testo e finestre più grandi
+Nagyobb szöveg és ablakok
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+A 125%-hoz legalább 1000 × 750-es képernyő kell
+
+Fluidità
+Simaság
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Legtöbb képkocka másodpercenként (Automatikus: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Mind ugyanazt az asztalt mutatja
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Koppintson egy monitorra, hogy fő legyen: ott van az óra és a Dock
+
+Il monitor a sinistra passa a destra
+A bal oldali monitor jobbra kerül
+
+Tutti i monitor mostrano la stessa cosa
+Minden monitor ugyanazt mutatja
+
+Volume
+Hangerő
+
+Suono di prova
+Próbahang
+
+Un breve tono al volume scelto
+Rövid hang a választott hangerőn
+
+Suono all'avvio
+Indítási hang
+
+Quando compare la scrivania
+Amikor megjelenik az asztal
+
+Scheda audio
+Hangkártya
+
+Volume e suoni compaiono quando ce n'è una.
+A hangerő és a hangok akkor jelennek meg, ha van ilyen.
+
+Questa foto non si può modificare
+Ez a fénykép nem szerkeszthető
+
+Gli sfondi di sistema non si eliminano
+A rendszer háttérképei nem törölhetők
+
+Nel Cestino
+A Kukába került
+
+Copia salvata
+Másolat elmentve
+
+Libero
+Szabad
+
+Luce
+Fényerő
+
+Contrasto
+Kontraszt
+
+Calore
+Melegség
+
+Salva una copia
+Másolat mentése
+
+manca la memoria
+nincs elég memória
+
+Manca la memoria
+Nincs elég memória
+
+Ruota e specchia
+Forgatás és tükrözés
+
+Ritaglia
+Körülvágás
+
+Ripristina
+Visszaállítás
+
+la foto non si legge
+a fénykép nem olvasható
+
+la foto è cambiata nel frattempo
+a fénykép közben megváltozott
+
+modificata
+szerkesztve
+
+Riduci movimento
+Mozgás csökkentése
+
+Finestre e barra cambiano subito, senza animazioni
+Az ablakok és a sáv azonnal változnak, animáció nélkül
+
+Contrasto elevato
+Nagy kontraszt
+
+Finestre opache, testo e bordi più netti
+Átlátszatlan ablakok, élesebb szöveg és keretek
+
+Segue il puntatore. Anche con Just + e Just -
+Követi a mutatót. Just + és Just - billentyűkkel is
+
+Scrivi con il mouse o con il tocco
+Gépelés egérrel vagy érintéssel
+
+Cerca se c'è una versione nuova di justOS
+Új justOS-verzió keresése
+
+Chiedo l'ultima versione
+Legújabb verzió lekérdezése
+
+La {} è l'ultima versione
+A(z) {} a legújabb verzió
+
+justOS {} è pronto da installare
+A justOS {} telepítésre kész
+
+justOS {} è nelle release su GitHub
+A justOS {} elérhető a GitHub kiadásai között
+
+{}%, accanto a questo sistema
+{}%, e rendszer mellé
+
+justOS {} parte al prossimo riavvio
+A justOS {} a következő újraindításkor indul
+
+Le app del Negozio sono aggiornate
+Az Áruház alkalmazásai naprakészek
+
+1 app da aggiornare
+1 frissítendő alkalmazás
+
+{} app da aggiornare
+{} frissítendő alkalmazás
+
+Copia in uso
+Használt példány
+
+Quella che parte adesso
+Ez indul most
+
+L'altra copia
+A másik példány
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Visszatéréshez: A számítógép névjegye › Frissítések
+
+Firefox si installa dal Negozio
+A Firefox az Áruházból telepíthető
+
+Si aprono con un doppio clic in File
+A Fájlokban dupla kattintással nyílnak meg
+
+Le lettere e i simboli dei tasti
+A billentyűk betűi és szimbólumai
+
+Presa dalla rete
+A hálózatról
+
+Dalla rete, appena c'è la connessione
+A hálózatról, amint van kapcsolat
+
+Dall'orologio del computer
+A számítógép órájából
+
+Ora automatica
+Idő automatikus beállítása
+
+Con l'ora legale dove c'è
+Nyári időszámítással, ahol érvényes
+
+Orologio del computer in UTC
+A gép órája UTC-ben
+
+Lascialo spento se sul computer c'è anche Windows
+Hagyja kikapcsolva, ha Windows is van a gépen
+
+Chiesta per sbloccare il computer
+A számítógép feloldásához kéri
+
+Nessuna: il computer si sblocca senza
+Nincs: a gép jelszó nélkül oldható fel
+
+Blocca dopo
+Zárolás ennyi idő után
+
+Senza usare il computer
+A számítógép használata nélkül
+
+Compare qui quando justOS ne trova uno.
+Itt jelenik meg, amikor a justOS talál egyet.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Néhány másodpercig: billentyűzetek, egerek és más közeli eszközök
+
+Cerca dispositivi
+Eszközök keresése
+
+non associato
+nincs párosítva
+
+Nessuna app ha ancora chiesto qualcosa.
+Még egyetlen alkalmazás sem kért semmit.
+
+Quando un'app lo chiederà, la troverai qui.
+Ha egy alkalmazás kéri, itt találja.
+
+Tutti i permessi
+Minden engedély
+
+Nessuna app l'ha chiesto
+Egy alkalmazás sem kérte
+
+{} app, non ancora chiesto
+{} alkalmazás, még nem kérdezte
+
+Scuro
+Sötét
+
+Chiaro
+Világos
+
+Automatico
+Automatikus
+
+Sempre visibile
+Mindig látható
+
+Si nasconde
+Elrejtés
+
+Spenta
+Ki
+
+Prova
+Teszt
+
+Chiedi di nuovo
+Kérdezzen újra
+
+Indietro
+Vissza
+
+Apri il Negozio
+Áruház megnyitása
+
+Scambia
+Csere
+
+Disconnetti
+Kapcsolat bontása
+
+Connetti
+Csatlakozás
+
+Risultati per “{}”
+Találatok erre: „{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Engedélykérés, hogy egy alkalmazás {}. Ki: elutasítva, több kérdés nélkül.
+
+Imposta
+Beállítás
+
+Nuova password
+Új jelszó
+
+Togli
+Eltávolítás
+
+Usa
+Használat
+
+Password della rete
+Hálózati jelszó
+
+Principale
+Fő
+
+Non si può cambiare ora
+Most nem módosítható
+
+Password tolta
+Jelszó eltávolítva
+
+Password impostata
+Jelszó beállítva
+
+Nome salvato
+Név elmentve
+
+Al prossimo avvio
+A következő indításkor
+
+Monitor principale cambiato
+Fő monitor módosítva
+
+Monitor scambiati
+Monitorok felcserélve
+
+Monitor affiancati
+Monitorok egymás mellett
+
+Monitor duplicati
+Monitorok tükrözve
+
+Risoluzione non disponibile
+A felbontás nem érhető el
+
+Dimensione non disponibile
+A méret nem érhető el
+
+Di nuovo dal router
+Ismét az útválasztótól
+
+Fuso orario cambiato
+Időzóna módosítva
+
+Tastiera cambiata
+Billentyűzet módosítva
+
+Bluetooth spento
+Bluetooth kikapcsolva
+
+Bluetooth acceso
+Bluetooth bekapcsolva
+
+Nessun dispositivo trovato
+Nem található eszköz
+
+Trovato un dispositivo
+Eszköz található
+
+Associato e collegato
+Párosítva és csatlakoztatva
+
+Collegato
+Csatlakoztatva
+
+Scollegato
+Leválasztva
+
+Dimenticato: per usarlo di nuovo va associato
+Elfelejtve: a használathoz párosítsa újra
+
+Sezione precedente
+Előző szakasz
+
+Sezione successiva
+Következő szakasz
+
+Risoluzione dello schermo
+Képernyőfelbontás
+
+Blocco automatico
+Automatikus zárolás
+
+Processi e uso del processore
+Folyamatok és processzorhasználat
+
+App e aggiornamenti
+Alkalmazások és frissítések
+
+File eliminati
+Törölt fájlok
+
+Calcolo
+Számítás
+
+Invio per copiarlo
+Enter a másoláshoz
+
+App di justOS
+justOS alkalmazások
+
+Inizio
+Kezdőlap
+
+Contenuto
+Tartalom
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+A mikrofon nincs engedélyezve: módosítsa a Beállítások › Adatvédelem alatt
+
+Nessun microfono collegato: si registra silenzio
+Nincs mikrofon: csend kerül felvételre
+
+Non si sente: {}
+Nem játszható le: {}
+
+Impossibile leggere la registrazione
+A felvétel nem olvasható
+
+Registrazioni
+Felvételek
+
+Nessuna registrazione
+Nincs felvétel
+
+Premi il tasto rosso per cominciare.
+Kezdéshez nyomja meg a piros gombot.
+
+Usare il microfono?
+Használja a mikrofont?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+A Hangrögzítő csak a gomb megnyomása alatt vesz fel a mikrofonról.
+
+Interrompi
+Leállítás
+
+Registra
+Felvétel
+
+Senza il microfono non si registra
+Mikrofon nélkül nem lehet felvenni
+
+Programmati
+Ütemezett
+
+Contrassegnati
+Megjelölt
+
+Completati
+Befejezett
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Próbálja ki a justOS alkalmazásait\nVálasszon háttérképet a Beállításokban\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Próbálja ki a justOS alkalmazásait\nVálasszon háttérképet a Beállításokban\n[x] A justOS elindítása\n
+
+Le mie liste
+Saját listák
+
+Nome della lista
+Lista neve
+
+Nuova lista
+Új lista
+
+Niente da fare
+Nincs teendő
+
+1 da fare
+1 teendő
+
+{} da fare
+{} teendő
+
+Nuovo promemoria (Invio per aggiungerlo)
+Új emlékeztető (Enter: hozzáadás)
+
+Nessuno completato
+Egy sincs befejezve
+
+Quello che spunti finisce qui.
+Amit kipipál, ide kerül.
+
+Niente per oggi
+Mára nincs teendő
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+A mai (vagy korábbi) határidejű emlékeztetők.
+
+Niente in programma
+Nincs ütemezett elem
+
+Dai un giorno a un promemoria: compare qui.
+Adjon napot egy emlékeztetőnek: itt jelenik meg.
+
+Nessun contrassegno
+Nincs megjelölt elem
+
+Contrassegna un promemoria con F.
+Emlékeztető megjelölése: F.
+
+Niente da fare. Ottimo!
+Nincs teendő. Remek!
+
+Scrivi sopra per aggiungere un promemoria.
+Új emlékeztetőhöz írjon fentre.
+
+Nuovo promemoria
+Új emlékeztető
+
+Contrassegna
+Megjelölés
+
+Scadenza
+Határidő
+
+Tra una settimana
+Egy hét múlva
+
+Scopri
+Felfedezés
+
+Installate
+Telepítve
+
+Tutte
+Mind
+
+Risultati
+Találatok
+
+In evidenza
+Kiemelt
+
+Tutte le app
+Minden alkalmazás
+
+Nessuna app installata dal Negozio
+Nincs az Áruházból telepített alkalmazás
+
+Nessuna app
+Nincs alkalmazás
+
+Cerca «{}» su GitHub
+„{}” keresése a GitHubon
+
+Aggiorno il catalogo…
+Katalógus frissítése…
+
+Ottieni
+Letöltés
+
+La trovi tra le applicazioni.
+Megtalálja az alkalmazások között.
+
+Si usa nel Terminale.
+A Terminálban használható.
+
+Installazione non riuscita: {}
+A telepítés nem sikerült: {}
+
+Serve una connessione a internet.
+Internetkapcsolat szükséges.
+
+Controlla ora
+Ellenőrzés most
+
+Aggiorna tutte
+Összes frissítése
+
+Aggiorna le app automaticamente
+Alkalmazások automatikus frissítése
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Hatóránként; a megnyitott alkalmazás bezáráskor frissül
+
+Le tue app sono aggiornate
+Az alkalmazásai naprakészek
+
+Chiede anche: {}
+Ezt is kéri: {}
+
+Si installa quando chiudi l'app
+Az alkalmazás bezárásakor települ
+
+Scaricato
+Letöltve
+
+Aggiornata
+Frissítve
+
+Puoi installarla di nuovo quando vuoi.
+Bármikor újratelepítheti.
+
+Non si è potuta rimuovere: {}
+Nem sikerült eltávolítani: {}
+
+Cerco su GitHub…
+Keresés a GitHubon…
+
+GitHub non risponde
+A GitHub nem válaszol
+
+«{}» su GitHub
+„{}” a GitHubon
+
+Nessun progetto trovato
+Nem található projekt
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Ebben a kiadásban nincs justOS-verzió (statikus Linux, Windows x64 vagy Android).
+
+app per justOS
+alkalmazás justOS-hez
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+A GitHub-alkalmazásokat a justOS nem ellenőrzi: csak megbízható projektet telepítsen.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Illessze be egy projekt hivatkozását: a justOS megkeresi a megfelelő verziót, és rákérdez a telepítésre.
+
+Incolla un link con Ctrl+V
+Illesszen be hivatkozást: Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+A kiadás fájljai között (statikus) Linux-program, Windows x64 program vagy Android-alkalmazás kell.
+
+Questo non sembra un link di GitHub
+Ez nem tűnik GitHub-hivatkozásnak
+
+Un link è fatto così: github.com/autore/progetto
+A hivatkozás ilyen: github.com/szerző/projekt
+
+Cerco una versione di {} per justOS…
+A(z) {} justOS-verziójának keresése…
+
+{} non ha ancora pubblicato release.
+A(z) {} még nem adott ki kiadást.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+A(z) {} egyik kiadásában (a legújabb: {}) sincs statikus Linux-, Windows x64 vagy Android-program.
+
+Nessuna versione per justOS
+Nincs justOS-verzió
+
+Nessuna descrizione
+Nincs leírás
+
+{} · app per justOS
+{} · alkalmazás justOS-hez
+
+È installata.
+Telepítve van.
+
+La sto installando…
+Telepítés folyamatban…
+
+Altri file di questa versione
+A verzió többi fájlja
+
+Rimuovi
+Eltávolítás
+
+{} · {} di {}
+{} · {} / {}
+
+Ultima
+Legújabb
+
+Provenienza
+Eredet
+
+Fonte
+Forrás
+
+Licenza
+Licenc
+
+Novità
+Újdonságok
+
+Descrizione
+Leírás
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nEngedélyek: kérheti, hogy {}. Az első alkalommal Ön dönt, és a Beállítások Alkalmazás-adatvédelem részében módosíthatja.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nElérhető a(z) {} verzió (az Öné: {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nA Terminálban a „{}” paranccsal használható.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nWindows-program: a justOS winrunnal indítja, amely a Windows funkcióinak egy részét ismeri.
+
+Controlla gli aggiornamenti
+Frissítések keresése
+
+Categorie
+Kategóriák
+
+Cerca app
+Alkalmazások keresése
+
+il catalogo non è disponibile ({})
+a katalógus nem érhető el ({})
+
+il catalogo è danneggiato
+a katalógus sérült
+
+il catalogo è vuoto
+a katalógus üres
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+A GitHub kéri, várjon egy kicsit az újabb keresés előtt
+
+GitHub ha mandato una risposta illeggibile
+A GitHub olvashatatlan választ küldött
+
+la firma dell'indice è illeggibile
+az index aláírása olvashatatlan
+
+la firma dell'indice non è valida
+az index aláírása érvénytelen
+
+l'indice è illeggibile
+az index olvashatatlan
+
+l'indice ({}) è più vecchio di uno già visto ({})
+az index ({}) régebbi egy már látottnál ({})
+
+il file scaricato non corrisponde all'indice
+a letöltött fájl nem egyezik az indexszel
+
+l'aggiornamento non è scaricato
+a frissítés nincs letöltve
+
+sto già controllando
+az ellenőrzés már folyik
+
+È disponibile una nuova versione di {}.
+A(z) {} új verziója érhető el.
+
+{} app hanno una nuova versione.
+{} alkalmazásnak van új verziója.
+
+Aggiornamenti disponibili
+Frissítések érhetők el
+
+{} Apri il Negozio.
+{} Nyissa meg az Áruházat.
+
+nessun aggiornamento per questa app
+nincs frissítés ehhez az alkalmazáshoz
+
+{} è aggiornata
+A(z) {} frissítve
+
+Ora c'è la versione {}.
+Most a(z) {} verzió van telepítve.
+
+Aggiornamento non riuscito
+A frissítés nem sikerült
+
+solo il sistema può farlo
+ezt csak a rendszer teheti meg
+
+scaricato, aspetta il tuo consenso
+letöltve, az Ön beleegyezésére vár
+
+scaricato, si installa alla chiusura
+letöltve, bezáráskor települ
+
+non riuscito: {}
+sikertelen: {}
+
+Altro
+Egyéb
+
+Copiato
+Másolva
+
+Schermo copiato
+Képernyő másolva
+
+Cerca un comando
+Parancs keresése
+
+Nessun comando trovato
+Nem található parancs
+
+Pulisci
+Törlés
+
+Copia tutto
+Összes másolása
+
+Pulisci lo schermo
+Képernyő törlése
+
+Interrompi il comando
+Parancs megszakítása
+
+Non si può aprire: {}
+Nem nyitható meg: {}
+
+File troppo grande (limite: 4 MiB)
+A fájl túl nagy (korlát: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Nem szövegfájl (érvénytelen UTF-8 vagy NUL bájtok)
+
+Niente da sostituire
+Nincs mit cserélni
+
+Testo più grande
+Nagyobb szöveg
+
+Testo più piccolo
+Kisebb szöveg
+
+Carattere monospaziato
+Rögzített szélességű betű
+
+Numeri di riga
+Sorszámok
+
+Recenti
+Legutóbbiak
+
+I file che apri o salvi compaiono qui.
+A megnyitott vagy mentett fájlok itt jelennek meg.
+
+Apri un file…
+Fájl megnyitása…
+
+Non ancora salvato
+Még nincs elmentve
+
+Vai alla riga (1–{})
+Ugrás sorra (1–{})
+
+Trova
+Keresés
+
+Sostituisci con
+Csere erre
+
+Sostituisci
+Csere
+
+Modificato
+Módosítva
+
+Salvato
+Mentve
+
+Trova successivo
+Következő keresése
+
+Vai alla riga…
+Ugrás sorra…
+
+Ingrandisci il testo
+Nagyítás
+
+Riduci il testo
+Kicsinyítés
+
+Dimensione normale
+Normál méret
+
+Il file non c'è più
+A fájl már nincs meg
+
+Il testo è stato salvato in Documenti come «{}».
+A szöveg a Dokumentumokba mentve „{}” néven.
+
+ · {} di {}
+ · {} / {}
+
+Adatta
+Igazítás
+
+Il file è rovinato o in un formato che justOS non legge.
+A fájl sérült, vagy a justOS nem tudja olvasni a formátumát.
+
+Dimensioni
+Méretek
+
+Sullo schermo
+A képernyőn
+
+girata di {}°
+elforgatva {}°-kal
+
+Peso
+Fájlméret
+
+Adatta alla finestra
+Ablakhoz igazítás
+
+Dimensioni reali
+Valódi méret
+
+Ingrandisci
+Nagyítás
+
+Riduci
+Kicsinyítés
+
+Ruota a destra
+Forgatás jobbra
+
+Ruota a sinistra
+Forgatás balra
+
+Immagine precedente
+Előző kép
+
+Immagine successiva
+Következő kép
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just billentyű, vagy Just+Szóköz a kereséshez
+
+Barra delle applicazioni
+Tálca
+
+Il dock in basso: le app aperte e quelle che tieni
+Az alsó Dock: futó és megtartott alkalmazások
+
+Esplora file (Win+E)
+Fájlkezelő (Win+E)
+
+File, con Just+E
+Fájlok, Just+E
+
+Pannello di controllo
+Vezérlőpult
+
+Impostazioni, con Just+,
+Beállítások, Just+,
+
+Gestione attività, con gli stessi tasti
+Feladatkezelő, ugyanazokkal a billentyűkkel
+
+Uguali: la finestra dopo, chiudi la finestra
+Ugyanaz: következő ablak, ablak bezárása
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D: asztal, Just+L: zárolás
+
+Visualizzazione attività (Win+Tab)
+Feladatnézet (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: ablakok és asztalok
+
+Strumento di cattura (Win+Maiusc+S)
+Képmetsző (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc a teljes képernyőhöz
+
+Si aprono con un doppio clic (Wine è già dentro)
+Dupla kattintással nyílnak (a Wine beépített)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 és exFAT olvasható és írható
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Beállítások › Kisegítő lehetőségek: nagyító, kontraszt, képernyő-billentyűzet
+
+Arrivi da Windows?
+Windowsról érkezik?
+
+Ecco dove trovi quello che usavi.
+Itt találja, amit eddig használt.
+
+Ho capito
+Értem
+
+non parte: {}
+nem indul: {}
+
+wineboot è finito con {}, prefisso completo: {}
+a wineboot {} kóddal ért véget, a prefix teljes: {}
+
+meno di un minuto
+kevesebb mint egy perc
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+használja a kamerát
+
+Microfono
+Mikrofon
+
+usare il microfono
+használja a mikrofont
+
+Posizione
+Helyadatok
+
+conoscere la tua posizione
+ismerje a tartózkodási helyét
+
+usare la rete
+használja a hálózatot
+
+usare il Bluetooth
+használja a Bluetooth-t
+
+Cartella {}
+{} mappa
+
+accedere al disco {}:
+hozzáférjen ehhez a lemezhez: {}:
+
+accedere alla cartella {}
+hozzáférjen ehhez a mappához: {}
+
+Consentire a {} di {}?
+Engedélyezi, hogy a(z) {} {}?
+
+Potrà scattare foto e registrare video.
+Fényképezhet és videót vehet fel.
+
+Potrà registrare l'audio.
+Hangot vehet fel.
+
+Potrà sapere dove si trova il computer.
+Megtudhatja, hol van a számítógép.
+
+Potrà collegarsi a Internet.
+Csatlakozhat az internethez.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Kereshet, párosíthat és csatlakoztathat Bluetooth-eszközöket.
+
+Potrà mostrarti avvisi sulla scrivania.
+Értesítéseket jeleníthet meg az asztalon.
+
+Potrà leggere e cambiare i file che ci sono.
+Olvashatja és módosíthatja az ottani fájlokat.
+
+Ho capito, cancella questo disco
+Megértettem, a lemez törlése
+
+la chiavetta
+a pendrive
+
+dal CD
+CD-ről
+
+il CD
+a CD
+
+dalla scheda di memoria
+memóriakártyáról
+
+la scheda
+a kártya
+
+da un disco esterno
+külső lemezről
+
+il disco esterno
+a külső lemez
+
+dal disco esterno
+külső lemezről
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+A Firefox már telepítve van: Ctrl+Szóközzel találja meg, mint bármely alkalmazást, fájlt vagy beállítást.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+A Ctrl+Szóköz alkalmazásokat, fájlokat és beállításokat keres, és számol is.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+A Windows- és Linux-alkalmazások dupla kattintással nyílnak: a Wine már telepítve van.
+
+I programmi per Linux si aprono con un doppio clic.
+A Linux-programok dupla kattintással nyílnak.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+A justOS frissítései a rendszer második helyére kerülnek: ha az új verzió nem indul el, a gép magától visszaáll az előzőre.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Az Áruházban olyan játékok vannak, mint a 2048 és a Sudoku, és eszközök, mint a BusyBox és a Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+A világos vagy sötét témát a Beállításokban választhatja ki.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+Az F3 minden ablakot és virtuális asztalt megmutat.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L zárolja a képernyőt; a PrtSc képernyőképet ment a Képek közé.
+
+Manca meno di un minuto
+Kevesebb mint egy perc van hátra
+
+Manca circa un minuto
+Körülbelül egy perc van hátra
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+A(z) „{}” lemez megváltozott: ellenőrizze és válassza ki újra.
+
+Il disco «{}» non c'è più.
+A(z) „{}” lemez eltűnt.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+A(z) „{}” lemez megváltozott vagy eltűnt: ellenőrizze és válasszon újra.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+A justOS most {} fut. Telepítse a számítógép egyik lemezére: onnan gyorsabban indul, és {} már nem kell majd.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Néhány percig tart, utána vegye ki ezt: {}, majd indítsa újra a gépet.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Legalább {} méretű lemez kell. Törlés előtt rákérdezek.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Ha csak kipróbálja, egyetlen lemezhez sem nyúlunk.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CD-ről a CD rendszere települ, Firefox és Wine nélkül.
+
+Scegli il disco
+Válasszon lemezt
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+A szabad helyet tartalmazó lemezeken a meglévő mellé is telepítheti.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+A választott lemezen minden törlődik.
+
+Non trovo dischi su cui installare justOS
+Nem található lemez a justOS telepítéséhez
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+A lemez, amelyről a justOS fut ({}), itt nem látszik. Csatlakoztasson másikat: magától megjelenik.
+
+{} dischi: scorri per vederli tutti
+{} lemez: görgessen mindhez
+
+Come installare justOS?
+Hogyan telepítse a justOS-t?
+
+Sul disco «{}» · {} · {}
+A(z) „{}” lemezen · {} · {}
+
+Accanto a quello che c'è
+A meglévő mellé
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Semmi sem törlődik: a justOS a lemez {} szabad helyére kerül. Bekapcsoláskor választhatja ki, melyik rendszer induljon.
+
+Su tutto il disco
+Az egész lemezre
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+A(z) {} lemez: minden törlődik, és csak a justOS lesz rajta.
+
+Consigliato
+Ajánlott
+
+Cancellare questo disco?
+Törli ezt a lemezt?
+
+Questo disco {}.
+Ez a lemez {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+A justOS a lemez {} szabad helyére, saját partícióra kerül: a meglévőhöz nem nyúl. Újraindításkor a justOS nyílik meg; utána a gép a szokásos módon indul, a justOS pedig a rendszerindítási menüből választható (F12, F11 vagy Esc rögtön bekapcsolás után).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Ha folytatja, a lemezen minden végleg törlődik: fájlok, fényképek, programok és más operációs rendszerek. Nem állítható helyre.
+
+su «{}» · {}
+ezen: „{}” · {}
+
+Passo {} di {}
+{}. lépés / {}
+
+Lo sapevi?
+Tudta?
+
+Non spegnere il computer e non togliere {}.
+Ne kapcsolja ki a gépet, és ne vegye ki ezt: {}.
+
+justOS è installato
+A justOS telepítve van
+
+il disco
+a lemez
+
+Togli {} e riavvia: si aprirà justOS.
+Vegye ki ezt: {}, majd indítsa újra: a justOS fog megnyílni.
+
+Togli {} e riavvia: il computer partirà da {}.
+Vegye ki ezt: {}, majd indítsa újra: a gép erről indul: {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Ezután a gép a szokásos módon indul: a justOS indításához válassza a rendszerindítási menüben, amely általában az F12, F11 vagy Esc billentyűvel nyílik rögtön bekapcsolás után.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Ha ismét {} indul el, vagy a justOS nem található, válassza ezt a gép rendszerindítási menüjében: {}. A menü általában F12, F11 vagy Esc billentyűvel nyílik rögtön bekapcsolás után.
+
+L'installazione non è riuscita
+A telepítés nem sikerült
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+A lemez tartalmához nem nyúltunk. Megpróbálhatja újra.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+A(z) {} lemez részben felül lett írva: a korábbi tartalma elveszett, és így nem indul el. Megpróbálhatja újra.
+
+Sul disco non è stato scritto niente: è com'era prima.
+A lemezre semmi sem íródott: olyan, mint előtte.
+
+Cancella e installa
+Törlés és telepítés
+
+Avanti
+Tovább
+
+Prova senza installare
+Kipróbálás telepítés nélkül
+
+Continua a provare
+Próbálás folytatása
+
+Preparo il disco
+Lemez előkészítése
+
+Copio il sistema
+Rendszer másolása
+
+Copio le applicazioni
+Alkalmazások másolása
+
+Verifico la copia
+Másolat ellenőrzése
+
+Ultimi ritocchi
+Utolsó simítások
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: nem olvasható a(z) {}. szektor (hiba: {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: nem írható a(z) {}. szektor (hiba: {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: a lemez nem erősíti meg az írást (hiba: {})
+
+è vuoto
+üres
+
+contiene dati che justOS non riconosce
+olyan adatokat tartalmaz, amelyeket a justOS nem ismer fel
+
+Windows (cifrato con BitLocker)
+Windows (BitLockerrel titkosítva)
+
+dati di justOS («{}»)
+justOS-adatok („{}”)
+
+dati che justOS non riconosce
+justOS által fel nem ismert adatok
+
+contiene solo una partizione di avvio
+csak rendszerindító partíciót tartalmaz
+
+protetto da scrittura
+írásvédett
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{} bájtos szektorok: a justOS egyelőre csak 512 bájtos szektorú lemezre kerülhet
+
+justOS userà i primi 2,2 TB dei {} del disco
+a justOS a lemez {} méretéből az első 2,2 TB-ot használja
+
+Disco senza nome
+Névtelen lemez
+
+l'immagine del sistema non ha un'intestazione valida
+a rendszerképnek nincs érvényes fejléce
+
+l'immagine del sistema è danneggiata
+a rendszerkép sérült
+
+manca {}, che serve all'avvio sicuro
+hiányzik: {}, amely a biztonságos rendszerindításhoz kell
+
+i caricatori del disco di avvio non sono validi
+a rendszerindító lemez betöltői érvénytelenek
+
+il disco di avvio non ha il caricatore BIOS di justOS
+a rendszerindító lemezen nincs meg a justOS BIOS-betöltő
+
+la partizione di avvio finisce prima
+a rendszerindító partíció idő előtt véget ér
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} hiányzik: ez a justOS-példány nem tudja magát telepíteni
+
+{}: i caricatori non sono validi
+{}: a betöltők érvénytelenek
+
+il caricatore UEFI non è valido
+az UEFI-betöltő érvénytelen
+
+un'installazione è già in corso
+már fut egy telepítés
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} nem olyan lemez, amelyre a justOS telepíthető (a futó rendszer lemeze soha nem az)
+
+{} non si può usare: {}
+{} nem használható: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: a lemez túl kicsi: legalább {} kell
+
+la partizione di avvio non ha posto
+a rendszerindító partíción nincs hely
+
+non riesco a staccare il volume {}: dal disco: {}
+nem választható le a(z) {} kötet a lemezről: {}
+
+inizio del disco
+a lemez eleje
+
+il disco è troppo piccolo
+a lemez túl kicsi
+
+partizione di avvio
+rendszerindító partíció
+
+controllo della partizione di avvio
+rendszerindító partíció ellenőrzése
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+a visszaolvasott BIOS-betöltő nem egyezik: a lemez hibás
+
+volume di sistema
+rendszerkötet
+
+il volume scritto non si rilegge
+a kiírt kötet nem olvasható vissza
+
+{}: riletto non è una cartella
+{}: visszaolvasva nem mappa
+
+{}: il collegamento riletto non corrisponde
+{}: a visszaolvasott hivatkozás nem egyezik
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: a lemezről visszaolvasott fájl nem egyezik: a lemez hibás
+
+controllo del volume
+kötet ellenőrzése
+
+il controllo del volume scritto ha trovato {} problemi
+a kiírt kötet ellenőrzése {} hibát talált
+
+non riesco ad avviare l'installazione
+a telepítés nem indítható el
+
+il disco di avvio non ha la partizione EFI
+a rendszerindító lemezen nincs EFI-partíció
+
+la partizione EFI esce dal disco
+az EFI-partíció túlnyúlik a lemezen
+
+nella partizione EFI manca {}
+{} hiányzik az EFI-partícióról
+
+{} non è valido
+{} érvénytelen
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+a lemez partíciós táblája (GPT) nem ép: nem nyúlok hozzá
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+a GPT biztonsági másolata nem egyezik: előbb javítsa Windows alatt (vagy partíciókezelővel)
+
+la GPT riletta non corrisponde: il disco ha problemi
+a visszaolvasott GPT nem egyezik: a lemez hibás
+
+il disco è protetto da scrittura
+a lemez írásvédett
+
+il disco ha settori da {} byte
+a lemez szektorai {} bájtosak
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+a lemezen nincs EFI-partíció: a rajta lévő rendszer nem UEFI módban indul
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+nincs szabad hely a lemezen: csináljon helyet egy partíció zsugorításával (Windowsban: Lemezkezelés, „Kötet zsugorítása”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+a lemez szabad helye {}, legalább {} kell: csináljon helyet egy partíció zsugorításával (Windowsban: Lemezkezelés, „Kötet zsugorítása”)
+
+{} non è un disco su cui installare justOS
+{} nem olyan lemez, amelyre a justOS telepíthető
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+a(z) {} megerősítő kódja nem {}: a lemez megváltozott, vagy a kód hibás
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+a justOS BIOS módban indult: indítsa újra, és válassza a pendrive UEFI bejegyzését
+
+la partizione EFI è sparita
+az EFI-partíció eltűnt
+
+la partizione EFI supera il limite LBA a 32 bit
+az EFI-partíció a 32 bites LBA-korláton túl van
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: az EFI-partíción {} szabad, kb. {} kell
+
+la GPT del disco non ha più posti per una partizione
+a lemez GPT táblájában nincs hely újabb partíciónak
+
+lo spazio libero esce dal disco
+a szabad hely túlnyúlik a lemezen
+
+controllo della partizione EFI
+EFI-partíció ellenőrzése
+
+{} non si ritrova nella partizione EFI
+{} nem található újra az EFI-partíción
+
+{}: la dimensione riletta non corrisponde
+{}: a visszaolvasott méret nem egyezik
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+a visszaolvasott UEFI-betöltő nem egyezik: a lemez hibás
+
+{} riletto non corrisponde: il disco ha problemi
+{} visszaolvasva nem egyezik: a lemez hibás
+
+i caricatori BIOS riletti non corrispondono
+a visszaolvasott BIOS-betöltők nem egyeznek
+
+BOOT.CTL riletto non corrisponde
+a visszaolvasott BOOT.CTL nem egyezik
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+egy rendszerhely visszaolvasva nem egyezik: a lemez hibás
+
+tabella delle partizioni
+partíciós tábla
+
+l'MBR riletto non corrisponde: il disco ha problemi
+a visszaolvasott MBR nem egyezik: a lemez hibás
+
+voce di avvio
+rendszerindítási bejegyzés
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+A justOS telepítve van, de a firmware nem fogadta el a rendszerindítási bejegyzést ({}): a gép rendszerindítási menüjéből indítsa, a(z) {} fájlt választva
+
+il disco «{}» è stato scollegato durante l'installazione
+a(z) „{}” lemez leválasztódott a telepítés közben
+
+{}: non è un nome 8.3
+{}: nem 8.3 formátumú név
+
+la partizione di avvio è piena
+a rendszerindító partíció megtelt
+
+una partizione di avvio di {} MiB non può essere FAT16
+egy {} MiB méretű rendszerindító partíció nem lehet FAT16
+
+troppi file nella partizione di avvio
+túl sok fájl a rendszerindító partíción
+
+la partizione di avvio non è FAT
+a rendszerindító partíció nem FAT
+
+la partizione di avvio non è FAT16
+a rendszerindító partíció nem FAT16
+
+la FAT della partizione di avvio gira in tondo
+a rendszerindító partíció FAT táblája körbejár
+
+la FAT della partizione di avvio è danneggiata
+a rendszerindító partíció FAT táblája sérült
+
+un file della partizione di avvio ha meno dati della sua dimensione
+a rendszerindító partíció egy fájljában kevesebb adat van a méreténél
+
+{} non c'è nella partizione di avvio
+{} nincs a rendszerindító partíción
+
+{} è una cartella
+{} egy mappa
+
+{}: non è un nome breve FAT
+{}: nem rövid FAT-név
+
+la partizione EFI non è FAT32
+az EFI-partíció nem FAT32
+
+la partizione EFI ha settori da {} byte
+az EFI-partíció szektorai {} bájtosak
+
+la partizione EFI ha un settore di avvio non valido
+az EFI-partíció rendszerindító szektora érvénytelen
+
+la partizione EFI ha una catena di cluster che gira in tondo
+az EFI-partíció egyik fürtlánca körbejár
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+az EFI-partíción nincs elég összefüggő szabad hely
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} már az EFI-partíción van, de nem mappa
+
+{} c'è già nella partizione EFI
+{} már az EFI-partíción van
+
+la partizione EFI ha cartelle troppo annidate
+az EFI-partíció mappái túl mélyen egymásba ágyazottak
+
+{}: errore del disco ({})
+{}: lemezhiba ({})
+
+non c'è il volume di sistema
+nincs rendszerkötet
+
+il disco di sistema non c'è
+a rendszerlemez hiányzik
+
+il disco di sistema non ha settori da 512 byte
+a rendszerlemez szektorai nem 512 bájtosak
+
+il disco di sistema non ha gli slot di justOS
+a rendszerlemezen nincsenek meg a justOS helyei
+
+BOOT.CTL è danneggiato
+a BOOT.CTL sérült
+
+BOOT.CTL non corrisponde al disco
+a BOOT.CTL nem illik a lemezhez
+
+questo sistema non è partito da uno slot
+ez a rendszer nem rendszerhelyről indult
+
+lo slot in uso non ha un'intestazione valida
+a használt hely fejléce érvénytelen
+
+lo slot in uso è più grande del suo spazio
+a használt rendszerhely nagyobb a rendelkezésre álló helynél
+
+lo slot in uso è danneggiato sul disco
+a használt rendszerhely sérült a lemezen
+
+sto già cambiando gli slot di sistema
+a rendszerhelyek módosítása már folyamatban
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+ez a rendszer nem rendszerhelyről indult (CD, vagy helyek nélküli lemez)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+ez a verzió még próbaidős: próbálja újra néhány másodperc múlva
+
+non è un'immagine di sistema di justOS
+nem justOS rendszerkép
+
+l'immagine di sistema è troncata
+a rendszerkép csonka
+
+l'immagine di sistema è danneggiata
+a rendszerkép sérült
+
+l'immagine ({}) non entra nello slot ({})
+a lemezkép ({}) nem fér el a helyen ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+a lemezről visszaolvasott hely nem egyezik: a lemez hibás
+
+l'intestazione dello slot non si rilegge
+a hely fejléce nem olvasható vissza
+
+non c'è nessun cambio in attesa
+nincs függőben lévő váltás
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+ez a verzió még próbaidős: ha nem működik, a justOS magától visszaáll
+
+nell'altro slot non c'è una versione che ha funzionato
+a másik helyen nincs korábban működő verzió
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Az új verzió nem indult el: a justOS visszaállt erre: {}.
+
+Scegli la tastiera
+Válassza ki a billentyűzetet
+
+Potrai cambiarla dopo nelle Impostazioni.
+Később a Beállításokban módosíthatja.
+
+justOS cerca da solo la rete.
+A justOS magától keresi a hálózatot.
+
+Il tuo account
+Az Ön fiókja
+
+Il nome compare sulla scrivania. La password è facoltativa.
+A név megjelenik az asztalon. A jelszó nem kötelező.
+
+Così il computer si chiama in casa e in rete.
+A gép neve otthon és a hálózaton.
+
+Controlla che l'orologio sia giusto.
+Ellenőrizze, hogy jó-e az óra.
+
+Privacy e aggiornamenti
+Adatvédelem és frissítések
+
+Decidi che cosa può fare da solo.
+Döntse el, mit tehet magától.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Téma, méret, sáv és háttérkép: később is módosíthatja.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Párosítsa a telefonját: fájlok, értesítések és hívások a gépen.
+
+Scegli i profili
+Válasszon profilokat
+
+Anche più d'uno: i programmi si installano da soli.
+Több is lehet: a programok maguktól települnek.
+
+Aggiornamenti automatici
+Automatikus frissítés
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Az alkalmazások maguktól frissülnek, nem kérdeznek rá minden alkalommal.
+
+Un breve suono quando appare la scrivania.
+Rövid hang, amikor megjelenik az asztal.
+
+Widget sulla scrivania
+Modulok az asztalon
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Üdvözlet, naptár és rendszer; az asztal menüjéből rendezheti el.
+
+Password debole: più lunga è meglio
+Gyenge jelszó: a hosszabb jobb
+
+Password discreta
+Közepes jelszó
+
+Password buona
+Jó jelszó
+
+Nessuna risposta: il cavo è collegato?
+Nincs válasz: be van dugva a kábel?
+
+Cerco la rete…
+Hálózat keresése…
+
+Iniziamo
+Kezdjük
+
+Inizia
+Kezdés
+
+Continua senza rete
+Folytatás hálózat nélkül
+
+Salta
+Kihagyás
+
+Prepariamo il computer in pochi passi.
+Állítsuk be a gépet néhány lépésben.
+
+Ci vuole meno di un minuto.
+Kevesebb mint egy perc.
+
+Layout italiano
+Olasz kiosztás
+
+Prova a scrivere qui
+Próbáljon ide gépelni
+
+Scrivi qualcosa
+Írjon valamit
+
+Ripeti la password
+Jelszó ismét
+
+Senza password: chiunque può aprire il computer.
+Jelszó nélkül: bárki megnyithatja a gépet.
+
+Le password non coincidono.
+A jelszavak nem egyeznek.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Ékezet nélküli betűk, számjegyek és kötőjel. Az útválasztó, a többi gép és a Linux-programok látják.
+
+Anno
+Év
+
+Ore
+Óra
+
+Minuti
+Perc
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Ellenőrizze az időt: ha rossz, javítsa a + és - gombbal. Az időzónát a Beállításokban módosíthatja.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Az áruházi alkalmazások csak a saját mappájukat látják: ha több kell, engedélyt kérnek (Beállítások, Adatvédelem).
+
+Tutto pronto, {}!
+Minden kész, {}!
+
+Dispositivo
+Eszköz
+
+Impostata
+Beállítva
+
+Nessuna rete
+Nincs hálózat
+
+Telefono
+Telefon
+
+Non abbinato
+Nincs párosítva
+
+Profili
+Profilok
+
+Normali
+Normál
+
+Resta in basso; le finestre si fermano sopra di lei.
+Alul marad; az ablakok fölötte érnek véget.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Félreáll egy ablak alatt: visszajön, ha a mutató alulra ér.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+A telefon az otthoni hálózaton keresi a gépet: dugja be a kábelt, majd térjen vissza ide.
+
+Scrivi questo codice su «{}»
+Írja be ezt a kódot itt: „{}”
+
+Così il telefono sa che è proprio questo computer.
+Így a telefon tudja, hogy valóban ez a gép.
+
+File, notifiche e chiamate del telefono arrivano qui.
+A telefon fájljai, értesítései és hívásai ide érkeznek.
+
+Apri JustOS Link sul telefono
+Nyissa meg a JustOS Linket a telefonon
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Koppintson erre: „{}” a gépek listájában: itt megjelenik egy kód.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Később is megteheti a Beállításokban.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+A profilok nem találhatók a lemezen: csak az alaprendszer van.
+
+Sempre incluso
+Mindig benne van
+
+Niente da scaricare: è già tutto sul computer.
+Nincs mit letölteni: minden a gépen van.
+
+1 programma si installerà da solo, in sottofondo.
+1 program magától települ a háttérben.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} program magától települ a háttérben.
+
+{} Appena c'è la rete.
+{} Amint van hálózat.
+
+Manca il driver, oppure il computer non ne ha una.
+Hiányzik az illesztőprogram, vagy a gépben nincs ilyen.
+
+Nessuna connessione
+Nincs kapcsolat
+
+Internet funziona
+Az internet működik
+
+Rete locale soltanto
+Csak helyi hálózat
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Dugjon be hálózati kábelt, vagy válasszon Wi-Fi hálózatot a Beállításokban.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Hálózat nélkül is folytathatja: később csatlakozhat.
+
+Configurazione
+Beállítás
+
+Benvenuto
+Üdvözöljük
+
+Account
+Fiók
+
+Profilo
+Profil
+
+Scrivi il tuo nome.
+Írja be a nevét.
+
+Le due password non sono uguali.
+A két jelszó nem egyezik.
+
+Dai un nome al computer.
+Adjon nevet a gépnek.
+
+Profili pronti
+A profilok készen állnak
+
+Un programma non si è installato
+Egy program nem települt
+
+{} programmi non si sono installati
+{} program nem települt
+
+Installo {} di {}
+Telepítés: {} / {}
+
+In attesa: {} di {}
+Várakozik: {} / {}
+
+manca il segno =
+hiányzik az = jel
+
+order non è un numero
+az order nem szám
+
+nome di pacchetto non valido: {}
+érvénytelen csomagnév: {}
+
+id {} già usato
+a(z) {} azonosító már foglalt
+
+serve un solo profilo con required=yes
+pontosan egy required=yes profil kell
+
+Ricerca della rete…
+Hálózat keresése…
+
+Verifica della password…
+Jelszó ellenőrzése…
+
+nome di rete non valido
+érvénytelen hálózatnév
+
+rete non trovata
+a hálózat nem található
+
+serve la password
+jelszó szükséges
+
+tipo di rete non supportato
+nem támogatott hálózattípus
+
+rifiutato dal router (stato {})
+az útválasztó elutasította (állapot: {})
+
+la scheda Wi-Fi si è fermata
+a Wi-Fi kártya leállt
+
+Wi-Fi spento dal tasto del computer
+a Wi-Fi a számítógép gombjával kikapcsolva
+
+il router non risponde
+az útválasztó nem válaszol
+
+disconnesso dal router (motivo {})
+az útválasztó bontotta a kapcsolatot (ok: {})
+
+il certificato del server non è quello atteso
+a kiszolgáló tanúsítványa nem a várt
+
+il server di autenticazione non risponde come dovrebbe
+a hitelesítő kiszolgáló nem a várt módon válaszol
+
+un altro dispositivo audio è già collegato
+már csatlakozik egy másik hangeszköz
+
+il dispositivo non riceve audio (A2DP)
+az eszköz nem fogad hangot (A2DP)
+
+il dispositivo non apre lo stream audio
+az eszköz nem nyitja meg a hangfolyamot
+
+il dispositivo non elenca i suoi stream (codice {})
+az eszköz nem sorolja fel a folyamait (kód: {})
+
+il dispositivo non apre lo stream (codice {})
+az eszköz nem nyitja meg a folyamot (kód: {})
+
+il controller non si collega (codice {})
+a vezérlő nem csatlakozik (kód: {})
+
+il dispositivo non risponde: è acceso e vicino?
+az eszköz nem válaszol: be van kapcsolva és a közelben van?
+
+collegamento non riuscito (codice {})
+a kapcsolat nem sikerült (kód: {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+a kulcs elutasítva: az eszközt újra kell párosítani
+
+associazione non riuscita (codice {})
+a párosítás nem sikerült (kód: {})
+
+il dispositivo si è scollegato
+az eszköz leválasztódott
+
+cifratura non riuscita
+a titkosítás nem sikerült
+
+il dispositivo non ha il servizio HID
+az eszköznek nincs HID szolgáltatása
+
+manca la mappa dei report HID
+hiányzik a HID jelentéstérkép
+
+mappa dei report illeggibile (codice {})
+olvashatatlan jelentéstérkép (kód: {})
+
+il dispositivo non manda input
+az eszköz nem küld bemenetet
+
+il dispositivo non apre il canale
+az eszköz nem nyitja meg a csatornát
+
+il dispositivo rifiuta il canale
+az eszköz elutasítja a csatornát
+
+il dispositivo non configura il canale
+az eszköz nem konfigurálja a csatornát
+
+configurazione del canale rifiutata
+a csatorna konfigurálása elutasítva
+
+il controller non accetta la ricerca
+a vezérlő nem fogadja el a keresést
+
+Bluetooth è occupato con un'altra operazione
+a Bluetooth egy másik művelettel foglalt
+
+Bluetooth è spento
+a Bluetooth ki van kapcsolva
+
+indirizzo non valido
+érvénytelen cím
+
+dispositivo non trovato: cercalo prima
+az eszköz nem található: előbb keresse meg
+
+dispositivo non associato
+az eszköz nincs párosítva
+
+il dispositivo non risponde
+az eszköz nem válaszol
+
+il dispositivo non vuole associarsi
+az eszköz nem akar párosodni
+
+conferma non valida
+érvénytelen megerősítés
+
+il dispositivo non regge la sicurezza richiesta
+az eszköz nem támogatja a szükséges biztonságot
+
+il dispositivo ha già troppe associazioni
+az eszköznek már túl sok párosítása van
+
+i numeri non coincidono
+a számok nem egyeznek
+
+la crittografia non funziona su questo sistema
+a kriptográfia nem működik ezen a rendszeren
+
+chiave pubblica non valida
+érvénytelen nyilvános kulcs
+
+verifica della chiave non riuscita
+a kulcs ellenőrzése nem sikerült
+
+il dispositivo non dà una chiave
+az eszköz nem ad kulcsot
+
+cifratura non riuscita (codice {})
+a titkosítás nem sikerült (kód: {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+nincs kulcs: az eszközt újra kell párosítani
+
+Password
+Jelszó
+
+Router
+Útválasztó
+
+Monitor
+Monitor
+
+Privacy
+Adatvédelem
+
+Emoji
+Emoji
+
+Bus
+Busz
+
+Audio
+Hang
+
+Thread
+Szálak
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Billentyűparancsok
+
+Mac
+Mac
+
+richiesta sconosciuta
+ismeretlen kérés
+
+scarico {}%
+letöltés: {}%
+
+{}: solo indirizzi http e https
+{}: csak http és https címek
+
+archivio sconosciuto
+ismeretlen archívum
+
+nessuno stream SBC libero sul dispositivo
+nincs szabad SBC-folyam az eszközön
+
+configurazione audio rifiutata (codice {})
+a hang konfigurálása elutasítva (kód: {})
+
+collegamento audio perso
+a hangkapcsolat megszakadt
+
+Cuffie Bluetooth
+Bluetooth fejhallgató
+
+autenticazione rifiutata (codice {})
+a hitelesítés elutasítva (kód: {})
+
+tempo scaduto
+időtúllépés
+
+cifratura rifiutata (codice {})
+a titkosítás elutasítva (kód: {})
+
+collegamento perso
+a kapcsolat megszakadt
+
+tastiera e mouse
+billentyűzet és egér
+
+cuffie o cassa
+fejhallgató vagy hangszóró
+
+nessun adattatore Bluetooth
+nincs Bluetooth adapter
+
+risposta inattesa ({})
+váratlan válasz ({})
+
+codice sbagliato
+hibás kód
+
+associazione rifiutata (codice {})
+a párosítás elutasítva (kód: {})
+
+chiave troppo corta
+a kulcs túl rövid
+
+associazione annullata
+a párosítás megszakítva
+
+cifratura: tempo scaduto
+titkosítás: időtúllépés
+
+nessun telefono connesso
+nincs csatlakoztatott telefon
+
+{} inviato
+{} elküldve
+
+{} ({} libera)
+{} ({} szabad)
+
+Batteria {}%{}
+Akkumulátor {}%{}
+
+, collegata
+, hálózatról
+
+Attivo (UEFI Secure Boot)
+Be (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nEszköz: {}\n
+
+senza driver
+illesztőprogram nélkül
+
+Versione {}
+{}. verzió
+
+Dispositivo: {}
+Eszköz: {}
+
+ · sola lettura
+ · csak olvasható
+
+{} dispositivi, 1 senza driver
+{} eszköz, 1 illesztőprogram nélkül
+
+{} dispositivi, {} senza driver
+{} eszköz, {} illesztőprogram nélkül
+
+Nessun driver: {}
+Nincs illesztőprogram: {}
+
+Driver: {}
+Illesztőprogram: {}
+
+Controllo…
+Ellenőrzés…
+
+Installa {}
+{} telepítése
+
+Scarico… {}%
+Letöltés… {}%
+
+Installo… {}%
+Telepítés… {}%
+
+justOS {}, funzionante
+justOS {}, működik
+
+Associare {}?
+Párosítja: {}?
+
+I calcoli fatti compaiono qui:
+A számítások itt jelennek meg:
+
+Aggiungi (M+)
+Hozzáadás (M+)
+
+Sottrai (M−)
+Kivonás (M−)
+
+Richiama (MR)
+Előhívás (MR)
+
+Santo Stefano
+Karácsony másnapja
+
+{} alle {}
+{}, {}
+
+altri {}
+még {}
+
+stessa ora
+azonos időben
+
+tra {} min
+{} perc múlva
+
+tra {} h
+{} óra múlva
+
+tra {} h {} min
+{} ó {} perc múlva
+
+Qui · {}
+Itt · {}
+
+Posticipa ({} min)
+Szundi ({} perc)
+
+Fermo · {} giri
+Leállítva · {} kör
+
+I giri compaiono qui (L o Invio mentre corre).
+A körök itt jelennek meg (futás közben L vagy Enter).
+
+Giro {}
+{}. kör
+
+Suona alle {}:{}
+Ekkor szól: {}:{}
+
+Scegli quanto e premi Avvia
+Válassza ki az időtartamot, és nyomja meg az Indítás gombot
+
+Altro: 7:30, 90 o 1:15:00
+Egyéb: 7:30, 90 vagy 1:15:00
+
+nessuna rete
+nincs hálózat
+
+ · batteria {}%{}
+ · akkumulátor {}%{}
+
+{} (aggiornato)
+{} (frissítve)
+
+Configuro…
+Konfigurálás…
+
+Leggo i pacchetti…
+Csomagok beolvasása…
+
+altri pacchetti
+egyéb csomagok
+
+Memoria insufficiente.
+Nincs elég memória.
+
+Preparo…
+Előkészítés…
+
+Installare «{}»?
+Telepíti: „{}”?
+
+Versione {} · occupa {}
+Verzió: {} · helyigény: {}
+
+Rimovibile (USB)
+Cserélhető (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partíciók: {}
+
+{}: espulso, puoi scollegarlo
+{}: kiadva, leválaszthatja
+
+Documento PDF
+PDF-dokumentum
+
+Programma Windows
+Windows-program
+
+Pacchetto Debian
+Debian-csomag
+
+Invio apre · Spazio chiude
+Enter: megnyitás · Szóköz: bezárás
+
+Cerco…
+Keresés…
+
+{} trovati…
+{} találat…
+
+1 risultato
+1 találat
+
+{} risultati
+{} találat
+
+1 elemento
+1 elem
+
+{} elementi
+{} elem
+
+Installazione finita.
+A telepítés befejeződött.
+
+{} app · {} programmi
+{} alkalmazás · {} program
+
+{} app aperte · {} programmi · {} thread
+{} nyitott alkalmazás · {} program · {} szál
+
+1 disco
+1 lemez
+
+{} dischi
+{} lemez
+
+Terminare «{}»?
+Leállítja: „{}”?
+
+1 minuto
+1 perc
+
+{} ore e {} minuti
+{} óra {} perc
+
+{} minuti
+{} perc
+
+Nessun brano contiene «{}».
+Egy dalban sincs benne: „{}”.
+
+Ultimi 7 giorni
+Az elmúlt 7 nap
+
+Ultimi 30 giorni
+Az elmúlt 30 nap
+
+Nessuna nota contiene «{}».
+Egy jegyzetben sincs benne: „{}”.
+
+Salvataggio…
+Mentés…
+
+Eliminare «{}»?
+Törli: „{}”?
+
+Salvato: {}
+Elmentve: {}
+
+ — modificato
+ — szerkesztve
+
+{} × {} pixel
+{} × {} képpont
+
+Aggiunta alle Preferite
+Hozzáadva a kedvencekhez
+
+Tolta dalle Preferite
+Eltávolítva a kedvencekből
+
+1 foto
+1 fénykép
+
+{} foto
+{} fénykép
+
+Immagine {}
+{}. kép
+
+Indirizzo IP
+IP-cím
+
+Rete e Wi-Fi
+Hálózat és Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Nem található Wi-Fi adapter.
+
+Connessa · {}
+Csatlakoztatva · {}
+
+{} · conosciuta
+{} · ismert
+
+Nessuna scheda audio trovata.
+Nem található hangkártya.
+
+Scarico justOS {}
+A justOS {} letöltése
+
+Installo justOS {}
+A justOS {} telepítése
+
+Nessun adattatore Bluetooth trovato.
+Nem található Bluetooth adapter.
+
+Nessun dispositivo.
+Nincs eszköz.
+
+Quelli associati e quelli trovati compaiono qui.
+A párosított és talált eszközök itt jelennek meg.
+
+Nessuna app l'ha chiesto.
+Egy alkalmazás sem kérte.
+
+Monitor {}
+{}. monitor
+
+Spengo…
+Kikapcsolás…
+
+Accendo…
+Bekapcsolás…
+
+Trovati {} dispositivi
+{} eszköz található
+
+Associo…
+Párosítás…
+
+Collego…
+Csatlakozás…
+
+Scollego…
+Leválasztás…
+
+Dimentico…
+Elfelejtés…
+
+Nessuna impostazione trovata.
+Nem található beállítás.
+
+1 completato
+1 befejezett
+
+{} completati
+{} befejezett
+
+Tra 7 giorni
+7 napon belül
+
+Processore, memoria, versione
+Processzor, memória, verzió
+
+oggi alle {}:{}
+ma {}:{}-kor
+
+{}/{} alle {}:{}
+{}/{}, {}:{}
+
+{} installata
+{} telepítve
+
+Ultimo controllo: {}
+Utolsó ellenőrzés: {}
+
+Versione {} (prima {})
+Verzió: {} (előtte: {})
+
+Scarico…
+Letöltés…
+
+{} rimossa
+{} eltávolítva
+
+Ultima versione {}
+Legújabb verzió: {}
+
+Vuoi installarla?
+Telepíti?
+
+justOS e justScript
+justOS és justScript
+
+Scrivi qui…
+Gépeljen ide…
+
+Senza titolo.txt
+Névtelen.txt
+
+1 sostituzione
+1 csere
+
+{} sostituzioni
+{} csere
+
+{} trovati
+{} találat
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+{}. sor, {}. oszlop · {} {} · {} {} · {} {}
+
+Trova…
+Keresés…
+
+Sostituisci…
+Csere…
+
+{} — modificato
+{} — módosítva
+
+Immagine PNG
+PNG-kép
+
+Immagine JPEG
+JPEG-kép
+
+Immagine GIF
+GIF-kép
+
+Immagine QOI
+QOI-kép
+
+{} × {} pixel · 
+{} × {} képpont · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Feladatkezelő (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Vágólapelőzmények (Win+V)
+
+Programmi .exe
+.exe programok
+
+Dischi NTFS e chiavette
+NTFS lemezek és pendrive-ok
+
+sito web
+webhely
+
+memoria insufficiente
+nincs elég memória
+
+circa 1 minuto
+kb. 1 perc
+
+circa {} minuti
+kb. {} perc
+
+1 elemento eliminato.
+1 elem törölve.
+
+{} elementi eliminati.
+{} elem törölve.
+
+Modifica i widget…
+Modulok szerkesztése…
+
+Just+Sinistra, Destra
+Just+Balra, Jobbra
+
+Ingrandisci, ripristina
+Teljes méret, visszaállítás
+
+Negozio…
+Áruház…
+
+Desktop e finestre (F3)
+Asztalok és ablakok (F3)
+
+Riavvia…
+Újraindítás…
+
+Spegni…
+Leállítás…
+
+{} righe
+{} sor
+
+Invio incolla · Canc toglie
+Enter beilleszt · Del töröl
+
+{} copiato negli appunti.
+{} a vágólapra másolva.
+
+1 app
+1 alkalmazás
+
+{} app
+{} alkalmazás
+
+1 notifica · {}
+1 értesítés · {}
+
+{} notifiche · {}
+{} értesítés · {}
+
+PIN errato
+Hibás PIN-kód
+
+1 notifica
+1 értesítés
+
+{} notifiche
+{} értesítés
+
+I miei dispositivi
+Saját eszközök
+
+Nessun adattatore Wi-Fi
+Nincs Wi-Fi adapter
+
+Nessun adattatore Bluetooth
+Nincs Bluetooth adapter
+
+Aggiorno i programmi Windows
+Windows-programok frissítése
+
+Preparo i programmi Windows
+Windows-programok előkészítése
+
+«{}» e altri {}
+„{}” és még {}
+
+Puoi riprovare ({})
+Megpróbálhatja újra ({})
+
+Annullo…
+Megszakítás…
+
+Ultimi ritocchi…
+Utolsó simítások…
+
+{} rimasti
+{} van hátra
+
+Verso {}
+Címzett: {}
+
+Sveglia · {}
+Ébresztő · {}
+
+Posticipa (9 min)
+Szundi (9 perc)
+
+Chiavetta · {}
+Pendrive · {}
+
+1 aggiornamento
+1 frissítés
+
+{} aggiornamenti
+{} frissítés
+
+Liberi {}
+{} szabad
+
+{} espulsa
+{} kiadva
+
+Ora puoi scollegarla.
+Most már leválaszthatja.
+
+Rete {}
+Hálózat: {}
+
+{} liberi
+{} szabad
+
+Altre {}
+Még {}
+
+I prossimi eventi
+Közelgő események
+
+dalla chiavetta USB
+az USB-meghajtóról
+
+dalla chiavetta
+a pendrive-ról
+
+dalla scheda
+a kártyáról
+
+nessuna partizione
+nincs partíció
+
+1 partizione
+1 partíció
+
+{} partizioni
+{} partíció
+
+Mancano circa {} minuti
+Kb. {} perc van hátra
+
+scheda SD
+SD-kártya
+
+Installa justOS sul computer
+justOS telepítése a számítógépre
+
+{} · {} · {} liberi
+{} · {} · {} szabad
+
+Installare accanto?
+Telepítés a meglévő mellé?
+
+Installo justOS
+A justOS telepítése
+
+Installa justOS
+justOS telepítése
+
+Rete cablata {}
+Vezetékes hálózat: {}
+
+Rete cablata · {}
+Vezetékes hálózat · {}
+
+Connesso · indirizzo {} (DHCP)
+Csatlakoztatva · cím: {} (DHCP)
+
+Lingua: Italiano
+Nyelv: olasz
+
+Password (facoltativa)
+Jelszó (nem kötelező)
+
+Sfondo · {}
+Háttérkép · {}
+
+Controllo Internet…
+Internet ellenőrzése…
+
+partizione EFI
+EFI-partíció
+
+{}: percorso vuoto
+{}: üres útvonal
+
+swap Linux
+Linux swap
+
+dati ({} «{}»)
+adat ({} „{}”)
+
+dati ({})
+adat ({})
+
+contiene {}
+tartalma: {}
+
+contiene {} e {}
+tartalma: {} és {}
+
+troppo piccolo: servono almeno {}
+túl kicsi: legalább {} kell
+
+caricatore BIOS
+BIOS-betöltő
+
+Connessione…
+Csatlakozás…
+
+atteso {}
+várt: {}
+
+inviarti notifiche
+értesítéseket küldjön Önnek
+
+Disco {}:
+{}: lemez
+
+GitHub ha risposto {}
+A GitHub válasza: {}
+
+riga {}: {}
+{}. sor: {}
+
+{} senza valore
+{} érték nélkül
+
+{} ripetuto
+{} ismétlődik
+
+order ripetuto
+ismétlődő order
+
+required ripetuto
+ismétlődő required
+
+funzione sconosciuta: {}
+ismeretlen függvény: {}
+
+chiave sconosciuta: {}
+ismeretlen kulcs: {}
+
+manca {}
+{} hiányzik
+
+password errata
+hibás jelszó
+
+segnale perso
+a jel elveszett
+
+Lingua
+Nyelv
+
+Menu, finestre e app di justOS
+A justOS menüi, ablakai és alkalmazásai
+
+Lingua cambiata
+A nyelv módosítva
+
+\nDischi:\n
+\nLemezek:\n
+
+\nDispositivi:\n
+\nEszközök:\n
+
+Chiedo a GitHub l'ultima versione.
+Legújabb verzió lekérdezése a GitHubról.
+
+Torna a Privacy
+Vissza az Adatvédelemhez
+
+Programmi Linux e Windows dai progetti open source
+Linux- és Windows-programok nyílt forrású projektekből
+
+Just+Spazio
+Just+Szóköz
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} bájt
+
+required vale yes o no
+a required értéke yes vagy no
+
+Salvata in Immagini › Rullino
+Elmentve: Képek › Filmtekercs
+
+In corso · {} giri
+Fut · {} kör
+
+ in carica
+ töltés alatt
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Tegyen képeket (PNG, JPEG, GIF, QOI) a Képek, az Asztal vagy a Letöltések mappába.
+
+In rete: {}
+A hálózaton: {}
+
+Salvata in Musica › Registrazioni
+Elmentve: Zene › Felvételek
+
+Installazione in corso…
+Telepítés folyamatban…
+
+Riavvia in Windows
+Újraindítás Windowsba
+
+1 in pausa
+1 szüneteltetve
+
+In pausa · {}
+Szüneteltetve · {}
+
+in carica
+töltés alatt
+
+Benvenuto in justOS
+Üdvözli a justOS
+
+Nome in rete: {}
+Hálózati név: {}
+
+connessa
+csatlakoztatva
+
+assente
+nincs
+
+Layout tedesco
+Német kiosztás
+
+Condividi
+Megosztás
+
+In attesa…
+Várakozás…
+
+Da accettare
+Elfogadásra vár
+
+Invio…
+Küldés…
+
+Inviato
+Elküldve
+
+Ricevuto
+Megérkezett
+
+Rifiutato
+Elutasítva
+
+Nessuna rete: collegati a una rete per condividere
+Nincs hálózat: a megosztáshoz csatlakozzon egy hálózathoz
+
+Visibile come
+Látható ezen a néven
+
+Nascosto: gli altri non vedono questo computer
+Rejtett: mások nem látják ezt a gépet
+
+Scegli un file, poi un dispositivo. O il contrario.
+Válasszon fájlt, majd eszközt. Vagy fordítva.
+
+Scegli file
+Fájl választása
+
+{} file pronti da inviare
+{} fájl küldésre kész
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Közeli eszközök keresése… Nyissa meg a JustShare-t a telefonon vagy egy másik justOS-gépen, ugyanazon a hálózaton.
+
+Computer
+Számítógép
+
+Testo
+Szöveg
+
+Codice {} {}
+Kód: {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare Androidra és böngészőbe: share.justapps.it
+
+vuole condividere un testo
+szöveget szeretne megosztani
+
+vuole condividere un file
+fájlt szeretne megosztani
+
+vuole condividere {} file
+{} fájlt szeretne megosztani
+
+e altri {}
+és még {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Csak akkor fogadja el, ha a másik eszköz ugyanazt a kódot mutatja. A fájlok a Letöltésekbe kerülnek.
+
+Rifiuta
+Elutasítás
+
+Accetta
+Elfogadás
+
+VICINI
+A KÖZELBEN
+
+TRASFERIMENTI
+ÁTVITELEK
+
+{} vuole inviarti {}
+{} ezt szeretné elküldeni Önnek: {}
+
+{} da {} è in Scaricati
+{} (feladó: {}) a Letöltésekben van
+
+{} file da {} sono in Scaricati
+{} fájl (feladó: {}) a Letöltésekben van
+
+Testo da {} copiato negli appunti
+Szöveg a vágólapra másolva, feladó: {}
+
+annullato
+megszakítva
+
+interrotto
+félbeszakadt
+
+non raggiungibile
+nem érhető el
+
+Cambia
+Módosítás
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+A Firefox visszaszerzése: deb get firefox-esr a Terminálban
+
+Ricevuto {} in Scaricati
+{} megérkezett a Letöltésekbe
+
+Layout persiano
+Perzsa kiosztás
+
+Tastiera persiana
+Perzsa billentyűzet
+
+Tastiera inglese
+Angol billentyűzet
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Latin betűkkel ír: az Alt+Shift visszavált perzsára
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Perzsául ír: az Alt+Shift latin betűkre vált
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+a lemezen régi típusú (MBR) partíciók vannak, nem GPT
+
+altri dati
+egyéb adatok
+
+Accanto a quello che c'è: non si può
+A meglévő mellé: nem lehetséges
+
+Resta com'è: {}
+Változatlan marad: {}
+
+justOS prende {} di spazio libero
+A justOS {} szabad helyet foglal el
+
+Linux (cifrato con LUKS)
+Linux (LUKS-szal titkosítva)
+
+FreeBSD o Linux (ZFS)
+FreeBSD vagy Linux (ZFS)
+
+Converti
+Átalakítás
+
+Azioni
+Műveletek
+
+Dimezza
+Felezés
+
+Specchia
+Tükrözés
+
+Bianco e nero
+Fekete-fehér
+
+Quadrata
+Négyzetes
+
+Estrai
+Kicsomagolás
+
+Comprimi
+Tömörítés
+
+Copia percorso
+Útvonal másolása
+
+compressa
+tömörített
+
+ruotata
+elforgatott
+
+specchiata
+tükrözött
+
+quadrata
+négyzetes
+
+bianco e nero
+fekete-fehér
+
+dimezzata
+felezett
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Koppintson: Shift az átalakításhoz, Ctrl az eszközökhöz, Alt a műveletekhez
+
+Niente per questi file
+Nincs művelet ezekhez a fájlokhoz
+
+Percorso copiato
+Útvonal másolva
+
+Non c'è abbastanza memoria.
+Nincs elég memória.
+
+il file non c'è più
+a fájl már nincs meg
+
+{} è nel cestino.
+{} a Kukában van.
+
+{} elementi sono nel cestino.
+{} elem a Kukában van.
+
+{} ha una copia accanto.
+{} mellett másolat készült.
+
+{} copie accanto agli originali.
+{} másolat az eredetik mellett.
+
+Fatto: {}
+Kész: {}
+
+Fatti {} file.
+{} fájl elkészült.
+
+l'audio non si legge
+a hang nem olvasható
+
+è troppo lungo per la memoria libera
+túl hosszú a szabad memóriához képest
+
+il volume è già al massimo
+már a lehető leghangosabb
+
+non c'è testo da leggere
+nincs olvasható szöveg
+
+è già compatta così
+már nem lehet kisebb
+
+la foto è troppo grande
+a fénykép túl nagy
+
+la foto non si legge, o è troppo grande
+a fénykép nem olvasható, vagy túl nagy
+
+è troppo grande per la memoria libera
+túl nagy a szabad memóriához képest
+
+ci sono troppe cartelle una dentro l'altra
+túl sok mappa van egymásban
+
+non è un archivio che si legge, o è troppo grande
+nem olvasható archívum, vagy túl nagy
+
+Volume al massimo
+Maximális hangerő
+
+Crea una copia
+Másolat készítése
+
+ora
+most
+
+Troppe schede aperte
+Túl sok megnyitott lap
+
+Un programma è in corso: chiudi ancora per fermarlo
+Egy program fut: zárja be újra a leállításához
+
+Nuovo file
+Új fájl
+
+Serve un browser: Point è nel Negozio.
+Böngésző kell: a Point az Áruházban van.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Illesszen be magnet-hivatkozást, vagy keressen szabad filmeket, zenét és könyveket
+
+La ricerca non risponde.
+A keresés nem válaszol.
+
+La ricerca risponde con l'errore {}.
+A keresés {} hibával válaszol.
+
+La ricerca non risponde: {}
+A keresés nem válaszol: {}
+
+Cerco chi ce l'ha… · {} connessi
+Források keresése… · {} csatlakoztatva
+
+Controllo i file · {}
+Fájlok ellenőrzése · {}
+
+ · {} min
+ · {} perc
+
+ · {} ore
+ · {} óra
+
+Finito · {}
+Befejezve · {}
+
+Nessun download
+Nincs letöltés
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Illesszen be magnet-hivatkozást, vagy nyisson meg .torrent fájlt: a fájlok a Letöltésekbe kerülnek.
+
+Libro
+Könyv
+
+Programma
+Program
+
+Scarica
+Letöltés
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+A keresés az Internet Archive-ban, a szabad művek könyvtárában keres.
+
+Apri Scaricati
+Letöltések megnyitása
+
+Torna ai download
+Vissza a letöltésekhez
+
+Dall'Internet Archive: materiale libero, per nome.
+Az Internet Archive-ból: szabad művek, név szerint.
+
+Scarica solo ciò che hai il diritto di avere.
+Csak azt töltse le, amihez joga van.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+A Point a justOS böngészője: könnyű és reklámmentes. A Firefox az Áruházban van.
+
+Il browser completo, per i siti che chiedono JavaScript.
+A teljes böngésző a JavaScriptet igénylő oldalakhoz.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+A Firefox ESR bármely oldalt megnyit: videó, levelezés, netbank. Nehezebb, mint a Point, a justOS böngészője: akkor használja, ha a Point nem tud megjeleníteni egy oldalt. Hivatkozások megnyitása Firefoxszal: Beállítások › Alapértelmezett alkalmazások.
+
+Apre i programmi per Windows (.exe e .msi).
+Windows-programok (.exe és .msi) megnyitása.
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Wine-nal az .exe vagy .msi fájl dupla kattintásra megnyitja a programot vagy a telepítőjét. Ez a Debian Wine-ja, csak 64 bites programokhoz: néhány nagy program nem indul el, a 3D játékok lassúak.
+
+Un disegno al volo, o due frecce su una schermata.
+Gyors rajz, vagy két nyíl egy képernyőképen.
+
+Sfoglia, ordina e ritocca le foto.
+Fényképek böngészése, rendezése és javítása.
+
+Sviluppa le foto RAW, come Lightroom.
+RAW fényképek előhívása, mint a Lightroomban.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+A darktable RAW fényképeket katalogizál és hív elő az eredetik módosítása nélkül. Legalább 4 GB memóriájú gépet kíván.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW-előhívás a legapróbb részletekig.
+
+Sceglie un colore e ne dà il codice.
+Válasszon színt, és megkapja a kódját.
+
+Guarda, confronta e gestisce i caratteri.
+Betűtípusok nézegetése, összehasonlítása és kezelése.
+
+Scrive documenti, leggerissimo.
+Dokumentumok írása, nagyon könnyű.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+Az AbiWord leveleket és dokumentumokat ír, .doc és .odt fájlokat nyit meg, olyan gépeken, ahol a LibreOffice túl nehéz.
+
+La contabilità di casa o di una piccola impresa.
+Egy háztartás vagy kisvállalkozás könyvelése.
+
+Le spese di casa, con grafici chiari.
+Háztartási kiadások, áttekinthető diagramokkal.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+A HomeBank nyilvántartja a bevételeket és kiadásokat, és megmutatja, mire megy a pénz. Importálja a bank fájljait (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Egymásra hivatkozó jegyzetek, mint egy wiki.
+
+Unisce, divide e riordina i PDF.
+PDF-ek egyesítése, szétválasztása és átrendezése.
+
+L'albero genealogico di famiglia.
+A családfa.
+
+La posta elettronica, veloce e leggera.
+E-mail, gyorsan és könnyedén.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+A Claws Mail IMAP- és POP-postafiókokat olvas, és pillanatok alatt elindul, régi gépeken is.
+
+Le notizie dei siti che segui (RSS).
+Hírek a követett oldalakról (RSS).
+
+Sistema titoli e copertine della musica.
+Zenék címeinek és borítóinak javítása.
+
+Converte la musica in un altro formato.
+Zene átalakítása más formátumba.
+
+Confronta file e cartelle, fianco a fianco.
+Fájlok és mappák összehasonlítása egymás mellett.
+
+Guarda e cambia i byte di un file.
+Fájl bájtjainak megtekintése és módosítása.
+
+La storia di un progetto Git, a colori.
+Egy Git-projekt története színesben.
+
+Apre e modifica i database SQLite.
+SQLite-adatbázisok megnyitása és szerkesztése.
+
+Il sudoku, da facile a molto difficile.
+Sudoku a könnyűtől a nagyon nehézig.
+
+Il campo minato.
+Aknakereső.
+
+Il solitario con le tessere del mahjong.
+Pasziánsz madzsongkövekkel.
+
+Gli scacchi, contro il computer o un amico.
+Sakk a számítógép vagy egy barát ellen.
+
+I blocchi che cadono.
+A hulló elemek.
+
+Il serpente che mangia e cresce.
+A kígyó, amely eszik és nő.
+
+Forza quattro.
+Négy egy sorban.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Tolja el az elemeket, és szabadítsa ki a megfelelőt.
+
+Svuota la tavola a gruppi di colore.
+Ürítse ki a táblát színcsoportonként.
+
+Le versioni del tuo codice.
+A kódja verziói.
+
+Il linguaggio Python 3.
+A Python 3 nyelv.
+
+JavaScript fuori dal browser, con npm.
+JavaScript a böngészőn kívül, npm-mel.
+
+I compilatori C e C++.
+A C és C++ fordítóprogramok.
+
+Il linguaggio Go.
+A Go nyelv.
+
+Il linguaggio Rust, lo stesso di justOS.
+A Rust nyelv, ugyanaz, mint a justOS-é.
+
+Il linguaggio Ruby.
+A Ruby nyelv.
+
+Il linguaggio PHP, con un piccolo server.
+A PHP nyelv, egy kis kiszolgálóval.
+
+Un database in un solo file.
+Adatbázis egyetlen fájlban.
+
+L'editor Vim, rifatto.
+A Vim szerkesztő, újragondolva.
+
+Processi e memoria, nel Terminale.
+Folyamatok és memória a Terminálban.
+
+Più terminali in uno.
+Több terminál egyben.
+
+Due cartelle affiancate, nel Terminale.
+Két mappa egymás mellett a Terminálban.
+
+Apre e crea archivi 7z, zip e molti altri.
+7z, zip és sok más archívum megnyitása és készítése.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+A Terminálban: a 7z x archive.7z kibontja, a 7z a new.7z folder elkészíti.
+
+Copia solo ciò che è cambiato.
+Csak a változásokat másolja.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF-ek a Terminálból: egyesítés, szétválasztás, jelszó eltávolítása.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Példa: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Szöveg kiolvasása képekből (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Példa: a tesseract photo.png text -l ita a fényképen lévő szöveget a text.txt fájlba írja.
+
+I dati nascosti nelle foto.
+A fényképekben rejlő adatok.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+Az exiftool photo.jpg megmutatja a fényképezőgépet, a dátumot és a helyet; az exiftool -all= photo.jpg eltávolítja ezeket.
+
+Scarica video e audio da molti siti.
+Videók és hangok letöltése sok oldalról.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Példa: yt-dlp cím. Csak azt töltse le, amihez joga van.
+
+Cosa c'è sulla tua rete.
+Mi van a hálózatán.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+Az nmap felsorolja a számítógépeket és a nyitott portokat. Csak saját hálózaton vagy engedéllyel használja.
+
+Entra in un altro computer (SSH).
+Belépés egy másik számítógépre (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+Az ssh name@computer terminált nyit egy másik gépen; az scp oda másol fájlokat.
+
+Il tuo computer in una schermata.
+A számítógépe egy képernyőn.
+
+La pioggia di Matrix nel Terminale.
+A Mátrix esője a Terminálban.
+
+Il browser di justOS: leggero e senza pubblicità.
+A justOS böngészője: könnyű és reklámmentes.
+
+Crea
+Létrehozás
+
+Metti
+Hozzáadás
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Húzza a modult az asztalon az áthelyezéshez. Itt sajátot is készíthet: szöveget, visszaszámlálót, fájlt, órát.
+
+Calendario, sistema, note e i tuoi
+Naptár, rendszer, jegyzetek és sajátok
+
+Nuovo widget
+Új modul
+
+Cosa mostra
+Mit mutasson
+
+Il testo in grande
+A nagy betűs szöveg
+
+Il giorno: 30/6/2027
+A nap: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+A fájl: /home/Documenti/lista.txt
+
+Simbolo
+Szimbólum
+
+Un clic apre
+Kattintásra megnyílik
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Alkalmazás, cím vagy fájl. Üres: semmi
+
+Il widget non si può scrivere sul disco
+A modul nem írható a lemezre
+
+Vacanze
+Vakáció
+
+calendario
+naptár
+
+Data
+Dátum
+
+Conto alla rovescia
+Visszaszámlálás
+
+File di testo
+Szövegfájl
+
+Scrivi il testo da mostrare
+Írja be a megjelenítendő szöveget
+
+Scrivi una data, per esempio 30/6/2027
+Írjon be egy dátumot, például 30/6/2027
+
+Questo file non c'è
+Ez a fájl nem létezik
+
+giorno che manca
+nap van hátra
+
+giorni che mancano
+nap van hátra
+
+giorno passato
+napja volt
+
+giorni passati
+napja volt
+
+di memoria in uso
+memória használatban
+
+liberi
+szabad
+
+Creato da te
+Saját készítésű
+
+Non c'è un'app che si chiama {}
+Nincs ilyen nevű alkalmazás: {}
+
+dice a un SSD quali blocchi sono liberi
+közli az SSD-vel, mely blokkok szabadok
+
+Fa parte di justOS: non si può eliminare.
+A justOS része: nem távolítható el.
+
+«{}» è aperta: chiudila e riprova.
+A(z) „{}” nyitva van: zárja be, és próbálja újra.
+
+Non disinstallata: {}
+Nincs eltávolítva: {}
+
+Disinstallata, con {} di dati.
+Eltávolítva, {} adattal együtt.
+
+Disinstallata.
+Eltávolítva.
+
+Si apre il suo programma di disinstallazione.
+Megnyílik a saját eltávolítója.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Parancsikon eltávolítva: a fájljai még a Wine C: meghajtóján vannak.
+
+Elimina app
+Alkalmazás törlése
+
+Spostare «{}» nel Cestino?
+Áthelyezi a Kukába: „{}”?
+
+Spostare {} app nel Cestino?
+Áthelyez {} alkalmazást a Kukába?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+A Kuka ürítésekor lesz eltávolítva. Addig visszaállíthatja.
+
+Elimina anche i suoi dati
+Az adatai törlése is
+
+Impostazioni, salvataggi e cache
+Beállítások, mentések és gyorsítótárak
+
+Nessun dato trovato
+Nem található adat
+
+Impostazioni, salvataggi e cache: {}
+Beállítások, mentések és gyorsítótárak: {}
+
+Questa app non è più installata.
+Ez az alkalmazás már nincs telepítve.
+
+Conferma nella finestra che si è aperta.
+Erősítse meg a megnyílt ablakban.
+
+Rimetti a posto
+Visszahelyezés
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Letöltés BitTorrenttel: magnet-hivatkozások és .torrent fájlok.
+
+Per aprirlo, installa Torrent dal Negozio.
+Ennek megnyitásához telepítse a Torrentet az Áruházból.
+
+I siti vedono questo PC come
+A webhelyek ezt a gépet ennek látják:
+
+Dal prossimo avvio del browser
+A böngésző következő indításától
+
+Cerca o indirizzo
+Keresés vagy cím
+
+Ricarica
+Újratöltés
+
+Segnalibro
+Könyvjelző
+
+Segnalibri
+Könyvjelzők
+
+Apri con un altro browser
+Megnyitás másik böngészőben
+
+Schede
+Lapok
+
+Chiudi scheda
+Lap bezárása
+
+Elementi bloccati: {}
+Letiltott elemek: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+A web könnyedén: a reklámok betöltés előtt letiltva.
+
+Nessun segnalibro
+Még nincs könyvjelző
+
+Apri una pagina e premi la stella.
+Nyisson meg egy oldalt, és nyomja meg a csillagot.
+
+Nessuna pagina visitata
+Még nincs meglátogatott oldal
+
+Cancella cronologia
+Előzmények törlése
+
+Mostra altro
+Több megjelenítése
+
+Mostra tutto
+Összes megjelenítése
+
+Esegue gli script delle pagine
+Futtatja az oldalak parancsfájljait
+
+JavaScript non è disponibile su questo sistema.
+A JavaScript nem érhető el ezen a rendszeren.
+
+Estensioni
+Bővítmények
+
+Blocco pubblicità
+Reklámblokkoló
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reklámok, követők és sütiértesítések
+
+Aggiungi le tue in {}
+Adja hozzá a sajátjait itt: {}
+
+Caricamento…
+Betöltés…
+
+Impossibile aprire la pagina
+Az oldal nem nyitható meg
+
+È un file, non una pagina.
+Ez egy fájl, nem oldal.
+
+Salva in Scaricati
+Mentés a Letöltésekbe
+
+Salvato in Scaricati: {}
+A Letöltésekbe mentve: {}
+
+Cerca nella pagina
+Keresés az oldalon
+
+Solo il testo
+Csak szöveg
+
+Tutta la pagina
+Teljes oldal mutatása
+
+Risultati: {}
+Találatok: {}
+
+Niente da leggere
+Nincs mit olvasni
+
+Questa pagina non ha testo da leggere.
+Ezen az oldalon nincs olvasható szöveg.
+
+Il server ha risposto con l'errore {}.
+A kiszolgáló {} hibával válaszolt.
+
+Point non apre i link {}:
+A Point nem nyit meg {}: hivatkozásokat
+
+Schede in alto
+Lapok felül
+
+Schede di lato
+Lapok oldalt
+
+In una riga sopra la pagina, non nella barra laterale
+Sorban az oldal fölött, nem az oldalsávon
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+A gép látja, de olvasáskor nem válaszol. Próbáljon másik portot.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+A gép látja, de nincs rajta a justOS által ismert formátum.
+
+Barra laterale
+Oldalsáv
+
+Hello
+Helló
+
+giorno {} di 365
+{}. nap a 365-ből
+
+Mancano
+Hátravan
+
+{} giorni
+{} nap
+
+Messaggio
+Üzenet
+
+Riapri la scheda chiusa
+Bezárt lap újranyitása
+
+Salva la pagina
+Oldal mentése
+
+Trova nella pagina
+Keresés az oldalon
+
+Vista lettura
+Olvasó nézet
+
+Rimpicciolisci
+Kicsinyítés
+
+Pagina iniziale
+Kezdőlap
+
+Impostazioni di Point
+A Point beállításai
+
+Ci sono già 8 schede: chiudine una.
+Már 8 lap van nyitva: zárjon be egyet.
+
+Aggiunta ai segnalibri
+Hozzáadva a könyvjelzőkhöz
+
+Tolta dai segnalibri
+Eltávolítva a könyvjelzőkből
+
+Niente apre questo collegamento.
+Semmi sem nyitja meg ezt a hivatkozást.
+
+Sto scaricando…
+Letöltés…
+
+Non scaricato: errore {}
+Nincs letöltve: {} hiba
+
+Non scaricato: {}
+Nincs letöltve: {}
+
+In Scaricati:
+A Letöltésekben:
+
+Dati dei siti cancellati
+A webhelyadatok törölve
+
+Copia l'indirizzo del collegamento
+Hivatkozás címének másolása
+
+Scarica il collegamento
+Hivatkozás letöltése
+
+Apri l'immagine
+Kép megnyitása
+
+Salva l'immagine
+Kép mentése
+
+Cerca il testo sul web
+A szöveg keresése a weben
+
+Cerca o scrivi un indirizzo
+Keressen vagy írjon be egy címet
+
+Point non ha il permesso di usare la rete.
+A Point nem használhatja a hálózatot.
+
+Il server non ha risposto in tempo.
+A kiszolgáló nem válaszolt időben.
+
+Il server non si raggiunge.
+A kiszolgáló nem érhető el.
+
+Il sito rimanda sempre a un altro indirizzo.
+A webhely folyamatosan másik címre irányít át.
+
+Riapri le schede dell'ultima volta
+A legutóbbi munkamenet lapjainak megnyitása
+
+Scrivi un indirizzo o qualcosa da cercare.
+Írjon be egy címet vagy keresőkifejezést.
+
+Nessuna pagina visitata.
+Nincs meglátogatott oldal.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Nincs könyvjelző: a cím melletti csillaggal adhat hozzá.
+
+Pagine
+Oldalak
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Nélküle az oldalak könnyebbek, de sok nem működik
+
+Blocco della pubblicità
+Reklámblokkolás
+
+Dati
+Adatok
+
+Cancella cookie, dati dei siti e cache
+Sütik, webhelyadatok és gyorsítótár törlése
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Azt, hogy a Point minek mutatkozik a webhelyeknek (justOS, Windows, Mac, Linux vagy Android), a rendszer Beállításaiban lehet megadni.
+
+Pagina non aperta
+Az oldal nincs megnyitva
+
+La pagina non si apre
+Az oldal nem nyílik meg
+
+Lista di filtri
+Szűrőlista
+
+Ad blocker
+Reklámblokkoló
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Megállítja a reklámokat, a követést és a sütiértesítéseket
+
+Point non apre questo tipo di indirizzo.
+A Point nem nyit meg ilyen címet.
+
+Questo sito non si lascia mostrare dentro un altro.
+Ez a webhely nem engedi, hogy egy másikon belül jelenjen meg.
+
+Il server ha risposto con l'errore
+A kiszolgáló hibával válaszolt
+
+Non c'è abbastanza memoria per questa pagina.
+Nincs elég memória ehhez az oldalhoz.
+
+La pagina continua a mandare altrove: fermata.
+Az oldal folyamatosan máshová irányít: leállítva.
+
+Il file non si legge.
+A fájl nem olvasható.
+
+Il file è troppo grande per questa pagina.
+A fájl túl nagy ehhez az oldalhoz.
+
+In questa pagina non c'è un testo da leggere.
+Ezen az oldalon nincs olvasható szöveg.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+A justOS böngészője: könnyű, gyors és reklámmentes.
+
+Link è spento
+A Link ki van kapcsolva
+
+Nessun telefono
+Nincs telefon
+
+Solo file, non cartelle
+Csak fájlok, mappák nem
+
+Niente da comprimere
+Nincs mit tömöríteni
+
+Niente da comprimere.
+Nincs mit tömöríteni.
+
+Estrai testo
+Szöveg kinyerése
+
+Nessun testo
+Nincs szöveg
+
+Nessun file da inviare.
+Nincs küldendő fájl.
+
+Non inviato: {}.
+Nincs elküldve: {}.
+
+Il file va al telefono.
+A fájl úton van a telefonra.
+
+{} file vanno al telefono.
+{} fájl úton van a telefonra.
+
+Troppi file per un archivio.
+Túl sok fájl egy archívumhoz.
+
+Non si legge {}.
+Nem olvasható: {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Túl nagy egy archívumhoz (512 MB fölött).
+
+Non si scrive l'archivio qui.
+Ide nem írható az archívum.
+
+Nessun testo in questi file.
+Ezekben a fájlokban nincs szöveg.
+
+Troppo grande (oltre 512 MB).
+Túl nagy (512 MB fölött).
+
+Nessun testo leggibile (forse è una scansione).
+Nincs olvasható szöveg (talán beszkennelt).
+
+Testo copiato, ma non si salva qui.
+A szöveg másolva, de ide nem menthető.
+
+{} parole copiate negli appunti e in {}.
+{} szó másolva a vágólapra és ide: {}.
+
+{} parole copiate negli appunti.
+{} szó másolva a vágólapra.
+
+il sistema non si mette in pausa
+a rendszer nem szüneteltethető
+
+il programma non c'è più
+a program már nincs meg
+
+Scrivi un nome
+Írjon be egy nevet
+
+Al massimo 63 caratteri
+Legfeljebb 63 karakter
+
+Non può iniziare o finire con un trattino
+Nem kezdődhet és nem végződhet kötőjellel
+
+Solo lettere senza accenti, cifre e trattini
+Csak ékezet nélküli betűk, számjegyek és kötőjel
+
+dispositivo non trovato
+az eszköz nem található
+
+non si può scrivere in Scaricati
+nem lehet írni a Letöltésekbe
+
+disco pieno
+a lemez megtelt
+
+lettura non riuscita
+az olvasás nem sikerült
+
+Sospensione non riuscita
+Az alvó állapot nem sikerült
+
+L'app si è chiusa per un errore.
+Az alkalmazás hiba miatt kilépett.
+
+Non è un file torrent valido.
+Nem érvényes torrentfájl.
+
+Il link magnet non è valido.
+A magnet-hivatkozás érvénytelen.
+
+Non si scarica: {}
+Nem tölthető le: {}
+
+Il server risponde con l'errore {}.
+A kiszolgáló {} hibával válaszol.
+
+Un file scaricato è più corto di prima.
+Egy letöltött fájl rövidebb, mint korábban.
+
+Non si scrive sul disco: {}
+Nem lehet a lemezre írni: {}
+
+Questo torrent non si può leggere.
+Ez a torrent nem olvasható.
+
+Servono {} liberi sul disco, ce ne sono {}.
+{} szabad hely kell a lemezen, {} van.
+
+Il download è finito: è in Scaricati.
+A letöltés kész: a Letöltésekben található.
+
+{} · {} · {} connessi
+{} · {} · {} csatlakoztatva
+
+{} · {} · {} connessi{}
+{} · {} · {} csatlakoztatva{}
+
+Finito · {} · condivido a {}
+Befejezve · {} · megosztás: {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+A justOS torrentkliense. Az Internet Archive szabad műveiben keres, magnet-hivatkozásokat és .torrent fájlokat nyit meg a böngészőből is, és újraindítás után folytatja a letöltéseket. A fájlok a Letöltésekbe kerülnek. Már a rendszer része: a telepítés csak bekapcsolja, semmit sem tölt le. A forgalmat nem titkosítja, és bejövő kapcsolatot még nem fogad.
+
+Aggiornamento disponibile
+Frissítés érhető el
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Megjelent a justOS {}: a GitHub kiadásai között találja.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Megjelent a justOS {}: ez a gép nem helyekkel ellátott lemezről indult, ezért kézzel telepítse.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+A justOS {} telepítésre kész: A számítógép névjegye alatt találja.
+
+nessun aggiornamento di sistema
+nincs rendszerfrissítés
+
+sto già aggiornando
+a frissítés már folyik
+
+justOS {} è pronto
+A justOS {} elkészült
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+A következő újraindításkor indul: indítsa újra, amikor szeretné.
+
+Aggiornamento di sistema non riuscito
+A rendszerfrissítés nem sikerült
+
+Campo minato
+Aknakereső
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+A szám megmutatja, hány akna érinti a mezőt. Kattintás: felfedés, jobb kattintás (vagy F): zászló. Három szint: Könnyű, Közepes és Nehéz. Az első lépés soha nem akna.
+
+Partita
+Játék
+
+Livello
+Szint
+
+Nuova partita
+Új játék
+
+Metti o togli la bandierina
+Zászló letétele vagy levétele
+
+Facile
+Könnyű
+
+Difficile
+Nehéz
+
+Hai vinto!
+Nyert!
+
+Boom!
+Bumm!
+
+In {} secondi
+{} másodperc alatt
+
+Mancavano {} celle
+{} mező volt hátra
+
+Clic per un'altra partita
+Kattintson az új játékhoz
+
+Disegno
+Rajz
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Ceruza, ecset és radír három méretben, vonalak, téglalapok és körök, festékesvödör a területek kitöltéséhez és tizennégy színű paletta. Visszavonhatja az utolsó lépéseket, a rajzokat a Képek mappába mentheti, ahol a Fényképek alkalmazás megnyitja őket.
+
+Cerchio
+Kör
+
+Riempi
+Kitöltés
+
+ in Immagini
+ a Képek közé
+
+Salvato come «{}»
+Elmentve „{}” néven
+
+Salvato{} come «{}»
+Elmentve{} „{}” néven
+
+Aperto «{}»
+„{}” megnyitva
+
+Non è un'immagine QOI
+Nem QOI-kép
+
+Disegno apre le immagini QOI
+A Rajz QOI-képeket nyit meg
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Csúsztassa az összes lapkát a nyílbillentyűkkel: ha két azonos számú lapka összeér, egy dupla értékűvé olvadnak. Minden lépés új lapkát hoz. Eléri a 2048-at? A legjobb pontszám megmarad.
+
+PUNTI
+PONT
+
+RECORD
+REKORD
+
+Unisci le tessere fino a 2048
+Egyesítse a lapkákat 2048-ig
+
+Continua per un punteggio più alto
+Folytassa a magasabb pontszámért
+
+Premi un tasto freccia
+Nyomjon meg egy nyílbillentyűt
+
+Fine partita
+Játék vége
+
+{} punti
+{} pont
+
+Invio per ricominciare
+Enter: újrakezdés
+
+Serpente
+Kígyó
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+A klasszikus kígyós játék: irányítson a nyílbillentyűkkel, a szóköz szünetelteti. Minél több almát eszik, annál hosszabb és gyorsabb a kígyó.
+
+Pronto?
+Felkészült?
+
+Premi una freccia per partire
+Az indításhoz nyomjon meg egy nyilat
+
+Spazio per riprendere
+Szóköz: folytatás
+
+{} mele
+{} alma
+
+Invio o clic per ricominciare
+Enter vagy kattintás: újrakezdés
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Minden játék új, és csak egy megoldása van. Három nehézségi szint, ceruza a jegyzetekhez, pirossal jelölt hibák és futó időmérő.
+
+TEMPO
+IDŐ
+
+Errori: {}
+Hibák: {}
+
+Matita: sì
+Ceruza: be
+
+Matita: no
+Ceruza: ki
+
+Risolto!
+Megoldva!
+
+In {}:{} con {} errori
+{}:{} alatt, {} hibával
+
+Clic per una nuova partita
+Kattintson az új játékhoz
+
+Tris
+Amőba
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Tegyen három X-et egy sorba, mielőtt a justOS három O-t tesz. Könnyű szinten a gép néha hibázik; nehéz szinten soha nem veszít.
+
+Pareggio
+Döntetlen
+
+Vince justOS
+A justOS nyert
+
+Tocca a te (X)
+Ön jön (X)
+
+justOS ci pensa…
+A justOS gondolkodik…
+
+vuota
+üres
+
+gestito
+kezelt
+
+alle
+–
+
+ieri
+tegnap
+
+oggi
+ma
+
+collegato
+csatlakoztatva
+
+associato
+párosítva
+
+tastiera
+billentyűzet
+
+mouse
+egér
+
+dispositivo
+eszköz
+
+cuffie
+fejhallgató
+
+Mouse
+Egér
+
+Tastiera e mouse
+Billentyűzet és egér
+
+Cuffie o cassa
+Fejhallgató vagy hangszóró
+
+aperta
+nyitva
+
+disponibile
+elérhető
+
+installato
+telepítve
+
+scaricato
+letöltve
+
+scarico
+letöltés
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Alma: {}   ·   Rekord: {}
+
+TEMPO DEL GIRO
+KÖRIDŐ
+
+TOTALE
+ÖSSZESEN
+
+Ho guardato in {} cartelle.
+{} mappa átnézve.
+
+PIN
+PIN
+
+{} in pausa
+{} szüneteltetve
+
+memoria
+memória
+
+batteria
+akkumulátor
+
+Abbinato a «{}»
+Párosítva ezzel: „{}”
+
+romperebbe
+tönkretenné ezt:
+
+disco
+lemez
+
+altro
+egyéb
+
+formattazione
+formázás
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+A tiszta rendszer: Point, Fájlok és Lemezkezelés. Hamarosan: lemezterület-térkép, a fájlok korábbi verziói és teljes eltávolítás.
+
+JustOS Music Kit
+JustOS zenei csomag
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords a játékhoz (akkordok, hangoló, metronóm és színpadi mód), Audacity hang felvételéhez és szerkesztéséhez, MuseScore kottaíráshoz.
+
+School Kit
+Iskolai csomag
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, a Dokumentummegjelenítő, Xournal++ a kézírásos jegyzetekhez és Tesseract a képeken lévő szöveghez. Hamarosan: Fókusz mód Pomodoro-időzítővel, munkamenetként mentett asztalok és megjegyzések a képernyőképeken.
+
+JustOS Dev Kit
+JustOS fejlesztői csomag
+
+Vai avanti
+Előre
+
+India
+India
+
+Mine {}
+Aknák: {}
+
+Salvato in Immagini come «{}»
+A Képek közé mentve „{}” néven
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Ön: {}  ·  Döntetlen: {}  ·  justOS: {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Saját motorja van, amelyet a rendszerrel együtt Rust nyelven írtak: modern stílusok, képek, űrlapok és az oldalak szkriptjei, webalkalmazásoké is. Lapokkal, könyvjelzőkkel, előzményekkel, oldalon belüli kereséssel, olvasó nézettel, nagyítással és letöltésekkel; a reklámokat és sütiértesítéseket betöltés előtt letiltja. A videók nem az oldalon játszódnak le: egy kattintás letölti őket.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+soha
+
+consentita
+engedélyezve
+
+consentite
+engedélyezve
+
+negata
+elutasítva
+
+negate
+elutasítva
+
+telefono
+telefon
+
+altri
+további
+
+{} · {} core
+{} · {} mag
+
+{} × {} · {} monitor
+{} × {} · {} monitor
+
+{} min
+{} perc
+
+{} min {} s
+{} perc {} mp
+
+Aggiungo…
+Hozzáadás…
+
+In Immagini: {}
+A Képek között: {}
+
+In Immagini › Ritagli
+Képek › Kivágások
+
+l'id va scritto in minuscolo, senza spazi
+az azonosító kisbetűs legyen, szóközök nélkül
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Nyissa meg a JustOS Connectet a telefonon, ugyanazon a Wi-Fi hálózaton, és koppintson erre a gépre.
+
+Accendi Connect per collegare un telefono.
+Kapcsolja be a Connectet telefon összekapcsolásához.
+
+L'app per Android: justos.dev/connect
+Az Android-alkalmazás: justos.dev/connect
+
+Bem-vindo.txt
+Üdvözlet.txt
+
+Nessuna rete trovata.
+Nem található hálózat.
+
+chiavetta USB
+pendrive
+
+scheda di memoria
+memóriakártya
+
+un disco esterno
+egy külső lemez
+
+{}/Disegno {}.qoi
+{}/Rajz {}.qoi
+
+Disegno.qoi
+Rajz.qoi
+
+{} app consentita
+{} alkalmazás engedélyezve
+
+{} app consentite
+{} alkalmazás engedélyezve
+
+{} negata
+{} elutasítva
+
+{} negate
+{} elutasítva
+
+{} app consentita, {} negata
+{} alkalmazás engedélyezve, {} elutasítva
+
+{} app consentita, {} negate
+{} alkalmazás engedélyezve, {} elutasítva
+
+{} app consentite, {} negata
+{} alkalmazás engedélyezve, {} elutasítva
+
+{} app consentite, {} negate
+{} alkalmazás engedélyezve, {} elutasítva
+
+Visualizzatore di documenti
+Dokumentummegjelenítő
+
+Solitario
+Pasziánsz
+
+App Android
+Android-alkalmazások
+
+@Shift+
+Shift+
+
+@Space
+Szóköz
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Fel
+
+@Down
+Le
+
+@Left
+Balra
+
+@Right
+Jobbra
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Küldés
+
+@Receiving
+Fogadás
+
+@Sent
+Elküldve
+
+@Latest
+Legújabb
+
+@to
+→
+
+@app allowed
+alkalmazás engedélyezve
+
+@apps allowed
+alkalmazás engedélyezve
+
+@denied
+elutasítva
+
+@First
+Első
+
+@Last
+Utolsó
+
+@of
+/
+
+@at
+–
+
+@lunedì
+hétfő
+
+@martedì
+kedd
+
+@mercoledì
+szerda
+
+@giovedì
+csütörtök
+
+@venerdì
+péntek
+
+@sabato
+szombat
+
+@domenica
+vasárnap
+
+@letter0
+H
+
+@letter1
+K
+
+@letter2
+Sz
+
+@letter3
+Cs
+
+@letter4
+P
+
+@letter5
+Sz
+
+@letter6
+V
+
+@gennaio
+január
+
+@febbraio
+február
+
+@marzo
+március
+
+@aprile
+április
+
+@maggio
+május
+
+@giugno
+június
+
+@luglio
+július
+
+@agosto
+augusztus
+
+@settembre
+szeptember
+
+@ottobre
+október
+
+@novembre
+november
+
+@dicembre
+december
+
+@app File
+Fájlok
+
+@reminders
+Próbálja ki a justOS alkalmazásait\nVálasszon háttérképet a Beállításokban\n[x] A justOS elindítása\n
+
+@notes welcome
+Üdv a Jegyzetekben\n\nÍrja ide ötleteit: az első sor lesz a cím, és minden magától mentődik.\n\nNéhány billentyűparancs:\n• Ctrl+N új jegyzet\n• Ctrl+F keresés minden jegyzetben\n• Ctrl+L felsorolás\n• Ctrl+P a jegyzet rögzítése felülre\n

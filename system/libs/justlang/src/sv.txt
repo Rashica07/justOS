@@ -1,0 +1,7873 @@
+# sv: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Den här datorns konto
+
+Utente
+Användare
+
+Togli dalla scrivania
+Ta bort från skrivbordet
+
+Aggiungi alla scrivania
+Lägg till på skrivbordet
+
+Impostazioni di sistema…
+Systeminställningar…
+
+Schermata
+Skärmbild
+
+Blocca schermo
+Lås skärmen
+
+Sospendi
+Vila
+
+Rilascia qui
+Släpp här
+
+Con JustOS Link
+Med JustOS Link
+
+Zip accanto al file
+Zippa intill filen
+
+Negli appunti
+Till urklipp
+
+Cerca negli appunti
+Sök i urklipp
+
+Quello che copi resta qui, anche dal telefono con Link.
+Det du kopierar sparas här, även från telefonen med Link.
+
+Prova con altre parole.
+Prova andra ord.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter klistrar in · Del tar bort · synkas med Link
+
+Sulla scrivania
+På skrivbordet
+
+Suggerite
+Förslag
+
+Nessun risultato per “{}”
+Inga resultat för ”{}”
+
+Notifiche
+Aviseringar
+
+Notifica silenziata
+Avisering tystad
+
+premi un tasto per sbloccare
+tryck på en tangent för att låsa upp
+
+premi un tasto per entrare
+tryck på en tangent för att logga in
+
+Bentornato
+Välkommen tillbaka
+
+Password errata
+Fel lösenord
+
+Scrivi la password
+Ange ditt lösenord
+
+Non connesso
+Inte ansluten
+
+Nessun adattatore
+Ingen adapter
+
+Disattivato
+Av
+
+Attivo
+På
+
+Non disturbare
+Stör ej
+
+Nessuna musica
+Ingen musik
+
+Apri Musica
+Öppna Musik
+
+Riavvia
+Starta om
+
+Spegni
+Stäng av
+
+In carica
+Laddar
+
+Carica bassa
+Låg batterinivå
+
+Batteria
+Batteri
+
+Alimentazione
+Ström
+
+Corrente
+Ansluten till elnät
+
+Nessuna batteria
+Inget batteri
+
+Programmi aperti · metti in pausa quelli che non usi
+Öppna program · pausa de du inte använder
+
+Nessun programma in esecuzione
+Inga program körs
+
+Le app di sistema non si mettono in pausa.
+Systemappar kan inte pausas.
+
+Gestione attività…
+Aktivitetshanteraren…
+
+Nessuna notifica
+Inga aviseringar
+
+Le notifiche che arrivano restano qui.
+Aviseringar du får stannar här.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (rulla för fler)
+
+Reti disponibili
+Tillgängliga nätverk
+
+Nessuna rete trovata
+Inga nätverk hittades
+
+Il Bluetooth è disattivato
+Bluetooth är av
+
+Nessun dispositivo
+Inga enheter
+
+Impostazioni Wi-Fi…
+Wi-Fi-inställningar…
+
+Impostazioni Bluetooth…
+Bluetooth-inställningar…
+
+Spegnere il computer?
+Stänga av datorn?
+
+Le app aperte verranno chiuse.
+Öppna appar stängs.
+
+Windows non è pronto
+Windows är inte redo
+
+{} si apre da solo
+{} öppnas av sig själv
+
+Calcolo il tempo che manca…
+Beräknar återstående tid…
+
+Riprova
+Försök igen
+
+Da {}
+Från {}
+
+Installata
+Installerad
+
+Download in corso
+Hämtar
+
+Solo questa volta
+Bara den här gången
+
+Ancora
+Igen
+
+Trascina per scegliere un'area · Esc per uscire
+Dra för att markera ett område · Esc avslutar
+
+Fai clic su una finestra · Esc per uscire
+Klicka på ett fönster · Esc avslutar
+
+Fai clic per catturare lo schermo · Esc per uscire
+Klicka för att ta en bild av skärmen · Esc avslutar
+
+Ritaglio salvato
+Urklippet sparat
+
+Ritaglio non salvato
+Urklippet sparades inte
+
+Batteria al {}%
+Batteri {} %
+
+Collega l'alimentatore
+Anslut laddaren
+
+Pronti da installare
+Klara att installera
+
+Disco quasi pieno
+Disken är nästan full
+
+Connesso
+Ansluten
+
+Aggiungi widget
+Lägg till widgetar
+
+Fine
+Klar
+
+Widget
+Widgetar
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Det finns inte mer plats på skrivbordet: ta bort en widget eller gör den mindre.
+
+Non si può espellere: qualcosa la sta usando.
+Kan inte mata ut: något använder den.
+
+Buongiorno
+God morgon
+
+Buon pomeriggio
+God eftermiddag
+
+Buonasera
+God kväll
+
+Buonanotte
+God natt
+
+Prossimi eventi
+Kommande händelser
+
+Nessun evento questa settimana
+Inga händelser den här veckan
+
+Memoria {} su {}
+Minne {} av {}
+
+Acceso da {} h {} min
+Igång i {} h {} min
+
+Con la batteria
+På batteri
+
+Collegata all'alimentatore
+Ansluten till elnätet
+
+Quasi scarica
+Nästan tomt
+
+Carica sufficiente
+Laddningen räcker
+
+Alimentazione di rete
+Nätström
+
+Spazio
+Lagring
+
+Niente in riproduzione
+Inget spelas
+
+Aggiungi un widget
+Lägg till en widget
+
+Clic per aggiungerlo
+Klicka för att lägga till
+
+Sulla scrivania ci sono già tutti.
+Alla finns redan på skrivbordet.
+
+Applicazioni
+Program
+
+Non installato: {}
+Inte installerat: {}
+
+Nessuna app può aprire questo tipo di file.
+Ingen app kan öppna den här filtypen.
+
+Non si è potuto avviare: {}
+Kunde inte starta: {}
+
+«{}» si è chiuso per un errore.
+”{}” avslutades på grund av ett fel.
+
+Non si è avviato.
+Den startade inte.
+
+non trovo la voce di avvio di Windows
+hittar inte startposten för Windows
+
+Non riesco a riavviare in Windows
+Kan inte starta om till Windows
+
+Schermata salvata
+Skärmbilden sparad
+
+Schermata non salvata
+Skärmbilden sparades inte
+
+Svuota cestino
+Töm papperskorgen
+
+Mostra
+Visa
+
+Nuova finestra
+Nytt fönster
+
+Rimuovi dal dock
+Ta bort från dockan
+
+Mantieni nel dock
+Behåll i dockan
+
+Impostazioni del dock…
+Dockinställningar…
+
+Il Cestino è già vuoto.
+Papperskorgen är redan tom.
+
+Cestino svuotato
+Papperskorgen tömd
+
+Cestino non svuotato
+Papperskorgen tömdes inte
+
+Esci da schermo intero
+Avsluta helskärm
+
+Schermo intero
+Helskärm
+
+Riduci nel dock\tJust+M
+Minimera till dockan\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Kortkommandon\tJust+K
+
+Chiudi la finestra\tJust+W
+Stäng fönstret\tJust+W
+
+Chiudi l'app\tJust+Q
+Avsluta appen\tJust+Q
+
+Non apre {}.
+Kan inte öppna {}.
+
+Nessuna finestra su questo desktop
+Inga fönster på det här skrivbordet
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Klicka på ett fönster för att välja det · dra det till ett skrivbord för att flytta det · Esc avslutar
+
+Nascondi i widget
+Dölj widgetar
+
+Mostra i widget
+Visa widgetar
+
+Cambia sfondo
+Byt skrivbordsbild
+
+Impostazioni Schermo…
+Skärminställningar…
+
+Info su justOS
+Om justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Öppna ”Från Windows till justOS” med Just+Blanksteg
+
+Finestra
+Fönster
+
+Chiudi l'app
+Avsluta appen
+
+Riduci nel dock
+Minimera till dockan
+
+Affianca
+Dela skärmen
+
+Just+Su, Giù
+Just+Upp, Ned
+
+Il primo menu
+Den första menyn
+
+Cerca e apri
+Sök och öppna
+
+Desktop e finestre
+Skrivbord och fönster
+
+Finestra successiva
+Nästa fönster
+
+Queste scorciatoie
+De här kortkommandona
+
+Blocca
+Lås
+
+Mostra la scrivania
+Visa skrivbordet
+
+Emoji e simboli
+Emoji och symboler
+
+Cronologia degli appunti
+Urklippshistorik
+
+Istantanea dello schermo
+Skärmbild
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Håll ned Just för att se dem
+
+Saluto
+Hälsning
+
+Eventi
+Händelser
+
+Il saluto e la data
+Hälsningen och datumet
+
+Oggi, o tutto il mese
+Idag, eller hela månaden
+
+Memoria, rete e da quanto è acceso
+Minne, nätverk och drifttid
+
+Il brano che suona, con i comandi
+Låten som spelas, med kontroller
+
+L'ultima nota
+Den senaste anteckningen
+
+Le cose da fare
+Dina att göra-saker
+
+La carica della batteria
+Batteriladdningen
+
+Lo spazio libero dei dischi
+Ledigt utrymme på diskarna
+
+Le app di una cartella del launchpad
+Apparna i en mapp i launchpad
+
+Piccolo
+Liten
+
+Medio
+Medel
+
+Grande
+Stor
+
+justOS si è dovuto fermare
+justOS var tvunget att stanna
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Ett problem uppstod som systemet inte kan lösa självt.
+
+Spegni e riaccendi il computer.
+Stäng av datorn och starta den igen.
+
+Tramonto
+Solnedgång
+
+Notte
+Natt
+
+giù
+ned
+
+paggiù
+pgdn
+
+Su
+Upp
+
+Giù
+Ned
+
+Sinistra
+Vänster
+
+Destra
+Höger
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} är inte en mapp
+
+{}: non si può spostare un volume
+{}: en volym kan inte flyttas
+
+{} non c'è più
+{} finns inte längre
+
+{} non può andare dentro sé stessa
+{} kan inte läggas i sig själv
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Anteckningar
+
+Promemoria
+Påminnelser
+
+Foto
+Bilder
+
+Negozio
+Butik
+
+Impostazioni
+Inställningar
+
+Gestione attività
+Aktivitetshanteraren
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Skärmtangentbord
+
+Lente d'ingrandimento
+Förstoringsglas
+
+Strumento di cattura
+Skärmklippverktyget
+
+Registratore di suoni
+Röstinspelaren
+
+Da Windows a justOS
+Från Windows till justOS
+
+Produttività
+Produktivitet
+
+Multimedia
+Multimedia
+
+Giochi
+Spel
+
+Sviluppatori
+Utvecklare
+
+Ufficio
+Kontor
+
+Creatività
+Kreativitet
+
+Internet
+Internet
+
+Strumenti
+Verktyg
+
+Altre
+Övrigt
+
+Le app per macOS non funzionano su justOS.
+macOS-appar fungerar inte på justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Startar: fönstret visas strax.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox är redan öppet: öppna adressen därifrån, eller stäng det och försök igen.
+
+Serve Firefox per aprire le pagine web.
+Firefox krävs för att öppna webbsidor.
+
+Si avvia con Wine…
+Startar med Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine kunde inte starta den.
+
+Un'altra installazione è ancora in corso.
+En annan installation pågår fortfarande.
+
+L'installazione non è riuscita (codice {}).
+Installationen misslyckades (kod {}).
+
+L'installazione non è partita.
+Installationen startade inte.
+
+Installo «{}»…
+Installerar ”{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+För att öppna den här Windows-filen behövs Wine, som inte finns på systemet.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Den här typen av AppImage (den första, numera föråldrade) går inte att öppna på justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+För att öppna en AppImage, kopiera den först till en mapp i Hem.
+
+Si estrae, ci vuole un po'…
+Packar upp, det tar en stund…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Den här AppImage-filen startade inte: justOS kräver Wayland-program, utan FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Den här .desktop-filen anger inte vilket program som ska startas.
+
+Il programma «{}» non è in questo sistema.
+Programmet ”{}” finns inte på systemet.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox är redan öppet: öppna sidan därifrån (Ctrl+O), eller stäng det och försök igen.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp-korrigeringar fungerar inte på justOS: du behöver programmet som ska uppdateras, med dess installationsprogram.
+
+I pacchetti .msix non funzionano su justOS.
+.msix-paket fungerar inte på justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Urklipp mottaget från {}
+
+Link aperto da {}
+Länk öppnad från {}
+
+vuole collegarsi a questo computer
+vill ansluta till den här datorn
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Skriv in den här koden på telefonen. Om det inte var du, neka.
+
+Scrivi lettere, tesi e documenti Word.
+Skriv brev, uppsatser och Word-dokument.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice ordbehandlare: öppnar och sparar Microsoft Word-filer (.docx, .doc) och OpenDocument-filer, med format, tabeller, bilder och PDF. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Retuschera foton och rita, som i Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 redigerar foton och bilder: lager, masker, filter, penslar, text; det öppnar Photoshop-filer (.psd). Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektorgrafik: logotyper, ikoner, illustrationer.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape ritar vektorgrafik och sparar SVG, PDF och PNG, som Illustrator. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D-modellering, animering och rendering.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modellerar, skulpterar, animerar och renderar i 3D (EEVEE och Cycles), med noder, simuleringar och videoredigering. Det är det officiella bygget från blender.org, kontrollerat mot dess SHA-256-summa; det ritar med processorn (Mesa llvmpipe), så det fungerar även utan grafikkort. EEVEE behöver minst 4 GB minne.
+
+Apre le app Android (.apk) con un doppio clic.
+Öppnar Android-appar (.apk) med ett dubbelklick.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Installerar Android Translation Layer: Androids körmiljö (ART) med ramverket omskrivet ovanpå GTK 4, så att varje Android-app öppnas i ett justOS-fönster som de andra. När det är installerat öppnas en .apk-fil med ett dubbelklick. Det kommer från Alpine Linux paket, kontrollerade med deras signaturer. Många appar använder delar av Android som inte finns än: de stängs med ett meddelande.
+
+Cerca gli accordi, trasponili e suona.
+Hitta ackord, transponera dem och spela.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustApps app för musiker, för justOS: den hittar en låts ackord på Ultimate Guitar och Accordi e Spartiti, visar dem över texten, transponerar dem (tonart och capo), skriver dem som C D E eller Do Re Mi och sparar låtarna i ett bibliotek. Skriven i justScript: Butiken hämtar den från mappen justos/ i dess kodförråd.
+
+Le clip migliori di una live, dalla chat.
+De bästa klippen från en livesändning, utifrån chatten.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Klistra in länken till en Twitch-video: JustClip läser chatten, hittar ögonblicken då den exploderar (skratt, hype, emoji, versaler) och gör liggande eller stående klipp av dem med FFmpeg, som Butiken installerar. Skriven i justScript: Butiken hämtar den från mappen justos/ i dess kodförråd.
+
+Converti video, audio, immagini e documenti.
+Konvertera video, ljud, bilder och dokument.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Välj en fil och önskat format: JustConvert använder FFmpeg för ljud och video, ImageMagick för bilder, Pandoc och LibreOffice för dokument och konverterar JSON och CSV själv. Den talar om vilka program som saknas och Butiken installerar dem. Skriven i justScript: Butiken hämtar den från mappen justos/ i dess kodförråd.
+
+Un assistente AI che lavora nei tuoi progetti.
+En AI-assistent som arbetar i dina projekt.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Be JustCode läsa, skriva eller rätta filerna i ett projekt: den använder den modell du föredrar (Gemini, Groq, OpenRouter, OpenAI eller en kompatibel server) med din nyckel, och varje ändring och kommando går via dig först. Skriven i justScript: Butiken hämtar den från mappen justos/ i dess kodförråd.
+
+La posta elettronica, con calendario e rubrica.
+E-post med kalender och kontakter.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird läser och skriver e-post från valfritt konto (Gmail, Outlook, ditt eget), med filter, kalender och kontakter. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Legge PDF e documenti da stampare.
+Läser PDF-filer och utskriftsdokument.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince öppnar PDF, PostScript, DjVu och seriealbum (.cbz), med sökning, bokmärken och anteckningar. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Lätta kalkylblad; öppnar Excel-filer.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric är ett snabbt kalkylprogram: formler, diagram; det öppnar och sparar Excel-filer (.xlsx, .xls). Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Appunti a mano e firme sui PDF.
+Handskrivna anteckningar och signaturer på PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ tar anteckningar på fri hand och skriver eller signerar ovanpå PDF-filer. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Un editor di testo semplice e veloce.
+En enkel och snabb textredigerare.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad öppnar och redigerar textfiler, med flikar, sökning och färger för kod. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Un ambiente per scrivere codice, leggero.
+En lätt miljö för att skriva kod.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany skriver kod i dussintals språk, med färger, komplettering och byggning. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Trasferisce file con FTP e SFTP.
+Överför filer via FTP och SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla ansluter datorn till en FTP-, FTPS- eller SFTP-server och kopierar filer åt båda hållen. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Controlla da qui un altro computer.
+Styr en annan dator härifrån.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina öppnar en annan dators skrivbord via RDP (Windows), VNC eller SSH. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Guarda le foto, veloce.
+Titta på foton, snabbt.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto visar bilderna i en mapp efter varandra, i helskärm eller som miniatyrer. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Oltre ottanta solitari con le carte.
+Över åttio patienser med kort.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider och åttio andra patienser. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Söker text i tusentals filer, mycket snabbt.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep söker efter ett reguljärt uttryck i alla filer i en mapp och respekterar .gitignore. Exempel: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Hittar filer och mappar efter namn.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Ett enkelt och snabbt alternativ till find. Exempel: fd .txt
+
+Mostra i file con i colori della sintassi.
+Visar filer med syntaxfärger.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Som cat, men med syntaxmarkering och radnummer. Exempel: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+En hexvisare i färg.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Visar en fils binära innehåll hexadecimalt, färgat efter typ av byte.
+
+Trova e sostituisci, facile.
+Sök och ersätt, enkelt.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Ersätter text i filer med enkel syntax. Exempel: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interaktiv ungefärlig sökning.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtrerar textlistor medan du skriver. Exempel: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Schweizisk armékniv för JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Läser, filtrerar och omvandlar JSON-data från kommandoraden.
+
+jq per YAML, JSON e XML.
+jq för YAML, JSON och XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Läser och redigerar YAML-, JSON-, XML- och TOML-filer.
+
+Richieste web dal terminale.
+Webbförfrågningar från terminalen.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+En vänlig HTTP-klient: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Läs Markdown i terminalen.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Visar Markdown-filer med rubriker, listor och färger. Exempel: glow README.md
+
+Quanto spazio occupano le cartelle.
+Hur mycket plats mapparna tar.
+
+Un du più chiaro, con barre: dust sys:/home
+Ett tydligare du, med staplar: dust sys:/home
+
+Conta le righe di codice.
+Räknar kodrader.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Ett projekts statistik per språk: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+En modern fillistning.
+
+Come ls, con colori, icone e albero: eza --tree
+Som ls, med färger, ikoner och träd: eza --tree
+
+Differenze tra file, leggibili.
+Läsbara skillnader mellan filer.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Visar skillnaderna mellan två filer med färger och markering.
+
+Esempi pratici dei comandi.
+Praktiska kommandoexempel.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr pages: korta exempel för hundratals kommandon. Exempel: tldr tar
+
+Un editor di testo nel terminale.
+En textredigerare i terminalen.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+En modern redigerare med musstöd och välbekanta kortkommandon (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+En filhanterare i terminalen.
+
+Sfoglia le cartelle con la tastiera.
+Bläddra i mappar med tangentbordet.
+
+La versione Windows di jq.
+Windows-versionen av jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Samma jq, byggd för Windows: justOS kör den med winrun.
+
+ripgrep compilato per Windows.
+ripgrep byggd för Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Windows-versionen (MinGW) av ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Spela in och redigera ljud, spår för spår.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity spelar in från mikrofonen eller ljudkortet, klipper, sätter ihop och mixar spår, tar bort brus, ändrar hastighet och tonhöjd och sparar WAV, MP3, OGG och FLAC. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Scrivi spartiti e ascoltali.
+Skriv noter och lyssna på dem.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore skriver partitur för alla instrument: noter, ackord, sångtexter, gitarrtabulatur; det spelar upp dem med egna ljud, skriver ut dem och exporterar PDF, MusicXML och MIDI. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Converte e taglia audio e video.
+Konverterar och klipper ljud och video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg konverterar nästan alla ljud- och videoformat (MP4, MKV, WebM, MP3, WAV…), klipper, ändrar storlek och hämtar strömmad video. Det har inget fönster: appar (som JustClip och JustConvert) och Terminalen använder det. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Converte e ridimensiona le immagini.
+Konverterar och ändrar storlek på bilder.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick konverterar bilder mellan PNG, JPEG, WebP, GIF, TIFF och andra format, ändrar storlek, roterar och komprimerar dem. Det har inget fönster: appar (som JustClip och JustConvert) och Terminalen använder det. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Konverterar dokument mellan Markdown, Word och HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc omvandlar dokument mellan Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX och många andra format. Det har inget fönster: appar (som JustClip och JustConvert) och Terminalen använder det. Från Debian 13:s arkiv, signerat av Debian: Butiken hämtar även paketen som behövs och installerar dem med dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Öppna alla rutor utan att utlösa en mina.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Rita och måla med musen: penslar, former, färger och färgpyts.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Det kända sifferpusslet: slå ihop lika brickor upp till 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Ät äpplena och väx, utan att bita dig i svansen.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Varje rad, kolumn och ruta med siffrorna 1 till 9.
+
+Il gioco del tris contro il computer.
+Tre i rad mot datorn.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} ville skicka {} till dig, men det finns inte tillräckligt med plats
+
+Registrazione
+Spelar in
+
+Invia al telefono
+Skicka till telefonen
+
+Invio a {}
+Skickar till {}
+
+Roma
+Rom
+
+Londra
+London
+
+Lisbona
+Lissabon
+
+Parigi
+Paris
+
+Berlino
+Berlin
+
+Zurigo
+Zürich
+
+Atene
+Aten
+
+Bucarest
+Bukarest
+
+Mosca
+Moskva
+
+Il Cairo
+Kairo
+
+Pechino
+Peking
+
+San Paolo
+São Paulo
+
+parola
+ord
+
+parole
+ord
+
+carattere
+tecken
+
+caratteri
+tecken
+
+riga
+rad
+
+righe
+rader
+
+processore
+processor
+
+processori
+processorer
+
+volta
+träff
+
+volte
+träffar
+
+brano
+låt
+
+brani
+låtar
+
+Invia a {}
+Skicka till {}
+
+Invia appunti
+Skicka urklipp
+
+Appunti inviati al telefono
+Urklipp skickat till telefonen
+
+gli appunti sono vuoti
+urklipp är tomt
+
+testo troppo lungo
+texten är för lång
+
+CONNESSI
+ANSLUTNA
+
+ABBINATI
+PARKOPPLADE
+
+batteria {}% in carica
+batteri {} % laddar
+
+batteria {}%
+batteri {} %
+
+guarda lo schermo
+tittar på skärmen
+
+elenca i comandi, o ne spiega uno
+listar kommandona eller förklarar ett
+
+elenca i file di una cartella (anche: dir)
+listar filerna i en mapp (även: dir)
+
+cambia la cartella corrente
+byter aktuell mapp
+
+mostra un file di testo (anche: type)
+visar en textfil (även: type)
+
+mostra i byte di un file in esadecimale
+visar en fils byte hexadecimalt
+
+riscrive un file con un testo
+skriver över en fil med en text
+
+aggiunge una riga di testo a un file
+lägger till en textrad i en fil
+
+crea una cartella (anche quelle intermedie)
+skapar en mapp (och mellanliggande)
+
+elimina un file o una cartella (anche: del)
+raderar en fil eller mapp (även: del)
+
+rinomina o sposta dentro lo stesso volume
+byter namn eller flyttar inom samma volym
+
+copia un file
+kopierar en fil
+
+elenca i volumi montati
+listar monterade volymer
+
+elenca dischi e partizioni
+listar diskar och partitioner
+
+crea un volume JustFS su un disco
+skapar en JustFS-volym på en disk
+
+cerca errori in un volume
+letar efter fel i en volym
+
+smonta un volume (prima di togliere il disco)
+avmonterar en volym (innan disken tas ut)
+
+elenca i dispositivi e i loro driver
+listar enheterna och deras drivrutiner
+
+gestisce i driver
+hanterar drivrutinerna
+
+mostra o cambia il layout della tastiera
+visar eller byter tangentbordslayout
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adaptern, enheterna, parkoppling
+
+quanta memoria è in uso
+hur mycket minne som används
+
+programmi e thread in esecuzione
+program och trådar som körs
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+väntande signaler och trådmasker för ett Linux-program (utan pid: programmen med väntande signaler)
+
+termina un programma
+avslutar ett program
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+programmen som pausats med Ctrl+Z eller fortsatt med bg
+
+riprende in primo piano un programma sospeso
+återupptar ett pausat program i förgrunden
+
+fa ripartire un programma sospeso senza aspettarlo
+återupptar ett pausat program utan att vänta på det
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+vad varje processor kör, och TLB-rensningarna som programmen orsakar
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+var kärnan väntade på lås, och var den höll sina mutexar längst
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+var en tråd i ett Linux-program befinner sig (bibliotek+offset), samplat; busy: de fyra mest belastade
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+under några sekunder (2): hur länge varje processor var ledig, de mest belastade trådarna, Linux-programmens systemanrop
+
+le porte di messaggi con un nome, e di chi sono
+de namngivna meddelandeportarna, och vems de är
+
+cosa possono usare le app fuori dalla loro sandbox
+vad appar får använda utanför sin sandlåda
+
+gli aggiornamenti delle app installate
+uppdateringarna för installerade appar
+
+gli aggiornamenti di justOS: i due slot di sistema
+uppdateringarna för justOS: de två systemplatserna
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI-firmwarens startposter; next: den för nästa start, en gång
+
+installa justOS su un disco di questo computer, cancellandolo
+installerar justOS på en disk i den här datorn och raderar den
+
+prova a spostare e copiare file come quando li trascini
+provar att flytta och kopiera filer som när du drar dem
+
+avvia un programma (basta anche: <programma>)
+startar ett program (det räcker med <program>)
+
+le linee di interrupt e gli interrupt a messaggio
+avbrottsledningarna och de meddelandesignalerade avbrotten
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+nätverksgränssnitt och adresser; adressen manuellt eller från DHCP
+
+manda richieste ICMP echo
+skickar ICMP echo-förfrågningar
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi-nätverk: sök, anslut, glöm
+
+cerca l'indirizzo di un nome di host
+slår upp adressen för ett värdnamn
+
+scarica dal web (http e https)
+hämtar från webben (http och https)
+
+la somma SHA-256 di un file
+en fils SHA-256-summa
+
+informazioni su questo computer
+information om den här datorn
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+batteri, temperaturer och firmware (ACPI); sim: ett låtsasbatteri för att prova gränssnittet
+
+data e ora
+datum och tid
+
+il fuso orario e l'ora dalla rete
+tidszonen och tiden från nätverket
+
+da quanto tempo il computer è acceso
+hur länge datorn har varit igång
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+systemloggen, även för förra sessionen eller en krasch; save skriver den till USB-minnena
+
+mostra sullo schermo i messaggi di debug
+visar felsökningsmeddelandena på skärmen
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+skriver Linux-programmens systemanrop till loggen: bara misslyckade, bara vissa, bara en tråds
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+miljön för Linux-program som startas från och med nu
+
+scrive un testo
+skriver ut en text
+
+mostra una notifica sulla scrivania
+visar en avisering på skrivbordet
+
+rallenta le animazioni della barra (per filmarle)
+saktar ned fältets animationer (för att filma dem)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+ett låtsas-USB-minne på skrivbordet (för skärmbilder)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+som tre fingrar på en styrplatta, flyttade dx och dy µm (höger och nedåt positivt); end lyfter dem
+
+mostra il testo degli appunti, o ci mette quello dato
+visar urklippets text, eller lägger dit den angivna
+
+pulisce lo schermo (anche: cls)
+rensar skärmen (även: cls)
+
+riavvia il computer (anche: reboot)
+startar om datorn (även: reboot)
+
+spegne il computer (anche: off)
+stänger av datorn (även: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+försätter i vila med minnet strömsatt (även: sleep): till RAM (S3) eller med strömmen på (s2idle); vaknar med en tangent, strömknappen eller efter angivet antal sekunder
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+installerar ett program från Butiken (även: pkg); en .deb går till dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian-paket: installerar en .deb med allt den behöver från Debians arkiv (som apt), eller ett paket efter namn; dubbelklick på en .deb gör samma sak, med ett fönster
+
+rimuove un programma installato dal Negozio
+tar bort ett program som installerats från Butiken
+
+riproduce un file audio
+spelar upp en ljudfil
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+spelar en ton (utan värden: 440 Hz i 500 ms)
+
+mostra o cambia il volume
+visar eller ändrar volymen
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+ljudutgångarna (högtalare, Bluetooth-hörlurar): listar dem eller väljer var systemet spelar
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: enheter i närheten, filer och text till dem, accepterar eller nekar det som kommer
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: anslutna och parkopplade telefoner, koden för att parkoppla en, filer och ringsignal till telefonen
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+datorns namn: visar det, ändrar det eller kontrollerar DHCP-paketet som skickar det
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+de utritade texter som saknas i gränssnittsspråkets katalog (för översättningstestet)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+förstagångsinställningen: hur långt den kommit, eller markerar den som klar utan att fråga (för automatiska tester)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profilerna (Base, Studio, Dev Kit): vilka som finns och är valda, hur långt installationen av deras program kommit; lägger till en eller försöker igen med misslyckade program
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+listar skärmupplösningarna, byter till en, ändrar gränssnittets storlek eller skärmarnas placering
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+hur många bildrutor gränssnittet ritade senaste sekunden; eller anger max per sekund
+
+<disco> <etichetta>
+<disk> <etikett>
+
+<file> <testo>
+<fil> <text>
+
+<host> [numero]
+<värd> [antal]
+
+<nome>
+<namn>
+
+<percorso>
+<sökväg>
+
+<programma> [argomenti]
+<program> [argument]
+
+<testo>
+<text>
+
+<tid>|busy [campioni]
+<tid>|busy [samplingar]
+
+<titolo> <testo> [icona]
+<rubrik> <text> [ikon]
+
+[-r] <percorso>
+[-r] <sökväg>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAMN=värde | NAMN=]
+
+[add <profilo> | retry]
+[add <profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <behörighet> | who <program> | prompt <namn> <behörighet>]
+
+[comando]
+[kommando]
+
+[idle | ram] [secondi] | check
+[idle | ram] [sekunder] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disk> [--yes-erase <kod>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <fil.deb> | get [-y] <namn> | update | remove <namn>]
+
+[list | set <zona> | sync | test]
+[list | set <zon> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <adress>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <post>]
+
+[nome | check]
+[namn | check]
+
+[nome]
+[namn]
+
+[numero]
+[nummer]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <fil> | ring | forget <telefon>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <enhet> <fil> | text <enhet> <text> | accept | decline]
+
+[percorso]
+[sökväg]
+
+[righe]
+[rader]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <nätverk> [lösenord] | disconnect | forget <nätverk> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <enhet>|on|off]
+
+[secondi]
+[sekunder]
+
+[testo]
+[text]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [sökväg] | eval <sökväg> [n...] | sim <procent> [charging] | off]
+
+slow <volte> | normal
+slow <gånger> | normal
+
+usb <nome> | usb off
+usb <namn> | usb off
+
+Menu Start
+Startmenyn
+
+troppi file
+för många filer
+
+troppi processi
+för många processer
+
+{} ({} file)
+{} ({} filer)
+
+{} file
+{} filer
+
+nessuna risposta
+inget svar
+
+file cambiato
+filen ändrades
+
+niente da inviare
+inget att skicka
+
+non ricevuto
+inte mottaget
+
+risposta strana
+oväntat svar
+
+spazio esaurito
+slut på utrymme
+
+Scaricati pieno
+Hämtningar är full
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kompilatorerna (C, C++, Rust, Go, Java, Python, JavaScript med flera: compila <file> bygger och kör) och terminalverktyg (ripgrep, fd, delta, jq). Kommer snart: rullgardinsterminal, gränssnittsinspektör, Git-status i mappar i Filer och SSH-nycklar i Inställningar.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS-logotypen och systeminformationen (även: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+tangentbordsbelysningen, om firmwaren tillåter att den ställs in
+
+[livello | on | off | up | down]
+[nivå | on | off | up | down]
+
+Widget di {}
+Widget för {}
+
+Il widget di un'app
+En apps widget
+
+L'app non lo mostra più
+Appen visar den inte längre
+
+Pacchetti Debian: {}.
+Debian-paket: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian-paket: {} och {} till.
+
+Pacchetti aggiornati
+Paketen uppdaterade
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <fil.deb> | get [-y] <namn> | update | upgrade [-y] | remove <namn>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian-paket med ny version: {}. I terminalen: deb upgrade.
+
+Cavo scollegato
+Kabeln urkopplad
+
+[previous | crash] [righe] | save
+[previous | crash] [rader] | save
+
+justOS si era bloccato
+justOS hade kraschat
+
+justOS non è stato spento
+justOS stängdes inte av
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Loggen från förra gången finns i sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Inte en ljudfil som går att spela
+
+Questo tipo di file audio non è supportato
+Den här typen av ljudfil stöds inte
+
+Il file audio è rovinato
+Ljudfilen är skadad
+
+programmi Linux sul disco di installazione: {}
+Linux-program på installationsskivan: {}
+
+i programmi Linux non sono aperti
+Linux-programmen är inte öppnade
+
+programmi Linux: {}: {}
+Linux-program: {}: {}
+
+Del monitor principale: gli altri usano la loro
+För huvudskärmen: de andra använder sin egen
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sektorer på {} byte: justOS läggs på diskar med sektorer på 512 eller 4096 byte
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sektorer på 4096 byte: datorn kan bara starta den i UEFI-läge, och justOS har nu startat från BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS använder de första {} av diskens {}
+
+Panoramica
+Översikt
+
+Memoria
+Minne
+
+Archiviazione
+Lagring
+
+Dispositivi
+Enheter
+
+Aggiornamenti
+Uppdateringar
+
+Sistema
+System
+
+Processore
+Processor
+
+Schermo
+Bildskärm
+
+Grafica
+Grafik
+
+Framebuffer del firmware
+Firmwarens framebuffer
+
+Nessuno
+Ingen
+
+Energia
+Ström
+
+Avvio sicuro
+Säker start
+
+Spento
+Av
+
+Acceso da
+Igång i
+
+  {}: {} liberi su {} ({})\n
+  {}: {} ledigt av {} ({})\n
+
+Copiate
+Kopierat
+
+Copia le informazioni
+Kopiera information
+
+Scritto da zero, in Rust · © just
+Skrivet från grunden, i Rust · © just
+
+{} in tutto
+{} totalt
+
+In uso
+Används
+
+Quello che il sistema e le app tengono.
+Det som systemet och apparna upptar.
+
+Cache dei dischi
+Diskcache
+
+File letti di recente: si libera da sola quando serve.
+Nyligen lästa filer: frigörs automatiskt vid behov.
+
+Libera
+Ledigt
+
+Pronta per le app.
+Klart för appar.
+
+{} volumi · {} liberi su {}
+{} volymer · {} ledigt av {}
+
+{} liberi su {}{}
+{} ledigt av {}{}
+
+In memoria: si svuota allo spegnimento
+I minnet: töms vid avstängning
+
+{} dispositivi, tutti con un driver
+{} enheter, alla med drivrutin
+
+Tutti
+Alla
+
+Senza driver
+Utan drivrutin
+
+Tutti hanno un driver
+Alla har en drivrutin
+
+Ogni dispositivo di questo computer funziona con justOS.
+Alla enheter i den här datorn fungerar med justOS.
+
+Classe
+Klass
+
+Revisione
+Revision
+
+Nessun driver per questo dispositivo.
+Ingen drivrutin för den här enheten.
+
+gestito dal sistema
+hanteras av systemet
+
+Non ancora controllato
+Inte kontrollerat än
+
+Cerca se c'è una versione nuova di justOS.
+Sök efter en ny version av justOS.
+
+justOS è aggiornato
+justOS är uppdaterat
+
+La {} è l'ultima versione.
+Version {} är den senaste.
+
+C'è una versione nuova
+En ny version finns
+
+justOS {} è pronto da installare.
+justOS {} är klart att installera.
+
+justOS {} è nelle release su GitHub.
+justOS {} finns bland utgåvorna på GitHub.
+
+Scarico
+Hämtar
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} av {} ({} %)
+
+Installo
+Installerar
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Skriver justOS {} bredvid det här systemet… {} %
+
+Pronto al riavvio
+Klart för omstart
+
+justOS {} parte al prossimo riavvio.
+justOS {} startar vid nästa omstart.
+
+Non riuscito
+Misslyckades
+
+Riavvia ora
+Starta om nu
+
+Cerca aggiornamenti
+Sök efter uppdateringar
+
+Annulla
+Avbryt
+
+Passa a
+Växla till
+
+Torna a
+Gå tillbaka till
+
+Le due copie di justOS
+De två kopiorna av justOS
+
+ (in prova: se non parte, si torna indietro)
+ (på prov: om den inte startar går den tillbaka)
+
+L'altra
+Den andra
+
+Al riavvio
+Vid omstart
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+En uppdatering skrivs till den andra kopian: den som används förblir som den är.
+
+Modifica
+Redigera
+
+Vista
+Visa
+
+Info sistema
+Om den här datorn
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Parkoppla bara om enheten visar samma kod.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Skriv koden på enheten och tryck sedan på Enter där. Det här fönstret stängs av sig självt.
+
+Scrivi il codice che mostra il dispositivo.
+Ange koden som enheten visar.
+
+Associa
+Parkoppla
+
+Errore
+Fel
+
+Troppo grande
+För stort
+
+Non si divide per zero
+Går inte att dela med noll
+
+Solo interi da 0 a 40
+Endast heltal från 0 till 40
+
+Base
+Enkel
+
+Scientifica
+Avancerad
+
+Cronologia
+Historik
+
+un clic riprende il risultato.
+klicka för att återanvända resultatet.
+
+Cancella la cronologia
+Rensa historiken
+
+Calcolatrice
+Kalkylatorn
+
+Copia il risultato
+Kopiera resultatet
+
+Incolla
+Klistra in
+
+Cancella
+Rensa
+
+Lunedì
+Måndag
+
+Martedì
+Tisdag
+
+Mercoledì
+Onsdag
+
+Giovedì
+Torsdag
+
+Venerdì
+Fredag
+
+Sabato
+Lördag
+
+Domenica
+Söndag
+
+Blu
+Blå
+
+Verde
+Grön
+
+Arancio
+Orange
+
+Viola
+Lila
+
+Rosso
+Röd
+
+Giallo
+Gul
+
+Tutto il giorno
+Hela dagen
+
+Capodanno
+Nyårsdagen
+
+Epifania
+Trettondedag jul
+
+Festa della Liberazione
+Befrielsedagen
+
+Festa del Lavoro
+Första maj
+
+Festa della Repubblica
+Republikens dag
+
+Ferragosto
+Marie himmelsfärd
+
+Ognissanti
+Alla helgons dag
+
+Immacolata
+Obefläckade avlelsen
+
+Natale
+Juldagen
+
+Pasqua
+Påskdagen
+
+Lunedì dell'Angelo
+Annandag påsk
+
+Oggi
+Idag
+
+Domani
+Imorgon
+
+Scrivi un titolo
+Ange en rubrik
+
+L'ora d'inizio non va (es. 9:30)
+Starttiden är ogiltig (t.ex. 9:30)
+
+Nessun evento
+Inga händelser
+
+Invio per aggiungerne uno
+Enter för att lägga till en
+
+Nuovo evento
+Ny händelse
+
+Mese
+Månad
+
+Settimana
+Vecka
+
+Modifica evento
+Redigera händelse
+
+Titolo
+Rubrik
+
+Giorno
+Dag
+
+A un'ora
+Vid en tid
+
+Dura tutto il giorno, senza un orario.
+Varar hela dagen, utan klockslag.
+
+Dalle
+Från
+
+Colore
+Färg
+
+Elimina
+Ta bort
+
+Salva
+Spara
+
+Evento
+Händelse
+
+Vai a oggi
+Gå till idag
+
+Calendario
+Kalender
+
+Fotocamera
+Kamera
+
+Non salvata: {}
+Inte sparad: {}
+
+Usare la fotocamera?
+Använda kameran?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Kamera använder den bara när dess fönster är öppet.
+
+Consenti
+Tillåt
+
+Non consentire
+Tillåt inte
+
+La fotocamera non è consentita
+Kameran är inte tillåten
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Du kan ändra detta i Inställningar › Integritet › Kamera.
+
+Nessuna fotocamera trovata
+Ingen kamera hittades
+
+La fotocamera si sta avviando…
+Kameran startar…
+
+Collega una webcam USB: si accende da sola.
+Anslut en USB-webbkamera: den slås på av sig själv.
+
+Sono le {}.
+Klockan är {}.
+
+Sveglia
+Alarm
+
+Ora del mondo
+Världsklocka
+
+Sveglie
+Alarm
+
+Cronometro
+Tidtagarur
+
+Timer
+Timer
+
+lunedì
+måndag
+
+martedì
+tisdag
+
+mercoledì
+onsdag
+
+giovedì
+torsdag
+
+venerdì
+fredag
+
+sabato
+lördag
+
+domenica
+söndag
+
+Una volta
+En gång
+
+Ogni giorno
+Varje dag
+
+Giorni feriali
+Vardagar
+
+Fine settimana
+Helger
+
+tra meno di un minuto
+om mindre än en minut
+
+Il tempo è scaduto.
+Tiden är ute.
+
+Nessuna città
+Inga städer
+
+1 città
+1 stad
+
+{} città
+{} städer
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Lägg till en stad med knappen + (eller Ctrl+N).
+
+Ieri
+Igår
+
+Aggiungi una città
+Lägg till en stad
+
+Cerca una città
+Sök efter en stad
+
+Nessuna città trovata
+Inga städer hittades
+
+La prossima suona alle {}, {}
+Nästa ringer kl. {}, {}
+
+Nessuna sveglia
+Inga alarm
+
+Nessuna sveglia attiva
+Inga aktiva alarm
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Lägg till ett med knappen + (eller Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Alarm ringer medan Klocka är öppen, även minimerad.
+
+Modifica sveglia
+Redigera alarm
+
+Nuova sveglia
+Nytt alarm
+
+Ora non valida
+Ogiltig tid
+
+Ora
+Tid
+
+Nome
+Namn
+
+Ripeti
+Upprepa
+
+Ferma
+Stoppa
+
+In corso
+Går
+
+Premi Spazio per partire
+Tryck på Blanksteg för att starta
+
+Fermo
+Stoppad
+
+Giro
+Varv
+
+Azzera
+Nollställ
+
+Stop
+Stopp
+
+Avvia
+Starta
+
+Tempo del giro
+Varvtid
+
+Totale
+Totalt
+
+Il tempo è scaduto
+Tiden är ute
+
+In pausa
+Pausad
+
+Pausa
+Pausa
+
+Riprendi
+Fortsätt
+
+Non valido: prova 7:30 o 90
+Ogiltigt: prova 7:30 eller 90
+
+File
+Arkiv
+
+Aggiungi una città o una sveglia
+Lägg till en stad eller ett alarm
+
+Orologio
+Klocka
+
+Spento: i telefoni non trovano questo computer
+Av: telefoner hittar inte den här datorn
+
+Codice per abbinare {}
+Kod för att parkoppla {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Öppna JustOS Link på telefonen, på samma Wi-Fi-nätverk, och tryck på den här datorn.
+
+Accendi Link per collegare un telefono.
+Slå på Link för att koppla en telefon.
+
+ · guarda lo schermo
+ · titta på skärmen
+
+Invia file
+Skicka fil
+
+Squilla
+Ring
+
+{} {} · {} di {}
+{} {} · {} av {}
+
+Invio
+Skickar
+
+Ricezione
+Tar emot
+
+Dimentica
+Glöm
+
+L'app per Android: justos.dev/link
+Android-appen: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+I en webbläsare: http://{}:{} · app: justos.dev/link
+
+telefono non connesso
+telefonen är inte ansluten
+
+percorso non valido
+ogiltig sökväg
+
+file non trovato
+filen hittades inte
+
+{} è connesso
+{} är ansluten
+
+Codice per {}: {}
+Kod för {}: {}
+
+{} non inviato
+{} skickades inte
+
+{} non trovato
+{} hittades inte
+
+ci mette troppo
+det tar för lång tid
+
+non riesco a preparare la cartella di lavoro
+kan inte förbereda arbetsmappen
+
+dpkg non c'è in questo sistema
+dpkg finns inte på det här systemet
+
+dpkg non parte: {}
+dpkg startar inte: {}
+
+{}: non è una cartella dello store
+{}: inte en butiksmapp
+
+non riesco a estrarre l'archivio: {}
+kan inte packa upp arkivet: {}
+
+non riesco a togliere {}: {}
+kan inte ta bort {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Kan inte läsa paketet: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Filen är inte ett giltigt Debian-paket, eller så är den skadad.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Det här paketet är för 32-bitarsprogram (i386): justOS installerar bara amd64- eller ”all”-paket.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Det här paketet är för en annan typ av processor ({}): justOS installerar bara amd64- eller ”all”-paket.
+
+nome di pacchetto non valido
+ogiltigt paketnamn
+
+«{}» fa parte del sistema: non si toglie
+”{}” är en del av systemet: kan inte tas bort
+
+«{}» non è installato
+”{}” är inte installerat
+
+un'altra installazione è in corso
+en annan installation pågår
+
+dpkg è finito con {}: {}
+dpkg avslutades med {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Hämtas från Debians arkiv: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Kräver också 1 paket, {} att hämta
+
+Servono anche {} pacchetti, {} da scaricare
+Kräver också {} paket, {} att hämta
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live-skivan har inte tillräckligt med plats (ca {} ledigt krävs): installera justOS på en disk för att lägga till program.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Inte tillräckligt med plats: ca {} ledigt krävs.
+
+«{}» è già installato, nella versione più recente ({})
+”{}” är redan installerat, i senaste versionen ({})
+
+non riesco a creare la cartella dei pacchetti
+kan inte skapa paketmappen
+
+Scarico {} ({} di {})…
+Hämtar {} ({} av {})…
+
+Non riesco ad avviare l'installazione: {}.
+Kan inte starta installationen: {}.
+
+Copio i file…
+Kopierar filer…
+
+Un'altra installazione è in corso: aspetta che finisca.
+En annan installation pågår: vänta tills den är klar.
+
+Lo scaricamento non è riuscito: {}.
+Hämtningen misslyckades: {}.
+
+«{}» non risulta installato dopo dpkg.
+”{}” visas inte som installerat efter dpkg.
+
+Fatto
+Klar
+
+non trovo il file
+hittar inte filen
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+kan inte kopiera paketet till systemet (slut på utrymme?)
+
+Scarico l'indice di {}: {} di {}
+Hämtar indexet för {}: {} av {}
+
+Leggo l'indice dei pacchetti…
+Läser paketindexet…
+
+un altro pacchetto
+ett annat paket
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+En fil i det här paketet ({}) tillhör redan ”{}”: den skrivs inte över.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Kan inte installera det: det kräver {}, som inte passar det här systemet.
+
+Non va d'accordo con «{}», che è già installato.
+Det står i konflikt med ”{}”, som redan är installerat.
+
+Lo spazio è finito durante l'installazione.
+Utrymmet tog slut under installationen.
+
+Il pacchetto è per un altro tipo di processore.
+Paketet är för en annan typ av processor.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Ett steg i installationen (ett skript i paketet) misslyckades.
+
+L'installazione non è riuscita.
+Installationen misslyckades.
+
+«{}» è installato
+”{}” är installerat
+
+Lo trovi nel launcher.
+Du hittar det i startmenyn.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Det har inget fönster: använd det från Terminalen, med kommandot ”{}”.
+
+Non ha una finestra né un comando da avviare.
+Det har inget fönster och inget kommando att starta.
+
+«{}» è installato: lo trovi nel launcher.
+”{}” är installerat: du hittar det i startmenyn.
+
+«{}» è installato. {}
+”{}” är installerat. {}
+
+Reinstalla
+Installera om
+
+Aggiorna
+Uppdatera
+
+Installa
+Installera
+
+Chiudi
+Stäng
+
+Apri
+Öppna
+
+È già installato, nella stessa versione.
+Det är redan installerat, i samma version.
+
+Ora c'è la versione {}: verrà sostituita.
+Version {} är installerad nu: den ersätts.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Från Debians arkiv: signerat index, kontrollerade filer.
+
+Installazione di «{}»
+Installerar ”{}”
+
+Installazione
+Installation
+
+Leggo il pacchetto…
+Läser paketet…
+
+Cerco quello che gli serve…
+Letar efter vad det behöver…
+
+«{}» non si installa
+”{}” kan inte installeras
+
+Non posso aprire il pacchetto
+Kan inte öppna paketet
+
+Un momento.
+Ett ögonblick.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Några paket som behövs saknas: söker efter dem i Debians arkiv.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+indexet för {} har ingen giltig signatur från sin nyckel: används inte
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+indexet för {} har ingen giltig Debian-signatur: används inte
+
+l'indice di {} non è firmato: non lo uso
+indexet för {} är inte signerat: används inte
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+indexet för {} har gått ut (eller så går klockan före)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+paketindexet för {} stämmer inte med det signerade
+
+l'indice di {} è danneggiato
+indexet för {} är skadat
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debians arkivnycklar saknas (debian-archive-keyring): kan inte kontrollera det som hämtas
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+”{}” behöver ”{}”, som varken finns på systemet eller i Debians arkiv.
+
+, che è installato
+, som är installerat
+
+non va d'accordo con
+står i konflikt med
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+”{}” {} ”{}”{}: inga paket tas bort för att ge plats.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+En nyare version av ”{}” skulle behövas, men ”{}” kräver den installerade ({}).
+
+«{}» è per un altro tipo di processore ({}).
+”{}” är för en annan typ av processor ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+”{}” är ett virtuellt paket: flera paket tillhandahåller det, välj ett
+
+«{}» non c'è nell'archivio di Debian
+”{}” finns inte i Debians arkiv
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+indexet anger ingen SHA-256-summa för ”{}”: hämtar det inte
+
+«{}» scaricato non corrisponde all'indice firmato
+det hämtade ”{}” stämmer inte med det signerade indexet
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+kan inte spara de hämtade paketen (slut på utrymme?)
+
+Immagini
+Bilder
+
+Anteprima
+Förhandsvisning
+
+Pagine web
+Webbsidor
+
+Editor di testo
+Textredigeraren
+
+Apri con Anteprima
+Öppna med Förhandsvisning
+
+Apri con Paint
+Öppna med Paint
+
+Apri con Editor di testo
+Öppna med Textredigeraren
+
+Virtuale
+Virtuell
+
+Nessuna
+Ingen
+
+Gestione disco
+Diskhantering
+
+Dischi
+Diskar
+
+Nessun disco
+Inga diskar
+
+{} · {} · liberi {} su {}
+{} · {} · {} ledigt av {}
+
+Espelli
+Mata ut
+
+Sconosciuta
+Okänd
+
+{} · non montata
+{} · inte monterad
+
+{}: non espulso ({})
+{}: inte utmatad ({})
+
+Faccine
+Smileys
+
+Persone
+Människor
+
+Cuori
+Hjärtan
+
+Natura
+Natur
+
+Cibo
+Mat
+
+Attività
+Aktiviteter
+
+Viaggi
+Resor
+
+Oggetti
+Föremål
+
+Simboli
+Symboler
+
+Le emoji che scegli compaiono qui
+Emoji du väljer visas här
+
+Niente negli appunti
+Inget i urklipp
+
+Quello che copi resta qui finché non spegni
+Det du kopierar stannar här tills du stänger av
+
+Emoji e appunti
+Emoji och urklipp
+
+Appunti
+Urklipp
+
+Cancella tutto
+Rensa allt
+
+Home
+Hem
+
+Scrivania
+Skrivbord
+
+Documenti
+Dokument
+
+Scaricati
+Hämtningar
+
+Musica
+Musik
+
+Video
+Videor
+
+Cestino
+Papperskorgen
+
+Immagine
+Bild
+
+Documento di testo
+Textdokument
+
+Archivio
+Arkiv
+
+Codice sorgente
+Källkod
+
+Applicazione
+Program
+
+Cartella
+Mapp
+
+Non si può spostare nel Cestino: {}
+Kan inte flytta till papperskorgen: {}
+
+Non si può eliminare: {}
+Kan inte ta bort: {}
+
+Nuova cartella
+Ny mapp
+
+Nuova cartella {}
+Ny mapp {}
+
+Non si può creare: {}
+Kan inte skapa: {}
+
+Il file è vuoto
+Filen är tom
+
+Ovunque
+Överallt
+
+Nessun risultato
+Inga resultat
+
+Cerca nei file
+Sök filer
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Efter namn, även bara initialer eller med stavfel. Inom citattecken, exakta ord. Textfiler även efter innehåll.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Inget heter så eller innehåller det, på någon disk.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Inget i ”{}” heter så eller innehåller det. Prova att söka Överallt.
+
+Progetti
+Projekt
+
+Nuova scheda
+Ny flik
+
+Chiudi la scheda
+Stäng fliken
+
+Rinomina
+Byt namn
+
+Sposta nel cestino
+Flytta till papperskorgen
+
+Seleziona tutto
+Markera allt
+
+Cerca
+Sök
+
+Vai
+Gå
+
+Cartella superiore
+Överordnad mapp
+
+Scheda successiva
+Nästa flik
+
+Risorse
+Platser
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Det du tar bort stannar här tills du tömmer papperskorgen.
+
+Il cestino è vuoto
+Papperskorgen är tom
+
+Trascina qui i file da copiare.
+Dra hit filer för att kopiera dem.
+
+La cartella è vuota
+Mappen är tom
+
+Elimina definitivamente
+Radera permanent
+
+Sposta nel Cestino
+Flytta till papperskorgen
+
+Apri in una nuova scheda
+Öppna i ny flik
+
+Mostra nella cartella
+Visa i mapp
+
+Svuota il Cestino
+Töm papperskorgen
+
+Tutti i tipi
+Alla typer
+
+Cartelle
+Mappar
+
+Archivi
+Arkiv
+
+Codice
+Kod
+
+Processi
+Processer
+
+Rete
+Nätverk
+
+Disco
+Disk
+
+App
+Appar
+
+Programmi
+Program
+
+Termina
+Avsluta
+
+ (nel dock)
+ (i dockan)
+
+Niente si chiama «{}».
+Inget heter ”{}”.
+
+Nessun processo
+Inga processer
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Minne {} av {} · Nätverk {}/s · Disk {}/s · igång {} h {} min
+
+Utilizzo
+Användning
+
+Del sistema
+System
+
+Cambi di contesto
+Kontextbyten
+
+Dei programmi
+Program
+
+Di justOS
+justOS
+
+Ne usa di più
+Använder mest
+
+Nessuna scheda di rete
+Inga nätverkskort
+
+1 scheda di rete
+1 nätverkskort
+
+{} schede di rete
+{} nätverkskort
+
+Ricevuti
+Mottaget
+
+Inviati
+Skickat
+
+Stato
+Status
+
+Connessa
+Ansluten
+
+Non connessa
+Inte ansluten
+
+Indirizzo fisico
+Fysisk adress
+
+Letti
+Lästa
+
+Scritti
+Skrivna
+
+Lettura
+Läsning
+
+Scrittura
+Skrivning
+
+Cache
+Cache
+
+Spazio in tutto
+Totalt utrymme
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Programmet stängs direkt: allt som inte sparats går förlorat.
+
+Processo
+Process
+
+Passa all'app
+Växla till appen
+
+Chiudi la finestra
+Stäng fönstret
+
+Termina il programma
+Avsluta programmet
+
+Nascondi i thread
+Dölj trådar
+
+Mostra i thread
+Visa trådar
+
+La mia musica
+Min musik
+
+Suoni di justOS
+justOS-ljud
+
+Tutti i brani
+Alla låtar
+
+Preferiti
+Favoriter
+
+Nessuna scheda audio: collegane una per ascoltare
+Inget ljudkort: anslut ett för att lyssna
+
+Libreria
+Bibliotek
+
+In riproduzione
+Spelas nu
+
+Riproduci
+Spela upp
+
+Casuale
+Blanda
+
+Cerca un brano
+Sök efter en låt
+
+Nessun brano
+Inga låtar
+
+Nessun preferito
+Inga favoriter
+
+Premi il cuore accanto a un brano (o L).
+Tryck på hjärtat bredvid en låt (eller L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Lägg dina MP3-, FLAC- eller WAV-filer i mappen Musik.
+
+Scegli un brano
+Välj en låt
+
+Controlli
+Kontroller
+
+Riproduci o metti in pausa
+Spela upp eller pausa
+
+Brano successivo
+Nästa låt
+
+Brano precedente
+Föregående låt
+
+Avanti di 10 secondi
+10 sekunder framåt
+
+Indietro di 10 secondi
+10 sekunder bakåt
+
+Alza il volume
+Höj volymen
+
+Abbassa il volume
+Sänk volymen
+
+Brano
+Låt
+
+Aggiungi ai preferiti
+Lägg till i favoriter
+
+Nuova nota
+Ny anteckning
+
+Nessun altro testo
+Ingen mer text
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Välkommen till Anteckningar\n\nSkriv dina idéer här: första raden blir rubriken och allt sparas av sig självt.\n\nNågra kortkommandon:\n• Ctrl+N ny anteckning\n• Ctrl+F sök i alla anteckningar\n• Ctrl+L gör en punktlista\n• Ctrl+P fäster anteckningen överst\n
+
+Scrivi una nota…
+Skriv en anteckning…
+
+Fissate
+Fästa
+
+Prima
+Tidigare
+
+Nota
+Anteckning
+
+Cerca nelle note
+Sök anteckningar
+
+Nessuna nota
+Inga anteckningar
+
+Premi Nuova nota per cominciare.
+Tryck på Ny anteckning för att börja.
+
+Nessuna nota aperta
+Ingen anteckning öppen
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Välj en till vänster, eller börja skriva: anteckningen skapas av sig själv.
+
+Nota fissata
+Fäst anteckning
+
+Ultima modifica
+Senast ändrad
+
+Salvata
+Sparad
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Anteckningen hamnar i papperskorgen: den kan fortfarande återställas därifrån.
+
+Fissa in alto
+Fäst överst
+
+Elimina la nota
+Ta bort anteckningen
+
+Taglia
+Klipp ut
+
+Copia
+Kopiera
+
+Elenco puntato
+Punktlista
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Penna
+
+Pennello
+Pensel
+
+Evidenziatore
+Överstrykning
+
+Gomma
+Suddgummi
+
+Riempimento
+Fyll
+
+Linea
+Linje
+
+Rettangolo
+Rektangel
+
+Ellisse
+Ellips
+
+Contagocce
+Pipett
+
+Impossibile aprire l'immagine
+Kan inte öppna bilden
+
+Non salvato: {}
+Inte sparad: {}
+
+Senza titolo
+Namnlös
+
+Nuovo
+Ny
+
+Apri…
+Öppna…
+
+Salva con nome…
+Spara som…
+
+Tutte le foto
+Alla foton
+
+Preferite
+Favoriter
+
+Le mie immagini
+Mina bilder
+
+Sfondi
+Skrivbordsbilder
+
+È lo sfondo ora
+Nu är den skrivbordsbild
+
+Sfondo
+Skrivbordsbild
+
+Piccole
+Små
+
+Medie
+Medelstora
+
+Grandi
+Stora
+
+Nessuna preferita
+Inga favoriter
+
+Apri una foto e premi il cuore (o F).
+Öppna ett foto och tryck på hjärtat (eller F).
+
+Nessuno sfondo
+Inga skrivbordsbilder
+
+Gli sfondi di sistema non ci sono.
+Systemets skrivbordsbilder saknas.
+
+Nessuna foto
+Inga foton
+
+{} di {}
+{} av {}
+
+Immagine non leggibile
+Oläsbar bild
+
+Il file è rovinato o è troppo grande.
+Filen är skadad eller för stor.
+
+Tipo
+Typ
+
+Pixel
+Pixlar
+
+Dimensione
+Storlek
+
+Modificata
+Ändrad
+
+Dove
+Plats
+
+Dettagli
+Detaljer
+
+Miniature più grandi
+Större miniatyrer
+
+Miniature più piccole
+Mindre miniatyrer
+
+Aggiungi alle preferite
+Lägg till i favoriter
+
+Informazioni
+Info
+
+Chiudi la foto
+Stäng fotot
+
+Salva come
+Spara som
+
+Nome del file
+Filnamn
+
+Nessun file
+Inga filer
+
+{}: salva
+{}: spara
+
+{}: apri
+{}: öppna
+
+Mai
+Aldrig
+
+Auto
+Auto
+
+Automatica
+Automatiskt
+
+Non riuscito: {}
+Misslyckades: {}
+
+Il tuo nome
+Ditt namn
+
+Nome del dispositivo
+Enhetens namn
+
+Configurazione iniziale
+Första konfigurationen
+
+Risoluzione
+Upplösning
+
+Fuso orario
+Tidszon
+
+Indirizzo automatico
+Automatisk adress
+
+Disposizione
+Placering
+
+Duplica
+Spegla
+
+Dimensione interfaccia
+Gränssnittets storlek
+
+Disposizione dei tasti
+Tangentbordslayout
+
+Generale
+Allmänt
+
+Aspetto
+Utseende
+
+Suono
+Ljud
+
+Tastiera
+Tangentbord
+
+Data e ora
+Datum och tid
+
+Blocco e password
+Lås och lösenord
+
+Accessibilità
+Hjälpmedel
+
+App predefinite
+Standardappar
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Trådlösa tangentbord och möss. Sök efter enheten när du satt den i parkopplingsläge (oftast genom att hålla in en knapp).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Appar har inga behörigheter förrän du tillåter dem: första gången de behöver en frågar de dig. Här kan du ändra dig.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Tiden håller sig rätt av sig själv när det finns ett nätverk, även när sommartiden byter.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+För att se skärmen bättre och använda justOS utan fysiskt tangentbord.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+En uppdatering skrivs till den andra kopian av justOS: den som används förblir som den är tills du startar om, och om den nya inte startar går den tillbaka av sig själv.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Appen som öppnar varje filtyp med ett dubbelklick. Bara en gång: i Filer, högerklicka › Öppna med.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Lösenord till nätverk du ansluter till stannar på den här datorn, där appar inte når dem. Utan anslutning går justOS själv med i det starkaste kända nätverket.
+
+Collega
+Anslut
+
+Scollega
+Koppla från
+
+Neutro
+Neutral
+
+Turchese
+Turkos
+
+Arancione
+Orange
+
+Rosa
+Rosa
+
+Consentito
+Tillåtet
+
+Negato una volta: lo chiederà ancora una volta
+Nekad en gång: frågar en gång till
+
+Negato
+Nekad
+
+Non ancora chiesto: lo chiederà quando serve
+Inte frågat än: frågar när det behövs
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Om datorn har en, har justOS ännu ingen drivrutin för den.
+
+{} a {} · in attesa di un indirizzo
+{} till {} · väntar på en adress
+
+Ricerca delle reti…
+Söker efter nätverk…
+
+Rete conosciuta
+Känt nätverk
+
+Dal router: {}/{}
+Från routern: {}/{}
+
+Lo chiede al router appena c'è la rete
+Frågar routern så fort det finns ett nätverk
+
+Scritto a mano qui sotto
+Angivet manuellt nedan
+
+Con il prefisso: 192.168.1.50/24
+Med prefix: 192.168.1.50/24
+
+Il router della rete
+Nätverkets router
+
+Vuoto: il router
+Tomt: routern
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Ogiltig adress: till exempel 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Passar inte den angivna adressen
+
+Indirizzo salvato
+Adressen sparad
+
+Come ti saluta justOS
+Hur justOS hälsar på dig
+
+La rifai al prossimo avvio
+Kör den igen vid nästa start
+
+Versione
+Version
+
+Tema
+Tema
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Fönster, docka och fält. Automatiskt: ljust från 07 till 19
+
+Colore d'accento
+Accentfärg
+
+Pulsanti, interruttori e ciò che è selezionato
+Knappar, reglage och det som är markerat
+
+Barra
+Fältet
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Döljs: flyttar undan under ett fönster; kommer tillbaka när pekaren är längst ned
+
+Dietro le finestre e nella schermata di blocco
+Bakom fönstren och på låsskärmen
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Vald av firmwaren: ingen videodrivrutin kan ändra den.
+
+Testo e finestre più grandi
+Större text och fönster
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125 % kräver en skärm på minst 1000 × 750
+
+Fluidità
+Jämnhet
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Max bildrutor per sekund (Automatiskt: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Alla visar samma skrivbord
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Tryck på en skärm för att göra den till huvudskärm: klockan och dockan finns där
+
+Il monitor a sinistra passa a destra
+Den vänstra skärmen flyttas till höger
+
+Tutti i monitor mostrano la stessa cosa
+Alla skärmar visar samma sak
+
+Volume
+Volym
+
+Suono di prova
+Testljud
+
+Un breve tono al volume scelto
+En kort ton på vald volym
+
+Suono all'avvio
+Startljud
+
+Quando compare la scrivania
+När skrivbordet visas
+
+Scheda audio
+Ljudkort
+
+Volume e suoni compaiono quando ce n'è una.
+Volym och ljud visas när det finns ett.
+
+Questa foto non si può modificare
+Det här fotot kan inte redigeras
+
+Gli sfondi di sistema non si eliminano
+Systemets skrivbordsbilder kan inte tas bort
+
+Nel Cestino
+Flyttad till papperskorgen
+
+Copia salvata
+Kopia sparad
+
+Libero
+Fri
+
+Luce
+Ljus
+
+Contrasto
+Kontrast
+
+Calore
+Värme
+
+Salva una copia
+Spara en kopia
+
+manca la memoria
+inte tillräckligt med minne
+
+Manca la memoria
+Inte tillräckligt med minne
+
+Ruota e specchia
+Rotera och vänd
+
+Ritaglia
+Beskär
+
+Ripristina
+Återställ
+
+la foto non si legge
+fotot kan inte läsas
+
+la foto è cambiata nel frattempo
+fotot har ändrats under tiden
+
+modificata
+redigerad
+
+Riduci movimento
+Minska rörelser
+
+Finestre e barra cambiano subito, senza animazioni
+Fönster och fält ändras direkt, utan animationer
+
+Contrasto elevato
+Hög kontrast
+
+Finestre opache, testo e bordi più netti
+Ogenomskinliga fönster, skarpare text och kanter
+
+Segue il puntatore. Anche con Just + e Just -
+Följer pekaren. Även med Just + och Just -
+
+Scrivi con il mouse o con il tocco
+Skriv med musen eller genom att trycka
+
+Cerca se c'è una versione nuova di justOS
+Sök efter en ny version av justOS
+
+Chiedo l'ultima versione
+Frågar efter senaste versionen
+
+La {} è l'ultima versione
+Version {} är den senaste
+
+justOS {} è pronto da installare
+justOS {} är klart att installera
+
+justOS {} è nelle release su GitHub
+justOS {} finns bland utgåvorna på GitHub
+
+{}%, accanto a questo sistema
+{} %, bredvid det här systemet
+
+justOS {} parte al prossimo riavvio
+justOS {} startar vid nästa omstart
+
+Le app del Negozio sono aggiornate
+Butikens appar är uppdaterade
+
+1 app da aggiornare
+1 app att uppdatera
+
+{} app da aggiornare
+{} appar att uppdatera
+
+Copia in uso
+Kopian som används
+
+Quella che parte adesso
+Den som startar nu
+
+L'altra copia
+Den andra kopian
+
+Per tornare indietro: Info sistema › Aggiornamenti
+För att gå tillbaka: Om den här datorn › Uppdateringar
+
+Firefox si installa dal Negozio
+Firefox installeras från Butiken
+
+Si aprono con un doppio clic in File
+De öppnas med ett dubbelklick i Filer
+
+Le lettere e i simboli dei tasti
+Tangenternas bokstäver och symboler
+
+Presa dalla rete
+Från nätverket
+
+Dalla rete, appena c'è la connessione
+Från nätverket, så fort det finns en anslutning
+
+Dall'orologio del computer
+Från datorns klocka
+
+Ora automatica
+Ställ in tiden automatiskt
+
+Con l'ora legale dove c'è
+Med sommartid där det gäller
+
+Orologio del computer in UTC
+Datorns klocka i UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Låt den vara av om Windows också finns på datorn
+
+Chiesta per sbloccare il computer
+Krävs för att låsa upp datorn
+
+Nessuna: il computer si sblocca senza
+Inget: datorn låses upp utan
+
+Blocca dopo
+Lås efter
+
+Senza usare il computer
+Utan att datorn används
+
+Compare qui quando justOS ne trova uno.
+Visas här när justOS hittar en.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+I några sekunder: tangentbord, möss och andra enheter i närheten
+
+Cerca dispositivi
+Sök efter enheter
+
+non associato
+inte parkopplad
+
+Nessuna app ha ancora chiesto qualcosa.
+Ingen app har bett om något ännu.
+
+Quando un'app lo chiederà, la troverai qui.
+När en app ber om det hittar du den här.
+
+Tutti i permessi
+Alla behörigheter
+
+Nessuna app l'ha chiesto
+Ingen app har bett om det
+
+{} app, non ancora chiesto
+{} appar, inte frågat än
+
+Scuro
+Mörkt
+
+Chiaro
+Ljust
+
+Automatico
+Automatiskt
+
+Sempre visibile
+Alltid synlig
+
+Si nasconde
+Döljs
+
+Spenta
+Av
+
+Prova
+Testa
+
+Chiedi di nuovo
+Fråga igen
+
+Indietro
+Tillbaka
+
+Apri il Negozio
+Öppna Butiken
+
+Scambia
+Byt plats
+
+Disconnetti
+Koppla från
+
+Connetti
+Anslut
+
+Risultati per “{}”
+Resultat för ”{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Appar som kan be om att {}. Av: nekas, utan fler frågor.
+
+Imposta
+Ange
+
+Nuova password
+Nytt lösenord
+
+Togli
+Ta bort
+
+Usa
+Använd
+
+Password della rete
+Nätverkslösenord
+
+Principale
+Huvud
+
+Non si può cambiare ora
+Kan inte ändras nu
+
+Password tolta
+Lösenordet borttaget
+
+Password impostata
+Lösenord angivet
+
+Nome salvato
+Namnet sparat
+
+Al prossimo avvio
+Vid nästa start
+
+Monitor principale cambiato
+Huvudskärmen ändrad
+
+Monitor scambiati
+Skärmarna bytte plats
+
+Monitor affiancati
+Skärmarna sida vid sida
+
+Monitor duplicati
+Skärmarna speglade
+
+Risoluzione non disponibile
+Upplösningen är inte tillgänglig
+
+Dimensione non disponibile
+Storleken är inte tillgänglig
+
+Di nuovo dal router
+Från routern igen
+
+Fuso orario cambiato
+Tidszonen ändrad
+
+Tastiera cambiata
+Tangentbordet ändrat
+
+Bluetooth spento
+Bluetooth av
+
+Bluetooth acceso
+Bluetooth på
+
+Nessun dispositivo trovato
+Inga enheter hittades
+
+Trovato un dispositivo
+Hittade en enhet
+
+Associato e collegato
+Parkopplad och ansluten
+
+Collegato
+Ansluten
+
+Scollegato
+Frånkopplad
+
+Dimenticato: per usarlo di nuovo va associato
+Glömd: parkoppla igen för att använda den
+
+Sezione precedente
+Föregående avsnitt
+
+Sezione successiva
+Nästa avsnitt
+
+Risoluzione dello schermo
+Skärmupplösning
+
+Blocco automatico
+Automatiskt lås
+
+Processi e uso del processore
+Processer och processoranvändning
+
+App e aggiornamenti
+Appar och uppdateringar
+
+File eliminati
+Borttagna filer
+
+Calcolo
+Beräkning
+
+Invio per copiarlo
+Enter för att kopiera
+
+App di justOS
+justOS-appar
+
+Inizio
+Start
+
+Contenuto
+Innehåll
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofonen är inte tillåten: ändra det i Inställningar › Integritet
+
+Nessun microfono collegato: si registra silenzio
+Ingen mikrofon ansluten: spelar in tystnad
+
+Non si sente: {}
+Kan inte spela upp: {}
+
+Impossibile leggere la registrazione
+Kan inte läsa inspelningen
+
+Registrazioni
+Inspelningar
+
+Nessuna registrazione
+Inga inspelningar
+
+Premi il tasto rosso per cominciare.
+Tryck på den röda knappen för att börja.
+
+Usare il microfono?
+Använda mikrofonen?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Röstinspelaren spelar in från mikrofonen bara medan du håller knappen intryckt.
+
+Interrompi
+Stoppa
+
+Registra
+Spela in
+
+Senza il microfono non si registra
+Går inte att spela in utan mikrofon
+
+Programmati
+Schemalagda
+
+Contrassegnati
+Flaggade
+
+Completati
+Slutförda
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Prova justOS-apparna\nVälj en skrivbordsbild i Inställningar\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Prova justOS-apparna\nVälj en skrivbordsbild i Inställningar\n[x] Starta justOS\n
+
+Le mie liste
+Mina listor
+
+Nome della lista
+Listans namn
+
+Nuova lista
+Ny lista
+
+Niente da fare
+Inget att göra
+
+1 da fare
+1 att göra
+
+{} da fare
+{} att göra
+
+Nuovo promemoria (Invio per aggiungerlo)
+Ny påminnelse (Enter lägger till)
+
+Nessuno completato
+Inga slutförda
+
+Quello che spunti finisce qui.
+Det du bockar av hamnar här.
+
+Niente per oggi
+Inget för idag
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Påminnelser för idag (eller tidigare) finns här.
+
+Niente in programma
+Inget schemalagt
+
+Dai un giorno a un promemoria: compare qui.
+Ge en påminnelse en dag: den visas här.
+
+Nessun contrassegno
+Inget flaggat
+
+Contrassegna un promemoria con F.
+Flagga en påminnelse med F.
+
+Niente da fare. Ottimo!
+Inget att göra. Toppen!
+
+Scrivi sopra per aggiungere un promemoria.
+Skriv ovan för att lägga till en påminnelse.
+
+Nuovo promemoria
+Ny påminnelse
+
+Contrassegna
+Flagga
+
+Scadenza
+Förfaller
+
+Tra una settimana
+Om en vecka
+
+Scopri
+Upptäck
+
+Installate
+Installerade
+
+Tutte
+Alla
+
+Risultati
+Resultat
+
+In evidenza
+Utvalda
+
+Tutte le app
+Alla appar
+
+Nessuna app installata dal Negozio
+Inga appar installerade från Butiken
+
+Nessuna app
+Inga appar
+
+Cerca «{}» su GitHub
+Sök ”{}” på GitHub
+
+Aggiorno il catalogo…
+Uppdaterar katalogen…
+
+Ottieni
+Hämta
+
+La trovi tra le applicazioni.
+Du hittar den bland programmen.
+
+Si usa nel Terminale.
+Den används i Terminalen.
+
+Installazione non riuscita: {}
+Installationen misslyckades: {}
+
+Serve una connessione a internet.
+En internetanslutning krävs.
+
+Controlla ora
+Kontrollera nu
+
+Aggiorna tutte
+Uppdatera alla
+
+Aggiorna le app automaticamente
+Uppdatera appar automatiskt
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Var sjätte timme; en öppen app uppdateras när du stänger den
+
+Le tue app sono aggiornate
+Dina appar är uppdaterade
+
+Chiede anche: {}
+Begär även: {}
+
+Si installa quando chiudi l'app
+Installeras när du stänger appen
+
+Scaricato
+Hämtad
+
+Aggiornata
+Uppdaterad
+
+Puoi installarla di nuovo quando vuoi.
+Du kan installera den igen när du vill.
+
+Non si è potuta rimuovere: {}
+Kunde inte ta bort den: {}
+
+Cerco su GitHub…
+Söker på GitHub…
+
+GitHub non risponde
+GitHub svarar inte
+
+«{}» su GitHub
+”{}” på GitHub
+
+Nessun progetto trovato
+Inga projekt hittades
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Ingen version för justOS (statisk Linux, Windows x64 eller Android) i den här utgåvan.
+
+app per justOS
+app för justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Appar från GitHub verifieras inte av justOS: installera bara projekt du litar på.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Klistra in länken till ett projekt: justOS hittar rätt version och frågar om den ska installeras.
+
+Incolla un link con Ctrl+V
+Klistra in en länk med Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Utgåvans filer måste innehålla (statiska) Linux-program, Windows x64-program eller Android-appar.
+
+Questo non sembra un link di GitHub
+Det här ser inte ut som en GitHub-länk
+
+Un link è fatto così: github.com/autore/progetto
+En länk ser ut så här: github.com/upphovsperson/projekt
+
+Cerco una versione di {} per justOS…
+Letar efter en version av {} för justOS…
+
+{} non ha ancora pubblicato release.
+{} har inte publicerat några utgåvor än.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Ingen utgåva av {} (den senaste är {}) har ett program för statisk Linux, Windows x64 eller Android.
+
+Nessuna versione per justOS
+Ingen version för justOS
+
+Nessuna descrizione
+Ingen beskrivning
+
+{} · app per justOS
+{} · app för justOS
+
+È installata.
+Den är installerad.
+
+La sto installando…
+Installerar den…
+
+Altri file di questa versione
+Övriga filer i den här versionen
+
+Rimuovi
+Ta bort
+
+{} · {} di {}
+{} · {} av {}
+
+Ultima
+Senaste
+
+Provenienza
+Ursprung
+
+Fonte
+Källa
+
+Licenza
+Licens
+
+Novità
+Nyheter
+
+Descrizione
+Beskrivning
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nBehörigheter: den kan be om att {}. Du bestämmer första gången, och kan ändra det i Inställningar, under Appintegritet.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nVersion {} finns tillgänglig (du har {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nDen används i Terminalen med kommandot ”{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nDet är ett Windows-program: justOS startar det med winrun, som kan en del av Windows funktioner.
+
+Controlla gli aggiornamenti
+Sök efter uppdateringar
+
+Categorie
+Kategorier
+
+Cerca app
+Sök appar
+
+il catalogo non è disponibile ({})
+katalogen är inte tillgänglig ({})
+
+il catalogo è danneggiato
+katalogen är skadad
+
+il catalogo è vuoto
+katalogen är tom
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub ber att du väntar lite innan du söker igen
+
+GitHub ha mandato una risposta illeggibile
+GitHub skickade ett oläsligt svar
+
+la firma dell'indice è illeggibile
+indexets signatur är oläslig
+
+la firma dell'indice non è valida
+indexets signatur är ogiltig
+
+l'indice è illeggibile
+indexet är oläsligt
+
+l'indice ({}) è più vecchio di uno già visto ({})
+indexet ({}) är äldre än ett som redan setts ({})
+
+il file scaricato non corrisponde all'indice
+den hämtade filen stämmer inte med indexet
+
+l'aggiornamento non è scaricato
+uppdateringen är inte hämtad
+
+sto già controllando
+söker redan
+
+È disponibile una nuova versione di {}.
+En ny version av {} finns tillgänglig.
+
+{} app hanno una nuova versione.
+{} appar har en ny version.
+
+Aggiornamenti disponibili
+Uppdateringar finns
+
+{} Apri il Negozio.
+{} Öppna Butiken.
+
+nessun aggiornamento per questa app
+ingen uppdatering för den här appen
+
+{} è aggiornata
+{} är uppdaterad
+
+Ora c'è la versione {}.
+Version {} är installerad nu.
+
+Aggiornamento non riuscito
+Uppdateringen misslyckades
+
+solo il sistema può farlo
+bara systemet kan göra det
+
+scaricato, aspetta il tuo consenso
+hämtad, väntar på ditt godkännande
+
+scaricato, si installa alla chiusura
+hämtad, installeras vid stängning
+
+non riuscito: {}
+misslyckades: {}
+
+Altro
+Övrigt
+
+Copiato
+Kopierat
+
+Schermo copiato
+Skärmen kopierad
+
+Cerca un comando
+Sök efter ett kommando
+
+Nessun comando trovato
+Inga kommandon hittades
+
+Pulisci
+Rensa
+
+Copia tutto
+Kopiera allt
+
+Pulisci lo schermo
+Rensa skärmen
+
+Interrompi il comando
+Avbryt kommandot
+
+Non si può aprire: {}
+Kan inte öppna: {}
+
+File troppo grande (limite: 4 MiB)
+Filen är för stor (gräns: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Inte en textfil (ogiltig UTF-8 eller NUL-byte)
+
+Niente da sostituire
+Inget att ersätta
+
+Testo più grande
+Större text
+
+Testo più piccolo
+Mindre text
+
+Carattere monospaziato
+Teckensnitt med fast bredd
+
+Numeri di riga
+Radnummer
+
+Recenti
+Senaste
+
+I file che apri o salvi compaiono qui.
+Filer du öppnar eller sparar visas här.
+
+Apri un file…
+Öppna en fil…
+
+Non ancora salvato
+Inte sparad än
+
+Vai alla riga (1–{})
+Gå till rad (1–{})
+
+Trova
+Sök
+
+Sostituisci con
+Ersätt med
+
+Sostituisci
+Ersätt
+
+Modificato
+Ändrad
+
+Salvato
+Sparad
+
+Trova successivo
+Sök nästa
+
+Vai alla riga…
+Gå till rad…
+
+Ingrandisci il testo
+Zooma in
+
+Riduci il testo
+Zooma ut
+
+Dimensione normale
+Normal storlek
+
+Il file non c'è più
+Filen finns inte längre
+
+Il testo è stato salvato in Documenti come «{}».
+Texten sparades i Dokument som ”{}”.
+
+ · {} di {}
+ · {} av {}
+
+Adatta
+Anpassa
+
+Il file è rovinato o in un formato che justOS non legge.
+Filen är skadad eller i ett format som justOS inte kan läsa.
+
+Dimensioni
+Mått
+
+Sullo schermo
+På skärmen
+
+girata di {}°
+roterad {}°
+
+Peso
+Filstorlek
+
+Adatta alla finestra
+Anpassa till fönstret
+
+Dimensioni reali
+Verklig storlek
+
+Ingrandisci
+Zooma in
+
+Riduci
+Zooma ut
+
+Ruota a destra
+Rotera åt höger
+
+Ruota a sinistra
+Rotera åt vänster
+
+Immagine precedente
+Föregående bild
+
+Immagine successiva
+Nästa bild
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Tangenten Just, eller Just+Blanksteg för att söka och öppna
+
+Barra delle applicazioni
+Aktivitetsfältet
+
+Il dock in basso: le app aperte e quelle che tieni
+Dockan längst ned: öppna appar och de du behåller
+
+Esplora file (Win+E)
+Utforskaren (Win+E)
+
+File, con Just+E
+Filer, med Just+E
+
+Pannello di controllo
+Kontrollpanelen
+
+Impostazioni, con Just+,
+Inställningar, med Just+,
+
+Gestione attività, con gli stessi tasti
+Aktivitetshanteraren, med samma tangenter
+
+Uguali: la finestra dopo, chiudi la finestra
+Samma: nästa fönster, stäng fönstret
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D visar skrivbordet, Just+L låser
+
+Visualizzazione attività (Win+Tab)
+Aktivitetsvyn (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: fönster och skrivbord
+
+Strumento di cattura (Win+Maiusc+S)
+Skärmklippverktyget (Win+Skift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Skift+S; PrtSc för hela skärmen
+
+Si aprono con un doppio clic (Wine è già dentro)
+De öppnas med ett dubbelklick (Wine finns redan)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 och exFAT kan läsas och skrivas
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Inställningar › Hjälpmedel: förstoring, kontrast, skärmtangentbord
+
+Arrivi da Windows?
+Kommer du från Windows?
+
+Ecco dove trovi quello che usavi.
+Här hittar du det du använde.
+
+Ho capito
+Jag förstår
+
+non parte: {}
+startar inte: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot avslutades med {}, prefix komplett: {}
+
+meno di un minuto
+mindre än en minut
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+använda kameran
+
+Microfono
+Mikrofon
+
+usare il microfono
+använda mikrofonen
+
+Posizione
+Plats
+
+conoscere la tua posizione
+känna till din plats
+
+usare la rete
+använda nätverket
+
+usare il Bluetooth
+använda Bluetooth
+
+Cartella {}
+Mapp {}
+
+accedere al disco {}:
+komma åt disken {}:
+
+accedere alla cartella {}
+komma åt mappen {}
+
+Consentire a {} di {}?
+Tillåt att {} får {}?
+
+Potrà scattare foto e registrare video.
+Den kan ta foton och spela in video.
+
+Potrà registrare l'audio.
+Den kan spela in ljud.
+
+Potrà sapere dove si trova il computer.
+Den kan få veta var datorn finns.
+
+Potrà collegarsi a Internet.
+Den kan ansluta till internet.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Den kan söka efter, parkoppla och ansluta Bluetooth-enheter.
+
+Potrà mostrarti avvisi sulla scrivania.
+Den kan visa aviseringar på skrivbordet.
+
+Potrà leggere e cambiare i file che ci sono.
+Den kan läsa och ändra filerna där.
+
+Ho capito, cancella questo disco
+Jag förstår, radera den här disken
+
+la chiavetta
+USB-minnet
+
+dal CD
+från CD-skivan
+
+il CD
+CD-skivan
+
+dalla scheda di memoria
+från minneskortet
+
+la scheda
+kortet
+
+da un disco esterno
+från en extern disk
+
+il disco esterno
+den externa disken
+
+dal disco esterno
+från den externa disken
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox är redan installerat: hitta det med Ctrl+Blanksteg, som alla appar, filer och inställningar.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Blanksteg söker appar, filer och inställningar, och räknar också.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows- och Linux-appar öppnas med ett dubbelklick: Wine är redan installerat.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux-program öppnas med ett dubbelklick.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS-uppdateringar läggs i systemets andra plats: om den nya versionen inte startar går datorn tillbaka till den förra av sig själv.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Butiken har spel som 2048 och Sudoku, och verktyg som BusyBox och Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Välj ljust eller mörkt tema i Inställningar.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 visar alla fönster och virtuella skrivbord.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Skift+L låser skärmen; PrtSc sparar en skärmbild i Bilder.
+
+Manca meno di un minuto
+Mindre än en minut kvar
+
+Manca circa un minuto
+Ungefär en minut kvar
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Disken ”{}” har ändrats: kontrollera den och välj den igen.
+
+Il disco «{}» non c'è più.
+Disken ”{}” finns inte längre.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Disken ”{}” har ändrats eller försvunnit: kontrollera och välj igen.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS körs nu {}. Installera det på en disk i datorn: det startar därifrån, snabbare, och {} behövs inte längre.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Det tar några minuter, sedan tar du ut {} och startar om.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+En disk på minst {} behövs. Jag frågar innan den raderas.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Väljer du att bara prova rörs ingen disk.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Från CD:n installeras CD:ns system, utan Firefox och Wine.
+
+Scegli il disco
+Välj disk
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+På diskar med ledigt utrymme kan du installera det bredvid det som finns.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Allt på disken du väljer raderas.
+
+Non trovo dischi su cui installare justOS
+Hittar ingen disk att installera justOS på
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Disken som justOS körs från ({}) visas inte här. Anslut en annan disk: den dyker upp av sig själv.
+
+{} dischi: scorri per vederli tutti
+{} diskar: rulla för att se alla
+
+Come installare justOS?
+Hur vill du installera justOS?
+
+Sul disco «{}» · {} · {}
+På disken ”{}” · {} · {}
+
+Accanto a quello che c'è
+Bredvid det som finns
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Inget raderas: justOS läggs i de {} som är lediga på disken. Vid start väljer du vilket system som ska starta.
+
+Su tutto il disco
+På hela disken
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Disken {}: allt raderas och bara justOS finns kvar.
+
+Consigliato
+Rekommenderas
+
+Cancellare questo disco?
+Radera den här disken?
+
+Questo disco {}.
+Den här disken {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS läggs i de {} ledigt utrymme på disken, i en egen partition: det som finns rörs inte. Vid omstart öppnas justOS; därefter startar datorn som vanligt, och justOS väljs i startmenyn (F12, F11 eller Esc direkt efter påslagning).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Om du fortsätter raderas allt på den här disken för alltid: filer, foton, program och andra operativsystem. Det går inte att återfå.
+
+su «{}» · {}
+på ”{}” · {}
+
+Passo {} di {}
+Steg {} av {}
+
+Lo sapevi?
+Visste du det?
+
+Non spegnere il computer e non togliere {}.
+Stäng inte av datorn och ta inte ut {}.
+
+justOS è installato
+justOS är installerat
+
+il disco
+disken
+
+Togli {} e riavvia: si aprirà justOS.
+Ta ut {} och starta om: justOS öppnas.
+
+Togli {} e riavvia: il computer partirà da {}.
+Ta ut {} och starta om: datorn startar från {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Därefter startar datorn som vanligt: för att starta justOS väljer du det i startmenyn, som oftast öppnas med F12, F11 eller Esc direkt efter påslagning.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Om {} startar igen eller justOS inte hittas, välj {} i datorns startmeny: den öppnas oftast med F12, F11 eller Esc direkt efter påslagning.
+
+L'installazione non è riuscita
+Installationen misslyckades
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Det som fanns på disken har inte rörts. Du kan försöka igen.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Disken {} skrevs delvis: det den innehöll är borta och i nuvarande skick startar den inte. Du kan försöka igen.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Inget skrevs till disken: den är som förut.
+
+Cancella e installa
+Radera och installera
+
+Avanti
+Nästa
+
+Prova senza installare
+Prova utan att installera
+
+Continua a provare
+Fortsätt prova
+
+Preparo il disco
+Förbereder disken
+
+Copio il sistema
+Kopierar systemet
+
+Copio le applicazioni
+Kopierar programmen
+
+Verifico la copia
+Kontrollerar kopian
+
+Ultimi ritocchi
+Sista finputsningen
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: kan inte läsa sektor {} (fel {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: kan inte skriva sektor {} (fel {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: disken bekräftar inte skrivningen (fel {})
+
+è vuoto
+är tom
+
+contiene dati che justOS non riconosce
+innehåller data som justOS inte känner igen
+
+Windows (cifrato con BitLocker)
+Windows (krypterad med BitLocker)
+
+dati di justOS («{}»)
+justOS-data (”{}”)
+
+dati che justOS non riconosce
+data som justOS inte känner igen
+
+contiene solo una partizione di avvio
+innehåller bara en startpartition
+
+protetto da scrittura
+skrivskyddad
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+sektorer på {} byte: än så länge läggs justOS bara på diskar med 512-byte-sektorer
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS använder de första 2,2 TB av diskens {}
+
+Disco senza nome
+Namnlös disk
+
+l'immagine del sistema non ha un'intestazione valida
+systemavbildningen har ingen giltig rubrik
+
+l'immagine del sistema è danneggiata
+systemavbildningen är skadad
+
+manca {}, che serve all'avvio sicuro
+{} saknas, vilket Säker start kräver
+
+i caricatori del disco di avvio non sono validi
+startdiskens startladdare är inte giltiga
+
+il disco di avvio non ha il caricatore BIOS di justOS
+startdisken har inte justOS BIOS-laddare
+
+la partizione di avvio finisce prima
+startpartitionen tar slut för tidigt
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} saknas: den här kopian av justOS kan inte installera sig själv
+
+{}: i caricatori non sono validi
+{}: startladdarna är inte giltiga
+
+il caricatore UEFI non è valido
+UEFI-laddaren är inte giltig
+
+un'installazione è già in corso
+en installation pågår redan
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} är inte en disk att installera justOS på (det körande systemets disk är det aldrig)
+
+{} non si può usare: {}
+{} kan inte användas: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: disken är för liten: minst {} krävs
+
+la partizione di avvio non ha posto
+startpartitionen har inget utrymme
+
+non riesco a staccare il volume {}: dal disco: {}
+kan inte koppla loss volym {}: från disken: {}
+
+inizio del disco
+diskens början
+
+il disco è troppo piccolo
+disken är för liten
+
+partizione di avvio
+startpartition
+
+controllo della partizione di avvio
+kontrollerar startpartitionen
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+den återlästa BIOS-laddaren stämmer inte: disken har problem
+
+volume di sistema
+systemvolym
+
+il volume scritto non si rilegge
+den skrivna volymen kan inte läsas tillbaka
+
+{}: riletto non è una cartella
+{}: vid återläsning är det inte en mapp
+
+{}: il collegamento riletto non corrisponde
+{}: den återlästa länken stämmer inte
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: filen som lästes tillbaka från disken stämmer inte: disken har problem
+
+controllo del volume
+kontrollerar volymen
+
+il controllo del volume scritto ha trovato {} problemi
+kontrollen av den skrivna volymen hittade {} problem
+
+non riesco ad avviare l'installazione
+kan inte starta installationen
+
+il disco di avvio non ha la partizione EFI
+startdisken har ingen EFI-partition
+
+la partizione EFI esce dal disco
+EFI-partitionen går utanför disken
+
+nella partizione EFI manca {}
+{} saknas i EFI-partitionen
+
+{} non è valido
+{} är inte giltig
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+diskens partitionstabell (GPT) är inte intakt: den rörs inte
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+reservkopian av GPT stämmer inte: rätta till den först med Windows (eller ett partitioneringsprogram)
+
+la GPT riletta non corrisponde: il disco ha problemi
+den återlästa GPT stämmer inte: disken har problem
+
+il disco è protetto da scrittura
+disken är skrivskyddad
+
+il disco ha settori da {} byte
+disken har sektorer på {} byte
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+disken har ingen EFI-partition: det som finns på den startar inte i UEFI-läge
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+det finns inget ledigt utrymme på disken: frigör genom att krympa en partition (i Windows: Diskhantering, ”Krymp volym”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+det lediga utrymmet på disken är {}, minst {} krävs: frigör genom att krympa en partition (i Windows: Diskhantering, ”Krymp volym”)
+
+{} non è un disco su cui installare justOS
+{} är inte en disk att installera justOS på
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+bekräftelsekoden för {} är inte {}: disken har ändrats eller koden är fel
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS har startat i BIOS-läge: starta om och välj USB-minnets UEFI-post
+
+la partizione EFI è sparita
+EFI-partitionen har försvunnit
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI-partitionen ligger bortom 32-bitarsgränsen för LBA
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI-partitionen har {} ledigt, ungefär {} krävs
+
+la GPT del disco non ha più posti per una partizione
+diskens GPT har inte plats för fler partitioner
+
+lo spazio libero esce dal disco
+det lediga utrymmet går utanför disken
+
+controllo della partizione EFI
+kontrollerar EFI-partitionen
+
+{} non si ritrova nella partizione EFI
+{} hittas inte igen i EFI-partitionen
+
+{}: la dimensione riletta non corrisponde
+{}: den återlästa storleken stämmer inte
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+den återlästa UEFI-laddaren stämmer inte: disken har problem
+
+{} riletto non corrisponde: il disco ha problemi
+det återlästa {} stämmer inte: disken har problem
+
+i caricatori BIOS riletti non corrispondono
+de återlästa BIOS-laddarna stämmer inte
+
+BOOT.CTL riletto non corrisponde
+det återlästa BOOT.CTL stämmer inte
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+en återläst systemplats stämmer inte: disken har problem
+
+tabella delle partizioni
+partitionstabell
+
+l'MBR riletto non corrisponde: il disco ha problemi
+den återlästa MBR stämmer inte: disken har problem
+
+voce di avvio
+startpost
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS är installerat, men firmwaren godtog inte startposten ({}): starta det från datorns startmeny genom att välja filen {}
+
+il disco «{}» è stato scollegato durante l'installazione
+disken ”{}” kopplades från under installationen
+
+{}: non è un nome 8.3
+{}: inte ett 8.3-namn
+
+la partizione di avvio è piena
+startpartitionen är full
+
+una partizione di avvio di {} MiB non può essere FAT16
+en startpartition på {} MiB kan inte vara FAT16
+
+troppi file nella partizione di avvio
+för många filer i startpartitionen
+
+la partizione di avvio non è FAT
+startpartitionen är inte FAT
+
+la partizione di avvio non è FAT16
+startpartitionen är inte FAT16
+
+la FAT della partizione di avvio gira in tondo
+startpartitionens FAT går i cirkel
+
+la FAT della partizione di avvio è danneggiata
+startpartitionens FAT är skadad
+
+un file della partizione di avvio ha meno dati della sua dimensione
+en fil i startpartitionen har mindre data än sin storlek
+
+{} non c'è nella partizione di avvio
+{} finns inte i startpartitionen
+
+{} è una cartella
+{} är en mapp
+
+{}: non è un nome breve FAT
+{}: inte ett kort FAT-namn
+
+la partizione EFI non è FAT32
+EFI-partitionen är inte FAT32
+
+la partizione EFI ha settori da {} byte
+EFI-partitionen har sektorer på {} byte
+
+la partizione EFI ha un settore di avvio non valido
+EFI-partitionen har en ogiltig startsektor
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI-partitionen har en klusterkedja som går i cirkel
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI-partitionen har inte tillräckligt med sammanhängande ledigt utrymme
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} finns redan i EFI-partitionen, men är inte en mapp
+
+{} c'è già nella partizione EFI
+{} finns redan i EFI-partitionen
+
+la partizione EFI ha cartelle troppo annidate
+EFI-partitionen har för djupt nästlade mappar
+
+{}: errore del disco ({})
+{}: diskfel ({})
+
+non c'è il volume di sistema
+det finns ingen systemvolym
+
+il disco di sistema non c'è
+systemdisken saknas
+
+il disco di sistema non ha settori da 512 byte
+systemdisken har inte 512-byte-sektorer
+
+il disco di sistema non ha gli slot di justOS
+systemdisken har inte justOS-platserna
+
+BOOT.CTL è danneggiato
+BOOT.CTL är skadad
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL stämmer inte med disken
+
+questo sistema non è partito da uno slot
+det här systemet startade inte från en systemplats
+
+lo slot in uso non ha un'intestazione valida
+den använda platsen har ingen giltig rubrik
+
+lo slot in uso è più grande del suo spazio
+den använda platsen är större än sitt utrymme
+
+lo slot in uso è danneggiato sul disco
+den använda platsen är skadad på disken
+
+sto già cambiando gli slot di sistema
+systemplatserna ändras redan
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+det här systemet startade inte från en systemplats (en CD eller en disk utan platser)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+den här versionen är fortfarande på prov: försök igen om några sekunder
+
+non è un'immagine di sistema di justOS
+inte en justOS-systemavbildning
+
+l'immagine di sistema è troncata
+systemavbildningen är avkortad
+
+l'immagine di sistema è danneggiata
+systemavbildningen är skadad
+
+l'immagine ({}) non entra nello slot ({})
+avbildningen ({}) får inte plats i systemplatsen ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+platsen som lästes tillbaka från disken stämmer inte: disken har problem
+
+l'intestazione dello slot non si rilegge
+platsens rubrik kan inte läsas tillbaka
+
+non c'è nessun cambio in attesa
+det finns ingen väntande ändring
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+den här versionen är fortfarande på prov: om den inte fungerar går justOS tillbaka av sig själv
+
+nell'altro slot non c'è una versione che ha funzionato
+den andra platsen har ingen version som fungerat
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Den nya versionen startade inte: justOS gick tillbaka till {}.
+
+Scegli la tastiera
+Välj tangentbord
+
+Potrai cambiarla dopo nelle Impostazioni.
+Du kan ändra det senare i Inställningar.
+
+justOS cerca da solo la rete.
+justOS letar efter nätverket själv.
+
+Il tuo account
+Ditt konto
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Namnet visas på skrivbordet. Lösenordet är valfritt.
+
+Così il computer si chiama in casa e in rete.
+Vad datorn heter hemma och på nätverket.
+
+Controlla che l'orologio sia giusto.
+Kontrollera att klockan går rätt.
+
+Privacy e aggiornamenti
+Integritet och uppdateringar
+
+Decidi che cosa può fare da solo.
+Bestäm vad det får göra själv.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Tema, storlek, fält och skrivbordsbild: du kan ändra dem senare också.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Parkoppla telefonen: filer, aviseringar och samtal på datorn.
+
+Scegli i profili
+Välj profiler
+
+Anche più d'uno: i programmi si installano da soli.
+Det går bra med flera: programmen installeras av sig själva.
+
+Aggiornamenti automatici
+Automatiska uppdateringar
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Appar uppdateras av sig själva, utan att fråga varje gång.
+
+Un breve suono quando appare la scrivania.
+Ett kort ljud när skrivbordet visas.
+
+Widget sulla scrivania
+Widgetar på skrivbordet
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Hälsning, kalender och system; ordna dem från skrivbordsmenyn.
+
+Password debole: più lunga è meglio
+Svagt lösenord: längre är bättre
+
+Password discreta
+Hyfsat lösenord
+
+Password buona
+Bra lösenord
+
+Nessuna risposta: il cavo è collegato?
+Inget svar: sitter kabeln i?
+
+Cerco la rete…
+Letar efter nätverket…
+
+Iniziamo
+Vi börjar
+
+Inizia
+Börja
+
+Continua senza rete
+Fortsätt utan nätverk
+
+Salta
+Hoppa över
+
+Prepariamo il computer in pochi passi.
+Vi ställer in datorn i några steg.
+
+Ci vuole meno di un minuto.
+Det tar mindre än en minut.
+
+Layout italiano
+Italiensk layout
+
+Prova a scrivere qui
+Prova att skriva här
+
+Scrivi qualcosa
+Skriv något
+
+Ripeti la password
+Upprepa lösenordet
+
+Senza password: chiunque può aprire il computer.
+Utan lösenord: vem som helst kan öppna datorn.
+
+Le password non coincidono.
+Lösenorden stämmer inte överens.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Bokstäver utan accenter, siffror och bindestreck. Routern, andra datorer och Linux-program ser det.
+
+Anno
+År
+
+Ore
+Timmar
+
+Minuti
+Minuter
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Kontrollera tiden: är den fel, rätta den med + och -. Du kan ändra tidszon i Inställningar.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Appar från Butiken ser bara sin egen mapp: de ber om lov när de behöver mer (Inställningar, Integritet).
+
+Tutto pronto, {}!
+Allt klart, {}!
+
+Dispositivo
+Enhet
+
+Impostata
+Angivet
+
+Nessuna rete
+Inget nätverk
+
+Telefono
+Telefon
+
+Non abbinato
+Inte parkopplad
+
+Profili
+Profiler
+
+Normali
+Normala
+
+Resta in basso; le finestre si fermano sopra di lei.
+Ligger kvar längst ned; fönstren stannar ovanför.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Flyttar undan under ett fönster: kommer tillbaka när pekaren är längst ned.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Telefonen söker datorn på hemnätverket: anslut kabeln och kom sedan tillbaka hit.
+
+Scrivi questo codice su «{}»
+Ange den här koden på ”{}”
+
+Così il telefono sa che è proprio questo computer.
+Så att telefonen vet att det verkligen är den här datorn.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Telefonens filer, aviseringar och samtal kommer hit.
+
+Apri JustOS Link sul telefono
+Öppna JustOS Link på telefonen
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Tryck på ”{}” i listan över datorer: en kod visas här.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Du kan göra det senare också, från Inställningar.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Hittar inte profilerna på disken: bara grundsystemet finns.
+
+Sempre incluso
+Ingår alltid
+
+Niente da scaricare: è già tutto sul computer.
+Inget att hämta: allt finns redan på datorn.
+
+1 programma si installerà da solo, in sottofondo.
+1 program installeras av sig självt, i bakgrunden.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} program installeras av sig själva, i bakgrunden.
+
+{} Appena c'è la rete.
+{} Så fort det finns ett nätverk.
+
+Manca il driver, oppure il computer non ne ha una.
+Drivrutinen saknas, eller så har datorn inget.
+
+Nessuna connessione
+Ingen anslutning
+
+Internet funziona
+Internet fungerar
+
+Rete locale soltanto
+Endast lokalt nätverk
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Anslut en nätverkskabel, eller välj ett Wi-Fi-nätverk i Inställningar.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Du kan fortsätta utan nätverk också: anslut det senare.
+
+Configurazione
+Konfiguration
+
+Benvenuto
+Välkommen
+
+Account
+Konto
+
+Profilo
+Profil
+
+Scrivi il tuo nome.
+Ange ditt namn.
+
+Le due password non sono uguali.
+De två lösenorden är inte lika.
+
+Dai un nome al computer.
+Ge datorn ett namn.
+
+Profili pronti
+Profilerna klara
+
+Un programma non si è installato
+Ett program installerades inte
+
+{} programmi non si sono installati
+{} program installerades inte
+
+Installo {} di {}
+Installerar {} av {}
+
+In attesa: {} di {}
+Väntar: {} av {}
+
+manca il segno =
+tecknet = saknas
+
+order non è un numero
+order är inte ett tal
+
+nome di pacchetto non valido: {}
+ogiltigt paketnamn: {}
+
+id {} già usato
+id {} används redan
+
+serve un solo profilo con required=yes
+exakt en profil med required=yes krävs
+
+Ricerca della rete…
+Letar efter nätverket…
+
+Verifica della password…
+Kontrollerar lösenordet…
+
+nome di rete non valido
+ogiltigt nätverksnamn
+
+rete non trovata
+nätverket hittades inte
+
+serve la password
+lösenord krävs
+
+tipo di rete non supportato
+nätverkstypen stöds inte
+
+rifiutato dal router (stato {})
+nekad av routern (status {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi-kortet slutade fungera
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi avstängt med datorns knapp
+
+il router non risponde
+routern svarar inte
+
+disconnesso dal router (motivo {})
+frånkopplad av routern (orsak {})
+
+il certificato del server non è quello atteso
+servercertifikatet är inte det förväntade
+
+il server di autenticazione non risponde come dovrebbe
+autentiseringsservern svarar inte som den ska
+
+un altro dispositivo audio è già collegato
+en annan ljudenhet är redan ansluten
+
+il dispositivo non riceve audio (A2DP)
+enheten tar inte emot ljud (A2DP)
+
+il dispositivo non apre lo stream audio
+enheten öppnar inte ljudströmmen
+
+il dispositivo non elenca i suoi stream (codice {})
+enheten listar inte sina strömmar (kod {})
+
+il dispositivo non apre lo stream (codice {})
+enheten öppnar inte strömmen (kod {})
+
+il controller non si collega (codice {})
+styrenheten ansluter inte (kod {})
+
+il dispositivo non risponde: è acceso e vicino?
+enheten svarar inte: är den på och i närheten?
+
+collegamento non riuscito (codice {})
+anslutningen misslyckades (kod {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+nyckeln nekad: enheten måste parkopplas igen
+
+associazione non riuscita (codice {})
+parkopplingen misslyckades (kod {})
+
+il dispositivo si è scollegato
+enheten kopplades från
+
+cifratura non riuscita
+krypteringen misslyckades
+
+il dispositivo non ha il servizio HID
+enheten har ingen HID-tjänst
+
+manca la mappa dei report HID
+HID-rapportkartan saknas
+
+mappa dei report illeggibile (codice {})
+oläslig rapportkarta (kod {})
+
+il dispositivo non manda input
+enheten skickar ingen indata
+
+il dispositivo non apre il canale
+enheten öppnar inte kanalen
+
+il dispositivo rifiuta il canale
+enheten nekar kanalen
+
+il dispositivo non configura il canale
+enheten konfigurerar inte kanalen
+
+configurazione del canale rifiutata
+kanalkonfigurationen nekad
+
+il controller non accetta la ricerca
+styrenheten godtar inte sökningen
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth är upptaget med en annan åtgärd
+
+Bluetooth è spento
+Bluetooth är av
+
+indirizzo non valido
+ogiltig adress
+
+dispositivo non trovato: cercalo prima
+enheten hittades inte: sök efter den först
+
+dispositivo non associato
+enheten är inte parkopplad
+
+il dispositivo non risponde
+enheten svarar inte
+
+il dispositivo non vuole associarsi
+enheten vill inte parkopplas
+
+conferma non valida
+ogiltig bekräftelse
+
+il dispositivo non regge la sicurezza richiesta
+enheten stöder inte den säkerhet som krävs
+
+il dispositivo ha già troppe associazioni
+enheten har redan för många parkopplingar
+
+i numeri non coincidono
+siffrorna stämmer inte överens
+
+la crittografia non funziona su questo sistema
+kryptografin fungerar inte på det här systemet
+
+chiave pubblica non valida
+ogiltig publik nyckel
+
+verifica della chiave non riuscita
+nyckelverifieringen misslyckades
+
+il dispositivo non dà una chiave
+enheten ger ingen nyckel
+
+cifratura non riuscita (codice {})
+krypteringen misslyckades (kod {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+ingen nyckel: enheten måste parkopplas igen
+
+Password
+Lösenord
+
+Router
+Router
+
+Monitor
+Skärm
+
+Privacy
+Integritet
+
+Emoji
+Emoji
+
+Bus
+Buss
+
+Audio
+Ljud
+
+Thread
+Trådar
+
+Shell
+Skal
+
+Link
+Link
+
+Scorciatoie da tastiera
+Kortkommandon
+
+Mac
+Mac
+
+richiesta sconosciuta
+okänd begäran
+
+scarico {}%
+hämtar {} %
+
+{}: solo indirizzi http e https
+{}: endast http- och https-adresser
+
+archivio sconosciuto
+okänt arkiv
+
+nessuno stream SBC libero sul dispositivo
+ingen ledig SBC-ström på enheten
+
+configurazione audio rifiutata (codice {})
+ljudkonfigurationen nekad (kod {})
+
+collegamento audio perso
+ljudanslutningen förlorad
+
+Cuffie Bluetooth
+Bluetooth-hörlurar
+
+autenticazione rifiutata (codice {})
+autentiseringen nekad (kod {})
+
+tempo scaduto
+tidsgränsen överskreds
+
+cifratura rifiutata (codice {})
+krypteringen nekad (kod {})
+
+collegamento perso
+anslutningen förlorad
+
+tastiera e mouse
+tangentbord och mus
+
+cuffie o cassa
+hörlurar eller högtalare
+
+nessun adattatore Bluetooth
+ingen Bluetooth-adapter
+
+risposta inattesa ({})
+oväntat svar ({})
+
+codice sbagliato
+fel kod
+
+associazione rifiutata (codice {})
+parkopplingen nekad (kod {})
+
+chiave troppo corta
+för kort nyckel
+
+associazione annullata
+parkopplingen avbruten
+
+cifratura: tempo scaduto
+kryptering: tidsgränsen överskreds
+
+nessun telefono connesso
+ingen telefon ansluten
+
+{} inviato
+{} skickad
+
+{} ({} libera)
+{} ({} ledigt)
+
+Batteria {}%{}
+Batteri {} %{}
+
+, collegata
+, ansluten till elnätet
+
+Attivo (UEFI Secure Boot)
+På (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nEnhet: {}\n
+
+senza driver
+utan drivrutin
+
+Versione {}
+Version {}
+
+Dispositivo: {}
+Enhet: {}
+
+ · sola lettura
+ · skrivskyddad
+
+{} dispositivi, 1 senza driver
+{} enheter, 1 utan drivrutin
+
+{} dispositivi, {} senza driver
+{} enheter, {} utan drivrutin
+
+Nessun driver: {}
+Ingen drivrutin: {}
+
+Driver: {}
+Drivrutin: {}
+
+Controllo…
+Kontrollerar…
+
+Installa {}
+Installera {}
+
+Scarico… {}%
+Hämtar… {} %
+
+Installo… {}%
+Installerar… {} %
+
+justOS {}, funzionante
+justOS {}, fungerar
+
+Associare {}?
+Parkoppla {}?
+
+I calcoli fatti compaiono qui:
+Dina beräkningar visas här:
+
+Aggiungi (M+)
+Addera (M+)
+
+Sottrai (M−)
+Subtrahera (M−)
+
+Richiama (MR)
+Hämta (MR)
+
+Santo Stefano
+Annandag jul
+
+{} alle {}
+{} kl. {}
+
+altri {}
+{} till
+
+stessa ora
+samma tid
+
+tra {} min
+om {} min
+
+tra {} h
+om {} h
+
+tra {} h {} min
+om {} h {} min
+
+Qui · {}
+Här · {}
+
+Posticipa ({} min)
+Snooza ({} min)
+
+Fermo · {} giri
+Stoppad · {} varv
+
+I giri compaiono qui (L o Invio mentre corre).
+Varven visas här (L eller Enter medan den går).
+
+Giro {}
+Varv {}
+
+Suona alle {}:{}
+Ringer kl. {}:{}
+
+Scegli quanto e premi Avvia
+Välj hur länge och tryck på Starta
+
+Altro: 7:30, 90 o 1:15:00
+Annat: 7:30, 90 eller 1:15:00
+
+nessuna rete
+inget nätverk
+
+ · batteria {}%{}
+ · batteri {} %{}
+
+{} (aggiornato)
+{} (uppdaterad)
+
+Configuro…
+Konfigurerar…
+
+Leggo i pacchetti…
+Läser paketen…
+
+altri pacchetti
+andra paket
+
+Memoria insufficiente.
+Inte tillräckligt med minne.
+
+Preparo…
+Förbereder…
+
+Installare «{}»?
+Installera ”{}”?
+
+Versione {} · occupa {}
+Version {} · tar {}
+
+Rimovibile (USB)
+Flyttbar (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partitioner: {}
+
+{}: espulso, puoi scollegarlo
+{}: utmatad, du kan koppla ur den
+
+Documento PDF
+PDF-dokument
+
+Programma Windows
+Windows-program
+
+Pacchetto Debian
+Debian-paket
+
+Invio apre · Spazio chiude
+Enter öppnar · Blanksteg stänger
+
+Cerco…
+Söker…
+
+{} trovati…
+{} hittade…
+
+1 risultato
+1 resultat
+
+{} risultati
+{} resultat
+
+1 elemento
+1 objekt
+
+{} elementi
+{} objekt
+
+Installazione finita.
+Installationen klar.
+
+{} app · {} programmi
+{} appar · {} program
+
+{} app aperte · {} programmi · {} thread
+{} öppna appar · {} program · {} trådar
+
+1 disco
+1 disk
+
+{} dischi
+{} diskar
+
+Terminare «{}»?
+Avsluta ”{}”?
+
+1 minuto
+1 minut
+
+{} ore e {} minuti
+{} timmar och {} minuter
+
+{} minuti
+{} minuter
+
+Nessun brano contiene «{}».
+Ingen låt innehåller ”{}”.
+
+Ultimi 7 giorni
+Senaste 7 dagarna
+
+Ultimi 30 giorni
+Senaste 30 dagarna
+
+Nessuna nota contiene «{}».
+Ingen anteckning innehåller ”{}”.
+
+Salvataggio…
+Sparar…
+
+Eliminare «{}»?
+Ta bort ”{}”?
+
+Salvato: {}
+Sparad: {}
+
+ — modificato
+ — ändrad
+
+{} × {} pixel
+{} × {} pixlar
+
+Aggiunta alle Preferite
+Tillagd i Favoriter
+
+Tolta dalle Preferite
+Borttagen från Favoriter
+
+1 foto
+1 foto
+
+{} foto
+{} foton
+
+Immagine {}
+Bild {}
+
+Indirizzo IP
+IP-adress
+
+Rete e Wi-Fi
+Nätverk och Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Inget Wi-Fi-kort hittades.
+
+Connessa · {}
+Ansluten · {}
+
+{} · conosciuta
+{} · känt
+
+Nessuna scheda audio trovata.
+Inget ljudkort hittades.
+
+Scarico justOS {}
+Hämtar justOS {}
+
+Installo justOS {}
+Installerar justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Ingen Bluetooth-adapter hittades.
+
+Nessun dispositivo.
+Inga enheter.
+
+Quelli associati e quelli trovati compaiono qui.
+Parkopplade och hittade enheter visas här.
+
+Nessuna app l'ha chiesto.
+Ingen app har bett om det.
+
+Monitor {}
+Skärm {}
+
+Spengo…
+Stänger av…
+
+Accendo…
+Slår på…
+
+Trovati {} dispositivi
+Hittade {} enheter
+
+Associo…
+Parkopplar…
+
+Collego…
+Ansluter…
+
+Scollego…
+Kopplar från…
+
+Dimentico…
+Glömmer…
+
+Nessuna impostazione trovata.
+Inga inställningar hittades.
+
+1 completato
+1 slutförd
+
+{} completati
+{} slutförda
+
+Tra 7 giorni
+Om 7 dagar
+
+Processore, memoria, versione
+Processor, minne, version
+
+oggi alle {}:{}
+idag kl. {}:{}
+
+{}/{} alle {}:{}
+{}/{} kl. {}:{}
+
+{} installata
+{} installerad
+
+Ultimo controllo: {}
+Senast kontrollerat: {}
+
+Versione {} (prima {})
+Version {} (tidigare {})
+
+Scarico…
+Hämtar…
+
+{} rimossa
+{} borttagen
+
+Ultima versione {}
+Senaste versionen {}
+
+Vuoi installarla?
+Vill du installera den?
+
+justOS e justScript
+justOS och justScript
+
+Scrivi qui…
+Skriv här…
+
+Senza titolo.txt
+Namnlös.txt
+
+1 sostituzione
+1 ersättning
+
+{} sostituzioni
+{} ersättningar
+
+{} trovati
+{} hittade
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Rad {}, kolumn {} · {} {} · {} {} · {} {}
+
+Trova…
+Sök…
+
+Sostituisci…
+Ersätt…
+
+{} — modificato
+{} — ändrad
+
+Immagine PNG
+PNG-bild
+
+Immagine JPEG
+JPEG-bild
+
+Immagine GIF
+GIF-bild
+
+Immagine QOI
+QOI-bild
+
+{} × {} pixel · 
+{} × {} pixlar · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Aktivitetshanteraren (Ctrl+Skift+Esc)
+
+Cronologia appunti (Win+V)
+Urklippshistorik (Win+V)
+
+Programmi .exe
+.exe-program
+
+Dischi NTFS e chiavette
+NTFS-diskar och USB-minnen
+
+sito web
+webbplats
+
+memoria insufficiente
+inte tillräckligt med minne
+
+circa 1 minuto
+ungefär 1 minut
+
+circa {} minuti
+ungefär {} minuter
+
+1 elemento eliminato.
+1 objekt borttaget.
+
+{} elementi eliminati.
+{} objekt borttagna.
+
+Modifica i widget…
+Redigera widgetar…
+
+Just+Sinistra, Destra
+Just+Vänster, Höger
+
+Ingrandisci, ripristina
+Maximera, återställ
+
+Negozio…
+Butiken…
+
+Desktop e finestre (F3)
+Skrivbord och fönster (F3)
+
+Riavvia…
+Starta om…
+
+Spegni…
+Stäng av…
+
+{} righe
+{} rader
+
+Invio incolla · Canc toglie
+Enter klistrar in · Del tar bort
+
+{} copiato negli appunti.
+{} kopierat till urklipp.
+
+1 app
+1 app
+
+{} app
+{} appar
+
+1 notifica · {}
+1 avisering · {}
+
+{} notifiche · {}
+{} aviseringar · {}
+
+PIN errato
+Fel PIN-kod
+
+1 notifica
+1 avisering
+
+{} notifiche
+{} aviseringar
+
+I miei dispositivi
+Mina enheter
+
+Nessun adattatore Wi-Fi
+Ingen Wi-Fi-adapter
+
+Nessun adattatore Bluetooth
+Ingen Bluetooth-adapter
+
+Aggiorno i programmi Windows
+Uppdaterar Windows-program
+
+Preparo i programmi Windows
+Förbereder Windows-program
+
+«{}» e altri {}
+”{}” och {} till
+
+Puoi riprovare ({})
+Du kan försöka igen ({})
+
+Annullo…
+Avbryter…
+
+Ultimi ritocchi…
+Sista finputsningen…
+
+{} rimasti
+{} kvar
+
+Verso {}
+Till {}
+
+Sveglia · {}
+Alarm · {}
+
+Posticipa (9 min)
+Snooza (9 min)
+
+Chiavetta · {}
+USB-minne · {}
+
+1 aggiornamento
+1 uppdatering
+
+{} aggiornamenti
+{} uppdateringar
+
+Liberi {}
+{} ledigt
+
+{} espulsa
+{} utmatad
+
+Ora puoi scollegarla.
+Du kan koppla ur den nu.
+
+Rete {}
+Nätverk {}
+
+{} liberi
+{} ledigt
+
+Altre {}
+{} till
+
+I prossimi eventi
+Kommande händelser
+
+dalla chiavetta USB
+från USB-minnet
+
+dalla chiavetta
+från USB-minnet
+
+dalla scheda
+från kortet
+
+nessuna partizione
+inga partitioner
+
+1 partizione
+1 partition
+
+{} partizioni
+{} partitioner
+
+Mancano circa {} minuti
+Ungefär {} minuter kvar
+
+scheda SD
+SD-kort
+
+Installa justOS sul computer
+Installera justOS på datorn
+
+{} · {} · {} liberi
+{} · {} · {} ledigt
+
+Installare accanto?
+Installera bredvid?
+
+Installo justOS
+Installerar justOS
+
+Installa justOS
+Installera justOS
+
+Rete cablata {}
+Trådbundet nätverk {}
+
+Rete cablata · {}
+Trådbundet nätverk · {}
+
+Connesso · indirizzo {} (DHCP)
+Ansluten · adress {} (DHCP)
+
+Lingua: Italiano
+Språk: italienska
+
+Password (facoltativa)
+Lösenord (valfritt)
+
+Sfondo · {}
+Skrivbordsbild · {}
+
+Controllo Internet…
+Kontrollerar internet…
+
+partizione EFI
+EFI-partition
+
+{}: percorso vuoto
+{}: tom sökväg
+
+swap Linux
+Linux-växlingsutrymme
+
+dati ({} «{}»)
+data ({} ”{}”)
+
+dati ({})
+data ({})
+
+contiene {}
+innehåller {}
+
+contiene {} e {}
+innehåller {} och {}
+
+troppo piccolo: servono almeno {}
+för liten: minst {} krävs
+
+caricatore BIOS
+BIOS-laddare
+
+Connessione…
+Ansluter…
+
+atteso {}
+förväntade {}
+
+inviarti notifiche
+skicka aviseringar till dig
+
+Disco {}:
+Disk {}:
+
+GitHub ha risposto {}
+GitHub svarade {}
+
+riga {}: {}
+rad {}: {}
+
+{} senza valore
+{} utan värde
+
+{} ripetuto
+{} upprepas
+
+order ripetuto
+order upprepas
+
+required ripetuto
+required upprepas
+
+funzione sconosciuta: {}
+okänd funktion: {}
+
+chiave sconosciuta: {}
+okänd nyckel: {}
+
+manca {}
+{} saknas
+
+password errata
+fel lösenord
+
+segnale perso
+signalen förlorad
+
+Lingua
+Språk
+
+Menu, finestre e app di justOS
+justOS menyer, fönster och appar
+
+Lingua cambiata
+Språket ändrat
+
+\nDischi:\n
+\nDiskar:\n
+
+\nDispositivi:\n
+\nEnheter:\n
+
+Chiedo a GitHub l'ultima versione.
+Frågar GitHub efter senaste versionen.
+
+Torna a Privacy
+Tillbaka till Integritet
+
+Programmi Linux e Windows dai progetti open source
+Linux- och Windows-program från öppna källkodsprojekt
+
+Just+Spazio
+Just+Blanksteg
+
+Ctrl+Maiusc+Esc
+Ctrl+Skift+Esc
+
+Just+Maiusc+S
+Just+Skift+S
+
+Maiusc+
+Skift+
+
+{} byte
+{} byte
+
+required vale yes o no
+required måste vara yes eller no
+
+Salvata in Immagini › Rullino
+Sparad i Bilder › Kamerarulle
+
+In corso · {} giri
+Går · {} varv
+
+ in carica
+ laddar
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Lägg bilder (PNG, JPEG, GIF, QOI) i Bilder, på Skrivbordet eller i Hämtningar.
+
+In rete: {}
+På nätverket: {}
+
+Salvata in Musica › Registrazioni
+Sparad i Musik › Inspelningar
+
+Installazione in corso…
+Installerar…
+
+Riavvia in Windows
+Starta om till Windows
+
+1 in pausa
+1 pausad
+
+In pausa · {}
+Pausad · {}
+
+in carica
+laddar
+
+Benvenuto in justOS
+Välkommen till justOS
+
+Nome in rete: {}
+Nätverksnamn: {}
+
+connessa
+ansluten
+
+assente
+ingen
+
+Layout tedesco
+Tysk layout
+
+Condividi
+Dela
+
+In attesa…
+Väntar…
+
+Da accettare
+Att acceptera
+
+Invio…
+Skickar…
+
+Inviato
+Skickat
+
+Ricevuto
+Mottaget
+
+Rifiutato
+Nekat
+
+Nessuna rete: collegati a una rete per condividere
+Inget nätverk: anslut till ett nätverk för att dela
+
+Visibile come
+Synlig som
+
+Nascosto: gli altri non vedono questo computer
+Dold: andra ser inte den här datorn
+
+Scegli un file, poi un dispositivo. O il contrario.
+Välj en fil och sedan en enhet. Eller tvärtom.
+
+Scegli file
+Välj fil
+
+{} file pronti da inviare
+{} filer klara att skicka
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Söker enheter i närheten… Öppna JustShare på telefonen eller en annan dator med justOS, på samma nätverk.
+
+Computer
+Dator
+
+Testo
+Text
+
+Codice {} {}
+Kod {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare för Android och webbläsaren: share.justapps.it
+
+vuole condividere un testo
+vill dela en text
+
+vuole condividere un file
+vill dela en fil
+
+vuole condividere {} file
+vill dela {} filer
+
+e altri {}
+och {} till
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Acceptera bara om den andra enheten visar samma kod. Filerna hamnar i Hämtningar.
+
+Rifiuta
+Neka
+
+Accetta
+Acceptera
+
+VICINI
+I NÄRHETEN
+
+TRASFERIMENTI
+ÖVERFÖRINGAR
+
+{} vuole inviarti {}
+{} vill skicka {} till dig
+
+{} da {} è in Scaricati
+{} från {} finns i Hämtningar
+
+{} file da {} sono in Scaricati
+{} filer från {} finns i Hämtningar
+
+Testo da {} copiato negli appunti
+Text från {} kopierad till urklipp
+
+annullato
+avbruten
+
+interrotto
+avbruten
+
+non raggiungibile
+går inte att nå
+
+Cambia
+Byt
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+För att få tillbaka Firefox: deb get firefox-esr i Terminalen
+
+Ricevuto {} in Scaricati
+Tog emot {} i Hämtningar
+
+Layout persiano
+Persisk layout
+
+Tastiera persiana
+Persiskt tangentbord
+
+Tastiera inglese
+Engelskt tangentbord
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Du skriver latinska bokstäver: Alt+Skift går tillbaka till persiska
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Du skriver persiska: Alt+Skift byter till latinska bokstäver
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+disken har partitioner av gammal typ (MBR), inte GPT
+
+altri dati
+andra data
+
+Accanto a quello che c'è: non si può
+Bredvid det som finns: går inte
+
+Resta com'è: {}
+Förblir som det är: {}
+
+justOS prende {} di spazio libero
+justOS tar {} av det lediga utrymmet
+
+Linux (cifrato con LUKS)
+Linux (krypterad med LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD eller Linux (ZFS)
+
+Converti
+Konvertera
+
+Azioni
+Åtgärder
+
+Dimezza
+Halvera
+
+Specchia
+Spegla
+
+Bianco e nero
+Svartvit
+
+Quadrata
+Kvadratisk
+
+Estrai
+Extrahera
+
+Comprimi
+Komprimera
+
+Copia percorso
+Kopiera sökväg
+
+compressa
+komprimerad
+
+ruotata
+roterad
+
+specchiata
+spegelvänd
+
+quadrata
+kvadratisk
+
+bianco e nero
+svartvit
+
+dimezzata
+halverad
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Tryck Skift för att konvertera, Ctrl för verktyg, Alt för åtgärder
+
+Niente per questi file
+Inget för de här filerna
+
+Percorso copiato
+Sökvägen kopierad
+
+Non c'è abbastanza memoria.
+Det finns inte tillräckligt med minne.
+
+il file non c'è più
+filen finns inte längre
+
+{} è nel cestino.
+{} finns i papperskorgen.
+
+{} elementi sono nel cestino.
+{} objekt finns i papperskorgen.
+
+{} ha una copia accanto.
+{} har en kopia bredvid sig.
+
+{} copie accanto agli originali.
+{} kopior bredvid originalen.
+
+Fatto: {}
+Klart: {}
+
+Fatti {} file.
+{} filer skapade.
+
+l'audio non si legge
+ljudet kan inte läsas
+
+è troppo lungo per la memoria libera
+det är för långt för det lediga minnet
+
+il volume è già al massimo
+volymen är redan på max
+
+non c'è testo da leggere
+det finns ingen text att läsa
+
+è già compatta così
+den är redan så liten den kan bli
+
+la foto è troppo grande
+fotot är för stort
+
+la foto non si legge, o è troppo grande
+fotot kan inte läsas, eller är för stort
+
+è troppo grande per la memoria libera
+det är för stort för det lediga minnet
+
+ci sono troppe cartelle una dentro l'altra
+det är för många mappar inuti varandra
+
+non è un archivio che si legge, o è troppo grande
+det är inte ett arkiv som går att läsa, eller så är det för stort
+
+Volume al massimo
+Max volym
+
+Crea una copia
+Gör en kopia
+
+ora
+nu
+
+Troppe schede aperte
+För många flikar öppna
+
+Un programma è in corso: chiudi ancora per fermarlo
+Ett program körs: stäng igen för att stoppa det
+
+Nuovo file
+Ny fil
+
+Serve un browser: Point è nel Negozio.
+En webbläsare behövs: Point finns i Butiken.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Klistra in en magnetlänk eller sök fria filmer, musik och böcker
+
+La ricerca non risponde.
+Sökningen svarar inte.
+
+La ricerca risponde con l'errore {}.
+Sökningen svarar med fel {}.
+
+La ricerca non risponde: {}
+Sökningen svarar inte: {}
+
+Cerco chi ce l'ha… · {} connessi
+Letar efter vem som har den… · {} anslutna
+
+Controllo i file · {}
+Kontrollerar filerna · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} timmar
+
+Finito · {}
+Klar · {}
+
+Nessun download
+Inga hämtningar
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Klistra in en magnetlänk eller öppna en .torrent-fil: filerna hamnar i Hämtningar.
+
+Libro
+Bok
+
+Programma
+Program
+
+Scarica
+Hämta
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Sökningen letar i Internet Archive, ett bibliotek med fria verk.
+
+Apri Scaricati
+Öppna Hämtningar
+
+Torna ai download
+Tillbaka till hämtningarna
+
+Dall'Internet Archive: materiale libero, per nome.
+Från Internet Archive: fria verk, efter namn.
+
+Scarica solo ciò che hai il diritto di avere.
+Hämta bara det du har rätt att ha.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point är justOS webbläsare: lätt och utan annonser. Firefox finns i Butiken.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Den fullständiga webbläsaren, för sidor som kräver JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR öppnar alla sidor: video, e-post, bank. Den är tyngre än Point, justOS webbläsare: använd den för sidor Point inte kan visa. Öppna även länkar med Firefox: Inställningar › Standardappar.
+
+Apre i programmi per Windows (.exe e .msi).
+Öppnar Windows-program (.exe och .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Med Wine öppnar ett dubbelklick på en .exe- eller .msi-fil programmet eller dess installation. Det här är Debians Wine, bara för 64-bitarsprogram: vissa stora program startar inte och 3D-spel går långsamt.
+
+Un disegno al volo, o due frecce su una schermata.
+En snabb skiss, eller två pilar på en skärmbild.
+
+Sfoglia, ordina e ritocca le foto.
+Bläddra, sortera och bättra på foton.
+
+Sviluppa le foto RAW, come Lightroom.
+Framkalla RAW-foton, som Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable katalogiserar och framkallar RAW-foton utan att röra originalen. Det kräver en dator med minst 4 GB minne.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW-framkallning, in i minsta detalj.
+
+Sceglie un colore e ne dà il codice.
+Välj en färg och få dess kod.
+
+Guarda, confronta e gestisce i caratteri.
+Titta på, jämför och hantera teckensnitt.
+
+Scrive documenti, leggerissimo.
+Skriv dokument, mycket lätt.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord skriver brev och dokument och öppnar .doc- och .odt-filer, på datorer där LibreOffice är för tungt.
+
+La contabilità di casa o di una piccola impresa.
+Bokföring för hemmet eller ett litet företag.
+
+Le spese di casa, con grafici chiari.
+Hushållets utgifter, med tydliga diagram.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank registrerar inkomster och utgifter och visar vart pengarna tar vägen. Det importerar bankens filer (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Anteckningar länkade till varandra, som en wiki.
+
+Unisce, divide e riordina i PDF.
+Slå ihop, dela och ordna om PDF-filer.
+
+L'albero genealogico di famiglia.
+Släktträdet.
+
+La posta elettronica, veloce e leggera.
+E-post, snabb och lätt.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail läser IMAP- och POP-brevlådor och startar på ett ögonblick, även på gamla datorer.
+
+Le notizie dei siti che segui (RSS).
+Nyheter från sidorna du följer (RSS).
+
+Sistema titoli e copertine della musica.
+Rätta titlar och omslag i musiken.
+
+Converte la musica in un altro formato.
+Konvertera musik till ett annat format.
+
+Confronta file e cartelle, fianco a fianco.
+Jämför filer och mappar, sida vid sida.
+
+Guarda e cambia i byte di un file.
+Titta på och ändra en fils byte.
+
+La storia di un progetto Git, a colori.
+Historiken för ett Git-projekt, i färg.
+
+Apre e modifica i database SQLite.
+Öppna och redigera SQLite-databaser.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, från lätt till mycket svårt.
+
+Il campo minato.
+Minfältet.
+
+Il solitario con le tessere del mahjong.
+Patiensen med mahjongbrickor.
+
+Gli scacchi, contro il computer o un amico.
+Schack, mot datorn eller en vän.
+
+I blocchi che cadono.
+De fallande klossarna.
+
+Il serpente che mangia e cresce.
+Ormen som äter och växer.
+
+Forza quattro.
+Fyra i rad.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Flytta klossarna och befria den rätta.
+
+Svuota la tavola a gruppi di colore.
+Töm brädet i grupper av färg.
+
+Le versioni del tuo codice.
+Versionerna av din kod.
+
+Il linguaggio Python 3.
+Språket Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript utanför webbläsaren, med npm.
+
+I compilatori C e C++.
+Kompilatorerna för C och C++.
+
+Il linguaggio Go.
+Språket Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Språket Rust, samma som justOS.
+
+Il linguaggio Ruby.
+Språket Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Språket PHP, med en liten server.
+
+Un database in un solo file.
+En databas i en enda fil.
+
+L'editor Vim, rifatto.
+Redigeraren Vim, omgjord.
+
+Processi e memoria, nel Terminale.
+Processer och minne, i Terminalen.
+
+Più terminali in uno.
+Flera terminaler i en.
+
+Due cartelle affiancate, nel Terminale.
+Två mappar sida vid sida, i Terminalen.
+
+Apre e crea archivi 7z, zip e molti altri.
+Öppna och skapa 7z, zip och många andra arkiv.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+I Terminalen: 7z x archive.7z öppnar det, 7z a new.7z folder skapar det.
+
+Copia solo ciò che è cambiato.
+Kopiera bara det som ändrats.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF från Terminalen: slå ihop, dela, ta bort lösenord.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Exempel: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Läs text i bilder (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Exempel: tesseract photo.png text -l ita skriver det som står på fotot till text.txt.
+
+I dati nascosti nelle foto.
+Dolda data i foton.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg visar kamera, datum och plats; exiftool -all= photo.jpg tar bort dem.
+
+Scarica video e audio da molti siti.
+Hämta video och ljud från många sidor.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Exempel: yt-dlp address. Hämta bara det du har rätt att ha.
+
+Cosa c'è sulla tua rete.
+Vad som finns på ditt nätverk.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap listar datorer och öppna portar. Använd det bara på egna nätverk eller med tillstånd.
+
+Entra in un altro computer (SSH).
+Gå in på en annan dator (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer öppnar en terminal på en annan dator; scp kopierar filer dit.
+
+Il tuo computer in una schermata.
+Din dator på en skärm.
+
+La pioggia di Matrix nel Terminale.
+Matrix-regnet i Terminalen.
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS webbläsare: lätt och utan annonser.
+
+Crea
+Skapa
+
+Metti
+Lägg till
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Dra en widget för att flytta den på skrivbordet. Här gör du egna: en text, en nedräkning, en fil, tiden.
+
+Calendario, sistema, note e i tuoi
+Kalender, system, anteckningar och dina
+
+Nuovo widget
+Ny widget
+
+Cosa mostra
+Vad den visar
+
+Il testo in grande
+Den stora texten
+
+Il giorno: 30/6/2027
+Dagen: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Filen: /home/Documenti/lista.txt
+
+Simbolo
+Symbol
+
+Un clic apre
+Ett klick öppnar
+
+Un'app, un indirizzo o un file. Vuoto: niente
+En app, en adress eller en fil. Tomt: inget
+
+Il widget non si può scrivere sul disco
+Widgeten kan inte skrivas till disken
+
+Vacanze
+Helgdagar
+
+calendario
+kalender
+
+Data
+Datum
+
+Conto alla rovescia
+Nedräkning
+
+File di testo
+Textfil
+
+Scrivi il testo da mostrare
+Skriv texten som ska visas
+
+Scrivi una data, per esempio 30/6/2027
+Skriv ett datum, till exempel 30/6/2027
+
+Questo file non c'è
+Den här filen finns inte
+
+giorno che manca
+dag kvar
+
+giorni che mancano
+dagar kvar
+
+giorno passato
+dag sedan
+
+giorni passati
+dagar sedan
+
+di memoria in uso
+av minnet används
+
+liberi
+ledigt
+
+Creato da te
+Skapad av dig
+
+Non c'è un'app che si chiama {}
+Det finns ingen app som heter {}
+
+dice a un SSD quali blocchi sono liberi
+talar om för en SSD vilka block som är lediga
+
+Fa parte di justOS: non si può eliminare.
+Den ingår i justOS: kan inte tas bort.
+
+«{}» è aperta: chiudila e riprova.
+”{}” är öppen: stäng den och försök igen.
+
+Non disinstallata: {}
+Inte avinstallerad: {}
+
+Disinstallata, con {} di dati.
+Avinstallerad, med {} data.
+
+Disinstallata.
+Avinstallerad.
+
+Si apre il suo programma di disinstallazione.
+Dess eget avinstallationsprogram öppnas.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Genvägen borttagen: filerna finns kvar på Wines C:-enhet.
+
+Elimina app
+Ta bort app
+
+Spostare «{}» nel Cestino?
+Flytta ”{}” till papperskorgen?
+
+Spostare {} app nel Cestino?
+Flytta {} appar till papperskorgen?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Den avinstalleras när du tömmer papperskorgen. Tills dess kan du återställa den.
+
+Elimina anche i suoi dati
+Ta även bort dess data
+
+Impostazioni, salvataggi e cache
+Inställningar, sparfiler och cache
+
+Nessun dato trovato
+Inga data hittades
+
+Impostazioni, salvataggi e cache: {}
+Inställningar, sparfiler och cache: {}
+
+Questa app non è più installata.
+Den här appen är inte längre installerad.
+
+Conferma nella finestra che si è aperta.
+Bekräfta i fönstret som öppnades.
+
+Rimetti a posto
+Lägg tillbaka
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Hämtar med BitTorrent: magnetlänkar och .torrent-filer.
+
+Per aprirlo, installa Torrent dal Negozio.
+Installera Torrent från Butiken för att öppna detta.
+
+I siti vedono questo PC come
+Webbplatser ser den här datorn som
+
+Dal prossimo avvio del browser
+Från nästa start av webbläsaren
+
+Cerca o indirizzo
+Sök eller adress
+
+Ricarica
+Läs in igen
+
+Segnalibro
+Bokmärk
+
+Segnalibri
+Bokmärken
+
+Apri con un altro browser
+Öppna i en annan webbläsare
+
+Schede
+Flikar
+
+Chiudi scheda
+Stäng flik
+
+Elementi bloccati: {}
+Blockerade element: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Webben, lätt: annonser blockeras innan de laddas.
+
+Nessun segnalibro
+Inga bokmärken än
+
+Apri una pagina e premi la stella.
+Öppna en sida och tryck på stjärnan.
+
+Nessuna pagina visitata
+Inga sidor besökta än
+
+Cancella cronologia
+Rensa historiken
+
+Mostra altro
+Visa mer
+
+Mostra tutto
+Visa alla
+
+Esegue gli script delle pagine
+Kör sidornas skript
+
+JavaScript non è disponibile su questo sistema.
+JavaScript är inte tillgängligt på det här systemet.
+
+Estensioni
+Tillägg
+
+Blocco pubblicità
+Annonsblockerare
+
+Pubblicità, tracciamento e avvisi sui cookie
+Annonser, spårare och kakbanners
+
+Aggiungi le tue in {}
+Lägg till egna i {}
+
+Caricamento…
+Läser in…
+
+Impossibile aprire la pagina
+Kunde inte öppna sidan
+
+È un file, non una pagina.
+Det här är en fil, inte en sida.
+
+Salva in Scaricati
+Spara i Hämtningar
+
+Salvato in Scaricati: {}
+Sparad i Hämtningar: {}
+
+Cerca nella pagina
+Sök på sidan
+
+Solo il testo
+Endast text
+
+Tutta la pagina
+Visa hela sidan
+
+Risultati: {}
+Resultat: {}
+
+Niente da leggere
+Inget att läsa
+
+Questa pagina non ha testo da leggere.
+Den här sidan har ingen läsbar text.
+
+Il server ha risposto con l'errore {}.
+Servern svarade med fel {}.
+
+Point non apre i link {}:
+Point öppnar inte {}:-länkar
+
+Schede in alto
+Flikar överst
+
+Schede di lato
+Flikar på sidan
+
+In una riga sopra la pagina, non nella barra laterale
+I en rad ovanför sidan, inte i sidofältet
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Datorn ser den, men den svarar inte vid läsning. Prova en annan port.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Datorn ser den, men den har inget format som justOS känner till.
+
+Barra laterale
+Sidofält
+
+Hello
+Hej
+
+giorno {} di 365
+dag {} av 365
+
+Mancano
+Återstår
+
+{} giorni
+{} dagar
+
+Messaggio
+Meddelande
+
+Riapri la scheda chiusa
+Öppna stängd flik igen
+
+Salva la pagina
+Spara sidan
+
+Trova nella pagina
+Sök på sidan
+
+Vista lettura
+Läsvy
+
+Rimpicciolisci
+Zooma ut
+
+Pagina iniziale
+Startsida
+
+Impostazioni di Point
+Inställningar för Point
+
+Ci sono già 8 schede: chiudine una.
+Det finns redan 8 flikar: stäng en.
+
+Aggiunta ai segnalibri
+Tillagd bland bokmärken
+
+Tolta dai segnalibri
+Borttagen från bokmärken
+
+Niente apre questo collegamento.
+Inget öppnar den här länken.
+
+Sto scaricando…
+Hämtar…
+
+Non scaricato: errore {}
+Inte hämtad: fel {}
+
+Non scaricato: {}
+Inte hämtad: {}
+
+In Scaricati:
+I Hämtningar:
+
+Dati dei siti cancellati
+Webbplatsdata rensade
+
+Copia l'indirizzo del collegamento
+Kopiera länkadress
+
+Scarica il collegamento
+Hämta länken
+
+Apri l'immagine
+Öppna bilden
+
+Salva l'immagine
+Spara bilden
+
+Cerca il testo sul web
+Sök efter texten på webben
+
+Cerca o scrivi un indirizzo
+Sök eller ange en adress
+
+Point non ha il permesso di usare la rete.
+Point har inte tillåtelse att använda nätverket.
+
+Il server non ha risposto in tempo.
+Servern svarade inte i tid.
+
+Il server non si raggiunge.
+Servern går inte att nå.
+
+Il sito rimanda sempre a un altro indirizzo.
+Webbplatsen omdirigerar hela tiden till en annan adress.
+
+Riapri le schede dell'ultima volta
+Öppna flikarna från förra gången
+
+Scrivi un indirizzo o qualcosa da cercare.
+Skriv en adress eller något att söka efter.
+
+Nessuna pagina visitata.
+Inga sidor besökta.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Inga bokmärken: stjärnan bredvid adressen lägger till ett.
+
+Pagine
+Sidor
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Utan det blir sidorna lättare, men många fungerar inte
+
+Blocco della pubblicità
+Annonsblockering
+
+Dati
+Data
+
+Cancella cookie, dati dei siti e cache
+Rensa kakor, webbplatsdata och cache
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Hur Point identifierar sig för webbplatser (justOS, Windows, Mac, Linux eller Android) väljs i systemets Inställningar.
+
+Pagina non aperta
+Sidan öppnades inte
+
+La pagina non si apre
+Sidan går inte att öppna
+
+Lista di filtri
+Filterlista
+
+Ad blocker
+Annonsblockerare
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Stoppar annonser, spårning och kakbanners
+
+Point non apre questo tipo di indirizzo.
+Point öppnar inte den här typen av adress.
+
+Questo sito non si lascia mostrare dentro un altro.
+Den här webbplatsen får inte visas inuti en annan.
+
+Il server ha risposto con l'errore
+Servern svarade med fel
+
+Non c'è abbastanza memoria per questa pagina.
+Det finns inte tillräckligt med minne för den här sidan.
+
+La pagina continua a mandare altrove: fermata.
+Sidan omdirigerar hela tiden: stoppad.
+
+Il file non si legge.
+Filen kan inte läsas.
+
+Il file è troppo grande per questa pagina.
+Filen är för stor för den här sidan.
+
+In questa pagina non c'è un testo da leggere.
+Det finns ingen text att läsa på den här sidan.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS webbläsare: lätt, snabb och utan annonser.
+
+Link è spento
+Link är av
+
+Nessun telefono
+Ingen telefon
+
+Solo file, non cartelle
+Endast filer, inte mappar
+
+Niente da comprimere
+Inget att komprimera
+
+Niente da comprimere.
+Inget att komprimera.
+
+Estrai testo
+Extrahera text
+
+Nessun testo
+Ingen text
+
+Nessun file da inviare.
+Inga filer att skicka.
+
+Non inviato: {}.
+Inte skickat: {}.
+
+Il file va al telefono.
+Filen är på väg till telefonen.
+
+{} file vanno al telefono.
+{} filer är på väg till telefonen.
+
+Troppi file per un archivio.
+För många filer för ett arkiv.
+
+Non si legge {}.
+Kan inte läsa {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+För stort för ett arkiv (över 512 MB).
+
+Non si scrive l'archivio qui.
+Kan inte skriva arkivet här.
+
+Nessun testo in questi file.
+Ingen text i de här filerna.
+
+Troppo grande (oltre 512 MB).
+För stort (över 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Ingen läsbar text (kanske en skanning).
+
+Testo copiato, ma non si salva qui.
+Texten kopierad, men den kan inte sparas här.
+
+{} parole copiate negli appunti e in {}.
+{} ord kopierade till urklipp och till {}.
+
+{} parole copiate negli appunti.
+{} ord kopierade till urklipp.
+
+il sistema non si mette in pausa
+systemet kan inte pausas
+
+il programma non c'è più
+programmet finns inte längre
+
+Scrivi un nome
+Ange ett namn
+
+Al massimo 63 caratteri
+Högst 63 tecken
+
+Non può iniziare o finire con un trattino
+Får inte börja eller sluta med bindestreck
+
+Solo lettere senza accenti, cifre e trattini
+Endast bokstäver utan accenter, siffror och bindestreck
+
+dispositivo non trovato
+enheten hittades inte
+
+non si può scrivere in Scaricati
+kan inte skriva till Hämtningar
+
+disco pieno
+disken är full
+
+lettura non riuscita
+läsningen misslyckades
+
+Sospensione non riuscita
+Kunde inte försätta i vila
+
+L'app si è chiusa per un errore.
+Appen avslutades på grund av ett fel.
+
+Non è un file torrent valido.
+Inte en giltig torrentfil.
+
+Il link magnet non è valido.
+Magnetlänken är ogiltig.
+
+Non si scarica: {}
+Kan inte hämta: {}
+
+Il server risponde con l'errore {}.
+Servern svarar med fel {}.
+
+Un file scaricato è più corto di prima.
+En hämtad fil är kortare än förut.
+
+Non si scrive sul disco: {}
+Kan inte skriva till disken: {}
+
+Questo torrent non si può leggere.
+Den här torrenten kan inte läsas.
+
+Servono {} liberi sul disco, ce ne sono {}.
+{} ledigt behövs på disken, det finns {}.
+
+Il download è finito: è in Scaricati.
+Hämtningen är klar: den finns i Hämtningar.
+
+{} · {} · {} connessi
+{} · {} · {} anslutna
+
+{} · {} · {} connessi{}
+{} · {} · {} anslutna{}
+
+Finito · {} · condivido a {}
+Klar · {} · delar med {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS torrentklient. Den söker bland fria verk i Internet Archive, öppnar magnetlänkar och .torrent-filer, även från webbläsaren, och återupptar hämtningar efter omstart. Filerna hamnar i Hämtningar. Den ingår redan i systemet: att installera den slår bara på den, utan att hämta något. Den krypterar inte trafiken och tar inte emot inkommande anslutningar än.
+
+Aggiornamento disponibile
+Uppdatering tillgänglig
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} har släppts: du hittar det bland utgåvorna på GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} har släppts: den här datorn startade inte från en disk med systemplatser, så installera det för hand.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} är klart att installera: du hittar det i Om den här datorn.
+
+nessun aggiornamento di sistema
+ingen systemuppdatering
+
+sto già aggiornando
+uppdaterar redan
+
+justOS {} è pronto
+justOS {} är klart
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Det startar vid nästa omstart: starta om när du vill.
+
+Aggiornamento di sistema non riuscito
+Systemuppdateringen misslyckades
+
+Campo minato
+Röj minor
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+En siffra visar hur många minor som ligger intill rutan. Klicka för att öppna, högerklicka (eller F) för att sätta en flagga. Tre nivåer: Lätt, Medel och Svår. Första draget är aldrig en mina.
+
+Partita
+Spel
+
+Livello
+Nivå
+
+Nuova partita
+Nytt spel
+
+Metti o togli la bandierina
+Sätt eller ta bort flagga
+
+Facile
+Lätt
+
+Difficile
+Svår
+
+Hai vinto!
+Du vann!
+
+Boom!
+Pang!
+
+In {} secondi
+På {} sekunder
+
+Mancavano {} celle
+{} rutor återstod
+
+Clic per un'altra partita
+Klicka för att spela igen
+
+Disegno
+Teckning
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Penna, pensel och suddgummi i tre storlekar, linjer, rektanglar och cirklar, en färgpyts för att fylla ytor och en palett med fjorton färger. Ångra dina senaste steg och spara teckningar i mappen Bilder, där appen Bilder öppnar dem.
+
+Cerchio
+Cirkel
+
+Riempi
+Fyll
+
+ in Immagini
+ i Bilder
+
+Salvato come «{}»
+Sparad som ”{}”
+
+Salvato{} come «{}»
+Sparad{} som ”{}”
+
+Aperto «{}»
+Öppnade ”{}”
+
+Non è un'immagine QOI
+Inte en QOI-bild
+
+Disegno apre le immagini QOI
+Teckning öppnar QOI-bilder
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Skjut alla brickor med piltangenterna: när två brickor med samma siffra möts blir de en med dubbla värdet. Varje drag ger en ny bricka. Kan du nå 2048? Ditt bästa resultat sparas.
+
+PUNTI
+POÄNG
+
+RECORD
+REKORD
+
+Unisci le tessere fino a 2048
+Slå ihop brickor upp till 2048
+
+Continua per un punteggio più alto
+Fortsätt för en högre poäng
+
+Premi un tasto freccia
+Tryck på en piltangent
+
+Fine partita
+Spelet är slut
+
+{} punti
+{} poäng
+
+Invio per ricominciare
+Enter för att börja om
+
+Serpente
+Ormen
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Det klassiska ormspelet: styr med piltangenterna, blanksteg pausar. Ju fler äpplen du äter, desto längre och snabbare blir ormen.
+
+Pronto?
+Redo?
+
+Premi una freccia per partire
+Tryck på en piltangent för att starta
+
+Spazio per riprendere
+Blanksteg för att fortsätta
+
+{} mele
+{} äpplen
+
+Invio o clic per ricominciare
+Enter eller klick för att börja om
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Varje spel är nytt och har bara en lösning. Tre svårighetsgrader, en penna för anteckningar, fel markerade i rött och en klocka som går.
+
+TEMPO
+TID
+
+Errori: {}
+Fel: {}
+
+Matita: sì
+Penna: på
+
+Matita: no
+Penna: av
+
+Risolto!
+Löst!
+
+In {}:{} con {} errori
+På {}:{} med {} fel
+
+Clic per una nuova partita
+Klicka för ett nytt spel
+
+Tris
+Tre i rad
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Få tre X i rad innan justOS får tre O i rad. På Lätt gör datorn ett misstag då och då; på Svår förlorar den aldrig.
+
+Pareggio
+Oavgjort
+
+Vince justOS
+justOS vinner
+
+Tocca a te (X)
+Din tur (X)
+
+justOS ci pensa…
+justOS tänker…
+
+vuota
+tom
+
+gestito
+hanterad
+
+alle
+kl.
+
+ieri
+igår
+
+oggi
+idag
+
+collegato
+ansluten
+
+associato
+parkopplad
+
+tastiera
+tangentbord
+
+mouse
+mus
+
+dispositivo
+enhet
+
+cuffie
+hörlurar
+
+Mouse
+Mus
+
+Tastiera e mouse
+Tangentbord och mus
+
+Cuffie o cassa
+Hörlurar eller högtalare
+
+aperta
+öppen
+
+disponibile
+tillgänglig
+
+installato
+installerad
+
+scaricato
+hämtad
+
+scarico
+hämtar
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Äpplen {}   ·   Rekord {}
+
+TEMPO DEL GIRO
+VARVTID
+
+TOTALE
+TOTALT
+
+Ho guardato in {} cartelle.
+Sökte i {} mappar.
+
+PIN
+PIN-kod
+
+{} in pausa
+{} pausade
+
+memoria
+minne
+
+batteria
+batteri
+
+Abbinato a «{}»
+Parkopplad med ”{}”
+
+romperebbe
+skulle gå sönder
+
+disco
+disk
+
+altro
+övrigt
+
+formattazione
+formatering
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Det rena systemet: Point, Filer och Diskhantering. Kommer snart: karta över diskutrymmet, tidigare versioner av filer och fullständig avinstallation.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords för att spela (ackord, stämapparat, metronom och scenläge), Audacity för att spela in och redigera ljud, MuseScore för att skriva noter.
+
+School Kit
+Skolpaketet
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, Dokumentvisaren, Xournal++ för handskrivna anteckningar och Tesseract för text i bilder. Kommer snart: Fokusläge med Pomodoro-timer, skrivbord sparade som sessioner och anteckningar på skärmbilder.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Framåt
+
+India
+Indien
+
+Mine {}
+Minor {}
+
+Salvato in Immagini come «{}»
+Sparad i Bilder som ”{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Du {}  ·  Oavgjorda {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Den har en egen motor, skriven i Rust tillsammans med systemet: moderna stilar, bilder, formulär och sidornas skript, även för webbappar. Med flikar, bokmärken, historik, sökning på sidan, läsvy, zoom och hämtningar; annonser och kakmeddelanden blockeras innan de laddas. Videor spelas inte på sidan: ett klick hämtar dem.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+aldrig
+
+consentita
+tillåten
+
+consentite
+tillåtna
+
+negata
+nekad
+
+negate
+nekade
+
+telefono
+telefon
+
+altri
+fler
+
+{} · {} core
+{} · {} kärnor
+
+{} × {} · {} monitor
+{} × {} · {} skärmar
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Lägger till…
+
+In Immagini: {}
+I Bilder: {}
+
+In Immagini › Ritagli
+I Bilder › Urklipp
+
+l'id va scritto in minuscolo, senza spazi
+id måste skrivas med små bokstäver, utan mellanslag
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Öppna JustOS Connect på telefonen, på samma Wi-Fi-nätverk, och tryck på den här datorn.
+
+Accendi Connect per collegare un telefono.
+Slå på Connect för att koppla en telefon.
+
+L'app per Android: justos.dev/connect
+Appen för Android: justos.dev/connect
+
+Bem-vindo.txt
+Välkommen.txt
+
+Nessuna rete trovata.
+Inget nätverk hittades.
+
+chiavetta USB
+USB-minne
+
+scheda di memoria
+minneskort
+
+un disco esterno
+en extern disk
+
+{}/Disegno {}.qoi
+{}/Teckning {}.qoi
+
+Disegno.qoi
+Teckning.qoi
+
+{} app consentita
+{} app tillåten
+
+{} app consentite
+{} appar tillåtna
+
+{} negata
+{} nekad
+
+{} negate
+{} nekade
+
+{} app consentita, {} negata
+{} app tillåten, {} nekad
+
+{} app consentita, {} negate
+{} app tillåten, {} nekade
+
+{} app consentite, {} negata
+{} appar tillåtna, {} nekad
+
+{} app consentite, {} negate
+{} appar tillåtna, {} nekade
+
+Visualizzatore di documenti
+Dokumentvisaren
+
+Solitario
+Patiens
+
+App Android
+Android-appar
+
+@Shift+
+Skift+
+
+@Space
+Blanksteg
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Upp
+
+@Down
+Ned
+
+@Left
+Vänster
+
+@Right
+Höger
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Skickar
+
+@Receiving
+Tar emot
+
+@Sent
+Skickat
+
+@Latest
+Senaste
+
+@to
+till
+
+@app allowed
+app tillåten
+
+@apps allowed
+appar tillåtna
+
+@denied
+nekade
+
+@First
+Första
+
+@Last
+Sista
+
+@of
+av
+
+@at
+kl.
+
+@lunedì
+måndag
+
+@martedì
+tisdag
+
+@mercoledì
+onsdag
+
+@giovedì
+torsdag
+
+@venerdì
+fredag
+
+@sabato
+lördag
+
+@domenica
+söndag
+
+@letter0
+Må
+
+@letter1
+Ti
+
+@letter2
+On
+
+@letter3
+To
+
+@letter4
+Fr
+
+@letter5
+Lö
+
+@letter6
+Sö
+
+@gennaio
+januari
+
+@febbraio
+februari
+
+@marzo
+mars
+
+@aprile
+april
+
+@maggio
+maj
+
+@giugno
+juni
+
+@luglio
+juli
+
+@agosto
+augusti
+
+@settembre
+september
+
+@ottobre
+oktober
+
+@novembre
+november
+
+@dicembre
+december
+
+@app File
+Filer
+
+@reminders
+Prova justOS-apparna\nVälj en skrivbordsbild i Inställningar\n[x] Starta justOS\n
+
+@notes welcome
+Välkommen till Anteckningar\n\nSkriv dina idéer här: första raden blir rubriken och allt sparas av sig självt.\n\nNågra kortkommandon:\n• Ctrl+N ny anteckning\n• Ctrl+F sök i alla anteckningar\n• Ctrl+L punktlista\n• Ctrl+P fäst anteckningen överst\n

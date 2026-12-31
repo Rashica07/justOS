@@ -1,0 +1,7873 @@
+# et: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Selle arvuti konto
+
+Utente
+Kasutaja
+
+Togli dalla scrivania
+Eemalda töölaualt
+
+Aggiungi alla scrivania
+Lisa töölauale
+
+Impostazioni di sistema…
+Süsteemi seaded…
+
+Schermata
+Kuvatõmmis
+
+Blocca schermo
+Lukusta ekraan
+
+Sospendi
+Unerežiim
+
+Rilascia qui
+Aseta siia
+
+Con JustOS Link
+JustOS Linkiga
+
+Zip accanto al file
+Zip faili kõrvale
+
+Negli appunti
+Lõikelauale
+
+Cerca negli appunti
+Otsi lõikelaualt
+
+Quello che copi resta qui, anche dal telefono con Link.
+Kopeeritu jääb siia, ka telefonist Linki kaudu.
+
+Prova con altre parole.
+Proovi teisi sõnu.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter kleebib · Del eemaldab · sünkroonitud Linkiga
+
+Sulla scrivania
+Töölaual
+
+Suggerite
+Soovitatud
+
+Nessun risultato per “{}”
+Päringule „{}“ vasteid pole
+
+Notifiche
+Teatised
+
+Notifica silenziata
+Teatis vaigistatud
+
+premi un tasto per sbloccare
+avamiseks vajuta klahvi
+
+premi un tasto per entrare
+sisselogimiseks vajuta klahvi
+
+Bentornato
+Tere tulemast tagasi
+
+Password errata
+Vale parool
+
+Scrivi la password
+Sisesta parool
+
+Non connesso
+Pole ühendatud
+
+Nessun adattatore
+Adapter puudub
+
+Disattivato
+Väljas
+
+Attivo
+Sees
+
+Non disturbare
+Mitte segada
+
+Nessuna musica
+Muusika puudub
+
+Apri Musica
+Ava Muusika
+
+Riavvia
+Taaskäivita
+
+Spegni
+Lülita välja
+
+In carica
+Laadimine
+
+Carica bassa
+Aku tühjeneb
+
+Batteria
+Aku
+
+Alimentazione
+Toide
+
+Corrente
+Vooluvõrgus
+
+Nessuna batteria
+Aku puudub
+
+Programmi aperti · metti in pausa quelli che non usi
+Avatud programmid · peata need, mida ei kasuta
+
+Nessun programma in esecuzione
+Ükski programm ei tööta
+
+Le app di sistema non si mettono in pausa.
+Süsteemirakendusi ei saa peatada.
+
+Gestione attività…
+Tegumihaldur…
+
+Nessuna notifica
+Teatisi pole
+
+Le notifiche che arrivano restano qui.
+Saabunud teatised jäävad siia.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (rohkemaks keri)
+
+Reti disponibili
+Saadaolevad võrgud
+
+Nessuna rete trovata
+Võrke ei leitud
+
+Il Bluetooth è disattivato
+Bluetooth on väljas
+
+Nessun dispositivo
+Seadmeid pole
+
+Impostazioni Wi-Fi…
+Wi-Fi seaded…
+
+Impostazioni Bluetooth…
+Bluetoothi seaded…
+
+Spegnere il computer?
+Kas lülitada arvuti välja?
+
+Le app aperte verranno chiuse.
+Avatud rakendused suletakse.
+
+Windows non è pronto
+Windows pole valmis
+
+{} si apre da solo
+{} avaneb ise
+
+Calcolo il tempo che manca…
+Järelejäänud aja arvutamine…
+
+Riprova
+Proovi uuesti
+
+Da {}
+Saatja: {}
+
+Installata
+Installitud
+
+Download in corso
+Allalaadimine
+
+Solo questa volta
+Ainult see kord
+
+Ancora
+Uuesti
+
+Trascina per scegliere un'area · Esc per uscire
+Ala valimiseks lohista · Esc väljub
+
+Fai clic su una finestra · Esc per uscire
+Klõpsa aknal · Esc väljub
+
+Fai clic per catturare lo schermo · Esc per uscire
+Ekraani jäädvustamiseks klõpsa · Esc väljub
+
+Ritaglio salvato
+Väljalõige salvestatud
+
+Ritaglio non salvato
+Väljalõiget ei salvestatud
+
+Batteria al {}%
+Aku tase {}%
+
+Collega l'alimentatore
+Ühenda laadija
+
+Pronti da installare
+Installimiseks valmis
+
+Disco quasi pieno
+Ketas on peaaegu täis
+
+Connesso
+Ühendatud
+
+Aggiungi widget
+Lisa vidinaid
+
+Fine
+Valmis
+
+Widget
+Vidinad
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Töölaual pole enam ruumi: eemalda vidin või tee see väiksemaks.
+
+Non si può espellere: qualcosa la sta usando.
+Ei saa väljutada: miski kasutab seda.
+
+Buongiorno
+Tere hommikust
+
+Buon pomeriggio
+Tere päevast
+
+Buonasera
+Tere õhtust
+
+Buonanotte
+Head ööd
+
+Prossimi eventi
+Tulevased sündmused
+
+Nessun evento questa settimana
+Sel nädalal sündmusi pole
+
+Memoria {} su {}
+Mälu {} / {}
+
+Acceso da {} h {} min
+Töötanud {} h {} min
+
+Con la batteria
+Akutoitel
+
+Collegata all'alimentatore
+Vooluvõrgus
+
+Quasi scarica
+Peaaegu tühi
+
+Carica sufficiente
+Laetus piisav
+
+Alimentazione di rete
+Võrgutoide
+
+Spazio
+Salvestusruum
+
+Niente in riproduzione
+Midagi ei mängi
+
+Aggiungi un widget
+Lisa vidin
+
+Clic per aggiungerlo
+Lisamiseks klõpsa
+
+Sulla scrivania ci sono già tutti.
+Need kõik on juba töölaual.
+
+Applicazioni
+Rakendused
+
+Non installato: {}
+Pole installitud: {}
+
+Nessuna app può aprire questo tipo di file.
+Ükski rakendus ei ava seda tüüpi faili.
+
+Non si è potuto avviare: {}
+Ei saanud käivitada: {}
+
+«{}» si è chiuso per un errore.
+„{}“ sulgus vea tõttu.
+
+Non si è avviato.
+See ei käivitunud.
+
+non trovo la voce di avvio di Windows
+Windowsi alglaadimiskirjet ei leitud
+
+Non riesco a riavviare in Windows
+Windowsi ei saa taaskäivitada
+
+Schermata salvata
+Kuvatõmmis salvestatud
+
+Schermata non salvata
+Kuvatõmmist ei salvestatud
+
+Svuota cestino
+Tühjenda prügikast
+
+Mostra
+Näita
+
+Nuova finestra
+Uus aken
+
+Rimuovi dal dock
+Eemalda dokist
+
+Mantieni nel dock
+Hoia dokis
+
+Impostazioni del dock…
+Doki seaded…
+
+Il Cestino è già vuoto.
+Prügikast on juba tühi.
+
+Cestino svuotato
+Prügikast tühjendatud
+
+Cestino non svuotato
+Prügikasti ei tühjendatud
+
+Esci da schermo intero
+Välju täisekraanilt
+
+Schermo intero
+Täisekraan
+
+Riduci nel dock\tJust+M
+Minimeeri dokki\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Kiirklahvid\tJust+K
+
+Chiudi la finestra\tJust+W
+Sulge aken\tJust+W
+
+Chiudi l'app\tJust+Q
+Lõpeta rakendus\tJust+Q
+
+Non apre {}.
+{} ei avane.
+
+Nessuna finestra su questo desktop
+Sellel töölaual pole aknaid
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Valimiseks klõpsa aknal · teisele töölauale viimiseks lohista · Esc väljub
+
+Nascondi i widget
+Peida vidinad
+
+Mostra i widget
+Näita vidinaid
+
+Cambia sfondo
+Muuda taustapilti
+
+Impostazioni Schermo…
+Kuvaseaded…
+
+Info su justOS
+Teave justOS-i kohta
+
+Apri «Da Windows a justOS» con Just+Spazio
+Ava „Windowsist justOS-i“ klahvidega Just+Tühik
+
+Finestra
+Aken
+
+Chiudi l'app
+Lõpeta rakendus
+
+Riduci nel dock
+Minimeeri dokki
+
+Affianca
+Paanimine
+
+Just+Su, Giù
+Just+Üles, Alla
+
+Il primo menu
+Esimene menüü
+
+Cerca e apri
+Otsi ja ava
+
+Desktop e finestre
+Töölauad ja aknad
+
+Finestra successiva
+Järgmine aken
+
+Queste scorciatoie
+Need kiirklahvid
+
+Blocca
+Lukusta
+
+Mostra la scrivania
+Näita töölauda
+
+Emoji e simboli
+Emotikonid ja sümbolid
+
+Cronologia degli appunti
+Lõikelaua ajalugu
+
+Istantanea dello schermo
+Kuvatõmmis
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Nägemiseks hoia Just-klahvi all
+
+Saluto
+Tervitus
+
+Eventi
+Sündmused
+
+Il saluto e la data
+Tervitus ja kuupäev
+
+Oggi, o tutto il mese
+Tänane päev või terve kuu
+
+Memoria, rete e da quanto è acceso
+Mälu, võrk ja tööaeg
+
+Il brano che suona, con i comandi
+Mängiv lugu koos juhtnuppudega
+
+L'ultima nota
+Viimane märge
+
+Le cose da fare
+Sinu ülesanded
+
+La carica della batteria
+Aku laetuse tase
+
+Lo spazio libero dei dischi
+Ketaste vaba ruum
+
+Le app di una cartella del launchpad
+Käivituspaneeli kausta rakendused
+
+Piccolo
+Väike
+
+Medio
+Keskmine
+
+Grande
+Suur
+
+justOS si è dovuto fermare
+justOS pidi peatuma
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Tekkis probleem, mida süsteem ise lahendada ei suuda.
+
+Spegni e riaccendi il computer.
+Lülita arvuti välja ja uuesti sisse.
+
+Tramonto
+Päikeseloojang
+
+Notte
+Öö
+
+giù
+alla
+
+paggiù
+pgdn
+
+Su
+Üles
+
+Giù
+Alla
+
+Sinistra
+Vasakule
+
+Destra
+Paremale
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} pole kaust
+
+{}: non si può spostare un volume
+{}: köidet ei saa teisaldada
+
+{} non c'è più
+{} on kadunud
+
+{} non può andare dentro sé stessa
+{} ei saa minna iseenda sisse
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Märkmed
+
+Promemoria
+Meeldetuletused
+
+Foto
+Fotod
+
+Negozio
+Pood
+
+Impostazioni
+Seaded
+
+Gestione attività
+Tegumihaldur
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Ekraaniklaviatuur
+
+Lente d'ingrandimento
+Suurendusklaas
+
+Strumento di cattura
+Lõiketööriist
+
+Registratore di suoni
+Helisalvesti
+
+Da Windows a justOS
+Windowsist justOS-i
+
+Produttività
+Tootlikkus
+
+Multimedia
+Multimeedia
+
+Giochi
+Mängud
+
+Sviluppatori
+Arendajad
+
+Ufficio
+Kontor
+
+Creatività
+Loovus
+
+Internet
+Internet
+
+Strumenti
+Tööriistad
+
+Altre
+Muu
+
+Le app per macOS non funzionano su justOS.
+macOS-i rakendused justOS-is ei tööta.
+
+Si sta avviando: la finestra arriva tra poco.
+Käivitamine: aken ilmub peagi.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox on juba avatud: ava aadress sealt või sulge see ja proovi uuesti.
+
+Serve Firefox per aprire le pagine web.
+Veebilehtede avamiseks on vaja Firefoxi.
+
+Si avvia con Wine…
+Käivitamine Wine'iga…
+
+Wine non è riuscito ad avviarlo.
+Wine ei suutnud seda käivitada.
+
+Un'altra installazione è ancora in corso.
+Teine installimine on veel pooleli.
+
+L'installazione non è riuscita (codice {}).
+Installimine nurjus (kood {}).
+
+L'installazione non è partita.
+Installimine ei käivitunud.
+
+Installo «{}»…
+„{}“ installimine…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Selle Windowsi faili avamiseks on vaja Wine'i, mida selles süsteemis pole.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Seda tüüpi AppImage (esimene, nüüdseks iganenud) justOS-is ei avane.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+AppImage'i avamiseks kopeeri see kõigepealt mõnda kodukausta kausta.
+
+Si estrae, ci vuole un po'…
+Lahtipakkimine, see võtab aega…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+See AppImage ei käivitunud: justOS vajab Waylandi programme ilma FUSE-ta.
+
+Questo file .desktop non dice quale programma avviare.
+See .desktop-fail ei ütle, milline programm käivitada.
+
+Il programma «{}» non è in questo sistema.
+Programmi „{}“ selles süsteemis pole.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox on juba avatud: ava leht sealt (Ctrl+O) või sulge see ja proovi uuesti.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp-paigad justOS-is ei tööta: vaja on uuendatavat programmi koos selle installiga.
+
+I pacchetti .msix non funzionano su justOS.
+.msix-paketid justOS-is ei tööta.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Lõikelaud saadud seadmest {}
+
+Link aperto da {}
+Link avatud seadmest {}
+
+vuole collegarsi a questo computer
+soovib selle arvutiga ühenduda
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Tipi see kood telefonis. Kui see polnud sina, keeldu.
+
+Scrivi lettere, tesi e documenti Word.
+Kirjuta kirju, lõputöid ja Wordi dokumente.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice'i tekstitöötlus: avab ja salvestab Microsoft Wordi (.docx, .doc) ja OpenDocumenti faile, stiilide, tabelite, piltide ja PDF-iga. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Ritocca foto e disegna, come Photoshop.
+Retušeeri fotosid ja joonista nagu Photoshopis.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 töötleb fotosid ja pilte: kihid, maskid, filtrid, pintslid, tekst; avab Photoshopi faile (.psd). Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektorgraafika: logod, ikoonid, illustratsioonid.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape joonistab vektorgraafikat ja salvestab SVG-, PDF- ja PNG-faile nagu Illustrator. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Modellazione, animazione e rendering in 3D.
+3D-modelleerimine, animatsioon ja renderdamine.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modelleerib, voolib, animeerib ja renderdab 3D-s (EEVEE ja Cycles), sõlmede, simulatsioonide ja videotöötlusega. See on blender.org-i ametlik järk, kontrollitud SHA-256 räsi järgi; joonistab protsessoriga (Mesa llvmpipe), seega töötab ka graafikakaardita. EEVEE vajab vähemalt 4 GB mälu.
+
+Apre le app Android (.apk) con un doppio clic.
+Avab Androidi rakendused (.apk) topeltklõpsuga.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Installib Android Translation Layeri: Androidi käituskeskkonna (ART) koos GTK 4 peale ümber kirjutatud raamistikuga, nii et iga Androidi rakendus avaneb justOS-i aknas nagu teised. Pärast installimist avab selle topeltklõps .apk-failil. Pärineb Alpine Linuxi pakettidest, mille allkirju kontrollitakse. Paljud rakendused kasutavad Androidi osi, mida veel pole: need sulguvad teatega.
+
+Cerca gli accordi, trasponili e suona.
+Leia akorde, transponeeri ja mängi.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustAppsi rakendus muusikutele justOS-is: leiab laulu akordid Ultimate Guitarist ning Accordi e Spartitist, näitab neid sõnade kohal, transponeerib (helistik ja kapo), kirjutab C D E või Do Re Mi kujul ja hoiab laule teegis. Kirjutatud justScriptis: Pood laadib selle alla selle hoidla kaustast justos/.
+
+Le clip migliori di una live, dalla chat.
+Otseülekande parimad klipid selle vestluse põhjal.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Kleebi Twitchi video link: JustClip loeb vestlust, leiab hetked, mil see plahvatab (naer, elevus, emotikonid, suurtähed), ja teeb neist FFmpegiga, mille Pood installib, horisontaalsed või vertikaalsed klipid. Kirjutatud justScriptis: Pood laadib selle alla selle hoidla kaustast justos/.
+
+Converti video, audio, immagini e documenti.
+Teisenda videoid, heli, pilte ja dokumente.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Vali fail ja soovitud vorming: JustConvert kasutab heli ja video jaoks FFmpegi, piltidele ImageMagicku, dokumentidele Pandoci ja LibreOffice'it ning teisendab JSON-i ja CSV ise. Ta ütleb, millised programmid puuduvad, ja Pood installib need. Kirjutatud justScriptis: Pood laadib selle alla selle hoidla kaustast justos/.
+
+Un assistente AI che lavora nei tuoi progetti.
+Tehisintellekti abiline, kes töötab sinu projektides.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Palu JustCode'il lugeda, kirjutada või parandada projekti faile: ta kasutab sinu eelistatud mudelit (Gemini, Groq, OpenRouter, OpenAI või ühilduv server) sinu võtmega ning iga muudatus ja käsk käib enne sinu kaudu. Kirjutatud justScriptis: Pood laadib selle alla selle hoidla kaustast justos/.
+
+La posta elettronica, con calendario e rubrica.
+E-post koos kalendri ja kontaktidega.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird loeb ja kirjutab mis tahes konto kirju (Gmail, Outlook, sinu oma), filtrite, kalendri ja kontaktidega. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Legge PDF e documenti da stampare.
+Loeb PDF-e ja prinditavaid dokumente.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince avab PDF-, PostScript-, DjVu-faile ja koomikseid (.cbz), otsingu, järjehoidjate ja märkustega. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Kerged arvutustabelid; avab Exceli faile.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric on kiire arvutustabel: valemid, diagrammid; avab ja salvestab Exceli faile (.xlsx, .xls). Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Appunti a mano e firme sui PDF.
+Käsikirjalised märkmed ja allkirjad PDF-idel.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ teeb käsitsi märkmeid ning kirjutab või allkirjastab PDF-ide peale. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Un editor di testo semplice e veloce.
+Lihtne ja kiire tekstiredaktor.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad avab ja redigeerib tekstifaile, kaartide, otsingu ja koodivärvidega. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Un ambiente per scrivere codice, leggero.
+Kerge keskkond koodi kirjutamiseks.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany kirjutab koodi kümnetes keeltes, värvide, automaatlõpetuse ja kompileerimisega. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Trasferisce file con FTP e SFTP.
+Edastab faile FTP ja SFTP kaudu.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla ühendab arvuti FTP-, FTPS- või SFTP-serveriga ja kopeerib faile mõlemas suunas. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Controlla da qui un altro computer.
+Juhi siit teist arvutit.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina avab teise arvuti töölaua RDP (Windows), VNC või SSH kaudu. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Guarda le foto, veloce.
+Vaata fotosid kiiresti.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto näitab kausta pilte järjest, täisekraanil või pisipiltidena. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Oltre ottanta solitari con le carte.
+Üle kaheksakümne pasjansi.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider ja veel kaheksakümmend pasjanssi. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Cerca testo in migliaia di file, velocissimo.
+Otsib teksti tuhandetest failidest, väga kiiresti.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep otsib regulaaravaldist kausta igast failist, arvestades .gitignore'i. Näide: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Leiab faile ja kaustu nime järgi.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Lihtne ja kiire alternatiiv find-ile. Näide: fd .txt
+
+Mostra i file con i colori della sintassi.
+Näitab faile süntaksivärvidega.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Nagu cat, aga süntaksi esiletõstmise ja reanumbritega. Näide: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Värviline kuueteistkümnendvaatur.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Näitab faili binaarsisu kuueteistkümnendsüsteemis, baiditüübi järgi värvituna.
+
+Trova e sostituisci, facile.
+Otsi ja asenda lihtsalt.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Asendab failides teksti lihtsa süntaksiga. Näide: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interaktiivne hägusotsing.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtreerib tekstiloendeid tippimise ajal. Näide: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+JSON-i šveitsi armeenuga.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Loeb, filtreerib ja teisendab JSON-andmeid käsurealt.
+
+jq per YAML, JSON e XML.
+jq YAML-i, JSON-i ja XML-i jaoks.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Loeb ja muudab YAML-, JSON-, XML- ja TOML-faile.
+
+Richieste web dal terminale.
+Veebipäringud terminalist.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Sõbralik HTTP-klient: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Loe Markdowni terminalis.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Näitab Markdown-faile pealkirjade, loendite ja värvidega. Näide: glow README.md
+
+Quanto spazio occupano le cartelle.
+Kui palju ruumi kaustad võtavad.
+
+Un du più chiaro, con barre: dust sys:/home
+Selgem du tulpadega: dust sys:/home
+
+Conta le righe di codice.
+Loendab koodiridu.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Projekti statistika keelte kaupa: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Moodne faililoend.
+
+Come ls, con colori, icone e albero: eza --tree
+Nagu ls, värvide, ikoonide ja puuga: eza --tree
+
+Differenze tra file, leggibili.
+Loetavad failierinevused.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Näitab kahe faili erinevusi värvide ja esiletõstmisega.
+
+Esempi pratici dei comandi.
+Käskude praktilised näited.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr-lehed: lühikesed näited sadade käskude kohta. Näide: tldr tar
+
+Un editor di testo nel terminale.
+Tekstiredaktor terminalis.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Moodne redaktor hiiretoe ja tuttavate kiirklahvidega (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Failihaldur terminalis.
+
+Sfoglia le cartelle con la tastiera.
+Sirvi kaustu klaviatuuriga.
+
+La versione Windows di jq.
+jq Windowsi versioon.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Sama jq, Windowsi jaoks kompileeritud: justOS käivitab selle winruniga.
+
+ripgrep compilato per Windows.
+ripgrep Windowsi jaoks kompileeritud.
+
+La versione Windows (MinGW) di ripgrep.
+ripgrepi Windowsi (MinGW) versioon.
+
+Registra e modifica l'audio, traccia per traccia.
+Salvesta ja töötle heli rada rajalt.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity salvestab mikrofonist või helikaardilt, lõikab, ühendab ja miksib radu, eemaldab müra, muudab kiirust ja helikõrgust ning salvestab WAV-, MP3-, OGG- ja FLAC-faile. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Scrivi spartiti e ascoltali.
+Kirjuta noote ja kuula neid.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore kirjutab partituure igale pillile: noodid, akordid, laulusõnad, kitarritabulatuur; esitab neid oma helidega, prindib ning ekspordib PDF-i, MusicXML-i ja MIDI. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Converte e taglia audio e video.
+Teisendab ja lõikab heli ja videot.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg teisendab peaaegu kõiki heli- ja videovorminguid (MP4, MKV, WebM, MP3, WAV…), lõikab, muudab suurust ja laadib alla voogvideoid. Tal pole akent: teda kasutavad rakendused (nagu JustClip ja JustConvert) ja terminal. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Converte e ridimensiona le immagini.
+Teisendab ja muudab piltide suurust.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick teisendab pilte PNG, JPEG, WebP, GIF, TIFF ja teiste vormingute vahel, muudab suurust, pöörab ja tihendab neid. Tal pole akent: teda kasutavad rakendused (nagu JustClip ja JustConvert) ja terminal. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Converte i documenti tra Markdown, Word e HTML.
+Teisendab dokumente Markdowni, Wordi ja HTML-i vahel.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc teisendab dokumente Markdowni, Wordi (.docx), OpenDocumenti, HTML-i, EPUB-i, LaTeXi ja paljude teiste vormingute vahel. Tal pole akent: teda kasutavad rakendused (nagu JustClip ja JustConvert) ja terminal. Debian 13 arhiivist, Debiani allkirjaga: Pood laadib alla ka vajalikud paketid ja installib need dpkg-ga.
+
+Scopri tutte le caselle senza far saltare una mina.
+Ava kõik ruudud ilma miini õhkimata.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Joonista ja maali hiirega: pintslid, kujundid, värvid ja täitepott.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Kuulus arvumäng: ühenda võrdsed klotsid kuni 2048-ni.
+
+Mangia le mele e cresci, senza morderti la coda.
+Söö õunu ja kasva, hammustamata oma saba.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Igas reas, veerus ja ruudus arvud 1 kuni 9.
+
+Il gioco del tris contro il computer.
+Trips-traps-trull arvuti vastu.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} tahtis sulle saata {}, kuid ruumi pole piisavalt
+
+Registrazione
+Salvestamine
+
+Invia al telefono
+Saada telefoni
+
+Invio a {}
+Saatmine seadmesse {}
+
+Roma
+Rooma
+
+Londra
+London
+
+Lisbona
+Lissabon
+
+Parigi
+Pariis
+
+Berlino
+Berliin
+
+Zurigo
+Zürich
+
+Atene
+Ateena
+
+Bucarest
+Bukarest
+
+Mosca
+Moskva
+
+Il Cairo
+Kairo
+
+Pechino
+Peking
+
+San Paolo
+São Paulo
+
+parola
+sõna
+
+parole
+sõna
+
+carattere
+märk
+
+caratteri
+märki
+
+riga
+rida
+
+righe
+rida
+
+processore
+protsessor
+
+processori
+protsessorit
+
+volta
+vaste
+
+volte
+vastet
+
+brano
+lugu
+
+brani
+lugu
+
+Invia a {}
+Saada seadmesse {}
+
+Invia appunti
+Saada lõikelaud
+
+Appunti inviati al telefono
+Lõikelaud saadetud telefoni
+
+gli appunti sono vuoti
+lõikelaud on tühi
+
+testo troppo lungo
+tekst on liiga pikk
+
+CONNESSI
+ÜHENDATUD
+
+ABBINATI
+SEOTUD
+
+batteria {}% in carica
+aku {}% laeb
+
+batteria {}%
+aku {}%
+
+guarda lo schermo
+vaatab ekraani
+
+elenca i comandi, o ne spiega uno
+loetleb käsud või selgitab üht
+
+elenca i file di una cartella (anche: dir)
+loetleb kausta failid (ka: dir)
+
+cambia la cartella corrente
+vahetab praegust kausta
+
+mostra un file di testo (anche: type)
+näitab tekstifaili (ka: type)
+
+mostra i byte di un file in esadecimale
+näitab faili baite kuueteistkümnendsüsteemis
+
+riscrive un file con un testo
+kirjutab faili tekstiga üle
+
+aggiunge una riga di testo a un file
+lisab failile tekstirea
+
+crea una cartella (anche quelle intermedie)
+loob kausta (ka vahepealsed)
+
+elimina un file o una cartella (anche: del)
+kustutab faili või kausta (ka: del)
+
+rinomina o sposta dentro lo stesso volume
+nimetab ümber või teisaldab sama köite sees
+
+copia un file
+kopeerib faili
+
+elenca i volumi montati
+loetleb haagitud köited
+
+elenca dischi e partizioni
+loetleb kettad ja partitsioonid
+
+crea un volume JustFS su un disco
+loob kettale JustFS-köite
+
+cerca errori in un volume
+otsib köitest vigu
+
+smonta un volume (prima di togliere il disco)
+lahutab köite (enne ketta eemaldamist)
+
+elenca i dispositivi e i loro driver
+loetleb seadmed ja nende draiverid
+
+gestisce i driver
+haldab draivereid
+
+mostra o cambia il layout della tastiera
+näitab või muudab klaviatuuripaigutust
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adapter, seadmed, sidumine
+
+quanta memoria è in uso
+kui palju mälu on kasutusel
+
+programmi e thread in esecuzione
+töötavad programmid ja lõimed
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+Linuxi programmi ootel signaalid ja lõimede maskid (pid-ita: ootel signaalidega programmid)
+
+termina un programma
+lõpetab programmi
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+Ctrl+Z-ga peatatud või bg-ga jätkatud programmid
+
+riprende in primo piano un programma sospeso
+jätkab peatatud programmi esiplaanil
+
+fa ripartire un programma sospeso senza aspettarlo
+jätkab peatatud programmi seda ootamata
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+mida iga protsessor teeb ja programmide põhjustatud TLB-tühjendused
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+kus kernel ootas lukke ja kus hoidis mutekseid kõige kauem
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+kus asub Linuxi programmi lõim (teek+nihe), valimiga; busy: neli hõivatuimat
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+mõne sekundi (2) jooksul: kui kaua iga protsessor oli jõude, hõivatuimad lõimed, Linuxi programmide süsteemikutsed
+
+le porte di messaggi con un nome, e di chi sono
+nimega sõnumipordid ja kellele need kuuluvad
+
+cosa possono usare le app fuori dalla loro sandbox
+mida rakendused võivad kasutada väljaspool liivakasti
+
+gli aggiornamenti delle app installate
+installitud rakenduste uuendused
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS-i uuendused: kaks süsteemipesa
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI püsivara alglaadimiskirjed; next: järgmisel käivitusel kasutatav, ühekordselt
+
+installa justOS su un disco di questo computer, cancellandolo
+installib justOS-i selle arvuti kettale, kustutades selle
+
+prova a spostare e copiare file come quando li trascini
+proovib faile teisaldada ja kopeerida nagu lohistamisel
+
+avvia un programma (basta anche: <programma>)
+käivitab programmi (piisab ka: <programm>)
+
+le linee di interrupt e gli interrupt a messaggio
+katkestusliinid ja sõnumiga katkestused
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+võrguliidesed ja aadressid; aadress käsitsi või DHCP-lt
+
+manda richieste ICMP echo
+saadab ICMP echo päringuid
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi võrgud: otsi, ühenda, unusta
+
+cerca l'indirizzo di un nome di host
+otsib hostinime aadressi
+
+scarica dal web (http e https)
+laadib veebist alla (http ja https)
+
+la somma SHA-256 di un file
+faili SHA-256 räsi
+
+informazioni su questo computer
+teave selle arvuti kohta
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+aku, temperatuurid ja püsivara (ACPI); sim: liidese proovimiseks võltsaku
+
+data e ora
+kuupäev ja kellaaeg
+
+il fuso orario e l'ora dalla rete
+ajavöönd ja kellaaeg võrgust
+
+da quanto tempo il computer è acceso
+kui kaua arvuti on töötanud
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+süsteemilogi, ka eelmise seansi või krahhi oma; save kirjutab selle USB-pulkadele
+
+mostra sullo schermo i messaggi di debug
+näitab ekraanil silumisteateid
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+kirjutab logisse Linuxi programmide süsteemikutsed: ainult nurjunud, ainult mõned või ainult ühe lõime omad
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+edaspidi käivitatavate Linuxi programmide keskkond
+
+scrive un testo
+kirjutab teksti
+
+mostra una notifica sulla scrivania
+näitab töölaual teatist
+
+rallenta le animazioni della barra (per filmarle)
+aeglustab riba animatsioone (nende filmimiseks)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+võlts USB-pulk töölaual (kuvatõmmiste jaoks)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+nagu kolm sõrme puuteplaadil, liigutatud dx ja dy µm võrra (paremale ja alla positiivne); end tõstab need
+
+mostra il testo degli appunti, o ci mette quello dato
+näitab lõikelaua teksti või asetab sinna antud teksti
+
+pulisce lo schermo (anche: cls)
+puhastab ekraani (ka: cls)
+
+riavvia il computer (anche: reboot)
+taaskäivitab arvuti (ka: reboot)
+
+spegne il computer (anche: off)
+lülitab arvuti välja (ka: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+uinutab, hoides mälu toite all (ka: sleep): RAM-i (S3) või toide sees (s2idle); äratab klahv, toitenupp või antud sekundite möödumine
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+installib programmi Poest (ka: pkg); .deb läheb dpkg-le
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debiani paketid: installib .deb-faili koos vajalikuga Debiani arhiivist (nagu apt) või paketi nime järgi; .deb-faili topeltklõps teeb sama aknaga
+
+rimuove un programma installato dal Negozio
+eemaldab Poest installitud programmi
+
+riproduce un file audio
+esitab helifaili
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+mängib nooti (väärtusteta: 440 Hz 500 ms)
+
+mostra o cambia il volume
+näitab või muudab helitugevust
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+heliväljundid (kõlarid, Bluetooth-kõrvaklapid): loetleb või valib, kust süsteem mängib
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: läheduses olevad seadmed, failid ja tekstid neile, võtab vastu või keeldub saabuvast
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: ühendatud ja seotud telefonid, sidumiskood, failid ja helistamine telefonile
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+arvuti nimi: näitab, muudab või kontrollib seda saatvat DHCP-paketti
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+joonistatud tekstid, mis liidese keele kataloogist puuduvad (tõlketesti jaoks)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+esmakäivituse seadistus: kui kaugel see on, või märgib küsimata tehtuks (automaattestidele)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profiilid (Base, Studio, Dev Kit): millised on ja on valitud, kui kaugel on nende programmide installimine; lisab ühe või proovib uuesti nurjunud programme
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+loetleb ekraani eraldusvõimed, lülitub ühele, muudab liidese suurust või kuvarite paigutust
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+mitu kaadrit liides viimase sekundi jooksul joonistas; või määrab suurima arvu sekundis
+
+<disco> <etichetta>
+<ketas> <silt>
+
+<file> <testo>
+<fail> <tekst>
+
+<host> [numero]
+<host> [arv]
+
+<nome>
+<nimi>
+
+<percorso>
+<tee>
+
+<programma> [argomenti]
+<programm> [argumendid]
+
+<testo>
+<tekst>
+
+<tid>|busy [campioni]
+<tid>|busy [valimid]
+
+<titolo> <testo> [icona]
+<pealkiri> <tekst> [ikoon]
+
+[-r] <percorso>
+[-r] <tee>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NIMI=väärtus | NIMI=]
+
+[add <profilo> | retry]
+[add <profiil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[käsk]
+
+[idle | ram] [secondi] | check
+[idle | ram] [sekundid] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <ketas> [--yes-erase <kood>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <vöönd> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <kirje>]
+
+[nome | check]
+[nimi | check]
+
+[nome]
+[nimi]
+
+[numero]
+[arv]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[tee]
+
+[righe]
+[read]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[sekundid]
+
+[testo]
+[tekst]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <korrad> | normal
+
+usb <nome> | usb off
+usb <nimi> | usb off
+
+Menu Start
+Menüü Start
+
+troppi file
+liiga palju faile
+
+troppi processi
+liiga palju protsesse
+
+{} ({} file)
+{} ({} faili)
+
+{} file
+{} faili
+
+nessuna risposta
+vastust pole
+
+file cambiato
+fail muutus
+
+niente da inviare
+pole midagi saata
+
+non ricevuto
+vastu võtmata
+
+risposta strana
+ootamatu vastus
+
+spazio esaurito
+ruum sai otsa
+
+Scaricati pieno
+Allalaadimised on täis
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kompilaatorid (C, C++, Rust, Go, Java, Python, JavaScript ja muud: compila <file> kompileerib ja käivitab) ja terminalitööriistad (ripgrep, fd, delta, jq). Tulemas: allalangev terminal, liidese inspektor, Giti olek failikaustades ja SSH-võtmed seadetes.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS-i logo ja süsteemi teave (ka: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+klaviatuuri taustvalgus, kui püsivara lubab seda seada
+
+[livello | on | off | up | down]
+[tase | on | off | up | down]
+
+Widget di {}
+{} vidin
+
+Il widget di un'app
+Rakenduse vidin
+
+L'app non lo mostra più
+Rakendus ei näita seda enam
+
+Pacchetti Debian: {}.
+Debiani paketid: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debiani paketid: {} ja veel {}.
+
+Pacchetti aggiornati
+Paketid uuendatud
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Uue versiooniga Debiani pakette: {}. Terminalis: deb upgrade.
+
+Cavo scollegato
+Kaabel lahti
+
+[previous | crash] [righe] | save
+[previous | crash] [read] | save
+
+justOS si era bloccato
+justOS oli kokku jooksnud
+
+justOS non è stato spento
+justOS-i ei lülitatud korralikult välja
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Eelmise korra logi on failis sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+See pole mängitav helifail
+
+Questo tipo di file audio non è supportato
+Seda tüüpi helifaili ei toetata
+
+Il file audio è rovinato
+Helifail on rikutud
+
+programmi Linux sul disco di installazione: {}
+Linuxi programmid installikettal: {}
+
+i programmi Linux non sono aperti
+Linuxi programmid pole avatud
+
+programmi Linux: {}: {}
+Linuxi programmid: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Põhikuvari oma: teised kasutavad enda oma
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sektorid {} baiti: justOS läheb ketastele, mille sektorid on 512 või 4096 baiti
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sektorid 4096 baiti: arvuti saab sealt käivituda ainult UEFI režiimis, aga justOS käivitus praegu BIOS-ist
+
+justOS userà i primi {} dei {} del disco
+justOS kasutab ketta mahust ({2}) esimesed {1}
+
+Panoramica
+Ülevaade
+
+Memoria
+Mälu
+
+Archiviazione
+Salvestusruum
+
+Dispositivi
+Seadmed
+
+Aggiornamenti
+Uuendused
+
+Sistema
+Süsteem
+
+Processore
+Protsessor
+
+Schermo
+Kuvar
+
+Grafica
+Graafika
+
+Framebuffer del firmware
+Püsivara kaadripuhver
+
+Nessuno
+Puudub
+
+Energia
+Toide
+
+Avvio sicuro
+Turvaline alglaadimine
+
+Spento
+Väljas
+
+Acceso da
+Töötanud
+
+  {}: {} liberi su {} ({})\n
+  {}: {} vaba / {} ({})\n
+
+Copiate
+Kopeeritud
+
+Copia le informazioni
+Kopeeri teave
+
+Scritto da zero, in Rust · © just
+Kirjutatud nullist Rustis · © just
+
+{} in tutto
+{} kokku
+
+In uso
+Kasutusel
+
+Quello che il sistema e le app tengono.
+See, mida süsteem ja rakendused hoiavad.
+
+Cache dei dischi
+Ketta vahemälu
+
+File letti di recente: si libera da sola quando serve.
+Hiljuti loetud failid: vabaneb vajadusel ise.
+
+Libera
+Vaba
+
+Pronta per le app.
+Rakenduste jaoks valmis.
+
+{} volumi · {} liberi su {}
+{} köidet · {} vaba / {}
+
+{} liberi su {}{}
+{} vaba / {}{}
+
+In memoria: si svuota allo spegnimento
+Mälus: tühjendatakse väljalülitamisel
+
+{} dispositivi, tutti con un driver
+{} seadet, kõigil draiver
+
+Tutti
+Kõik
+
+Senza driver
+Draiverita
+
+Tutti hanno un driver
+Kõigil on draiver
+
+Ogni dispositivo di questo computer funziona con justOS.
+Kõik selle arvuti seadmed töötavad justOS-iga.
+
+Classe
+Klass
+
+Revisione
+Redaktsioon
+
+Nessun driver per questo dispositivo.
+Selle seadme jaoks draiverit pole.
+
+gestito dal sistema
+süsteemi hallatav
+
+Non ancora controllato
+Pole veel kontrollitud
+
+Cerca se c'è una versione nuova di justOS.
+Kontrolli, kas justOS-ist on uus versioon.
+
+justOS è aggiornato
+justOS on ajakohane
+
+La {} è l'ultima versione.
+Versioon {} on uusim.
+
+C'è una versione nuova
+Saadaval on uus versioon
+
+justOS {} è pronto da installare.
+justOS {} on installimiseks valmis.
+
+justOS {} è nelle release su GitHub.
+justOS {} on GitHubi väljalasetes.
+
+Scarico
+Allalaadimine
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} ({}%)
+
+Installo
+Installimine
+
+Scrivo justOS {} accanto a questo sistema… {}%
+justOS {} kirjutamine selle süsteemi kõrvale… {}%
+
+Pronto al riavvio
+Valmis taaskäivituseks
+
+justOS {} parte al prossimo riavvio.
+justOS {} käivitub järgmisel taaskäivitusel.
+
+Non riuscito
+Nurjus
+
+Riavvia ora
+Taaskäivita kohe
+
+Cerca aggiornamenti
+Kontrolli uuendusi
+
+Annulla
+Loobu
+
+Passa a
+Lülitu:
+
+Torna a
+Tagasi:
+
+Le due copie di justOS
+justOS-i kaks koopiat
+
+ (in prova: se non parte, si torna indietro)
+ (prooviks: kui ei käivitu, pöördub tagasi)
+
+L'altra
+Teine
+
+Al riavvio
+Taaskäivitamisel
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Uuendus kirjutatakse teise koopiasse: kasutusel olev jääb samaks.
+
+Modifica
+Redigeeri
+
+Vista
+Vaade
+
+Info sistema
+Arvuti teave
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Seo ainult siis, kui seade näitab sama koodi.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Tipi kood seadmesse ja vajuta seal Enter. See aken sulgub ise.
+
+Scrivi il codice che mostra il dispositivo.
+Sisesta kood, mida seade näitab.
+
+Associa
+Seo
+
+Errore
+Viga
+
+Troppo grande
+Liiga suur
+
+Non si divide per zero
+Nulliga ei saa jagada
+
+Solo interi da 0 a 40
+Ainult täisarvud 0 kuni 40
+
+Base
+Tavaline
+
+Scientifica
+Teaduslik
+
+Cronologia
+Ajalugu
+
+un clic riprende il risultato.
+klõpsa tulemuse uuesti kasutamiseks.
+
+Cancella la cronologia
+Kustuta ajalugu
+
+Calcolatrice
+Kalkulaator
+
+Copia il risultato
+Kopeeri tulemus
+
+Incolla
+Kleebi
+
+Cancella
+Puhasta
+
+Lunedì
+Esmaspäev
+
+Martedì
+Teisipäev
+
+Mercoledì
+Kolmapäev
+
+Giovedì
+Neljapäev
+
+Venerdì
+Reede
+
+Sabato
+Laupäev
+
+Domenica
+Pühapäev
+
+Blu
+Sinine
+
+Verde
+Roheline
+
+Arancio
+Oranž
+
+Viola
+Lilla
+
+Rosso
+Punane
+
+Giallo
+Kollane
+
+Tutto il giorno
+Kogu päev
+
+Capodanno
+Uusaasta
+
+Epifania
+Kolmekuningapäev
+
+Festa della Liberazione
+Vabanemise püha
+
+Festa del Lavoro
+Kevadpüha
+
+Festa della Repubblica
+Vabariigi aastapäev
+
+Ferragosto
+Maarja taevaminemise püha
+
+Ognissanti
+Kõigi pühakute päev
+
+Immacolata
+Pärispatuta saamise püha
+
+Natale
+Jõulud
+
+Pasqua
+Ülestõusmispüha
+
+Lunedì dell'Angelo
+Ülestõusmispühade 2. püha
+
+Oggi
+Täna
+
+Domani
+Homme
+
+Scrivi un titolo
+Sisesta pealkiri
+
+L'ora d'inizio non va (es. 9:30)
+Algusaeg pole sobiv (nt 9:30)
+
+Nessun evento
+Sündmusi pole
+
+Invio per aggiungerne uno
+Lisamiseks vajuta Enter
+
+Nuovo evento
+Uus sündmus
+
+Mese
+Kuu
+
+Settimana
+Nädal
+
+Modifica evento
+Muuda sündmust
+
+Titolo
+Pealkiri
+
+Giorno
+Päev
+
+A un'ora
+Kellaajal
+
+Dura tutto il giorno, senza un orario.
+Kestab terve päeva, kellaajata.
+
+Dalle
+Alates
+
+Colore
+Värv
+
+Elimina
+Kustuta
+
+Salva
+Salvesta
+
+Evento
+Sündmus
+
+Vai a oggi
+Mine tänasele
+
+Calendario
+Kalender
+
+Fotocamera
+Kaamera
+
+Non salvata: {}
+Ei salvestatud: {}
+
+Usare la fotocamera?
+Kas kasutada kaamerat?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Kaamera kasutab seda ainult siis, kui selle aken on avatud.
+
+Consenti
+Luba
+
+Non consentire
+Ära luba
+
+La fotocamera non è consentita
+Kaamera pole lubatud
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Seda saab muuta: Seaded › Privaatsus › Kaamera.
+
+Nessuna fotocamera trovata
+Kaamerat ei leitud
+
+La fotocamera si sta avviando…
+Kaamera käivitub…
+
+Collega una webcam USB: si accende da sola.
+Ühenda USB-veebikaamera: see lülitub ise sisse.
+
+Sono le {}.
+Kell on {}.
+
+Sveglia
+Äratus
+
+Ora del mondo
+Maailmakell
+
+Sveglie
+Äratused
+
+Cronometro
+Stopper
+
+Timer
+Taimer
+
+lunedì
+esmaspäev
+
+martedì
+teisipäev
+
+mercoledì
+kolmapäev
+
+giovedì
+neljapäev
+
+venerdì
+reede
+
+sabato
+laupäev
+
+domenica
+pühapäev
+
+Una volta
+Üks kord
+
+Ogni giorno
+Iga päev
+
+Giorni feriali
+Tööpäevadel
+
+Fine settimana
+Nädalavahetustel
+
+tra meno di un minuto
+vähem kui minuti pärast
+
+Il tempo è scaduto.
+Aeg on läbi.
+
+Nessuna città
+Linnu pole
+
+1 città
+1 linn
+
+{} città
+{} linna
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Lisa linn nupuga + (või Ctrl+N).
+
+Ieri
+Eile
+
+Aggiungi una città
+Lisa linn
+
+Cerca una città
+Otsi linna
+
+Nessuna città trovata
+Linnu ei leitud
+
+La prossima suona alle {}, {}
+Järgmine heliseb kell {}, {}
+
+Nessuna sveglia
+Äratusi pole
+
+Nessuna sveglia attiva
+Sisselülitatud äratusi pole
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Lisa äratus nupuga + (või Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Äratused helisevad, kui Kell on avatud, ka minimeerituna.
+
+Modifica sveglia
+Muuda äratust
+
+Nuova sveglia
+Uus äratus
+
+Ora non valida
+Vigane kellaaeg
+
+Ora
+Kellaaeg
+
+Nome
+Nimi
+
+Ripeti
+Korda
+
+Ferma
+Peata
+
+In corso
+Töötab
+
+Premi Spazio per partire
+Alustamiseks vajuta tühikut
+
+Fermo
+Peatatud
+
+Giro
+Ring
+
+Azzera
+Lähtesta
+
+Stop
+Stopp
+
+Avvia
+Alusta
+
+Tempo del giro
+Ringi aeg
+
+Totale
+Kokku
+
+Il tempo è scaduto
+Aeg on läbi
+
+In pausa
+Pausil
+
+Pausa
+Paus
+
+Riprendi
+Jätka
+
+Non valido: prova 7:30 o 90
+Ei sobi: proovi 7:30 või 90
+
+File
+Fail
+
+Aggiungi una città o una sveglia
+Lisa linn või äratus
+
+Orologio
+Kell
+
+Spento: i telefoni non trovano questo computer
+Väljas: telefonid ei leia seda arvutit
+
+Codice per abbinare {}
+Kood seadme {} sidumiseks
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Ava telefonis samas Wi-Fi võrgus JustOS Link ja puuduta seda arvutit.
+
+Accendi Link per collegare un telefono.
+Telefoni sidumiseks lülita Link sisse.
+
+ · guarda lo schermo
+ · vaata ekraani
+
+Invia file
+Saada fail
+
+Squilla
+Helista
+
+{} {} · {} di {}
+{} {} · {} / {}
+
+Invio
+Saatmine
+
+Ricezione
+Vastuvõtmine
+
+Dimentica
+Unusta
+
+L'app per Android: justos.dev/link
+Androidi rakendus: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Brauseris: http://{}:{} · rakendus: justos.dev/link
+
+telefono non connesso
+telefon pole ühendatud
+
+percorso non valido
+vigane tee
+
+file non trovato
+faili ei leitud
+
+{} è connesso
+{} on ühendatud
+
+Codice per {}: {}
+Seadme {} kood: {}
+
+{} non inviato
+{} saatmata
+
+{} non trovato
+{} ei leitud
+
+ci mette troppo
+see võtab liiga kaua
+
+non riesco a preparare la cartella di lavoro
+töökausta ei õnnestu ette valmistada
+
+dpkg non c'è in questo sistema
+dpkg selles süsteemis puudub
+
+dpkg non parte: {}
+dpkg ei käivitu: {}
+
+{}: non è una cartella dello store
+{}: pole poe kaust
+
+non riesco a estrarre l'archivio: {}
+arhiivi ei õnnestu lahti pakkida: {}
+
+non riesco a togliere {}: {}
+{} eemaldamine ei õnnestu: {}
+
+Non riesco a leggere il pacchetto: {}.
+Paketti ei õnnestu lugeda: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Fail pole kehtiv Debiani pakett või on see rikutud.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+See pakett on 32-bitistele programmidele (i386): justOS installib ainult amd64- või „all“-pakette.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+See pakett on teist tüüpi protsessorile ({}): justOS installib ainult amd64- või „all“-pakette.
+
+nome di pacchetto non valido
+vigane paketi nimi
+
+«{}» fa parte del sistema: non si toglie
+„{}“ kuulub süsteemi: seda ei saa eemaldada
+
+«{}» non è installato
+„{}“ pole installitud
+
+un'altra installazione è in corso
+teine installimine on pooleli
+
+dpkg è finito con {}: {}
+dpkg lõpetas koodiga {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Laaditakse alla Debiani arhiivist: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Vaja on veel 1 paketti, allalaadimiseks {}
+
+Servono anche {} pacchetti, {} da scaricare
+Vaja on veel {} paketti, allalaadimiseks {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live-CD-l pole piisavalt ruumi (vaja on umbes {} vaba): programmide lisamiseks installi justOS kettale.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Ruumi pole piisavalt: vaja on umbes {} vaba.
+
+«{}» è già installato, nella versione più recente ({})
+„{}“ on juba installitud, uusimas versioonis ({})
+
+non riesco a creare la cartella dei pacchetti
+pakettide kausta ei õnnestu luua
+
+Scarico {} ({} di {})…
+Allalaadimine: {} ({} / {})…
+
+Non riesco ad avviare l'installazione: {}.
+Installimist ei õnnestu alustada: {}.
+
+Copio i file…
+Failide kopeerimine…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Teine installimine on pooleli: oota, kuni see lõpeb.
+
+Lo scaricamento non è riuscito: {}.
+Allalaadimine nurjus: {}.
+
+«{}» non risulta installato dopo dpkg.
+„{}“ ei paista pärast dpkg-d installitud.
+
+Fatto
+Valmis
+
+non trovo il file
+faili ei leita
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+paketti ei õnnestu süsteemi kopeerida (ruum otsas?)
+
+Scarico l'indice di {}: {} di {}
+Indeksi {} allalaadimine: {} / {}
+
+Leggo l'indice dei pacchetti…
+Paketiindeksi lugemine…
+
+un altro pacchetto
+teine pakett
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Selle paketi fail ({}) kuulub juba paketile „{}“: ma ei kirjuta seda üle.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Ei saa installida: see sõltub pakettidest {}, mis sellele süsteemile ei sobi.
+
+Non va d'accordo con «{}», che è già installato.
+See on vastuolus juba installitud paketiga „{}“.
+
+Lo spazio è finito durante l'installazione.
+Installimise ajal sai ruum otsa.
+
+Il pacchetto è per un altro tipo di processore.
+Pakett on teist tüüpi protsessorile.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Installimise samm (paketi skript) nurjus.
+
+L'installazione non è riuscita.
+Installimine nurjus.
+
+«{}» è installato
+„{}“ on installitud
+
+Lo trovi nel launcher.
+Leiad selle käivitajast.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Sellel pole akent: kasuta seda terminalist käsuga „{}“.
+
+Non ha una finestra né un comando da avviare.
+Sellel pole akent ega käivituskäsku.
+
+«{}» è installato: lo trovi nel launcher.
+„{}“ on installitud: leiad selle käivitajast.
+
+«{}» è installato. {}
+„{}“ on installitud. {}
+
+Reinstalla
+Installi uuesti
+
+Aggiorna
+Uuenda
+
+Installa
+Installi
+
+Chiudi
+Sulge
+
+Apri
+Ava
+
+È già installato, nella stessa versione.
+See on juba installitud, samas versioonis.
+
+Ora c'è la versione {}: verrà sostituita.
+Praegu on installitud versioon {}: see asendatakse.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Debiani arhiivist: allkirjastatud indeks, kontrollitud failid.
+
+Installazione di «{}»
+„{}“ installimine
+
+Installazione
+Installimine
+
+Leggo il pacchetto…
+Paketi lugemine…
+
+Cerco quello che gli serve…
+Vajaliku otsimine…
+
+«{}» non si installa
+Paketti „{}“ ei saa installida
+
+Non posso aprire il pacchetto
+Paketti ei õnnestu avada
+
+Un momento.
+Üks hetk.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Mõned vajalikud paketid puuduvad: otsin neid Debiani arhiivist.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+indeksil {} pole oma võtme kehtivat allkirja: seda ei kasutata
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+indeksil {} pole kehtivat Debiani allkirja: seda ei kasutata
+
+l'indice di {} non è firmato: non lo uso
+indeks {} pole allkirjastatud: seda ei kasutata
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+indeks {} on aegunud (või on kell ees)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{} paketiindeks ei vasta allkirjastatule
+
+l'indice di {} è danneggiato
+indeks {} on rikutud
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debiani arhiivi võtmed puuduvad (debian-archive-keyring): allalaaditut ei saa kontrollida
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+„{}“ vajab paketti „{}“, mida pole ei süsteemis ega Debiani arhiivis.
+
+, che è installato
+, mis on installitud
+
+non va d'accordo con
+on vastuolus paketiga
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}“ {} „{}“{}: ma ei eemalda selleks pakette.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Vaja oleks paketi „{}“ uuemat versiooni, kuid „{}“ vajab installitud versiooni ({}).
+
+«{}» è per un altro tipo di processore ({}).
+„{}“ on teist tüüpi protsessorile ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+„{}“ on virtuaalpakett: seda pakuvad mitu paketti, vali üks
+
+«{}» non c'è nell'archivio di Debian
+„{}“ pole Debiani arhiivis
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+indeksis pole „{}“ SHA-256 räsi: seda alla ei laadita
+
+«{}» scaricato non corrisponde all'indice firmato
+allalaaditud „{}“ ei vasta allkirjastatud indeksile
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+allalaaditud pakette ei õnnestu salvestada (ruum otsas?)
+
+Immagini
+Pildid
+
+Anteprima
+Eelvaade
+
+Pagine web
+Veebilehed
+
+Editor di testo
+Tekstiredaktor
+
+Apri con Anteprima
+Ava Eelvaates
+
+Apri con Paint
+Ava Paintis
+
+Apri con Editor di testo
+Ava tekstiredaktoris
+
+Virtuale
+Virtuaalne
+
+Nessuna
+Puudub
+
+Gestione disco
+Kettahaldus
+
+Dischi
+Kettad
+
+Nessun disco
+Kettaid pole
+
+{} · {} · liberi {} su {}
+{} · {} · {} vaba / {}
+
+Espelli
+Väljuta
+
+Sconosciuta
+Tundmatu
+
+{} · non montata
+{} · haakimata
+
+{}: non espulso ({})
+{}: ei väljutatud ({})
+
+Faccine
+Naerunäod
+
+Persone
+Inimesed
+
+Cuori
+Südamed
+
+Natura
+Loodus
+
+Cibo
+Toit
+
+Attività
+Tegevused
+
+Viaggi
+Reisimine
+
+Oggetti
+Esemed
+
+Simboli
+Sümbolid
+
+Le emoji che scegli compaiono qui
+Valitud emotikonid ilmuvad siia
+
+Niente negli appunti
+Lõikelaual pole midagi
+
+Quello che copi resta qui finché non spegni
+Kopeeritu jääb siia väljalülitamiseni
+
+Emoji e appunti
+Emotikonid ja lõikelaud
+
+Appunti
+Lõikelaud
+
+Cancella tutto
+Kustuta kõik
+
+Home
+Kodu
+
+Scrivania
+Töölaud
+
+Documenti
+Dokumendid
+
+Scaricati
+Allalaadimised
+
+Musica
+Muusika
+
+Video
+Videod
+
+Cestino
+Prügikast
+
+Immagine
+Pilt
+
+Documento di testo
+Tekstidokument
+
+Archivio
+Arhiiv
+
+Codice sorgente
+Lähtekood
+
+Applicazione
+Rakendus
+
+Cartella
+Kaust
+
+Non si può spostare nel Cestino: {}
+Prügikasti ei saa teisaldada: {}
+
+Non si può eliminare: {}
+Ei saa kustutada: {}
+
+Nuova cartella
+Uus kaust
+
+Nuova cartella {}
+Uus kaust {}
+
+Non si può creare: {}
+Ei saa luua: {}
+
+Il file è vuoto
+Fail on tühi
+
+Ovunque
+Kõikjal
+
+Nessun risultato
+Tulemusi pole
+
+Cerca nei file
+Otsi faile
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Nime järgi, ka initsiaalide või trükiveaga. Jutumärkides täpsed sõnad. Tekstifaile ka sisu järgi.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Ühelgi kettal pole sellise nime ega sisuga midagi.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Kaustas „{}“ pole sellise nime ega sisuga midagi. Proovi otsida kõikjalt.
+
+Progetti
+Projektid
+
+Nuova scheda
+Uus kaart
+
+Chiudi la scheda
+Sulge kaart
+
+Rinomina
+Nimeta ümber
+
+Sposta nel cestino
+Teisalda prügikasti
+
+Seleziona tutto
+Vali kõik
+
+Cerca
+Otsi
+
+Vai
+Mine
+
+Cartella superiore
+Ülemkaust
+
+Scheda successiva
+Järgmine kaart
+
+Risorse
+Asukohad
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Kustutatu jääb siia, kuni tühjendad prügikasti.
+
+Il cestino è vuoto
+Prügikast on tühi
+
+Trascina qui i file da copiare.
+Lohista siia kopeeritavad failid.
+
+La cartella è vuota
+Kaust on tühi
+
+Elimina definitivamente
+Kustuta jäädavalt
+
+Sposta nel Cestino
+Teisalda prügikasti
+
+Apri in una nuova scheda
+Ava uuel kaardil
+
+Mostra nella cartella
+Näita kaustas
+
+Svuota il Cestino
+Tühjenda prügikast
+
+Tutti i tipi
+Kõik tüübid
+
+Cartelle
+Kaustad
+
+Archivi
+Arhiivid
+
+Codice
+Kood
+
+Processi
+Protsessid
+
+Rete
+Võrk
+
+Disco
+Ketas
+
+App
+Rakendused
+
+Programmi
+Programmid
+
+Termina
+Lõpeta
+
+ (nel dock)
+ (dokis)
+
+Niente si chiama «{}».
+Mitte miski pole nimega „{}“.
+
+Nessun processo
+Protsesse pole
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Mälu {} / {} · Võrk {}/s · Ketas {}/s · töötanud {} h {} min
+
+Utilizzo
+Kasutus
+
+Del sistema
+Süsteem
+
+Cambi di contesto
+Kontekstivahetused
+
+Dei programmi
+Programmid
+
+Di justOS
+justOS
+
+Ne usa di più
+Kasutab enim
+
+Nessuna scheda di rete
+Võrguadaptereid pole
+
+1 scheda di rete
+1 võrguadapter
+
+{} schede di rete
+{} võrguadapterit
+
+Ricevuti
+Vastu võetud
+
+Inviati
+Saadetud
+
+Stato
+Olek
+
+Connessa
+Ühendatud
+
+Non connessa
+Pole ühendatud
+
+Indirizzo fisico
+Füüsiline aadress
+
+Letti
+Loetud
+
+Scritti
+Kirjutatud
+
+Lettura
+Lugemine
+
+Scrittura
+Kirjutamine
+
+Cache
+Vahemälu
+
+Spazio in tutto
+Kogumaht
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Programm suletakse kohe: salvestamata andmed lähevad kaotsi.
+
+Processo
+Protsess
+
+Passa all'app
+Lülitu rakendusse
+
+Chiudi la finestra
+Sulge aken
+
+Termina il programma
+Lõpeta programm
+
+Nascondi i thread
+Peida lõimed
+
+Mostra i thread
+Näita lõimi
+
+La mia musica
+Minu muusika
+
+Suoni di justOS
+justOS-i helid
+
+Tutti i brani
+Kõik lood
+
+Preferiti
+Lemmikud
+
+Nessuna scheda audio: collegane una per ascoltare
+Helikaart puudub: kuulamiseks ühenda üks
+
+Libreria
+Teek
+
+In riproduzione
+Praegu mängib
+
+Riproduci
+Esita
+
+Casuale
+Juhuslik
+
+Cerca un brano
+Otsi lugu
+
+Nessun brano
+Lugusid pole
+
+Nessun preferito
+Lemmikuid pole
+
+Premi il cuore accanto a un brano (o L).
+Vajuta loo kõrval südant (või L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Pane oma MP3-, FLAC- või WAV-failid kausta Muusika.
+
+Scegli un brano
+Vali lugu
+
+Controlli
+Juhtnupud
+
+Riproduci o metti in pausa
+Esita või peata
+
+Brano successivo
+Järgmine lugu
+
+Brano precedente
+Eelmine lugu
+
+Avanti di 10 secondi
+10 sekundit edasi
+
+Indietro di 10 secondi
+10 sekundit tagasi
+
+Alza il volume
+Valjemaks
+
+Abbassa il volume
+Vaiksemaks
+
+Brano
+Lugu
+
+Aggiungi ai preferiti
+Lisa lemmikutesse
+
+Nuova nota
+Uus märge
+
+Nessun altro testo
+Muud teksti pole
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Tere tulemast Märkmetesse\n\nKirjuta siia oma mõtted: esimene rida saab pealkirjaks ja kõik salvestub ise.\n\nMõned kiirklahvid:\n• Ctrl+N uus märge\n• Ctrl+F otsi kõigist märkmetest\n• Ctrl+L teeb täpploendi\n• Ctrl+P kinnitab märkme üles\n
+
+Scrivi una nota…
+Kirjuta märge…
+
+Fissate
+Kinnitatud
+
+Prima
+Varasemad
+
+Nota
+Märge
+
+Cerca nelle note
+Otsi märkmetest
+
+Nessuna nota
+Märkmeid pole
+
+Premi Nuova nota per cominciare.
+Alustamiseks vajuta Uus märge.
+
+Nessuna nota aperta
+Ühtegi märget pole avatud
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Vali vasakult või hakka lihtsalt tippima: märge luuakse ise.
+
+Nota fissata
+Kinnitatud märge
+
+Ultima modifica
+Viimati muudetud
+
+Salvata
+Salvestatud
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Märge läheb prügikasti: sealt saab selle veel taastada.
+
+Fissa in alto
+Kinnita üles
+
+Elimina la nota
+Kustuta märge
+
+Taglia
+Lõika
+
+Copia
+Kopeeri
+
+Elenco puntato
+Täpploend
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Pliiats
+
+Pennello
+Pintsel
+
+Evidenziatore
+Marker
+
+Gomma
+Kustutuskumm
+
+Riempimento
+Täide
+
+Linea
+Joon
+
+Rettangolo
+Ristkülik
+
+Ellisse
+Ellips
+
+Contagocce
+Pipett
+
+Impossibile aprire l'immagine
+Pilti ei õnnestu avada
+
+Non salvato: {}
+Ei salvestatud: {}
+
+Senza titolo
+Nimetu
+
+Nuovo
+Uus
+
+Apri…
+Ava…
+
+Salva con nome…
+Salvesta nimega…
+
+Tutte le foto
+Kõik fotod
+
+Preferite
+Lemmikud
+
+Le mie immagini
+Minu pildid
+
+Sfondi
+Taustapildid
+
+È lo sfondo ora
+See on nüüd taustapilt
+
+Sfondo
+Taustapilt
+
+Piccole
+Väikesed
+
+Medie
+Keskmised
+
+Grandi
+Suured
+
+Nessuna preferita
+Lemmikuid pole
+
+Apri una foto e premi il cuore (o F).
+Ava foto ja vajuta südant (või F).
+
+Nessuno sfondo
+Taustapilte pole
+
+Gli sfondi di sistema non ci sono.
+Süsteemi taustapildid puuduvad.
+
+Nessuna foto
+Fotosid pole
+
+{} di {}
+{} / {}
+
+Immagine non leggibile
+Loetamatu pilt
+
+Il file è rovinato o è troppo grande.
+Fail on rikutud või liiga suur.
+
+Tipo
+Liik
+
+Pixel
+Pikslid
+
+Dimensione
+Suurus
+
+Modificata
+Muudetud
+
+Dove
+Asukoht
+
+Dettagli
+Üksikasjad
+
+Miniature più grandi
+Suuremad pisipildid
+
+Miniature più piccole
+Väiksemad pisipildid
+
+Aggiungi alle preferite
+Lisa lemmikutesse
+
+Informazioni
+Teave
+
+Chiudi la foto
+Sulge foto
+
+Salva come
+Salvesta nimega
+
+Nome del file
+Faili nimi
+
+Nessun file
+Faile pole
+
+{}: salva
+{}: salvesta
+
+{}: apri
+{}: ava
+
+Mai
+Mitte kunagi
+
+Auto
+Auto
+
+Automatica
+Automaatne
+
+Non riuscito: {}
+Nurjus: {}
+
+Il tuo nome
+Sinu nimi
+
+Nome del dispositivo
+Seadme nimi
+
+Configurazione iniziale
+Algseadistus
+
+Risoluzione
+Eraldusvõime
+
+Fuso orario
+Ajavöönd
+
+Indirizzo automatico
+Automaatne aadress
+
+Disposizione
+Paigutus
+
+Duplica
+Peegelda
+
+Dimensione interfaccia
+Liidese suurus
+
+Disposizione dei tasti
+Klaviatuuripaigutus
+
+Generale
+Üldine
+
+Aspetto
+Välimus
+
+Suono
+Heli
+
+Tastiera
+Klaviatuur
+
+Data e ora
+Kuupäev ja kellaaeg
+
+Blocco e password
+Lukustus ja parool
+
+Accessibilità
+Hõlbustus
+
+App predefinite
+Vaikerakendused
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Juhtmeta klaviatuurid ja hiired. Otsi seadet pärast sidumisrežiimi lülitamist (tavaliselt nuppu all hoides).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Rakendustel pole õigusi, kuni neid lubad: kui neil õigust esimest korda vaja on, küsivad nad sinult. Siin saad meelt muuta.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Kellaaeg püsib võrgu olemasolul ise õige, ka suveajale üleminekul.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Ekraani paremini nägemiseks ja justOS-i kasutamiseks ilma füüsilise klaviatuurita.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Uuendus kirjutatakse justOS-i teise koopiasse: kasutusel olev jääb taaskäivitamiseni samaks ja kui uus ei käivitu, pöördutakse ise tagasi.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Rakendus, mis avab topeltklõpsuga iga failitüübi. Ainult üheks korraks: rakenduses Failid paremklõps › Ava rakendusega.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Liitutud võrkude paroolid jäävad sellesse arvutisse, kus rakendused neile ligi ei pääse. Kui ühendust pole, liitub justOS ise tugevaima tuntud võrguga.
+
+Collega
+Ühenda
+
+Scollega
+Katkesta
+
+Neutro
+Neutraalne
+
+Turchese
+Türkiis
+
+Arancione
+Oranž
+
+Rosa
+Roosa
+
+Consentito
+Lubatud
+
+Negato una volta: lo chiederà ancora una volta
+Keelatud üks kord: küsib veel korra
+
+Negato
+Keelatud
+
+Non ancora chiesto: lo chiederà quando serve
+Pole veel küsitud: küsib vajadusel
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Kui sellel arvutil see on, pole justOS-il veel selle draiverit.
+
+{} a {} · in attesa di un indirizzo
+{} → {} · aadressi ootamine
+
+Ricerca delle reti…
+Võrkude otsimine…
+
+Rete conosciuta
+Tuntud võrk
+
+Dal router: {}/{}
+Ruuterilt: {}/{}
+
+Lo chiede al router appena c'è la rete
+Küsib ruuterilt kohe, kui võrk on olemas
+
+Scritto a mano qui sotto
+Käsitsi sisestatud allpool
+
+Con il prefisso: 192.168.1.50/24
+Koos prefiksiga: 192.168.1.50/24
+
+Il router della rete
+Võrgu ruuter
+
+Vuoto: il router
+Tühi: ruuter
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Vigane aadress: näiteks 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Ei sobi sisestatud aadressiga
+
+Indirizzo salvato
+Aadress salvestatud
+
+Come ti saluta justOS
+Kuidas justOS sind tervitab
+
+La rifai al prossimo avvio
+Käivita uuesti järgmisel käivitusel
+
+Versione
+Versioon
+
+Tema
+Teema
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Aknad, dokk ja riba. Automaatne: hele kella 7–19
+
+Colore d'accento
+Rõhuvärv
+
+Pulsanti, interruttori e ciò che è selezionato
+Nupud, lülitid ja valitu
+
+Barra
+Riba
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Peidab: läheb akna alla eest ära; tuleb tagasi, kui kursor on all
+
+Dietro le finestre e nella schermata di blocco
+Akende taga ja lukustusekraanil
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Püsivara valitud: ükski videodraiver ei saa seda muuta.
+
+Testo e finestre più grandi
+Suurem tekst ja aknad
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% vajab vähemalt 1000 × 750 ekraani
+
+Fluidità
+Sujuvus
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Suurim kaadrisagedus (Automaatne: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Kõik näitavad sama töölauda
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Põhikuvariks määramiseks puuduta kuvarit: seal on kell ja dokk
+
+Il monitor a sinistra passa a destra
+Vasakpoolne kuvar läheb paremale
+
+Tutti i monitor mostrano la stessa cosa
+Kõik kuvarid näitavad sama
+
+Volume
+Helitugevus
+
+Suono di prova
+Testheli
+
+Un breve tono al volume scelto
+Lühike toon valitud helitugevusel
+
+Suono all'avvio
+Käivitusheli
+
+Quando compare la scrivania
+Kui töölaud ilmub
+
+Scheda audio
+Helikaart
+
+Volume e suoni compaiono quando ce n'è una.
+Helitugevus ja helid ilmuvad, kui see on olemas.
+
+Questa foto non si può modificare
+Seda fotot ei saa töödelda
+
+Gli sfondi di sistema non si eliminano
+Süsteemi taustapilte ei saa kustutada
+
+Nel Cestino
+Teisaldatud prügikasti
+
+Copia salvata
+Koopia salvestatud
+
+Libero
+Vaba
+
+Luce
+Heledus
+
+Contrasto
+Kontrast
+
+Calore
+Soojus
+
+Salva una copia
+Salvesta koopia
+
+manca la memoria
+mälu pole piisavalt
+
+Manca la memoria
+Mälu pole piisavalt
+
+Ruota e specchia
+Pööra ja peegelda
+
+Ritaglia
+Kärbi
+
+Ripristina
+Lähtesta
+
+la foto non si legge
+fotot ei õnnestu lugeda
+
+la foto è cambiata nel frattempo
+foto on vahepeal muutunud
+
+modificata
+muudetud
+
+Riduci movimento
+Vähenda liikumist
+
+Finestre e barra cambiano subito, senza animazioni
+Aknad ja riba muutuvad kohe, animatsioonideta
+
+Contrasto elevato
+Suur kontrastsus
+
+Finestre opache, testo e bordi più netti
+Läbipaistmatud aknad, teravam tekst ja servad
+
+Segue il puntatore. Anche con Just + e Just -
+Järgib kursorit. Ka klahvidega Just + ja Just -
+
+Scrivi con il mouse o con il tocco
+Tipi hiire või puutega
+
+Cerca se c'è una versione nuova di justOS
+Kontrolli, kas justOS-ist on uus versioon
+
+Chiedo l'ultima versione
+Küsin uusimat versiooni
+
+La {} è l'ultima versione
+Versioon {} on uusim
+
+justOS {} è pronto da installare
+justOS {} on installimiseks valmis
+
+justOS {} è nelle release su GitHub
+justOS {} on GitHubi väljalasetes
+
+{}%, accanto a questo sistema
+{}%, selle süsteemi kõrvale
+
+justOS {} parte al prossimo riavvio
+justOS {} käivitub järgmisel taaskäivitusel
+
+Le app del Negozio sono aggiornate
+Poe rakendused on ajakohased
+
+1 app da aggiornare
+1 rakendus uuendada
+
+{} app da aggiornare
+{} rakendust uuendada
+
+Copia in uso
+Kasutusel koopia
+
+Quella che parte adesso
+See, mis praegu käivitub
+
+L'altra copia
+Teine koopia
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Tagasi minekuks: Arvuti teave › Uuendused
+
+Firefox si installa dal Negozio
+Firefox installitakse Poest
+
+Si aprono con un doppio clic in File
+Need avanevad failides topeltklõpsuga
+
+Le lettere e i simboli dei tasti
+Klahvide tähed ja sümbolid
+
+Presa dalla rete
+Võrgust
+
+Dalla rete, appena c'è la connessione
+Võrgust, kohe kui ühendus on olemas
+
+Dall'orologio del computer
+Arvuti kellast
+
+Ora automatica
+Määra kellaaeg automaatselt
+
+Con l'ora legale dove c'è
+Suveajaga seal, kus see kehtib
+
+Orologio del computer in UTC
+Arvuti kell UTC-ajas
+
+Lascialo spento se sul computer c'è anche Windows
+Jäta välja, kui arvutis on ka Windows
+
+Chiesta per sbloccare il computer
+Küsitakse arvuti avamisel
+
+Nessuna: il computer si sblocca senza
+Puudub: arvuti avaneb ilma
+
+Blocca dopo
+Lukusta pärast
+
+Senza usare il computer
+Ilma arvutit kasutamata
+
+Compare qui quando justOS ne trova uno.
+Ilmub siia, kui justOS selle leiab.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Mõne sekundi jooksul: klaviatuurid, hiired ja muud lähedal olevad seadmed
+
+Cerca dispositivi
+Otsi seadmeid
+
+non associato
+sidumata
+
+Nessuna app ha ancora chiesto qualcosa.
+Ükski rakendus pole veel midagi küsinud.
+
+Quando un'app lo chiederà, la troverai qui.
+Kui rakendus seda küsib, leiad selle siit.
+
+Tutti i permessi
+Kõik õigused
+
+Nessuna app l'ha chiesto
+Ükski rakendus pole seda küsinud
+
+{} app, non ancora chiesto
+{} rakendust, veel küsimata
+
+Scuro
+Tume
+
+Chiaro
+Hele
+
+Automatico
+Automaatne
+
+Sempre visibile
+Alati nähtav
+
+Si nasconde
+Peidab
+
+Spenta
+Väljas
+
+Prova
+Test
+
+Chiedi di nuovo
+Küsi uuesti
+
+Indietro
+Tagasi
+
+Apri il Negozio
+Ava Pood
+
+Scambia
+Vaheta
+
+Disconnetti
+Katkesta
+
+Connetti
+Ühenda
+
+Risultati per “{}”
+Tulemused päringule „{}“
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Rakendused, mis võivad küsida õigust {}. Väljas: keelatud, rohkem ei küsita.
+
+Imposta
+Määra
+
+Nuova password
+Uus parool
+
+Togli
+Eemalda
+
+Usa
+Kasuta
+
+Password della rete
+Võrgu parool
+
+Principale
+Põhiline
+
+Non si può cambiare ora
+Praegu ei saa muuta
+
+Password tolta
+Parool eemaldatud
+
+Password impostata
+Parool määratud
+
+Nome salvato
+Nimi salvestatud
+
+Al prossimo avvio
+Järgmisel käivitusel
+
+Monitor principale cambiato
+Põhikuvar muudetud
+
+Monitor scambiati
+Kuvarid vahetatud
+
+Monitor affiancati
+Kuvarid kõrvuti
+
+Monitor duplicati
+Kuvarid peegeldatud
+
+Risoluzione non disponibile
+Eraldusvõime pole saadaval
+
+Dimensione non disponibile
+Suurus pole saadaval
+
+Di nuovo dal router
+Jälle ruuterilt
+
+Fuso orario cambiato
+Ajavöönd muudetud
+
+Tastiera cambiata
+Klaviatuur muudetud
+
+Bluetooth spento
+Bluetooth väljas
+
+Bluetooth acceso
+Bluetooth sees
+
+Nessun dispositivo trovato
+Seadmeid ei leitud
+
+Trovato un dispositivo
+Leiti seade
+
+Associato e collegato
+Seotud ja ühendatud
+
+Collegato
+Ühendatud
+
+Scollegato
+Ühendus katkestatud
+
+Dimenticato: per usarlo di nuovo va associato
+Unustatud: kasutamiseks seo uuesti
+
+Sezione precedente
+Eelmine jaotis
+
+Sezione successiva
+Järgmine jaotis
+
+Risoluzione dello schermo
+Ekraani eraldusvõime
+
+Blocco automatico
+Automaatlukustus
+
+Processi e uso del processore
+Protsessid ja protsessori koormus
+
+App e aggiornamenti
+Rakendused ja uuendused
+
+File eliminati
+Kustutatud failid
+
+Calcolo
+Arvutus
+
+Invio per copiarlo
+Kopeerimiseks vajuta Enter
+
+App di justOS
+justOS-i rakendused
+
+Inizio
+Avaleht
+
+Contenuto
+Sisu
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofon pole lubatud: muuda seda: Seaded › Privaatsus
+
+Nessun microfono collegato: si registra silenzio
+Mikrofoni pole ühendatud: salvestatakse vaikus
+
+Non si sente: {}
+Ei saa esitada: {}
+
+Impossibile leggere la registrazione
+Salvestist ei õnnestu lugeda
+
+Registrazioni
+Salvestised
+
+Nessuna registrazione
+Salvestisi pole
+
+Premi il tasto rosso per cominciare.
+Alustamiseks vajuta punast nuppu.
+
+Usare il microfono?
+Kas kasutada mikrofoni?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Helisalvesti salvestab mikrofonist ainult siis, kui vajutad nuppu.
+
+Interrompi
+Peata
+
+Registra
+Salvesta
+
+Senza il microfono non si registra
+Ilma mikrofonita ei saa salvestada
+
+Programmati
+Ajastatud
+
+Contrassegnati
+Lipuga
+
+Completati
+Lõpetatud
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Proovi justOS-i rakendusi\nVali seadetes taustapilt\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Proovi justOS-i rakendusi\nVali seadetes taustapilt\n[x] Käivita justOS\n
+
+Le mie liste
+Minu loendid
+
+Nome della lista
+Loendi nimi
+
+Nuova lista
+Uus loend
+
+Niente da fare
+Pole midagi teha
+
+1 da fare
+1 ülesanne
+
+{} da fare
+{} ülesannet
+
+Nuovo promemoria (Invio per aggiungerlo)
+Uus meeldetuletus (lisamiseks Enter)
+
+Nessuno completato
+Ühtegi pole lõpetatud
+
+Quello che spunti finisce qui.
+Siia satub see, mille ära märgid.
+
+Niente per oggi
+Tänaseks pole midagi
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Siin on täna (või varem) tähtuvad meeldetuletused.
+
+Niente in programma
+Midagi pole ajastatud
+
+Dai un giorno a un promemoria: compare qui.
+Anna meeldetuletusele päev: see ilmub siia.
+
+Nessun contrassegno
+Lipuga midagi pole
+
+Contrassegna un promemoria con F.
+Lisa meeldetuletusele lipp klahviga F.
+
+Niente da fare. Ottimo!
+Pole midagi teha. Tore!
+
+Scrivi sopra per aggiungere un promemoria.
+Meeldetuletuse lisamiseks tipi üles.
+
+Nuovo promemoria
+Uus meeldetuletus
+
+Contrassegna
+Lipp
+
+Scadenza
+Tähtaeg
+
+Tra una settimana
+Nädala pärast
+
+Scopri
+Avasta
+
+Installate
+Installitud
+
+Tutte
+Kõik
+
+Risultati
+Tulemused
+
+In evidenza
+Esiletõstetud
+
+Tutte le app
+Kõik rakendused
+
+Nessuna app installata dal Negozio
+Poest pole ühtegi rakendust installitud
+
+Nessuna app
+Rakendusi pole
+
+Cerca «{}» su GitHub
+Otsi „{}“ GitHubist
+
+Aggiorno il catalogo…
+Kataloogi uuendamine…
+
+Ottieni
+Hangi
+
+La trovi tra le applicazioni.
+Leiad selle rakenduste hulgast.
+
+Si usa nel Terminale.
+Seda kasutatakse terminalis.
+
+Installazione non riuscita: {}
+Installimine nurjus: {}
+
+Serve una connessione a internet.
+Vaja on internetiühendust.
+
+Controlla ora
+Kontrolli kohe
+
+Aggiorna tutte
+Uuenda kõiki
+
+Aggiorna le app automaticamente
+Uuenda rakendusi automaatselt
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Iga kuue tunni järel; avatud rakendus uueneb sulgemisel
+
+Le tue app sono aggiornate
+Sinu rakendused on ajakohased
+
+Chiede anche: {}
+Küsib ka: {}
+
+Si installa quando chiudi l'app
+Installitakse, kui sulged rakenduse
+
+Scaricato
+Allalaaditud
+
+Aggiornata
+Uuendatud
+
+Puoi installarla di nuovo quando vuoi.
+Saad selle igal ajal uuesti installida.
+
+Non si è potuta rimuovere: {}
+Eemaldamine ei õnnestunud: {}
+
+Cerco su GitHub…
+Otsin GitHubist…
+
+GitHub non risponde
+GitHub ei vasta
+
+«{}» su GitHub
+„{}“ GitHubis
+
+Nessun progetto trovato
+Projekte ei leitud
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Selles väljalaskes pole justOS-i versiooni (staatiline Linux, Windows x64 ega Android).
+
+app per justOS
+rakendus justOS-ile
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+justOS GitHubi rakendusi ei kontrolli: installi ainult usaldusväärseid projekte.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Kleebi projekti link: justOS leiab õige versiooni ja küsib, kas installida.
+
+Incolla un link con Ctrl+V
+Kleebi link klahvidega Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Väljalaske failide hulgas peavad olema (staatilised) Linuxi programmid, Windows x64 programmid või Androidi rakendused.
+
+Questo non sembra un link di GitHub
+See ei paista GitHubi lingina
+
+Un link è fatto così: github.com/autore/progetto
+Link näeb välja nii: github.com/autor/projekt
+
+Cerco una versione di {} per justOS…
+Otsin {} versiooni justOS-ile…
+
+{} non ha ancora pubblicato release.
+{} pole veel ühtegi väljalaset avaldanud.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Üheski projekti {} väljalaskes (uusim on {}) pole programmi staatilisele Linuxile, Windows x64-le ega Androidile.
+
+Nessuna versione per justOS
+justOS-i versiooni pole
+
+Nessuna descrizione
+Kirjeldust pole
+
+{} · app per justOS
+{} · rakendus justOS-ile
+
+È installata.
+See on installitud.
+
+La sto installando…
+Installin…
+
+Altri file di questa versione
+Selle versiooni muud failid
+
+Rimuovi
+Eemalda
+
+{} · {} di {}
+{} · {} / {}
+
+Ultima
+Uusim
+
+Provenienza
+Päritolu
+
+Fonte
+Allikas
+
+Licenza
+Litsents
+
+Novità
+Mis on uut
+
+Descrizione
+Kirjeldus
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nÕigused: see võib küsida luba {}. Esimesel korral otsustad sina ja saad seda muuta: Seaded, Rakenduste privaatsus.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nSaadaval on versioon {} (sul on {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nSeda kasutatakse terminalis käsuga „{}“.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nSee on Windowsi programm: justOS käivitab selle winruniga, mis tunneb osa Windowsi funktsioone.
+
+Controlla gli aggiornamenti
+Kontrolli uuendusi
+
+Categorie
+Kategooriad
+
+Cerca app
+Otsi rakendusi
+
+il catalogo non è disponibile ({})
+kataloog pole saadaval ({})
+
+il catalogo è danneggiato
+kataloog on rikutud
+
+il catalogo è vuoto
+kataloog on tühi
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub palub enne uut otsingut veidi oodata
+
+GitHub ha mandato una risposta illeggibile
+GitHub saatis loetamatu vastuse
+
+la firma dell'indice è illeggibile
+indeksi allkiri on loetamatu
+
+la firma dell'indice non è valida
+indeksi allkiri pole kehtiv
+
+l'indice è illeggibile
+indeks on loetamatu
+
+l'indice ({}) è più vecchio di uno già visto ({})
+indeks ({}) on vanem kui juba nähtu ({})
+
+il file scaricato non corrisponde all'indice
+allalaaditud fail ei vasta indeksile
+
+l'aggiornamento non è scaricato
+uuendus pole alla laaditud
+
+sto già controllando
+juba kontrollin
+
+È disponibile una nuova versione di {}.
+{} uus versioon on saadaval.
+
+{} app hanno una nuova versione.
+{} rakendusel on uus versioon.
+
+Aggiornamenti disponibili
+Uuendused saadaval
+
+{} Apri il Negozio.
+{} Ava Pood.
+
+nessun aggiornamento per questa app
+selle rakenduse jaoks uuendust pole
+
+{} è aggiornata
+{} on uuendatud
+
+Ora c'è la versione {}.
+Nüüd on installitud versioon {}.
+
+Aggiornamento non riuscito
+Uuendamine nurjus
+
+solo il sistema può farlo
+seda saab teha ainult süsteem
+
+scaricato, aspetta il tuo consenso
+alla laaditud, ootab sinu nõusolekut
+
+scaricato, si installa alla chiusura
+alla laaditud, installitakse sulgemisel
+
+non riuscito: {}
+nurjus: {}
+
+Altro
+Muu
+
+Copiato
+Kopeeritud
+
+Schermo copiato
+Ekraan kopeeritud
+
+Cerca un comando
+Otsi käsku
+
+Nessun comando trovato
+Käske ei leitud
+
+Pulisci
+Puhasta
+
+Copia tutto
+Kopeeri kõik
+
+Pulisci lo schermo
+Puhasta ekraan
+
+Interrompi il comando
+Katkesta käsk
+
+Non si può aprire: {}
+Ei saa avada: {}
+
+File troppo grande (limite: 4 MiB)
+Fail on liiga suur (piirang: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Pole tekstifail (vigane UTF-8 või NUL-baidid)
+
+Niente da sostituire
+Pole midagi asendada
+
+Testo più grande
+Suurem tekst
+
+Testo più piccolo
+Väiksem tekst
+
+Carattere monospaziato
+Püsisammfont
+
+Numeri di riga
+Reanumbrid
+
+Recenti
+Hiljutised
+
+I file che apri o salvi compaiono qui.
+Avatud või salvestatud failid ilmuvad siia.
+
+Apri un file…
+Ava fail…
+
+Non ancora salvato
+Pole veel salvestatud
+
+Vai alla riga (1–{})
+Mine reale (1–{})
+
+Trova
+Otsi
+
+Sostituisci con
+Asenda tekstiga
+
+Sostituisci
+Asenda
+
+Modificato
+Muudetud
+
+Salvato
+Salvestatud
+
+Trova successivo
+Otsi järgmine
+
+Vai alla riga…
+Mine reale…
+
+Ingrandisci il testo
+Suurenda teksti
+
+Riduci il testo
+Vähenda teksti
+
+Dimensione normale
+Tavaline suurus
+
+Il file non c'è più
+Faili pole enam
+
+Il testo è stato salvato in Documenti come «{}».
+Tekst salvestati kausta Dokumendid nimega „{}“.
+
+ · {} di {}
+ · {} / {}
+
+Adatta
+Sobita
+
+Il file è rovinato o in un formato che justOS non legge.
+Fail on rikutud või vormingus, mida justOS ei loe.
+
+Dimensioni
+Mõõtmed
+
+Sullo schermo
+Ekraanil
+
+girata di {}°
+pööratud {}°
+
+Peso
+Faili suurus
+
+Adatta alla finestra
+Sobita aknaga
+
+Dimensioni reali
+Tegelik suurus
+
+Ingrandisci
+Suurenda
+
+Riduci
+Vähenda
+
+Ruota a destra
+Pööra paremale
+
+Ruota a sinistra
+Pööra vasakule
+
+Immagine precedente
+Eelmine pilt
+
+Immagine successiva
+Järgmine pilt
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just-klahv või Just+Tühik otsimiseks ja avamiseks
+
+Barra delle applicazioni
+Tegumiriba
+
+Il dock in basso: le app aperte e quelle che tieni
+Dokk all: avatud rakendused ja need, mida seal hoiad
+
+Esplora file (Win+E)
+Failiuurija (Win+E)
+
+File, con Just+E
+Failid, klahvidega Just+E
+
+Pannello di controllo
+Juhtpaneel
+
+Impostazioni, con Just+,
+Seaded, klahvidega Just+,
+
+Gestione attività, con gli stessi tasti
+Tegumihaldur, samade klahvidega
+
+Uguali: la finestra dopo, chiudi la finestra
+Samad: järgmine aken, sulge aken
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D näitab töölauda, Just+L lukustab
+
+Visualizzazione attività (Win+Tab)
+Tegumivaade (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: aknad ja töölauad
+
+Strumento di cattura (Win+Maiusc+S)
+Lõiketööriist (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; kogu ekraan: PrtSc
+
+Si aprono con un doppio clic (Wine è già dentro)
+Need avanevad topeltklõpsuga (Wine on sisse ehitatud)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS-i, FAT32 ja exFAT-i saab lugeda ja kirjutada
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Seaded › Hõlbustus: suurendusklaas, kontrast, ekraaniklaviatuur
+
+Arrivi da Windows?
+Tuled Windowsist?
+
+Ecco dove trovi quello che usavi.
+Siit leiad selle, mida kasutasid.
+
+Ho capito
+Selge
+
+non parte: {}
+ei käivitu: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot lõpetas koodiga {}, prefiks valmis: {}
+
+meno di un minuto
+alla minuti
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+kasutada kaamerat
+
+Microfono
+Mikrofon
+
+usare il microfono
+kasutada mikrofoni
+
+Posizione
+Asukoht
+
+conoscere la tua posizione
+teada sinu asukohta
+
+usare la rete
+kasutada võrku
+
+usare il Bluetooth
+kasutada Bluetoothi
+
+Cartella {}
+Kaust {}
+
+accedere al disco {}:
+pääseda kettale {}:
+
+accedere alla cartella {}
+pääseda kausta {}
+
+Consentire a {} di {}?
+Kas lubada rakendusel {} {}?
+
+Potrà scattare foto e registrare video.
+See saab pildistada ja videot salvestada.
+
+Potrà registrare l'audio.
+See saab heli salvestada.
+
+Potrà sapere dove si trova il computer.
+See saab teada, kus arvuti asub.
+
+Potrà collegarsi a Internet.
+See saab internetiga ühenduda.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+See saab Bluetooth-seadmeid otsida, siduda ja ühendada.
+
+Potrà mostrarti avvisi sulla scrivania.
+See saab näidata sulle töölaual teateid.
+
+Potrà leggere e cambiare i file che ci sono.
+See saab seal olevaid faile lugeda ja muuta.
+
+Ho capito, cancella questo disco
+Saan aru, kustuta see ketas
+
+la chiavetta
+USB-pulk
+
+dal CD
+CD-lt
+
+il CD
+CD
+
+dalla scheda di memoria
+mälukaardilt
+
+la scheda
+mälukaart
+
+da un disco esterno
+väliselt kettalt
+
+il disco esterno
+väline ketas
+
+dal disco esterno
+väliselt kettalt
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox on juba installitud: leiad selle klahvidega Ctrl+Space nagu iga rakenduse, faili või seade.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space otsib rakendusi, faile ja seadeid ning arvutab ka.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windowsi ja Linuxi rakendused avanevad topeltklõpsuga: Wine on juba installitud.
+
+I programmi per Linux si aprono con un doppio clic.
+Linuxi programmid avanevad topeltklõpsuga.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS-i uuendused lähevad süsteemi teise pesasse: kui uus versioon ei käivitu, naaseb arvuti ise eelmisele.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Poes on mänge, nagu 2048 ja Sudoku, ning tööriistu, nagu BusyBox ja Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Vali seadetes hele või tume teema.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 näitab kõiki aknaid ja virtuaalseid töölaudu.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L lukustab ekraani; PrtSc salvestab kuvatõmmise kausta Pildid.
+
+Manca meno di un minuto
+Jäänud on alla minuti
+
+Manca circa un minuto
+Jäänud on umbes minut
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Ketas „{}“ on muutunud: kontrolli seda ja vali uuesti.
+
+Il disco «{}» non c'è più.
+Ketast „{}“ pole enam.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Ketas „{}“ on muutunud või kadunud: kontrolli ja vali uuesti.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS töötab praegu {}. Installi see selle arvuti kettale: siis käivitub see sealt kiiremini ja {} pole enam vajalik.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+See võtab mõne minuti, seejärel eemaldad {} ja taaskäivitad.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Vaja on vähemalt {} ketast. Enne kustutamist küsin.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Kui valid ainult proovimise, ei puututa ühtegi ketast.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CD-lt installitakse CD süsteem, ilma Firefoxi ja Wine'ita.
+
+Scegli il disco
+Vali ketas
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Vaba ruumiga ketastele saab installida olemasoleva kõrvale.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Kõik valitud kettal olev kustutatakse.
+
+Non trovo dischi su cui installare justOS
+Ei leia ühtegi ketast, kuhu justOS installida
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Ketast, millelt justOS töötab ({}), siin ei näidata. Ühenda teine ketas: see ilmub ise.
+
+{} dischi: scorri per vederli tutti
+{} ketast: kõigi nägemiseks keri
+
+Come installare justOS?
+Kuidas justOS installida?
+
+Sul disco «{}» · {} · {}
+Kettale „{}“ · {} · {}
+
+Accanto a quello che c'è
+Olemasoleva kõrvale
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Midagi ei kustutata: justOS läheb ketta vabale ruumile ({}). Sisselülitamisel valid, milline süsteem käivitada.
+
+Su tutto il disco
+Kogu kettale
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Ketas {}: kõik kustutatakse ja alles jääb ainult justOS.
+
+Consigliato
+Soovitatav
+
+Cancellare questo disco?
+Kas kustutada see ketas?
+
+Questo disco {}.
+See ketas {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS läheb ketta vabale ruumile ({}) oma partitsiooni: olemasolevat ei puututa. Taaskäivitamisel avaneb justOS; pärast seda käivitub arvuti nagu alati ja justOS valitakse alglaadimismenüüst (F12, F11 või Esc kohe pärast sisselülitamist).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Kui jätkad, kustutatakse kõik sellel kettal jäädavalt: failid, fotod, programmid ja teised operatsioonisüsteemid. Seda ei saa taastada.
+
+su «{}» · {}
+kettal „{}“ · {}
+
+Passo {} di {}
+Samm {} / {}
+
+Lo sapevi?
+Kas teadsid?
+
+Non spegnere il computer e non togliere {}.
+Ära lülita arvutit välja ja jäta {} sisse.
+
+justOS è installato
+justOS on installitud
+
+il disco
+ketas
+
+Togli {} e riavvia: si aprirà justOS.
+Eemalda {} ja taaskäivita: avaneb justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Eemalda {} ja taaskäivita: arvuti käivitusseade on siis {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Pärast seda käivitub arvuti nagu alati: justOS-i käivitamiseks vali see alglaadimismenüüst, mis avaneb tavaliselt F12, F11 või Esc vajutamisel kohe pärast sisselülitamist.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Kui {} käivitub uuesti või justOS-i ei leita, vali arvuti alglaadimismenüüst {}: see avaneb tavaliselt F12, F11 või Esc vajutamisel kohe pärast sisselülitamist.
+
+L'installazione non è riuscita
+Installimine nurjus
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Kettal olnut ei puututud. Võid uuesti proovida.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Ketas {} kirjutati osaliselt üle: sellel olnu on kadunud ja praegusel kujul see ei käivitu. Võid uuesti proovida.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Kettale ei kirjutatud midagi: see on nagu enne.
+
+Cancella e installa
+Kustuta ja installi
+
+Avanti
+Edasi
+
+Prova senza installare
+Proovi installimata
+
+Continua a provare
+Jätka proovimist
+
+Preparo il disco
+Ketta ettevalmistamine
+
+Copio il sistema
+Süsteemi kopeerimine
+
+Copio le applicazioni
+Rakenduste kopeerimine
+
+Verifico la copia
+Koopia kontrollimine
+
+Ultimi ritocchi
+Viimased lihvid
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: sektorit {} ei saa lugeda (viga {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: sektorit {} ei saa kirjutada (viga {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: ketas ei kinnita kirjutamist (viga {})
+
+è vuoto
+on tühi
+
+contiene dati che justOS non riconosce
+sisaldab andmeid, mida justOS ei tunne
+
+Windows (cifrato con BitLocker)
+Windows (BitLockeriga krüptitud)
+
+dati di justOS («{}»)
+justOS-i andmed („{}“)
+
+dati che justOS non riconosce
+andmed, mida justOS ei tunne
+
+contiene solo una partizione di avvio
+sisaldab ainult alglaadimispartitsiooni
+
+protetto da scrittura
+kirjutuskaitstud
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{}-baidised sektorid: praegu läheb justOS ainult 512-baidiste sektoritega ketastele
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS kasutab ketta mahust ({}) esimesed 2,2 TB
+
+Disco senza nome
+Nimetu ketas
+
+l'immagine del sistema non ha un'intestazione valida
+süsteemitõmmisel pole kehtivat päist
+
+l'immagine del sistema è danneggiata
+süsteemitõmmis on rikutud
+
+manca {}, che serve all'avvio sicuro
+puudub {}, mida turvaline alglaadimine vajab
+
+i caricatori del disco di avvio non sono validi
+alglaadimisketta laadurid pole kehtivad
+
+il disco di avvio non ha il caricatore BIOS di justOS
+alglaadimiskettal pole justOS-i BIOS-laadurit
+
+la partizione di avvio finisce prima
+alglaadimispartitsioon lõpeb enneaegu
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} puudub: see justOS-i koopia ei saa ennast installida
+
+{}: i caricatori non sono validi
+{}: laadurid pole kehtivad
+
+il caricatore UEFI non è valido
+UEFI laadur pole kehtiv
+
+un'installazione è già in corso
+installimine juba käib
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} pole ketas, kuhu justOS installida (töötava süsteemi ketas pole seda kunagi)
+
+{} non si può usare: {}
+ketast {} ei saa kasutada: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: ketas on liiga väike: vaja on vähemalt {}
+
+la partizione di avvio non ha posto
+alglaadimispartitsioonil pole ruumi
+
+non riesco a staccare il volume {}: dal disco: {}
+köidet {}: ei õnnestu kettalt lahutada: {}
+
+inizio del disco
+ketta algus
+
+il disco è troppo piccolo
+ketas on liiga väike
+
+partizione di avvio
+alglaadimispartitsioon
+
+controllo della partizione di avvio
+alglaadimispartitsiooni kontrollimine
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+tagasi loetud BIOS-laadur ei klapi: kettaga on probleeme
+
+volume di sistema
+süsteemiköide
+
+il volume scritto non si rilegge
+kirjutatud köidet ei õnnestu tagasi lugeda
+
+{}: riletto non è una cartella
+{}: tagasi lugedes pole see kaust
+
+{}: il collegamento riletto non corrisponde
+{}: tagasi loetud link ei klapi
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: kettalt tagasi loetud fail ei klapi: kettaga on probleeme
+
+controllo del volume
+köite kontrollimine
+
+il controllo del volume scritto ha trovato {} problemi
+kirjutatud köite kontrollimisel leiti {} probleemi
+
+non riesco ad avviare l'installazione
+installimist ei õnnestu alustada
+
+il disco di avvio non ha la partizione EFI
+alglaadimiskettal pole EFI partitsiooni
+
+la partizione EFI esce dal disco
+EFI partitsioon ulatub üle ketta lõpu
+
+nella partizione EFI manca {}
+EFI partitsioonil puudub {}
+
+{} non è valido
+{} pole kehtiv
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+ketta partitsioonitabel (GPT) pole terve: ma ei puutu seda
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT varukoopia ei klapi: paranda see enne Windowsiga (või partitsioneerimisprogrammiga)
+
+la GPT riletta non corrisponde: il disco ha problemi
+tagasi loetud GPT ei klapi: kettaga on probleeme
+
+il disco è protetto da scrittura
+ketas on kirjutuskaitstud
+
+il disco ha settori da {} byte
+kettal on {}-baidised sektorid
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+kettal pole EFI partitsiooni: sellel olev ei käivitu UEFI režiimis
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+kettal pole vaba ruumi: tee ruumi partitsiooni kahandades (Windowsis: Kettahaldus, „Kahanda köidet“)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+kettal on vaba ruumi {}, vaja on vähemalt {}: tee ruumi partitsiooni kahandades (Windowsis: Kettahaldus, „Kahanda köidet“)
+
+{} non è un disco su cui installare justOS
+{} pole ketas, kuhu justOS installida
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+ketta {} kinnituskood pole {}: ketas on muutunud või kood on vale
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS käivitus BIOS-režiimis: taaskäivita ja vali USB-pulga UEFI kirje
+
+la partizione EFI è sparita
+EFI partitsioon on kadunud
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI partitsioon on 32-bitise LBA piirist kaugemal
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI partitsioonil on vaba {}, vaja on umbes {}
+
+la GPT del disco non ha più posti per una partizione
+ketta GPT-s pole enam partitsioonile ruumi
+
+lo spazio libero esce dal disco
+vaba ruum ulatub üle ketta lõpu
+
+controllo della partizione EFI
+EFI partitsiooni kontrollimine
+
+{} non si ritrova nella partizione EFI
+{} ei leidu enam EFI partitsioonil
+
+{}: la dimensione riletta non corrisponde
+{}: tagasi loetud suurus ei klapi
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+tagasi loetud UEFI laadur ei klapi: kettaga on probleeme
+
+{} riletto non corrisponde: il disco ha problemi
+tagasi loetud {} ei klapi: kettaga on probleeme
+
+i caricatori BIOS riletti non corrispondono
+tagasi loetud BIOS-laadurid ei klapi
+
+BOOT.CTL riletto non corrisponde
+tagasi loetud BOOT.CTL ei klapi
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+tagasi loetud süsteemipesa ei klapi: kettaga on probleeme
+
+tabella delle partizioni
+partitsioonitabel
+
+l'MBR riletto non corrisponde: il disco ha problemi
+tagasi loetud MBR ei klapi: kettaga on probleeme
+
+voce di avvio
+alglaadimiskirje
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS on installitud, kuid püsivara ei võtnud alglaadimiskirjet vastu ({}): käivita see arvuti alglaadimismenüüst, valides faili {}
+
+il disco «{}» è stato scollegato durante l'installazione
+ketas „{}“ eemaldati installimise ajal
+
+{}: non è un nome 8.3
+{}: pole 8.3 nimi
+
+la partizione di avvio è piena
+alglaadimispartitsioon on täis
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB alglaadimispartitsioon ei saa olla FAT16
+
+troppi file nella partizione di avvio
+alglaadimispartitsioonil on liiga palju faile
+
+la partizione di avvio non è FAT
+alglaadimispartitsioon pole FAT
+
+la partizione di avvio non è FAT16
+alglaadimispartitsioon pole FAT16
+
+la FAT della partizione di avvio gira in tondo
+alglaadimispartitsiooni FAT on tsüklis
+
+la FAT della partizione di avvio è danneggiata
+alglaadimispartitsiooni FAT on rikutud
+
+un file della partizione di avvio ha meno dati della sua dimensione
+alglaadimispartitsiooni failis on andmeid vähem kui selle suurus
+
+{} non c'è nella partizione di avvio
+alglaadimispartitsioonil pole faili {}
+
+{} è una cartella
+{} on kaust
+
+{}: non è un nome breve FAT
+{}: pole FAT lühinimi
+
+la partizione EFI non è FAT32
+EFI partitsioon pole FAT32
+
+la partizione EFI ha settori da {} byte
+EFI partitsioonil on {}-baidised sektorid
+
+la partizione EFI ha un settore di avvio non valido
+EFI partitsioonil on vigane alglaadimissektor
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI partitsioonil on tsükliline klastriahel
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI partitsioonil pole piisavalt järjestikust vaba ruumi
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} on EFI partitsioonil juba olemas, kuid pole kaust
+
+{} c'è già nella partizione EFI
+{} on EFI partitsioonil juba olemas
+
+la partizione EFI ha cartelle troppo annidate
+EFI partitsioonil on liiga sügavalt pesastatud kaustad
+
+{}: errore del disco ({})
+{}: kettaviga ({})
+
+non c'è il volume di sistema
+süsteemiköidet pole
+
+il disco di sistema non c'è
+süsteemiketas puudub
+
+il disco di sistema non ha settori da 512 byte
+süsteemikettal pole 512-baidiseid sektoreid
+
+il disco di sistema non ha gli slot di justOS
+süsteemikettal pole justOS-i pesasid
+
+BOOT.CTL è danneggiato
+BOOT.CTL on rikutud
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL ei vasta kettale
+
+questo sistema non è partito da uno slot
+see süsteem ei käivitunud pesast
+
+lo slot in uso non ha un'intestazione valida
+kasutusel oleval pesal pole kehtivat päist
+
+lo slot in uso è più grande del suo spazio
+kasutusel olev pesa on oma ruumist suurem
+
+lo slot in uso è danneggiato sul disco
+kasutusel olev pesa on kettal rikutud
+
+sto già cambiando gli slot di sistema
+süsteemipesasid juba muudetakse
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+see süsteem ei käivitunud pesast (CD või pesadeta ketas)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+see versioon on veel prooviks: proovi mõne sekundi pärast uuesti
+
+non è un'immagine di sistema di justOS
+pole justOS-i süsteemitõmmis
+
+l'immagine di sistema è troncata
+süsteemitõmmis on poolik
+
+l'immagine di sistema è danneggiata
+süsteemitõmmis on rikutud
+
+l'immagine ({}) non entra nello slot ({})
+tõmmis ({}) ei mahu pessa ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+kettalt tagasi loetud pesa ei klapi: kettaga on probleeme
+
+l'intestazione dello slot non si rilegge
+pesa päist ei õnnestu tagasi lugeda
+
+non c'è nessun cambio in attesa
+ootel muudatust pole
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+see versioon on veel prooviks: kui see ei tööta, pöördub justOS ise tagasi
+
+nell'altro slot non c'è una versione che ha funzionato
+teises pesas pole töötanud versiooni
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Uus versioon ei käivitunud: justOS pöördus tagasi versioonile {}.
+
+Scegli la tastiera
+Vali klaviatuur
+
+Potrai cambiarla dopo nelle Impostazioni.
+Saad seda hiljem seadetes muuta.
+
+justOS cerca da solo la rete.
+justOS otsib võrku ise.
+
+Il tuo account
+Sinu konto
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Nimi kuvatakse töölaual. Parool pole kohustuslik.
+
+Così il computer si chiama in casa e in rete.
+Arvuti nimi kodus ja võrgus.
+
+Controlla che l'orologio sia giusto.
+Kontrolli, et kell oleks õige.
+
+Privacy e aggiornamenti
+Privaatsus ja uuendused
+
+Decidi che cosa può fare da solo.
+Otsusta, mida see võib ise teha.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Teema, suurus, riba ja taustapilt: neid saad muuta ka hiljem.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Seo oma telefon: failid, teatised ja kõned arvutis.
+
+Scegli i profili
+Vali profiilid
+
+Anche più d'uno: i programmi si installano da soli.
+Võib valida mitu: programmid installitakse ise.
+
+Aggiornamenti automatici
+Automaatsed uuendused
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Rakendused uuenevad ise, iga kord küsimata.
+
+Un breve suono quando appare la scrivania.
+Lühike heli töölaua ilmumisel.
+
+Widget sulla scrivania
+Töölauavidinad
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Tervitus, kalender ja süsteem; paiguta neid töölaua menüüst.
+
+Password debole: più lunga è meglio
+Nõrk parool: pikem on parem
+
+Password discreta
+Rahuldav parool
+
+Password buona
+Hea parool
+
+Nessuna risposta: il cavo è collegato?
+Vastust pole: kas kaabel on ühendatud?
+
+Cerco la rete…
+Võrgu otsimine…
+
+Iniziamo
+Alustame
+
+Inizia
+Alusta
+
+Continua senza rete
+Jätka ilma võrguta
+
+Salta
+Jäta vahele
+
+Prepariamo il computer in pochi passi.
+Seadistame arvuti mõne sammuga.
+
+Ci vuole meno di un minuto.
+See võtab alla minuti.
+
+Layout italiano
+Itaalia paigutus
+
+Prova a scrivere qui
+Proovi siia tippida
+
+Scrivi qualcosa
+Tipi midagi
+
+Ripeti la password
+Korda parooli
+
+Senza password: chiunque può aprire il computer.
+Paroolita: igaüks saab arvuti avada.
+
+Le password non coincidono.
+Paroolid ei kattu.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Täpitähtedeta tähed, numbrid ja sidekriipsud. Ruuter, teised arvutid ja Linuxi programmid näevad seda.
+
+Anno
+Aasta
+
+Ore
+Tunnid
+
+Minuti
+Minutid
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Kontrolli kellaaega: kui see on vale, paranda nuppudega + ja -. Ajavööndit saad muuta seadetes.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Poe rakendused näevad ainult oma kausta: rohkema vajamisel küsivad nad luba (Seaded, Privaatsus).
+
+Tutto pronto, {}!
+Kõik valmis, {}!
+
+Dispositivo
+Seade
+
+Impostata
+Määratud
+
+Nessuna rete
+Võrk puudub
+
+Telefono
+Telefon
+
+Non abbinato
+Sidumata
+
+Profili
+Profiilid
+
+Normali
+Tavalised
+
+Resta in basso; le finestre si fermano sopra di lei.
+Püsib all; aknad peatuvad selle kohal.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Läheb akna alla eest ära: tuleb tagasi, kui kursor on all.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Telefon otsib arvutit koduvõrgust: ühenda kaabel ja tule siis siia tagasi.
+
+Scrivi questo codice su «{}»
+Sisesta see kood seadmes „{}“
+
+Così il telefono sa che è proprio questo computer.
+Nii teab telefon, et see on tõesti see arvuti.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Telefoni failid, teatised ja kõned jõuavad siia.
+
+Apri JustOS Link sul telefono
+Ava telefonis JustOS Link
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Puuduta arvutite loendis „{}“: siia ilmub kood.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Seda saab teha ka hiljem, seadetest.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Profiile kettalt ei leitud: on ainult põhisüsteem.
+
+Sempre incluso
+Alati kaasas
+
+Niente da scaricare: è già tutto sul computer.
+Midagi pole alla laadida: kõik on juba arvutis.
+
+1 programma si installerà da solo, in sottofondo.
+1 programm installitakse ise, taustal.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} programmi installitakse ise, taustal.
+
+{} Appena c'è la rete.
+{} Kohe, kui võrk on olemas.
+
+Manca il driver, oppure il computer non ne ha una.
+Draiver puudub või pole arvutil seadet.
+
+Nessuna connessione
+Ühendus puudub
+
+Internet funziona
+Internet töötab
+
+Rete locale soltanto
+Ainult kohtvõrk
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Ühenda võrgukaabel või vali seadetes Wi-Fi võrk.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Võid jätkata ka ilma võrguta: ühenda see hiljem.
+
+Configurazione
+Seadistamine
+
+Benvenuto
+Tere tulemast
+
+Account
+Konto
+
+Profilo
+Profiil
+
+Scrivi il tuo nome.
+Sisesta oma nimi.
+
+Le due password non sono uguali.
+Kaks parooli pole ühesugused.
+
+Dai un nome al computer.
+Anna arvutile nimi.
+
+Profili pronti
+Profiilid on valmis
+
+Un programma non si è installato
+Üks programm jäi installimata
+
+{} programmi non si sono installati
+{} programmi jäi installimata
+
+Installo {} di {}
+Installimine: {} / {}
+
+In attesa: {} di {}
+Ootel: {} / {}
+
+manca il segno =
+märk = puudub
+
+order non è un numero
+order pole arv
+
+nome di pacchetto non valido: {}
+vigane paketi nimi: {}
+
+id {} già usato
+id {} on juba kasutusel
+
+serve un solo profilo con required=yes
+vaja on täpselt ühte profiili, millel on required=yes
+
+Ricerca della rete…
+Võrgu otsimine…
+
+Verifica della password…
+Parooli kontrollimine…
+
+nome di rete non valido
+vigane võrgu nimi
+
+rete non trovata
+võrku ei leitud
+
+serve la password
+vaja on parooli
+
+tipo di rete non supportato
+võrgutüüpi ei toetata
+
+rifiutato dal router (stato {})
+ruuter keeldus (olek {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi kaart lakkas töötamast
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi lülitati arvuti klahviga välja
+
+il router non risponde
+ruuter ei vasta
+
+disconnesso dal router (motivo {})
+ruuter katkestas ühenduse (põhjus {})
+
+il certificato del server non è quello atteso
+serveri sertifikaat pole oodatud
+
+il server di autenticazione non risponde come dovrebbe
+autentimisserver ei vasta ootuspäraselt
+
+un altro dispositivo audio è già collegato
+üks teine heliseade on juba ühendatud
+
+il dispositivo non riceve audio (A2DP)
+seade ei võta heli vastu (A2DP)
+
+il dispositivo non apre lo stream audio
+seade ei ava helivoogu
+
+il dispositivo non elenca i suoi stream (codice {})
+seade ei loetle oma vooge (kood {})
+
+il dispositivo non apre lo stream (codice {})
+seade ei ava voogu (kood {})
+
+il controller non si collega (codice {})
+kontroller ei loo ühendust (kood {})
+
+il dispositivo non risponde: è acceso e vicino?
+seade ei vasta: kas see on sisse lülitatud ja lähedal?
+
+collegamento non riuscito (codice {})
+ühendus nurjus (kood {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+võti lükati tagasi: seade tuleb uuesti siduda
+
+associazione non riuscita (codice {})
+sidumine nurjus (kood {})
+
+il dispositivo si è scollegato
+seade katkestas ühenduse
+
+cifratura non riuscita
+krüptimine nurjus
+
+il dispositivo non ha il servizio HID
+seadmel pole HID-teenust
+
+manca la mappa dei report HID
+HID-aruande kaart puudub
+
+mappa dei report illeggibile (codice {})
+loetamatu aruandekaart (kood {})
+
+il dispositivo non manda input
+seade ei saada sisendit
+
+il dispositivo non apre il canale
+seade ei ava kanalit
+
+il dispositivo rifiuta il canale
+seade keeldub kanalist
+
+il dispositivo non configura il canale
+seade ei seadista kanalit
+
+configurazione del canale rifiutata
+kanali seadistus lükati tagasi
+
+il controller non accetta la ricerca
+kontroller ei võta otsingut vastu
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth on hõivatud muu toiminguga
+
+Bluetooth è spento
+Bluetooth on väljas
+
+indirizzo non valido
+vigane aadress
+
+dispositivo non trovato: cercalo prima
+seadet ei leitud: otsi see enne üles
+
+dispositivo non associato
+seade pole seotud
+
+il dispositivo non risponde
+seade ei vasta
+
+il dispositivo non vuole associarsi
+seade ei soovi siduda
+
+conferma non valida
+vigane kinnitus
+
+il dispositivo non regge la sicurezza richiesta
+seade ei toeta nõutavat turvalisust
+
+il dispositivo ha già troppe associazioni
+seadmel on juba liiga palju sidumisi
+
+i numeri non coincidono
+numbrid ei kattu
+
+la crittografia non funziona su questo sistema
+krüptograafia selles süsteemis ei tööta
+
+chiave pubblica non valida
+vigane avalik võti
+
+verifica della chiave non riuscita
+võtme kontroll nurjus
+
+il dispositivo non dà una chiave
+seade ei anna võtit
+
+cifratura non riuscita (codice {})
+krüptimine nurjus (kood {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+võti puudub: seade tuleb uuesti siduda
+
+Password
+Parool
+
+Router
+Ruuter
+
+Monitor
+Kuvar
+
+Privacy
+Privaatsus
+
+Emoji
+Emotikonid
+
+Bus
+Siin
+
+Audio
+Heli
+
+Thread
+Lõimed
+
+Shell
+Kest
+
+Link
+Link
+
+Scorciatoie da tastiera
+Kiirklahvid
+
+Mac
+Mac
+
+richiesta sconosciuta
+tundmatu päring
+
+scarico {}%
+allalaadimine {}%
+
+{}: solo indirizzi http e https
+{}: ainult http- ja https-aadressid
+
+archivio sconosciuto
+tundmatu arhiiv
+
+nessuno stream SBC libero sul dispositivo
+seadmel pole vaba SBC-voogu
+
+configurazione audio rifiutata (codice {})
+heli seadistus lükati tagasi (kood {})
+
+collegamento audio perso
+heliühendus katkes
+
+Cuffie Bluetooth
+Bluetooth-kõrvaklapid
+
+autenticazione rifiutata (codice {})
+autentimisest keelduti (kood {})
+
+tempo scaduto
+aeg sai otsa
+
+cifratura rifiutata (codice {})
+krüptimisest keelduti (kood {})
+
+collegamento perso
+ühendus katkes
+
+tastiera e mouse
+klaviatuur ja hiir
+
+cuffie o cassa
+kõrvaklapid või kõlar
+
+nessun adattatore Bluetooth
+Bluetoothi adapter puudub
+
+risposta inattesa ({})
+ootamatu vastus ({})
+
+codice sbagliato
+vale kood
+
+associazione rifiutata (codice {})
+sidumisest keelduti (kood {})
+
+chiave troppo corta
+võti on liiga lühike
+
+associazione annullata
+sidumine tühistati
+
+cifratura: tempo scaduto
+krüptimine: aeg sai otsa
+
+nessun telefono connesso
+ühtegi telefoni pole ühendatud
+
+{} inviato
+{} saadetud
+
+{} ({} libera)
+{} ({} vaba)
+
+Batteria {}%{}
+Aku {}%{}
+
+, collegata
+, vooluvõrgus
+
+Attivo (UEFI Secure Boot)
+Sees (UEFI turvaline alglaadimine)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nSeade: {}\n
+
+senza driver
+draiverita
+
+Versione {}
+Versioon {}
+
+Dispositivo: {}
+Seade: {}
+
+ · sola lettura
+ · kirjutuskaitstud
+
+{} dispositivi, 1 senza driver
+{} seadet, 1 draiverita
+
+{} dispositivi, {} senza driver
+{} seadet, {} draiverita
+
+Nessun driver: {}
+Draiver puudub: {}
+
+Driver: {}
+Draiver: {}
+
+Controllo…
+Kontrollimine…
+
+Installa {}
+Installi {}
+
+Scarico… {}%
+Allalaadimine… {}%
+
+Installo… {}%
+Installimine… {}%
+
+justOS {}, funzionante
+justOS {}, töötab
+
+Associare {}?
+Kas siduda {}?
+
+I calcoli fatti compaiono qui:
+Siia ilmuvad sinu arvutused:
+
+Aggiungi (M+)
+Liida (M+)
+
+Sottrai (M−)
+Lahuta (M−)
+
+Richiama (MR)
+Too mälust (MR)
+
+Santo Stefano
+Teine jõulupüha
+
+{} alle {}
+{} kell {}
+
+altri {}
+veel {}
+
+stessa ora
+sama aeg
+
+tra {} min
+{} min pärast
+
+tra {} h
+{} h pärast
+
+tra {} h {} min
+{} h {} min pärast
+
+Qui · {}
+Siin · {}
+
+Posticipa ({} min)
+Lükka edasi ({} min)
+
+Fermo · {} giri
+Peatatud · {} ringi
+
+I giri compaiono qui (L o Invio mentre corre).
+Ringid ilmuvad siia (L või Enter jooksmise ajal).
+
+Giro {}
+Ring {}
+
+Suona alle {}:{}
+Heliseb kell {}:{}
+
+Scegli quanto e premi Avvia
+Vali kestus ja vajuta Alusta
+
+Altro: 7:30, 90 o 1:15:00
+Muu: 7:30, 90 või 1:15:00
+
+nessuna rete
+võrk puudub
+
+ · batteria {}%{}
+ · aku {}%{}
+
+{} (aggiornato)
+{} (uuendatud)
+
+Configuro…
+Seadistamine…
+
+Leggo i pacchetti…
+Pakettide lugemine…
+
+altri pacchetti
+muud paketid
+
+Memoria insufficiente.
+Mälu pole piisavalt.
+
+Preparo…
+Ettevalmistamine…
+
+Installare «{}»?
+Kas installida „{}“?
+
+Versione {} · occupa {}
+Versioon {} · võtab {}
+
+Rimovibile (USB)
+Eemaldatav (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partitsioone: {}
+
+{}: espulso, puoi scollegarlo
+{}: väljutatud, võid selle eemaldada
+
+Documento PDF
+PDF-dokument
+
+Programma Windows
+Windowsi programm
+
+Pacchetto Debian
+Debiani pakett
+
+Invio apre · Spazio chiude
+Enter avab · tühik sulgeb
+
+Cerco…
+Otsimine…
+
+{} trovati…
+{} leitud…
+
+1 risultato
+1 tulemus
+
+{} risultati
+{} tulemust
+
+1 elemento
+1 üksus
+
+{} elementi
+{} üksust
+
+Installazione finita.
+Installimine lõpetatud.
+
+{} app · {} programmi
+{} rakendust · {} programmi
+
+{} app aperte · {} programmi · {} thread
+{} avatud rakendust · {} programmi · {} lõime
+
+1 disco
+1 ketas
+
+{} dischi
+{} ketast
+
+Terminare «{}»?
+Kas lõpetada „{}“?
+
+1 minuto
+1 minut
+
+{} ore e {} minuti
+{} tundi ja {} minutit
+
+{} minuti
+{} minutit
+
+Nessun brano contiene «{}».
+Ükski lugu ei sisalda „{}“.
+
+Ultimi 7 giorni
+Viimased 7 päeva
+
+Ultimi 30 giorni
+Viimased 30 päeva
+
+Nessuna nota contiene «{}».
+Ükski märge ei sisalda „{}“.
+
+Salvataggio…
+Salvestamine…
+
+Eliminare «{}»?
+Kas kustutada „{}“?
+
+Salvato: {}
+Salvestatud: {}
+
+ — modificato
+ — muudetud
+
+{} × {} pixel
+{} × {} pikslit
+
+Aggiunta alle Preferite
+Lisatud lemmikutesse
+
+Tolta dalle Preferite
+Eemaldatud lemmikutest
+
+1 foto
+1 foto
+
+{} foto
+{} fotot
+
+Immagine {}
+Pilt {}
+
+Indirizzo IP
+IP-aadress
+
+Rete e Wi-Fi
+Võrk ja Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Wi-Fi adapterit ei leitud.
+
+Connessa · {}
+Ühendatud · {}
+
+{} · conosciuta
+{} · tuntud
+
+Nessuna scheda audio trovata.
+Helikaarti ei leitud.
+
+Scarico justOS {}
+justOS {} allalaadimine
+
+Installo justOS {}
+justOS {} installimine
+
+Nessun adattatore Bluetooth trovato.
+Bluetoothi adapterit ei leitud.
+
+Nessun dispositivo.
+Seadmeid pole.
+
+Quelli associati e quelli trovati compaiono qui.
+Siia ilmuvad seotud ja leitud seadmed.
+
+Nessuna app l'ha chiesto.
+Ükski rakendus pole seda küsinud.
+
+Monitor {}
+Kuvar {}
+
+Spengo…
+Väljalülitamine…
+
+Accendo…
+Sisselülitamine…
+
+Trovati {} dispositivi
+Leiti {} seadet
+
+Associo…
+Sidumine…
+
+Collego…
+Ühendamine…
+
+Scollego…
+Ühenduse katkestamine…
+
+Dimentico…
+Unustamine…
+
+Nessuna impostazione trovata.
+Seadeid ei leitud.
+
+1 completato
+1 lõpetatud
+
+{} completati
+{} lõpetatud
+
+Tra 7 giorni
+7 päeva pärast
+
+Processore, memoria, versione
+Protsessor, mälu, versioon
+
+oggi alle {}:{}
+täna kell {}:{}
+
+{}/{} alle {}:{}
+{}/{} kell {}:{}
+
+{} installata
+{} installitud
+
+Ultimo controllo: {}
+Viimati kontrollitud: {}
+
+Versione {} (prima {})
+Versioon {} (enne {})
+
+Scarico…
+Allalaadimine…
+
+{} rimossa
+{} eemaldatud
+
+Ultima versione {}
+Uusim versioon {}
+
+Vuoi installarla?
+Kas soovid selle installida?
+
+justOS e justScript
+justOS ja justScript
+
+Scrivi qui…
+Tipi siia…
+
+Senza titolo.txt
+Nimetu.txt
+
+1 sostituzione
+1 asendus
+
+{} sostituzioni
+{} asendust
+
+{} trovati
+{} leitud
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Rida {}, veerg {} · {} {} · {} {} · {} {}
+
+Trova…
+Otsi…
+
+Sostituisci…
+Asenda…
+
+{} — modificato
+{} — muudetud
+
+Immagine PNG
+PNG-pilt
+
+Immagine JPEG
+JPEG-pilt
+
+Immagine GIF
+GIF-pilt
+
+Immagine QOI
+QOI-pilt
+
+{} × {} pixel · 
+{} × {} pikslit · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Tegumihaldur (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Lõikelaua ajalugu (Win+V)
+
+Programmi .exe
+.exe-programmid
+
+Dischi NTFS e chiavette
+NTFS-kettad ja USB-pulgad
+
+sito web
+veebisait
+
+memoria insufficiente
+mälu pole piisavalt
+
+circa 1 minuto
+umbes 1 minut
+
+circa {} minuti
+umbes {} minutit
+
+1 elemento eliminato.
+1 üksus kustutatud.
+
+{} elementi eliminati.
+{} üksust kustutatud.
+
+Modifica i widget…
+Muuda vidinaid…
+
+Just+Sinistra, Destra
+Just+Vasakule, Paremale
+
+Ingrandisci, ripristina
+Maksimeeri, taasta
+
+Negozio…
+Pood…
+
+Desktop e finestre (F3)
+Töölauad ja aknad (F3)
+
+Riavvia…
+Taaskäivita…
+
+Spegni…
+Lülita välja…
+
+{} righe
+{} rida
+
+Invio incolla · Canc toglie
+Enter kleebib · Del eemaldab
+
+{} copiato negli appunti.
+{} lõikelauale kopeeritud.
+
+1 app
+1 rakendus
+
+{} app
+{} rakendust
+
+1 notifica · {}
+1 teatis · {}
+
+{} notifiche · {}
+{} teatist · {}
+
+PIN errato
+Vale PIN
+
+1 notifica
+1 teatis
+
+{} notifiche
+{} teatist
+
+I miei dispositivi
+Minu seadmed
+
+Nessun adattatore Wi-Fi
+Wi-Fi adapter puudub
+
+Nessun adattatore Bluetooth
+Bluetoothi adapter puudub
+
+Aggiorno i programmi Windows
+Windowsi programmide uuendamine
+
+Preparo i programmi Windows
+Windowsi programmide ettevalmistamine
+
+«{}» e altri {}
+„{}“ ja veel {}
+
+Puoi riprovare ({})
+Võid uuesti proovida ({})
+
+Annullo…
+Tühistamine…
+
+Ultimi ritocchi…
+Viimased lihvid…
+
+{} rimasti
+{} järel
+
+Verso {}
+Saajale {}
+
+Sveglia · {}
+Äratus · {}
+
+Posticipa (9 min)
+Lükka edasi (9 min)
+
+Chiavetta · {}
+USB-pulk · {}
+
+1 aggiornamento
+1 uuendus
+
+{} aggiornamenti
+{} uuendust
+
+Liberi {}
+Vaba {}
+
+{} espulsa
+{} väljutatud
+
+Ora puoi scollegarla.
+Nüüd võid selle eemaldada.
+
+Rete {}
+Võrk {}
+
+{} liberi
+{} vaba
+
+Altre {}
+Veel {}
+
+I prossimi eventi
+Tulevased sündmused
+
+dalla chiavetta USB
+USB-pulgalt
+
+dalla chiavetta
+USB-pulgalt
+
+dalla scheda
+kaardilt
+
+nessuna partizione
+partitsioone pole
+
+1 partizione
+1 partitsioon
+
+{} partizioni
+{} partitsiooni
+
+Mancano circa {} minuti
+Umbes {} minutit jäänud
+
+scheda SD
+SD-kaart
+
+Installa justOS sul computer
+Installi justOS arvutisse
+
+{} · {} · {} liberi
+{} · {} · {} vaba
+
+Installare accanto?
+Kas installida kõrvale?
+
+Installo justOS
+justOS-i installimine
+
+Installa justOS
+Installi justOS
+
+Rete cablata {}
+Juhtmega võrk {}
+
+Rete cablata · {}
+Juhtmega võrk · {}
+
+Connesso · indirizzo {} (DHCP)
+Ühendatud · aadress {} (DHCP)
+
+Lingua: Italiano
+Keel: itaalia
+
+Password (facoltativa)
+Parool (valikuline)
+
+Sfondo · {}
+Taustapilt · {}
+
+Controllo Internet…
+Interneti kontrollimine…
+
+partizione EFI
+EFI partitsioon
+
+{}: percorso vuoto
+{}: tühi tee
+
+swap Linux
+Linuxi saaleala
+
+dati ({} «{}»)
+andmed ({} „{}“)
+
+dati ({})
+andmed ({})
+
+contiene {}
+sisaldab: {}
+
+contiene {} e {}
+sisaldab: {} ja {}
+
+troppo piccolo: servono almeno {}
+liiga väike: vaja on vähemalt {}
+
+caricatore BIOS
+BIOS-laadur
+
+Connessione…
+Ühendamine…
+
+atteso {}
+oodati {}
+
+inviarti notifiche
+saata sulle teatisi
+
+Disco {}:
+Ketas {}:
+
+GitHub ha risposto {}
+GitHub vastas {}
+
+riga {}: {}
+rida {}: {}
+
+{} senza valore
+{} on väärtuseta
+
+{} ripetuto
+{} kordub
+
+order ripetuto
+order kordub
+
+required ripetuto
+required kordub
+
+funzione sconosciuta: {}
+tundmatu funktsioon: {}
+
+chiave sconosciuta: {}
+tundmatu võti: {}
+
+manca {}
+{} puudub
+
+password errata
+vale parool
+
+segnale perso
+signaal katkes
+
+Lingua
+Keel
+
+Menu, finestre e app di justOS
+justOS-i menüüd, aknad ja rakendused
+
+Lingua cambiata
+Keel muudetud
+
+\nDischi:\n
+\nKettad:\n
+
+\nDispositivi:\n
+\nSeadmed:\n
+
+Chiedo a GitHub l'ultima versione.
+Küsin GitHubist uusimat versiooni.
+
+Torna a Privacy
+Tagasi privaatsuse juurde
+
+Programmi Linux e Windows dai progetti open source
+Linuxi ja Windowsi programmid avatud lähtekoodiga projektidest
+
+Just+Spazio
+Just+Tühik
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} baiti
+
+required vale yes o no
+required peab olema yes või no
+
+Salvata in Immagini › Rullino
+Salvestatud: Pildid › Camera Roll
+
+In corso · {} giri
+Töötab · {} ringi
+
+ in carica
+ laeb
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Pane pildid (PNG, JPEG, GIF, QOI) kausta Pildid, Töölaud või Allalaadimised.
+
+In rete: {}
+Võrgus: {}
+
+Salvata in Musica › Registrazioni
+Salvestatud: Muusika › Salvestised
+
+Installazione in corso…
+Installimine…
+
+Riavvia in Windows
+Taaskäivita Windowsi
+
+1 in pausa
+1 pausil
+
+In pausa · {}
+Pausil · {}
+
+in carica
+laeb
+
+Benvenuto in justOS
+Tere tulemast justOS-i
+
+Nome in rete: {}
+Nimi võrgus: {}
+
+connessa
+ühendatud
+
+assente
+puudub
+
+Layout tedesco
+Saksa paigutus
+
+Condividi
+Jaga
+
+In attesa…
+Ootamine…
+
+Da accettare
+Vastuvõtmiseks
+
+Invio…
+Saatmine…
+
+Inviato
+Saadetud
+
+Ricevuto
+Vastu võetud
+
+Rifiutato
+Keeldutud
+
+Nessuna rete: collegati a una rete per condividere
+Võrk puudub: jagamiseks ühenda võrku
+
+Visibile come
+Nähtav nimega
+
+Nascosto: gli altri non vedono questo computer
+Peidetud: teised ei näe seda arvutit
+
+Scegli un file, poi un dispositivo. O il contrario.
+Vali fail ja siis seade. Või vastupidi.
+
+Scegli file
+Vali fail
+
+{} file pronti da inviare
+{} faili saatmiseks valmis
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Otsin läheduses olevaid seadmeid… Ava JustShare samas võrgus telefonis või teises justOS-iga arvutis.
+
+Computer
+Arvuti
+
+Testo
+Tekst
+
+Codice {} {}
+Kood {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare Androidile ja brauserile: share.justapps.it
+
+vuole condividere un testo
+soovib jagada teksti
+
+vuole condividere un file
+soovib jagada faili
+
+vuole condividere {} file
+soovib jagada {} faili
+
+e altri {}
+ja veel {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Võta vastu ainult siis, kui teine seade näitab sama koodi. Failid lähevad kausta Allalaadimised.
+
+Rifiuta
+Keeldu
+
+Accetta
+Võta vastu
+
+VICINI
+LÄHEDAL
+
+TRASFERIMENTI
+ÜLEKANDED
+
+{} vuole inviarti {}
+{} soovib sulle saata: {}
+
+{} da {} è in Scaricati
+{} seadmest {} on kaustas Allalaadimised
+
+{} file da {} sono in Scaricati
+{} faili seadmest {} on kaustas Allalaadimised
+
+Testo da {} copiato negli appunti
+Tekst seadmest {} kopeeritud lõikelauale
+
+annullato
+tühistatud
+
+interrotto
+katkestatud
+
+non raggiungibile
+kättesaamatu
+
+Cambia
+Muuda
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefoxi tagasisaamiseks: terminalis deb get firefox-esr
+
+Ricevuto {} in Scaricati
+{} vastu võetud kausta Allalaadimised
+
+Layout persiano
+Pärsia paigutus
+
+Tastiera persiana
+Pärsia klaviatuur
+
+Tastiera inglese
+Inglise klaviatuur
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Tipid ladina tähti: Alt+Shift lülitab tagasi pärsia keelele
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Tipid pärsia keeles: Alt+Shift lülitab ladina tähtedele
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+kettal on vanatüüpi partitsioonid (MBR), mitte GPT
+
+altri dati
+muud andmed
+
+Accanto a quello che c'è: non si può
+Olemasoleva kõrvale: pole võimalik
+
+Resta com'è: {}
+Jääb samaks: {}
+
+justOS prende {} di spazio libero
+justOS võtab vaba ruumi: {}
+
+Linux (cifrato con LUKS)
+Linux (LUKS-iga krüptitud)
+
+FreeBSD o Linux (ZFS)
+FreeBSD või Linux (ZFS)
+
+Converti
+Teisenda
+
+Azioni
+Toimingud
+
+Dimezza
+Poolita
+
+Specchia
+Peegelda
+
+Bianco e nero
+Mustvalge
+
+Quadrata
+Ruudukujuline
+
+Estrai
+Paki lahti
+
+Comprimi
+Tihenda
+
+Copia percorso
+Kopeeri tee
+
+compressa
+tihendatud
+
+ruotata
+pööratud
+
+specchiata
+peegeldatud
+
+quadrata
+ruudukujuline
+
+bianco e nero
+mustvalge
+
+dimezzata
+poolitatud
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Puuduta Shift teisendamiseks, Ctrl tööriistadeks, Alt toiminguteks
+
+Niente per questi file
+Nende failide jaoks pole midagi
+
+Percorso copiato
+Tee kopeeritud
+
+Non c'è abbastanza memoria.
+Mälu pole piisavalt.
+
+il file non c'è più
+faili pole enam
+
+{} è nel cestino.
+{} on prügikastis.
+
+{} elementi sono nel cestino.
+{} üksust on prügikastis.
+
+{} ha una copia accanto.
+Failil {} on kõrval koopia.
+
+{} copie accanto agli originali.
+{} koopiat originaalide kõrval.
+
+Fatto: {}
+Valmis: {}
+
+Fatti {} file.
+Loodud {} faili.
+
+l'audio non si legge
+heli ei õnnestu lugeda
+
+è troppo lungo per la memoria libera
+see on vaba mälu jaoks liiga pikk
+
+il volume è già al massimo
+see on juba maksimaalse valjusega
+
+non c'è testo da leggere
+loetavat teksti pole
+
+è già compatta così
+see on juba nii väike kui võimalik
+
+la foto è troppo grande
+foto on liiga suur
+
+la foto non si legge, o è troppo grande
+fotot ei õnnestu lugeda või see on liiga suur
+
+è troppo grande per la memoria libera
+see on vaba mälu jaoks liiga suur
+
+ci sono troppe cartelle una dentro l'altra
+liiga palju üksteise sees olevaid kaustu
+
+non è un archivio che si legge, o è troppo grande
+see pole loetav arhiiv või on liiga suur
+
+Volume al massimo
+Täisvaljus
+
+Crea una copia
+Tee koopia
+
+ora
+nüüd
+
+Troppe schede aperte
+Liiga palju kaarte avatud
+
+Un programma è in corso: chiudi ancora per fermarlo
+Programm töötab: peatamiseks sulge uuesti
+
+Nuovo file
+Uus fail
+
+Serve un browser: Point è nel Negozio.
+Vaja on brauserit: Point on Poes.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Kleebi magnetlink või otsi tasuta filme, muusikat ja raamatuid
+
+La ricerca non risponde.
+Otsing ei vasta.
+
+La ricerca risponde con l'errore {}.
+Otsing vastab veaga {}.
+
+La ricerca non risponde: {}
+Otsing ei vasta: {}
+
+Cerco chi ce l'ha… · {} connessi
+Otsin, kellel see on… · {} ühendatud
+
+Controllo i file · {}
+Failide kontrollimine · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} tundi
+
+Finito · {}
+Lõpetatud · {}
+
+Nessun download
+Allalaadimisi pole
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Kleebi magnetlink või ava .torrent-fail: failid lähevad kausta Allalaadimised.
+
+Libro
+Raamat
+
+Programma
+Programm
+
+Scarica
+Laadi alla
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Otsing käib Internet Archive'is, vabade teoste raamatukogus.
+
+Apri Scaricati
+Ava Allalaadimised
+
+Torna ai download
+Tagasi allalaadimiste juurde
+
+Dall'Internet Archive: materiale libero, per nome.
+Internet Archive'ist: vabad teosed, nime järgi.
+
+Scarica solo ciò che hai il diritto di avere.
+Laadi alla ainult seda, mille omamiseks sul on õigus.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point on justOS-i brauser: kerge ja reklaamideta. Firefox on Poes.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Täisbrauser saitidele, mis vajavad JavaScripti.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR avab iga saidi: videod, e-post, pank. See on raskem kui justOS-i brauser Point: kasuta seda saitide puhul, mida Point näidata ei suuda. Linkide avamiseks ka Firefoxiga: Seaded › Vaikerakendused.
+
+Apre i programmi per Windows (.exe e .msi).
+Avab Windowsi programme (.exe ja .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Wine'iga avab topeltklõps .exe- või .msi-failil programmi või selle installi. See on Debiani Wine ainult 64-bitistele programmidele: mõned suured programmid ei käivitu ja 3D-mängud on aeglased.
+
+Un disegno al volo, o due frecce su una schermata.
+Kiire joonistus või kaks noolt kuvatõmmisel.
+
+Sfoglia, ordina e ritocca le foto.
+Sirvi, sordi ja retušeeri fotosid.
+
+Sviluppa le foto RAW, come Lightroom.
+Ilmuta RAW-fotosid nagu Lightroomis.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable kataloogib ja ilmutab RAW-fotosid originaale puutumata. Vajab vähemalt 4 GB mäluga arvutit.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW-ilmutus viimse detailini.
+
+Sceglie un colore e ne dà il codice.
+Vali värv ja saa selle kood.
+
+Guarda, confronta e gestisce i caratteri.
+Vaata, võrdle ja halda fonte.
+
+Scrive documenti, leggerissimo.
+Kirjuta dokumente, väga kergelt.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord kirjutab kirju ja dokumente ning avab .doc- ja .odt-faile arvutites, kus LibreOffice on liiga raske.
+
+La contabilità di casa o di una piccola impresa.
+Kodu või väikefirma raamatupidamine.
+
+Le spese di casa, con grafici chiari.
+Kodused kulud selgete diagrammidega.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank kirjendab tulusid ja kulusid ning näitab, kuhu raha läheb. Impordib panga faile (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Omavahel lingitud märkmed nagu wiki.
+
+Unisce, divide e riordina i PDF.
+Ühenda, jaga ja järjesta PDF-e.
+
+L'albero genealogico di famiglia.
+Sugupuu.
+
+La posta elettronica, veloce e leggera.
+E-post, kiire ja kerge.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail loeb IMAP- ja POP-postkaste ning käivitub hetkega ka vanades arvutites.
+
+Le notizie dei siti che segui (RSS).
+Jälgitavate saitide uudised (RSS).
+
+Sistema titoli e copertine della musica.
+Paranda muusika pealkirjad ja kaanepildid.
+
+Converte la musica in un altro formato.
+Teisenda muusika teise vormingusse.
+
+Confronta file e cartelle, fianco a fianco.
+Võrdle faile ja kaustu kõrvuti.
+
+Guarda e cambia i byte di un file.
+Vaata ja muuda faili baite.
+
+La storia di un progetto Git, a colori.
+Giti projekti ajalugu värvides.
+
+Apre e modifica i database SQLite.
+Ava ja muuda SQLite'i andmebaase.
+
+Il sudoku, da facile a molto difficile.
+Sudoku kergest väga raskeni.
+
+Il campo minato.
+Miiniväli.
+
+Il solitario con le tessere del mahjong.
+Pasjanss mahjongi klotsidega.
+
+Gli scacchi, contro il computer o un amico.
+Male arvuti või sõbra vastu.
+
+I blocchi che cadono.
+Langevad klotsid.
+
+Il serpente che mangia e cresce.
+Uss, kes sööb ja kasvab.
+
+Forza quattro.
+Neli ritta.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Liiguta klotse ja vabasta õige.
+
+Svuota la tavola a gruppi di colore.
+Puhasta laud värvirühmade kaupa.
+
+Le versioni del tuo codice.
+Sinu koodi versioonid.
+
+Il linguaggio Python 3.
+Python 3 keel.
+
+JavaScript fuori dal browser, con npm.
+JavaScript väljaspool brauserit, koos npm-iga.
+
+I compilatori C e C++.
+C ja C++ kompilaatorid.
+
+Il linguaggio Go.
+Go keel.
+
+Il linguaggio Rust, lo stesso di justOS.
+Rusti keel, sama mis justOS-il.
+
+Il linguaggio Ruby.
+Ruby keel.
+
+Il linguaggio PHP, con un piccolo server.
+PHP keel koos väikese serveriga.
+
+Un database in un solo file.
+Andmebaas ühes failis.
+
+L'editor Vim, rifatto.
+Vim-redaktor, uuesti tehtud.
+
+Processi e memoria, nel Terminale.
+Protsessid ja mälu terminalis.
+
+Più terminali in uno.
+Mitu terminali ühes.
+
+Due cartelle affiancate, nel Terminale.
+Kaks kausta kõrvuti terminalis.
+
+Apre e crea archivi 7z, zip e molti altri.
+Ava ja loo 7z-, zip- ja paljusid teisi arhiive.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Terminalis: 7z x archive.7z avab selle, 7z a new.7z folder loob selle.
+
+Copia solo ciò che è cambiato.
+Kopeeri ainult muutunu.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF-id terminalist: ühenda, jaga, eemalda parool.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Näide: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Loe piltidelt teksti (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Näide: tesseract photo.png text -l ita kirjutab foto sisu faili text.txt.
+
+I dati nascosti nelle foto.
+Fotodesse peidetud andmed.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg näitab kaamerat, kuupäeva ja kohta; exiftool -all= photo.jpg eemaldab need.
+
+Scarica video e audio da molti siti.
+Laadi videoid ja heli alla paljudelt saitidelt.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Näide: yt-dlp aadress. Laadi alla ainult seda, mille omamiseks sul on õigus.
+
+Cosa c'è sulla tua rete.
+Mis on sinu võrgus.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap loetleb arvuteid ja avatud porte. Kasuta seda ainult oma võrkudes või loa olemasolul.
+
+Entra in un altro computer (SSH).
+Sisene teise arvutisse (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer avab terminali teises arvutis; scp kopeerib sinna faile.
+
+Il tuo computer in una schermata.
+Sinu arvuti ühel ekraanil.
+
+La pioggia di Matrix nel Terminale.
+Matrixi vihm terminalis.
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS-i brauser: kerge ja reklaamideta.
+
+Crea
+Loo
+
+Metti
+Lisa
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Vidina liigutamiseks töölaual lohista seda. Siin teed oma: tekst, loendur, fail, kellaaeg.
+
+Calendario, sistema, note e i tuoi
+Kalender, süsteem, märkmed ja sinu omad
+
+Nuovo widget
+Uus vidin
+
+Cosa mostra
+Mida näidata
+
+Il testo in grande
+Suur tekst
+
+Il giorno: 30/6/2027
+Päev: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Fail: /home/Documenti/lista.txt
+
+Simbolo
+Sümbol
+
+Un clic apre
+Klõps avab
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Rakendus, aadress või fail. Tühi: mitte midagi
+
+Il widget non si può scrivere sul disco
+Vidinat ei õnnestu kettale kirjutada
+
+Vacanze
+Puhkus
+
+calendario
+kalender
+
+Data
+Kuupäev
+
+Conto alla rovescia
+Loendur
+
+File di testo
+Tekstifail
+
+Scrivi il testo da mostrare
+Kirjuta näidatav tekst
+
+Scrivi una data, per esempio 30/6/2027
+Kirjuta kuupäev, näiteks 30/6/2027
+
+Questo file non c'è
+Seda faili pole olemas
+
+giorno che manca
+päev jäänud
+
+giorni che mancano
+päeva jäänud
+
+giorno passato
+päev tagasi
+
+giorni passati
+päeva tagasi
+
+di memoria in uso
+mälust kasutusel
+
+liberi
+vaba
+
+Creato da te
+Sinu tehtud
+
+Non c'è un'app che si chiama {}
+Rakendust nimega {} pole
+
+dice a un SSD quali blocchi sono liberi
+teatab SSD-le, millised plokid on vabad
+
+Fa parte di justOS: non si può eliminare.
+See on justOS-i osa: seda ei saa eemaldada.
+
+«{}» è aperta: chiudila e riprova.
+„{}“ on avatud: sulge see ja proovi uuesti.
+
+Non disinstallata: {}
+Ei desinstallitud: {}
+
+Disinstallata, con {} di dati.
+Desinstallitud koos andmetega ({}).
+
+Disinstallata.
+Desinstallitud.
+
+Si apre il suo programma di disinstallazione.
+Avaneb selle enda desinstallija.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Otsetee eemaldatud: selle failid on endiselt Wine'i C:-kettal.
+
+Elimina app
+Kustuta rakendus
+
+Spostare «{}» nel Cestino?
+Kas teisaldada „{}“ prügikasti?
+
+Spostare {} app nel Cestino?
+Kas teisaldada {} rakendust prügikasti?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+See desinstallitakse prügikasti tühjendamisel. Seni saad selle taastada.
+
+Elimina anche i suoi dati
+Kustuta ka selle andmed
+
+Impostazioni, salvataggi e cache
+Seaded, salvestused ja vahemälud
+
+Nessun dato trovato
+Andmeid ei leitud
+
+Impostazioni, salvataggi e cache: {}
+Seaded, salvestused ja vahemälud: {}
+
+Questa app non è più installata.
+See rakendus pole enam installitud.
+
+Conferma nella finestra che si è aperta.
+Kinnita avanenud aknas.
+
+Rimetti a posto
+Pane tagasi
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Laadib alla BitTorrentiga: magnetlingid ja .torrent-failid.
+
+Per aprirlo, installa Torrent dal Negozio.
+Selle avamiseks installi Poest Torrent.
+
+I siti vedono questo PC come
+Veebisaidid näevad seda arvutit kui
+
+Dal prossimo avvio del browser
+Brauseri järgmisest käivitusest
+
+Cerca o indirizzo
+Otsing või aadress
+
+Ricarica
+Laadi uuesti
+
+Segnalibro
+Järjehoidja
+
+Segnalibri
+Järjehoidjad
+
+Apri con un altro browser
+Ava teises brauseris
+
+Schede
+Kaardid
+
+Chiudi scheda
+Sulge kaart
+
+Elementi bloccati: {}
+Blokitud üksusi: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Kerge veeb: reklaamid blokitakse enne laadimist.
+
+Nessun segnalibro
+Järjehoidjaid veel pole
+
+Apri una pagina e premi la stella.
+Ava leht ja vajuta tärni.
+
+Nessuna pagina visitata
+Ühtegi lehte pole veel külastatud
+
+Cancella cronologia
+Kustuta ajalugu
+
+Mostra altro
+Näita rohkem
+
+Mostra tutto
+Näita kõiki
+
+Esegue gli script delle pagine
+Käitab lehtede skripte
+
+JavaScript non è disponibile su questo sistema.
+JavaScript pole selles süsteemis saadaval.
+
+Estensioni
+Laiendused
+
+Blocco pubblicità
+Reklaamiblokk
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reklaamid, jälgijad ja küpsisebännerid
+
+Aggiungi le tue in {}
+Lisa enda omad: {}
+
+Caricamento…
+Laadimine…
+
+Impossibile aprire la pagina
+Lehte ei õnnestunud avada
+
+È un file, non una pagina.
+See on fail, mitte leht.
+
+Salva in Scaricati
+Salvesta allalaadimistesse
+
+Salvato in Scaricati: {}
+Salvestatud allalaadimistesse: {}
+
+Cerca nella pagina
+Otsi lehelt
+
+Solo il testo
+Ainult tekst
+
+Tutta la pagina
+Näita kogu lehte
+
+Risultati: {}
+Tulemusi: {}
+
+Niente da leggere
+Midagi pole lugeda
+
+Questa pagina non ha testo da leggere.
+Sellel lehel pole loetavat teksti.
+
+Il server ha risposto con l'errore {}.
+Server vastas veaga {}.
+
+Point non apre i link {}:
+Point ei ava {}: linke
+
+Schede in alto
+Kaardid üleval
+
+Schede di lato
+Kaardid küljel
+
+In una riga sopra la pagina, non nella barra laterale
+Reas lehe kohal, mitte külgribal
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Arvuti näeb seda, kuid lugemisel see ei vasta. Proovi teist pesa.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Arvuti näeb seda, kuid sellel pole ühtegi justOS-ile tuntud vormingut.
+
+Barra laterale
+Külgriba
+
+Hello
+Tere
+
+giorno {} di 365
+päev {} / 365
+
+Mancano
+Jäänud
+
+{} giorni
+{} päeva
+
+Messaggio
+Sõnum
+
+Riapri la scheda chiusa
+Ava suletud kaart uuesti
+
+Salva la pagina
+Salvesta leht
+
+Trova nella pagina
+Otsi lehelt
+
+Vista lettura
+Lugemisvaade
+
+Rimpicciolisci
+Vähenda
+
+Pagina iniziale
+Avaleht
+
+Impostazioni di Point
+Pointi seaded
+
+Ci sono già 8 schede: chiudine una.
+Kaarte on juba 8: sulge mõni.
+
+Aggiunta ai segnalibri
+Lisatud järjehoidjatesse
+
+Tolta dai segnalibri
+Eemaldatud järjehoidjatest
+
+Niente apre questo collegamento.
+Seda linki ei ava miski.
+
+Sto scaricando…
+Allalaadimine…
+
+Non scaricato: errore {}
+Ei laaditud alla: viga {}
+
+Non scaricato: {}
+Ei laaditud alla: {}
+
+In Scaricati:
+Allalaadimistes:
+
+Dati dei siti cancellati
+Saitide andmed kustutatud
+
+Copia l'indirizzo del collegamento
+Kopeeri lingi aadress
+
+Scarica il collegamento
+Laadi link alla
+
+Apri l'immagine
+Ava pilt
+
+Salva l'immagine
+Salvesta pilt
+
+Cerca il testo sul web
+Otsi teksti veebist
+
+Cerca o scrivi un indirizzo
+Otsi või sisesta aadress
+
+Point non ha il permesso di usare la rete.
+Pointil pole lubatud võrku kasutada.
+
+Il server non ha risposto in tempo.
+Server ei vastanud õigel ajal.
+
+Il server non si raggiunge.
+Serveriga ei saa ühendust.
+
+Il sito rimanda sempre a un altro indirizzo.
+Sait suunab pidevalt teisele aadressile.
+
+Riapri le schede dell'ultima volta
+Ava eelmise seansi kaardid
+
+Scrivi un indirizzo o qualcosa da cercare.
+Tipi aadress või midagi otsitavat.
+
+Nessuna pagina visitata.
+Ühtegi lehte pole külastatud.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Järjehoidjaid pole: lisa aadressi kõrval oleva tärniga.
+
+Pagine
+Lehed
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Ilma selleta on lehed kergemad, kuid paljud ei tööta
+
+Blocco della pubblicità
+Reklaamide blokkimine
+
+Dati
+Andmed
+
+Cancella cookie, dati dei siti e cache
+Kustuta küpsised, saidiandmed ja vahemälu
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Kuidas Point end saitidele tutvustab (justOS, Windows, Mac, Linux või Android), valitakse süsteemi seadetes.
+
+Pagina non aperta
+Lehte ei avatud
+
+La pagina non si apre
+Leht ei avane
+
+Lista di filtri
+Filtriloend
+
+Ad blocker
+Reklaamiblokk
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Peatab reklaamid, jälgimise ja küpsisebännerid
+
+Point non apre questo tipo di indirizzo.
+Point ei ava seda tüüpi aadressi.
+
+Questo sito non si lascia mostrare dentro un altro.
+See sait ei luba end teise saidi sees näidata.
+
+Il server ha risposto con l'errore
+Server vastas veaga
+
+Non c'è abbastanza memoria per questa pagina.
+Selle lehe jaoks pole piisavalt mälu.
+
+La pagina continua a mandare altrove: fermata.
+Leht suunab pidevalt mujale: peatatud.
+
+Il file non si legge.
+Faili ei õnnestu lugeda.
+
+Il file è troppo grande per questa pagina.
+Fail on selle lehe jaoks liiga suur.
+
+In questa pagina non c'è un testo da leggere.
+Sellel lehel pole loetavat teksti.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS-i brauser: kerge, kiire ja reklaamideta.
+
+Link è spento
+Link on välja lülitatud
+
+Nessun telefono
+Telefoni pole
+
+Solo file, non cartelle
+Ainult failid, mitte kaustad
+
+Niente da comprimere
+Pole midagi tihendada
+
+Niente da comprimere.
+Pole midagi tihendada.
+
+Estrai testo
+Eralda tekst
+
+Nessun testo
+Teksti pole
+
+Nessun file da inviare.
+Saadetavaid faile pole.
+
+Non inviato: {}.
+Ei saadetud: {}.
+
+Il file va al telefono.
+Fail on teel telefoni.
+
+{} file vanno al telefono.
+{} faili on teel telefoni.
+
+Troppi file per un archivio.
+Ühe arhiivi jaoks liiga palju faile.
+
+Non si legge {}.
+{} ei õnnestu lugeda.
+
+Troppo grande per un archivio (oltre 512 MB).
+Arhiivi jaoks liiga suur (üle 512 MB).
+
+Non si scrive l'archivio qui.
+Arhiivi ei saa siia kirjutada.
+
+Nessun testo in questi file.
+Nendes failides teksti pole.
+
+Troppo grande (oltre 512 MB).
+Liiga suur (üle 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Loetavat teksti pole (võib-olla on see skannitud).
+
+Testo copiato, ma non si salva qui.
+Tekst kopeeritud, kuid siia seda salvestada ei saa.
+
+{} parole copiate negli appunti e in {}.
+{} sõna kopeeritud lõikelauale ja faili {}.
+
+{} parole copiate negli appunti.
+{} sõna kopeeritud lõikelauale.
+
+il sistema non si mette in pausa
+süsteemi ei saa peatada
+
+il programma non c'è più
+programmi pole enam
+
+Scrivi un nome
+Sisesta nimi
+
+Al massimo 63 caratteri
+Kuni 63 märki
+
+Non può iniziare o finire con un trattino
+Ei tohi alata ega lõppeda sidekriipsuga
+
+Solo lettere senza accenti, cifre e trattini
+Ainult täpitähtedeta tähed, numbrid ja sidekriipsud
+
+dispositivo non trovato
+seadet ei leitud
+
+non si può scrivere in Scaricati
+kausta Allalaadimised ei saa kirjutada
+
+disco pieno
+ketas on täis
+
+lettura non riuscita
+lugemine nurjus
+
+Sospensione non riuscita
+Unerežiim ei õnnestunud
+
+L'app si è chiusa per un errore.
+Rakendus sulgus vea tõttu.
+
+Non è un file torrent valido.
+Pole kehtiv torrentfail.
+
+Il link magnet non è valido.
+Magnetlink pole kehtiv.
+
+Non si scarica: {}
+Ei saa alla laadida: {}
+
+Il server risponde con l'errore {}.
+Server vastab veaga {}.
+
+Un file scaricato è più corto di prima.
+Allalaaditud fail on lühem kui enne.
+
+Non si scrive sul disco: {}
+Kettale ei saa kirjutada: {}
+
+Questo torrent non si può leggere.
+Seda torrentit ei saa lugeda.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Kettal on vaja {} vaba ruumi, on {}.
+
+Il download è finito: è in Scaricati.
+Allalaadimine on lõpetatud: see on kaustas Allalaadimised.
+
+{} · {} · {} connessi
+{} · {} · {} ühendatud
+
+{} · {} · {} connessi{}
+{} · {} · {} ühendatud{}
+
+Finito · {} · condivido a {}
+Lõpetatud · {} · jagan kiirusega {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS-i torrentiklient. Otsib Internet Archive'i vabu teoseid, avab magnetlinke ja .torrent-faile, ka brauserist, ning jätkab allalaadimisi pärast taaskäivitust. Failid lähevad kausta Allalaadimised. See on juba süsteemi osa: installimine lülitab selle sisse, midagi alla laadimata. See ei krüpti veel liiklust ega võta vastu sissetulevaid ühendusi.
+
+Aggiornamento disponibile
+Uuendus saadaval
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} on väljas: leiad selle GitHubi väljalasetest.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} on väljas: see arvuti ei käivitunud pesadega kettalt, seega installi see käsitsi.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} on installimiseks valmis: leiad selle jaotisest Arvuti teave.
+
+nessun aggiornamento di sistema
+süsteemiuuendust pole
+
+sto già aggiornando
+juba uuendan
+
+justOS {} è pronto
+justOS {} on valmis
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+See käivitub järgmisel taaskäivitusel: taaskäivita millal soovid.
+
+Aggiornamento di sistema non riuscito
+Süsteemi uuendamine nurjus
+
+Campo minato
+Miiniväli
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Arv näitab, mitu miini ruutu puudutab. Klõpsa avamiseks, paremklõpsa (või F) lipu panemiseks. Kolm taset: lihtne, keskmine ja raske. Esimene käik pole kunagi miin.
+
+Partita
+Mäng
+
+Livello
+Tase
+
+Nuova partita
+Uus mäng
+
+Metti o togli la bandierina
+Pane või eemalda lipp
+
+Facile
+Lihtne
+
+Difficile
+Raske
+
+Hai vinto!
+Sa võitsid!
+
+Boom!
+Pauh!
+
+In {} secondi
+{} sekundiga
+
+Mancavano {} celle
+{} ruutu jäi avamata
+
+Clic per un'altra partita
+Klõpsa uue mängu alustamiseks
+
+Disegno
+Joonistamine
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Pliiats, pintsel ja kustutuskumm kolmes suuruses, jooned, ristkülikud ja ringid, täitepott alade täitmiseks ja neljateistkümne värvi palett. Võta viimased sammud tagasi ja salvesta joonistused kausta Pildid, kus rakendus Fotod need avab.
+
+Cerchio
+Ring
+
+Riempi
+Täida
+
+ in Immagini
+ kausta Pildid
+
+Salvato come «{}»
+Salvestatud nimega „{}“
+
+Salvato{} come «{}»
+Salvestatud{} nimega „{}“
+
+Aperto «{}»
+Avatud „{}“
+
+Non è un'immagine QOI
+See pole QOI-pilt
+
+Disegno apre le immagini QOI
+Joonistamine avab QOI-pilte
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Lükka kõiki klotse nooleklahvidega: kui kaks sama arvuga klotsi puutuvad kokku, saab neist üks kaks korda suurema väärtusega. Iga käik toob uue klotsi. Kas jõuad 2048-ni? Parim tulemus salvestatakse.
+
+PUNTI
+SKOOR
+
+RECORD
+PARIM
+
+Unisci le tessere fino a 2048
+Ühenda klotsid kuni 2048-ni
+
+Continua per un punteggio più alto
+Jätka suurema skoori nimel
+
+Premi un tasto freccia
+Vajuta nooleklahvi
+
+Fine partita
+Mäng läbi
+
+{} punti
+{} punkti
+
+Invio per ricominciare
+Uuesti alustamiseks vajuta Enter
+
+Serpente
+Ussimäng
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Klassikaline ussimäng: juhi nooleklahvidega, tühikuklahv peatab. Mida rohkem õunu sööd, seda pikemaks ja kiiremaks uss muutub.
+
+Pronto?
+Valmis?
+
+Premi una freccia per partire
+Alustamiseks vajuta nooleklahvi
+
+Spazio per riprendere
+Jätkamiseks vajuta tühikut
+
+{} mele
+{} õuna
+
+Invio o clic per ricominciare
+Uuesti alustamiseks Enter või klõps
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Iga mäng on uus ja ainult ühe lahendusega. Kolm raskusastet, pliiats märkmeteks, vead märgitud punasega ja jooksev taimer.
+
+TEMPO
+AEG
+
+Errori: {}
+Vigu: {}
+
+Matita: sì
+Pliiats: sees
+
+Matita: no
+Pliiats: väljas
+
+Risolto!
+Lahendatud!
+
+In {}:{} con {} errori
+Aeg {}:{}, vigu {}
+
+Clic per una nuova partita
+Klõpsa uue mängu alustamiseks
+
+Tris
+Trips-traps-trull
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Pane kolm X-i ritta enne, kui justOS paneb ritta kolm O-d. Lihtsal tasemel eksib arvuti aeg-ajalt; raskel ei kaota kunagi.
+
+Pareggio
+Viik
+
+Vince justOS
+justOS võidab
+
+Tocca a te (X)
+Sinu kord (X)
+
+justOS ci pensa…
+justOS mõtleb…
+
+vuota
+tühi
+
+gestito
+hallatud
+
+alle
+kell
+
+ieri
+eile
+
+oggi
+täna
+
+collegato
+ühendatud
+
+associato
+seotud
+
+tastiera
+klaviatuur
+
+mouse
+hiir
+
+dispositivo
+seade
+
+cuffie
+kõrvaklapid
+
+Mouse
+Hiir
+
+Tastiera e mouse
+Klaviatuur ja hiir
+
+Cuffie o cassa
+Kõrvaklapid või kõlar
+
+aperta
+avatud
+
+disponibile
+saadaval
+
+installato
+installitud
+
+scaricato
+alla laaditud
+
+scarico
+allalaadimine
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Õunu {}   ·   Parim {}
+
+TEMPO DEL GIRO
+RINGI AEG
+
+TOTALE
+KOKKU
+
+Ho guardato in {} cartelle.
+Läbi vaadatud {} kausta.
+
+PIN
+PIN
+
+{} in pausa
+{} pausil
+
+memoria
+mälu
+
+batteria
+aku
+
+Abbinato a «{}»
+Seotud seadmega „{}“
+
+romperebbe
+rikuks
+
+disco
+ketas
+
+altro
+muu
+
+formattazione
+vormindamine
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Puhas süsteem: Point, Failid ja Kettahaldus. Tulemas: kettaruumi kaart, failide varasemad versioonid ja täielik desinstallimine.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords mängimiseks (akordid, häälestaja, metronoom ja lavarežiim), Audacity heli salvestamiseks ja töötlemiseks, MuseScore nootide kirjutamiseks.
+
+School Kit
+Koolikomplekt
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, dokumendivaatur, Xournal++ käsikirjalisteks märkmeteks ja Tesseract piltidel oleva teksti jaoks. Tulemas: keskendumisrežiim Pomodoro taimeriga, seanssidena salvestatud töölauad ja märkused kuvatõmmistel.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Edasi
+
+India
+India
+
+Mine {}
+Miine {}
+
+Salvato in Immagini come «{}»
+Salvestatud kausta Pildid nimega „{}“
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Sina {}  ·  Viike {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Sellel on oma mootor, mis on koos süsteemiga Rustis kirjutatud: moodsad stiilid, pildid, vormid ja lehtede skriptid, ka veebirakenduste omad. Kaardid, järjehoidjad, ajalugu, otsing lehelt, lugemisvaade, suum ja allalaadimised; reklaamid ja küpsiseteated blokitakse enne laadimist. Videod lehel ei mängi: klõps laadib need alla.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+mitte kunagi
+
+consentita
+lubatud
+
+consentite
+lubatud
+
+negata
+keelatud
+
+negate
+keelatud
+
+telefono
+telefon
+
+altri
+veel
+
+{} · {} core
+{} · {} tuuma
+
+{} × {} · {} monitor
+{} × {} · {} kuvarit
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Lisamine…
+
+In Immagini: {}
+Kaustas Pildid: {}
+
+In Immagini › Ritagli
+Kaustas Pildid › Snips
+
+l'id va scritto in minuscolo, senza spazi
+id peab olema väiketähtedega ja tühikuteta
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Ava telefonis samas Wi-Fi võrgus JustOS Connect ja puuduta seda arvutit.
+
+Accendi Connect per collegare un telefono.
+Telefoni sidumiseks lülita Connect sisse.
+
+L'app per Android: justos.dev/connect
+Androidi rakendus: justos.dev/connect
+
+Bem-vindo.txt
+Tere tulemast.txt
+
+Nessuna rete trovata.
+Võrku ei leitud.
+
+chiavetta USB
+USB-pulk
+
+scheda di memoria
+mälukaart
+
+un disco esterno
+väline ketas
+
+{}/Disegno {}.qoi
+{}/Joonistus {}.qoi
+
+Disegno.qoi
+Joonistus.qoi
+
+{} app consentita
+{} rakendus lubatud
+
+{} app consentite
+{} rakendust lubatud
+
+{} negata
+{} keelatud
+
+{} negate
+{} keelatud
+
+{} app consentita, {} negata
+{} rakendus lubatud, {} keelatud
+
+{} app consentita, {} negate
+{} rakendus lubatud, {} keelatud
+
+{} app consentite, {} negata
+{} rakendust lubatud, {} keelatud
+
+{} app consentite, {} negate
+{} rakendust lubatud, {} keelatud
+
+Visualizzatore di documenti
+Dokumendivaatur
+
+Solitario
+Pasjanss
+
+App Android
+Androidi rakendused
+
+@Shift+
+Shift+
+
+@Space
+Tühik
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Üles
+
+@Down
+Alla
+
+@Left
+Vasakule
+
+@Right
+Paremale
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Saatmine
+
+@Receiving
+Vastuvõtmine
+
+@Sent
+Saadetud
+
+@Latest
+Uusim
+
+@to
+võrguga
+
+@app allowed
+rakendus lubatud
+
+@apps allowed
+rakendust lubatud
+
+@denied
+keelatud
+
+@First
+Esimene
+
+@Last
+Viimane
+
+@of
+/
+
+@at
+kell
+
+@lunedì
+esmaspäev
+
+@martedì
+teisipäev
+
+@mercoledì
+kolmapäev
+
+@giovedì
+neljapäev
+
+@venerdì
+reede
+
+@sabato
+laupäev
+
+@domenica
+pühapäev
+
+@letter0
+E
+
+@letter1
+T
+
+@letter2
+K
+
+@letter3
+N
+
+@letter4
+R
+
+@letter5
+L
+
+@letter6
+P
+
+@gennaio
+jaanuar
+
+@febbraio
+veebruar
+
+@marzo
+märts
+
+@aprile
+aprill
+
+@maggio
+mai
+
+@giugno
+juuni
+
+@luglio
+juuli
+
+@agosto
+august
+
+@settembre
+september
+
+@ottobre
+oktoober
+
+@novembre
+november
+
+@dicembre
+detsember
+
+@app File
+Failid
+
+@reminders
+Proovi justOS-i rakendusi\nVali seadetes taustapilt\n[x] Käivita justOS\n
+
+@notes welcome
+Tere tulemast Märkmetesse\n\nKirjuta siia oma mõtted: esimene rida saab pealkirjaks ja kõik salvestub ise.\n\nMõned kiirklahvid:\n• Ctrl+N uus märge\n• Ctrl+F otsi kõigist märkmetest\n• Ctrl+L täpploend\n• Ctrl+P kinnita märge üles\n

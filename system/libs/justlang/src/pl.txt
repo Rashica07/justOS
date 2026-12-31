@@ -7871,3 +7871,41 @@ Wypróbuj aplikacje justOS\nWybierz tapetę w Ustawieniach\n[x] Uruchom justOS\n
 
 @notes welcome
 Witaj w Notatkach\n\nZapisuj tu pomysły: pierwszy wiersz staje się tytułem, a wszystko zapisuje się samo.\n\nKilka skrótów:\n• Ctrl+N nowa notatka\n• Ctrl+F szukaj we wszystkich notatkach\n• Ctrl+L lista punktowana\n• Ctrl+P przypina notatkę na górze\n
+
+# A month by itself (a calendar's heading), where a date has another form.
+
+@month0
+Styczeń
+
+@month1
+Luty
+
+@month2
+Marzec
+
+@month3
+Kwiecień
+
+@month4
+Maj
+
+@month5
+Czerwiec
+
+@month6
+Lipiec
+
+@month7
+Sierpień
+
+@month8
+Wrzesień
+
+@month9
+Październik
+
+@month10
+Listopad
+
+@month11
+Grudzień

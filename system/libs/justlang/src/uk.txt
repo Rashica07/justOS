@@ -7871,3 +7871,41 @@ PgDn
 
 @notes welcome
 Вітаємо в Нотатках\n\nЗаписуйте тут свої ідеї: перший рядок стає заголовком, а все зберігається саме.\n\nДекілька комбінацій:\n• Ctrl+N нова нотатка\n• Ctrl+F пошук у всіх нотатках\n• Ctrl+L маркований список\n• Ctrl+P закріплює нотатку вгорі\n
+
+# A month by itself (a calendar's heading), where a date has another form.
+
+@month0
+Січень
+
+@month1
+Лютий
+
+@month2
+Березень
+
+@month3
+Квітень
+
+@month4
+Травень
+
+@month5
+Червень
+
+@month6
+Липень
+
+@month7
+Серпень
+
+@month8
+Вересень
+
+@month9
+Жовтень
+
+@month10
+Листопад
+
+@month11
+Грудень

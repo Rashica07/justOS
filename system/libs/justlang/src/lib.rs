@@ -94,13 +94,29 @@ languages! {
     Ru "ru" "Русский" "ru_RU.UTF-8" include_str!("ru.txt"),
     Uk "uk" "Українська" "uk_UA.UTF-8" include_str!("uk.txt"),
     Ar "ar" "العربية" "ar_EG.UTF-8" include_str!("ar.txt"),
+    Da "da" "Dansk" "da_DK.UTF-8" include_str!("da.txt"),
+    Nb "nb" "Norsk bokmål" "nb_NO.UTF-8" include_str!("nb.txt"),
+    Bg "bg" "Български" "bg_BG.UTF-8" include_str!("bg.txt"),
+    Sr "sr" "Српски" "sr_RS.UTF-8" include_str!("sr.txt"),
+    Ca "ca" "Català" "ca_ES.UTF-8" include_str!("ca.txt"),
+    Cs "cs" "Čeština" "cs_CZ.UTF-8" include_str!("cs.txt"),
+    Sk "sk" "Slovenčina" "sk_SK.UTF-8" include_str!("sk.txt"),
+    Sv "sv" "Svenska" "sv_SE.UTF-8" include_str!("sv.txt"),
+    Fi "fi" "Suomi" "fi_FI.UTF-8" include_str!("fi.txt"),
+    Hu "hu" "Magyar" "hu_HU.UTF-8" include_str!("hu.txt"),
+    Hr "hr" "Hrvatski" "hr_HR.UTF-8" include_str!("hr.txt"),
+    Sl "sl" "Slovenščina" "sl_SI.UTF-8" include_str!("sl.txt"),
+    Lt "lt" "Lietuvių" "lt_LT.UTF-8" include_str!("lt.txt"),
+    Lv "lv" "Latviešu" "lv_LV.UTF-8" include_str!("lv.txt"),
+    Fa "fa" "فارسی" "fa_IR.UTF-8" include_str!("fa.txt"),
+    Et "et" "Eesti" "et_EE.UTF-8" include_str!("et.txt"),
 }
 
 const LANGS: usize = Lang::BY_NUMBER.len();
 
 impl Lang {
     /// As the pickers show them.
-    pub const ALL: [Lang; LANGS] = [Lang::En, Lang::It, Lang::De, Lang::Pt, Lang::Es, Lang::Fr, Lang::Nl, Lang::Pl, Lang::Ro, Lang::Tr, Lang::Id, Lang::Vi, Lang::El, Lang::Ru, Lang::Uk, Lang::Ar];
+    pub const ALL: [Lang; LANGS] = [Lang::En, Lang::It, Lang::De, Lang::Pt, Lang::Es, Lang::Fr, Lang::Nl, Lang::Pl, Lang::Ro, Lang::Tr, Lang::Id, Lang::Vi, Lang::El, Lang::Ru, Lang::Uk, Lang::Ar, Lang::Da, Lang::Nb, Lang::Bg, Lang::Sr, Lang::Ca, Lang::Cs, Lang::Sk, Lang::Sv, Lang::Fi, Lang::Hu, Lang::Hr, Lang::Sl, Lang::Lt, Lang::Lv, Lang::Fa, Lang::Et];
 
     pub fn from_code(code: &str) -> Option<Lang> {
         Lang::ALL.into_iter().find(|l| l.code() == code)
@@ -457,7 +473,9 @@ fn dates(lang: Lang, s: &str) -> Option<String> {
             if let Some(d) = IT_DAYS.iter().position(|d| *d == lower) {
                 Some(days[d].to_string())
             } else if let Some(m) = IT_MONTHS.iter().position(|m| *m == lower) {
-                Some(months[m].to_string())
+                // With no day before it, the month stands by itself.
+                let alone = if number(prev) { None } else { self::word(lang, &alloc::format!("month{m}")) };
+                Some(alone.unwrap_or(months[m]).to_string())
             } else if let (Some(d), true) = (IT_DAYS.iter().position(|d| short(d) == lower), number(next) || all_short_days) {
                 Some(short(days[d]).to_string())
             } else if let (Some(m), true) = (IT_MONTHS.iter().position(|m| short(m) == lower), number(prev)) {
@@ -614,6 +632,9 @@ mod tests {
         assert_eq!(tr("DOMENICA"), "SUNDAY");
         assert_eq!(tr("Dicembre 2026"), "December 2026");
         assert_eq!(tr("set di icone"), "set di icone");
+        set(Lang::Pl);
+        assert_eq!(tr("20 dicembre"), "20 grudnia");
+        assert_eq!(tr("Dicembre 2026"), "Grudzień 2026");
         set(Lang::De);
         assert_eq!(tr("domenica 20 dicembre 2026"), "Sonntag 20 Dezember 2026");
         set(Lang::It);

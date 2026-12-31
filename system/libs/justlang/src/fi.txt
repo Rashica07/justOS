@@ -1,0 +1,7873 @@
+# fi: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Tämän tietokoneen tili
+
+Utente
+Käyttäjä
+
+Togli dalla scrivania
+Poista työpöydältä
+
+Aggiungi alla scrivania
+Lisää työpöydälle
+
+Impostazioni di sistema…
+Järjestelmäasetukset…
+
+Schermata
+Näyttökuva
+
+Blocca schermo
+Lukitse näyttö
+
+Sospendi
+Lepotila
+
+Rilascia qui
+Pudota tähän
+
+Con JustOS Link
+JustOS Linkillä
+
+Zip accanto al file
+Pakkaa zip tiedoston viereen
+
+Negli appunti
+Leikepöydälle
+
+Cerca negli appunti
+Hae leikepöydältä
+
+Quello che copi resta qui, anche dal telefono con Link.
+Kopioimasi pysyy täällä, myös puhelimesta Linkin avulla.
+
+Prova con altre parole.
+Kokeile muita sanoja.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter liittää · Del poistaa · synkronoitu Linkin kanssa
+
+Sulla scrivania
+Työpöydällä
+
+Suggerite
+Ehdotetut
+
+Nessun risultato per “{}”
+Ei tuloksia haulle ”{}”
+
+Notifiche
+Ilmoitukset
+
+Notifica silenziata
+Ilmoitus mykistetty
+
+premi un tasto per sbloccare
+avaa lukitus painamalla näppäintä
+
+premi un tasto per entrare
+kirjaudu painamalla näppäintä
+
+Bentornato
+Tervetuloa takaisin
+
+Password errata
+Väärä salasana
+
+Scrivi la password
+Kirjoita salasana
+
+Non connesso
+Ei yhteyttä
+
+Nessun adattatore
+Ei sovitinta
+
+Disattivato
+Pois
+
+Attivo
+Päällä
+
+Non disturbare
+Älä häiritse
+
+Nessuna musica
+Ei musiikkia
+
+Apri Musica
+Avaa Musiikki
+
+Riavvia
+Käynnistä uudelleen
+
+Spegni
+Sammuta
+
+In carica
+Latautuu
+
+Carica bassa
+Akku vähissä
+
+Batteria
+Akku
+
+Alimentazione
+Virta
+
+Corrente
+Verkkovirrassa
+
+Nessuna batteria
+Ei akkua
+
+Programmi aperti · metti in pausa quelli che non usi
+Avoimet ohjelmat · keskeytä ne, joita et käytä
+
+Nessun programma in esecuzione
+Ei käynnissä olevia ohjelmia
+
+Le app di sistema non si mettono in pausa.
+Järjestelmän sovelluksia ei voi keskeyttää.
+
+Gestione attività…
+Tehtävienhallinta…
+
+Nessuna notifica
+Ei ilmoituksia
+
+Le notifiche che arrivano restano qui.
+Saapuvat ilmoitukset säilyvät täällä.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (vieritä lisää)
+
+Reti disponibili
+Saatavilla olevat verkot
+
+Nessuna rete trovata
+Verkkoja ei löytynyt
+
+Il Bluetooth è disattivato
+Bluetooth on pois päältä
+
+Nessun dispositivo
+Ei laitteita
+
+Impostazioni Wi-Fi…
+Wi-Fi-asetukset…
+
+Impostazioni Bluetooth…
+Bluetooth-asetukset…
+
+Spegnere il computer?
+Sammutetaanko tietokone?
+
+Le app aperte verranno chiuse.
+Avoimet sovellukset suljetaan.
+
+Windows non è pronto
+Windows ei ole valmis
+
+{} si apre da solo
+{} avautuu itsestään
+
+Calcolo il tempo che manca…
+Arvioidaan jäljellä olevaa aikaa…
+
+Riprova
+Yritä uudelleen
+
+Da {}
+Lähettäjä: {}
+
+Installata
+Asennettu
+
+Download in corso
+Ladataan
+
+Solo questa volta
+Vain tämän kerran
+
+Ancora
+Uudelleen
+
+Trascina per scegliere un'area · Esc per uscire
+Valitse alue vetämällä · Esc poistuu
+
+Fai clic su una finestra · Esc per uscire
+Napsauta ikkunaa · Esc poistuu
+
+Fai clic per catturare lo schermo · Esc per uscire
+Kaappaa näyttö napsauttamalla · Esc poistuu
+
+Ritaglio salvato
+Leike tallennettu
+
+Ritaglio non salvato
+Leikettä ei tallennettu
+
+Batteria al {}%
+Akun varaus {} %
+
+Collega l'alimentatore
+Kytke laturi
+
+Pronti da installare
+Valmiina asennettavaksi
+
+Disco quasi pieno
+Levy lähes täynnä
+
+Connesso
+Yhdistetty
+
+Aggiungi widget
+Lisää widgetejä
+
+Fine
+Valmis
+
+Widget
+Widgetit
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Työpöydällä ei ole enää tilaa: poista widget tai pienennä sitä.
+
+Non si può espellere: qualcosa la sta usando.
+Ei voi poistaa: jokin käyttää sitä.
+
+Buongiorno
+Hyvää huomenta
+
+Buon pomeriggio
+Hyvää iltapäivää
+
+Buonasera
+Hyvää iltaa
+
+Buonanotte
+Hyvää yötä
+
+Prossimi eventi
+Tulevat tapahtumat
+
+Nessun evento questa settimana
+Ei tapahtumia tällä viikolla
+
+Memoria {} su {}
+Muisti {}/{}
+
+Acceso da {} h {} min
+Käynnissä {} t {} min
+
+Con la batteria
+Akkukäytössä
+
+Collegata all'alimentatore
+Verkkovirrassa
+
+Quasi scarica
+Lähes tyhjä
+
+Carica sufficiente
+Varaus riittää
+
+Alimentazione di rete
+Verkkovirta
+
+Spazio
+Tallennustila
+
+Niente in riproduzione
+Mitään ei soi
+
+Aggiungi un widget
+Lisää widget
+
+Clic per aggiungerlo
+Lisää napsauttamalla
+
+Sulla scrivania ci sono già tutti.
+Kaikki ovat jo työpöydällä.
+
+Applicazioni
+Sovellukset
+
+Non installato: {}
+Ei asennettu: {}
+
+Nessuna app può aprire questo tipo di file.
+Mikään sovellus ei voi avata tämäntyyppistä tiedostoa.
+
+Non si è potuto avviare: {}
+Käynnistys epäonnistui: {}
+
+«{}» si è chiuso per un errore.
+”{}” sulkeutui virheen vuoksi.
+
+Non si è avviato.
+Se ei käynnistynyt.
+
+non trovo la voce di avvio di Windows
+Windowsin käynnistysmerkintää ei löydy
+
+Non riesco a riavviare in Windows
+Uudelleenkäynnistys Windowsiin ei onnistu
+
+Schermata salvata
+Näyttökuva tallennettu
+
+Schermata non salvata
+Näyttökuvaa ei tallennettu
+
+Svuota cestino
+Tyhjennä roskakori
+
+Mostra
+Näytä
+
+Nuova finestra
+Uusi ikkuna
+
+Rimuovi dal dock
+Poista Dockista
+
+Mantieni nel dock
+Pidä Dockissa
+
+Impostazioni del dock…
+Dockin asetukset…
+
+Il Cestino è già vuoto.
+Roskakori on jo tyhjä.
+
+Cestino svuotato
+Roskakori tyhjennetty
+
+Cestino non svuotato
+Roskakoria ei tyhjennetty
+
+Esci da schermo intero
+Poistu koko näytöstä
+
+Schermo intero
+Koko näyttö
+
+Riduci nel dock\tJust+M
+Pienennä Dockiin\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Pikanäppäimet\tJust+K
+
+Chiudi la finestra\tJust+W
+Sulje ikkuna\tJust+W
+
+Chiudi l'app\tJust+Q
+Lopeta sovellus\tJust+Q
+
+Non apre {}.
+{} ei avaudu.
+
+Nessuna finestra su questo desktop
+Tällä työpöydällä ei ole ikkunoita
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Valitse ikkuna napsauttamalla · siirrä vetämällä työpöydälle · Esc poistuu
+
+Nascondi i widget
+Piilota widgetit
+
+Mostra i widget
+Näytä widgetit
+
+Cambia sfondo
+Vaihda taustakuva
+
+Impostazioni Schermo…
+Näyttöasetukset…
+
+Info su justOS
+Tietoja justOS:stä
+
+Apri «Da Windows a justOS» con Just+Spazio
+Avaa ”Windowsista justOS:ään” näppäimillä Just+Välilyönti
+
+Finestra
+Ikkuna
+
+Chiudi l'app
+Lopeta sovellus
+
+Riduci nel dock
+Pienennä Dockiin
+
+Affianca
+Asettele
+
+Just+Su, Giù
+Just+Ylös, Alas
+
+Il primo menu
+Ensimmäinen valikko
+
+Cerca e apri
+Hae ja avaa
+
+Desktop e finestre
+Työpöydät ja ikkunat
+
+Finestra successiva
+Seuraava ikkuna
+
+Queste scorciatoie
+Nämä pikanäppäimet
+
+Blocca
+Lukitse
+
+Mostra la scrivania
+Näytä työpöytä
+
+Emoji e simboli
+Emojit ja symbolit
+
+Cronologia degli appunti
+Leikepöydän historia
+
+Istantanea dello schermo
+Näyttökuva
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Näet ne pitämällä Just-näppäintä
+
+Saluto
+Tervehdys
+
+Eventi
+Tapahtumat
+
+Il saluto e la data
+Tervehdys ja päivämäärä
+
+Oggi, o tutto il mese
+Tänään tai koko kuukausi
+
+Memoria, rete e da quanto è acceso
+Muisti, verkko ja käyntiaika
+
+Il brano che suona, con i comandi
+Soiva kappale ja säätimet
+
+L'ultima nota
+Uusin muistiinpano
+
+Le cose da fare
+Tehtäväsi
+
+La carica della batteria
+Akun varaus
+
+Lo spazio libero dei dischi
+Levyjen vapaa tila
+
+Le app di una cartella del launchpad
+Launchpad-kansion sovellukset
+
+Piccolo
+Pieni
+
+Medio
+Keskikoko
+
+Grande
+Suuri
+
+justOS si è dovuto fermare
+justOS:n oli pysähdyttävä
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Tapahtui ongelma, jota järjestelmä ei voi korjata itse.
+
+Spegni e riaccendi il computer.
+Sammuta tietokone ja käynnistä se uudelleen.
+
+Tramonto
+Auringonlasku
+
+Notte
+Yö
+
+giù
+alas
+
+paggiù
+pgdn
+
+Su
+Ylös
+
+Giù
+Alas
+
+Sinistra
+Vasen
+
+Destra
+Oikea
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} ei ole kansio
+
+{}: non si può spostare un volume
+{}: asemaa ei voi siirtää
+
+{} non c'è più
+{} on hävinnyt
+
+{} non può andare dentro sé stessa
+{} ei voi mennä itsensä sisään
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Muistiinpanot
+
+Promemoria
+Muistutukset
+
+Foto
+Kuvat
+
+Negozio
+Kauppa
+
+Impostazioni
+Asetukset
+
+Gestione attività
+Tehtävienhallinta
+
+Terminale
+Pääte
+
+Tastiera su schermo
+Näyttönäppäimistö
+
+Lente d'ingrandimento
+Suurennuslasi
+
+Strumento di cattura
+Kuvankaappaustyökalu
+
+Registratore di suoni
+Ääninauhuri
+
+Da Windows a justOS
+Windowsista justOS:ään
+
+Produttività
+Tuottavuus
+
+Multimedia
+Multimedia
+
+Giochi
+Pelit
+
+Sviluppatori
+Kehittäjät
+
+Ufficio
+Toimisto
+
+Creatività
+Luovuus
+
+Internet
+Internet
+
+Strumenti
+Työkalut
+
+Altre
+Muut
+
+Le app per macOS non funzionano su justOS.
+macOS-sovellukset eivät toimi justOS:ssä.
+
+Si sta avviando: la finestra arriva tra poco.
+Käynnistyy: ikkuna ilmestyy pian.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox on jo auki: avaa osoite siellä tai sulje se ja yritä uudelleen.
+
+Serve Firefox per aprire le pagine web.
+Verkkosivujen avaamiseen tarvitaan Firefox.
+
+Si avvia con Wine…
+Käynnistetään Winellä…
+
+Wine non è riuscito ad avviarlo.
+Wine ei voinut käynnistää sitä.
+
+Un'altra installazione è ancora in corso.
+Toinen asennus on vielä käynnissä.
+
+L'installazione non è riuscita (codice {}).
+Asennus epäonnistui (koodi {}).
+
+L'installazione non è partita.
+Asennus ei käynnistynyt.
+
+Installo «{}»…
+Asennetaan ”{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Tämän Windows-tiedoston avaamiseen tarvitaan Wine, jota ei ole tässä järjestelmässä.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Tällainen AppImage (ensimmäinen, jo vanhentunut muoto) ei avaudu justOS:ssä.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Avaa AppImage kopioimalla se ensin Koti-kansion kansioon.
+
+Si estrae, ci vuole un po'…
+Puretaan, tämä kestää hetken…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Tämä AppImage ei käynnistynyt: justOS tarvitsee Wayland-ohjelmia ilman FUSEa.
+
+Questo file .desktop non dice quale programma avviare.
+Tämä .desktop-tiedosto ei kerro, mikä ohjelma käynnistetään.
+
+Il programma «{}» non è in questo sistema.
+Ohjelmaa ”{}” ei ole tässä järjestelmässä.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox on jo auki: avaa sivu siellä (Ctrl+O) tai sulje se ja yritä uudelleen.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp-korjaukset eivät toimi justOS:ssä: tarvitset päivitettävän ohjelman asennusohjelmineen.
+
+I pacchetti .msix non funzionano su justOS.
+.msix-paketit eivät toimi justOS:ssä.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Leikepöytä vastaanotettu: {}
+
+Link aperto da {}
+Linkki avattu laitteesta: {}
+
+vuole collegarsi a questo computer
+haluaa muodostaa yhteyden tähän tietokoneeseen
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Kirjoita tämä koodi puhelimeen. Jos se et ollut sinä, hylkää.
+
+Scrivi lettere, tesi e documenti Word.
+Kirjoita kirjeitä, opinnäytteitä ja Word-asiakirjoja.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOfficen tekstinkäsittely: avaa ja tallentaa Microsoft Word- (.docx, .doc) ja OpenDocument-tiedostoja, tyyleillä, taulukoilla, kuvilla ja PDF:llä. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Ritocca foto e disegna, come Photoshop.
+Muokkaa valokuvia ja piirrä, kuten Photoshopilla.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 muokkaa valokuvia ja kuvia: tasot, maskit, suotimet, siveltimet, teksti; se avaa Photoshop-tiedostot (.psd). Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektorigrafiikka: logot, kuvakkeet, kuvitukset.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape piirtää vektorigrafiikkaa ja tallentaa SVG-, PDF- ja PNG-muotoon, kuten Illustrator. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Modellazione, animazione e rendering in 3D.
+3D-mallinnus, animaatio ja renderöinti.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS mallintaa, veistää, animoi ja renderöi 3D:nä (EEVEE ja Cycles), solmuilla, simulaatioilla ja videoeditoinnilla. Se on blender.orgin virallinen versio, tarkistettu SHA-256-summalla; se piirtää suorittimella (Mesa llvmpipe), joten se toimii ilman näytönohjaintakin. EEVEE vaatii vähintään 4 Gt muistia.
+
+Apre le app Android (.apk) con un doppio clic.
+Avaa Android-sovellukset (.apk) kaksoisnapsautuksella.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Asentaa Android Translation Layerin: Androidin suoritusympäristön (ART), jonka kehys on kirjoitettu uudelleen GTK 4:n päälle, joten jokainen Android-sovellus avautuu justOS-ikkunaan kuten muutkin. Asennuksen jälkeen .apk-tiedoston kaksoisnapsautus avaa sen. Se tulee Alpine Linuxin paketeista, joiden allekirjoitukset tarkistetaan. Moni sovellus käyttää Androidin osia, joita ei vielä ole: ne sulkeutuvat ilmoituksen kanssa.
+
+Cerca gli accordi, trasponili e suona.
+Etsi soinnut, transponoi ja soita.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustAppsin sovellus muusikoille, justOS:lle: se etsii kappaleen soinnut Ultimate Guitarista ja Accordi e Spartiti -sivustolta, näyttää ne sanojen yllä, transponoi ne (sävellaji ja capo), kirjoittaa ne muodossa C D E tai Do Re Mi ja säilyttää kappaleet kirjastossa. Kirjoitettu justScriptillä: Kauppa lataa sen repositorionsa justos/-kansiosta.
+
+Le clip migliori di una live, dalla chat.
+Striimin parhaat klipit sen chatista.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Liitä Twitch-videon linkki: JustClip lukee chatin, löytää hetket, joissa se räjähtää (naurut, hype, emojit, isot kirjaimet), ja tekee niistä vaaka- tai pystyklippejä FFmpegillä, jonka Kauppa asentaa. Kirjoitettu justScriptillä: Kauppa lataa sen repositorionsa justos/-kansiosta.
+
+Converti video, audio, immagini e documenti.
+Muunna videoita, ääntä, kuvia ja asiakirjoja.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Valitse tiedosto ja haluamasi muoto: JustConvert käyttää FFmpegiä ääneen ja videoon, ImageMagickia kuviin, Pandocia ja LibreOfficea asiakirjoihin ja muuntaa JSONin ja CSV:n itse. Se kertoo puuttuvat ohjelmat, ja Kauppa asentaa ne. Kirjoitettu justScriptillä: Kauppa lataa sen repositorionsa justos/-kansiosta.
+
+Un assistente AI che lavora nei tuoi progetti.
+Tekoälyavustaja, joka työskentelee projekteissasi.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Pyydä JustCodea lukemaan, kirjoittamaan tai korjaamaan projektin tiedostoja: se käyttää haluamaasi mallia (Gemini, Groq, OpenRouter, OpenAI tai yhteensopiva palvelin) omalla avaimellasi, ja jokainen muutos ja komento hyväksytetään sinulla ensin. Kirjoitettu justScriptillä: Kauppa lataa sen repositorionsa justos/-kansiosta.
+
+La posta elettronica, con calendario e rubrica.
+Sähköposti, kalenteri ja yhteystiedot.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird lukee ja kirjoittaa minkä tahansa tilin sähköposteja (Gmail, Outlook, omasi), suodattimilla, kalenterilla ja yhteystiedoilla. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Legge PDF e documenti da stampare.
+Lukee PDF:iä ja tulostettavia asiakirjoja.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince avaa PDF-, PostScript- ja DjVu-tiedostot sekä sarjakuvat (.cbz), haulla, kirjanmerkeillä ja huomautuksilla. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Kevyet laskentataulukot; avaa Excel-tiedostot.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric on nopea taulukkolaskenta: kaavat, kaaviot; se avaa ja tallentaa Excel-tiedostoja (.xlsx, .xls). Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Appunti a mano e firme sui PDF.
+Käsinkirjoitetut muistiinpanot ja allekirjoitukset PDF:iin.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ tekee vapaalla kädellä muistiinpanoja ja kirjoittaa tai allekirjoittaa PDF:ien päälle. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Un editor di testo semplice e veloce.
+Yksinkertainen, nopea tekstieditori.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad avaa ja muokkaa tekstitiedostoja, välilehdillä, haulla ja koodin väreillä. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Un ambiente per scrivere codice, leggero.
+Kevyt ympäristö koodin kirjoittamiseen.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany kirjoittaa koodia kymmenillä kielillä, väreillä, täydennyksellä ja kääntämisellä. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Trasferisce file con FTP e SFTP.
+Siirtää tiedostoja FTP:llä ja SFTP:llä.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla yhdistää tietokoneen FTP-, FTPS- tai SFTP-palvelimeen ja kopioi tiedostoja molempiin suuntiin. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Controlla da qui un altro computer.
+Ohjaa toista tietokonetta täältä.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina avaa toisen tietokoneen työpöydän RDP:llä (Windows), VNC:llä tai SSH:lla. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Guarda le foto, veloce.
+Katsele kuvia nopeasti.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto näyttää kansion kuvat peräkkäin, koko näytöllä tai pikkukuvina. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Oltre ottanta solitari con le carte.
+Yli kahdeksankymmentä korttipasianssia.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider ja kahdeksankymmentä muuta pasianssia. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Cerca testo in migliaia di file, velocissimo.
+Hakee tekstiä tuhansista tiedostoista, erittäin nopeasti.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep hakee säännöllistä lauseketta kansion kaikista tiedostoista .gitignorea noudattaen. Esimerkki: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Etsii tiedostoja ja kansioita nimen perusteella.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Yksinkertainen, nopea vaihtoehto findille. Esimerkki: fd .txt
+
+Mostra i file con i colori della sintassi.
+Näyttää tiedostot syntaksiväreillä.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Kuin cat, mutta syntaksikorostuksella ja rivinumeroilla. Esimerkki: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Värillinen heksakatselin.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Näyttää tiedoston binäärisisällön heksamuodossa, tavutyypin mukaan väritettynä.
+
+Trova e sostituisci, facile.
+Etsi ja korvaa helposti.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Korvaa tekstiä tiedostoissa yksinkertaisella syntaksilla. Esimerkki: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Vuorovaikutteinen sumea haku.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Suodattaa tekstiluetteloita kirjoittaessasi. Esimerkki: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+JSONin linkkuveitsi.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Lukee, suodattaa ja muuntaa JSON-dataa komentoriviltä.
+
+jq per YAML, JSON e XML.
+jq YAMLille, JSONille ja XML:lle.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Lukee ja muokkaa YAML-, JSON-, XML- ja TOML-tiedostoja.
+
+Richieste web dal terminale.
+Verkkopyynnöt päätteestä.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Ystävällinen HTTP-asiakas: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Lue Markdownia päätteessä.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Näyttää Markdown-tiedostot otsikoineen, luetteloineen ja väreineen. Esimerkki: glow README.md
+
+Quanto spazio occupano le cartelle.
+Paljonko tilaa kansiot vievät.
+
+Un du più chiaro, con barre: dust sys:/home
+Selkeämpi du, palkeilla: dust sys:/home
+
+Conta le righe di codice.
+Laskee koodirivit.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Projektin tilastot kielittäin: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Moderni tiedostolistaus.
+
+Come ls, con colori, icone e albero: eza --tree
+Kuin ls, väreillä, kuvakkeilla ja puulla: eza --tree
+
+Differenze tra file, leggibili.
+Luettavat tiedostoerot.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Näyttää kahden tiedoston erot väreillä ja korostuksella.
+
+Esempi pratici dei comandi.
+Käytännön esimerkkejä komennoista.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr-sivut: lyhyitä esimerkkejä sadoille komennoille. Esimerkki: tldr tar
+
+Un editor di testo nel terminale.
+Tekstieditori päätteessä.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Moderni editori hiirituella ja tutuilla pikanäppäimillä (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Tiedostonhallinta päätteessä.
+
+Sfoglia le cartelle con la tastiera.
+Selaa kansioita näppäimistöllä.
+
+La versione Windows di jq.
+jq:n Windows-versio.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Sama jq, käännetty Windowsille: justOS ajaa sen winrunilla.
+
+ripgrep compilato per Windows.
+ripgrep käännettynä Windowsille.
+
+La versione Windows (MinGW) di ripgrep.
+ripgrepin Windows-versio (MinGW).
+
+Registra e modifica l'audio, traccia per traccia.
+Äänitä ja muokkaa ääntä raita kerrallaan.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity äänittää mikrofonista tai äänikortilta, leikkaa, yhdistää ja miksaa raitoja, poistaa kohinaa, muuttaa nopeutta ja sävelkorkeutta sekä tallentaa WAV-, MP3-, OGG- ja FLAC-muotoon. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Scrivi spartiti e ascoltali.
+Kirjoita nuotteja ja kuuntele niitä.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore kirjoittaa partituureja mille tahansa soittimelle: nuotit, soinnut, sanat, kitaratabulatuuri; se soittaa ne omilla äänillään, tulostaa ne ja vie PDF-, MusicXML- ja MIDI-muotoon. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Converte e taglia audio e video.
+Muuntaa ja leikkaa ääntä ja videota.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg muuntaa lähes mitä tahansa ääni- ja videomuotoa (MP4, MKV, WebM, MP3, WAV…), leikkaa, muuttaa kokoa ja lataa suoratoistovideoita. Sillä ei ole ikkunaa: sovellukset (kuten JustClip ja JustConvert) ja Pääte käyttävät sitä. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Converte e ridimensiona le immagini.
+Muuntaa kuvia ja muuttaa niiden kokoa.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick muuntaa kuvia PNG-, JPEG-, WebP-, GIF-, TIFF- ja muiden muotojen välillä, muuttaa kokoa, kiertää ja pakkaa niitä. Sillä ei ole ikkunaa: sovellukset (kuten JustClip ja JustConvert) ja Pääte käyttävät sitä. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Converte i documenti tra Markdown, Word e HTML.
+Muuntaa asiakirjoja Markdownin, Wordin ja HTML:n välillä.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc muuntaa asiakirjoja Markdownin, Wordin (.docx), OpenDocumentin, HTML:n, EPUBin, LaTeXin ja monen muun muodon välillä. Sillä ei ole ikkunaa: sovellukset (kuten JustClip ja JustConvert) ja Pääte käyttävät sitä. Debian 13:n arkistosta Debianin allekirjoittamana: Kauppa lataa myös tarvittavat paketit ja asentaa ne dpkg:llä.
+
+Scopri tutte le caselle senza far saltare una mina.
+Paljasta kaikki ruudut laukaisematta miinaa.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Piirrä ja maalaa hiirellä: siveltimet, muodot, värit ja täyttötyökalu.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Kuuluisa numeropulma: yhdistä samanlaiset laatat aina 2048:aan.
+
+Mangia le mele e cresci, senza morderti la coda.
+Syö omenat ja kasva puremasta häntääsi.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Jokaiselle riville, sarakkeelle ja ruudulle numerot 1–9.
+
+Il gioco del tris contro il computer.
+Ristinolla tietokonetta vastaan.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} halusi lähettää sinulle kohteen {}, mutta tilaa ei ole tarpeeksi
+
+Registrazione
+Tallennetaan
+
+Invia al telefono
+Lähetä puhelimeen
+
+Invio a {}
+Lähetetään: {}
+
+Roma
+Rooma
+
+Londra
+Lontoo
+
+Lisbona
+Lissabon
+
+Parigi
+Pariisi
+
+Berlino
+Berliini
+
+Zurigo
+Zürich
+
+Atene
+Ateena
+
+Bucarest
+Bukarest
+
+Mosca
+Moskova
+
+Il Cairo
+Kairo
+
+Pechino
+Peking
+
+San Paolo
+São Paulo
+
+parola
+sana
+
+parole
+sanaa
+
+carattere
+merkki
+
+caratteri
+merkkiä
+
+riga
+rivi
+
+righe
+riviä
+
+processore
+suoritin
+
+processori
+suoritinta
+
+volta
+osuma
+
+volte
+osumaa
+
+brano
+kappale
+
+brani
+kappaletta
+
+Invia a {}
+Lähetä: {}
+
+Invia appunti
+Lähetä leikepöytä
+
+Appunti inviati al telefono
+Leikepöytä lähetetty puhelimeen
+
+gli appunti sono vuoti
+leikepöytä on tyhjä
+
+testo troppo lungo
+teksti on liian pitkä
+
+CONNESSI
+YHDISTETYT
+
+ABBINATI
+PARILIITETYT
+
+batteria {}% in carica
+akku {} % latautuu
+
+batteria {}%
+akku {} %
+
+guarda lo schermo
+katsoo näyttöä
+
+elenca i comandi, o ne spiega uno
+luettelee komennot tai selittää yhden
+
+elenca i file di una cartella (anche: dir)
+luettelee kansion tiedostot (myös: dir)
+
+cambia la cartella corrente
+vaihtaa nykyistä kansiota
+
+mostra un file di testo (anche: type)
+näyttää tekstitiedoston (myös: type)
+
+mostra i byte di un file in esadecimale
+näyttää tiedoston tavut heksadesimaaleina
+
+riscrive un file con un testo
+korvaa tiedoston sisällön tekstillä
+
+aggiunge una riga di testo a un file
+lisää tekstirivin tiedostoon
+
+crea una cartella (anche quelle intermedie)
+luo kansion (myös välikansiot)
+
+elimina un file o una cartella (anche: del)
+poistaa tiedoston tai kansion (myös: del)
+
+rinomina o sposta dentro lo stesso volume
+nimeää uudelleen tai siirtää saman aseman sisällä
+
+copia un file
+kopioi tiedoston
+
+elenca i volumi montati
+luettelee liitetyt asemat
+
+elenca dischi e partizioni
+luettelee levyt ja osiot
+
+crea un volume JustFS su un disco
+luo JustFS-aseman levylle
+
+cerca errori in un volume
+etsii virheitä asemalta
+
+smonta un volume (prima di togliere il disco)
+irrottaa aseman (ennen levyn poistamista)
+
+elenca i dispositivi e i loro driver
+luettelee laitteet ja niiden ajurit
+
+gestisce i driver
+hallitsee ajureita
+
+mostra o cambia il layout della tastiera
+näyttää tai vaihtaa näppäimistöasettelun
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: sovitin, laitteet, pariliitos
+
+quanta memoria è in uso
+paljonko muistia on käytössä
+
+programmi e thread in esecuzione
+käynnissä olevat ohjelmat ja säikeet
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+Linux-ohjelman odottavat signaalit ja säikeiden maskit (ilman pid:tä: ohjelmat, joilla on odottavia signaaleja)
+
+termina un programma
+lopettaa ohjelman
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+ohjelmat, jotka on keskeytetty Ctrl+Z:lla tai jatkettu bg:llä
+
+riprende in primo piano un programma sospeso
+jatkaa keskeytettyä ohjelmaa etualalla
+
+fa ripartire un programma sospeso senza aspettarlo
+jatkaa keskeytettyä ohjelmaa odottamatta sitä
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+mitä kukin suoritin ajaa ja ohjelmien aiheuttamat TLB-tyhjennykset
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+missä ydin odotti lukkoja ja missä se piti mutexeja pisimpään
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+missä Linux-ohjelman säie on (kirjasto+siirtymä), näytteistettynä; busy: neljä kiireisintä
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+muutaman sekunnin (2) ajalta: kunkin suorittimen joutoaika, kiireisimmät säikeet ja Linux-ohjelmien järjestelmäkutsut
+
+le porte di messaggi con un nome, e di chi sono
+nimetyt viestiportit ja niiden omistajat
+
+cosa possono usare le app fuori dalla loro sandbox
+mitä sovellukset saavat käyttää hiekkalaatikkonsa ulkopuolella
+
+gli aggiornamenti delle app installate
+asennettujen sovellusten päivitykset
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS:n päivitykset: kaksi järjestelmäpaikkaa
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI-laiteohjelmiston käynnistysmerkinnät; next: seuraavan käynnistyksen merkintä, kerran
+
+installa justOS su un disco di questo computer, cancellandolo
+asentaa justOS:n tämän tietokoneen levylle ja tyhjentää sen
+
+prova a spostare e copiare file come quando li trascini
+kokeilee tiedostojen siirtoa ja kopiointia kuten niitä raahattaessa
+
+avvia un programma (basta anche: <programma>)
+käynnistää ohjelman (myös <program> riittää)
+
+le linee di interrupt e gli interrupt a messaggio
+keskeytyslinjat ja viestisignaloidut keskeytykset
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+verkkoliitännät ja osoitteet; osoite käsin tai DHCP:ltä
+
+manda richieste ICMP echo
+lähettää ICMP echo -pyyntöjä
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi-verkot: etsi, yhdistä, unohda
+
+cerca l'indirizzo di un nome di host
+etsii isäntänimen osoitteen
+
+scarica dal web (http e https)
+lataa verkosta (http ja https)
+
+la somma SHA-256 di un file
+tiedoston SHA-256-summa
+
+informazioni su questo computer
+tietoja tästä tietokoneesta
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+akku, lämpötilat ja laiteohjelmisto (ACPI); sim: valeakku käyttöliittymän kokeiluun
+
+data e ora
+päivämäärä ja aika
+
+il fuso orario e l'ora dalla rete
+aikavyöhyke ja aika verkosta
+
+da quanto tempo il computer è acceso
+kuinka kauan tietokone on ollut päällä
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+järjestelmäloki, myös edellisestä istunnosta tai kaatumisesta; save kirjoittaa sen USB-tikuille
+
+mostra sullo schermo i messaggi di debug
+näyttää virheenkorjausviestit näytöllä
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+kirjoittaa Linux-ohjelmien järjestelmäkutsut lokiin: vain epäonnistuneet, vain osan tai vain yhden säikeen
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+tästä eteenpäin käynnistettävien Linux-ohjelmien ympäristö
+
+scrive un testo
+tulostaa tekstin
+
+mostra una notifica sulla scrivania
+näyttää ilmoituksen työpöydällä
+
+rallenta le animazioni della barra (per filmarle)
+hidastaa palkin animaatioita (niiden kuvaamiseksi)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+vale-USB-tikku työpöydälle (näyttökuvia varten)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+kuin kolme sormea kosketuslevyllä, siirretty dx ja dy µm (oikea ja alas positiivisia); end nostaa ne
+
+mostra il testo degli appunti, o ci mette quello dato
+näyttää leikepöydän tekstin tai asettaa annetun tekstin
+
+pulisce lo schermo (anche: cls)
+tyhjentää näytön (myös: cls)
+
+riavvia il computer (anche: reboot)
+käynnistää tietokoneen uudelleen (myös: reboot)
+
+spegne il computer (anche: off)
+sammuttaa tietokoneen (myös: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+siirtää lepotilaan pitäen muistin virrassa (myös: sleep): RAMiin (S3) tai virta päällä (s2idle); herää näppäimestä, virtapainikkeesta tai annettujen sekuntien jälkeen
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+asentaa ohjelman Kaupasta (myös: pkg); .deb menee dpkg:lle
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian-paketit: asentaa .deb-tiedoston tarvittavine paketteineen Debianin arkistosta (kuten apt) tai paketin nimellä; .deb-tiedoston kaksoisnapsautus tekee saman ikkunassa
+
+rimuove un programma installato dal Negozio
+poistaa Kaupasta asennetun ohjelman
+
+riproduce un file audio
+toistaa äänitiedoston
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+soittaa äänen (ilman arvoja: 440 Hz 500 ms ajan)
+
+mostra o cambia il volume
+näyttää tai muuttaa äänenvoimakkuuden
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+äänilähdöt (kaiuttimet, Bluetooth-kuulokkeet): luettelee ne tai valitsee, mihin järjestelmä soittaa
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: lähellä olevat laitteet, tiedostot ja tekstit niille, saapuvan hyväksyminen tai hylkääminen
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: yhdistetyt ja pariliitetyt puhelimet, pariliitoskoodi, tiedostot ja soitot puhelimeen
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+tietokoneen nimi: näyttää sen, vaihtaa sen tai tarkistaa sen lähettävän DHCP-paketin
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+piirretyt tekstit, jotka puuttuvat käyttöliittymän kielen luettelosta (käännöstestiä varten)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+ensimmäisen käynnistyksen määritys: missä vaiheessa se on, tai merkitsee sen tehdyksi kysymättä (automaattitesteihin)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profiilit (Base, Studio, Dev Kit): mitä niitä on ja mitkä on valittu, niiden ohjelmien asennuksen tila; lisää yhden tai yrittää epäonnistuneita ohjelmia uudelleen
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+luettelee näytön tarkkuudet, vaihtaa tarkkuuden, käyttöliittymän koon tai näyttöjen sijoittelun
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+montako kuvaa käyttöliittymä piirsi viime sekunnissa; tai asettaa enimmäismäärän sekunnissa
+
+<disco> <etichetta>
+<levy> <nimi>
+
+<file> <testo>
+<tiedosto> <teksti>
+
+<host> [numero]
+<isäntä> [määrä]
+
+<nome>
+<nimi>
+
+<percorso>
+<polku>
+
+<programma> [argomenti]
+<ohjelma> [argumentit]
+
+<testo>
+<teksti>
+
+<tid>|busy [campioni]
+<tid>|busy [näytteet]
+
+<titolo> <testo> [icona]
+<otsikko> <teksti> [kuvake]
+
+[-r] <percorso>
+[-r] <polku>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NIMI=arvo | NIMI=]
+
+[add <profilo> | retry]
+[add <profiili> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[komento]
+
+[idle | ram] [secondi] | check
+[idle | ram] [sekunnit] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <levy> [--yes-erase <koodi>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <vyöhyke> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <merkintä>]
+
+[nome | check]
+[nimi | check]
+
+[nome]
+[nimi]
+
+[numero]
+[numero]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[polku]
+
+[righe]
+[rivit]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[sekunnit]
+
+[testo]
+[teksti]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <kerrat> | normal
+
+usb <nome> | usb off
+usb <nimi> | usb off
+
+Menu Start
+Käynnistä-valikko
+
+troppi file
+liikaa tiedostoja
+
+troppi processi
+liikaa prosesseja
+
+{} ({} file)
+{} ({} tiedostoa)
+
+{} file
+{} tiedostoa
+
+nessuna risposta
+ei vastausta
+
+file cambiato
+tiedosto muuttunut
+
+niente da inviare
+ei lähetettävää
+
+non ricevuto
+ei vastaanotettu
+
+risposta strana
+odottamaton vastaus
+
+spazio esaurito
+tila loppui
+
+Scaricati pieno
+Lataukset on täynnä
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kääntäjät (C, C++, Rust, Go, Java, Python, JavaScript ja muita: compila <file> kääntää ja ajaa) sekä päätetyökalut (ripgrep, fd, delta, jq). Tulossa: alasvetopääte, käyttöliittymän tarkastin, Git-tila Tiedostot-sovelluksen kansioissa ja SSH-avaimet Asetuksiin.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS-logo ja järjestelmän tiedot (myös: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+näppäimistön taustavalo, jos laiteohjelmisto sallii sen säätämisen
+
+[livello | on | off | up | down]
+[taso | on | off | up | down]
+
+Widget di {}
+Widget: {}
+
+Il widget di un'app
+Sovelluksen widget
+
+L'app non lo mostra più
+Sovellus ei enää näytä sitä
+
+Pacchetti Debian: {}.
+Debian-paketit: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian-paketit: {} ja {} muuta.
+
+Pacchetti aggiornati
+Paketit päivitetty
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian-paketit, joista on uusi versio: {}. Päätteessä: deb upgrade.
+
+Cavo scollegato
+Kaapeli irrotettu
+
+[previous | crash] [righe] | save
+[previous | crash] [rivit] | save
+
+justOS si era bloccato
+justOS oli kaatunut
+
+justOS non è stato spento
+justOS:ää ei sammutettu
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Edellisen kerran loki on tiedostossa sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Ei toistettava äänitiedosto
+
+Questo tipo di file audio non è supportato
+Tätä äänitiedostotyyppiä ei tueta
+
+Il file audio è rovinato
+Äänitiedosto on vioittunut
+
+programmi Linux sul disco di installazione: {}
+Linux-ohjelmat asennuslevyllä: {}
+
+i programmi Linux non sono aperti
+Linux-ohjelmia ei ole avattu
+
+programmi Linux: {}: {}
+Linux-ohjelmat: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Päänäytön: muut käyttävät omaansa
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{} tavun sektorit: justOS asennetaan levyille, joiden sektorit ovat 512 tai 4096 tavua
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096 tavun sektorit: tietokone voi käynnistää sen vain UEFI-tilassa, ja justOS on nyt käynnistetty BIOSista
+
+justOS userà i primi {} dei {} del disco
+justOS käyttää levyn ensimmäiset {} (levyn koko {})
+
+Panoramica
+Yleiskatsaus
+
+Memoria
+Muisti
+
+Archiviazione
+Tallennustila
+
+Dispositivi
+Laitteet
+
+Aggiornamenti
+Päivitykset
+
+Sistema
+Järjestelmä
+
+Processore
+Suoritin
+
+Schermo
+Näyttö
+
+Grafica
+Grafiikka
+
+Framebuffer del firmware
+Laiteohjelmiston kehyspuskuri
+
+Nessuno
+Ei mitään
+
+Energia
+Virta
+
+Avvio sicuro
+Suojattu käynnistys
+
+Spento
+Pois
+
+Acceso da
+Käynnissä
+
+  {}: {} liberi su {} ({})\n
+  {}: {} vapaana / {} ({})\n
+
+Copiate
+Kopioitu
+
+Copia le informazioni
+Kopioi tiedot
+
+Scritto da zero, in Rust · © just
+Kirjoitettu alusta asti Rustilla · © just
+
+{} in tutto
+yhteensä {}
+
+In uso
+Käytössä
+
+Quello che il sistema e le app tengono.
+Järjestelmän ja sovellusten varaama.
+
+Cache dei dischi
+Levyvälimuisti
+
+File letti di recente: si libera da sola quando serve.
+Äskettäin luetut tiedostot: vapautuu itsestään tarvittaessa.
+
+Libera
+Vapaa
+
+Pronta per le app.
+Valmiina sovelluksille.
+
+{} volumi · {} liberi su {}
+{} asemaa · {} vapaana / {}
+
+{} liberi su {}{}
+{} vapaana / {}{}
+
+In memoria: si svuota allo spegnimento
+Muistissa: tyhjennetään sammutettaessa
+
+{} dispositivi, tutti con un driver
+{} laitetta, kaikilla on ajuri
+
+Tutti
+Kaikki
+
+Senza driver
+Ilman ajuria
+
+Tutti hanno un driver
+Kaikilla on ajuri
+
+Ogni dispositivo di questo computer funziona con justOS.
+Tämän tietokoneen kaikki laitteet toimivat justOS:n kanssa.
+
+Classe
+Luokka
+
+Revisione
+Versio
+
+Nessun driver per questo dispositivo.
+Tälle laitteelle ei ole ajuria.
+
+gestito dal sistema
+järjestelmän hallinnoima
+
+Non ancora controllato
+Ei vielä tarkistettu
+
+Cerca se c'è una versione nuova di justOS.
+Tarkista, onko justOS:stä uutta versiota.
+
+justOS è aggiornato
+justOS on ajan tasalla
+
+La {} è l'ultima versione.
+Versio {} on uusin.
+
+C'è una versione nuova
+Uusi versio on saatavilla
+
+justOS {} è pronto da installare.
+justOS {} on valmis asennettavaksi.
+
+justOS {} è nelle release su GitHub.
+justOS {} on GitHubin julkaisuissa.
+
+Scarico
+Ladataan
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} ({} %)
+
+Installo
+Asennetaan
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Kirjoitetaan justOS {} tämän järjestelmän viereen… {} %
+
+Pronto al riavvio
+Valmis uudelleenkäynnistykseen
+
+justOS {} parte al prossimo riavvio.
+justOS {} käynnistyy seuraavalla käynnistyskerralla.
+
+Non riuscito
+Epäonnistui
+
+Riavvia ora
+Käynnistä uudelleen nyt
+
+Cerca aggiornamenti
+Tarkista päivitykset
+
+Annulla
+Peruuta
+
+Passa a
+Vaihda:
+
+Torna a
+Palaa:
+
+Le due copie di justOS
+justOS:n kaksi kopiota
+
+ (in prova: se non parte, si torna indietro)
+ (kokeilussa: jos se ei käynnisty, palataan takaisin)
+
+L'altra
+Toinen
+
+Al riavvio
+Käynnistettäessä
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Päivitys kirjoitetaan toiseen kopioon: käytössä oleva pysyy ennallaan.
+
+Modifica
+Muokkaa
+
+Vista
+Näytä
+
+Info sistema
+Tietoja tästä tietokoneesta
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Muodosta laitepari vain, jos laite näyttää saman koodin.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Kirjoita koodi laitteeseen ja paina siellä Enter. Tämä ikkuna sulkeutuu itsestään.
+
+Scrivi il codice che mostra il dispositivo.
+Kirjoita laitteen näyttämä koodi.
+
+Associa
+Muodosta pari
+
+Errore
+Virhe
+
+Troppo grande
+Liian suuri
+
+Non si divide per zero
+Nollalla ei voi jakaa
+
+Solo interi da 0 a 40
+Vain kokonaisluvut 0–40
+
+Base
+Perus
+
+Scientifica
+Tieteellinen
+
+Cronologia
+Historia
+
+un clic riprende il risultato.
+käytä tulos uudelleen napsauttamalla.
+
+Cancella la cronologia
+Tyhjennä historia
+
+Calcolatrice
+Laskin
+
+Copia il risultato
+Kopioi tulos
+
+Incolla
+Liitä
+
+Cancella
+Tyhjennä
+
+Lunedì
+Maanantai
+
+Martedì
+Tiistai
+
+Mercoledì
+Keskiviikko
+
+Giovedì
+Torstai
+
+Venerdì
+Perjantai
+
+Sabato
+Lauantai
+
+Domenica
+Sunnuntai
+
+Blu
+Sininen
+
+Verde
+Vihreä
+
+Arancio
+Oranssi
+
+Viola
+Violetti
+
+Rosso
+Punainen
+
+Giallo
+Keltainen
+
+Tutto il giorno
+Koko päivä
+
+Capodanno
+Uudenvuodenpäivä
+
+Epifania
+Loppiainen
+
+Festa della Liberazione
+Vapautuksen päivä
+
+Festa del Lavoro
+Vappu
+
+Festa della Repubblica
+Tasavallan päivä
+
+Ferragosto
+Neitsyt Marian taivaaseenottamisen päivä
+
+Ognissanti
+Pyhäinpäivä
+
+Immacolata
+Perisynnittömän sikiämisen päivä
+
+Natale
+Joulu
+
+Pasqua
+Pääsiäinen
+
+Lunedì dell'Angelo
+2. pääsiäispäivä
+
+Oggi
+Tänään
+
+Domani
+Huomenna
+
+Scrivi un titolo
+Kirjoita otsikko
+
+L'ora d'inizio non va (es. 9:30)
+Alkamisaika ei kelpaa (esim. 9:30)
+
+Nessun evento
+Ei tapahtumia
+
+Invio per aggiungerne uno
+Enter lisää uuden
+
+Nuovo evento
+Uusi tapahtuma
+
+Mese
+Kuukausi
+
+Settimana
+Viikko
+
+Modifica evento
+Muokkaa tapahtumaa
+
+Titolo
+Otsikko
+
+Giorno
+Päivä
+
+A un'ora
+Tiettyyn aikaan
+
+Dura tutto il giorno, senza un orario.
+Kestää koko päivän, ilman kellonaikaa.
+
+Dalle
+Alkaa
+
+Colore
+Väri
+
+Elimina
+Poista
+
+Salva
+Tallenna
+
+Evento
+Tapahtuma
+
+Vai a oggi
+Siirry tähän päivään
+
+Calendario
+Kalenteri
+
+Fotocamera
+Kamera
+
+Non salvata: {}
+Ei tallennettu: {}
+
+Usare la fotocamera?
+Käytetäänkö kameraa?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Kamera käyttää sitä vain, kun sen ikkuna on auki.
+
+Consenti
+Salli
+
+Non consentire
+Älä salli
+
+La fotocamera non è consentita
+Kameran käyttöä ei ole sallittu
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Voit muuttaa tämän kohdassa Asetukset › Tietosuoja › Kamera.
+
+Nessuna fotocamera trovata
+Kameraa ei löytynyt
+
+La fotocamera si sta avviando…
+Kamera käynnistyy…
+
+Collega una webcam USB: si accende da sola.
+Kytke USB-verkkokamera: se käynnistyy itsestään.
+
+Sono le {}.
+Kello on {}.
+
+Sveglia
+Herätys
+
+Ora del mondo
+Maailmankello
+
+Sveglie
+Herätykset
+
+Cronometro
+Sekuntikello
+
+Timer
+Ajastin
+
+lunedì
+maanantai
+
+martedì
+tiistai
+
+mercoledì
+keskiviikko
+
+giovedì
+torstai
+
+venerdì
+perjantai
+
+sabato
+lauantai
+
+domenica
+sunnuntai
+
+Una volta
+Kerran
+
+Ogni giorno
+Joka päivä
+
+Giorni feriali
+Arkisin
+
+Fine settimana
+Viikonloppuisin
+
+tra meno di un minuto
+alle minuutin kuluttua
+
+Il tempo è scaduto.
+Aika loppui.
+
+Nessuna città
+Ei kaupunkeja
+
+1 città
+1 kaupunki
+
+{} città
+{} kaupunkia
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Lisää kaupunki +-painikkeella (tai Ctrl+N).
+
+Ieri
+Eilen
+
+Aggiungi una città
+Lisää kaupunki
+
+Cerca una città
+Hae kaupunkia
+
+Nessuna città trovata
+Kaupunkeja ei löytynyt
+
+La prossima suona alle {}, {}
+Seuraava soi klo {}, {}
+
+Nessuna sveglia
+Ei herätyksiä
+
+Nessuna sveglia attiva
+Ei käytössä olevia herätyksiä
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Lisää herätys +-painikkeella (tai Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Herätykset soivat, kun Kello on auki, myös pienennettynä.
+
+Modifica sveglia
+Muokkaa herätystä
+
+Nuova sveglia
+Uusi herätys
+
+Ora non valida
+Virheellinen aika
+
+Ora
+Aika
+
+Nome
+Nimi
+
+Ripeti
+Toisto
+
+Ferma
+Lopeta
+
+In corso
+Käynnissä
+
+Premi Spazio per partire
+Aloita painamalla välilyöntiä
+
+Fermo
+Pysäytetty
+
+Giro
+Kierros
+
+Azzera
+Nollaa
+
+Stop
+Pysäytä
+
+Avvia
+Käynnistä
+
+Tempo del giro
+Kierrosaika
+
+Totale
+Yhteensä
+
+Il tempo è scaduto
+Aika loppui
+
+In pausa
+Keskeytetty
+
+Pausa
+Tauko
+
+Riprendi
+Jatka
+
+Non valido: prova 7:30 o 90
+Ei kelpaa: kokeile 7:30 tai 90
+
+File
+Arkisto
+
+Aggiungi una città o una sveglia
+Lisää kaupunki tai herätys
+
+Orologio
+Kello
+
+Spento: i telefoni non trovano questo computer
+Pois: puhelimet eivät löydä tätä tietokonetta
+
+Codice per abbinare {}
+Pariliitoskoodi: {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Avaa JustOS Link puhelimessa samassa Wi-Fi-verkossa ja napauta tätä tietokonetta.
+
+Accendi Link per collegare un telefono.
+Yhdistä puhelin ottamalla Link käyttöön.
+
+ · guarda lo schermo
+ · katso näyttöä
+
+Invia file
+Lähetä tiedosto
+
+Squilla
+Soita
+
+{} {} · {} di {}
+{} {} · {}/{}
+
+Invio
+Lähetetään
+
+Ricezione
+Vastaanotetaan
+
+Dimentica
+Unohda
+
+L'app per Android: justos.dev/link
+Android-sovellus: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Selaimessa: http://{}:{} · sovellus: justos.dev/link
+
+telefono non connesso
+puhelin ei ole yhteydessä
+
+percorso non valido
+virheellinen polku
+
+file non trovato
+tiedostoa ei löydy
+
+{} è connesso
+{} on yhdistetty
+
+Codice per {}: {}
+Koodi ({}): {}
+
+{} non inviato
+{} ei lähetetty
+
+{} non trovato
+{} ei löytynyt
+
+ci mette troppo
+kestää liian kauan
+
+non riesco a preparare la cartella di lavoro
+työkansiota ei voi valmistella
+
+dpkg non c'è in questo sistema
+dpkg ei ole tässä järjestelmässä
+
+dpkg non parte: {}
+dpkg ei käynnisty: {}
+
+{}: non è una cartella dello store
+{}: ei ole kaupan kansio
+
+non riesco a estrarre l'archivio: {}
+arkistoa ei voi purkaa: {}
+
+non riesco a togliere {}: {}
+ei voi poistaa {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Pakettia ei voi lukea: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Tiedosto ei ole kelvollinen Debian-paketti tai se on vioittunut.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Tämä paketti on 32-bittisille ohjelmille (i386): justOS asentaa vain amd64- tai ”all”-paketteja.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Tämä paketti on toisenlaiselle suorittimelle ({}): justOS asentaa vain amd64- tai ”all”-paketteja.
+
+nome di pacchetto non valido
+virheellinen paketin nimi
+
+«{}» fa parte del sistema: non si toglie
+”{}” on osa järjestelmää: sitä ei voi poistaa
+
+«{}» non è installato
+”{}” ei ole asennettu
+
+un'altra installazione è in corso
+toinen asennus on käynnissä
+
+dpkg è finito con {}: {}
+dpkg päättyi koodilla {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Ladattu Debian-arkistosta: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Tarvitaan myös 1 paketti, ladattavaa {}
+
+Servono anche {} pacchetti, {} da scaricare
+Tarvitaan myös {} pakettia, ladattavaa {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live-CD:llä ei ole tarpeeksi tilaa (tarvitaan noin {} vapaata): asenna justOS levylle lisätäksesi ohjelmia.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Tilaa ei ole tarpeeksi: tarvitaan noin {} vapaata.
+
+«{}» è già installato, nella versione più recente ({})
+”{}” on jo asennettu, uusin versio ({})
+
+non riesco a creare la cartella dei pacchetti
+pakettikansiota ei voi luoda
+
+Scarico {} ({} di {})…
+Ladataan {} ({}/{})…
+
+Non riesco ad avviare l'installazione: {}.
+Asennusta ei voi käynnistää: {}.
+
+Copio i file…
+Kopioidaan tiedostoja…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Toinen asennus on käynnissä: odota sen valmistumista.
+
+Lo scaricamento non è riuscito: {}.
+Lataus epäonnistui: {}.
+
+«{}» non risulta installato dopo dpkg.
+”{}” ei näy asennettuna dpkg:n jälkeen.
+
+Fatto
+Valmis
+
+non trovo il file
+tiedostoa ei löydy
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+pakettia ei voi kopioida järjestelmään (tila loppui?)
+
+Scarico l'indice di {}: {} di {}
+Ladataan arkiston {} hakemistoa: {}/{}
+
+Leggo l'indice dei pacchetti…
+Luetaan pakettihakemistoa…
+
+un altro pacchetto
+toinen paketti
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Tämän paketin tiedosto ({}) kuuluu jo paketille ”{}”: sitä ei korvata.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Asennus ei onnistu: se riippuu paketista {}, joka ei sovi tähän järjestelmään.
+
+Non va d'accordo con «{}», che è già installato.
+Se on ristiriidassa jo asennetun paketin ”{}” kanssa.
+
+Lo spazio è finito durante l'installazione.
+Tila loppui asennuksen aikana.
+
+Il pacchetto è per un altro tipo di processore.
+Paketti on toisenlaiselle suorittimelle.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Asennuksen vaihe (paketin komentosarja) epäonnistui.
+
+L'installazione non è riuscita.
+Asennus epäonnistui.
+
+«{}» è installato
+”{}” on asennettu
+
+Lo trovi nel launcher.
+Löydät sen käynnistimestä.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Sillä ei ole ikkunaa: käytä sitä Päätteestä komennolla ”{}”.
+
+Non ha una finestra né un comando da avviare.
+Sillä ei ole ikkunaa eikä käynnistyskomentoa.
+
+«{}» è installato: lo trovi nel launcher.
+”{}” on asennettu: löydät sen käynnistimestä.
+
+«{}» è installato. {}
+”{}” on asennettu. {}
+
+Reinstalla
+Asenna uudelleen
+
+Aggiorna
+Päivitä
+
+Installa
+Asenna
+
+Chiudi
+Sulje
+
+Apri
+Avaa
+
+È già installato, nella stessa versione.
+Sama versio on jo asennettu.
+
+Ora c'è la versione {}: verrà sostituita.
+Nyt on asennettu versio {}: se korvataan.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Debian-arkistosta: allekirjoitettu hakemisto, tarkistetut tiedostot.
+
+Installazione di «{}»
+Asennetaan ”{}”
+
+Installazione
+Asennus
+
+Leggo il pacchetto…
+Luetaan pakettia…
+
+Cerco quello che gli serve…
+Etsitään, mitä se tarvitsee…
+
+«{}» non si installa
+Pakettia ”{}” ei voi asentaa
+
+Non posso aprire il pacchetto
+Pakettia ei voi avata
+
+Un momento.
+Hetkinen.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Joitakin sen tarvitsemia paketteja puuttuu: etsitään niitä Debian-arkistosta.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+arkiston {} hakemistolla ei ole kelvollista allekirjoitusta sen avaimella: sitä ei käytetä
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+arkiston {} hakemistolla ei ole kelvollista Debianin allekirjoitusta: sitä ei käytetä
+
+l'indice di {} non è firmato: non lo uso
+arkiston {} hakemistoa ei ole allekirjoitettu: sitä ei käytetä
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+arkiston {} hakemisto on vanhentunut (tai kello on edellä)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+arkiston {} pakettihakemisto ei vastaa allekirjoitettua
+
+l'indice di {} è danneggiato
+arkiston {} hakemisto on vioittunut
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debian-arkiston avaimet puuttuvat (debian-archive-keyring): latausta ei voi tarkistaa
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+”{}” tarvitsee paketin ”{}”, jota ei ole järjestelmässä eikä Debian-arkistossa.
+
+, che è installato
+, joka on asennettu
+
+non va d'accordo con
+on ristiriidassa näiden kanssa:
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+”{}” {} ”{}”{}: paketteja ei poisteta sen tieltä.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Tarvittaisiin paketin ”{}” uudempi versio, mutta ”{}” tarvitsee asennetun version ({}).
+
+«{}» è per un altro tipo di processore ({}).
+”{}” on toisenlaiselle suorittimelle ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+”{}” on näennäispaketti: useat paketit tarjoavat sen, valitse yksi
+
+«{}» non c'è nell'archivio di Debian
+”{}” ei ole Debian-arkistossa
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+hakemisto ei anna paketille ”{}” SHA-256-summaa: sitä ei ladata
+
+«{}» scaricato non corrisponde all'indice firmato
+ladattu ”{}” ei vastaa allekirjoitettua hakemistoa
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+ladattuja paketteja ei voi tallentaa (tila loppui?)
+
+Immagini
+Kuvat
+
+Anteprima
+Esikatselu
+
+Pagine web
+Verkkosivut
+
+Editor di testo
+Tekstieditori
+
+Apri con Anteprima
+Avaa Esikatselulla
+
+Apri con Paint
+Avaa Paintilla
+
+Apri con Editor di testo
+Avaa Tekstieditorilla
+
+Virtuale
+Virtuaalinen
+
+Nessuna
+Ei mitään
+
+Gestione disco
+Levynhallinta
+
+Dischi
+Levyt
+
+Nessun disco
+Ei levyjä
+
+{} · {} · liberi {} su {}
+{} · {} · {} vapaana / {}
+
+Espelli
+Poista asema
+
+Sconosciuta
+Tuntematon
+
+{} · non montata
+{} · ei liitetty
+
+{}: non espulso ({})
+{}: ei poistettu ({})
+
+Faccine
+Hymiöt
+
+Persone
+Ihmiset
+
+Cuori
+Sydämet
+
+Natura
+Luonto
+
+Cibo
+Ruoka
+
+Attività
+Aktiviteetit
+
+Viaggi
+Matkailu
+
+Oggetti
+Esineet
+
+Simboli
+Symbolit
+
+Le emoji che scegli compaiono qui
+Valitsemasi emojit näkyvät täällä
+
+Niente negli appunti
+Leikepöydällä ei ole mitään
+
+Quello che copi resta qui finché non spegni
+Kopioimasi pysyy täällä sammutukseen asti
+
+Emoji e appunti
+Emojit ja leikepöytä
+
+Appunti
+Leikepöytä
+
+Cancella tutto
+Tyhjennä kaikki
+
+Home
+Koti
+
+Scrivania
+Työpöytä
+
+Documenti
+Asiakirjat
+
+Scaricati
+Lataukset
+
+Musica
+Musiikki
+
+Video
+Videot
+
+Cestino
+Roskakori
+
+Immagine
+Kuva
+
+Documento di testo
+Tekstiasiakirja
+
+Archivio
+Arkisto
+
+Codice sorgente
+Lähdekoodi
+
+Applicazione
+Sovellus
+
+Cartella
+Kansio
+
+Non si può spostare nel Cestino: {}
+Siirto roskakoriin ei onnistu: {}
+
+Non si può eliminare: {}
+Poisto ei onnistu: {}
+
+Nuova cartella
+Uusi kansio
+
+Nuova cartella {}
+Uusi kansio {}
+
+Non si può creare: {}
+Luonti ei onnistu: {}
+
+Il file è vuoto
+Tiedosto on tyhjä
+
+Ovunque
+Kaikkialta
+
+Nessun risultato
+Ei tuloksia
+
+Cerca nei file
+Hae tiedostoja
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Nimellä, myös pelkillä alkukirjaimilla tai kirjoitusvirheellä. Lainausmerkeissä tarkat sanat. Tekstitiedostot myös sisällön mukaan.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Millään levyllä ei ole sen nimistä tai sisältöistä.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Kansiossa ”{}” ei ole sen nimistä tai sisältöistä. Kokeile hakua Kaikkialta.
+
+Progetti
+Projektit
+
+Nuova scheda
+Uusi välilehti
+
+Chiudi la scheda
+Sulje välilehti
+
+Rinomina
+Nimeä uudelleen
+
+Sposta nel cestino
+Siirrä roskakoriin
+
+Seleziona tutto
+Valitse kaikki
+
+Cerca
+Haku
+
+Vai
+Siirry
+
+Cartella superiore
+Yläkansio
+
+Scheda successiva
+Seuraava välilehti
+
+Risorse
+Sijainnit
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Poistamasi pysyy täällä, kunnes tyhjennät roskakorin.
+
+Il cestino è vuoto
+Roskakori on tyhjä
+
+Trascina qui i file da copiare.
+Kopioi tiedostoja raahaamalla ne tähän.
+
+La cartella è vuota
+Kansio on tyhjä
+
+Elimina definitivamente
+Poista pysyvästi
+
+Sposta nel Cestino
+Siirrä roskakoriin
+
+Apri in una nuova scheda
+Avaa uudessa välilehdessä
+
+Mostra nella cartella
+Näytä kansiossa
+
+Svuota il Cestino
+Tyhjennä roskakori
+
+Tutti i tipi
+Kaikki tyypit
+
+Cartelle
+Kansiot
+
+Archivi
+Arkistot
+
+Codice
+Koodi
+
+Processi
+Prosessit
+
+Rete
+Verkko
+
+Disco
+Levy
+
+App
+Sovellukset
+
+Programmi
+Ohjelmat
+
+Termina
+Lopeta
+
+ (nel dock)
+ (Dockissa)
+
+Niente si chiama «{}».
+Minkään nimi ei ole ”{}”.
+
+Nessun processo
+Ei prosesseja
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+Suoritin {} · Muisti {}/{} · Verkko {}/s · Levy {}/s · käynnissä {} t {} min
+
+Utilizzo
+Käyttö
+
+Del sistema
+Järjestelmä
+
+Cambi di contesto
+Kontekstinvaihdot
+
+Dei programmi
+Ohjelmat
+
+Di justOS
+justOS
+
+Ne usa di più
+Käyttää eniten
+
+Nessuna scheda di rete
+Ei verkkosovittimia
+
+1 scheda di rete
+1 verkkosovitin
+
+{} schede di rete
+{} verkkosovitinta
+
+Ricevuti
+Vastaanotettu
+
+Inviati
+Lähetetty
+
+Stato
+Tila
+
+Connessa
+Yhdistetty
+
+Non connessa
+Ei yhteyttä
+
+Indirizzo fisico
+Fyysinen osoite
+
+Letti
+Luettu
+
+Scritti
+Kirjoitettu
+
+Lettura
+Luku
+
+Scrittura
+Kirjoitus
+
+Cache
+Välimuisti
+
+Spazio in tutto
+Tila yhteensä
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Ohjelma suljetaan heti: tallentamattomat muutokset menetetään.
+
+Processo
+Prosessi
+
+Passa all'app
+Siirry sovellukseen
+
+Chiudi la finestra
+Sulje ikkuna
+
+Termina il programma
+Lopeta ohjelma
+
+Nascondi i thread
+Piilota säikeet
+
+Mostra i thread
+Näytä säikeet
+
+La mia musica
+Oma musiikki
+
+Suoni di justOS
+justOS:n äänet
+
+Tutti i brani
+Kaikki kappaleet
+
+Preferiti
+Suosikit
+
+Nessuna scheda audio: collegane una per ascoltare
+Ei äänikorttia: kytke sellainen kuunnellaksesi
+
+Libreria
+Kirjasto
+
+In riproduzione
+Nyt soi
+
+Riproduci
+Toista
+
+Casuale
+Satunnaistoisto
+
+Cerca un brano
+Hae kappaletta
+
+Nessun brano
+Ei kappaleita
+
+Nessun preferito
+Ei suosikkeja
+
+Premi il cuore accanto a un brano (o L).
+Paina sydäntä kappaleen vieressä (tai L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Siirrä MP3-, FLAC- tai WAV-tiedostot Musiikki-kansioon.
+
+Scegli un brano
+Valitse kappale
+
+Controlli
+Säätimet
+
+Riproduci o metti in pausa
+Toista tai keskeytä
+
+Brano successivo
+Seuraava kappale
+
+Brano precedente
+Edellinen kappale
+
+Avanti di 10 secondi
+10 sekuntia eteenpäin
+
+Indietro di 10 secondi
+10 sekuntia taaksepäin
+
+Alza il volume
+Lisää äänenvoimakkuutta
+
+Abbassa il volume
+Vähennä äänenvoimakkuutta
+
+Brano
+Kappale
+
+Aggiungi ai preferiti
+Lisää suosikkeihin
+
+Nuova nota
+Uusi muistiinpano
+
+Nessun altro testo
+Ei muuta tekstiä
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Tervetuloa Muistiinpanoihin\n\nKirjoita ideasi tähän: ensimmäisestä rivistä tulee otsikko, ja kaikki tallentuu itsestään.\n\nPikanäppäimiä:\n• Ctrl+N uusi muistiinpano\n• Ctrl+F hae kaikista muistiinpanoista\n• Ctrl+L tekee luettelomerkityn luettelon\n• Ctrl+P kiinnittää muistiinpanon ylimmäksi\n
+
+Scrivi una nota…
+Kirjoita muistiinpano…
+
+Fissate
+Kiinnitetyt
+
+Prima
+Aiemmat
+
+Nota
+Muistiinpano
+
+Cerca nelle note
+Hae muistiinpanoista
+
+Nessuna nota
+Ei muistiinpanoja
+
+Premi Nuova nota per cominciare.
+Aloita painamalla Uusi muistiinpano.
+
+Nessuna nota aperta
+Muistiinpanoa ei ole avattu
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Valitse vasemmalta tai ala kirjoittaa: muistiinpano luodaan itsestään.
+
+Nota fissata
+Kiinnitetty muistiinpano
+
+Ultima modifica
+Viimeksi muokattu
+
+Salvata
+Tallennettu
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Muistiinpano siirtyy roskakoriin: sen voi vielä palauttaa sieltä.
+
+Fissa in alto
+Kiinnitä ylimmäksi
+
+Elimina la nota
+Poista muistiinpano
+
+Taglia
+Leikkaa
+
+Copia
+Kopioi
+
+Elenco puntato
+Luettelomerkit
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Kynä
+
+Pennello
+Sivellin
+
+Evidenziatore
+Korostuskynä
+
+Gomma
+Pyyhekumi
+
+Riempimento
+Täyttö
+
+Linea
+Viiva
+
+Rettangolo
+Suorakulmio
+
+Ellisse
+Ellipsi
+
+Contagocce
+Pipetti
+
+Impossibile aprire l'immagine
+Kuvaa ei voi avata
+
+Non salvato: {}
+Ei tallennettu: {}
+
+Senza titolo
+Nimetön
+
+Nuovo
+Uusi
+
+Apri…
+Avaa…
+
+Salva con nome…
+Tallenna nimellä…
+
+Tutte le foto
+Kaikki kuvat
+
+Preferite
+Suosikit
+
+Le mie immagini
+Omat kuvat
+
+Sfondi
+Taustakuvat
+
+È lo sfondo ora
+Se on nyt taustakuva
+
+Sfondo
+Taustakuva
+
+Piccole
+Pienet
+
+Medie
+Keskikokoiset
+
+Grandi
+Suuret
+
+Nessuna preferita
+Ei suosikkeja
+
+Apri una foto e premi il cuore (o F).
+Avaa kuva ja paina sydäntä (tai F).
+
+Nessuno sfondo
+Ei taustakuvia
+
+Gli sfondi di sistema non ci sono.
+Järjestelmän taustakuvat puuttuvat.
+
+Nessuna foto
+Ei kuvia
+
+{} di {}
+{}/{}
+
+Immagine non leggibile
+Kuvaa ei voi lukea
+
+Il file è rovinato o è troppo grande.
+Tiedosto on vioittunut tai liian suuri.
+
+Tipo
+Laji
+
+Pixel
+Pikselit
+
+Dimensione
+Koko
+
+Modificata
+Muokattu
+
+Dove
+Sijainti
+
+Dettagli
+Tiedot
+
+Miniature più grandi
+Suuremmat pikkukuvat
+
+Miniature più piccole
+Pienemmät pikkukuvat
+
+Aggiungi alle preferite
+Lisää suosikkeihin
+
+Informazioni
+Tiedot
+
+Chiudi la foto
+Sulje kuva
+
+Salva come
+Tallenna nimellä
+
+Nome del file
+Tiedostonimi
+
+Nessun file
+Ei tiedostoja
+
+{}: salva
+{}: tallenna
+
+{}: apri
+{}: avaa
+
+Mai
+Ei koskaan
+
+Auto
+Autom.
+
+Automatica
+Automaattinen
+
+Non riuscito: {}
+Epäonnistui: {}
+
+Il tuo nome
+Nimesi
+
+Nome del dispositivo
+Laitteen nimi
+
+Configurazione iniziale
+Alkumääritys
+
+Risoluzione
+Tarkkuus
+
+Fuso orario
+Aikavyöhyke
+
+Indirizzo automatico
+Automaattinen osoite
+
+Disposizione
+Sijoittelu
+
+Duplica
+Peilaa
+
+Dimensione interfaccia
+Käyttöliittymän koko
+
+Disposizione dei tasti
+Näppäimistöasettelu
+
+Generale
+Yleiset
+
+Aspetto
+Ulkoasu
+
+Suono
+Ääni
+
+Tastiera
+Näppäimistö
+
+Data e ora
+Päivämäärä ja aika
+
+Blocco e password
+Lukitus ja salasana
+
+Accessibilità
+Helppokäyttöisyys
+
+App predefinite
+Oletussovellukset
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Langattomat näppäimistöt ja hiiret. Hae laitetta, kun olet asettanut sen pariliitostilaan (yleensä pitämällä painiketta).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Sovelluksilla ei ole lupia ennen kuin annat ne: kun ne tarvitsevat luvan ensi kerran, ne kysyvät sinulta. Täällä voit muuttaa mieltäsi.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Aika pysyy itsestään oikeana, kun verkko on käytössä, myös kesäajan vaihtuessa.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Näytön näkemiseksi paremmin ja justOS:n käyttämiseksi ilman fyysistä näppäimistöä.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Päivitys kirjoitetaan justOS:n toiseen kopioon: käytössä oleva pysyy ennallaan uudelleenkäynnistykseen asti, ja jos uusi ei käynnisty, palataan itsestään.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Sovellus, joka avaa kunkin tiedostotyypin kaksoisnapsautuksella. Vain kerran: Tiedostoissa hiiren kakkospainike › Avaa sovelluksessa.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Liittämiesi verkkojen salasanat pysyvät tällä tietokoneella, eivätkä sovellukset pääse niihin. Ilman yhteyttä justOS liittyy itse vahvimpaan tuttuun verkkoon.
+
+Collega
+Yhdistä
+
+Scollega
+Katkaise
+
+Neutro
+Neutraali
+
+Turchese
+Turkoosi
+
+Arancione
+Oranssi
+
+Rosa
+Pinkki
+
+Consentito
+Sallittu
+
+Negato una volta: lo chiederà ancora una volta
+Evätty kerran: kysytään vielä kerran
+
+Negato
+Evätty
+
+Non ancora chiesto: lo chiederà quando serve
+Ei vielä kysytty: kysytään tarvittaessa
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Jos tietokoneessa on sellainen, justOS:llä ei vielä ole sen ajuria.
+
+{} a {} · in attesa di un indirizzo
+{}: {} · odotetaan osoitetta
+
+Ricerca delle reti…
+Haetaan verkkoja…
+
+Rete conosciuta
+Tuttu verkko
+
+Dal router: {}/{}
+Reitittimeltä: {}/{}
+
+Lo chiede al router appena c'è la rete
+Pyytää reitittimeltä heti, kun verkko on käytössä
+
+Scritto a mano qui sotto
+Syötetty käsin alle
+
+Con il prefisso: 192.168.1.50/24
+Etuliitteen kanssa: 192.168.1.50/24
+
+Il router della rete
+Verkon reititin
+
+Vuoto: il router
+Tyhjä: reititin
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Virheellinen osoite: esimerkiksi 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Ei sovi syötettyyn osoitteeseen
+
+Indirizzo salvato
+Osoite tallennettu
+
+Come ti saluta justOS
+Miten justOS tervehtii sinua
+
+La rifai al prossimo avvio
+Tee se uudelleen seuraavalla käynnistyksellä
+
+Versione
+Versio
+
+Tema
+Teema
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Ikkunat, Dock ja palkki. Automaattinen: vaalea klo 7–19
+
+Colore d'accento
+Korostusväri
+
+Pulsanti, interruttori e ciò che è selezionato
+Painikkeet, kytkimet ja valitut kohteet
+
+Barra
+Palkki
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Piiloutuu: väistää ikkunaa; palaa, kun osoitin on alareunassa
+
+Dietro le finestre e nella schermata di blocco
+Ikkunoiden takana ja lukitusnäytössä
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Laiteohjelmiston valitsema: mikään näytönohjaimen ajuri ei voi muuttaa sitä.
+
+Testo e finestre più grandi
+Suurempi teksti ja ikkunat
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125 % vaatii vähintään 1000 × 750 -näytön
+
+Fluidità
+Sulavuus
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Enimmäiskuvataajuus (Automaattinen: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Kaikissa sama työpöytä
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Napauta näyttöä tehdäksesi siitä päänäytön: kello ja Dock ovat siellä
+
+Il monitor a sinistra passa a destra
+Vasen näyttö siirtyy oikealle
+
+Tutti i monitor mostrano la stessa cosa
+Kaikissa näytöissä näkyy sama
+
+Volume
+Äänenvoimakkuus
+
+Suono di prova
+Testiääni
+
+Un breve tono al volume scelto
+Lyhyt ääni valitulla voimakkuudella
+
+Suono all'avvio
+Käynnistysääni
+
+Quando compare la scrivania
+Kun työpöytä ilmestyy
+
+Scheda audio
+Äänikortti
+
+Volume e suoni compaiono quando ce n'è una.
+Äänenvoimakkuus ja äänet näkyvät, kun sellainen on.
+
+Questa foto non si può modificare
+Tätä kuvaa ei voi muokata
+
+Gli sfondi di sistema non si eliminano
+Järjestelmän taustakuvia ei voi poistaa
+
+Nel Cestino
+Siirretty roskakoriin
+
+Copia salvata
+Kopio tallennettu
+
+Libero
+Vapaa
+
+Luce
+Valoisuus
+
+Contrasto
+Kontrasti
+
+Calore
+Lämpö
+
+Salva una copia
+Tallenna kopio
+
+manca la memoria
+muisti ei riitä
+
+Manca la memoria
+Muisti ei riitä
+
+Ruota e specchia
+Kierrä ja käännä
+
+Ritaglia
+Rajaa
+
+Ripristina
+Palauta
+
+la foto non si legge
+kuvaa ei voi lukea
+
+la foto è cambiata nel frattempo
+kuva on muuttunut sillä välin
+
+modificata
+muokattu
+
+Riduci movimento
+Vähennä liikettä
+
+Finestre e barra cambiano subito, senza animazioni
+Ikkunat ja palkki vaihtuvat heti, ilman animaatioita
+
+Contrasto elevato
+Suuri kontrasti
+
+Finestre opache, testo e bordi più netti
+Läpinäkymättömät ikkunat, terävämpi teksti ja reunat
+
+Segue il puntatore. Anche con Just + e Just -
+Seuraa osoitinta. Myös Just + ja Just -
+
+Scrivi con il mouse o con il tocco
+Kirjoita hiirellä tai koskettamalla
+
+Cerca se c'è una versione nuova di justOS
+Tarkista, onko justOS:stä uutta versiota
+
+Chiedo l'ultima versione
+Kysytään uusinta versiota
+
+La {} è l'ultima versione
+Versio {} on uusin
+
+justOS {} è pronto da installare
+justOS {} on valmis asennettavaksi
+
+justOS {} è nelle release su GitHub
+justOS {} on GitHubin julkaisuissa
+
+{}%, accanto a questo sistema
+{} %, tämän järjestelmän viereen
+
+justOS {} parte al prossimo riavvio
+justOS {} käynnistyy seuraavalla käynnistyskerralla
+
+Le app del Negozio sono aggiornate
+Kaupan sovellukset ovat ajan tasalla
+
+1 app da aggiornare
+1 sovellus päivitettävänä
+
+{} app da aggiornare
+{} sovellusta päivitettävänä
+
+Copia in uso
+Käytössä oleva kopio
+
+Quella che parte adesso
+Se, joka käynnistyy nyt
+
+L'altra copia
+Toinen kopio
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Palataksesi: Tietoja tästä tietokoneesta › Päivitykset
+
+Firefox si installa dal Negozio
+Firefox asennetaan Kaupasta
+
+Si aprono con un doppio clic in File
+Ne avautuvat kaksoisnapsautuksella Tiedostoissa
+
+Le lettere e i simboli dei tasti
+Näppäinten kirjaimet ja symbolit
+
+Presa dalla rete
+Verkosta
+
+Dalla rete, appena c'è la connessione
+Verkosta, heti kun yhteys on
+
+Dall'orologio del computer
+Tietokoneen kellosta
+
+Ora automatica
+Aseta aika automaattisesti
+
+Con l'ora legale dove c'è
+Kesäajalla, missä se on käytössä
+
+Orologio del computer in UTC
+Tietokoneen kello UTC-ajassa
+
+Lascialo spento se sul computer c'è anche Windows
+Jätä pois päältä, jos tietokoneella on myös Windows
+
+Chiesta per sbloccare il computer
+Kysytään tietokoneen lukituksen avaamiseen
+
+Nessuna: il computer si sblocca senza
+Ei mitään: tietokone avautuu ilman
+
+Blocca dopo
+Lukitse kun
+
+Senza usare il computer
+Tietokonetta ei ole käytetty
+
+Compare qui quando justOS ne trova uno.
+Näkyy tässä, kun justOS löytää sellaisen.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Muutaman sekunnin ajan: näppäimistöt, hiiret ja muut lähellä olevat laitteet
+
+Cerca dispositivi
+Hae laitteita
+
+non associato
+ei pariliitetty
+
+Nessuna app ha ancora chiesto qualcosa.
+Mikään sovellus ei ole vielä pyytänyt mitään.
+
+Quando un'app lo chiederà, la troverai qui.
+Kun sovellus pyytää sitä, löydät sen täältä.
+
+Tutti i permessi
+Kaikki luvat
+
+Nessuna app l'ha chiesto
+Mikään sovellus ei ole pyytänyt sitä
+
+{} app, non ancora chiesto
+{} sovellusta, ei vielä kysytty
+
+Scuro
+Tumma
+
+Chiaro
+Vaalea
+
+Automatico
+Automaattinen
+
+Sempre visibile
+Aina näkyvissä
+
+Si nasconde
+Piiloutuu
+
+Spenta
+Pois
+
+Prova
+Testaa
+
+Chiedi di nuovo
+Kysy uudelleen
+
+Indietro
+Takaisin
+
+Apri il Negozio
+Avaa Kauppa
+
+Scambia
+Vaihda
+
+Disconnetti
+Katkaise yhteys
+
+Connetti
+Yhdistä
+
+Risultati per “{}”
+Tulokset haulle ”{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Sovellukset, jotka voivat pyytää lupaa: {}. Pois: evätään kysymättä enempää.
+
+Imposta
+Aseta
+
+Nuova password
+Uusi salasana
+
+Togli
+Poista
+
+Usa
+Käytä
+
+Password della rete
+Verkon salasana
+
+Principale
+Pää
+
+Non si può cambiare ora
+Ei voi muuttaa nyt
+
+Password tolta
+Salasana poistettu
+
+Password impostata
+Salasana asetettu
+
+Nome salvato
+Nimi tallennettu
+
+Al prossimo avvio
+Seuraavalla käynnistyksellä
+
+Monitor principale cambiato
+Päänäyttö vaihdettu
+
+Monitor scambiati
+Näytöt vaihdettu keskenään
+
+Monitor affiancati
+Näytöt vierekkäin
+
+Monitor duplicati
+Näytöt peilattu
+
+Risoluzione non disponibile
+Tarkkuus ei ole käytettävissä
+
+Dimensione non disponibile
+Koko ei ole käytettävissä
+
+Di nuovo dal router
+Taas reitittimeltä
+
+Fuso orario cambiato
+Aikavyöhyke vaihdettu
+
+Tastiera cambiata
+Näppäimistö vaihdettu
+
+Bluetooth spento
+Bluetooth pois päältä
+
+Bluetooth acceso
+Bluetooth päällä
+
+Nessun dispositivo trovato
+Laitteita ei löytynyt
+
+Trovato un dispositivo
+Löytyi laite
+
+Associato e collegato
+Pariliitetty ja yhdistetty
+
+Collegato
+Yhdistetty
+
+Scollegato
+Yhteys katkaistu
+
+Dimenticato: per usarlo di nuovo va associato
+Unohdettu: käyttääksesi sitä muodosta pari uudelleen
+
+Sezione precedente
+Edellinen osio
+
+Sezione successiva
+Seuraava osio
+
+Risoluzione dello schermo
+Näytön tarkkuus
+
+Blocco automatico
+Automaattinen lukitus
+
+Processi e uso del processore
+Prosessit ja suorittimen käyttö
+
+App e aggiornamenti
+Sovellukset ja päivitykset
+
+File eliminati
+Poistetut tiedostot
+
+Calcolo
+Laskutoimitus
+
+Invio per copiarlo
+Kopioi painamalla Enter
+
+App di justOS
+justOS-sovellukset
+
+Inizio
+Alku
+
+Contenuto
+Sisältö
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofonin käyttöä ei ole sallittu: muuta kohdassa Asetukset › Tietosuoja
+
+Nessun microfono collegato: si registra silenzio
+Mikrofonia ei ole kytketty: tallennetaan hiljaisuutta
+
+Non si sente: {}
+Ei voi toistaa: {}
+
+Impossibile leggere la registrazione
+Tallennetta ei voi lukea
+
+Registrazioni
+Tallenteet
+
+Nessuna registrazione
+Ei tallenteita
+
+Premi il tasto rosso per cominciare.
+Aloita painamalla punaista painiketta.
+
+Usare il microfono?
+Käytetäänkö mikrofonia?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Ääninauhuri nauhoittaa mikrofonista vain, kun painat painiketta.
+
+Interrompi
+Lopeta
+
+Registra
+Nauhoita
+
+Senza il microfono non si registra
+Ilman mikrofonia ei voi nauhoittaa
+
+Programmati
+Ajoitetut
+
+Contrassegnati
+Merkityt
+
+Completati
+Valmiit
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Kokeile justOS-sovelluksia\nValitse taustakuva Asetuksissa\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Kokeile justOS-sovelluksia\nValitse taustakuva Asetuksissa\n[x] Käynnistä justOS\n
+
+Le mie liste
+Omat luettelot
+
+Nome della lista
+Luettelon nimi
+
+Nuova lista
+Uusi luettelo
+
+Niente da fare
+Ei tehtävää
+
+1 da fare
+1 tehtävä
+
+{} da fare
+{} tehtävää
+
+Nuovo promemoria (Invio per aggiungerlo)
+Uusi muistutus (lisää Enterillä)
+
+Nessuno completato
+Ei valmiita
+
+Quello che spunti finisce qui.
+Merkitsemäsi tehdyiksi päätyvät tänne.
+
+Niente per oggi
+Ei mitään tälle päivälle
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Tänään (tai aiemmin) erääntyvät muistutukset näkyvät täällä.
+
+Niente in programma
+Mitään ei ole ajoitettu
+
+Dai un giorno a un promemoria: compare qui.
+Anna muistutukselle päivä: se näkyy täällä.
+
+Nessun contrassegno
+Ei merkittyjä
+
+Contrassegna un promemoria con F.
+Merkitse muistutus F-näppäimellä.
+
+Niente da fare. Ottimo!
+Ei mitään tehtävää. Hienoa!
+
+Scrivi sopra per aggiungere un promemoria.
+Lisää muistutus kirjoittamalla yllä.
+
+Nuovo promemoria
+Uusi muistutus
+
+Contrassegna
+Merkitse
+
+Scadenza
+Eräpäivä
+
+Tra una settimana
+Viikon päästä
+
+Scopri
+Löydä
+
+Installate
+Asennetut
+
+Tutte
+Kaikki
+
+Risultati
+Tulokset
+
+In evidenza
+Suositellut
+
+Tutte le app
+Kaikki sovellukset
+
+Nessuna app installata dal Negozio
+Kaupasta ei ole asennettu sovelluksia
+
+Nessuna app
+Ei sovelluksia
+
+Cerca «{}» su GitHub
+Hae ”{}” GitHubista
+
+Aggiorno il catalogo…
+Päivitetään luetteloa…
+
+Ottieni
+Hanki
+
+La trovi tra le applicazioni.
+Löydät sen sovellusten joukosta.
+
+Si usa nel Terminale.
+Sitä käytetään Päätteessä.
+
+Installazione non riuscita: {}
+Asennus epäonnistui: {}
+
+Serve una connessione a internet.
+Internet-yhteys tarvitaan.
+
+Controlla ora
+Tarkista nyt
+
+Aggiorna tutte
+Päivitä kaikki
+
+Aggiorna le app automaticamente
+Päivitä sovellukset automaattisesti
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Kuuden tunnin välein; avoin sovellus päivittyy, kun suljet sen
+
+Le tue app sono aggiornate
+Sovelluksesi ovat ajan tasalla
+
+Chiede anche: {}
+Pyytää myös: {}
+
+Si installa quando chiudi l'app
+Asentuu, kun suljet sovelluksen
+
+Scaricato
+Ladattu
+
+Aggiornata
+Päivitetty
+
+Puoi installarla di nuovo quando vuoi.
+Voit asentaa sen uudelleen milloin tahansa.
+
+Non si è potuta rimuovere: {}
+Poisto epäonnistui: {}
+
+Cerco su GitHub…
+Haetaan GitHubista…
+
+GitHub non risponde
+GitHub ei vastaa
+
+«{}» su GitHub
+”{}” GitHubissa
+
+Nessun progetto trovato
+Projekteja ei löytynyt
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Tässä julkaisussa ei ole versiota justOS:lle (staattinen Linux, Windows x64 tai Android).
+
+app per justOS
+sovellus justOS:lle
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+justOS ei tarkista GitHub-sovelluksia: asenna vain projekteja, joihin luotat.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Liitä projektin linkki: justOS etsii oikean version ja kysyy, asennetaanko se.
+
+Incolla un link con Ctrl+V
+Liitä linkki Ctrl+V:llä
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Julkaisun tiedostoissa on oltava (staattisia) Linux-ohjelmia, Windows x64 -ohjelmia tai Android-sovelluksia.
+
+Questo non sembra un link di GitHub
+Tämä ei näytä GitHub-linkiltä
+
+Un link è fatto così: github.com/autore/progetto
+Linkki näyttää tältä: github.com/tekijä/projekti
+
+Cerco una versione di {} per justOS…
+Etsitään kohteen {} versiota justOS:lle…
+
+{} non ha ancora pubblicato release.
+{} ei ole vielä julkaissut yhtään julkaisua.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Missään kohteen {} julkaisussa (uusin on {}) ei ole ohjelmaa staattiselle Linuxille, Windows x64:lle tai Androidille.
+
+Nessuna versione per justOS
+Ei versiota justOS:lle
+
+Nessuna descrizione
+Ei kuvausta
+
+{} · app per justOS
+{} · sovellus justOS:lle
+
+È installata.
+Se on asennettu.
+
+La sto installando…
+Asennetaan…
+
+Altri file di questa versione
+Tämän version muut tiedostot
+
+Rimuovi
+Poista
+
+{} · {} di {}
+{} · {}/{}
+
+Ultima
+Uusin
+
+Provenienza
+Alkuperä
+
+Fonte
+Lähde
+
+Licenza
+Lisenssi
+
+Novità
+Uutta
+
+Descrizione
+Kuvaus
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nLuvat: se voi pyytää lupaa: {}. Päätät ensimmäisellä kerralla, ja voit muuttaa sitä Asetuksissa kohdassa Sovellusten tietosuoja.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nVersio {} on saatavilla (sinulla on {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nSitä käytetään Päätteessä komennolla ”{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nSe on Windows-ohjelma: justOS käynnistää sen winrunilla, joka tuntee osan Windowsin toiminnoista.
+
+Controlla gli aggiornamenti
+Tarkista päivitykset
+
+Categorie
+Luokat
+
+Cerca app
+Hae sovelluksia
+
+il catalogo non è disponibile ({})
+luettelo ei ole saatavilla ({})
+
+il catalogo è danneggiato
+luettelo on vioittunut
+
+il catalogo è vuoto
+luettelo on tyhjä
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub pyytää odottamaan hetken ennen uutta hakua
+
+GitHub ha mandato una risposta illeggibile
+GitHub lähetti lukukelvottoman vastauksen
+
+la firma dell'indice è illeggibile
+hakemiston allekirjoitus on lukukelvoton
+
+la firma dell'indice non è valida
+hakemiston allekirjoitus ei kelpaa
+
+l'indice è illeggibile
+hakemisto on lukukelvoton
+
+l'indice ({}) è più vecchio di uno già visto ({})
+hakemisto ({}) on vanhempi kuin jo nähty ({})
+
+il file scaricato non corrisponde all'indice
+ladattu tiedosto ei vastaa hakemistoa
+
+l'aggiornamento non è scaricato
+päivitystä ei ole ladattu
+
+sto già controllando
+tarkistus on jo käynnissä
+
+È disponibile una nuova versione di {}.
+Kohteesta {} on uusi versio.
+
+{} app hanno una nuova versione.
+{} sovelluksella on uusi versio.
+
+Aggiornamenti disponibili
+Päivityksiä saatavilla
+
+{} Apri il Negozio.
+{} Avaa Kauppa.
+
+nessun aggiornamento per questa app
+ei päivitystä tälle sovellukselle
+
+{} è aggiornata
+{} on päivitetty
+
+Ora c'è la versione {}.
+Nyt on asennettu versio {}.
+
+Aggiornamento non riuscito
+Päivitys epäonnistui
+
+solo il sistema può farlo
+vain järjestelmä voi tehdä tämän
+
+scaricato, aspetta il tuo consenso
+ladattu, odottaa lupaasi
+
+scaricato, si installa alla chiusura
+ladattu, asentuu suljettaessa
+
+non riuscito: {}
+epäonnistui: {}
+
+Altro
+Muu
+
+Copiato
+Kopioitu
+
+Schermo copiato
+Näyttö kopioitu
+
+Cerca un comando
+Hae komentoa
+
+Nessun comando trovato
+Komentoja ei löytynyt
+
+Pulisci
+Tyhjennä
+
+Copia tutto
+Kopioi kaikki
+
+Pulisci lo schermo
+Tyhjennä näyttö
+
+Interrompi il comando
+Keskeytä komento
+
+Non si può aprire: {}
+Ei voi avata: {}
+
+File troppo grande (limite: 4 MiB)
+Tiedosto on liian suuri (raja: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Ei tekstitiedosto (virheellinen UTF-8 tai NUL-tavuja)
+
+Niente da sostituire
+Ei korvattavaa
+
+Testo più grande
+Suurempi teksti
+
+Testo più piccolo
+Pienempi teksti
+
+Carattere monospaziato
+Tasalevyinen fontti
+
+Numeri di riga
+Rivinumerot
+
+Recenti
+Viimeisimmät
+
+I file che apri o salvi compaiono qui.
+Avaamasi tai tallentamasi tiedostot näkyvät täällä.
+
+Apri un file…
+Avaa tiedosto…
+
+Non ancora salvato
+Ei vielä tallennettu
+
+Vai alla riga (1–{})
+Siirry riville (1–{})
+
+Trova
+Etsi
+
+Sostituisci con
+Korvaa tällä
+
+Sostituisci
+Korvaa
+
+Modificato
+Muokattu
+
+Salvato
+Tallennettu
+
+Trova successivo
+Etsi seuraava
+
+Vai alla riga…
+Siirry riville…
+
+Ingrandisci il testo
+Suurenna tekstiä
+
+Riduci il testo
+Pienennä tekstiä
+
+Dimensione normale
+Normaali koko
+
+Il file non c'è più
+Tiedostoa ei enää ole
+
+Il testo è stato salvato in Documenti come «{}».
+Teksti tallennettiin Asiakirjoihin nimellä ”{}”.
+
+ · {} di {}
+ · {}/{}
+
+Adatta
+Sovita
+
+Il file è rovinato o in un formato che justOS non legge.
+Tiedosto on vioittunut tai muodossa, jota justOS ei osaa lukea.
+
+Dimensioni
+Mitat
+
+Sullo schermo
+Näytöllä
+
+girata di {}°
+kierretty {}°
+
+Peso
+Tiedostokoko
+
+Adatta alla finestra
+Sovita ikkunaan
+
+Dimensioni reali
+Todellinen koko
+
+Ingrandisci
+Lähennä
+
+Riduci
+Loitonna
+
+Ruota a destra
+Kierrä oikealle
+
+Ruota a sinistra
+Kierrä vasemmalle
+
+Immagine precedente
+Edellinen kuva
+
+Immagine successiva
+Seuraava kuva
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just-näppäin, tai Just+Välilyönti hakuun ja avaamiseen
+
+Barra delle applicazioni
+Tehtäväpalkki
+
+Il dock in basso: le app aperte e quelle che tieni
+Alareunan Dock: avoimet sovellukset ja ne, jotka pidät siinä
+
+Esplora file (Win+E)
+Resurssienhallinta (Win+E)
+
+File, con Just+E
+Tiedostot, näppäimillä Just+E
+
+Pannello di controllo
+Ohjauspaneeli
+
+Impostazioni, con Just+,
+Asetukset, näppäimillä Just+,
+
+Gestione attività, con gli stessi tasti
+Tehtävienhallinta, samoilla näppäimillä
+
+Uguali: la finestra dopo, chiudi la finestra
+Samat: seuraava ikkuna, sulje ikkuna
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D näyttää työpöydän, Just+L lukitsee
+
+Visualizzazione attività (Win+Tab)
+Tehtävänäkymä (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: ikkunat ja työpöydät
+
+Strumento di cattura (Win+Maiusc+S)
+Kuvankaappaustyökalu (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc koko näytölle
+
+Si aprono con un doppio clic (Wine è già dentro)
+Ne avautuvat kaksoisnapsautuksella (Wine on sisäänrakennettu)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS:ää, FAT32:ta ja exFATia voi lukea ja kirjoittaa
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Asetukset › Helppokäyttöisyys: suurennuslasi, kontrasti, näyttönäppäimistö
+
+Arrivi da Windows?
+Tuletko Windowsista?
+
+Ecco dove trovi quello che usavi.
+Tässä kerrotaan, mistä löydät tutut asiat.
+
+Ho capito
+Selvä
+
+non parte: {}
+ei käynnisty: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot päättyi koodilla {}, etuliite valmis: {}
+
+meno di un minuto
+alle minuutti
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+käyttää kameraa
+
+Microfono
+Mikrofoni
+
+usare il microfono
+käyttää mikrofonia
+
+Posizione
+Sijainti
+
+conoscere la tua posizione
+tietää sijaintisi
+
+usare la rete
+käyttää verkkoa
+
+usare il Bluetooth
+käyttää Bluetoothia
+
+Cartella {}
+Kansio {}
+
+accedere al disco {}:
+käyttää levyä {}:
+
+accedere alla cartella {}
+käyttää kansiota {}
+
+Consentire a {} di {}?
+Sallitaanko, että {} saa {}?
+
+Potrà scattare foto e registrare video.
+Se voi ottaa kuvia ja nauhoittaa videota.
+
+Potrà registrare l'audio.
+Se voi nauhoittaa ääntä.
+
+Potrà sapere dove si trova il computer.
+Se voi tietää, missä tietokone on.
+
+Potrà collegarsi a Internet.
+Se voi muodostaa internetyhteyden.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Se voi hakea, pariliittää ja yhdistää Bluetooth-laitteita.
+
+Potrà mostrarti avvisi sulla scrivania.
+Se voi näyttää sinulle ilmoituksia työpöydällä.
+
+Potrà leggere e cambiare i file che ci sono.
+Se voi lukea ja muuttaa siellä olevia tiedostoja.
+
+Ho capito, cancella questo disco
+Ymmärrän, tyhjennä tämä levy
+
+la chiavetta
+USB-tikku
+
+dal CD
+CD:ltä
+
+il CD
+CD-levy
+
+dalla scheda di memoria
+muistikortilta
+
+la scheda
+muistikortti
+
+da un disco esterno
+ulkoiselta levyltä
+
+il disco esterno
+ulkoinen levy
+
+dal disco esterno
+ulkoiselta levyltä
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox on jo asennettu: löydät sen näppäimillä Ctrl+Space, kuten kaikki sovellukset, tiedostot ja asetukset.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space hakee sovelluksia, tiedostoja ja asetuksia ja laskee myös.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows- ja Linux-sovellukset avautuvat kaksoisnapsautuksella: Wine on jo asennettu.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux-ohjelmat avautuvat kaksoisnapsautuksella.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS:n päivitykset menevät järjestelmän toiseen paikkaan: jos uusi versio ei käynnisty, tietokone palaa itsestään edelliseen.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Kaupassa on pelejä, kuten 2048 ja Sudoku, ja työkaluja, kuten BusyBox ja Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Valitse vaalea tai tumma teema Asetuksissa.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 näyttää kaikki ikkunat ja virtuaalityöpöydät.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L lukitsee näytön; PrtSc tallentaa näyttökuvan Kuviin.
+
+Manca meno di un minuto
+Alle minuutti jäljellä
+
+Manca circa un minuto
+Noin minuutti jäljellä
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Levy ”{}” on muuttunut: tarkista ja valitse se uudelleen.
+
+Il disco «{}» non c'è più.
+Levy ”{}” on hävinnyt.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Levy ”{}” on muuttunut tai hävinnyt: tarkista ja valitse uudelleen.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS toimii nyt {}. Asenna se tämän tietokoneen levylle: se käynnistyy sieltä nopeammin, eikä {} ole enää tarpeen.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Se kestää muutaman minuutin, sitten otat pois: {}, ja käynnistät uudelleen.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Tarvitaan vähintään {} levy. Kysyn ennen kuin se tyhjennetään.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Jos valitset pelkän kokeilun, yhteenkään levyyn ei kosketa.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CD:ltä asennetaan CD:n järjestelmä ilman Firefoxia ja Wineä.
+
+Scegli il disco
+Valitse levy
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Levyille, joilla on vapaata tilaa, voit asentaa sen nykyisen sisällön viereen.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Kaikki valitsemasi levyn sisältö poistetaan.
+
+Non trovo dischi su cui installare justOS
+Levyä, jolle justOS:n voisi asentaa, ei löydy
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Levyä, jolta justOS käynnistyi ({}), ei näytetä tässä. Kytke toinen levy: se ilmestyy itsestään.
+
+{} dischi: scorri per vederli tutti
+{} levyä: näet kaikki vierittämällä
+
+Come installare justOS?
+Miten justOS asennetaan?
+
+Sul disco «{}» · {} · {}
+Levylle ”{}” · {} · {}
+
+Accanto a quello che c'è
+Nykyisen sisällön viereen
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Mitään ei poisteta: justOS menee levyn vapaaseen tilaan ({}). Käynnistyksessä valitset, mikä järjestelmä käynnistetään.
+
+Su tutto il disco
+Koko levylle
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Levy {}: kaikki poistetaan ja levyllä on vain justOS.
+
+Consigliato
+Suositeltu
+
+Cancellare questo disco?
+Tyhjennetäänkö tämä levy?
+
+Questo disco {}.
+Tämä levy {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS menee levyn vapaaseen tilaan ({}), omaan osioonsa: muuhun ei kosketa. Uudelleenkäynnistyksessä avautuu justOS; sen jälkeen tietokone käynnistyy kuten ennenkin, ja justOS valitaan käynnistysvalikosta (F12, F11 tai Esc heti virran kytkemisen jälkeen).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Jos jatkat, kaikki tällä levyllä poistetaan pysyvästi: tiedostot, kuvat, ohjelmat ja muut käyttöjärjestelmät. Niitä ei voi palauttaa.
+
+su «{}» · {}
+levyllä ”{}” · {}
+
+Passo {} di {}
+Vaihe {}/{}
+
+Lo sapevi?
+Tiesitkö?
+
+Non spegnere il computer e non togliere {}.
+Älä sammuta tietokonetta, ja jätä {} paikalleen.
+
+justOS è installato
+justOS on asennettu
+
+il disco
+levy
+
+Togli {} e riavvia: si aprirà justOS.
+Poista {} ja käynnistä uudelleen: justOS avautuu.
+
+Togli {} e riavvia: il computer partirà da {}.
+Poista {} ja käynnistä uudelleen: tietokoneen käynnistyslähde on {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Sen jälkeen tietokone käynnistyy kuten ennenkin: justOS käynnistetään valitsemalla se käynnistysvalikosta, joka avautuu yleensä painamalla F12, F11 tai Esc heti virran kytkemisen jälkeen.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Jos {} käynnistyy taas tai justOS:ää ei löydy, valitse {} tietokoneen käynnistysvalikosta: se avautuu yleensä painamalla F12, F11 tai Esc heti virran kytkemisen jälkeen.
+
+L'installazione non è riuscita
+Asennus epäonnistui
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Levyn sisältöön ei koskettu. Voit yrittää uudelleen.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Levylle {} kirjoitettiin osittain: sen sisältö on menetetty, eikä se nykyisellään käynnisty. Voit yrittää uudelleen.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Levylle ei kirjoitettu mitään: se on ennallaan.
+
+Cancella e installa
+Tyhjennä ja asenna
+
+Avanti
+Seuraava
+
+Prova senza installare
+Kokeile asentamatta
+
+Continua a provare
+Jatka kokeilua
+
+Preparo il disco
+Valmistellaan levyä
+
+Copio il sistema
+Kopioidaan järjestelmää
+
+Copio le applicazioni
+Kopioidaan sovelluksia
+
+Verifico la copia
+Tarkistetaan kopiota
+
+Ultimi ritocchi
+Viimeistellään
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: sektoria {} ei voi lukea (virhe {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: sektoria {} ei voi kirjoittaa (virhe {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: levy ei vahvista kirjoitusta (virhe {})
+
+è vuoto
+on tyhjä
+
+contiene dati che justOS non riconosce
+sisältää tietoja, joita justOS ei tunnista
+
+Windows (cifrato con BitLocker)
+Windows (salattu BitLockerilla)
+
+dati di justOS («{}»)
+justOS-tietoja (”{}”)
+
+dati che justOS non riconosce
+tietoja, joita justOS ei tunnista
+
+contiene solo una partizione di avvio
+sisältää vain käynnistysosion
+
+protetto da scrittura
+kirjoitussuojattu
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{} tavun sektorit: toistaiseksi justOS asennetaan vain levyille, joiden sektorit ovat 512 tavua
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS käyttää levyn ensimmäiset 2,2 Tt (levyn koko {})
+
+Disco senza nome
+Nimetön levy
+
+l'immagine del sistema non ha un'intestazione valida
+järjestelmäkuvalla ei ole kelvollista otsaketta
+
+l'immagine del sistema è danneggiata
+järjestelmäkuva on vioittunut
+
+manca {}, che serve all'avvio sicuro
+{} puuttuu, ja suojattu käynnistys tarvitsee sen
+
+i caricatori del disco di avvio non sono validi
+käynnistyslevyn lataajat eivät kelpaa
+
+il disco di avvio non ha il caricatore BIOS di justOS
+käynnistyslevyllä ei ole justOS:n BIOS-lataajaa
+
+la partizione di avvio finisce prima
+käynnistysosio päättyy liian aikaisin
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} puuttuu: tämä justOS-kopio ei voi asentaa itseään
+
+{}: i caricatori non sono validi
+{}: lataajat eivät kelpaa
+
+il caricatore UEFI non è valido
+UEFI-lataaja ei kelpaa
+
+un'installazione è già in corso
+asennus on jo käynnissä
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} ei ole levy, jolle justOS voidaan asentaa (käynnissä olevan järjestelmän levy ei koskaan ole)
+
+{} non si può usare: {}
+{} ei kelpaa käyttöön: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: levy on liian pieni: tarvitaan vähintään {}
+
+la partizione di avvio non ha posto
+käynnistysosiolla ei ole tilaa
+
+non riesco a staccare il volume {}: dal disco: {}
+asemaa {} ei voi irrottaa: levyltä: {}
+
+inizio del disco
+levyn alku
+
+il disco è troppo piccolo
+levy on liian pieni
+
+partizione di avvio
+käynnistysosio
+
+controllo della partizione di avvio
+tarkistetaan käynnistysosiota
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+takaisin luettu BIOS-lataaja ei vastaa: levyssä on ongelmia
+
+volume di sistema
+järjestelmäasema
+
+il volume scritto non si rilegge
+kirjoitettua asemaa ei voi lukea takaisin
+
+{}: riletto non è una cartella
+{}: takaisin luettuna se ei ole kansio
+
+{}: il collegamento riletto non corrisponde
+{}: takaisin luettu linkki ei vastaa
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: levyltä takaisin luettu tiedosto ei vastaa: levyssä on ongelmia
+
+controllo del volume
+tarkistetaan asemaa
+
+il controllo del volume scritto ha trovato {} problemi
+kirjoitetun aseman tarkistus löysi {} ongelmaa
+
+non riesco ad avviare l'installazione
+asennusta ei voi käynnistää
+
+il disco di avvio non ha la partizione EFI
+käynnistyslevyllä ei ole EFI-osiota
+
+la partizione EFI esce dal disco
+EFI-osio ulottuu levyn yli
+
+nella partizione EFI manca {}
+{} puuttuu EFI-osiosta
+
+{} non è valido
+{} ei kelpaa
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+levyn osiotaulu (GPT) ei ole ehjä: siihen ei kosketa
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT:n varmuuskopio ei vastaa: korjaa se ensin Windowsilla (tai osiointiohjelmalla)
+
+la GPT riletta non corrisponde: il disco ha problemi
+takaisin luettu GPT ei vastaa: levyssä on ongelmia
+
+il disco è protetto da scrittura
+levy on kirjoitussuojattu
+
+il disco ha settori da {} byte
+levyn sektorit ovat {} tavua
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+levyllä ei ole EFI-osiota: sen sisältö ei käynnisty UEFI-tilassa
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+levyllä ei ole vapaata tilaa: tee sitä pienentämällä osiota (Windowsissa: Levynhallinta, ”Pienennä asemaa”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+levyllä on vapaata tilaa {}, tarvitaan vähintään {}: tee tilaa pienentämällä osiota (Windowsissa: Levynhallinta, ”Pienennä asemaa”)
+
+{} non è un disco su cui installare justOS
+{} ei ole levy, jolle justOS voidaan asentaa
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+kohteen {} vahvistuskoodi ei ole {}: levy on muuttunut tai koodi on väärä
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS on käynnistynyt BIOS-tilassa: käynnistä uudelleen ja valitse USB-tikun UEFI-merkintä
+
+la partizione EFI è sparita
+EFI-osio on kadonnut
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI-osio ylittää 32-bittisen LBA-rajan
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI-osiolla on {} vapaana, tarvitaan noin {}
+
+la GPT del disco non ha più posti per una partizione
+levyn GPT:ssä ei ole enää tilaa osiolle
+
+lo spazio libero esce dal disco
+vapaa tila ulottuu levyn yli
+
+controllo della partizione EFI
+tarkistetaan EFI-osiota
+
+{} non si ritrova nella partizione EFI
+{} ei löydy enää EFI-osiosta
+
+{}: la dimensione riletta non corrisponde
+{}: takaisin luettu koko ei vastaa
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+takaisin luettu UEFI-lataaja ei vastaa: levyssä on ongelmia
+
+{} riletto non corrisponde: il disco ha problemi
+takaisin luettu {} ei vastaa: levyssä on ongelmia
+
+i caricatori BIOS riletti non corrispondono
+takaisin luetut BIOS-lataajat eivät vastaa
+
+BOOT.CTL riletto non corrisponde
+takaisin luettu BOOT.CTL ei vastaa
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+takaisin luettu järjestelmäpaikka ei vastaa: levyssä on ongelmia
+
+tabella delle partizioni
+osiotaulu
+
+l'MBR riletto non corrisponde: il disco ha problemi
+takaisin luettu MBR ei vastaa: levyssä on ongelmia
+
+voce di avvio
+käynnistysmerkintä
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS on asennettu, mutta laiteohjelmisto ei hyväksynyt käynnistysmerkintää ({}): käynnistä se tietokoneen käynnistysvalikosta valitsemalla tiedosto {}
+
+il disco «{}» è stato scollegato durante l'installazione
+levy ”{}” irrotettiin asennuksen aikana
+
+{}: non è un nome 8.3
+{}: ei ole 8.3-nimi
+
+la partizione di avvio è piena
+käynnistysosio on täynnä
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} Mt:n käynnistysosio ei voi olla FAT16
+
+troppi file nella partizione di avvio
+käynnistysosiossa on liikaa tiedostoja
+
+la partizione di avvio non è FAT
+käynnistysosio ei ole FAT
+
+la partizione di avvio non è FAT16
+käynnistysosio ei ole FAT16
+
+la FAT della partizione di avvio gira in tondo
+käynnistysosion FAT muodostaa silmukan
+
+la FAT della partizione di avvio è danneggiata
+käynnistysosion FAT on vioittunut
+
+un file della partizione di avvio ha meno dati della sua dimensione
+käynnistysosion tiedostossa on vähemmän dataa kuin sen koko
+
+{} non c'è nella partizione di avvio
+{} ei ole käynnistysosiossa
+
+{} è una cartella
+{} on kansio
+
+{}: non è un nome breve FAT
+{}: ei ole FAT-lyhytnimi
+
+la partizione EFI non è FAT32
+EFI-osio ei ole FAT32
+
+la partizione EFI ha settori da {} byte
+EFI-osion sektorit ovat {} tavua
+
+la partizione EFI ha un settore di avvio non valido
+EFI-osion käynnistyssektori on virheellinen
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI-osiossa on silmukan muodostava klusteriketju
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI-osiolla ei ole tarpeeksi yhtenäistä vapaata tilaa
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} on jo EFI-osiolla, mutta se ei ole kansio
+
+{} c'è già nella partizione EFI
+{} on jo EFI-osiolla
+
+la partizione EFI ha cartelle troppo annidate
+EFI-osiolla on liian syvälle sisäkkäisiä kansioita
+
+{}: errore del disco ({})
+{}: levyvirhe ({})
+
+non c'è il volume di sistema
+järjestelmäasemaa ei ole
+
+il disco di sistema non c'è
+järjestelmälevy puuttuu
+
+il disco di sistema non ha settori da 512 byte
+järjestelmälevyn sektorit eivät ole 512 tavua
+
+il disco di sistema non ha gli slot di justOS
+järjestelmälevyllä ei ole justOS:n paikkoja
+
+BOOT.CTL è danneggiato
+BOOT.CTL on vioittunut
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL ei vastaa levyä
+
+questo sistema non è partito da uno slot
+tämä järjestelmä ei käynnistynyt järjestelmäpaikasta
+
+lo slot in uso non ha un'intestazione valida
+käytössä olevalla paikalla ei ole kelvollista otsaketta
+
+lo slot in uso è più grande del suo spazio
+käytössä oleva paikka on suurempi kuin sille varattu tila
+
+lo slot in uso è danneggiato sul disco
+käytössä oleva paikka on vioittunut levyllä
+
+sto già cambiando gli slot di sistema
+järjestelmäpaikkoja muutetaan jo
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+tämä järjestelmä ei käynnistynyt järjestelmäpaikasta (CD tai levy ilman paikkoja)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+tämä versio on vielä kokeilussa: yritä uudelleen muutaman sekunnin kuluttua
+
+non è un'immagine di sistema di justOS
+ei ole justOS:n järjestelmäkuva
+
+l'immagine di sistema è troncata
+järjestelmäkuva on katkennut
+
+l'immagine di sistema è danneggiata
+järjestelmäkuva on vioittunut
+
+l'immagine ({}) non entra nello slot ({})
+kuva ({}) ei mahdu paikkaan ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+levyltä takaisin luettu paikka ei vastaa: levyssä on ongelmia
+
+l'intestazione dello slot non si rilegge
+paikan otsaketta ei voi lukea takaisin
+
+non c'è nessun cambio in attesa
+odottavaa muutosta ei ole
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+tämä versio on vielä kokeilussa: jos se ei toimi, justOS palaa itsestään
+
+nell'altro slot non c'è una versione che ha funzionato
+toisessa paikassa ei ole toiminutta versiota
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Uusi versio ei käynnistynyt: justOS palasi versioon {}.
+
+Scegli la tastiera
+Valitse näppäimistö
+
+Potrai cambiarla dopo nelle Impostazioni.
+Voit muuttaa sitä myöhemmin Asetuksissa.
+
+justOS cerca da solo la rete.
+justOS etsii verkon itse.
+
+Il tuo account
+Tilisi
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Nimi näkyy työpöydällä. Salasana on valinnainen.
+
+Così il computer si chiama in casa e in rete.
+Tietokoneen nimi kotona ja verkossa.
+
+Controlla che l'orologio sia giusto.
+Tarkista, että kello on oikeassa.
+
+Privacy e aggiornamenti
+Tietosuoja ja päivitykset
+
+Decidi che cosa può fare da solo.
+Päätä, mitä se saa tehdä itse.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Teema, koko, palkki ja taustakuva: voit muuttaa niitä myöhemminkin.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Yhdistä puhelin: tiedostot, ilmoitukset ja puhelut tietokoneelle.
+
+Scegli i profili
+Valitse profiilit
+
+Anche più d'uno: i programmi si installano da soli.
+Voit valita useita: ohjelmat asentuvat itsestään.
+
+Aggiornamenti automatici
+Automaattiset päivitykset
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Sovellukset päivittyvät itsestään, kysymättä joka kerta.
+
+Un breve suono quando appare la scrivania.
+Lyhyt ääni, kun työpöytä ilmestyy.
+
+Widget sulla scrivania
+Työpöydän widgetit
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Tervehdys, kalenteri ja järjestelmä; järjestä ne työpöydän valikosta.
+
+Password debole: più lunga è meglio
+Heikko salasana: pidempi on parempi
+
+Password discreta
+Kohtalainen salasana
+
+Password buona
+Hyvä salasana
+
+Nessuna risposta: il cavo è collegato?
+Ei vastausta: onko kaapeli kytketty?
+
+Cerco la rete…
+Etsitään verkkoa…
+
+Iniziamo
+Aloitetaan
+
+Inizia
+Aloita
+
+Continua senza rete
+Jatka ilman verkkoa
+
+Salta
+Ohita
+
+Prepariamo il computer in pochi passi.
+Määritetään tietokone muutamassa vaiheessa.
+
+Ci vuole meno di un minuto.
+Se kestää alle minuutin.
+
+Layout italiano
+Italialainen asettelu
+
+Prova a scrivere qui
+Kokeile kirjoittaa tähän
+
+Scrivi qualcosa
+Kirjoita jotain
+
+Ripeti la password
+Toista salasana
+
+Senza password: chiunque può aprire il computer.
+Ilman salasanaa: kuka tahansa voi avata tietokoneen.
+
+Le password non coincidono.
+Salasanat eivät täsmää.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Kirjaimet ilman aksentteja, numerot ja yhdysmerkit. Reititin, muut tietokoneet ja Linux-ohjelmat näkevät sen.
+
+Anno
+Vuosi
+
+Ore
+Tunnit
+
+Minuti
+Minuutit
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Tarkista aika: jos se on väärin, korjaa painikkeilla + ja -. Aikavyöhykkeen voi vaihtaa Asetuksissa.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Kaupan sovellukset näkevät vain oman kansionsa: ne kysyvät lupaa, kun tarvitsevat enemmän (Asetukset, Tietosuoja).
+
+Tutto pronto, {}!
+Kaikki valmista, {}!
+
+Dispositivo
+Laite
+
+Impostata
+Asetettu
+
+Nessuna rete
+Ei verkkoa
+
+Telefono
+Puhelin
+
+Non abbinato
+Ei pariliitetty
+
+Profili
+Profiilit
+
+Normali
+Normaalit
+
+Resta in basso; le finestre si fermano sopra di lei.
+Pysyy alareunassa; ikkunat pysähtyvät sen yläpuolelle.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Väistää ikkunaa: palaa, kun osoitin on alareunassa.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Puhelin etsii tietokonetta kotiverkosta: kytke kaapeli ja palaa sitten tähän.
+
+Scrivi questo codice su «{}»
+Kirjoita tämä koodi laitteeseen ”{}”
+
+Così il telefono sa che è proprio questo computer.
+Näin puhelin tietää, että kyseessä on todella tämä tietokone.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Puhelimen tiedostot, ilmoitukset ja puhelut tulevat tänne.
+
+Apri JustOS Link sul telefono
+Avaa JustOS Link puhelimessa
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Napauta ”{}” tietokoneluettelossa: koodi ilmestyy tähän.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Voit tehdä sen myös myöhemmin Asetuksista.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Profiileja ei löydy levyltä: käytössä on vain perusjärjestelmä.
+
+Sempre incluso
+Aina mukana
+
+Niente da scaricare: è già tutto sul computer.
+Ei ladattavaa: kaikki on jo tietokoneella.
+
+1 programma si installerà da solo, in sottofondo.
+1 ohjelma asentuu itsestään taustalla.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} ohjelmaa asentuu itsestään taustalla.
+
+{} Appena c'è la rete.
+{} Heti kun verkko on käytössä.
+
+Manca il driver, oppure il computer non ne ha una.
+Ajuri puuttuu, tai tietokoneessa ei ole sellaista.
+
+Nessuna connessione
+Ei yhteyttä
+
+Internet funziona
+Internet toimii
+
+Rete locale soltanto
+Vain paikallisverkko
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Kytke verkkokaapeli tai valitse Wi-Fi-verkko Asetuksista.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Voit jatkaa ilman verkkoakin: yhdistä myöhemmin.
+
+Configurazione
+Määritys
+
+Benvenuto
+Tervetuloa
+
+Account
+Tili
+
+Profilo
+Profiili
+
+Scrivi il tuo nome.
+Kirjoita nimesi.
+
+Le due password non sono uguali.
+Salasanat eivät ole samat.
+
+Dai un nome al computer.
+Anna tietokoneelle nimi.
+
+Profili pronti
+Profiilit valmiina
+
+Un programma non si è installato
+Yksi ohjelma ei asentunut
+
+{} programmi non si sono installati
+{} ohjelmaa ei asentunut
+
+Installo {} di {}
+Asennetaan {}/{}
+
+In attesa: {} di {}
+Odottaa: {}/{}
+
+manca il segno =
+=-merkki puuttuu
+
+order non è un numero
+order ei ole numero
+
+nome di pacchetto non valido: {}
+virheellinen paketin nimi: {}
+
+id {} già usato
+tunnus {} on jo käytössä
+
+serve un solo profilo con required=yes
+tarvitaan täsmälleen yksi profiili, jossa required=yes
+
+Ricerca della rete…
+Etsitään verkkoa…
+
+Verifica della password…
+Tarkistetaan salasanaa…
+
+nome di rete non valido
+virheellinen verkon nimi
+
+rete non trovata
+verkkoa ei löytynyt
+
+serve la password
+salasana tarvitaan
+
+tipo di rete non supportato
+verkon tyyppiä ei tueta
+
+rifiutato dal router (stato {})
+reititin hylkäsi (tila {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi-kortti lakkasi toimimasta
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi sammutettu tietokoneen näppäimellä
+
+il router non risponde
+reititin ei vastaa
+
+disconnesso dal router (motivo {})
+reititin katkaisi yhteyden (syy {})
+
+il certificato del server non è quello atteso
+palvelimen varmenne ei ole odotettu
+
+il server di autenticazione non risponde come dovrebbe
+todennuspalvelin ei vastaa kuten pitäisi
+
+un altro dispositivo audio è già collegato
+toinen äänilaite on jo yhdistetty
+
+il dispositivo non riceve audio (A2DP)
+laite ei vastaanota ääntä (A2DP)
+
+il dispositivo non apre lo stream audio
+laite ei avaa äänivirtaa
+
+il dispositivo non elenca i suoi stream (codice {})
+laite ei luettele virtojaan (koodi {})
+
+il dispositivo non apre lo stream (codice {})
+laite ei avaa virtaa (koodi {})
+
+il controller non si collega (codice {})
+ohjain ei muodosta yhteyttä (koodi {})
+
+il dispositivo non risponde: è acceso e vicino?
+laite ei vastaa: onko se päällä ja lähellä?
+
+collegamento non riuscito (codice {})
+yhteys epäonnistui (koodi {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+avain hylätty: laitteesta on muodostettava pari uudelleen
+
+associazione non riuscita (codice {})
+pariliitos epäonnistui (koodi {})
+
+il dispositivo si è scollegato
+laite katkaisi yhteyden
+
+cifratura non riuscita
+salaus epäonnistui
+
+il dispositivo non ha il servizio HID
+laitteella ei ole HID-palvelua
+
+manca la mappa dei report HID
+HID-raporttikartta puuttuu
+
+mappa dei report illeggibile (codice {})
+lukukelvoton raporttikartta (koodi {})
+
+il dispositivo non manda input
+laite ei lähetä syötettä
+
+il dispositivo non apre il canale
+laite ei avaa kanavaa
+
+il dispositivo rifiuta il canale
+laite hylkää kanavan
+
+il dispositivo non configura il canale
+laite ei määritä kanavaa
+
+configurazione del canale rifiutata
+kanavan määritys hylätty
+
+il controller non accetta la ricerca
+ohjain ei hyväksy hakua
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth tekee toista toimintoa
+
+Bluetooth è spento
+Bluetooth on pois päältä
+
+indirizzo non valido
+virheellinen osoite
+
+dispositivo non trovato: cercalo prima
+laitetta ei löytynyt: hae se ensin
+
+dispositivo non associato
+laitetta ei ole pariliitetty
+
+il dispositivo non risponde
+laite ei vastaa
+
+il dispositivo non vuole associarsi
+laite ei halua muodostaa paria
+
+conferma non valida
+virheellinen vahvistus
+
+il dispositivo non regge la sicurezza richiesta
+laite ei tue vaadittua suojausta
+
+il dispositivo ha già troppe associazioni
+laitteella on jo liikaa pariliitoksia
+
+i numeri non coincidono
+numerot eivät täsmää
+
+la crittografia non funziona su questo sistema
+salakirjoitus ei toimi tässä järjestelmässä
+
+chiave pubblica non valida
+virheellinen julkinen avain
+
+verifica della chiave non riuscita
+avaimen todennus epäonnistui
+
+il dispositivo non dà una chiave
+laite ei anna avainta
+
+cifratura non riuscita (codice {})
+salaus epäonnistui (koodi {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+ei avainta: laitteesta on muodostettava pari uudelleen
+
+Password
+Salasana
+
+Router
+Reititin
+
+Monitor
+Näyttö
+
+Privacy
+Tietosuoja
+
+Emoji
+Emoji
+
+Bus
+Väylä
+
+Audio
+Ääni
+
+Thread
+Säikeet
+
+Shell
+Komentotulkki
+
+Link
+Linkki
+
+Scorciatoie da tastiera
+Pikanäppäimet
+
+Mac
+Mac
+
+richiesta sconosciuta
+tuntematon pyyntö
+
+scarico {}%
+ladataan {} %
+
+{}: solo indirizzi http e https
+{}: vain http- ja https-osoitteet
+
+archivio sconosciuto
+tuntematon arkisto
+
+nessuno stream SBC libero sul dispositivo
+laitteella ei ole vapaata SBC-virtaa
+
+configurazione audio rifiutata (codice {})
+äänen määritys hylätty (koodi {})
+
+collegamento audio perso
+ääniyhteys katkesi
+
+Cuffie Bluetooth
+Bluetooth-kuulokkeet
+
+autenticazione rifiutata (codice {})
+todennus hylätty (koodi {})
+
+tempo scaduto
+aikakatkaisu
+
+cifratura rifiutata (codice {})
+salaus hylätty (koodi {})
+
+collegamento perso
+yhteys katkesi
+
+tastiera e mouse
+näppäimistö ja hiiri
+
+cuffie o cassa
+kuulokkeet tai kaiutin
+
+nessun adattatore Bluetooth
+ei Bluetooth-sovitinta
+
+risposta inattesa ({})
+odottamaton vastaus ({})
+
+codice sbagliato
+väärä koodi
+
+associazione rifiutata (codice {})
+pariliitos hylätty (koodi {})
+
+chiave troppo corta
+avain on liian lyhyt
+
+associazione annullata
+pariliitos peruutettu
+
+cifratura: tempo scaduto
+salaus: aikakatkaisu
+
+nessun telefono connesso
+puhelinta ei ole yhdistetty
+
+{} inviato
+{} lähetetty
+
+{} ({} libera)
+{} ({} vapaana)
+
+Batteria {}%{}
+Akku {} %{}
+
+, collegata
+, verkkovirrassa
+
+Attivo (UEFI Secure Boot)
+Päällä (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nLaite: {}\n
+
+senza driver
+ilman ajuria
+
+Versione {}
+Versio {}
+
+Dispositivo: {}
+Laite: {}
+
+ · sola lettura
+ · vain luku
+
+{} dispositivi, 1 senza driver
+{} laitetta, 1 ilman ajuria
+
+{} dispositivi, {} senza driver
+{} laitetta, {} ilman ajuria
+
+Nessun driver: {}
+Ei ajuria: {}
+
+Driver: {}
+Ajuri: {}
+
+Controllo…
+Tarkistetaan…
+
+Installa {}
+Asenna {}
+
+Scarico… {}%
+Ladataan… {} %
+
+Installo… {}%
+Asennetaan… {} %
+
+justOS {}, funzionante
+justOS {}, toimii
+
+Associare {}?
+Muodostetaanko pari: {}?
+
+I calcoli fatti compaiono qui:
+Laskutoimituksesi näkyvät täällä:
+
+Aggiungi (M+)
+Lisää (M+)
+
+Sottrai (M−)
+Vähennä (M−)
+
+Richiama (MR)
+Hae muistista (MR)
+
+Santo Stefano
+Tapaninpäivä
+
+{} alle {}
+{} klo {}
+
+altri {}
+{} lisää
+
+stessa ora
+sama aika
+
+tra {} min
+{} min kuluttua
+
+tra {} h
+{} t kuluttua
+
+tra {} h {} min
+{} t {} min kuluttua
+
+Qui · {}
+Täällä · {}
+
+Posticipa ({} min)
+Torkku ({} min)
+
+Fermo · {} giri
+Pysäytetty · {} kierrosta
+
+I giri compaiono qui (L o Invio mentre corre).
+Kierrokset näkyvät täällä (L tai Enter käynnissä ollessa).
+
+Giro {}
+Kierros {}
+
+Suona alle {}:{}
+Soi klo {}.{}
+
+Scegli quanto e premi Avvia
+Valitse kesto ja paina Käynnistä
+
+Altro: 7:30, 90 o 1:15:00
+Muu: 7:30, 90 tai 1:15:00
+
+nessuna rete
+ei verkkoa
+
+ · batteria {}%{}
+ · akku {} %{}
+
+{} (aggiornato)
+{} (päivitetty)
+
+Configuro…
+Määritetään…
+
+Leggo i pacchetti…
+Luetaan paketteja…
+
+altri pacchetti
+muut paketit
+
+Memoria insufficiente.
+Muisti ei riitä.
+
+Preparo…
+Valmistellaan…
+
+Installare «{}»?
+Asennetaanko ”{}”?
+
+Versione {} · occupa {}
+Versio {} · vie {}
+
+Rimovibile (USB)
+Siirrettävä (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · osioita: {}
+
+{}: espulso, puoi scollegarlo
+{}: poistettu, voit irrottaa sen
+
+Documento PDF
+PDF-asiakirja
+
+Programma Windows
+Windows-ohjelma
+
+Pacchetto Debian
+Debian-paketti
+
+Invio apre · Spazio chiude
+Enter avaa · Välilyönti sulkee
+
+Cerco…
+Haetaan…
+
+{} trovati…
+{} löytynyt…
+
+1 risultato
+1 tulos
+
+{} risultati
+{} tulosta
+
+1 elemento
+1 kohde
+
+{} elementi
+{} kohdetta
+
+Installazione finita.
+Asennus valmis.
+
+{} app · {} programmi
+{} sovellusta · {} ohjelmaa
+
+{} app aperte · {} programmi · {} thread
+{} avointa sovellusta · {} ohjelmaa · {} säiettä
+
+1 disco
+1 levy
+
+{} dischi
+{} levyä
+
+Terminare «{}»?
+Lopetetaanko ”{}”?
+
+1 minuto
+1 minuutti
+
+{} ore e {} minuti
+{} tuntia ja {} minuuttia
+
+{} minuti
+{} minuuttia
+
+Nessun brano contiene «{}».
+Mikään kappale ei sisällä tekstiä ”{}”.
+
+Ultimi 7 giorni
+Viimeiset 7 päivää
+
+Ultimi 30 giorni
+Viimeiset 30 päivää
+
+Nessuna nota contiene «{}».
+Mikään muistiinpano ei sisällä tekstiä ”{}”.
+
+Salvataggio…
+Tallennetaan…
+
+Eliminare «{}»?
+Poistetaanko ”{}”?
+
+Salvato: {}
+Tallennettu: {}
+
+ — modificato
+ — muokattu
+
+{} × {} pixel
+{} × {} pikseliä
+
+Aggiunta alle Preferite
+Lisätty suosikkeihin
+
+Tolta dalle Preferite
+Poistettu suosikeista
+
+1 foto
+1 kuva
+
+{} foto
+{} kuvaa
+
+Immagine {}
+Kuva {}
+
+Indirizzo IP
+IP-osoite
+
+Rete e Wi-Fi
+Verkko ja Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Wi-Fi-sovitinta ei löytynyt.
+
+Connessa · {}
+Yhdistetty · {}
+
+{} · conosciuta
+{} · tuttu
+
+Nessuna scheda audio trovata.
+Äänikorttia ei löytynyt.
+
+Scarico justOS {}
+Ladataan justOS {}
+
+Installo justOS {}
+Asennetaan justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Bluetooth-sovitinta ei löytynyt.
+
+Nessun dispositivo.
+Ei laitteita.
+
+Quelli associati e quelli trovati compaiono qui.
+Pariliitetyt ja löydetyt laitteet näkyvät täällä.
+
+Nessuna app l'ha chiesto.
+Mikään sovellus ei ole pyytänyt sitä.
+
+Monitor {}
+Näyttö {}
+
+Spengo…
+Sammutetaan…
+
+Accendo…
+Otetaan käyttöön…
+
+Trovati {} dispositivi
+Löytyi {} laitetta
+
+Associo…
+Muodostetaan paria…
+
+Collego…
+Yhdistetään…
+
+Scollego…
+Katkaistaan yhteyttä…
+
+Dimentico…
+Unohdetaan…
+
+Nessuna impostazione trovata.
+Asetuksia ei löytynyt.
+
+1 completato
+1 valmis
+
+{} completati
+{} valmista
+
+Tra 7 giorni
+7 päivän kuluttua
+
+Processore, memoria, versione
+Suoritin, muisti, versio
+
+oggi alle {}:{}
+tänään klo {}.{}
+
+{}/{} alle {}:{}
+{}.{}. klo {}.{}
+
+{} installata
+{} asennettu
+
+Ultimo controllo: {}
+Viimeksi tarkistettu: {}
+
+Versione {} (prima {})
+Versio {} (aiemmin {})
+
+Scarico…
+Ladataan…
+
+{} rimossa
+{} poistettu
+
+Ultima versione {}
+Uusin versio {}
+
+Vuoi installarla?
+Haluatko asentaa sen?
+
+justOS e justScript
+justOS ja justScript
+
+Scrivi qui…
+Kirjoita tähän…
+
+Senza titolo.txt
+Nimetön.txt
+
+1 sostituzione
+1 korvaus
+
+{} sostituzioni
+{} korvausta
+
+{} trovati
+{} löytyi
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Rivi {}, sarake {} · {} {} · {} {} · {} {}
+
+Trova…
+Etsi…
+
+Sostituisci…
+Korvaa…
+
+{} — modificato
+{} — muokattu
+
+Immagine PNG
+PNG-kuva
+
+Immagine JPEG
+JPEG-kuva
+
+Immagine GIF
+GIF-kuva
+
+Immagine QOI
+QOI-kuva
+
+{} × {} pixel · 
+{} × {} pikseliä · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Tehtävienhallinta (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Leikepöydän historia (Win+V)
+
+Programmi .exe
+.exe-ohjelmat
+
+Dischi NTFS e chiavette
+NTFS-levyt ja USB-tikut
+
+sito web
+verkkosivusto
+
+memoria insufficiente
+muisti ei riitä
+
+circa 1 minuto
+noin 1 minuutti
+
+circa {} minuti
+noin {} minuuttia
+
+1 elemento eliminato.
+1 kohde poistettu.
+
+{} elementi eliminati.
+{} kohdetta poistettu.
+
+Modifica i widget…
+Muokkaa widgetejä…
+
+Just+Sinistra, Destra
+Just+Vasen, Oikea
+
+Ingrandisci, ripristina
+Suurenna, palauta
+
+Negozio…
+Kauppa…
+
+Desktop e finestre (F3)
+Työpöydät ja ikkunat (F3)
+
+Riavvia…
+Käynnistä uudelleen…
+
+Spegni…
+Sammuta…
+
+{} righe
+{} riviä
+
+Invio incolla · Canc toglie
+Enter liittää · Del poistaa
+
+{} copiato negli appunti.
+{} kopioitu leikepöydälle.
+
+1 app
+1 sovellus
+
+{} app
+{} sovellusta
+
+1 notifica · {}
+1 ilmoitus · {}
+
+{} notifiche · {}
+{} ilmoitusta · {}
+
+PIN errato
+Väärä PIN-koodi
+
+1 notifica
+1 ilmoitus
+
+{} notifiche
+{} ilmoitusta
+
+I miei dispositivi
+Omat laitteet
+
+Nessun adattatore Wi-Fi
+Ei Wi-Fi-sovitinta
+
+Nessun adattatore Bluetooth
+Ei Bluetooth-sovitinta
+
+Aggiorno i programmi Windows
+Päivitetään Windows-ohjelmia
+
+Preparo i programmi Windows
+Valmistellaan Windows-ohjelmia
+
+«{}» e altri {}
+”{}” ja {} muuta
+
+Puoi riprovare ({})
+Voit yrittää uudelleen ({})
+
+Annullo…
+Peruutetaan…
+
+Ultimi ritocchi…
+Viimeistellään…
+
+{} rimasti
+{} jäljellä
+
+Verso {}
+Kohde: {}
+
+Sveglia · {}
+Herätys · {}
+
+Posticipa (9 min)
+Torkku (9 min)
+
+Chiavetta · {}
+USB-tikku · {}
+
+1 aggiornamento
+1 päivitys
+
+{} aggiornamenti
+{} päivitystä
+
+Liberi {}
+{} vapaana
+
+{} espulsa
+{} poistettu
+
+Ora puoi scollegarla.
+Voit nyt irrottaa sen.
+
+Rete {}
+Verkko {}
+
+{} liberi
+{} vapaana
+
+Altre {}
+{} muuta
+
+I prossimi eventi
+Tulevat tapahtumat
+
+dalla chiavetta USB
+USB-tikulta
+
+dalla chiavetta
+USB-tikulta
+
+dalla scheda
+kortilta
+
+nessuna partizione
+ei osioita
+
+1 partizione
+1 osio
+
+{} partizioni
+{} osiota
+
+Mancano circa {} minuti
+Noin {} minuuttia jäljellä
+
+scheda SD
+SD-kortti
+
+Installa justOS sul computer
+Asenna justOS tietokoneelle
+
+{} · {} · {} liberi
+{} · {} · {} vapaana
+
+Installare accanto?
+Asennetaanko rinnalle?
+
+Installo justOS
+Asennetaan justOS:ää
+
+Installa justOS
+Asenna justOS
+
+Rete cablata {}
+Langallinen verkko {}
+
+Rete cablata · {}
+Langallinen verkko · {}
+
+Connesso · indirizzo {} (DHCP)
+Yhdistetty · osoite {} (DHCP)
+
+Lingua: Italiano
+Kieli: italia
+
+Password (facoltativa)
+Salasana (valinnainen)
+
+Sfondo · {}
+Taustakuva · {}
+
+Controllo Internet…
+Tarkistetaan internetyhteyttä…
+
+partizione EFI
+EFI-osio
+
+{}: percorso vuoto
+{}: tyhjä polku
+
+swap Linux
+Linux-sivutusosio
+
+dati ({} «{}»)
+dataa ({} ”{}”)
+
+dati ({})
+dataa ({})
+
+contiene {}
+sisältää: {}
+
+contiene {} e {}
+sisältää: {} ja {}
+
+troppo piccolo: servono almeno {}
+liian pieni: tarvitaan vähintään {}
+
+caricatore BIOS
+BIOS-lataaja
+
+Connessione…
+Yhdistetään…
+
+atteso {}
+odotettiin {}
+
+inviarti notifiche
+lähettää sinulle ilmoituksia
+
+Disco {}:
+Levy {}:
+
+GitHub ha risposto {}
+GitHub vastasi {}
+
+riga {}: {}
+rivi {}: {}
+
+{} senza valore
+{} ilman arvoa
+
+{} ripetuto
+{} toistettu
+
+order ripetuto
+order toistettu
+
+required ripetuto
+required toistettu
+
+funzione sconosciuta: {}
+tuntematon funktio: {}
+
+chiave sconosciuta: {}
+tuntematon avain: {}
+
+manca {}
+{} puuttuu
+
+password errata
+väärä salasana
+
+segnale perso
+signaali katosi
+
+Lingua
+Kieli
+
+Menu, finestre e app di justOS
+justOS:n valikot, ikkunat ja sovellukset
+
+Lingua cambiata
+Kieli vaihdettu
+
+\nDischi:\n
+\nLevyt:\n
+
+\nDispositivi:\n
+\nLaitteet:\n
+
+Chiedo a GitHub l'ultima versione.
+Kysytään GitHubista uusinta versiota.
+
+Torna a Privacy
+Takaisin Tietosuojaan
+
+Programmi Linux e Windows dai progetti open source
+Linux- ja Windows-ohjelmia avoimen lähdekoodin projekteista
+
+Just+Spazio
+Just+Välilyönti
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} tavua
+
+required vale yes o no
+required voi olla yes tai no
+
+Salvata in Immagini › Rullino
+Tallennettu: Kuvat › Kameran rulla
+
+In corso · {} giri
+Käynnissä · {} kierrosta
+
+ in carica
+ latautuu
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Lisää kuvia (PNG, JPEG, GIF, QOI) kansioon Kuvat, Työpöytä tai Lataukset.
+
+In rete: {}
+Verkossa: {}
+
+Salvata in Musica › Registrazioni
+Tallennettu: Musiikki › Tallenteet
+
+Installazione in corso…
+Asennetaan…
+
+Riavvia in Windows
+Käynnistä uudelleen Windowsiin
+
+1 in pausa
+1 keskeytetty
+
+In pausa · {}
+Keskeytetty · {}
+
+in carica
+latautuu
+
+Benvenuto in justOS
+Tervetuloa justOS:ään
+
+Nome in rete: {}
+Verkkonimi: {}
+
+connessa
+yhdistetty
+
+assente
+ei mitään
+
+Layout tedesco
+Saksalainen asettelu
+
+Condividi
+Jaa
+
+In attesa…
+Odotetaan…
+
+Da accettare
+Hyväksyttävänä
+
+Invio…
+Lähetetään…
+
+Inviato
+Lähetetty
+
+Ricevuto
+Vastaanotettu
+
+Rifiutato
+Hylätty
+
+Nessuna rete: collegati a una rete per condividere
+Ei verkkoa: yhdistä verkkoon jakaaksesi
+
+Visibile come
+Näkyy nimellä
+
+Nascosto: gli altri non vedono questo computer
+Piilotettu: muut eivät näe tätä tietokonetta
+
+Scegli un file, poi un dispositivo. O il contrario.
+Valitse tiedosto ja sitten laite. Tai toisin päin.
+
+Scegli file
+Valitse tiedosto
+
+{} file pronti da inviare
+{} tiedostoa valmiina lähetettäväksi
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Etsitään lähellä olevia laitteita… Avaa JustShare puhelimessa tai toisessa justOS-tietokoneessa samassa verkossa.
+
+Computer
+Tietokone
+
+Testo
+Teksti
+
+Codice {} {}
+Koodi {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare Androidille ja selaimelle: share.justapps.it
+
+vuole condividere un testo
+haluaa jakaa tekstin
+
+vuole condividere un file
+haluaa jakaa tiedoston
+
+vuole condividere {} file
+haluaa jakaa {} tiedostoa
+
+e altri {}
+ja {} muuta
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Hyväksy vain, jos toinen laite näyttää saman koodin. Tiedostot menevät Lataukset-kansioon.
+
+Rifiuta
+Hylkää
+
+Accetta
+Hyväksy
+
+VICINI
+LÄHELLÄ
+
+TRASFERIMENTI
+SIIRROT
+
+{} vuole inviarti {}
+{} haluaa lähettää sinulle kohteen {}
+
+{} da {} è in Scaricati
+{} (lähettäjä {}) on Lataukset-kansiossa
+
+{} file da {} sono in Scaricati
+{} tiedostoa (lähettäjä {}) on Lataukset-kansiossa
+
+Testo da {} copiato negli appunti
+Teksti kohteesta {} kopioitu leikepöydälle
+
+annullato
+peruutettu
+
+interrotto
+keskeytetty
+
+non raggiungibile
+ei tavoiteta
+
+Cambia
+Vaihda
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefoxin saa takaisin: deb get firefox-esr Päätteessä
+
+Ricevuto {} in Scaricati
+Vastaanotettu {} Lataukset-kansioon
+
+Layout persiano
+Persialainen asettelu
+
+Tastiera persiana
+Persialainen näppäimistö
+
+Tastiera inglese
+Englanninkielinen näppäimistö
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Kirjoitat latinalaisia kirjaimia: Alt+Shift palaa persiaan
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Kirjoitat persiaa: Alt+Shift vaihtaa latinalaisiin kirjaimiin
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+levyllä on vanhanmalliset osiot (MBR), ei GPT
+
+altri dati
+muuta dataa
+
+Accanto a quello che c'è: non si può
+Nykyisen viereen: ei mahdollista
+
+Resta com'è: {}
+Pysyy ennallaan: {}
+
+justOS prende {} di spazio libero
+justOS vie {} vapaata tilaa
+
+Linux (cifrato con LUKS)
+Linux (salattu LUKSilla)
+
+FreeBSD o Linux (ZFS)
+FreeBSD tai Linux (ZFS)
+
+Converti
+Muunna
+
+Azioni
+Toiminnot
+
+Dimezza
+Puolita
+
+Specchia
+Peilaa
+
+Bianco e nero
+Mustavalkoinen
+
+Quadrata
+Neliö
+
+Estrai
+Pura
+
+Comprimi
+Pakkaa
+
+Copia percorso
+Kopioi polku
+
+compressa
+pakattu
+
+ruotata
+kierretty
+
+specchiata
+peilattu
+
+quadrata
+neliöity
+
+bianco e nero
+mustavalkoinen
+
+dimezzata
+puolitettu
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Napauta Shift muuntaaksesi, Ctrl työkaluihin, Alt toimintoihin
+
+Niente per questi file
+Ei mitään näille tiedostoille
+
+Percorso copiato
+Polku kopioitu
+
+Non c'è abbastanza memoria.
+Muisti ei riitä.
+
+il file non c'è più
+tiedostoa ei enää ole
+
+{} è nel cestino.
+{} on roskakorissa.
+
+{} elementi sono nel cestino.
+{} kohdetta on roskakorissa.
+
+{} ha una copia accanto.
+Kohteesta {} on kopio sen vieressä.
+
+{} copie accanto agli originali.
+{} kopiota alkuperäisten vieressä.
+
+Fatto: {}
+Valmis: {}
+
+Fatti {} file.
+Luotiin {} tiedostoa.
+
+l'audio non si legge
+ääntä ei voi lukea
+
+è troppo lungo per la memoria libera
+se on liian pitkä vapaalle muistille
+
+il volume è già al massimo
+äänenvoimakkuus on jo suurimmillaan
+
+non c'è testo da leggere
+luettavaa tekstiä ei ole
+
+è già compatta così
+se on jo niin pieni kuin mahdollista
+
+la foto è troppo grande
+kuva on liian suuri
+
+la foto non si legge, o è troppo grande
+kuvaa ei voi lukea, tai se on liian suuri
+
+è troppo grande per la memoria libera
+se on liian suuri vapaalle muistille
+
+ci sono troppe cartelle una dentro l'altra
+sisäkkäisiä kansioita on liikaa
+
+non è un archivio che si legge, o è troppo grande
+se ei ole luettava arkisto, tai se on liian suuri
+
+Volume al massimo
+Täysi äänenvoimakkuus
+
+Crea una copia
+Tee kopio
+
+ora
+nyt
+
+Troppe schede aperte
+Liian monta välilehteä auki
+
+Un programma è in corso: chiudi ancora per fermarlo
+Ohjelma on käynnissä: lopeta se sulkemalla uudelleen
+
+Nuovo file
+Uusi tiedosto
+
+Serve un browser: Point è nel Negozio.
+Tarvitaan selain: Point löytyy Kaupasta.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Liitä magnet-linkki tai etsi vapaita elokuvia, musiikkia ja kirjoja
+
+La ricerca non risponde.
+Haku ei vastaa.
+
+La ricerca risponde con l'errore {}.
+Haku vastaa virheellä {}.
+
+La ricerca non risponde: {}
+Haku ei vastaa: {}
+
+Cerco chi ce l'ha… · {} connessi
+Etsitään, kenellä se on… · {} yhteyttä
+
+Controllo i file · {}
+Tarkistetaan tiedostoja · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} tuntia
+
+Finito · {}
+Valmis · {}
+
+Nessun download
+Ei latauksia
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Liitä magnet-linkki tai avaa .torrent-tiedosto: tiedostot menevät Lataukset-kansioon.
+
+Libro
+Kirja
+
+Programma
+Ohjelma
+
+Scarica
+Lataa
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Haku etsii Internet Archivesta, vapaiden teosten kirjastosta.
+
+Apri Scaricati
+Avaa Lataukset
+
+Torna ai download
+Takaisin latauksiin
+
+Dall'Internet Archive: materiale libero, per nome.
+Internet Archivesta: vapaita teoksia nimen perusteella.
+
+Scarica solo ciò che hai il diritto di avere.
+Lataa vain sitä, mihin sinulla on oikeus.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point on justOS:n selain: kevyt ja mainokseton. Firefox on Kaupassa.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Täysi selain sivustoille, jotka tarvitsevat JavaScriptiä.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR avaa minkä tahansa sivuston: videot, sähköpostin, verkkopankin. Se on raskaampi kuin Point, justOS:n selain: käytä sitä sivustoille, joita Point ei pysty näyttämään. Linkit voi avata myös Firefoxilla: Asetukset › Oletussovellukset.
+
+Apre i programmi per Windows (.exe e .msi).
+Avaa Windows-ohjelmia (.exe ja .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Winen ansiosta .exe- tai .msi-tiedoston kaksoisnapsautus avaa ohjelman tai sen asennuksen. Tämä on Debianin Wine, vain 64-bittisille ohjelmille: jotkin suuret ohjelmat eivät käynnisty, ja 3D-pelit ovat hitaita.
+
+Un disegno al volo, o due frecce su una schermata.
+Nopea piirros tai kaksi nuolta näyttökuvaan.
+
+Sfoglia, ordina e ritocca le foto.
+Selaa, järjestä ja viimeistele kuvia.
+
+Sviluppa le foto RAW, come Lightroom.
+Kehitä RAW-kuvia, kuten Lightroomissa.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable luetteloi ja kehittää RAW-kuvia koskematta alkuperäisiin. Se vaatii tietokoneen, jossa on vähintään 4 Gt muistia.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW-kehitys yksityiskohtia myöten.
+
+Sceglie un colore e ne dà il codice.
+Poimi väri ja saat sen koodin.
+
+Guarda, confronta e gestisce i caratteri.
+Katsele, vertaile ja hallitse fontteja.
+
+Scrive documenti, leggerissimo.
+Kirjoita asiakirjoja, erittäin kevyesti.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord kirjoittaa kirjeitä ja asiakirjoja ja avaa .doc- ja .odt-tiedostoja tietokoneilla, joille LibreOffice on liian raskas.
+
+La contabilità di casa o di una piccola impresa.
+Kodin tai pienyrityksen kirjanpito.
+
+Le spese di casa, con grafici chiari.
+Kotitalouden menot selkeinä kaavioina.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank kirjaa tulot ja menot ja näyttää, mihin rahat menevät. Se tuo pankin tiedostoja (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Toisiinsa linkitetyt muistiinpanot, kuin wiki.
+
+Unisce, divide e riordina i PDF.
+Yhdistä, jaa ja järjestä PDF:iä.
+
+L'albero genealogico di famiglia.
+Sukupuu.
+
+La posta elettronica, veloce e leggera.
+Sähköposti, nopea ja kevyt.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail lukee IMAP- ja POP-postilaatikoita ja käynnistyy hetkessä, vanhoillakin tietokoneilla.
+
+Le notizie dei siti che segui (RSS).
+Uutiset seuraamiltasi sivustoilta (RSS).
+
+Sistema titoli e copertine della musica.
+Korjaa musiikin nimet ja kansikuvat.
+
+Converte la musica in un altro formato.
+Muunna musiikkia toiseen muotoon.
+
+Confronta file e cartelle, fianco a fianco.
+Vertaa tiedostoja ja kansioita rinnakkain.
+
+Guarda e cambia i byte di un file.
+Katsele ja muuta tiedoston tavuja.
+
+La storia di un progetto Git, a colori.
+Git-projektin historia väreissä.
+
+Apre e modifica i database SQLite.
+Avaa ja muokkaa SQLite-tietokantoja.
+
+Il sudoku, da facile a molto difficile.
+Sudoku helposta erittäin vaikeaan.
+
+Il campo minato.
+Miinakenttä.
+
+Il solitario con le tessere del mahjong.
+Pasianssi mahjong-laatoilla.
+
+Gli scacchi, contro il computer o un amico.
+Shakki tietokonetta tai kaveria vastaan.
+
+I blocchi che cadono.
+Putoavat palikat.
+
+Il serpente che mangia e cresce.
+Käärme, joka syö ja kasvaa.
+
+Forza quattro.
+Neljän suora.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Siirrä palikoita ja vapauta oikea.
+
+Svuota la tavola a gruppi di colore.
+Tyhjennä lauta väriryhmä kerrallaan.
+
+Le versioni del tuo codice.
+Koodisi versiot.
+
+Il linguaggio Python 3.
+Python 3 -kieli.
+
+JavaScript fuori dal browser, con npm.
+JavaScript selaimen ulkopuolella, npm:n kanssa.
+
+I compilatori C e C++.
+C- ja C++-kääntäjät.
+
+Il linguaggio Go.
+Go-kieli.
+
+Il linguaggio Rust, lo stesso di justOS.
+Rust-kieli, sama kuin justOS:ssä.
+
+Il linguaggio Ruby.
+Ruby-kieli.
+
+Il linguaggio PHP, con un piccolo server.
+PHP-kieli, pienen palvelimen kanssa.
+
+Un database in un solo file.
+Tietokanta yhdessä tiedostossa.
+
+L'editor Vim, rifatto.
+Vim-editori uudistettuna.
+
+Processi e memoria, nel Terminale.
+Prosessit ja muisti Päätteessä.
+
+Più terminali in uno.
+Useita päätteitä yhdessä.
+
+Due cartelle affiancate, nel Terminale.
+Kaksi kansiota rinnakkain Päätteessä.
+
+Apre e crea archivi 7z, zip e molti altri.
+Avaa ja luo 7z-, zip- ja monia muita arkistoja.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Päätteessä: 7z x archive.7z avaa sen, 7z a new.7z folder luo sen.
+
+Copia solo ciò che è cambiato.
+Kopioi vain muuttunut.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF:t Päätteestä: yhdistä, jaa, poista salasana.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Esimerkki: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Lue kuvissa oleva teksti (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Esimerkki: tesseract photo.png text -l ita kirjoittaa kuvassa lukevan tekstin tiedostoon text.txt.
+
+I dati nascosti nelle foto.
+Kuviin piilotetut tiedot.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg kertoo kameran, päivämäärän ja paikan; exiftool -all= photo.jpg poistaa ne.
+
+Scarica video e audio da molti siti.
+Lataa videoita ja ääntä monilta sivustoilta.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Esimerkki: yt-dlp address. Lataa vain sitä, mihin sinulla on oikeus.
+
+Cosa c'è sulla tua rete.
+Mitä verkossasi on.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap luettelee tietokoneet ja avoimet portit. Käytä sitä vain omissa verkoissasi tai luvalla.
+
+Entra in un altro computer (SSH).
+Mene toiselle tietokoneelle (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer avaa päätteen toiselle tietokoneelle; scp kopioi sinne tiedostoja.
+
+Il tuo computer in una schermata.
+Tietokoneesi yhdellä näytöllä.
+
+La pioggia di Matrix nel Terminale.
+Matrix-sade Päätteessä.
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS:n selain: kevyt ja mainokseton.
+
+Crea
+Luo
+
+Metti
+Lisää
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Siirrä widgetiä työpöydällä vetämällä. Täällä teet oman: teksti, laskuri, tiedosto, kellonaika.
+
+Calendario, sistema, note e i tuoi
+Kalenteri, järjestelmä, muistiinpanot ja omasi
+
+Nuovo widget
+Uusi widget
+
+Cosa mostra
+Mitä se näyttää
+
+Il testo in grande
+Suuri teksti
+
+Il giorno: 30/6/2027
+Päivä: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Tiedosto: /home/Documenti/lista.txt
+
+Simbolo
+Symboli
+
+Un clic apre
+Napsautus avaa
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Sovellus, osoite tai tiedosto. Tyhjä: ei mitään
+
+Il widget non si può scrivere sul disco
+Widgetiä ei voi kirjoittaa levylle
+
+Vacanze
+Lomapäivät
+
+calendario
+kalenteri
+
+Data
+Päivämäärä
+
+Conto alla rovescia
+Laskuri
+
+File di testo
+Tekstitiedosto
+
+Scrivi il testo da mostrare
+Kirjoita näytettävä teksti
+
+Scrivi una data, per esempio 30/6/2027
+Kirjoita päivämäärä, esimerkiksi 30/6/2027
+
+Questo file non c'è
+Tätä tiedostoa ei ole
+
+giorno che manca
+päivä jäljellä
+
+giorni che mancano
+päivää jäljellä
+
+giorno passato
+päivä sitten
+
+giorni passati
+päivää sitten
+
+di memoria in uso
+muistia käytössä
+
+liberi
+vapaana
+
+Creato da te
+Itse tekemäsi
+
+Non c'è un'app che si chiama {}
+Sovellusta nimeltä {} ei ole
+
+dice a un SSD quali blocchi sono liberi
+kertoo SSD:lle, mitkä lohkot ovat vapaita
+
+Fa parte di justOS: non si può eliminare.
+Se on osa justOS:ää: sitä ei voi poistaa.
+
+«{}» è aperta: chiudila e riprova.
+”{}” on auki: sulje se ja yritä uudelleen.
+
+Non disinstallata: {}
+Asennusta ei poistettu: {}
+
+Disinstallata, con {} di dati.
+Asennus poistettu, mukana {} dataa.
+
+Disinstallata.
+Asennus poistettu.
+
+Si apre il suo programma di disinstallazione.
+Sen oma poisto-ohjelma avautuu.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Pikakuvake poistettu: sen tiedostot ovat yhä Winen C:-asemalla.
+
+Elimina app
+Poista sovellus
+
+Spostare «{}» nel Cestino?
+Siirretäänkö ”{}” roskakoriin?
+
+Spostare {} app nel Cestino?
+Siirretäänkö {} sovellusta roskakoriin?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Asennus poistetaan, kun tyhjennät roskakorin. Siihen asti voit palauttaa sen.
+
+Elimina anche i suoi dati
+Poista myös sen data
+
+Impostazioni, salvataggi e cache
+Asetukset, tallennukset ja välimuistit
+
+Nessun dato trovato
+Dataa ei löytynyt
+
+Impostazioni, salvataggi e cache: {}
+Asetukset, tallennukset ja välimuistit: {}
+
+Questa app non è più installata.
+Tätä sovellusta ei ole enää asennettu.
+
+Conferma nella finestra che si è aperta.
+Vahvista avautuneessa ikkunassa.
+
+Rimetti a posto
+Palauta paikalleen
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Lataa BitTorrentilla: magnet-linkit ja .torrent-tiedostot.
+
+Per aprirlo, installa Torrent dal Negozio.
+Asenna Torrent Kaupasta avataksesi tämän.
+
+I siti vedono questo PC come
+Sivustot näkevät tämän tietokoneen
+
+Dal prossimo avvio del browser
+Selaimen seuraavasta käynnistyksestä
+
+Cerca o indirizzo
+Haku tai osoite
+
+Ricarica
+Lataa uudelleen
+
+Segnalibro
+Kirjanmerkki
+
+Segnalibri
+Kirjanmerkit
+
+Apri con un altro browser
+Avaa toisessa selaimessa
+
+Schede
+Välilehdet
+
+Chiudi scheda
+Sulje välilehti
+
+Elementi bloccati: {}
+Estettyjä kohteita: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Verkko kevyesti: mainokset estetään ennen latautumista.
+
+Nessun segnalibro
+Ei vielä kirjanmerkkejä
+
+Apri una pagina e premi la stella.
+Avaa sivu ja paina tähteä.
+
+Nessuna pagina visitata
+Ei vielä käytyjä sivuja
+
+Cancella cronologia
+Tyhjennä historia
+
+Mostra altro
+Näytä lisää
+
+Mostra tutto
+Näytä kaikki
+
+Esegue gli script delle pagine
+Suorittaa sivujen komentosarjat
+
+JavaScript non è disponibile su questo sistema.
+JavaScript ei ole saatavilla tässä järjestelmässä.
+
+Estensioni
+Laajennukset
+
+Blocco pubblicità
+Mainosten esto
+
+Pubblicità, tracciamento e avvisi sui cookie
+Mainokset, seurantaohjelmat ja evästeilmoitukset
+
+Aggiungi le tue in {}
+Lisää omasi: {}
+
+Caricamento…
+Ladataan…
+
+Impossibile aprire la pagina
+Sivua ei voitu avata
+
+È un file, non una pagina.
+Tämä on tiedosto, ei sivu.
+
+Salva in Scaricati
+Tallenna Lataukset-kansioon
+
+Salvato in Scaricati: {}
+Tallennettu Lataukset-kansioon: {}
+
+Cerca nella pagina
+Etsi sivulta
+
+Solo il testo
+Vain teksti
+
+Tutta la pagina
+Näytä koko sivu
+
+Risultati: {}
+Tuloksia: {}
+
+Niente da leggere
+Ei luettavaa
+
+Questa pagina non ha testo da leggere.
+Tällä sivulla ei ole luettavaa tekstiä.
+
+Il server ha risposto con l'errore {}.
+Palvelin vastasi virheellä {}.
+
+Point non apre i link {}:
+Point ei avaa {}:-linkkejä
+
+Schede in alto
+Välilehdet ylhäällä
+
+Schede di lato
+Välilehdet sivulla
+
+In una riga sopra la pagina, non nella barra laterale
+Rivissä sivun yllä, ei sivupalkissa
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Tietokone näkee sen, mutta se ei vastaa luettaessa. Kokeile toista porttia.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Tietokone näkee sen, mutta siinä ei ole justOS:n tuntemaa muotoa.
+
+Barra laterale
+Sivupalkki
+
+Hello
+Hei
+
+giorno {} di 365
+päivä {}/365
+
+Mancano
+Jäljellä
+
+{} giorni
+{} päivää
+
+Messaggio
+Viesti
+
+Riapri la scheda chiusa
+Avaa suljettu välilehti uudelleen
+
+Salva la pagina
+Tallenna sivu
+
+Trova nella pagina
+Etsi sivulta
+
+Vista lettura
+Lukunäkymä
+
+Rimpicciolisci
+Loitonna
+
+Pagina iniziale
+Kotisivu
+
+Impostazioni di Point
+Pointin asetukset
+
+Ci sono già 8 schede: chiudine una.
+Välilehtiä on jo 8: sulje yksi.
+
+Aggiunta ai segnalibri
+Lisätty kirjanmerkkeihin
+
+Tolta dai segnalibri
+Poistettu kirjanmerkeistä
+
+Niente apre questo collegamento.
+Mikään ei avaa tätä linkkiä.
+
+Sto scaricando…
+Ladataan…
+
+Non scaricato: errore {}
+Ei ladattu: virhe {}
+
+Non scaricato: {}
+Ei ladattu: {}
+
+In Scaricati:
+Lataukset-kansiossa:
+
+Dati dei siti cancellati
+Sivustojen tiedot tyhjennetty
+
+Copia l'indirizzo del collegamento
+Kopioi linkin osoite
+
+Scarica il collegamento
+Lataa linkki
+
+Apri l'immagine
+Avaa kuva
+
+Salva l'immagine
+Tallenna kuva
+
+Cerca il testo sul web
+Hae tekstiä verkosta
+
+Cerca o scrivi un indirizzo
+Hae tai kirjoita osoite
+
+Point non ha il permesso di usare la rete.
+Pointilla ei ole lupaa käyttää verkkoa.
+
+Il server non ha risposto in tempo.
+Palvelin ei vastannut ajoissa.
+
+Il server non si raggiunge.
+Palvelimeen ei saada yhteyttä.
+
+Il sito rimanda sempre a un altro indirizzo.
+Sivusto ohjaa jatkuvasti toiseen osoitteeseen.
+
+Riapri le schede dell'ultima volta
+Avaa edellisen istunnon välilehdet
+
+Scrivi un indirizzo o qualcosa da cercare.
+Kirjoita osoite tai hakusana.
+
+Nessuna pagina visitata.
+Ei käytyjä sivuja.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Ei kirjanmerkkejä: osoitteen vieressä oleva tähti lisää sellaisen.
+
+Pagine
+Sivut
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Ilman sitä sivut ovat kevyempiä, mutta moni ei toimi
+
+Blocco della pubblicità
+Mainosten esto
+
+Dati
+Tiedot
+
+Cancella cookie, dati dei siti e cache
+Tyhjennä evästeet, sivustojen tiedot ja välimuisti
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Se, miten Point esittäytyy sivustoille (justOS, Windows, Mac, Linux tai Android), valitaan järjestelmän Asetuksissa.
+
+Pagina non aperta
+Sivua ei avattu
+
+La pagina non si apre
+Sivu ei avaudu
+
+Lista di filtri
+Suodatinluettelo
+
+Ad blocker
+Mainosten esto
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Pysäyttää mainokset, seurannan ja evästeilmoitukset
+
+Point non apre questo tipo di indirizzo.
+Point ei avaa tämäntyyppistä osoitetta.
+
+Questo sito non si lascia mostrare dentro un altro.
+Tämä sivusto ei salli näyttämistä toisen sivun sisällä.
+
+Il server ha risposto con l'errore
+Palvelin vastasi virheellä
+
+Non c'è abbastanza memoria per questa pagina.
+Muisti ei riitä tälle sivulle.
+
+La pagina continua a mandare altrove: fermata.
+Sivu ohjaa jatkuvasti muualle: pysäytetty.
+
+Il file non si legge.
+Tiedostoa ei voi lukea.
+
+Il file è troppo grande per questa pagina.
+Tiedosto on liian suuri tälle sivulle.
+
+In questa pagina non c'è un testo da leggere.
+Tällä sivulla ei ole luettavaa tekstiä.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS:n selain: kevyt, nopea ja mainokseton.
+
+Link è spento
+Link on pois päältä
+
+Nessun telefono
+Ei puhelinta
+
+Solo file, non cartelle
+Vain tiedostot, ei kansioita
+
+Niente da comprimere
+Ei pakattavaa
+
+Niente da comprimere.
+Ei pakattavaa.
+
+Estrai testo
+Poimi teksti
+
+Nessun testo
+Ei tekstiä
+
+Nessun file da inviare.
+Ei lähetettäviä tiedostoja.
+
+Non inviato: {}.
+Ei lähetetty: {}.
+
+Il file va al telefono.
+Tiedosto on matkalla puhelimeen.
+
+{} file vanno al telefono.
+{} tiedostoa on matkalla puhelimeen.
+
+Troppi file per un archivio.
+Liian monta tiedostoa yhteen arkistoon.
+
+Non si legge {}.
+Ei voi lukea: {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Liian suuri arkistoon (yli 512 Mt).
+
+Non si scrive l'archivio qui.
+Arkistoa ei voi kirjoittaa tänne.
+
+Nessun testo in questi file.
+Näissä tiedostoissa ei ole tekstiä.
+
+Troppo grande (oltre 512 MB).
+Liian suuri (yli 512 Mt).
+
+Nessun testo leggibile (forse è una scansione).
+Ei luettavaa tekstiä (ehkä skannattu kuva).
+
+Testo copiato, ma non si salva qui.
+Teksti kopioitu, mutta sitä ei voi tallentaa tänne.
+
+{} parole copiate negli appunti e in {}.
+{} sanaa kopioitu leikepöydälle ja kohteeseen {}.
+
+{} parole copiate negli appunti.
+{} sanaa kopioitu leikepöydälle.
+
+il sistema non si mette in pausa
+järjestelmää ei voi keskeyttää
+
+il programma non c'è più
+ohjelmaa ei enää ole
+
+Scrivi un nome
+Kirjoita nimi
+
+Al massimo 63 caratteri
+Enintään 63 merkkiä
+
+Non può iniziare o finire con un trattino
+Ei voi alkaa tai päättyä yhdysmerkkiin
+
+Solo lettere senza accenti, cifre e trattini
+Vain aksentittomat kirjaimet, numerot ja yhdysmerkit
+
+dispositivo non trovato
+laitetta ei löytynyt
+
+non si può scrivere in Scaricati
+Lataukset-kansioon ei voi kirjoittaa
+
+disco pieno
+levy täynnä
+
+lettura non riuscita
+luku epäonnistui
+
+Sospensione non riuscita
+Lepotila epäonnistui
+
+L'app si è chiusa per un errore.
+Sovellus sulkeutui virheen vuoksi.
+
+Non è un file torrent valido.
+Ei kelvollinen torrent-tiedosto.
+
+Il link magnet non è valido.
+Magnet-linkki ei kelpaa.
+
+Non si scarica: {}
+Ei voi ladata: {}
+
+Il server risponde con l'errore {}.
+Palvelin vastaa virheellä {}.
+
+Un file scaricato è più corto di prima.
+Ladattu tiedosto on aiempaa lyhyempi.
+
+Non si scrive sul disco: {}
+Levylle ei voi kirjoittaa: {}
+
+Questo torrent non si può leggere.
+Tätä torrentia ei voi lukea.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Levyllä tarvitaan {} vapaata, on {}.
+
+Il download è finito: è in Scaricati.
+Lataus on valmis: se on Lataukset-kansiossa.
+
+{} · {} · {} connessi
+{} · {} · {} yhteyttä
+
+{} · {} · {} connessi{}
+{} · {} · {} yhteyttä{}
+
+Finito · {} · condivido a {}
+Valmis · {} · jaetaan nopeudella {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS:n torrent-ohjelma. Se hakee Internet Archiven vapaita teoksia, avaa magnet-linkit ja .torrent-tiedostot, myös selaimesta, ja jatkaa latauksia uudelleenkäynnistyksen jälkeen. Tiedostot menevät Lataukset-kansioon. Se on jo osa järjestelmää: asennus ottaa sen käyttöön lataamatta mitään. Se ei vielä salaa liikennettä eikä vastaanota saapuvia yhteyksiä.
+
+Aggiornamento disponibile
+Päivitys saatavilla
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} on julkaistu: löydät sen GitHubin julkaisuista.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} on julkaistu: tämä tietokone ei käynnistynyt levyltä, jolla on järjestelmäpaikat, joten asenna se käsin.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} on valmis asennettavaksi: löydät sen kohdasta Tietoja tästä tietokoneesta.
+
+nessun aggiornamento di sistema
+ei järjestelmäpäivitystä
+
+sto già aggiornando
+päivitys on jo käynnissä
+
+justOS {} è pronto
+justOS {} on valmis
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Se käynnistyy seuraavalla käynnistyskerralla: käynnistä uudelleen, kun haluat.
+
+Aggiornamento di sistema non riuscito
+Järjestelmän päivitys epäonnistui
+
+Campo minato
+Miinaharava
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Numero kertoo, moniko miina koskettaa ruutua. Avaa napsauttamalla, aseta lippu hiiren kakkospainikkeella (tai F). Kolme tasoa: helppo, keskitaso ja vaikea. Ensimmäinen siirto ei koskaan ole miina.
+
+Partita
+Peli
+
+Livello
+Taso
+
+Nuova partita
+Uusi peli
+
+Metti o togli la bandierina
+Aseta tai poista lippu
+
+Facile
+Helppo
+
+Difficile
+Vaikea
+
+Hai vinto!
+Voitit!
+
+Boom!
+Pum!
+
+In {} secondi
+Ajassa {} sekuntia
+
+Mancavano {} celle
+{} ruutua jäi avaamatta
+
+Clic per un'altra partita
+Pelaa uudelleen napsauttamalla
+
+Disegno
+Piirustus
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Kynä, sivellin ja pyyhekumi kolmessa koossa, viivat, suorakulmiot ja ympyrät, täyttötyökalu alueille ja neljäntoista värin paletti. Kumoa viimeisimmät vaiheet ja tallenna piirustukset Kuvat-kansioon, josta Kuvat-sovellus avaa ne.
+
+Cerchio
+Ympyrä
+
+Riempi
+Täytä
+
+ in Immagini
+ Kuviin
+
+Salvato come «{}»
+Tallennettu nimellä ”{}”
+
+Salvato{} come «{}»
+Tallennettu{} nimellä ”{}”
+
+Aperto «{}»
+Avattu ”{}”
+
+Non è un'immagine QOI
+Ei ole QOI-kuva
+
+Disegno apre le immagini QOI
+Piirustus avaa QOI-kuvia
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Liu’uta kaikkia laattoja nuolinäppäimillä: kun kaksi samanlukuista laattaa koskettaa, niistä tulee yksi, jonka arvo on kaksinkertainen. Jokainen siirto tuo uuden laatan. Pääsetkö 2048:aan? Paras tuloksesi tallennetaan.
+
+PUNTI
+PISTEET
+
+RECORD
+ENNÄTYS
+
+Unisci le tessere fino a 2048
+Yhdistä laattoja 2048:aan
+
+Continua per un punteggio più alto
+Jatka suurempaa tulosta varten
+
+Premi un tasto freccia
+Paina nuolinäppäintä
+
+Fine partita
+Peli päättyi
+
+{} punti
+{} pistettä
+
+Invio per ricominciare
+Aloita alusta Enterillä
+
+Serpente
+Matopeli
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Klassinen matopeli: ohjaa nuolinäppäimillä, välilyönti keskeyttää. Mitä enemmän omenoita syöt, sitä pidempi ja nopeampi mato.
+
+Pronto?
+Valmis?
+
+Premi una freccia per partire
+Aloita painamalla nuolinäppäintä
+
+Spazio per riprendere
+Jatka välilyönnillä
+
+{} mele
+{} omenaa
+
+Invio o clic per ricominciare
+Aloita alusta Enterillä tai napsauttamalla
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Jokainen peli on uusi ja sillä on vain yksi ratkaisu. Kolme vaikeustasoa, kynä merkintöihin, virheet merkitään punaisella ja aika juoksee.
+
+TEMPO
+AIKA
+
+Errori: {}
+Virheitä: {}
+
+Matita: sì
+Kynä: päällä
+
+Matita: no
+Kynä: pois
+
+Risolto!
+Ratkaistu!
+
+In {}:{} con {} errori
+Ajassa {}:{}, virheitä {}
+
+Clic per una nuova partita
+Uusi peli napsauttamalla
+
+Tris
+Ristinolla
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Saa kolme X:ää riviin ennen kuin justOS saa kolme O:ta. Helpolla tasolla tietokone tekee joskus virheen; vaikealla se ei koskaan häviä.
+
+Pareggio
+Tasapeli
+
+Vince justOS
+justOS voittaa
+
+Tocca a te (X)
+Sinun vuorosi (X)
+
+justOS ci pensa…
+justOS miettii…
+
+vuota
+tyhjä
+
+gestito
+hallinnoitu
+
+alle
+klo
+
+ieri
+eilen
+
+oggi
+tänään
+
+collegato
+yhdistetty
+
+associato
+pariliitetty
+
+tastiera
+näppäimistö
+
+mouse
+hiiri
+
+dispositivo
+laite
+
+cuffie
+kuulokkeet
+
+Mouse
+Hiiri
+
+Tastiera e mouse
+Näppäimistö ja hiiri
+
+Cuffie o cassa
+Kuulokkeet tai kaiutin
+
+aperta
+auki
+
+disponibile
+saatavilla
+
+installato
+asennettu
+
+scaricato
+ladattu
+
+scarico
+ladataan
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Omenat {}   ·   Ennätys {}
+
+TEMPO DEL GIRO
+KIERROSAIKA
+
+TOTALE
+YHTEENSÄ
+
+Ho guardato in {} cartelle.
+Kansioita käyty läpi: {}.
+
+PIN
+PIN
+
+{} in pausa
+{} keskeytetty
+
+memoria
+muisti
+
+batteria
+akku
+
+Abbinato a «{}»
+Pariliitetty: ”{}”
+
+romperebbe
+rikkoisi paketin
+
+disco
+levy
+
+altro
+muu
+
+formattazione
+alustus
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Puhdas järjestelmä: Point, Tiedostot ja Levynhallinta. Tulossa: levytilakartta, tiedostojen aiemmat versiot ja täydellinen asennuksen poisto.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords soittamiseen (soinnut, viritin, metronomi ja lavatila), Audacity äänen nauhoittamiseen ja muokkaamiseen, MuseScore nuottien kirjoittamiseen.
+
+School Kit
+Koulupaketti
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, asiakirjakatselin, Xournal++ käsinkirjoitettuihin muistiinpanoihin ja Tesseract kuvien tekstiin. Tulossa: keskittymistila Pomodoro-ajastimella, istuntoina tallennetut työpöydät ja merkinnät näyttökuviin.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Eteenpäin
+
+India
+Intia
+
+Mine {}
+Miinat {}
+
+Salvato in Immagini come «{}»
+Tallennettu Kuviin nimellä ”{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Sinä {}  ·  Tasapelit {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Sillä on oma moottori, joka on kirjoitettu Rustilla yhdessä järjestelmän kanssa: modernit tyylit, kuvat, lomakkeet ja sivujen komentosarjat, myös verkkosovellusten. Välilehdet, kirjanmerkit, historia, haku sivulta, lukunäkymä, zoomaus ja lataukset; mainokset ja evästeilmoitukset estetään ennen latautumista. Videot eivät toistu sivulla: napsautus lataa ne.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+ei koskaan
+
+consentita
+sallittu
+
+consentite
+sallitut
+
+negata
+evätty
+
+negate
+evätyt
+
+telefono
+puhelin
+
+altri
+lisää
+
+{} · {} core
+{} · {} ydintä
+
+{} × {} · {} monitor
+{} × {} · {} näyttöä
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Lisätään…
+
+In Immagini: {}
+Kuvissa: {}
+
+In Immagini › Ritagli
+Kohdassa Kuvat › Leikkeet
+
+l'id va scritto in minuscolo, senza spazi
+tunnus on kirjoitettava pienillä kirjaimilla ilman välilyöntejä
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Avaa JustOS Connect puhelimessa samassa Wi-Fi-verkossa ja napauta tätä tietokonetta.
+
+Accendi Connect per collegare un telefono.
+Yhdistä puhelin ottamalla Connect käyttöön.
+
+L'app per Android: justos.dev/connect
+Android-sovellus: justos.dev/connect
+
+Bem-vindo.txt
+Tervetuloa.txt
+
+Nessuna rete trovata.
+Verkkoa ei löytynyt.
+
+chiavetta USB
+USB-tikku
+
+scheda di memoria
+muistikortti
+
+un disco esterno
+ulkoinen levy
+
+{}/Disegno {}.qoi
+{}/Piirustus {}.qoi
+
+Disegno.qoi
+Piirustus.qoi
+
+{} app consentita
+{} sovellus sallittu
+
+{} app consentite
+{} sovellusta sallittu
+
+{} negata
+{} evätty
+
+{} negate
+{} evätty
+
+{} app consentita, {} negata
+{} sovellus sallittu, {} evätty
+
+{} app consentita, {} negate
+{} sovellus sallittu, {} evätty
+
+{} app consentite, {} negata
+{} sovellusta sallittu, {} evätty
+
+{} app consentite, {} negate
+{} sovellusta sallittu, {} evätty
+
+Visualizzatore di documenti
+Asiakirjakatselin
+
+Solitario
+Pasianssi
+
+App Android
+Android-sovellukset
+
+@Shift+
+Shift+
+
+@Space
+Välilyönti
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Ylös
+
+@Down
+Alas
+
+@Left
+Vasen
+
+@Right
+Oikea
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Lähetetään
+
+@Receiving
+Vastaanotetaan
+
+@Sent
+Lähetetty
+
+@Latest
+Uusin
+
+@to
+→
+
+@app allowed
+sovellus sallittu
+
+@apps allowed
+sovellusta sallittu
+
+@denied
+evätty
+
+@First
+Ensimmäinen
+
+@Last
+Viimeinen
+
+@of
+/
+
+@at
+klo
+
+@lunedì
+maanantai
+
+@martedì
+tiistai
+
+@mercoledì
+keskiviikko
+
+@giovedì
+torstai
+
+@venerdì
+perjantai
+
+@sabato
+lauantai
+
+@domenica
+sunnuntai
+
+@letter0
+Ma
+
+@letter1
+Ti
+
+@letter2
+Ke
+
+@letter3
+To
+
+@letter4
+Pe
+
+@letter5
+La
+
+@letter6
+Su
+
+@gennaio
+tammikuu
+
+@febbraio
+helmikuu
+
+@marzo
+maaliskuu
+
+@aprile
+huhtikuu
+
+@maggio
+toukokuu
+
+@giugno
+kesäkuu
+
+@luglio
+heinäkuu
+
+@agosto
+elokuu
+
+@settembre
+syyskuu
+
+@ottobre
+lokakuu
+
+@novembre
+marraskuu
+
+@dicembre
+joulukuu
+
+@app File
+Tiedostot
+
+@reminders
+Kokeile justOS-sovelluksia\nValitse taustakuva Asetuksissa\n[x] Käynnistä justOS\n
+
+@notes welcome
+Tervetuloa Muistiinpanoihin\n\nKirjoita ideasi tähän: ensimmäisestä rivistä tulee otsikko, ja kaikki tallentuu itsestään.\n\nMuutama pikanäppäin:\n• Ctrl+N uusi muistiinpano\n• Ctrl+F hae kaikista muistiinpanoista\n• Ctrl+L luettelomerkitty luettelo\n• Ctrl+P kiinnitä muistiinpano ylimmäksi\n

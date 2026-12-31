@@ -1,0 +1,7873 @@
+# sr: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Налог овог рачунара
+
+Utente
+Корисник
+
+Togli dalla scrivania
+Уклони са радне површине
+
+Aggiungi alla scrivania
+Додај на радну површину
+
+Impostazioni di sistema…
+Подешавања система…
+
+Schermata
+Снимак екрана
+
+Blocca schermo
+Закључај екран
+
+Sospendi
+Спавање
+
+Rilascia qui
+Отпусти овде
+
+Con JustOS Link
+Преко JustOS Link
+
+Zip accanto al file
+Zip поред датотеке
+
+Negli appunti
+У оставу
+
+Cerca negli appunti
+Претражи оставу
+
+Quello che copi resta qui, anche dal telefono con Link.
+Оно што копирате остаје овде, чак и са телефона преко Link.
+
+Prova con altre parole.
+Пробајте друге речи.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter лепи · Del уклања · усклађено са Link
+
+Sulla scrivania
+На радној површини
+
+Suggerite
+Предложено
+
+Nessun risultato per “{}”
+Нема резултата за „{}“
+
+Notifiche
+Обавештења
+
+Notifica silenziata
+Обавештење утишано
+
+premi un tasto per sbloccare
+притисните тастер за откључавање
+
+premi un tasto per entrare
+притисните тастер за пријаву
+
+Bentornato
+Добро дошли назад
+
+Password errata
+Погрешна лозинка
+
+Scrivi la password
+Унесите лозинку
+
+Non connesso
+Није повезано
+
+Nessun adattatore
+Нема адаптера
+
+Disattivato
+Искључено
+
+Attivo
+Укључено
+
+Non disturbare
+Не узнемиравај
+
+Nessuna musica
+Нема музике
+
+Apri Musica
+Отвори Музику
+
+Riavvia
+Поново покрени
+
+Spegni
+Искључи
+
+In carica
+Пуни се
+
+Carica bassa
+Батерија при крају
+
+Batteria
+Батерија
+
+Alimentazione
+Напајање
+
+Corrente
+На струји
+
+Nessuna batteria
+Нема батерије
+
+Programmi aperti · metti in pausa quelli che non usi
+Отворени програми · паузирајте оне које не користите
+
+Nessun programma in esecuzione
+Нема покренутих програма
+
+Le app di sistema non si mettono in pausa.
+Системске апликације не могу да се паузирају.
+
+Gestione attività…
+Управник задатака…
+
+Nessuna notifica
+Нема обавештења
+
+Le notifiche che arrivano restano qui.
+Обавештења која добијете остају овде.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (точкић за још)
+
+Reti disponibili
+Доступне мреже
+
+Nessuna rete trovata
+Нема пронађених мрежа
+
+Il Bluetooth è disattivato
+Bluetooth је искључен
+
+Nessun dispositivo
+Нема уређаја
+
+Impostazioni Wi-Fi…
+Подешавања Wi-Fi…
+
+Impostazioni Bluetooth…
+Подешавања Bluetooth…
+
+Spegnere il computer?
+Искључити рачунар?
+
+Le app aperte verranno chiuse.
+Отворене апликације ће бити затворене.
+
+Windows non è pronto
+Windows није спреман
+
+{} si apre da solo
+{} се отвара сам
+
+Calcolo il tempo che manca…
+Процењује се преостало време…
+
+Riprova
+Покушај поново
+
+Da {}
+Од: {}
+
+Installata
+Инсталирано
+
+Download in corso
+Преузимање
+
+Solo questa volta
+Само овај пут
+
+Ancora
+Поново
+
+Trascina per scegliere un'area · Esc per uscire
+Превуците да изаберете област · Esc за излаз
+
+Fai clic su una finestra · Esc per uscire
+Кликните на прозор · Esc за излаз
+
+Fai clic per catturare lo schermo · Esc per uscire
+Кликните да снимите екран · Esc за излаз
+
+Ritaglio salvato
+Исечак сачуван
+
+Ritaglio non salvato
+Исечак није сачуван
+
+Batteria al {}%
+Батерија на {}%
+
+Collega l'alimentatore
+Прикључите пуњач
+
+Pronti da installare
+Спремно за инсталацију
+
+Disco quasi pieno
+Диск је скоро пун
+
+Connesso
+Повезано
+
+Aggiungi widget
+Додај виџете
+
+Fine
+Готово
+
+Widget
+Виџети
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Нема више места на радној површини: уклоните виџет или га смањите.
+
+Non si può espellere: qualcosa la sta usando.
+Не може да се избаци: нешто га користи.
+
+Buongiorno
+Добро јутро
+
+Buon pomeriggio
+Добар дан
+
+Buonasera
+Добро вече
+
+Buonanotte
+Лаку ноћ
+
+Prossimi eventi
+Предстојећи догађаји
+
+Nessun evento questa settimana
+Нема догађаја ове недеље
+
+Memoria {} su {}
+Меморија {} од {}
+
+Acceso da {} h {} min
+Укључен {} h {} min
+
+Con la batteria
+На батерији
+
+Collegata all'alimentatore
+Прикључено на струју
+
+Quasi scarica
+Скоро празна
+
+Carica sufficiente
+Напуњеност добра
+
+Alimentazione di rete
+Мрежно напајање
+
+Spazio
+Складиште
+
+Niente in riproduzione
+Ништа се не репродукује
+
+Aggiungi un widget
+Додај виџет
+
+Clic per aggiungerlo
+Кликните да га додате
+
+Sulla scrivania ci sono già tutti.
+Сви су већ на радној површини.
+
+Applicazioni
+Апликације
+
+Non installato: {}
+Није инсталирано: {}
+
+Nessuna app può aprire questo tipo di file.
+Ниједна апликација не може да отвори ову врсту датотеке.
+
+Non si è potuto avviare: {}
+Покретање није успело: {}
+
+«{}» si è chiuso per un errore.
+„{}“ је затворен због грешке.
+
+Non si è avviato.
+Није се покренуо.
+
+non trovo la voce di avvio di Windows
+не могу да нађем Windows ставку за покретање
+
+Non riesco a riavviare in Windows
+Не могу да поново покренем у Windows
+
+Schermata salvata
+Снимак екрана сачуван
+
+Schermata non salvata
+Снимак екрана није сачуван
+
+Svuota cestino
+Испразни корпу
+
+Mostra
+Прикажи
+
+Nuova finestra
+Нови прозор
+
+Rimuovi dal dock
+Уклони из Dock-а
+
+Mantieni nel dock
+Задржи у Dock-у
+
+Impostazioni del dock…
+Подешавања Dock-а…
+
+Il Cestino è già vuoto.
+Корпа је већ празна.
+
+Cestino svuotato
+Корпа испражњена
+
+Cestino non svuotato
+Корпа није испражњена
+
+Esci da schermo intero
+Изађи из целог екрана
+
+Schermo intero
+Цео екран
+
+Riduci nel dock\tJust+M
+Умањи у Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Пречице на тастатури\tJust+K
+
+Chiudi la finestra\tJust+W
+Затвори прозор\tJust+W
+
+Chiudi l'app\tJust+Q
+Напусти апликацију\tJust+Q
+
+Non apre {}.
+Не могу да отворим {}.
+
+Nessuna finestra su questo desktop
+Нема прозора на овој радној површини
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Кликните на прозор да га изаберете · превуците га на радну површину да га преместите · Esc за излаз
+
+Nascondi i widget
+Сакриј виџете
+
+Mostra i widget
+Прикажи виџете
+
+Cambia sfondo
+Промени позадину
+
+Impostazioni Schermo…
+Подешавања екрана…
+
+Info su justOS
+О систему justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Отворите „Од Windows-а до justOS-а“ са Just+Space
+
+Finestra
+Прозор
+
+Chiudi l'app
+Напусти апликацију
+
+Riduci nel dock
+Умањи у Dock
+
+Affianca
+Поплочај
+
+Just+Su, Giù
+Just+Горе, Доле
+
+Il primo menu
+Први мени
+
+Cerca e apri
+Претражи и отвори
+
+Desktop e finestre
+Радне површине и прозори
+
+Finestra successiva
+Следећи прозор
+
+Queste scorciatoie
+Ове пречице
+
+Blocca
+Закључај
+
+Mostra la scrivania
+Прикажи радну површину
+
+Emoji e simboli
+Емоџи и симболи
+
+Cronologia degli appunti
+Историја оставе
+
+Istantanea dello schermo
+Снимак екрана
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Држите Just да их видите
+
+Saluto
+Поздрав
+
+Eventi
+Догађаји
+
+Il saluto e la data
+Поздрав и датум
+
+Oggi, o tutto il mese
+Данас или цео месец
+
+Memoria, rete e da quanto è acceso
+Меморија, мрежа и време рада
+
+Il brano che suona, con i comandi
+Песма која свира, са контролама
+
+L'ultima nota
+Последња белешка
+
+Le cose da fare
+Ваши задаци
+
+La carica della batteria
+Напуњеност батерије
+
+Lo spazio libero dei dischi
+Слободан простор на дисковима
+
+Le app di una cartella del launchpad
+Апликације из фасцикле у launchpad-у
+
+Piccolo
+Мали
+
+Medio
+Средњи
+
+Grande
+Велики
+
+justOS si è dovuto fermare
+justOS је морао да стане
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Дошло је до проблема који систем не може сам да реши.
+
+Spegni e riaccendi il computer.
+Искључите и поново укључите рачунар.
+
+Tramonto
+Залазак сунца
+
+Notte
+Ноћ
+
+giù
+доле
+
+paggiù
+pgdn
+
+Su
+Горе
+
+Giù
+Доле
+
+Sinistra
+Лево
+
+Destra
+Десно
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} није фасцикла
+
+{}: non si può spostare un volume
+{}: волумен не може да се премести
+
+{} non c'è più
+{} више не постоји
+
+{} non può andare dentro sé stessa
+{} не може у саму себе
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Белешке
+
+Promemoria
+Подсетници
+
+Foto
+Фотографије
+
+Negozio
+Продавница
+
+Impostazioni
+Подешавања
+
+Gestione attività
+Управник задатака
+
+Terminale
+Терминал
+
+Tastiera su schermo
+Тастатура на екрану
+
+Lente d'ingrandimento
+Лупа
+
+Strumento di cattura
+Алатка за исецање
+
+Registratore di suoni
+Снимач звука
+
+Da Windows a justOS
+Од Windows-а до justOS-а
+
+Produttività
+Продуктивност
+
+Multimedia
+Мултимедија
+
+Giochi
+Игре
+
+Sviluppatori
+Програмери
+
+Ufficio
+Канцеларија
+
+Creatività
+Креативност
+
+Internet
+Интернет
+
+Strumenti
+Алатке
+
+Altre
+Остало
+
+Le app per macOS non funzionano su justOS.
+macOS апликације не раде на justOS-у.
+
+Si sta avviando: la finestra arriva tra poco.
+Покреће се: прозор ће се ускоро појавити.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox је већ отворен: отворите адресу из њега или га затворите и покушајте поново.
+
+Serve Firefox per aprire le pagine web.
+За отварање веб страница потребан је Firefox.
+
+Si avvia con Wine…
+Покреће се помоћу Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine није успео да га покрене.
+
+Un'altra installazione è ancora in corso.
+Друга инсталација још траје.
+
+L'installazione non è riuscita (codice {}).
+Инсталација није успела (кôд {}).
+
+L'installazione non è partita.
+Инсталација се није покренула.
+
+Installo «{}»…
+Инсталира се „{}“…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+За отварање ове Windows датотеке потребан је Wine, којег нема на овом систему.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Ова врста AppImage-а (прва, сада застарела) не отвара се на justOS-у.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Да бисте отворили AppImage, прво га копирајте у фасциклу унутар фасцикле Почетна.
+
+Si estrae, ci vuole un po'…
+Распакује се, ово потраје…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Овај AppImage се није покренуо: justOS-у су потребни Wayland програми, без FUSE-а.
+
+Questo file .desktop non dice quale programma avviare.
+Ова .desktop датотека не наводи који програм да се покрене.
+
+Il programma «{}» non è in questo sistema.
+Програм „{}“ није на овом систему.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox је већ отворен: отворите страницу из њега (Ctrl+O) или га затворите и покушајте поново.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp закрпе не раде на justOS-у: потребан вам је програм за ажурирање, са његовим инсталером.
+
+I pacchetti .msix non funzionano su justOS.
+.msix пакети не раде на justOS-у.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Остава примљена од {}
+
+Link aperto da {}
+Веза отворена од {}
+
+vuole collegarsi a questo computer
+жели да се повеже са овим рачунаром
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Унесите овај кôд на телефону. Ако то нисте били ви, одбијте.
+
+Scrivi lettere, tesi e documenti Word.
+Пишите писма, тезе и Word документе.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice програм за обраду текста: отвара и чува Microsoft Word (.docx, .doc) и OpenDocument датотеке, са стиловима, табелама, сликама и PDF-ом. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Ретуширајте фотографије и цртајте, као у Photoshop-у.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 уређује фотографије и слике: слојеви, маске, филтери, четкице, текст; отвара Photoshop датотеке (.psd). Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Векторска графика: логотипи, иконе, илустрације.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape црта векторску графику и чува SVG, PDF и PNG, као Illustrator. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D моделовање, анимација и рендеровање.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS моделује, ваја, анимира и рендерује у 3D (EEVEE и Cycles), са чворовима, симулацијама и монтажом видеа. То је званично издање са blender.org, проверено SHA-256 збиром; црта процесором (Mesa llvmpipe), па ради и без графичке картице. EEVEE захтева најмање 4 GB меморије.
+
+Apre le app Android (.apk) con un doppio clic.
+Отвара Android апликације (.apk) двокликом.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Инсталира Android Translation Layer: Android извршно окружење (ART) са оквиром преписаним на GTK 4, па се свака Android апликација отвара у justOS прозору као и остале. Након инсталације двоклик на .apk датотеку је отвара. Долази из пакета Alpine Linux-а, проверених њиховим потписима. Многе апликације користе делове Android-а којих још нема: такве се затварају уз поруку.
+
+Cerca gli accordi, trasponili e suona.
+Пронађите акорде, транспонујте их и свирајте.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustApps апликација за музичаре, за justOS: проналази акорде песме на Ultimate Guitar и Accordi e Spartiti, приказује их изнад стихова, транспонује (тоналитет и капо), исписује их као C D E или Do Re Mi и чува песме у библиотеци. Написана у justScript-у: Продавница је преузима из фасцикле justos/ у њеном репозиторијуму.
+
+Le clip migliori di una live, dalla chat.
+Најбољи клипови преноса, из његовог ћаскања.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Налепите везу Twitch видеа: JustClip чита ћаскање, проналази тренутке када експлодира (смех, узбуђење, емоџи, велика слова) и помоћу FFmpeg-а, који инсталира Продавница, прави хоризонталне или вертикалне клипове. Написан у justScript-у: Продавница га преузима из фасцикле justos/ у његовом репозиторијуму.
+
+Converti video, audio, immagini e documenti.
+Конвертујте видео, звук, слике и документе.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Изаберите датотеку и жељени формат: JustConvert користи FFmpeg за звук и видео, ImageMagick за слике, Pandoc и LibreOffice за документе, а JSON и CSV конвертује сам. Каже вам који програми недостају и Продавница их инсталира. Написан у justScript-у: Продавница га преузима из фасцикле justos/ у његовом репозиторијуму.
+
+Un assistente AI che lavora nei tuoi progetti.
+AI помоћник који ради у вашим пројектима.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Тражите од JustCode-а да чита, пише или поправља датотеке пројекта: користи модел по вашем избору (Gemini, Groq, OpenRouter, OpenAI или компатибилан сервер) са вашим кључем, а свака измена и команда прво пролази кроз вас. Написан у justScript-у: Продавница га преузима из фасцикле justos/ у његовом репозиторијуму.
+
+La posta elettronica, con calendario e rubrica.
+Е-пошта, са календаром и контактима.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird чита и пише пошту било ког налога (Gmail, Outlook, ваш сопствени), са филтерима, календаром и контактима. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Legge PDF e documenti da stampare.
+Чита PDF и документе за штампу.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince отвара PDF, PostScript, DjVu и стрипове (.cbz), са претрагом, обележивачима и белешкама. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Лагане табеле; отвара Excel датотеке.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric је брз програм за табеле: формуле, графикони; отвара и чува Excel датотеке (.xlsx, .xls). Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Appunti a mano e firme sui PDF.
+Руком писане белешке и потписи на PDF-у.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ бележи слободном руком и пише или потписује преко PDF-а. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Un editor di testo semplice e veloce.
+Једноставан и брз уређивач текста.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad отвара и уређује текстуалне датотеке, са картицама, претрагом и бојама за кôд. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Лагано окружење за писање кода.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany пише кôд на десетинама језика, са бојама, допуном и изградњом. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Trasferisce file con FTP e SFTP.
+Преноси датотеке преко FTP и SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla повезује рачунар са FTP, FTPS или SFTP сервером и копира датотеке у оба смера. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Controlla da qui un altro computer.
+Управљајте другим рачунаром одавде.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina отвара радну површину другог рачунара преко RDP (Windows), VNC или SSH. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Guarda le foto, veloce.
+Брзо гледајте фотографије.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto приказује слике из фасцикле једну за другом, преко целог екрана или као сличице. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Oltre ottanta solitari con le carte.
+Преко осамдесет пасијанса са картама.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider и још осамдесет пасијанса. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Веома брзо претражује текст у хиљадама датотека.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep тражи регуларни израз у свакој датотеци фасцикле, поштујући .gitignore. Пример: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Проналази датотеке и фасцикле по имену.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Једноставна и брза замена за find. Пример: fd .txt
+
+Mostra i file con i colori della sintassi.
+Приказује датотеке са бојама синтаксе.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Као cat, али са истицањем синтаксе и бројевима редова. Пример: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Хексадецимални приказивач у боји.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Приказује бинарни садржај датотеке хексадецимално, обојен по врсти бајта.
+
+Trova e sostituisci, facile.
+Лако пронађи и замени.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Замењује текст у датотекама једноставном синтаксом. Пример: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Интерактивна приближна претрага.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Филтрира спискове текста док куцате. Пример: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Швајцарски нож за JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Чита, филтрира и трансформише JSON податке из командне линије.
+
+jq per YAML, JSON e XML.
+jq за YAML, JSON и XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Чита и уређује YAML, JSON, XML и TOML датотеке.
+
+Richieste web dal terminale.
+Веб захтеви из терминала.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Пријатан HTTP клијент: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Читајте Markdown у терминалу.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Приказује Markdown датотеке са насловима, листама и бојама. Пример: glow README.md
+
+Quanto spazio occupano le cartelle.
+Колико простора заузимају фасцикле.
+
+Un du più chiaro, con barre: dust sys:/home
+Јаснији du, са тракама: dust sys:/home
+
+Conta le righe di codice.
+Броји редове кода.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Статистика пројекта по језицима: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Савремени приказ датотека.
+
+Come ls, con colori, icone e albero: eza --tree
+Као ls, са бојама, иконама и стаблом: eza --tree
+
+Differenze tra file, leggibili.
+Читљиве разлике између датотека.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Приказује разлике између две датотеке са бојама и истицањем.
+
+Esempi pratici dei comandi.
+Практични примери команди.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr странице: кратки примери за стотине команди. Пример: tldr tar
+
+Un editor di testo nel terminale.
+Уређивач текста у терминалу.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Савремени уређивач са подршком за миша и познатим пречицама (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Управник датотека у терминалу.
+
+Sfoglia le cartelle con la tastiera.
+Прегледајте фасцикле тастатуром.
+
+La versione Windows di jq.
+Windows верзија jq-а.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Исти jq, направљен за Windows: justOS га покреће помоћу winrun.
+
+ripgrep compilato per Windows.
+ripgrep преведен за Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Windows (MinGW) верзија ripgrep-а.
+
+Registra e modifica l'audio, traccia per traccia.
+Снимајте и уређујте звук, нумеру по нумеру.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity снима са микрофона или звучне картице, сече, спаја и миксује нумере, уклања шум, мења брзину и висину тона и чува WAV, MP3, OGG и FLAC. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Scrivi spartiti e ascoltali.
+Пишите ноте и слушајте их.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore пише партитуре за било који инструмент: ноте, акорде, стихове, гитарске таблатуре; свира их својим звуцима, штампа их и извози у PDF, MusicXML и MIDI. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Converte e taglia audio e video.
+Претвара и сече звук и видео.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg претвара скоро сваки формат звука и видеа (MP4, MKV, WebM, MP3, WAV…), сече, мења величину и преузима стримоване снимке. Нема прозор: користе га апликације (као JustClip и JustConvert) и Терминал. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Converte e ridimensiona le immagini.
+Претвара слике и мења им величину.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick претвара слике између PNG, JPEG, WebP, GIF, TIFF и других формата, мења им величину, ротира их и компресује. Нема прозор: користе га апликације (као JustClip и JustConvert) и Терминал. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Претвара документе између Markdown, Word и HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc претвара документе између Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX и многих других формата. Нема прозор: користе га апликације (као JustClip и JustConvert) и Терминал. Из архиве Debian 13, потписано од стране Debian-а: Продавница преузима и потребне пакете и инсталира их помоћу dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Откријте свако поље а да не активирате мину.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Цртајте и сликајте мишем: четкице, облици, боје и кантица за попуњавање.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Чувена бројчана слагалица: спајајте једнаке плочице до 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Једите јабуке и растите, а да се не угризете за реп.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Сваки ред, колона и квадрат са бројевима од 1 до 9.
+
+Il gioco del tris contro il computer.
+Икс-окс против рачунара.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} жели да вам пошаље {}, али нема довољно простора
+
+Registrazione
+Снимање
+
+Invia al telefono
+Пошаљи на телефон
+
+Invio a {}
+Шаље се на {}
+
+Roma
+Рим
+
+Londra
+Лондон
+
+Lisbona
+Лисабон
+
+Parigi
+Париз
+
+Berlino
+Берлин
+
+Zurigo
+Цирих
+
+Atene
+Атина
+
+Bucarest
+Букурешт
+
+Mosca
+Москва
+
+Il Cairo
+Каиро
+
+Pechino
+Пекинг
+
+San Paolo
+Сао Паоло
+
+parola
+реч
+
+parole
+речи
+
+carattere
+знак
+
+caratteri
+знакова
+
+riga
+ред
+
+righe
+редова
+
+processore
+процесор
+
+processori
+процесора
+
+volta
+поклапање
+
+volte
+поклапања
+
+brano
+песма
+
+brani
+песама
+
+Invia a {}
+Пошаљи на {}
+
+Invia appunti
+Пошаљи оставу
+
+Appunti inviati al telefono
+Остава послата на телефон
+
+gli appunti sono vuoti
+остава је празна
+
+testo troppo lungo
+текст је предугачак
+
+CONNESSI
+ПОВЕЗАНИ
+
+ABBINATI
+УПАРЕНИ
+
+batteria {}% in carica
+батерија {}% пуни се
+
+batteria {}%
+батерија {}%
+
+guarda lo schermo
+гледа екран
+
+elenca i comandi, o ne spiega uno
+наводи команде или објашњава једну
+
+elenca i file di una cartella (anche: dir)
+наводи датотеке у фасцикли (такође: dir)
+
+cambia la cartella corrente
+мења тренутну фасциклу
+
+mostra un file di testo (anche: type)
+приказује текстуалну датотеку (такође: type)
+
+mostra i byte di un file in esadecimale
+приказује бајтове датотеке хексадецимално
+
+riscrive un file con un testo
+преписује датотеку текстом
+
+aggiunge una riga di testo a un file
+додаје ред текста у датотеку
+
+crea una cartella (anche quelle intermedie)
+прави фасциклу (и оне између)
+
+elimina un file o una cartella (anche: del)
+брише датотеку или фасциклу (такође: del)
+
+rinomina o sposta dentro lo stesso volume
+преименује или премешта унутар истог волумена
+
+copia un file
+копира датотеку
+
+elenca i volumi montati
+наводи монтиране волумене
+
+elenca dischi e partizioni
+наводи дискове и партиције
+
+crea un volume JustFS su un disco
+прави JustFS волумен на диску
+
+cerca errori in un volume
+тражи грешке на волумену
+
+smonta un volume (prima di togliere il disco)
+демонтира волумен (пре вађења диска)
+
+elenca i dispositivi e i loro driver
+наводи уређаје и њихове драјвере
+
+gestisce i driver
+управља драјверима
+
+mostra o cambia il layout della tastiera
+приказује или мења распоред тастатуре
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: адаптер, уређаји, упаривање
+
+quanta memoria è in uso
+колико меморије је у употреби
+
+programmi e thread in esecuzione
+покренути програми и нити
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+сигнали на чекању и маске нити Linux програма (без pid: програми са сигналима на чекању)
+
+termina un programma
+завршава програм
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+програми заустављени са Ctrl+Z или настављени са bg
+
+riprende in primo piano un programma sospeso
+наставља заустављени програм у првом плану
+
+fa ripartire un programma sospeso senza aspettarlo
+наставља заустављени програм без чекања на њега
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+шта извршава сваки процесор и TLB пражњења која изазивају програми
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+где је језгро чекало на браве и где је најдуже држало мутексе
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+где се налази нит Linux програма (библиотека+померај), узорковано; busy: четири најзаузетије
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+током неколико секунди (2): колико је сваки процесор мировао, најзаузетије нити, системски позиви Linux програма
+
+le porte di messaggi con un nome, e di chi sono
+именовани портови за поруке и чији су
+
+cosa possono usare le app fuori dalla loro sandbox
+шта апликације смеју да користе ван свог изолованог окружења
+
+gli aggiornamenti delle app installate
+ажурирања инсталираних апликација
+
+gli aggiornamenti di justOS: i due slot di sistema
+ажурирања justOS-а: два системска слота
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+ставке за покретање UEFI фирмвера; next: она за следеће покретање, једном
+
+installa justOS su un disco di questo computer, cancellandolo
+инсталира justOS на диск овог рачунара и брише га
+
+prova a spostare e copiare file come quando li trascini
+испробава премештање и копирање датотека као при превлачењу
+
+avvia un programma (basta anche: <programma>)
+покреће програм (ради и само <програм>)
+
+le linee di interrupt e gli interrupt a messaggio
+прекидне линије и прекиди сигнализирани порукама
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+мрежни интерфејси и адресе; адреса ручно или преко DHCP-а
+
+manda richieste ICMP echo
+шаље ICMP echo захтеве
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi мреже: скенирање, повезивање, заборављање
+
+cerca l'indirizzo di un nome di host
+тражи адресу за име хоста
+
+scarica dal web (http e https)
+преузима са веба (http и https)
+
+la somma SHA-256 di un file
+SHA-256 збир датотеке
+
+informazioni su questo computer
+информације о овом рачунару
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+батерија, температуре и фирмвер (ACPI); sim: лажна батерија за испробавање интерфејса
+
+data e ora
+датум и време
+
+il fuso orario e l'ora dalla rete
+временска зона и време са мреже
+
+da quanto tempo il computer è acceso
+колико дуго је рачунар укључен
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+системски дневник, и из прошле сесије или пада; save га уписује на USB меморије
+
+mostra sullo schermo i messaggi di debug
+приказује поруке за отклањање грешака на екрану
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+уписује системске позиве Linux програма у дневник: само неуспеле, само неке, само оне једне нити
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+окружење Linux програма покренутих од сада
+
+scrive un testo
+исписује текст
+
+mostra una notifica sulla scrivania
+приказује обавештење на радној површини
+
+rallenta le animazioni della barra (per filmarle)
+успорава анимације траке (за снимање)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+лажна USB меморија на радној површини (за снимке екрана)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+као три прста на тачпеду, померена за dx и dy µm (десно и доле позитивно); end их подиже
+
+mostra il testo degli appunti, o ci mette quello dato
+приказује текст из оставе или у њу ставља дати
+
+pulisce lo schermo (anche: cls)
+брише екран (такође: cls)
+
+riavvia il computer (anche: reboot)
+поново покреће рачунар (такође: reboot)
+
+spegne il computer (anche: off)
+искључује рачунар (такође: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+успављује уз напајање меморије (такође: sleep): у RAM (S3) или уз укључено напајање (s2idle); буди се тастером, дугметом за напајање или после задатих секунди
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+инсталира програм из Продавнице (такође: pkg); .deb иде на dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian пакети: инсталира .deb са оним што му треба из Debian архиве (као apt) или пакет по имену; двоклик на .deb ради исто, са прозором
+
+rimuove un programma installato dal Negozio
+уклања програм инсталиран из Продавнице
+
+riproduce un file audio
+репродукује звучну датотеку
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+свира ноту (без вредности: 440 Hz током 500 ms)
+
+mostra o cambia il volume
+приказује или мења јачину звука
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+звучни излази (звучници, Bluetooth слушалице): наводи их или бира где систем репродукује
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: уређаји у близини, датотеке и текстови за њих, прихватање или одбијање оног што стиже
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: повезани и упарени телефони, кôд за упаривање, датотеке и звоњење на телефон
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+име рачунара: приказује га, мења или проверава DHCP пакет који га шаље
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+исцртани текстови који недостају у каталогу језика интерфејса (за тест превода)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+подешавање при првом покретању: докле је стигло, или га означава као завршено без питања (за аутоматске тестове)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+профили (Base, Studio, Dev Kit): који постоје и који су изабрани, докле је стигла инсталација њихових програма; додаје један или понавља неуспеле програме
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+наводи резолуције екрана, прелази на неку, мења величину интерфејса или распоред монитора
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+колико је кадрова интерфејс исцртао у последњој секунди; или поставља највећи број у секунди
+
+<disco> <etichetta>
+<диск> <ознака>
+
+<file> <testo>
+<датотека> <текст>
+
+<host> [numero]
+<хост> [број]
+
+<nome>
+<име>
+
+<percorso>
+<путања>
+
+<programma> [argomenti]
+<програм> [аргументи]
+
+<testo>
+<текст>
+
+<tid>|busy [campioni]
+<tid>|busy [узорци]
+
+<titolo> <testo> [icona]
+<наслов> <текст> [икона]
+
+[-r] <percorso>
+[-r] <путања>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[ИМЕ=вредност | ИМЕ=]
+
+[add <profilo> | retry]
+[add <профил> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <апликација> <дозвола> | who <програм> | prompt <име> <дозвола>]
+
+[comando]
+[команда]
+
+[idle | ram] [secondi] | check
+[idle | ram] [секунде] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <диск> [--yes-erase <кôд>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <датотека.deb> | get [-y] <име> | update | remove <име>]
+
+[list | set <zona> | sync | test]
+[list | set <зона> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <адреса>/<префикс> <рутер> [dns] | auto | test]
+
+[next <voce>]
+[next <ставка>]
+
+[nome | check]
+[име | check]
+
+[nome]
+[име]
+
+[numero]
+[број]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <датотека> | ring | forget <телефон>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <уређај> <датотека> | text <уређај> <текст> | accept | decline]
+
+[percorso]
+[путања]
+
+[righe]
+[редови]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <мрежа> [лозинка] | disconnect | forget <мрежа> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <уређај>|on|off]
+
+[secondi]
+[секунде]
+
+[testo]
+[текст]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [путања] | eval <путања> [n...] | sim <проценат> [charging] | off]
+
+slow <volte> | normal
+slow <пута> | normal
+
+usb <nome> | usb off
+usb <име> | usb off
+
+Menu Start
+Мени Старт
+
+troppi file
+превише датотека
+
+troppi processi
+превише процеса
+
+{} ({} file)
+{} (датотека: {})
+
+{} file
+датотека: {}
+
+nessuna risposta
+нема одговора
+
+file cambiato
+датотека је измењена
+
+niente da inviare
+нема шта да се пошаље
+
+non ricevuto
+није примљено
+
+risposta strana
+неочекиван одговор
+
+spazio esaurito
+нема простора
+
+Scaricati pieno
+Преузимања су пуна
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, компајлери (C, C++, Rust, Go, Java, Python, JavaScript и други: compila <file> прави и покреће) и алатке за терминал (ripgrep, fd, delta, jq). Ускоро: падајући терминал, инспектор интерфејса, Git статус у фасциклама апликације Датотеке и SSH кључеви у Подешавањима.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+лого justOS-а и информације о систему (такође: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+позадинско осветљење тастатуре, ако фирмвер дозвољава подешавање
+
+[livello | on | off | up | down]
+[ниво | on | off | up | down]
+
+Widget di {}
+Виџет: {}
+
+Il widget di un'app
+Виџет апликације
+
+L'app non lo mostra più
+Апликација га више не приказује
+
+Pacchetti Debian: {}.
+Debian пакети: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian пакети: {} и још {}.
+
+Pacchetti aggiornati
+Пакети ажурирани
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <датотека.deb> | get [-y] <име> | update | upgrade [-y] | remove <име>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian пакети са новом верзијом: {}. У терминалу: deb upgrade.
+
+Cavo scollegato
+Кабл искључен
+
+[previous | crash] [righe] | save
+[previous | crash] [редови] | save
+
+justOS si era bloccato
+justOS се срушио
+
+justOS non è stato spento
+justOS није исправно искључен
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Дневник од прошлог пута је у sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Није звучна датотека која може да се пусти
+
+Questo tipo di file audio non è supportato
+Ова врста звучне датотеке није подржана
+
+Il file audio è rovinato
+Звучна датотека је оштећена
+
+programmi Linux sul disco di installazione: {}
+Linux програми на инсталационом диску: {}
+
+i programmi Linux non sono aperti
+Linux програми нису отворени
+
+programmi Linux: {}: {}
+Linux програми: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Главног монитора: остали користе своје
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+сектори од {} бајтова: justOS се инсталира на дискове са секторима од 512 или 4096 бајтова
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+сектори од 4096 бајтова: рачунар може да га покрене само у UEFI режиму, а justOS је сада покренут из BIOS-а
+
+justOS userà i primi {} dei {} del disco
+justOS ће користити првих {} од {} диска
+
+Panoramica
+Преглед
+
+Memoria
+Меморија
+
+Archiviazione
+Складиште
+
+Dispositivi
+Уређаји
+
+Aggiornamenti
+Ажурирања
+
+Sistema
+Систем
+
+Processore
+Процесор
+
+Schermo
+Екран
+
+Grafica
+Графика
+
+Framebuffer del firmware
+Фирмверски framebuffer
+
+Nessuno
+Нема
+
+Energia
+Напајање
+
+Avvio sicuro
+Secure Boot
+
+Spento
+Искључено
+
+Acceso da
+Укључен
+
+  {}: {} liberi su {} ({})\n
+  {}: {} слободно од {} ({})\n
+
+Copiate
+Копирано
+
+Copia le informazioni
+Копирај информације
+
+Scritto da zero, in Rust · © just
+Написан од нуле, у Rust-у · © just
+
+{} in tutto
+Укупно {}
+
+In uso
+У употреби
+
+Quello che il sistema e le app tengono.
+Оно што држе систем и апликације.
+
+Cache dei dischi
+Кеш диска
+
+File letti di recente: si libera da sola quando serve.
+Недавно читане датотеке: по потреби се саме ослобађа.
+
+Libera
+Слободно
+
+Pronta per le app.
+Спремно за апликације.
+
+{} volumi · {} liberi su {}
+Волумени: {} · {} слободно од {}
+
+{} liberi su {}{}
+{} слободно од {}{}
+
+In memoria: si svuota allo spegnimento
+У меморији: празни се при искључивању
+
+{} dispositivi, tutti con un driver
+Уређаји: {}, сви са драјвером
+
+Tutti
+Сви
+
+Senza driver
+Без драјвера
+
+Tutti hanno un driver
+Сви имају драјвер
+
+Ogni dispositivo di questo computer funziona con justOS.
+Сваки уређај у овом рачунару ради са justOS-ом.
+
+Classe
+Класа
+
+Revisione
+Ревизија
+
+Nessun driver per questo dispositivo.
+Нема драјвера за овај уређај.
+
+gestito dal sistema
+управља систем
+
+Non ancora controllato
+Још није проверено
+
+Cerca se c'è una versione nuova di justOS.
+Проверите да ли постоји нова верзија justOS-а.
+
+justOS è aggiornato
+justOS је ажуран
+
+La {} è l'ultima versione.
+Верзија {} је најновија.
+
+C'è una versione nuova
+Доступна је нова верзија
+
+justOS {} è pronto da installare.
+justOS {} је спреман за инсталацију.
+
+justOS {} è nelle release su GitHub.
+justOS {} је међу издањима на GitHub-у.
+
+Scarico
+Преузимање
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} од {} ({}%)
+
+Installo
+Инсталирање
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Уписује се justOS {} поред овог система… {}%
+
+Pronto al riavvio
+Спремно за поновно покретање
+
+justOS {} parte al prossimo riavvio.
+justOS {} се покреће при следећем покретању.
+
+Non riuscito
+Није успело
+
+Riavvia ora
+Поново покрени сада
+
+Cerca aggiornamenti
+Провери ажурирања
+
+Annulla
+Откажи
+
+Passa a
+Пређи на
+
+Torna a
+Врати се на
+
+Le due copie di justOS
+Две копије justOS-а
+
+ (in prova: se non parte, si torna indietro)
+ (на проби: ако се не покрене, враћа се назад)
+
+L'altra
+Друга
+
+Al riavvio
+При поновном покретању
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Ажурирање се уписује у другу копију: она у употреби остаје каква јесте.
+
+Modifica
+Уређивање
+
+Vista
+Приказ
+
+Info sistema
+О овом рачунару
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Упарите само ако уређај приказује исти кôд.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Унесите кôд на уређају, затим тамо притисните Enter. Овај прозор се сам затвара.
+
+Scrivi il codice che mostra il dispositivo.
+Унесите кôд који приказује уређај.
+
+Associa
+Упари
+
+Errore
+Грешка
+
+Troppo grande
+Превелико
+
+Non si divide per zero
+Дељење нулом није могуће
+
+Solo interi da 0 a 40
+Само цели бројеви од 0 до 40
+
+Base
+Основни
+
+Scientifica
+Научни
+
+Cronologia
+Историја
+
+un clic riprende il risultato.
+клик поново користи резултат.
+
+Cancella la cronologia
+Обриши историју
+
+Calcolatrice
+Калкулатор
+
+Copia il risultato
+Копирај резултат
+
+Incolla
+Налепи
+
+Cancella
+Обриши
+
+Lunedì
+Понедељак
+
+Martedì
+Уторак
+
+Mercoledì
+Среда
+
+Giovedì
+Четвртак
+
+Venerdì
+Петак
+
+Sabato
+Субота
+
+Domenica
+Недеља
+
+Blu
+Плава
+
+Verde
+Зелена
+
+Arancio
+Наранџаста
+
+Viola
+Љубичаста
+
+Rosso
+Црвена
+
+Giallo
+Жута
+
+Tutto il giorno
+Цео дан
+
+Capodanno
+Нова година
+
+Epifania
+Богојављење
+
+Festa della Liberazione
+Дан ослобођења
+
+Festa del Lavoro
+Празник рада
+
+Festa della Repubblica
+Дан републике
+
+Ferragosto
+Велика Госпојина
+
+Ognissanti
+Сви свети
+
+Immacolata
+Безгрешно зачеће
+
+Natale
+Божић
+
+Pasqua
+Ускрс
+
+Lunedì dell'Angelo
+Ускршњи понедељак
+
+Oggi
+Данас
+
+Domani
+Сутра
+
+Scrivi un titolo
+Унесите наслов
+
+L'ora d'inizio non va (es. 9:30)
+Време почетка није исправно (нпр. 9:30)
+
+Nessun evento
+Нема догађаја
+
+Invio per aggiungerne uno
+Enter за додавање
+
+Nuovo evento
+Нови догађај
+
+Mese
+Месец
+
+Settimana
+Недеља
+
+Modifica evento
+Измени догађај
+
+Titolo
+Наслов
+
+Giorno
+Дан
+
+A un'ora
+У одређено време
+
+Dura tutto il giorno, senza un orario.
+Траје цео дан, без сатнице.
+
+Dalle
+Од
+
+Colore
+Боја
+
+Elimina
+Избриши
+
+Salva
+Сачувај
+
+Evento
+Догађај
+
+Vai a oggi
+Иди на данас
+
+Calendario
+Календар
+
+Fotocamera
+Камера
+
+Non salvata: {}
+Није сачувано: {}
+
+Usare la fotocamera?
+Користити камеру?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Камера је користи само док је њен прозор отворен.
+
+Consenti
+Дозволи
+
+Non consentire
+Не дозволи
+
+La fotocamera non è consentita
+Камера није дозвољена
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Ово можете променити у Подешавања › Приватност › Камера.
+
+Nessuna fotocamera trovata
+Није пронађена камера
+
+La fotocamera si sta avviando…
+Камера се покреће…
+
+Collega una webcam USB: si accende da sola.
+Прикључите USB веб камеру: укључује се сама.
+
+Sono le {}.
+Сада је {}.
+
+Sveglia
+Аларм
+
+Ora del mondo
+Светски сат
+
+Sveglie
+Аларми
+
+Cronometro
+Штоперица
+
+Timer
+Тајмер
+
+lunedì
+понедељак
+
+martedì
+уторак
+
+mercoledì
+среда
+
+giovedì
+четвртак
+
+venerdì
+петак
+
+sabato
+субота
+
+domenica
+недеља
+
+Una volta
+Једном
+
+Ogni giorno
+Сваког дана
+
+Giorni feriali
+Радним данима
+
+Fine settimana
+Викендом
+
+tra meno di un minuto
+за мање од минута
+
+Il tempo è scaduto.
+Време је истекло.
+
+Nessuna città
+Нема градова
+
+1 città
+1 град
+
+{} città
+Градова: {}
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Додајте град дугметом + (или Ctrl+N).
+
+Ieri
+Јуче
+
+Aggiungi una città
+Додај град
+
+Cerca una città
+Потражите град
+
+Nessuna città trovata
+Нема пронађених градова
+
+La prossima suona alle {}, {}
+Следећи звони у {}, {}
+
+Nessuna sveglia
+Нема аларма
+
+Nessuna sveglia attiva
+Нема укључених аларма
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Додајте један дугметом + (или Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Аларми звоне док је Сат отворен, чак и умањен.
+
+Modifica sveglia
+Измени аларм
+
+Nuova sveglia
+Нови аларм
+
+Ora non valida
+Неисправно време
+
+Ora
+Време
+
+Nome
+Назив
+
+Ripeti
+Понављање
+
+Ferma
+Заустави
+
+In corso
+Ради
+
+Premi Spazio per partire
+Притисните Space за почетак
+
+Fermo
+Заустављено
+
+Giro
+Круг
+
+Azzera
+Ресетуј
+
+Stop
+Заустави
+
+Avvia
+Покрени
+
+Tempo del giro
+Време круга
+
+Totale
+Укупно
+
+Il tempo è scaduto
+Време је истекло
+
+In pausa
+Паузирано
+
+Pausa
+Пауза
+
+Riprendi
+Настави
+
+Non valido: prova 7:30 o 90
+Неисправно: пробајте 7:30 или 90
+
+File
+Датотека
+
+Aggiungi una città o una sveglia
+Додај град или аларм
+
+Orologio
+Сат
+
+Spento: i telefoni non trovano questo computer
+Искључено: телефони не могу да нађу овај рачунар
+
+Codice per abbinare {}
+Кôд за упаривање {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Отворите JustOS Link на телефону, на истој Wi-Fi мрежи, и додирните овај рачунар.
+
+Accendi Link per collegare un telefono.
+Укључите Link да повежете телефон.
+
+ · guarda lo schermo
+ · гледај екран
+
+Invia file
+Пошаљи датотеку
+
+Squilla
+Позвони
+
+{} {} · {} di {}
+{} {} · {} од {}
+
+Invio
+Слање
+
+Ricezione
+Пријем
+
+Dimentica
+Заборави
+
+L'app per Android: justos.dev/link
+Android апликација: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+У прегледачу: http://{}:{} · апликација: justos.dev/link
+
+telefono non connesso
+телефон није повезан
+
+percorso non valido
+неисправна путања
+
+file non trovato
+датотека није пронађена
+
+{} è connesso
+{} је повезан
+
+Codice per {}: {}
+Кôд за {}: {}
+
+{} non inviato
+{} није послато
+
+{} non trovato
+{} није пронађено
+
+ci mette troppo
+предуго траје
+
+non riesco a preparare la cartella di lavoro
+не могу да припремим радну фасциклу
+
+dpkg non c'è in questo sistema
+dpkg није на овом систему
+
+dpkg non parte: {}
+dpkg не може да се покрене: {}
+
+{}: non è una cartella dello store
+{}: није фасцикла продавнице
+
+non riesco a estrarre l'archivio: {}
+не могу да распакујем архиву: {}
+
+non riesco a togliere {}: {}
+не могу да уклоним {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Не могу да прочитам пакет: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Датотека није исправан Debian пакет или је оштећена.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Овај пакет је за 32-битне програме (i386): justOS инсталира само amd64 или „all“ пакете.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Овај пакет је за другу врсту процесора ({}): justOS инсталира само amd64 или „all“ пакете.
+
+nome di pacchetto non valido
+неисправно име пакета
+
+«{}» fa parte del sistema: non si toglie
+„{}“ је део система: не може се уклонити
+
+«{}» non è installato
+„{}“ није инсталиран
+
+un'altra installazione è in corso
+друга инсталација је у току
+
+dpkg è finito con {}: {}
+dpkg је завршио са {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Преузето из Debian архиве: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Потребан је и 1 пакет, {} за преузимање
+
+Servono anche {} pacchetti, {} da scaricare
+Потребно је још пакета: {}, {} за преузимање
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live CD нема довољно простора (потребно је око {} слободно): инсталирајте justOS на диск да бисте додавали програме.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Нема довољно простора: потребно је око {} слободно.
+
+«{}» è già installato, nella versione più recente ({})
+„{}“ је већ инсталиран, у најновијој верзији ({})
+
+non riesco a creare la cartella dei pacchetti
+не могу да направим фасциклу за пакете
+
+Scarico {} ({} di {})…
+Преузима се {} ({} од {})…
+
+Non riesco ad avviare l'installazione: {}.
+Не могу да покренем инсталацију: {}.
+
+Copio i file…
+Копирају се датотеке…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Друга инсталација је у току: сачекајте да се заврши.
+
+Lo scaricamento non è riuscito: {}.
+Преузимање није успело: {}.
+
+«{}» non risulta installato dopo dpkg.
+„{}“ се не приказује као инсталиран после dpkg.
+
+Fatto
+Готово
+
+non trovo il file
+не могу да нађем датотеку
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+не могу да копирам пакет у систем (нема простора?)
+
+Scarico l'indice di {}: {} di {}
+Преузима се индекс за {}: {} од {}
+
+Leggo l'indice dei pacchetti…
+Чита се индекс пакета…
+
+un altro pacchetto
+други пакет
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Датотека овог пакета ({}) већ припада пакету „{}“: нећу је преписати.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Не може да се инсталира: зависи од {}, који не одговарају овом систему.
+
+Non va d'accordo con «{}», che è già installato.
+У сукобу је са „{}“, који је већ инсталиран.
+
+Lo spazio è finito durante l'installazione.
+Простор је понестао током инсталације.
+
+Il pacchetto è per un altro tipo di processore.
+Пакет је за другу врсту процесора.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Један корак инсталације (скрипта пакета) није успео.
+
+L'installazione non è riuscita.
+Инсталација није успела.
+
+«{}» è installato
+„{}“ је инсталиран
+
+Lo trovi nel launcher.
+Наћи ћете га у покретачу.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Нема прозор: користите га из Терминала, командом „{}“.
+
+Non ha una finestra né un comando da avviare.
+Нема прозор ни команду за покретање.
+
+«{}» è installato: lo trovi nel launcher.
+„{}“ је инсталиран: наћи ћете га у покретачу.
+
+«{}» è installato. {}
+„{}“ је инсталиран. {}
+
+Reinstalla
+Инсталирај поново
+
+Aggiorna
+Ажурирај
+
+Installa
+Инсталирај
+
+Chiudi
+Затвори
+
+Apri
+Отвори
+
+È già installato, nella stessa versione.
+Већ је инсталиран, у истој верзији.
+
+Ora c'è la versione {}: verrà sostituita.
+Тренутно је инсталирана верзија {}: биће замењена.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Из Debian архиве: потписан индекс, проверене датотеке.
+
+Installazione di «{}»
+Инсталирање „{}“
+
+Installazione
+Инсталација
+
+Leggo il pacchetto…
+Чита се пакет…
+
+Cerco quello che gli serve…
+Тражи се шта му треба…
+
+«{}» non si installa
+„{}“ не може да се инсталира
+
+Non posso aprire il pacchetto
+Не могу да отворим пакет
+
+Un momento.
+Само тренутак.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Недостају неки потребни пакети: траже се у Debian архиви.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+индекс за {} нема важећи потпис свог кључа: не користим га
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+индекс за {} нема важећи Debian потпис: не користим га
+
+l'indice di {} non è firmato: non lo uso
+индекс за {} није потписан: не користим га
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+индекс за {} је истекао (или сат иде унапред)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+индекс пакета за {} не одговара потписаном
+
+l'indice di {} è danneggiato
+индекс за {} је оштећен
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+недостају кључеви Debian архиве (debian-archive-keyring): не могу да проверим оно што преузимам
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+„{}“ захтева „{}“, којег нема ни на систему ни у Debian архиви.
+
+, che è installato
+, који је инсталиран
+
+non va d'accordo con
+у сукобу је са
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}“ {} „{}“{}: нећу уклањати пакете да бих направио места за њега.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Била би потребна новија верзија пакета „{}“, али „{}“ захтева инсталирану ({}).
+
+«{}» è per un altro tipo di processore ({}).
+„{}“ је за другу врсту процесора ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+„{}“ је виртуелни пакет: обезбеђује га више пакета, изаберите један
+
+«{}» non c'è nell'archivio di Debian
+„{}“ није у Debian архиви
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+индекс не даје SHA-256 збир за „{}“: не преузимам га
+
+«{}» scaricato non corrisponde all'indice firmato
+преузети „{}“ не одговара потписаном индексу
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+не могу да сачувам преузете пакете (нема простора?)
+
+Immagini
+Слике
+
+Anteprima
+Преглед
+
+Pagine web
+Веб странице
+
+Editor di testo
+Уређивач текста
+
+Apri con Anteprima
+Отвори прегледом
+
+Apri con Paint
+Отвори помоћу Paint
+
+Apri con Editor di testo
+Отвори уређивачем текста
+
+Virtuale
+Виртуелни
+
+Nessuna
+Нема
+
+Gestione disco
+Управљање дисковима
+
+Dischi
+Дискови
+
+Nessun disco
+Нема дискова
+
+{} · {} · liberi {} su {}
+{} · {} · слободно {} од {}
+
+Espelli
+Избаци
+
+Sconosciuta
+Непознато
+
+{} · non montata
+{} · није монтирано
+
+{}: non espulso ({})
+{}: није избачено ({})
+
+Faccine
+Смајлији
+
+Persone
+Људи
+
+Cuori
+Срца
+
+Natura
+Природа
+
+Cibo
+Храна
+
+Attività
+Активности
+
+Viaggi
+Путовања
+
+Oggetti
+Предмети
+
+Simboli
+Симболи
+
+Le emoji che scegli compaiono qui
+Емоџи које изаберете појављују се овде
+
+Niente negli appunti
+Нема ничега у остави
+
+Quello che copi resta qui finché non spegni
+Оно што копирате остаје овде до искључивања
+
+Emoji e appunti
+Емоџи и остава
+
+Appunti
+Остава
+
+Cancella tutto
+Обриши све
+
+Home
+Почетна
+
+Scrivania
+Радна површина
+
+Documenti
+Документи
+
+Scaricati
+Преузимања
+
+Musica
+Музика
+
+Video
+Видео
+
+Cestino
+Корпа
+
+Immagine
+Слика
+
+Documento di testo
+Текстуални документ
+
+Archivio
+Архива
+
+Codice sorgente
+Изворни кôд
+
+Applicazione
+Апликација
+
+Cartella
+Фасцикла
+
+Non si può spostare nel Cestino: {}
+Не може да се премести у Корпу: {}
+
+Non si può eliminare: {}
+Не може да се избрише: {}
+
+Nuova cartella
+Нова фасцикла
+
+Nuova cartella {}
+Нова фасцикла {}
+
+Non si può creare: {}
+Не може да се направи: {}
+
+Il file è vuoto
+Датотека је празна
+
+Ovunque
+Свуда
+
+Nessun risultato
+Нема резултата
+
+Cerca nei file
+Претражи датотеке
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+По имену, чак и само иницијалима или са грешком у куцању. Под наводницима тачне речи. Текстуалне датотеке и по садржају.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Ништа се тако не зове нити то садржи, ни на једном диску.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Ништа у „{}“ се тако не зове нити то садржи. Пробајте претрагу Свуда.
+
+Progetti
+Пројекти
+
+Nuova scheda
+Нова картица
+
+Chiudi la scheda
+Затвори картицу
+
+Rinomina
+Преименуј
+
+Sposta nel cestino
+Премести у корпу
+
+Seleziona tutto
+Изабери све
+
+Cerca
+Претрага
+
+Vai
+Иди
+
+Cartella superiore
+Надређена фасцикла
+
+Scheda successiva
+Следећа картица
+
+Risorse
+Места
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Оно што избришете остаје овде док не испразните Корпу.
+
+Il cestino è vuoto
+Корпа је празна
+
+Trascina qui i file da copiare.
+Превуците датотеке овде да их копирате.
+
+La cartella è vuota
+Фасцикла је празна
+
+Elimina definitivamente
+Трајно избриши
+
+Sposta nel Cestino
+Премести у Корпу
+
+Apri in una nuova scheda
+Отвори у новој картици
+
+Mostra nella cartella
+Прикажи у фасцикли
+
+Svuota il Cestino
+Испразни Корпу
+
+Tutti i tipi
+Све врсте
+
+Cartelle
+Фасцикле
+
+Archivi
+Архиве
+
+Codice
+Кôд
+
+Processi
+Процеси
+
+Rete
+Мрежа
+
+Disco
+Диск
+
+App
+Апликације
+
+Programmi
+Програми
+
+Termina
+Заврши
+
+ (nel dock)
+ (у Dock-у)
+
+Niente si chiama «{}».
+Ништа се не зове „{}“.
+
+Nessun processo
+Нема процеса
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Меморија {} од {} · Мрежа {}/s · Диск {}/s · ради {} h {} min
+
+Utilizzo
+Искоришћеност
+
+Del sistema
+Системски
+
+Cambi di contesto
+Промене контекста
+
+Dei programmi
+Програмски
+
+Di justOS
+justOS-ов
+
+Ne usa di più
+Троши највише
+
+Nessuna scheda di rete
+Нема мрежних адаптера
+
+1 scheda di rete
+1 мрежни адаптер
+
+{} schede di rete
+Мрежни адаптери: {}
+
+Ricevuti
+Примљено
+
+Inviati
+Послато
+
+Stato
+Статус
+
+Connessa
+Повезано
+
+Non connessa
+Није повезано
+
+Indirizzo fisico
+Физичка адреса
+
+Letti
+Прочитано
+
+Scritti
+Уписано
+
+Lettura
+Читање
+
+Scrittura
+Уписивање
+
+Cache
+Кеш
+
+Spazio in tutto
+Укупан простор
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Програм се одмах затвара: све несачувано се губи.
+
+Processo
+Процес
+
+Passa all'app
+Пређи на апликацију
+
+Chiudi la finestra
+Затвори прозор
+
+Termina il programma
+Заврши програм
+
+Nascondi i thread
+Сакриј нити
+
+Mostra i thread
+Прикажи нити
+
+La mia musica
+Моја музика
+
+Suoni di justOS
+justOS звуци
+
+Tutti i brani
+Све песме
+
+Preferiti
+Омиљене
+
+Nessuna scheda audio: collegane una per ascoltare
+Нема звучне картице: прикључите је да бисте слушали
+
+Libreria
+Библиотека
+
+In riproduzione
+Сада се репродукује
+
+Riproduci
+Репродукуј
+
+Casuale
+Насумично
+
+Cerca un brano
+Потражите песму
+
+Nessun brano
+Нема песама
+
+Nessun preferito
+Нема омиљених
+
+Premi il cuore accanto a un brano (o L).
+Притисните срце поред песме (или L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Ставите своје MP3, FLAC или WAV датотеке у фасциклу Музика.
+
+Scegli un brano
+Изаберите песму
+
+Controlli
+Контроле
+
+Riproduci o metti in pausa
+Репродукуј или паузирај
+
+Brano successivo
+Следећа песма
+
+Brano precedente
+Претходна песма
+
+Avanti di 10 secondi
+Унапред 10 секунди
+
+Indietro di 10 secondi
+Уназад 10 секунди
+
+Alza il volume
+Појачај звук
+
+Abbassa il volume
+Утишај звук
+
+Brano
+Песма
+
+Aggiungi ai preferiti
+Додај у омиљене
+
+Nuova nota
+Нова белешка
+
+Nessun altro testo
+Нема додатног текста
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Добро дошли у Белешке\n\nПишите своје идеје овде: први ред постаје наслов и све се само чува.\n\nНеке пречице:\n• Ctrl+N нова белешка\n• Ctrl+F претрага свих белешки\n• Ctrl+L прави листу са набрајањем\n• Ctrl+P качи белешку на врх\n
+
+Scrivi una nota…
+Напишите белешку…
+
+Fissate
+Закачене
+
+Prima
+Раније
+
+Nota
+Белешка
+
+Cerca nelle note
+Претражи белешке
+
+Nessuna nota
+Нема белешки
+
+Premi Nuova nota per cominciare.
+Притисните Нова белешка за почетак.
+
+Nessuna nota aperta
+Ниједна белешка није отворена
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Изаберите једну лево или само куцајте: белешка се прави сама.
+
+Nota fissata
+Закачена белешка
+
+Ultima modifica
+Последња измена
+
+Salvata
+Сачувано
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Белешка иде у Корпу: оданде се још може вратити.
+
+Fissa in alto
+Закачи на врх
+
+Elimina la nota
+Избриши белешку
+
+Taglia
+Исеци
+
+Copia
+Копирај
+
+Elenco puntato
+Листа са набрајањем
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Оловка
+
+Pennello
+Четкица
+
+Evidenziatore
+Маркер
+
+Gomma
+Гумица
+
+Riempimento
+Попуна
+
+Linea
+Линија
+
+Rettangolo
+Правоугаоник
+
+Ellisse
+Елипса
+
+Contagocce
+Капаљка
+
+Impossibile aprire l'immagine
+Не могу да отворим слику
+
+Non salvato: {}
+Није сачувано: {}
+
+Senza titolo
+Без наслова
+
+Nuovo
+Ново
+
+Apri…
+Отвори…
+
+Salva con nome…
+Сачувај као…
+
+Tutte le foto
+Све фотографије
+
+Preferite
+Омиљене
+
+Le mie immagini
+Моје слике
+
+Sfondi
+Позадине
+
+È lo sfondo ora
+Сада је позадина
+
+Sfondo
+Позадина
+
+Piccole
+Мале
+
+Medie
+Средње
+
+Grandi
+Велике
+
+Nessuna preferita
+Нема омиљених
+
+Apri una foto e premi il cuore (o F).
+Отворите фотографију и притисните срце (или F).
+
+Nessuno sfondo
+Нема позадина
+
+Gli sfondi di sistema non ci sono.
+Системске позадине недостају.
+
+Nessuna foto
+Нема фотографија
+
+{} di {}
+{} од {}
+
+Immagine non leggibile
+Нечитљива слика
+
+Il file è rovinato o è troppo grande.
+Датотека је оштећена или превелика.
+
+Tipo
+Врста
+
+Pixel
+Пиксели
+
+Dimensione
+Величина
+
+Modificata
+Измењено
+
+Dove
+Где
+
+Dettagli
+Детаљи
+
+Miniature più grandi
+Веће сличице
+
+Miniature più piccole
+Мање сличице
+
+Aggiungi alle preferite
+Додај у омиљене
+
+Informazioni
+Информације
+
+Chiudi la foto
+Затвори фотографију
+
+Salva come
+Сачувај као
+
+Nome del file
+Име датотеке
+
+Nessun file
+Нема датотека
+
+{}: salva
+{}: чување
+
+{}: apri
+{}: отварање
+
+Mai
+Никад
+
+Auto
+Аутом.
+
+Automatica
+Аутоматски
+
+Non riuscito: {}
+Није успело: {}
+
+Il tuo nome
+Ваше име
+
+Nome del dispositivo
+Име уређаја
+
+Configurazione iniziale
+Почетно подешавање
+
+Risoluzione
+Резолуција
+
+Fuso orario
+Временска зона
+
+Indirizzo automatico
+Аутоматска адреса
+
+Disposizione
+Распоред
+
+Duplica
+Пресликавање
+
+Dimensione interfaccia
+Величина интерфејса
+
+Disposizione dei tasti
+Распоред тастатуре
+
+Generale
+Опште
+
+Aspetto
+Изглед
+
+Suono
+Звук
+
+Tastiera
+Тастатура
+
+Data e ora
+Датум и време
+
+Blocco e password
+Закључавање и лозинка
+
+Accessibilità
+Приступачност
+
+App predefinite
+Подразумеване апликације
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Бежичне тастатуре и мишеви. Потражите уређај пошто га пребаците у режим упаривања (обично држањем дугмета).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Апликације немају дозволе док им их не дате: кад им нека први пут затреба, питаће вас. Овде можете да се предомислите.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Време остаје тачно само од себе кад има мреже, чак и при преласку на летње рачунање времена.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Да боље видите екран и користите justOS без физичке тастатуре.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Ажурирање се уписује у другу копију justOS-а: она у употреби остаје каква јесте док не покренете поново, а ако се нова не покрене, сама се враћа.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Апликација која отвара сваку врсту датотеке двокликом. Само једном: у Датотекама, десни клик › Отвори помоћу.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Лозинке мрежа на које се повежете остају на овом рачунару, ван домашаја апликација. Без везе, justOS се сам придружује најјачој познатој мрежи.
+
+Collega
+Повежи
+
+Scollega
+Прекини везу
+
+Neutro
+Неутрална
+
+Turchese
+Тиркизна
+
+Arancione
+Наранџаста
+
+Rosa
+Розе
+
+Consentito
+Дозвољено
+
+Negato una volta: lo chiederà ancora una volta
+Једном одбијено: питаће још једном
+
+Negato
+Одбијено
+
+Non ancora chiesto: lo chiederà quando serve
+Још није питано: питаће кад затреба
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Ако овај рачунар то има, justOS још нема драјвер за то.
+
+{} a {} · in attesa di un indirizzo
+{} на {} · чека се адреса
+
+Ricerca delle reti…
+Траже се мреже…
+
+Rete conosciuta
+Позната мрежа
+
+Dal router: {}/{}
+Од рутера: {}/{}
+
+Lo chiede al router appena c'è la rete
+Тражи од рутера чим буде мреже
+
+Scritto a mano qui sotto
+Унето ручно испод
+
+Con il prefisso: 192.168.1.50/24
+Са префиксом: 192.168.1.50/24
+
+Il router della rete
+Рутер мреже
+
+Vuoto: il router
+Празно: рутер
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Неисправна адреса: на пример 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Не одговара унетој адреси
+
+Indirizzo salvato
+Адреса сачувана
+
+Come ti saluta justOS
+Како вас justOS поздравља
+
+La rifai al prossimo avvio
+Покрени поново при следећем покретању
+
+Versione
+Верзија
+
+Tema
+Тема
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Прозори, Dock и трака. Аутоматски: светла од 7 до 19 часова
+
+Colore d'accento
+Боја истицања
+
+Pulsanti, interruttori e ciò che è selezionato
+Дугмад, прекидачи и оно што је изабрано
+
+Barra
+Трака
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Скрива се: склања се под прозором; враћа се кад је показивач при дну
+
+Dietro le finestre e nella schermata di blocco
+Иза прозора и на закључаном екрану
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Бира фирмвер: ниједан видео драјвер то не може да промени.
+
+Testo e finestre più grandi
+Већи текст и прозори
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% захтева екран од најмање 1000 × 750
+
+Fluidità
+Глаткоћа
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Највише кадрова у секунди (Аутоматски: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Сви приказују исту радну површину
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Додирните монитор да буде главни: на њему су сат и Dock
+
+Il monitor a sinistra passa a destra
+Леви монитор прелази десно
+
+Tutti i monitor mostrano la stessa cosa
+Сви монитори приказују исто
+
+Volume
+Јачина звука
+
+Suono di prova
+Пробни звук
+
+Un breve tono al volume scelto
+Кратак тон на изабраној јачини
+
+Suono all'avvio
+Звук покретања
+
+Quando compare la scrivania
+Кад се појави радна површина
+
+Scheda audio
+Звучна картица
+
+Volume e suoni compaiono quando ce n'è una.
+Јачина и звуци се појављују кад она постоји.
+
+Questa foto non si può modificare
+Ова фотографија не може да се уређује
+
+Gli sfondi di sistema non si eliminano
+Системске позадине не могу да се избришу
+
+Nel Cestino
+Премештено у Корпу
+
+Copia salvata
+Копија сачувана
+
+Libero
+Слободно
+
+Luce
+Светлост
+
+Contrasto
+Контраст
+
+Calore
+Топлина
+
+Salva una copia
+Сачувај копију
+
+manca la memoria
+нема довољно меморије
+
+Manca la memoria
+Нема довољно меморије
+
+Ruota e specchia
+Ротирање и окретање
+
+Ritaglia
+Опсеци
+
+Ripristina
+Врати
+
+la foto non si legge
+фотографија не може да се прочита
+
+la foto è cambiata nel frattempo
+фотографија је у међувремену измењена
+
+modificata
+измењено
+
+Riduci movimento
+Смањи кретање
+
+Finestre e barra cambiano subito, senza animazioni
+Прозори и трака се мењају одмах, без анимација
+
+Contrasto elevato
+Велики контраст
+
+Finestre opache, testo e bordi più netti
+Непрозирни прозори, оштрији текст и ивице
+
+Segue il puntatore. Anche con Just + e Just -
+Прати показивач. Такође са Just + и Just -
+
+Scrivi con il mouse o con il tocco
+Куцајте мишем или додиром
+
+Cerca se c'è una versione nuova di justOS
+Проверите да ли постоји нова верзија justOS-а
+
+Chiedo l'ultima versione
+Тражи се најновија верзија
+
+La {} è l'ultima versione
+Верзија {} је најновија
+
+justOS {} è pronto da installare
+justOS {} је спреман за инсталацију
+
+justOS {} è nelle release su GitHub
+justOS {} је међу издањима на GitHub-у
+
+{}%, accanto a questo sistema
+{}%, поред овог система
+
+justOS {} parte al prossimo riavvio
+justOS {} се покреће при следећем покретању
+
+Le app del Negozio sono aggiornate
+Апликације из Продавнице су ажурне
+
+1 app da aggiornare
+1 апликација за ажурирање
+
+{} app da aggiornare
+Апликације за ажурирање: {}
+
+Copia in uso
+Копија у употреби
+
+Quella che parte adesso
+Она која се сада покреће
+
+L'altra copia
+Друга копија
+
+Per tornare indietro: Info sistema › Aggiornamenti
+За повратак: О овом рачунару › Ажурирања
+
+Firefox si installa dal Negozio
+Firefox се инсталира из Продавнице
+
+Si aprono con un doppio clic in File
+Отварају се двокликом у Датотекама
+
+Le lettere e i simboli dei tasti
+Слова и симболи на тастерима
+
+Presa dalla rete
+Преузето са мреже
+
+Dalla rete, appena c'è la connessione
+Са мреже, чим постоји веза
+
+Dall'orologio del computer
+Са сата рачунара
+
+Ora automatica
+Аутоматско подешавање времена
+
+Con l'ora legale dove c'è
+Са летњим рачунањем времена тамо где важи
+
+Orologio del computer in UTC
+Сат рачунара у UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Оставите искључено ако је на рачунару и Windows
+
+Chiesta per sbloccare il computer
+Тражи се за откључавање рачунара
+
+Nessuna: il computer si sblocca senza
+Нема: рачунар се откључава без ње
+
+Blocca dopo
+Закључај после
+
+Senza usare il computer
+Без коришћења рачунара
+
+Compare qui quando justOS ne trova uno.
+Појављује се овде кад justOS пронађе неки.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+На неколико секунди: тастатуре, мишеви и други уређаји у близини
+
+Cerca dispositivi
+Потражи уређаје
+
+non associato
+није упарен
+
+Nessuna app ha ancora chiesto qualcosa.
+Ниједна апликација још ништа није тражила.
+
+Quando un'app lo chiederà, la troverai qui.
+Кад апликација то затражи, наћи ћете је овде.
+
+Tutti i permessi
+Све дозволе
+
+Nessuna app l'ha chiesto
+Ниједна апликација то није тражила
+
+{} app, non ancora chiesto
+Апликација: {}, још није питано
+
+Scuro
+Тамна
+
+Chiaro
+Светла
+
+Automatico
+Аутоматски
+
+Sempre visibile
+Увек видљива
+
+Si nasconde
+Скрива се
+
+Spenta
+Искључено
+
+Prova
+Проба
+
+Chiedi di nuovo
+Питај поново
+
+Indietro
+Назад
+
+Apri il Negozio
+Отвори Продавницу
+
+Scambia
+Замени
+
+Disconnetti
+Прекини везу
+
+Connetti
+Повежи се
+
+Risultati per “{}”
+Резултати за „{}“
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Апликације које могу да траже: {}. Искључено: одбијено, без даљих питања.
+
+Imposta
+Постави
+
+Nuova password
+Нова лозинка
+
+Togli
+Уклони
+
+Usa
+Користи
+
+Password della rete
+Лозинка мреже
+
+Principale
+Главни
+
+Non si può cambiare ora
+Тренутно не може да се промени
+
+Password tolta
+Лозинка уклоњена
+
+Password impostata
+Лозинка постављена
+
+Nome salvato
+Име сачувано
+
+Al prossimo avvio
+При следећем покретању
+
+Monitor principale cambiato
+Главни монитор промењен
+
+Monitor scambiati
+Монитори замењени
+
+Monitor affiancati
+Монитори један поред другог
+
+Monitor duplicati
+Монитори пресликани
+
+Risoluzione non disponibile
+Резолуција није доступна
+
+Dimensione non disponibile
+Величина није доступна
+
+Di nuovo dal router
+Поново од рутера
+
+Fuso orario cambiato
+Временска зона промењена
+
+Tastiera cambiata
+Тастатура промењена
+
+Bluetooth spento
+Bluetooth искључен
+
+Bluetooth acceso
+Bluetooth укључен
+
+Nessun dispositivo trovato
+Нема пронађених уређаја
+
+Trovato un dispositivo
+Пронађен уређај
+
+Associato e collegato
+Упарен и повезан
+
+Collegato
+Повезан
+
+Scollegato
+Веза прекинута
+
+Dimenticato: per usarlo di nuovo va associato
+Заборављен: поново га упарите да бисте га користили
+
+Sezione precedente
+Претходни одељак
+
+Sezione successiva
+Следећи одељак
+
+Risoluzione dello schermo
+Резолуција екрана
+
+Blocco automatico
+Аутоматско закључавање
+
+Processi e uso del processore
+Процеси и искоришћеност процесора
+
+App e aggiornamenti
+Апликације и ажурирања
+
+File eliminati
+Избрисане датотеке
+
+Calcolo
+Израчунавање
+
+Invio per copiarlo
+Enter за копирање
+
+App di justOS
+justOS апликације
+
+Inizio
+Почетна
+
+Contenuto
+Садржај
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Микрофон није дозвољен: промените то у Подешавања › Приватност
+
+Nessun microfono collegato: si registra silenzio
+Није прикључен микрофон: снима се тишина
+
+Non si sente: {}
+Не може да се репродукује: {}
+
+Impossibile leggere la registrazione
+Снимак не може да се прочита
+
+Registrazioni
+Снимци
+
+Nessuna registrazione
+Нема снимака
+
+Premi il tasto rosso per cominciare.
+Притисните црвено дугме за почетак.
+
+Usare il microfono?
+Користити микрофон?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Снимач звука снима са микрофона само док притискате дугме.
+
+Interrompi
+Заустави
+
+Registra
+Сними
+
+Senza il microfono non si registra
+Без микрофона се не може снимати
+
+Programmati
+Заказани
+
+Contrassegnati
+Означени
+
+Completati
+Завршени
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Испробајте justOS апликације\nИзаберите позадину у Подешавањима\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Испробајте justOS апликације\nИзаберите позадину у Подешавањима\n[x] Покрените justOS\n
+
+Le mie liste
+Моје листе
+
+Nome della lista
+Назив листе
+
+Nuova lista
+Нова листа
+
+Niente da fare
+Нема задатака
+
+1 da fare
+1 задатак
+
+{} da fare
+Задатака: {}
+
+Nuovo promemoria (Invio per aggiungerlo)
+Нови подсетник (Enter за додавање)
+
+Nessuno completato
+Нема завршених
+
+Quello che spunti finisce qui.
+Оно што штиклирате долази овде.
+
+Niente per oggi
+Ништа за данас
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Подсетници за данас (или раније) су овде.
+
+Niente in programma
+Ништа није заказано
+
+Dai un giorno a un promemoria: compare qui.
+Доделите дан подсетнику: појавиће се овде.
+
+Nessun contrassegno
+Ништа није означено
+
+Contrassegna un promemoria con F.
+Означите подсетник тастером F.
+
+Niente da fare. Ottimo!
+Нема задатака. Одлично!
+
+Scrivi sopra per aggiungere un promemoria.
+Куцајте изнад да додате подсетник.
+
+Nuovo promemoria
+Нови подсетник
+
+Contrassegna
+Означи
+
+Scadenza
+Рок
+
+Tra una settimana
+За недељу дана
+
+Scopri
+Откриј
+
+Installate
+Инсталиране
+
+Tutte
+Све
+
+Risultati
+Резултати
+
+In evidenza
+Издвојено
+
+Tutte le app
+Све апликације
+
+Nessuna app installata dal Negozio
+Нема апликација инсталираних из Продавнице
+
+Nessuna app
+Нема апликација
+
+Cerca «{}» su GitHub
+Потражи „{}“ на GitHub-у
+
+Aggiorno il catalogo…
+Ажурира се каталог…
+
+Ottieni
+Преузми
+
+La trovi tra le applicazioni.
+Наћи ћете је међу апликацијама.
+
+Si usa nel Terminale.
+Користи се у Терминалу.
+
+Installazione non riuscita: {}
+Инсталација није успела: {}
+
+Serve una connessione a internet.
+Потребна је интернет веза.
+
+Controlla ora
+Провери сада
+
+Aggiorna tutte
+Ажурирај све
+
+Aggiorna le app automaticamente
+Аутоматски ажурирај апликације
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+На сваких шест сати; отворена апликација се ажурира кад је затворите
+
+Le tue app sono aggiornate
+Ваше апликације су ажурне
+
+Chiede anche: {}
+Тражи и: {}
+
+Si installa quando chiudi l'app
+Инсталира се кад затворите апликацију
+
+Scaricato
+Преузето
+
+Aggiornata
+Ажурирано
+
+Puoi installarla di nuovo quando vuoi.
+Можете је поново инсталирати кад год желите.
+
+Non si è potuta rimuovere: {}
+Уклањање није успело: {}
+
+Cerco su GitHub…
+Претражује се GitHub…
+
+GitHub non risponde
+GitHub не одговара
+
+«{}» su GitHub
+„{}“ на GitHub-у
+
+Nessun progetto trovato
+Нема пронађених пројеката
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+У овом издању нема верзије за justOS (статички Linux, Windows x64 или Android).
+
+app per justOS
+апликација за justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+justOS не проверава GitHub апликације: инсталирајте само пројекте којима верујете.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Налепите везу пројекта: justOS проналази праву верзију и пита да ли да је инсталира.
+
+Incolla un link con Ctrl+V
+Налепите везу са Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Датотеке издања морају да садрже (статичке) Linux програме, Windows x64 програме или Android апликације.
+
+Questo non sembra un link di GitHub
+Ово не личи на GitHub везу
+
+Un link è fatto così: github.com/autore/progetto
+Веза изгледа овако: github.com/author/project
+
+Cerco una versione di {} per justOS…
+Тражи се верзија {} за justOS…
+
+{} non ha ancora pubblicato release.
+{} још није објавио ниједно издање.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Ниједно издање {} (најновије је {}) нема програм за статички Linux, Windows x64 или Android.
+
+Nessuna versione per justOS
+Нема верзије за justOS
+
+Nessuna descrizione
+Нема описа
+
+{} · app per justOS
+{} · апликација за justOS
+
+È installata.
+Инсталирана је.
+
+La sto installando…
+Инсталира се…
+
+Altri file di questa versione
+Остале датотеке ове верзије
+
+Rimuovi
+Уклони
+
+{} · {} di {}
+{} · {} од {}
+
+Ultima
+Најновија
+
+Provenienza
+Порекло
+
+Fonte
+Извор
+
+Licenza
+Лиценца
+
+Novità
+Шта је ново
+
+Descrizione
+Опис
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nДозволе: може да тражи: {}. Ви одлучујете први пут, а можете то променити у Подешавањима, под Приватност апликација.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nДоступна је верзија {} (имате {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nКористи се у Терминалу командом „{}“.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nОво је Windows програм: justOS га покреће помоћу winrun, који зна део Windows функција.
+
+Controlla gli aggiornamenti
+Провери ажурирања
+
+Categorie
+Категорије
+
+Cerca app
+Претражи апликације
+
+il catalogo non è disponibile ({})
+каталог није доступан ({})
+
+il catalogo è danneggiato
+каталог је оштећен
+
+il catalogo è vuoto
+каталог је празан
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub тражи да се мало сачека пре нове претраге
+
+GitHub ha mandato una risposta illeggibile
+GitHub је послао нечитљив одговор
+
+la firma dell'indice è illeggibile
+потпис индекса је нечитљив
+
+la firma dell'indice non è valida
+потпис индекса није исправан
+
+l'indice è illeggibile
+индекс је нечитљив
+
+l'indice ({}) è più vecchio di uno già visto ({})
+индекс ({}) је старији од већ виђеног ({})
+
+il file scaricato non corrisponde all'indice
+преузета датотека не одговара индексу
+
+l'aggiornamento non è scaricato
+ажурирање није преузето
+
+sto già controllando
+провера је већ у току
+
+È disponibile una nuova versione di {}.
+Доступна је нова верзија апликације {}.
+
+{} app hanno una nuova versione.
+Апликације са новом верзијом: {}.
+
+Aggiornamenti disponibili
+Доступна ажурирања
+
+{} Apri il Negozio.
+{} Отворите Продавницу.
+
+nessun aggiornamento per questa app
+нема ажурирања за ову апликацију
+
+{} è aggiornata
+Ажурирано: {}
+
+Ora c'è la versione {}.
+Сада је инсталирана верзија {}.
+
+Aggiornamento non riuscito
+Ажурирање није успело
+
+solo il sistema può farlo
+то може само систем
+
+scaricato, aspetta il tuo consenso
+преузето, чека ваш пристанак
+
+scaricato, si installa alla chiusura
+преузето, инсталира се при затварању
+
+non riuscito: {}
+није успело: {}
+
+Altro
+Остало
+
+Copiato
+Копирано
+
+Schermo copiato
+Екран копиран
+
+Cerca un comando
+Потражите команду
+
+Nessun comando trovato
+Нема пронађених команди
+
+Pulisci
+Очисти
+
+Copia tutto
+Копирај све
+
+Pulisci lo schermo
+Очисти екран
+
+Interrompi il comando
+Прекини команду
+
+Non si può aprire: {}
+Не може да се отвори: {}
+
+File troppo grande (limite: 4 MiB)
+Датотека је превелика (ограничење: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Није текстуална датотека (неисправан UTF-8 или NUL бајтови)
+
+Niente da sostituire
+Нема шта да се замени
+
+Testo più grande
+Већи текст
+
+Testo più piccolo
+Мањи текст
+
+Carattere monospaziato
+Фонт једнаке ширине
+
+Numeri di riga
+Бројеви редова
+
+Recenti
+Недавно
+
+I file che apri o salvi compaiono qui.
+Датотеке које отворите или сачувате појављују се овде.
+
+Apri un file…
+Отвори датотеку…
+
+Non ancora salvato
+Још није сачувано
+
+Vai alla riga (1–{})
+Иди на ред (1–{})
+
+Trova
+Пронађи
+
+Sostituisci con
+Замени са
+
+Sostituisci
+Замени
+
+Modificato
+Измењено
+
+Salvato
+Сачувано
+
+Trova successivo
+Пронађи следеће
+
+Vai alla riga…
+Иди на ред…
+
+Ingrandisci il testo
+Увећај
+
+Riduci il testo
+Умањи
+
+Dimensione normale
+Стварна величина
+
+Il file non c'è più
+Датотека више не постоји
+
+Il testo è stato salvato in Documenti come «{}».
+Текст је сачуван у Документима као „{}“.
+
+ · {} di {}
+ · {} од {}
+
+Adatta
+Уклопи
+
+Il file è rovinato o in un formato che justOS non legge.
+Датотека је оштећена или у формату који justOS не може да прочита.
+
+Dimensioni
+Димензије
+
+Sullo schermo
+На екрану
+
+girata di {}°
+ротирано за {}°
+
+Peso
+Величина датотеке
+
+Adatta alla finestra
+Уклопи у прозор
+
+Dimensioni reali
+Стварна величина
+
+Ingrandisci
+Увећај
+
+Riduci
+Умањи
+
+Ruota a destra
+Ротирај удесно
+
+Ruota a sinistra
+Ротирај улево
+
+Immagine precedente
+Претходна слика
+
+Immagine successiva
+Следећа слика
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Тастер Just, или Just+Space за претрагу и отварање
+
+Barra delle applicazioni
+Трака задатака
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock на дну: отворене апликације и оне које задржите
+
+Esplora file (Win+E)
+Истраживач датотека (Win+E)
+
+File, con Just+E
+Датотеке, са Just+E
+
+Pannello di controllo
+Контролна табла
+
+Impostazioni, con Just+,
+Подешавања, са Just+,
+
+Gestione attività, con gli stessi tasti
+Управник задатака, са истим тастерима
+
+Uguali: la finestra dopo, chiudi la finestra
+Исто: следећи прозор, затвори прозор
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D приказује радну површину, Just+L закључава
+
+Visualizzazione attività (Win+Tab)
+Приказ задатака (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: прозори и радне површине
+
+Strumento di cattura (Win+Maiusc+S)
+Алатка за исецање (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc за цео екран
+
+Si aprono con un doppio clic (Wine è già dentro)
+Отварају се двокликом (Wine је уграђен)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 и exFAT се читају и уписују
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Подешавања › Приступачност: лупа, контраст, тастатура на екрану
+
+Arrivi da Windows?
+Долазите са Windows-а?
+
+Ecco dove trovi quello che usavi.
+Ево где да нађете оно што сте користили.
+
+Ho capito
+Разумем
+
+non parte: {}
+не покреће се: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot је завршио са {}, префикс потпун: {}
+
+meno di un minuto
+мање од минута
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+користи камеру
+
+Microfono
+Микрофон
+
+usare il microfono
+користи микрофон
+
+Posizione
+Локација
+
+conoscere la tua posizione
+зна вашу локацију
+
+usare la rete
+користи мрежу
+
+usare il Bluetooth
+користи Bluetooth
+
+Cartella {}
+Фасцикла {}
+
+accedere al disco {}:
+приступи диску {}:
+
+accedere alla cartella {}
+приступи фасцикли {}
+
+Consentire a {} di {}?
+Дозволити апликацији {} да {}?
+
+Potrà scattare foto e registrare video.
+Моћи ће да фотографише и снима видео.
+
+Potrà registrare l'audio.
+Моћи ће да снима звук.
+
+Potrà sapere dove si trova il computer.
+Моћи ће да зна где се рачунар налази.
+
+Potrà collegarsi a Internet.
+Моћи ће да се повеже на интернет.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Моћи ће да тражи, упарује и повезује Bluetooth уређаје.
+
+Potrà mostrarti avvisi sulla scrivania.
+Моћи ће да вам приказује упозорења на радној површини.
+
+Potrà leggere e cambiare i file che ci sono.
+Моћи ће да чита и мења датотеке које су тамо.
+
+Ho capito, cancella questo disco
+Разумем, обриши овај диск
+
+la chiavetta
+USB меморију
+
+dal CD
+са CD-а
+
+il CD
+CD
+
+dalla scheda di memoria
+са меморијске картице
+
+la scheda
+картицу
+
+da un disco esterno
+са спољног диска
+
+il disco esterno
+спољни диск
+
+dal disco esterno
+са спољног диска
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox је већ инсталиран: пронађите га помоћу Ctrl+Space, као и сваку апликацију, датотеку или подешавање.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space претражује апликације, датотеке и подешавања, а и рачуна.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows и Linux апликације отварају се двокликом: Wine је већ инсталиран.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux програми се отварају двокликом.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS ажурирања иду у други слот система: ако се нова верзија не покрене, рачунар се сам враћа на претходну.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+У Продавници има игара као што су 2048 и Судоку и алатки као што су BusyBox и Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Изаберите светлу или тамну тему у Подешавањима.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 приказује све прозоре и виртуелне радне површине.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L закључава екран; PrtSc чува снимак екрана у Сликама.
+
+Manca meno di un minuto
+Остало је мање од минута
+
+Manca circa un minuto
+Остало је око минут
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Диск „{}“ је промењен: проверите га и изаберите поново.
+
+Il disco «{}» non c'è più.
+Диска „{}“ више нема.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Диск „{}“ је промењен или га више нема: проверите и изаберите поново.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS сада ради {}. Инсталирајте га на диск овог рачунара: покретаће се оданде, брже, а затим можете да извадите {}.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Траје неколико минута, затим извадите {} и поново покрените.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Потребан је диск од најмање {}. Питаћу пре брисања.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Ако изаберете само пробу, ниједан диск се не дира.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Са CD-а се инсталира систем са CD-а, без Firefox-а и Wine-а.
+
+Scegli il disco
+Изаберите диск
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+На дисковима са слободним простором можете га инсталирати поред постојећег.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Све на изабраном диску биће избрисано.
+
+Non trovo dischi su cui installare justOS
+Нема диска за инсталацију justOS-а
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Диск са којег justOS ради ({}) овде се не приказује. Прикључите други диск: појавиће се сам.
+
+{} dischi: scorri per vederli tutti
+Дискови: {} – померајте да видите све
+
+Come installare justOS?
+Како инсталирати justOS?
+
+Sul disco «{}» · {} · {}
+На диску „{}“ · {} · {}
+
+Accanto a quello che c'è
+Поред постојећег
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Ништа се не брише: justOS иде у {} слободног простора на диску. При укључивању бирате који систем покрећете.
+
+Su tutto il disco
+На целом диску
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Диск {}: све ће бити избрисано и на њему ће бити само justOS.
+
+Consigliato
+Препоручено
+
+Cancellare questo disco?
+Избрисати овај диск?
+
+Questo disco {}.
+Овај диск {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS иде у {} слободног простора на диску, у сопствену партицију: постојеће се не дира. При поновном покретању отвара се justOS; после тога рачунар се покреће као и увек, а justOS се бира из менија за покретање (F12, F11 или Esc одмах по укључивању).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Ако наставите, све на овом диску биће заувек избрисано: датотеке, фотографије, програми и други оперативни системи. Не може се повратити.
+
+su «{}» · {}
+на „{}“ · {}
+
+Passo {} di {}
+Корак {} од {}
+
+Lo sapevi?
+Да ли сте знали?
+
+Non spegnere il computer e non togliere {}.
+Не искључујте рачунар и не вадите {}.
+
+justOS è installato
+justOS је инсталиран
+
+il disco
+диск
+
+Togli {} e riavvia: si aprirà justOS.
+Извадите {} и поново покрените: отвориће се justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Извадите {} и поново покрените: рачунар ће учитати {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+После тога рачунар се покреће као и увек: да бисте покренули justOS, изаберите га у менију за покретање, који се обично отвара притиском на F12, F11 или Esc одмах по укључивању.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Ако рачунар поново покрене {} или justOS не буде пронађен, изаберите {} у менију за покретање рачунара: обично се отвара притиском на F12, F11 или Esc одмах по укључивању.
+
+L'installazione non è riuscita
+Инсталација није успела
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Оно што је било на диску није дирано. Можете покушати поново.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Диск {} је делимично уписан: што је на њему било више не постоји и овакав се неће покренути. Можете покушати поново.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Ништа није уписано на диск: какав је био, такав је.
+
+Cancella e installa
+Избриши и инсталирај
+
+Avanti
+Даље
+
+Prova senza installare
+Испробај без инсталације
+
+Continua a provare
+Настави пробу
+
+Preparo il disco
+Припрема диска
+
+Copio il sistema
+Копирање система
+
+Copio le applicazioni
+Копирање апликација
+
+Verifico la copia
+Провера копије
+
+Ultimi ritocchi
+Завршни детаљи
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: не може да се прочита сектор {} (грешка {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: не може да се упише сектор {} (грешка {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: диск не потврђује упис (грешка {})
+
+è vuoto
+је празан
+
+contiene dati che justOS non riconosce
+садржи податке које justOS не препознаје
+
+Windows (cifrato con BitLocker)
+Windows (шифрован помоћу BitLocker-а)
+
+dati di justOS («{}»)
+justOS податке („{}“)
+
+dati che justOS non riconosce
+податке које justOS не препознаје
+
+contiene solo una partizione di avvio
+садржи само партицију за покретање
+
+protetto da scrittura
+је заштићен од уписа
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+има секторе од {} бајтова: justOS се за сада инсталира само на дискове са секторима од 512 бајтова
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS ће користити прва 2,2 TB од {} диска
+
+Disco senza nome
+Диск без имена
+
+l'immagine del sistema non ha un'intestazione valida
+слика система нема исправно заглавље
+
+l'immagine del sistema è danneggiata
+слика система је оштећена
+
+manca {}, che serve all'avvio sicuro
+недостаје {}, што је потребно за Secure Boot
+
+i caricatori del disco di avvio non sono validi
+учитавачи на диску за покретање нису исправни
+
+il disco di avvio non ha il caricatore BIOS di justOS
+диск за покретање нема justOS BIOS учитавач
+
+la partizione di avvio finisce prima
+партиција за покретање се прерано завршава
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} недостаје: ова копија justOS-а не може да инсталира саму себе
+
+{}: i caricatori non sono validi
+{}: учитавачи нису исправни
+
+il caricatore UEFI non è valido
+UEFI учитавач није исправан
+
+un'installazione è già in corso
+инсталација је већ у току
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} није диск за инсталацију justOS-а (диск покренутог система то никад није)
+
+{} non si può usare: {}
+{} не може да се користи: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: диск је премали: потребно је најмање {}
+
+la partizione di avvio non ha posto
+на партицији за покретање нема места
+
+non riesco a staccare il volume {}: dal disco: {}
+не могу да одвојим волумен {}: од диска: {}
+
+inizio del disco
+почетак диска
+
+il disco è troppo piccolo
+диск је премали
+
+partizione di avvio
+партиција за покретање
+
+controllo della partizione di avvio
+провера партиције за покретање
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+прочитани BIOS учитавач се не поклапа: диск има проблеме
+
+volume di sistema
+системски волумен
+
+il volume scritto non si rilegge
+уписани волумен не може поново да се прочита
+
+{}: riletto non è una cartella
+{}: при поновном читању није фасцикла
+
+{}: il collegamento riletto non corrisponde
+{}: поново прочитана веза се не поклапа
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: датотека поново прочитана са диска се не поклапа: диск има проблеме
+
+controllo del volume
+провера волумена
+
+il controllo del volume scritto ha trovato {} problemi
+провера уписаног волумена нашла је проблеме: {}
+
+non riesco ad avviare l'installazione
+не могу да покренем инсталацију
+
+il disco di avvio non ha la partizione EFI
+диск за покретање нема EFI партицију
+
+la partizione EFI esce dal disco
+EFI партиција излази ван диска
+
+nella partizione EFI manca {}
+у EFI партицији недостаје {}
+
+{} non è valido
+{} није исправно
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+табела партиција диска (GPT) није неоштећена: нећу је дирати
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+резервна копија GPT-а се не поклапа: прво је поправите помоћу Windows-а (или програма за партиционисање)
+
+la GPT riletta non corrisponde: il disco ha problemi
+поново прочитан GPT се не поклапа: диск има проблеме
+
+il disco è protetto da scrittura
+диск је заштићен од уписа
+
+il disco ha settori da {} byte
+диск има секторе од {} бајтова
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+диск нема EFI партицију: оно што је на њему не покреће се у UEFI режиму
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+на диску нема слободног простора: направите га смањивањем партиције (у Windows-у: Управљање дисковима, „Смањи волумен“)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+слободан простор на диску је {}, потребно је најмање {}: направите га смањивањем партиције (у Windows-у: Управљање дисковима, „Смањи волумен“)
+
+{} non è un disco su cui installare justOS
+{} није диск за инсталацију justOS-а
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+кôд за потврду за {} није {}: диск је промењен или је кôд погрешан
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS је покренут у BIOS режиму: поново покрените и изаберите UEFI ставку USB меморије
+
+la partizione EFI è sparita
+EFI партиција је нестала
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI партиција прелази 32-битно LBA ограничење
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI партиција има {} слободно, потребно је око {}
+
+la GPT del disco non ha più posti per una partizione
+у GPT-у диска нема више места за партицију
+
+lo spazio libero esce dal disco
+слободан простор излази ван диска
+
+controllo della partizione EFI
+провера EFI партиције
+
+{} non si ritrova nella partizione EFI
+{} се не проналази поново у EFI партицији
+
+{}: la dimensione riletta non corrisponde
+{}: поново прочитана величина се не поклапа
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+поново прочитан UEFI учитавач се не поклапа: диск има проблеме
+
+{} riletto non corrisponde: il disco ha problemi
+{} се при поновном читању не поклапа: диск има проблеме
+
+i caricatori BIOS riletti non corrispondono
+поново прочитани BIOS учитавачи се не поклапају
+
+BOOT.CTL riletto non corrisponde
+поново прочитан BOOT.CTL се не поклапа
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+поново прочитан слот система се не поклапа: диск има проблеме
+
+tabella delle partizioni
+табела партиција
+
+l'MBR riletto non corrisponde: il disco ha problemi
+поново прочитан MBR се не поклапа: диск има проблеме
+
+voce di avvio
+ставка за покретање
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS је инсталиран, али фирмвер није прихватио ставку за покретање ({}): покрените га из менија за покретање рачунара избором датотеке {}
+
+il disco «{}» è stato scollegato durante l'installazione
+диск „{}“ је одвојен током инсталације
+
+{}: non è un nome 8.3
+{}: није 8.3 име
+
+la partizione di avvio è piena
+партиција за покретање је пуна
+
+una partizione di avvio di {} MiB non può essere FAT16
+партиција за покретање од {} MiB не може бити FAT16
+
+troppi file nella partizione di avvio
+превише датотека на партицији за покретање
+
+la partizione di avvio non è FAT
+партиција за покретање није FAT
+
+la partizione di avvio non è FAT16
+партиција за покретање није FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT партиције за покретање има петљу
+
+la FAT della partizione di avvio è danneggiata
+FAT партиције за покретање је оштећен
+
+un file della partizione di avvio ha meno dati della sua dimensione
+датотека на партицији за покретање има мање података од своје величине
+
+{} non c'è nella partizione di avvio
+{} није на партицији за покретање
+
+{} è una cartella
+{} је фасцикла
+
+{}: non è un nome breve FAT
+{}: није кратко FAT име
+
+la partizione EFI non è FAT32
+EFI партиција није FAT32
+
+la partizione EFI ha settori da {} byte
+EFI партиција има секторе од {} бајтова
+
+la partizione EFI ha un settore di avvio non valido
+EFI партиција има неисправан сектор за покретање
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI партиција има ланац кластера у петљи
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI партиција нема довољно непрекидног слободног простора
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} већ постоји на EFI партицији, али није фасцикла
+
+{} c'è già nella partizione EFI
+{} већ постоји на EFI партицији
+
+la partizione EFI ha cartelle troppo annidate
+EFI партиција има предубоко угнежђене фасцикле
+
+{}: errore del disco ({})
+{}: грешка диска ({})
+
+non c'è il volume di sistema
+нема системског волумена
+
+il disco di sistema non c'è
+системски диск недостаје
+
+il disco di sistema non ha settori da 512 byte
+системски диск нема секторе од 512 бајтова
+
+il disco di sistema non ha gli slot di justOS
+системски диск нема justOS слотове
+
+BOOT.CTL è danneggiato
+BOOT.CTL је оштећен
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL не одговара диску
+
+questo sistema non è partito da uno slot
+овај систем није покренут из слота
+
+lo slot in uso non ha un'intestazione valida
+слот у употреби нема исправно заглавље
+
+lo slot in uso è più grande del suo spazio
+слот у употреби је већи од свог простора
+
+lo slot in uso è danneggiato sul disco
+слот у употреби је оштећен на диску
+
+sto già cambiando gli slot di sistema
+системски слотови се већ мењају
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+овај систем није покренут из слота (CD или диск без слотова)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+ова верзија је још на проби: покушајте поново за неколико секунди
+
+non è un'immagine di sistema di justOS
+није слика justOS система
+
+l'immagine di sistema è troncata
+слика система је одсечена
+
+l'immagine di sistema è danneggiata
+слика система је оштећена
+
+l'immagine ({}) non entra nello slot ({})
+слика ({}) не стаје у слот ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+слот поново прочитан са диска се не поклапа: диск има проблеме
+
+l'intestazione dello slot non si rilegge
+заглавље слота не може поново да се прочита
+
+non c'è nessun cambio in attesa
+нема измене на чекању
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+ова верзија је још на проби: ако не ради, justOS се сам враћа назад
+
+nell'altro slot non c'è una versione che ha funzionato
+други слот нема верзију која је радила
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Нова верзија се није покренула: justOS се вратио на {}.
+
+Scegli la tastiera
+Изаберите тастатуру
+
+Potrai cambiarla dopo nelle Impostazioni.
+Можете је касније променити у Подешавањима.
+
+justOS cerca da solo la rete.
+justOS сам тражи мрежу.
+
+Il tuo account
+Ваш налог
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Име се приказује на радној површини. Лозинка није обавезна.
+
+Così il computer si chiama in casa e in rete.
+Како се рачунар зове код куће и на мрежи.
+
+Controlla che l'orologio sia giusto.
+Проверите да ли је сат тачан.
+
+Privacy e aggiornamenti
+Приватност и ажурирања
+
+Decidi che cosa può fare da solo.
+Одлучите шта може да ради сам.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Тема, величина, трака и позадина: можете их променити и касније.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Упарите телефон: датотеке, обавештења и позиви на рачунару.
+
+Scegli i profili
+Изаберите профиле
+
+Anche più d'uno: i programmi si installano da soli.
+Може их бити више: програми се инсталирају сами.
+
+Aggiornamenti automatici
+Аутоматска ажурирања
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Апликације се ажурирају саме, без сталног питања.
+
+Un breve suono quando appare la scrivania.
+Кратак звук кад се појави радна површина.
+
+Widget sulla scrivania
+Виџети на радној површини
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Поздрав, календар и систем; распоредите их из менија радне површине.
+
+Password debole: più lunga è meglio
+Слаба лозинка: дужа је боља
+
+Password discreta
+Осредња лозинка
+
+Password buona
+Добра лозинка
+
+Nessuna risposta: il cavo è collegato?
+Нема одговора: да ли је кабл прикључен?
+
+Cerco la rete…
+Тражи се мрежа…
+
+Iniziamo
+Почнимо
+
+Inizia
+Почни
+
+Continua senza rete
+Настави без мреже
+
+Salta
+Прескочи
+
+Prepariamo il computer in pochi passi.
+Подесимо рачунар у неколико корака.
+
+Ci vuole meno di un minuto.
+Траје мање од минута.
+
+Layout italiano
+Италијански распоред
+
+Prova a scrivere qui
+Пробајте да куцате овде
+
+Scrivi qualcosa
+Укуцајте нешто
+
+Ripeti la password
+Поновите лозинку
+
+Senza password: chiunque può aprire il computer.
+Без лозинке: свако може да отвори рачунар.
+
+Le password non coincidono.
+Лозинке се не подударају.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Слова без акцената, цифре и цртице. Виде га рутер, други рачунари и Linux програми.
+
+Anno
+Година
+
+Ore
+Сати
+
+Minuti
+Минути
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Проверите време: ако је погрешно, исправите га са + и -. Временску зону можете променити у Подешавањима.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Апликације из Продавнице виде само своју фасциклу: траже дозволу кад им треба више (Подешавања, Приватност).
+
+Tutto pronto, {}!
+Све је спремно, {}!
+
+Dispositivo
+Уређај
+
+Impostata
+Постављена
+
+Nessuna rete
+Нема мреже
+
+Telefono
+Телефон
+
+Non abbinato
+Није упарен
+
+Profili
+Профили
+
+Normali
+Нормални
+
+Resta in basso; le finestre si fermano sopra di lei.
+Остаје на дну; прозори се заустављају изнад ње.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Склања се под прозором: враћа се кад је показивач при дну.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Телефон тражи рачунар на кућној мрежи: прикључите кабл, затим се вратите овде.
+
+Scrivi questo codice su «{}»
+Унесите овај кôд на „{}“
+
+Così il telefono sa che è proprio questo computer.
+Тако телефон зна да је то заиста овај рачунар.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Датотеке, обавештења и позиви телефона стижу овде.
+
+Apri JustOS Link sul telefono
+Отворите JustOS Link на телефону
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Додирните „{}“ на списку рачунара: овде се појављује кôд.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Можете и касније, из Подешавања.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Не могу да нађем профиле на диску: постоји само основни систем.
+
+Sempre incluso
+Увек укључено
+
+Niente da scaricare: è già tutto sul computer.
+Нема шта да се преузима: све је већ на рачунару.
+
+1 programma si installerà da solo, in sottofondo.
+1 програм ће се инсталирати сам, у позадини.
+
+{} programmi si installeranno da soli, in sottofondo.
+Програми који ће се сами инсталирати у позадини: {}.
+
+{} Appena c'è la rete.
+{} Чим буде мреже.
+
+Manca il driver, oppure il computer non ne ha una.
+Драјвер недостаје или рачунар то нема.
+
+Nessuna connessione
+Нема везе
+
+Internet funziona
+Интернет ради
+
+Rete locale soltanto
+Само локална мрежа
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Прикључите мрежни кабл или изаберите Wi-Fi мрежу у Подешавањима.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Можете наставити и без мреже: повежите је касније.
+
+Configurazione
+Подешавање
+
+Benvenuto
+Добро дошли
+
+Account
+Налог
+
+Profilo
+Профил
+
+Scrivi il tuo nome.
+Унесите своје име.
+
+Le due password non sono uguali.
+Две лозинке нису исте.
+
+Dai un nome al computer.
+Дајте име рачунару.
+
+Profili pronti
+Профили спремни
+
+Un programma non si è installato
+Један програм се није инсталирао
+
+{} programmi non si sono installati
+Програми који се нису инсталирали: {}
+
+Installo {} di {}
+Инсталира се {} од {}
+
+In attesa: {} di {}
+Чека: {} од {}
+
+manca il segno =
+недостаје знак =
+
+order non è un numero
+order није број
+
+nome di pacchetto non valido: {}
+неисправно име пакета: {}
+
+id {} già usato
+id {} је већ искоришћен
+
+serve un solo profilo con required=yes
+потребан је тачно један профил са required=yes
+
+Ricerca della rete…
+Тражи се мрежа…
+
+Verifica della password…
+Проверава се лозинка…
+
+nome di rete non valido
+неисправно име мреже
+
+rete non trovata
+мрежа није пронађена
+
+serve la password
+потребна је лозинка
+
+tipo di rete non supportato
+врста мреже није подржана
+
+rifiutato dal router (stato {})
+рутер је одбио (статус {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi картица је престала да ради
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi искључен тастером на рачунару
+
+il router non risponde
+рутер не одговара
+
+disconnesso dal router (motivo {})
+рутер је прекинуо везу (разлог {})
+
+il certificato del server non è quello atteso
+сертификат сервера није очекиван
+
+il server di autenticazione non risponde come dovrebbe
+сервер за потврду идентитета не одговара како треба
+
+un altro dispositivo audio è già collegato
+други звучни уређај је већ повезан
+
+il dispositivo non riceve audio (A2DP)
+уређај не прима звук (A2DP)
+
+il dispositivo non apre lo stream audio
+уређај не отвара звучни ток
+
+il dispositivo non elenca i suoi stream (codice {})
+уређај не наводи своје токове (кôд {})
+
+il dispositivo non apre lo stream (codice {})
+уређај не отвара ток (кôд {})
+
+il controller non si collega (codice {})
+контролер се не повезује (кôд {})
+
+il dispositivo non risponde: è acceso e vicino?
+уређај не одговара: да ли је укључен и близу?
+
+collegamento non riuscito (codice {})
+повезивање није успело (кôд {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+кључ одбијен: уређај се мора поново упарити
+
+associazione non riuscita (codice {})
+упаривање није успело (кôд {})
+
+il dispositivo si è scollegato
+уређај је прекинуо везу
+
+cifratura non riuscita
+шифровање није успело
+
+il dispositivo non ha il servizio HID
+уређај нема HID услугу
+
+manca la mappa dei report HID
+недостаје мапа HID извештаја
+
+mappa dei report illeggibile (codice {})
+нечитљива мапа извештаја (кôд {})
+
+il dispositivo non manda input
+уређај не шаље унос
+
+il dispositivo non apre il canale
+уређај не отвара канал
+
+il dispositivo rifiuta il canale
+уређај одбија канал
+
+il dispositivo non configura il canale
+уређај не конфигурише канал
+
+configurazione del canale rifiutata
+конфигурација канала одбијена
+
+il controller non accetta la ricerca
+контролер не прихвата претрагу
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth је заузет другом радњом
+
+Bluetooth è spento
+Bluetooth је искључен
+
+indirizzo non valido
+неисправна адреса
+
+dispositivo non trovato: cercalo prima
+уређај није пронађен: прво га потражите
+
+dispositivo non associato
+уређај није упарен
+
+il dispositivo non risponde
+уређај не одговара
+
+il dispositivo non vuole associarsi
+уређај не жели да се упари
+
+conferma non valida
+неисправна потврда
+
+il dispositivo non regge la sicurezza richiesta
+уређај не подржава потребну безбедност
+
+il dispositivo ha già troppe associazioni
+уређај већ има превише упаривања
+
+i numeri non coincidono
+бројеви се не поклапају
+
+la crittografia non funziona su questo sistema
+криптографија не ради на овом систему
+
+chiave pubblica non valida
+неисправан јавни кључ
+
+verifica della chiave non riuscita
+провера кључа није успела
+
+il dispositivo non dà una chiave
+уређај не даје кључ
+
+cifratura non riuscita (codice {})
+шифровање није успело (кôд {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+нема кључа: уређај се мора поново упарити
+
+Password
+Лозинка
+
+Router
+Рутер
+
+Monitor
+Монитор
+
+Privacy
+Приватност
+
+Emoji
+Емоџи
+
+Bus
+Магистрала
+
+Audio
+Звук
+
+Thread
+Нити
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Пречице на тастатури
+
+Mac
+Mac
+
+richiesta sconosciuta
+непознат захтев
+
+scarico {}%
+преузима се {}%
+
+{}: solo indirizzi http e https
+{}: само http и https адресе
+
+archivio sconosciuto
+непозната архива
+
+nessuno stream SBC libero sul dispositivo
+нема слободног SBC тока на уређају
+
+configurazione audio rifiutata (codice {})
+конфигурација звука одбијена (кôд {})
+
+collegamento audio perso
+звучна веза изгубљена
+
+Cuffie Bluetooth
+Bluetooth слушалице
+
+autenticazione rifiutata (codice {})
+потврда идентитета одбијена (кôд {})
+
+tempo scaduto
+време је истекло
+
+cifratura rifiutata (codice {})
+шифровање одбијено (кôд {})
+
+collegamento perso
+веза изгубљена
+
+tastiera e mouse
+тастатура и миш
+
+cuffie o cassa
+слушалице или звучник
+
+nessun adattatore Bluetooth
+нема Bluetooth адаптера
+
+risposta inattesa ({})
+неочекиван одговор ({})
+
+codice sbagliato
+погрешан кôд
+
+associazione rifiutata (codice {})
+упаривање одбијено (кôд {})
+
+chiave troppo corta
+кључ прекратак
+
+associazione annullata
+упаривање отказано
+
+cifratura: tempo scaduto
+шифровање: време је истекло
+
+nessun telefono connesso
+нема повезаног телефона
+
+{} inviato
+{} послато
+
+{} ({} libera)
+{} ({} слободно)
+
+Batteria {}%{}
+Батерија {}%{}
+
+, collegata
+, на струји
+
+Attivo (UEFI Secure Boot)
+Укључено (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nУређај: {}\n
+
+senza driver
+без драјвера
+
+Versione {}
+Верзија {}
+
+Dispositivo: {}
+Уређај: {}
+
+ · sola lettura
+ · само за читање
+
+{} dispositivi, 1 senza driver
+Уређаји: {}, 1 без драјвера
+
+{} dispositivi, {} senza driver
+Уређаји: {}, без драјвера: {}
+
+Nessun driver: {}
+Нема драјвера: {}
+
+Driver: {}
+Драјвер: {}
+
+Controllo…
+Проверава се…
+
+Installa {}
+Инсталирај {}
+
+Scarico… {}%
+Преузима се… {}%
+
+Installo… {}%
+Инсталира се… {}%
+
+justOS {}, funzionante
+justOS {}, ради
+
+Associare {}?
+Упарити {}?
+
+I calcoli fatti compaiono qui:
+Ваши прорачуни се појављују овде:
+
+Aggiungi (M+)
+Додај (M+)
+
+Sottrai (M−)
+Одузми (M−)
+
+Richiama (MR)
+Позови (MR)
+
+Santo Stefano
+Свети Стефан
+
+{} alle {}
+{} у {}
+
+altri {}
+још {}
+
+stessa ora
+исто време
+
+tra {} min
+за {} min
+
+tra {} h
+за {} h
+
+tra {} h {} min
+за {} h {} min
+
+Qui · {}
+Овде · {}
+
+Posticipa ({} min)
+Одложи ({} min)
+
+Fermo · {} giri
+Заустављено · кругови: {}
+
+I giri compaiono qui (L o Invio mentre corre).
+Кругови се појављују овде (L или Enter док ради).
+
+Giro {}
+Круг {}
+
+Suona alle {}:{}
+Звони у {}:{}
+
+Scegli quanto e premi Avvia
+Изаберите колико и притисните Покрени
+
+Altro: 7:30, 90 o 1:15:00
+Друго: 7:30, 90 или 1:15:00
+
+nessuna rete
+нема мреже
+
+ · batteria {}%{}
+ · батерија {}%{}
+
+{} (aggiornato)
+{} (ажурирано)
+
+Configuro…
+Конфигурише се…
+
+Leggo i pacchetti…
+Читају се пакети…
+
+altri pacchetti
+други пакети
+
+Memoria insufficiente.
+Нема довољно меморије.
+
+Preparo…
+Припрема…
+
+Installare «{}»?
+Инсталирати „{}“?
+
+Versione {} · occupa {}
+Верзија {} · заузима {}
+
+Rimovibile (USB)
+Преносиви (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · партиције: {}
+
+{}: espulso, puoi scollegarlo
+{}: избачено, можете да искључите уређај
+
+Documento PDF
+PDF документ
+
+Programma Windows
+Windows програм
+
+Pacchetto Debian
+Debian пакет
+
+Invio apre · Spazio chiude
+Enter отвара · Space затвара
+
+Cerco…
+Тражи се…
+
+{} trovati…
+Пронађено: {}…
+
+1 risultato
+1 резултат
+
+{} risultati
+Резултати: {}
+
+1 elemento
+1 ставка
+
+{} elementi
+Ставке: {}
+
+Installazione finita.
+Инсталација је завршена.
+
+{} app · {} programmi
+Апликације: {} · програми: {}
+
+{} app aperte · {} programmi · {} thread
+Отворене апликације: {} · програми: {} · нити: {}
+
+1 disco
+1 диск
+
+{} dischi
+Дискови: {}
+
+Terminare «{}»?
+Завршити „{}“?
+
+1 minuto
+1 минут
+
+{} ore e {} minuti
+Сати: {}, минути: {}
+
+{} minuti
+Минути: {}
+
+Nessun brano contiene «{}».
+Ниједна песма не садржи „{}“.
+
+Ultimi 7 giorni
+Последњих 7 дана
+
+Ultimi 30 giorni
+Последњих 30 дана
+
+Nessuna nota contiene «{}».
+Ниједна белешка не садржи „{}“.
+
+Salvataggio…
+Чување…
+
+Eliminare «{}»?
+Избрисати „{}“?
+
+Salvato: {}
+Сачувано: {}
+
+ — modificato
+ — измењено
+
+{} × {} pixel
+{} × {} пиксела
+
+Aggiunta alle Preferite
+Додато у Омиљене
+
+Tolta dalle Preferite
+Уклоњено из Омиљених
+
+1 foto
+1 фотографија
+
+{} foto
+Фотографије: {}
+
+Immagine {}
+Слика {}
+
+Indirizzo IP
+IP адреса
+
+Rete e Wi-Fi
+Мрежа и Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Није пронађен Wi-Fi адаптер.
+
+Connessa · {}
+Повезано · {}
+
+{} · conosciuta
+{} · позната
+
+Nessuna scheda audio trovata.
+Није пронађена звучна картица.
+
+Scarico justOS {}
+Преузима се justOS {}
+
+Installo justOS {}
+Инсталира се justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Није пронађен Bluetooth адаптер.
+
+Nessun dispositivo.
+Нема уређаја.
+
+Quelli associati e quelli trovati compaiono qui.
+Упарени и пронађени уређаји појављују се овде.
+
+Nessuna app l'ha chiesto.
+Ниједна апликација то није тражила.
+
+Monitor {}
+Монитор {}
+
+Spengo…
+Искључује се…
+
+Accendo…
+Укључује се…
+
+Trovati {} dispositivi
+Пронађено уређаја: {}
+
+Associo…
+Упаривање…
+
+Collego…
+Повезивање…
+
+Scollego…
+Прекидање везе…
+
+Dimentico…
+Заборављање…
+
+Nessuna impostazione trovata.
+Нису пронађена подешавања.
+
+1 completato
+1 завршен
+
+{} completati
+Завршено: {}
+
+Tra 7 giorni
+За 7 дана
+
+Processore, memoria, versione
+Процесор, меморија, верзија
+
+oggi alle {}:{}
+данас у {}:{}
+
+{}/{} alle {}:{}
+{}/{} у {}:{}
+
+{} installata
+Инсталирано: {}
+
+Ultimo controllo: {}
+Последња провера: {}
+
+Versione {} (prima {})
+Верзија {} (пре {})
+
+Scarico…
+Преузима се…
+
+{} rimossa
+Уклоњено: {}
+
+Ultima versione {}
+Најновија верзија {}
+
+Vuoi installarla?
+Желите ли да је инсталирате?
+
+justOS e justScript
+justOS и justScript
+
+Scrivi qui…
+Куцајте овде…
+
+Senza titolo.txt
+Без наслова.txt
+
+1 sostituzione
+1 замена
+
+{} sostituzioni
+Замене: {}
+
+{} trovati
+Пронађено: {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Ред {}, колона {} · {} {} · {} {} · {} {}
+
+Trova…
+Пронађи…
+
+Sostituisci…
+Замени…
+
+{} — modificato
+{} — измењено
+
+Immagine PNG
+PNG слика
+
+Immagine JPEG
+JPEG слика
+
+Immagine GIF
+GIF слика
+
+Immagine QOI
+QOI слика
+
+{} × {} pixel · 
+{} × {} пиксела · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Управник задатака (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Историја оставе (Win+V)
+
+Programmi .exe
+.exe програми
+
+Dischi NTFS e chiavette
+NTFS дискови и USB меморије
+
+sito web
+веб сајт
+
+memoria insufficiente
+нема довољно меморије
+
+circa 1 minuto
+око 1 минут
+
+circa {} minuti
+око {} мин.
+
+1 elemento eliminato.
+1 ставка избрисана.
+
+{} elementi eliminati.
+Избрисано ставки: {}.
+
+Modifica i widget…
+Уреди виџете…
+
+Just+Sinistra, Destra
+Just+Лево, Десно
+
+Ingrandisci, ripristina
+Увећај, врати
+
+Negozio…
+Продавница…
+
+Desktop e finestre (F3)
+Радне површине и прозори (F3)
+
+Riavvia…
+Поново покрени…
+
+Spegni…
+Искључи…
+
+{} righe
+Редови: {}
+
+Invio incolla · Canc toglie
+Enter лепи · Del уклања
+
+{} copiato negli appunti.
+{} копирано у оставу.
+
+1 app
+1 апликација
+
+{} app
+Апликације: {}
+
+1 notifica · {}
+1 обавештење · {}
+
+{} notifiche · {}
+Обавештења: {} · {}
+
+PIN errato
+Погрешан PIN
+
+1 notifica
+1 обавештење
+
+{} notifiche
+Обавештења: {}
+
+I miei dispositivi
+Моји уређаји
+
+Nessun adattatore Wi-Fi
+Нема Wi-Fi адаптера
+
+Nessun adattatore Bluetooth
+Нема Bluetooth адаптера
+
+Aggiorno i programmi Windows
+Ажурирају се Windows програми
+
+Preparo i programmi Windows
+Припремају се Windows програми
+
+«{}» e altri {}
+„{}“ и још {}
+
+Puoi riprovare ({})
+Можете покушати поново ({})
+
+Annullo…
+Отказивање…
+
+Ultimi ritocchi…
+Завршни детаљи…
+
+{} rimasti
+Преостало: {}
+
+Verso {}
+Ка {}
+
+Sveglia · {}
+Аларм · {}
+
+Posticipa (9 min)
+Одложи (9 min)
+
+Chiavetta · {}
+USB меморија · {}
+
+1 aggiornamento
+1 ажурирање
+
+{} aggiornamenti
+Ажурирања: {}
+
+Liberi {}
+Слободно: {}
+
+{} espulsa
+Избачено: {}
+
+Ora puoi scollegarla.
+Сада можете да је искључите.
+
+Rete {}
+Мрежа {}
+
+{} liberi
+{} слободно
+
+Altre {}
+Још {}
+
+I prossimi eventi
+Предстојећи догађаји
+
+dalla chiavetta USB
+са USB меморије
+
+dalla chiavetta
+са USB меморије
+
+dalla scheda
+са картице
+
+nessuna partizione
+нема партиција
+
+1 partizione
+1 партиција
+
+{} partizioni
+Партиције: {}
+
+Mancano circa {} minuti
+Остало је око {} мин.
+
+scheda SD
+SD картица
+
+Installa justOS sul computer
+Инсталирај justOS на рачунар
+
+{} · {} · {} liberi
+{} · {} · {} слободно
+
+Installare accanto?
+Инсталирати поред?
+
+Installo justOS
+Инсталира се justOS
+
+Installa justOS
+Инсталирај justOS
+
+Rete cablata {}
+Жичана мрежа {}
+
+Rete cablata · {}
+Жичана мрежа · {}
+
+Connesso · indirizzo {} (DHCP)
+Повезано · адреса {} (DHCP)
+
+Lingua: Italiano
+Језик: италијански
+
+Password (facoltativa)
+Лозинка (није обавезна)
+
+Sfondo · {}
+Позадина · {}
+
+Controllo Internet…
+Провера интернета…
+
+partizione EFI
+EFI партиција
+
+{}: percorso vuoto
+{}: празна путања
+
+swap Linux
+Linux swap
+
+dati ({} «{}»)
+подаци ({} „{}“)
+
+dati ({})
+подаци ({})
+
+contiene {}
+садржи {}
+
+contiene {} e {}
+садржи {} и {}
+
+troppo piccolo: servono almeno {}
+је премали: потребно је најмање {}
+
+caricatore BIOS
+BIOS учитавач
+
+Connessione…
+Повезивање…
+
+atteso {}
+очекивано {}
+
+inviarti notifiche
+вам шаље обавештења
+
+Disco {}:
+Диск {}:
+
+GitHub ha risposto {}
+GitHub је одговорио {}
+
+riga {}: {}
+ред {}: {}
+
+{} senza valore
+{} без вредности
+
+{} ripetuto
+{} поновљено
+
+order ripetuto
+order поновљен
+
+required ripetuto
+required поновљен
+
+funzione sconosciuta: {}
+непозната функција: {}
+
+chiave sconosciuta: {}
+непознат кључ: {}
+
+manca {}
+{} недостаје
+
+password errata
+погрешна лозинка
+
+segnale perso
+сигнал изгубљен
+
+Lingua
+Језик
+
+Menu, finestre e app di justOS
+Менији, прозори и апликације justOS-а
+
+Lingua cambiata
+Језик промењен
+
+\nDischi:\n
+\nДискови:\n
+
+\nDispositivi:\n
+\nУређаји:\n
+
+Chiedo a GitHub l'ultima versione.
+Тражи се најновија верзија од GitHub-а.
+
+Torna a Privacy
+Назад на Приватност
+
+Programmi Linux e Windows dai progetti open source
+Linux и Windows програми из пројеката отвореног кода
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} бајтова
+
+required vale yes o no
+required мора бити yes или no
+
+Salvata in Immagini › Rullino
+Сачувано у Слике › Camera Roll
+
+In corso · {} giri
+Ради · кругови: {}
+
+ in carica
+ пуни се
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Ставите слике (PNG, JPEG, GIF, QOI) у Слике, на Радну површину или у Преузимања.
+
+In rete: {}
+На мрежи: {}
+
+Salvata in Musica › Registrazioni
+Сачувано у Музика › Снимци
+
+Installazione in corso…
+Инсталирање…
+
+Riavvia in Windows
+Поново покрени у Windows
+
+1 in pausa
+1 паузиран
+
+In pausa · {}
+Паузирано · {}
+
+in carica
+пуни се
+
+Benvenuto in justOS
+Добро дошли у justOS
+
+Nome in rete: {}
+Име на мрежи: {}
+
+connessa
+повезана
+
+assente
+нема
+
+Layout tedesco
+Немачки распоред
+
+Condividi
+Дели
+
+In attesa…
+Чека се…
+
+Da accettare
+За прихватање
+
+Invio…
+Слање…
+
+Inviato
+Послато
+
+Ricevuto
+Примљено
+
+Rifiutato
+Одбијено
+
+Nessuna rete: collegati a una rete per condividere
+Нема мреже: повежите се на мрежу да бисте делили
+
+Visibile come
+Видљив као
+
+Nascosto: gli altri non vedono questo computer
+Сакривен: други не виде овај рачунар
+
+Scegli un file, poi un dispositivo. O il contrario.
+Изаберите датотеку, затим уређај. Или обрнуто.
+
+Scegli file
+Изабери датотеку
+
+{} file pronti da inviare
+Датотеке спремне за слање: {}
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Траже се уређаји у близини… Отворите JustShare на телефону или на другом рачунару са justOS-ом, на истој мрежи.
+
+Computer
+Рачунар
+
+Testo
+Текст
+
+Codice {} {}
+Кôд {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare за Android и прегледач: share.justapps.it
+
+vuole condividere un testo
+жели да подели текст
+
+vuole condividere un file
+жели да подели датотеку
+
+vuole condividere {} file
+жели да подели датотеке: {}
+
+e altri {}
+и још {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Прихватите само ако други уређај приказује исти кôд. Датотеке иду у Преузимања.
+
+Rifiuta
+Одбиј
+
+Accetta
+Прихвати
+
+VICINI
+У БЛИЗИНИ
+
+TRASFERIMENTI
+ПРЕНОСИ
+
+{} vuole inviarti {}
+{} жели да вам пошаље {}
+
+{} da {} è in Scaricati
+{} од {} је у Преузимањима
+
+{} file da {} sono in Scaricati
+Датотеке ({}) од {} су у Преузимањима
+
+Testo da {} copiato negli appunti
+Текст од {} копиран у оставу
+
+annullato
+отказано
+
+interrotto
+прекинуто
+
+non raggiungibile
+недоступно
+
+Cambia
+Промени
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Да вратите Firefox: deb get firefox-esr у Терминалу
+
+Ricevuto {} in Scaricati
+Примљено: {} у Преузимањима
+
+Layout persiano
+Персијски распоред
+
+Tastiera persiana
+Персијска тастатура
+
+Tastiera inglese
+Енглеска тастатура
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Куцате латиницу: Alt+Shift враћа на персијски
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Куцате персијски: Alt+Shift прелази на латиницу
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+диск има партиције старог типа (MBR), не GPT
+
+altri dati
+друге податке
+
+Accanto a quello che c'è: non si può
+Поред постојећег: није могуће
+
+Resta com'è: {}
+Остаје како јесте: {}
+
+justOS prende {} di spazio libero
+justOS заузима {} слободног простора
+
+Linux (cifrato con LUKS)
+Linux (шифрован помоћу LUKS-а)
+
+FreeBSD o Linux (ZFS)
+FreeBSD или Linux (ZFS)
+
+Converti
+Претвори
+
+Azioni
+Радње
+
+Dimezza
+Преполови
+
+Specchia
+Пресликај
+
+Bianco e nero
+Црно-бело
+
+Quadrata
+Квадрат
+
+Estrai
+Распакуј
+
+Comprimi
+Компримуј
+
+Copia percorso
+Копирај путању
+
+compressa
+компримовано
+
+ruotata
+ротирано
+
+specchiata
+пресликано
+
+quadrata
+квадратно
+
+bianco e nero
+црно-бело
+
+dimezzata
+преполовљено
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Додирните Shift за претварање, Ctrl за алатке, Alt за радње
+
+Niente per questi file
+Ништа за ове датотеке
+
+Percorso copiato
+Путања копирана
+
+Non c'è abbastanza memoria.
+Нема довољно меморије.
+
+il file non c'è più
+датотека више не постоји
+
+{} è nel cestino.
+{} је у Корпи.
+
+{} elementi sono nel cestino.
+Ставке у Корпи: {}.
+
+{} ha una copia accanto.
+{} има копију поред себе.
+
+{} copie accanto agli originali.
+Копије поред оригинала: {}.
+
+Fatto: {}
+Готово: {}
+
+Fatti {} file.
+Направљено датотека: {}.
+
+l'audio non si legge
+звук не може да се прочита
+
+è troppo lungo per la memoria libera
+предугачко је за слободну меморију
+
+il volume è già al massimo
+јачина је већ највећа
+
+non c'è testo da leggere
+нема текста за читање
+
+è già compatta così
+већ је најмање могуће
+
+la foto è troppo grande
+фотографија је превелика
+
+la foto non si legge, o è troppo grande
+фотографија не може да се прочита или је превелика
+
+è troppo grande per la memoria libera
+превелико је за слободну меморију
+
+ci sono troppe cartelle una dentro l'altra
+превише је фасцикли једна у другој
+
+non è un archivio che si legge, o è troppo grande
+није архива која може да се прочита или је превелика
+
+Volume al massimo
+Највећа јачина
+
+Crea una copia
+Направи копију
+
+ora
+сада
+
+Troppe schede aperte
+Превише отворених картица
+
+Un programma è in corso: chiudi ancora per fermarlo
+Програм ради: затворите поново да га зауставите
+
+Nuovo file
+Нова датотека
+
+Serve un browser: Point è nel Negozio.
+Потребан је прегледач: Point је у Продавници.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Налепите magnet везу или потражите бесплатне филмове, музику и књиге
+
+La ricerca non risponde.
+Претрага не одговара.
+
+La ricerca risponde con l'errore {}.
+Претрага одговара грешком {}.
+
+La ricerca non risponde: {}
+Претрага не одговара: {}
+
+Cerco chi ce l'ha… · {} connessi
+Тражи се ко то има… · повезаних: {}
+
+Controllo i file · {}
+Провера датотека · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · сати: {}
+
+Finito · {}
+Завршено · {}
+
+Nessun download
+Нема преузимања
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Налепите magnet везу или отворите .torrent датотеку: датотеке иду у Преузимања.
+
+Libro
+Књига
+
+Programma
+Програм
+
+Scarica
+Преузми
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Претрага гледа у Internet Archive, библиотеци слободних дела.
+
+Apri Scaricati
+Отвори Преузимања
+
+Torna ai download
+Назад на преузимања
+
+Dall'Internet Archive: materiale libero, per nome.
+Из Internet Archive-а: слободна дела, по имену.
+
+Scarica solo ciò che hai il diritto di avere.
+Преузимајте само оно на шта имате право.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point је прегледач justOS-а: лаган и без реклама. Firefox је у Продавници.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Потпуни прегледач, за сајтове којима треба JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR отвара сваки сајт: видео, пошту, банкарство. Тежи је од Point-а, прегледача justOS-а: користите га за сајтове које Point не може да прикаже. Да бисте и везе отварали Firefox-ом: Подешавања › Подразумеване апликације.
+
+Apre i programmi per Windows (.exe e .msi).
+Отвара Windows програме (.exe и .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Уз Wine двоклик на .exe или .msi датотеку отвара програм или његову инсталацију. Ово је Debian-ов Wine, само за 64-битне програме: неки велики програми се не покрећу, а 3D игре су споре.
+
+Un disegno al volo, o due frecce su una schermata.
+Брз цртеж или две стрелице на снимку екрана.
+
+Sfoglia, ordina e ritocca le foto.
+Прегледајте, разврстајте и дотерајте фотографије.
+
+Sviluppa le foto RAW, come Lightroom.
+Развијајте RAW фотографије, као у Lightroom-у.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable каталогизује и развија RAW фотографије не дирајући оригинале. Захтева рачунар са најмање 4 GB меморије.
+
+Lo sviluppo dei RAW, nei dettagli.
+Развијање RAW-а, до детаља.
+
+Sceglie un colore e ne dà il codice.
+Изаберите боју и добијте њен кôд.
+
+Guarda, confronta e gestisce i caratteri.
+Гледајте, поредите и управљајте фонтовима.
+
+Scrive documenti, leggerissimo.
+Пишите документе, веома лагано.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord пише писма и документе и отвара .doc и .odt датотеке, на рачунарима где је LibreOffice претежак.
+
+La contabilità di casa o di una piccola impresa.
+Књиговодство за дом или малу фирму.
+
+Le spese di casa, con grafici chiari.
+Кућни трошкови, са јасним графиконима.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank бележи приходе и расходе и показује куда одлази новац. Увози датотеке банке (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Белешке међусобно повезане, као вики.
+
+Unisce, divide e riordina i PDF.
+Спојите, поделите и преуредите PDF-ове.
+
+L'albero genealogico di famiglia.
+Породично стабло.
+
+La posta elettronica, veloce e leggera.
+Е-пошта, брза и лагана.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail чита IMAP и POP сандучиће и покреће се за трен, чак и на старим рачунарима.
+
+Le notizie dei siti che segui (RSS).
+Вести са сајтова које пратите (RSS).
+
+Sistema titoli e copertine della musica.
+Средите наслове и омоте музике.
+
+Converte la musica in un altro formato.
+Претворите музику у други формат.
+
+Confronta file e cartelle, fianco a fianco.
+Упоредите датотеке и фасцикле, једну поред друге.
+
+Guarda e cambia i byte di un file.
+Гледајте и мењајте бајтове датотеке.
+
+La storia di un progetto Git, a colori.
+Историја Git пројекта, у боји.
+
+Apre e modifica i database SQLite.
+Отворите и уређујте SQLite базе података.
+
+Il sudoku, da facile a molto difficile.
+Судоку, од лаког до веома тешког.
+
+Il campo minato.
+Минско поље.
+
+Il solitario con le tessere del mahjong.
+Пасијанс са маџонг плочицама.
+
+Gli scacchi, contro il computer o un amico.
+Шах, против рачунара или пријатеља.
+
+I blocchi che cadono.
+Блокови који падају.
+
+Il serpente che mangia e cresce.
+Змија која једе и расте.
+
+Forza quattro.
+Четири у низу.
+
+Il Reversi (Othello).
+Реверси (Отело).
+
+Sposta i blocchi e libera quello giusto.
+Померајте блокове и ослободите прави.
+
+Svuota la tavola a gruppi di colore.
+Очистите таблу по групама боја.
+
+Le versioni del tuo codice.
+Верзије вашег кода.
+
+Il linguaggio Python 3.
+Језик Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript ван прегледача, са npm-ом.
+
+I compilatori C e C++.
+C и C++ компајлери.
+
+Il linguaggio Go.
+Језик Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Језик Rust, исти као у justOS-у.
+
+Il linguaggio Ruby.
+Језик Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Језик PHP, са малим сервером.
+
+Un database in un solo file.
+База података у једној датотеци.
+
+L'editor Vim, rifatto.
+Уређивач Vim, изнова направљен.
+
+Processi e memoria, nel Terminale.
+Процеси и меморија, у Терминалу.
+
+Più terminali in uno.
+Више терминала у једном.
+
+Due cartelle affiancate, nel Terminale.
+Две фасцикле једна поред друге, у Терминалу.
+
+Apre e crea archivi 7z, zip e molti altri.
+Отвара и прави 7z, zip и многе друге архиве.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+У Терминалу: 7z x archive.7z је отвара, 7z a new.7z folder је прави.
+
+Copia solo ciò che è cambiato.
+Копира само оно што се променило.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF из Терминала: спајање, раздвајање, уклањање лозинке.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Пример: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Читање текста на сликама (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Пример: tesseract photo.png text -l ita уписује оно што пише на фотографији у text.txt.
+
+I dati nascosti nelle foto.
+Подаци сакривени у фотографијама.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg открива камеру, датум и место; exiftool -all= photo.jpg их уклања.
+
+Scarica video e audio da molti siti.
+Преузимајте видео и звук са многих сајтова.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Пример: yt-dlp адреса. Преузимајте само оно на шта имате право.
+
+Cosa c'è sulla tua rete.
+Шта је на вашој мрежи.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap наводи рачунаре и отворене портове. Користите га само на својим мрежама или уз дозволу.
+
+Entra in un altro computer (SSH).
+Уђите на други рачунар (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer отвара терминал на другом рачунару; scp тамо копира датотеке.
+
+Il tuo computer in una schermata.
+Ваш рачунар на једном екрану.
+
+La pioggia di Matrix nel Terminale.
+Матрикс киша у Терминалу.
+
+Il browser di justOS: leggero e senza pubblicità.
+Прегледач justOS-а: лаган и без реклама.
+
+Crea
+Направи
+
+Metti
+Додај
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Превуците виџет да га померите по радној површини. Овде правите своје: текст, одбројавање, датотеку, време.
+
+Calendario, sistema, note e i tuoi
+Календар, систем, белешке и ваши
+
+Nuovo widget
+Нови виџет
+
+Cosa mostra
+Шта приказује
+
+Il testo in grande
+Велики текст
+
+Il giorno: 30/6/2027
+Дан: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Датотека: /home/Documenti/lista.txt
+
+Simbolo
+Симбол
+
+Un clic apre
+Клик отвара
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Апликација, адреса или датотека. Празно: ништа
+
+Il widget non si può scrivere sul disco
+Виџет не може да се упише на диск
+
+Vacanze
+Одмор
+
+calendario
+календар
+
+Data
+Датум
+
+Conto alla rovescia
+Одбројавање
+
+File di testo
+Текстуална датотека
+
+Scrivi il testo da mostrare
+Напишите текст за приказ
+
+Scrivi una data, per esempio 30/6/2027
+Напишите датум, на пример 30/6/2027
+
+Questo file non c'è
+Ова датотека не постоји
+
+giorno che manca
+дан преостао
+
+giorni che mancano
+дана преостало
+
+giorno passato
+дан прошао
+
+giorni passati
+дана прошло
+
+di memoria in uso
+меморије у употреби
+
+liberi
+слободно
+
+Creato da te
+Ваше дело
+
+Non c'è un'app che si chiama {}
+Не постоји апликација под именом {}
+
+dice a un SSD quali blocchi sono liberi
+јавља SSD-у који су блокови слободни
+
+Fa parte di justOS: non si può eliminare.
+Део је justOS-а: не може се уклонити.
+
+«{}» è aperta: chiudila e riprova.
+„{}“ је отворена: затворите је и покушајте поново.
+
+Non disinstallata: {}
+Није деинсталирано: {}
+
+Disinstallata, con {} di dati.
+Деинсталирано, са {} података.
+
+Disinstallata.
+Деинсталирано.
+
+Si apre il suo programma di disinstallazione.
+Отвара се њен програм за деинсталацију.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Пречица уклоњена: њене датотеке су и даље на Wine-овом диску C:.
+
+Elimina app
+Избриши апликацију
+
+Spostare «{}» nel Cestino?
+Преместити „{}“ у Корпу?
+
+Spostare {} app nel Cestino?
+Преместити апликације ({}) у Корпу?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Деинсталира се кад испразните Корпу. До тада је можете вратити.
+
+Elimina anche i suoi dati
+Избриши и њене податке
+
+Impostazioni, salvataggi e cache
+Подешавања, сачуване игре и кеш
+
+Nessun dato trovato
+Нема пронађених података
+
+Impostazioni, salvataggi e cache: {}
+Подешавања, сачуване игре и кеш: {}
+
+Questa app non è più installata.
+Ова апликација више није инсталирана.
+
+Conferma nella finestra che si è aperta.
+Потврдите у прозору који се отворио.
+
+Rimetti a posto
+Врати на место
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Преузима преко BitTorrent-а: magnet везе и .torrent датотеке.
+
+Per aprirlo, installa Torrent dal Negozio.
+Инсталирајте Torrent из Продавнице да бисте ово отворили.
+
+I siti vedono questo PC come
+Веб сајтови виде овај рачунар као
+
+Dal prossimo avvio del browser
+Од следећег покретања прегледача
+
+Cerca o indirizzo
+Претрага или адреса
+
+Ricarica
+Освежи
+
+Segnalibro
+Обележи
+
+Segnalibri
+Обележивачи
+
+Apri con un altro browser
+Отвори другим прегледачем
+
+Schede
+Картице
+
+Chiudi scheda
+Затвори картицу
+
+Elementi bloccati: {}
+Блокираних ставки: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Веб, лагано: рекламе се блокирају пре учитавања.
+
+Nessun segnalibro
+Још нема обележивача
+
+Apri una pagina e premi la stella.
+Отворите страницу и притисните звездицу.
+
+Nessuna pagina visitata
+Још нема посећених страница
+
+Cancella cronologia
+Обриши историју
+
+Mostra altro
+Прикажи још
+
+Mostra tutto
+Прикажи све
+
+Esegue gli script delle pagine
+Извршава скрипте страница
+
+JavaScript non è disponibile su questo sistema.
+JavaScript није доступан на овом систему.
+
+Estensioni
+Проширења
+
+Blocco pubblicità
+Блокатор реклама
+
+Pubblicità, tracciamento e avvisi sui cookie
+Рекламе, праћење и обавештења о колачићима
+
+Aggiungi le tue in {}
+Додајте своје у {}
+
+Caricamento…
+Учитавање…
+
+Impossibile aprire la pagina
+Страница није могла да се отвори
+
+È un file, non una pagina.
+Ово је датотека, а не страница.
+
+Salva in Scaricati
+Сачувај у Преузимања
+
+Salvato in Scaricati: {}
+Сачувано у Преузимањима: {}
+
+Cerca nella pagina
+Пронађи на страници
+
+Solo il testo
+Само текст
+
+Tutta la pagina
+Прикажи целу страницу
+
+Risultati: {}
+Резултати: {}
+
+Niente da leggere
+Нема шта да се чита
+
+Questa pagina non ha testo da leggere.
+Ова страница нема читљив текст.
+
+Il server ha risposto con l'errore {}.
+Сервер је одговорио грешком {}.
+
+Point non apre i link {}:
+Point не отвара {}: везе
+
+Schede in alto
+Картице на врху
+
+Schede di lato
+Картице са стране
+
+In una riga sopra la pagina, non nella barra laterale
+У низу изнад странице, а не у бочној траци
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Рачунар га види, али не одговара при читању. Пробајте други порт.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Рачунар га види, али нема формат који justOS познаје.
+
+Barra laterale
+Бочна трака
+
+Hello
+Здраво
+
+giorno {} di 365
+дан {} од 365
+
+Mancano
+Преостало
+
+{} giorni
+дана: {}
+
+Messaggio
+Порука
+
+Riapri la scheda chiusa
+Поново отвори затворену картицу
+
+Salva la pagina
+Сачувај страницу
+
+Trova nella pagina
+Пронађи на страници
+
+Vista lettura
+Приказ за читање
+
+Rimpicciolisci
+Умањи
+
+Pagina iniziale
+Почетна страница
+
+Impostazioni di Point
+Подешавања Point-а
+
+Ci sono già 8 schede: chiudine una.
+Већ има 8 картица: затворите једну.
+
+Aggiunta ai segnalibri
+Додато у обележиваче
+
+Tolta dai segnalibri
+Уклоњено из обележивача
+
+Niente apre questo collegamento.
+Ништа не отвара ову везу.
+
+Sto scaricando…
+Преузимање…
+
+Non scaricato: errore {}
+Није преузето: грешка {}
+
+Non scaricato: {}
+Није преузето: {}
+
+In Scaricati:
+У Преузимањима:
+
+Dati dei siti cancellati
+Подаци сајтова обрисани
+
+Copia l'indirizzo del collegamento
+Копирај адресу везе
+
+Scarica il collegamento
+Преузми везу
+
+Apri l'immagine
+Отвори слику
+
+Salva l'immagine
+Сачувај слику
+
+Cerca il testo sul web
+Претражи веб за текст
+
+Cerca o scrivi un indirizzo
+Потражите или унесите адресу
+
+Point non ha il permesso di usare la rete.
+Point нема дозволу да користи мрежу.
+
+Il server non ha risposto in tempo.
+Сервер није одговорио на време.
+
+Il server non si raggiunge.
+Сервер није доступан.
+
+Il sito rimanda sempre a un altro indirizzo.
+Сајт стално преусмерава на другу адресу.
+
+Riapri le schede dell'ultima volta
+Отвори картице из прошле сесије
+
+Scrivi un indirizzo o qualcosa da cercare.
+Укуцајте адресу или оно што тражите.
+
+Nessuna pagina visitata.
+Нема посећених страница.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Нема обележивача: звездица поред адресе додаје један.
+
+Pagine
+Странице
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Без њега су странице лакше, али многе не раде
+
+Blocco della pubblicità
+Блокирање реклама
+
+Dati
+Подаци
+
+Cancella cookie, dati dei siti e cache
+Обриши колачиће, податке сајтова и кеш
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Како се Point представља веб сајтовима (justOS, Windows, Mac, Linux или Android) бира се у системским Подешавањима.
+
+Pagina non aperta
+Страница није отворена
+
+La pagina non si apre
+Страница се не отвара
+
+Lista di filtri
+Списак филтера
+
+Ad blocker
+Блокатор реклама
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Зауставља рекламе, праћење и обавештења о колачићима
+
+Point non apre questo tipo di indirizzo.
+Point не отвара ову врсту адресе.
+
+Questo sito non si lascia mostrare dentro un altro.
+Овај сајт не дозвољава приказ унутар другог.
+
+Il server ha risposto con l'errore
+Сервер је одговорио грешком
+
+Non c'è abbastanza memoria per questa pagina.
+Нема довољно меморије за ову страницу.
+
+La pagina continua a mandare altrove: fermata.
+Страница стално преусмерава другде: заустављено.
+
+Il file non si legge.
+Датотека не може да се прочита.
+
+Il file è troppo grande per questa pagina.
+Датотека је превелика за ову страницу.
+
+In questa pagina non c'è un testo da leggere.
+На овој страници нема текста за читање.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Прегледач justOS-а: лаган, брз и без реклама.
+
+Link è spento
+Link је искључен
+
+Nessun telefono
+Нема телефона
+
+Solo file, non cartelle
+Само датотеке, не фасцикле
+
+Niente da comprimere
+Нема шта да се компримује
+
+Niente da comprimere.
+Нема шта да се компримује.
+
+Estrai testo
+Извуци текст
+
+Nessun testo
+Нема текста
+
+Nessun file da inviare.
+Нема датотека за слање.
+
+Non inviato: {}.
+Није послато: {}.
+
+Il file va al telefono.
+Датотека је на путу ка телефону.
+
+{} file vanno al telefono.
+Датотеке на путу ка телефону: {}.
+
+Troppi file per un archivio.
+Превише датотека за једну архиву.
+
+Non si legge {}.
+Не могу да прочитам {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Превелико за архиву (преко 512 MB).
+
+Non si scrive l'archivio qui.
+Архива не може да се упише овде.
+
+Nessun testo in questi file.
+Нема текста у овим датотекама.
+
+Troppo grande (oltre 512 MB).
+Превелико (преко 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Нема читљивог текста (можда је скенирано).
+
+Testo copiato, ma non si salva qui.
+Текст је копиран, али не може да се сачува овде.
+
+{} parole copiate negli appunti e in {}.
+Копирано речи: {} – у оставу и у {}.
+
+{} parole copiate negli appunti.
+Копирано речи у оставу: {}.
+
+il sistema non si mette in pausa
+систем не може да се паузира
+
+il programma non c'è più
+програма више нема
+
+Scrivi un nome
+Унесите име
+
+Al massimo 63 caratteri
+Највише 63 знака
+
+Non può iniziare o finire con un trattino
+Не може почети ни завршити цртицом
+
+Solo lettere senza accenti, cifre e trattini
+Само слова без акцената, цифре и цртице
+
+dispositivo non trovato
+уређај није пронађен
+
+non si può scrivere in Scaricati
+не може да се уписује у Преузимања
+
+disco pieno
+диск је пун
+
+lettura non riuscita
+читање није успело
+
+Sospensione non riuscita
+Успављивање није успело
+
+L'app si è chiusa per un errore.
+Апликација је затворена због грешке.
+
+Non è un file torrent valido.
+Није исправна torrent датотека.
+
+Il link magnet non è valido.
+Magnet веза није исправна.
+
+Non si scarica: {}
+Не може да се преузме: {}
+
+Il server risponde con l'errore {}.
+Сервер одговара грешком {}.
+
+Un file scaricato è più corto di prima.
+Преузета датотека је краћа него раније.
+
+Non si scrive sul disco: {}
+Не може да се уписује на диск: {}
+
+Questo torrent non si può leggere.
+Овај торент не може да се прочита.
+
+Servono {} liberi sul disco, ce ne sono {}.
+На диску је потребно {} слободног простора, а има {}.
+
+Il download è finito: è in Scaricati.
+Преузимање је завршено: налази се у Преузимањима.
+
+{} · {} · {} connessi
+{} · {} · повезаних: {}
+
+{} · {} · {} connessi{}
+{} · {} · повезаних: {}{}
+
+Finito · {} · condivido a {}
+Завршено · {} · дели се брзином {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Торент клијент justOS-а. Претражује слободна дела из Internet Archive-а, отвара magnet везе и .torrent датотеке, и из прегледача, и наставља преузимања после поновног покретања. Датотеке иду у Преузимања. Већ је део система: инсталирање га само укључује, без преузимања. Још не шифрује саобраћај и не прихвата долазне везе.
+
+Aggiornamento disponibile
+Доступно ажурирање
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Изашао је justOS {}: наћи ћете га међу издањима на GitHub-у.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Изашао је justOS {}: овај рачунар није покренут са диска са слотовима, па га инсталирајте ручно.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} је спреман за инсталацију: наћи ћете га у „О овом рачунару“.
+
+nessun aggiornamento di sistema
+нема ажурирања система
+
+sto già aggiornando
+ажурирање је већ у току
+
+justOS {} è pronto
+justOS {} је спреман
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Покреће се при следећем покретању: покрените поново кад желите.
+
+Aggiornamento di sistema non riuscito
+Ажурирање система није успело
+
+Campo minato
+Минолов
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Број казује колико мина додирује поље. Кликните да откријете, десни клик (или F) за заставицу. Три нивоа: лак, средњи и тежак. Први потез никад није мина.
+
+Partita
+Игра
+
+Livello
+Ниво
+
+Nuova partita
+Нова игра
+
+Metti o togli la bandierina
+Постави или уклони заставицу
+
+Facile
+Лако
+
+Difficile
+Тешко
+
+Hai vinto!
+Победили сте!
+
+Boom!
+Бум!
+
+In {} secondi
+За {} секунди
+
+Mancavano {} celle
+Преостала поља: {}
+
+Clic per un'altra partita
+Кликните за нову игру
+
+Disegno
+Цртеж
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Оловка, четкица и гумица у три величине, линије, правоугаоници и кругови, кантица за попуњавање површина и палета од четрнаест боја. Опозовите последње кораке и чувајте цртеже у фасцикли Слике, где их отвара апликација Фотографије.
+
+Cerchio
+Круг
+
+Riempi
+Попуни
+
+ in Immagini
+ у Сликама
+
+Salvato come «{}»
+Сачувано као „{}“
+
+Salvato{} come «{}»
+Сачувано{} као „{}“
+
+Aperto «{}»
+Отворено: „{}“
+
+Non è un'immagine QOI
+Није QOI слика
+
+Disegno apre le immagini QOI
+Цртеж отвара QOI слике
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Померајте све плочице стрелицама: кад се додирну две плочице са истим бројем, постају једна двоструке вредности. Сваки потез доноси нову плочицу. Можете ли да стигнете до 2048? Најбољи резултат се чува.
+
+PUNTI
+ПОЕНИ
+
+RECORD
+РЕКОРД
+
+Unisci le tessere fino a 2048
+Спајајте плочице до 2048
+
+Continua per un punteggio più alto
+Наставите за већи резултат
+
+Premi un tasto freccia
+Притисните стрелицу
+
+Fine partita
+Крај игре
+
+{} punti
+{} поена
+
+Invio per ricominciare
+Enter за нови почетак
+
+Serpente
+Змија
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Класична игра змије: управљајте стрелицама, размакница паузира. Што више јабука поједете, змија је дужа и бржа.
+
+Pronto?
+Спремни?
+
+Premi una freccia per partire
+Притисните стрелицу за почетак
+
+Spazio per riprendere
+Space за наставак
+
+{} mele
+Јабуке: {}
+
+Invio o clic per ricominciare
+Enter или клик за нови почетак
+
+Sudoku
+Судоку
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Свака игра је нова и има само једно решење. Три нивоа тежине, оловка за белешке, грешке обележене црвеним и штоперица.
+
+TEMPO
+ВРЕМЕ
+
+Errori: {}
+Грешке: {}
+
+Matita: sì
+Оловка: да
+
+Matita: no
+Оловка: не
+
+Risolto!
+Решено!
+
+In {}:{} con {} errori
+За {}:{}, грешке: {}
+
+Clic per una nuova partita
+Кликните за нову игру
+
+Tris
+Икс-окс
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Поређајте три икса пре него што justOS поређа три окса. На лаком нивоу рачунар понекад погреши; на тешком никад не губи.
+
+Pareggio
+Нерешено
+
+Vince justOS
+Побеђује justOS
+
+Tocca a te (X)
+Ваш ред (X)
+
+justOS ci pensa…
+justOS размишља…
+
+vuota
+празно
+
+gestito
+управљано
+
+alle
+у
+
+ieri
+јуче
+
+oggi
+данас
+
+collegato
+повезан
+
+associato
+упарен
+
+tastiera
+тастатура
+
+mouse
+миш
+
+dispositivo
+уређај
+
+cuffie
+слушалице
+
+Mouse
+Миш
+
+Tastiera e mouse
+Тастатура и миш
+
+Cuffie o cassa
+Слушалице или звучник
+
+aperta
+отворена
+
+disponibile
+доступна
+
+installato
+инсталиран
+
+scaricato
+преузето
+
+scarico
+преузимање
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Јабуке {}   ·   Рекорд {}
+
+TEMPO DEL GIRO
+ВРЕМЕ КРУГА
+
+TOTALE
+УКУПНО
+
+Ho guardato in {} cartelle.
+Прегледано фасцикли: {}.
+
+PIN
+PIN
+
+{} in pausa
+Паузирано: {}
+
+memoria
+меморија
+
+batteria
+батерија
+
+Abbinato a «{}»
+Упарено са „{}“
+
+romperebbe
+би покварио
+
+disco
+диск
+
+altro
+друго
+
+formattazione
+форматирање
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Чист систем: Point, Датотеке и Управљање дисковима. Ускоро: мапа простора на диску, претходне верзије датотека и потпуна деинсталација.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords за свирање (акорди, штимер, метроном и режим за бину), Audacity за снимање и уређивање звука, MuseScore за писање нота.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, прегледач докумената, Xournal++ за руком писане белешке и Tesseract за текст на сликама. Ускоро: режим фокуса са помодоро тајмером, радне површине сачуване као сесије и белешке на снимцима екрана.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Напред
+
+India
+Индија
+
+Mine {}
+Мине {}
+
+Salvato in Immagini come «{}»
+Сачувано у Сликама као „{}“
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Ви {}  ·  Нерешено {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Има сопствени мотор, писан у Rust-у заједно са системом: модерне стилове, слике, обрасце и скрипте страница, и веб апликација. Са картицама, обележивачима, историјом, претрагом на страници, приказом за читање, зумом и преузимањима; рекламе и обавештења о колачићима блокирају се пре учитавања. Видео се не репродукује на страници: један клик га преузима.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+никад
+
+consentita
+дозвољена
+
+consentite
+дозвољене
+
+negata
+одбијена
+
+negate
+одбијене
+
+telefono
+телефон
+
+altri
+још
+
+{} · {} core
+{} · језгара: {}
+
+{} × {} · {} monitor
+{} × {} · монитора: {}
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Додавање…
+
+In Immagini: {}
+У Сликама: {}
+
+In Immagini › Ritagli
+У Слике › Snips
+
+l'id va scritto in minuscolo, senza spazi
+id мора бити малим словима, без размака
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Отворите JustOS Connect на телефону, на истој Wi-Fi мрежи, и додирните овај рачунар.
+
+Accendi Connect per collegare un telefono.
+Укључите Connect да повежете телефон.
+
+L'app per Android: justos.dev/connect
+Апликација за Android: justos.dev/connect
+
+Bem-vindo.txt
+Добро дошли.txt
+
+Nessuna rete trovata.
+Није пронађена ниједна мрежа.
+
+chiavetta USB
+USB меморија
+
+scheda di memoria
+меморијска картица
+
+un disco esterno
+спољни диск
+
+{}/Disegno {}.qoi
+{}/Цртеж {}.qoi
+
+Disegno.qoi
+Цртеж.qoi
+
+{} app consentita
+Дозвољене апликације: {}
+
+{} app consentite
+Дозвољене апликације: {}
+
+{} negata
+Одбијено: {}
+
+{} negate
+Одбијено: {}
+
+{} app consentita, {} negata
+Дозвољене апликације: {}, одбијено: {}
+
+{} app consentita, {} negate
+Дозвољене апликације: {}, одбијено: {}
+
+{} app consentite, {} negata
+Дозвољене апликације: {}, одбијено: {}
+
+{} app consentite, {} negate
+Дозвољене апликације: {}, одбијено: {}
+
+Visualizzatore di documenti
+Прегледач докумената
+
+Solitario
+Пасијанс
+
+App Android
+Android апликације
+
+@Shift+
+Shift+
+
+@Space
+Space
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Горе
+
+@Down
+Доле
+
+@Left
+Лево
+
+@Right
+Десно
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Слање
+
+@Receiving
+Пријем
+
+@Sent
+Послато
+
+@Latest
+Најновија
+
+@to
+за
+
+@app allowed
+апликација дозвољено
+
+@apps allowed
+апликација дозвољено
+
+@denied
+одбијено
+
+@First
+Прва
+
+@Last
+Последња
+
+@of
+од
+
+@at
+у
+
+@lunedì
+понедељак
+
+@martedì
+уторак
+
+@mercoledì
+среда
+
+@giovedì
+четвртак
+
+@venerdì
+петак
+
+@sabato
+субота
+
+@domenica
+недеља
+
+@letter0
+По
+
+@letter1
+Ут
+
+@letter2
+Ср
+
+@letter3
+Че
+
+@letter4
+Пе
+
+@letter5
+Су
+
+@letter6
+Не
+
+@gennaio
+јануар
+
+@febbraio
+фебруар
+
+@marzo
+март
+
+@aprile
+април
+
+@maggio
+мај
+
+@giugno
+јун
+
+@luglio
+јул
+
+@agosto
+август
+
+@settembre
+септембар
+
+@ottobre
+октобар
+
+@novembre
+новембар
+
+@dicembre
+децембар
+
+@app File
+Датотеке
+
+@reminders
+Испробајте justOS апликације\nИзаберите позадину у Подешавањима\n[x] Покрените justOS\n
+
+@notes welcome
+Добро дошли у Белешке\n\nПишите своје идеје овде: први ред постаје наслов и све се само чува.\n\nНеколико пречица:\n• Ctrl+N нова белешка\n• Ctrl+F претрага свих белешки\n• Ctrl+L листа са набрајањем\n• Ctrl+P закачите белешку на врх\n
