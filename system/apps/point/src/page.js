@@ -671,16 +671,13 @@
     hasPointerCapture() { return false; }
     requestFullscreen() { return enterFull(this); }
     webkitRequestFullscreen() { enterFull(this); }
-    animate(frames) {
-      // The end of the animation, at once.
-      const last = Array.isArray(frames) ? frames[frames.length - 1] : null;
-      const a = new EventTarget();
-      const done = Promise.resolve(a);
-      Object.assign(a, { playState: 'finished', currentTime: 0, effect: null, finished: done, ready: done, cancel() { }, play() { }, pause() { }, finish() { }, reverse() { }, commitStyles() { if (last && this.style) Object.assign(this.style, last); }, persist() { }, updatePlaybackRate() { } });
-      timer(() => { const e = new Event('finish'); a.dispatchEvent(e); }, 1, false, []);
+    animate(frames, options) {
+      const a = new Animation(new KeyframeEffect(this, frames, options));
+      if (options && typeof options === 'object' && options.id) a.id = options.id;
+      a.play();
       return a;
     }
-    getAnimations() { return []; }
+    getAnimations(o) { return [...moving].filter(a => { const t = a.effect && a.effect.target; return t === this || (o && o.subtree && t && this.contains(t)); }); }
     _copy() {
       const copy = make(this.localName, this._ns);
       Object.assign(copy.attrs, this.attrs);
@@ -689,6 +686,157 @@
       if (this._checked !== undefined) copy._checked = this._checked;
       return copy;
     }
+  }
+  // Animations made by scripts: here is their time, the page shows them.
+  const moving = new Set(), acting = [];
+  let animated = 0;
+  const WAYS = ['normal', 'reverse', 'alternate', 'alternate-reverse'], FILLS = ['none', 'backwards', 'forwards', 'both'];
+  function keyframes(all) {
+    if (!all) return [];
+    if (typeof all[Symbol.iterator] !== 'function') {
+      const { offset, easing, composite, ...rest } = all, out = [];
+      for (const [name, v] of Object.entries(rest)) {
+        const vs = Array.isArray(v) ? v : [v];
+        vs.forEach((x, i) => {
+          const at = Array.isArray(offset) && offset[i] !== undefined ? offset[i] : vs.length === 1 ? 1 : i / (vs.length - 1);
+          let f = out.find(f => f.offset === at);
+          if (!f) out.push(f = { offset: at, easing: 'linear', composite: 'auto' });
+          f[name] = x;
+          if (easing) f.easing = Array.isArray(easing) ? easing[i % easing.length] : easing;
+        });
+      }
+      all = out.sort((a, b) => a.offset - b.offset);
+    }
+    const out = [...all].map(f => Object.assign({ offset: null, easing: 'linear', composite: 'auto' }, f)), n = out.length;
+    const at = out.map(f => f.offset === null || f.offset === undefined ? null : +f.offset);
+    if (n && at[n - 1] === null) at[n - 1] = 1;
+    if (n > 1 && at[0] === null) at[0] = 0;
+    for (let i = 1; i < n; i++) if (at[i] === null) {
+      let j = i;
+      while (at[j] === null) j++;
+      const from = at[i - 1], step = (at[j] - from) / (j - i + 1);
+      for (let k = i; k < j; k++) at[k] = from + step * (k - i + 1);
+    }
+    return out.map((f, i) => Object.assign(f, { computedOffset: at[i] }));
+  }
+  class KeyframeEffect {
+    constructor(target, frames, options) {
+      if (target instanceof KeyframeEffect) { frames = target._frames; options = target._timing; target = target.target; }
+      this.target = target || null; this.pseudoElement = (options && options.pseudoElement) || null; this.composite = (options && options.composite) || 'replace';
+      this._timing = { delay: 0, endDelay: 0, fill: 'auto', iterationStart: 0, iterations: 1, duration: 'auto', direction: 'normal', easing: 'linear' };
+      this._time(typeof options === 'number' ? { duration: options } : options);
+      this._frames = keyframes(frames);
+    }
+    _time(o) { for (const k in this._timing) if (o && o[k] !== undefined) this._timing[k] = o[k]; if (!(+this._timing.iterations >= 0)) throw new TypeError('iterations must not be negative'); }
+    get _last() { return +this._timing.duration || 0; }
+    get _end() { const t = this._timing; return Math.max(0, +t.delay + (this._last ? this._last * t.iterations : 0) + +t.endDelay); }
+    getKeyframes() { return this._frames.map(f => Object.assign({}, f)); }
+    setKeyframes(f) { this._frames = keyframes(f); if (this._of) this._of._show(); }
+    getTiming() { return Object.assign({}, this._timing); }
+    updateTiming(o) { this._time(o); if (this._of) this._of._show(); }
+    getComputedTiming() {
+      const t = this.getTiming(), at = this._of ? this._of.currentTime : null, last = this._last;
+      if (t.fill === 'auto') t.fill = 'none';
+      t.duration = last; t.activeDuration = last ? last * t.iterations : 0; t.endTime = this._end; t.localTime = at;
+      const on = at === null ? -1 : at - t.delay, over = on >= t.activeDuration;
+      if (at === null || (on < 0 && !/backwards|both/.test(t.fill)) || (over && !/forwards|both/.test(t.fill))) { t.progress = t.currentIteration = null; return t; }
+      const turns = last ? Math.min(Math.max(on, 0) / last, t.iterations) : t.iterations;
+      let n = Math.floor(turns), p = turns === Infinity ? 1 : turns - n;
+      if (over && p === 0 && n > 0) { n--; p = 1; }
+      const w = WAYS.indexOf(t.direction), back = w === 1 || (w > 1 && (n % 2 === 1) === (w === 2));
+      t.currentIteration = n; t.progress = back ? 1 - p : p;
+      return t;
+    }
+  }
+  class Animation extends EventTarget {
+    constructor(effect, timeline) {
+      super();
+      this._n = ++animated; this.id = ''; this._rate = 1; this._start = null; this._held = null; this._over = false; this.replaceState = 'active'; this.onfinish = this.oncancel = this.onremove = null;
+      this.timeline = timeline === undefined ? document.timeline : timeline; this._effect = effect || null; if (effect) effect._of = this;
+      this.ready = Promise.resolve(this); this._promise();
+    }
+    get effect() { return this._effect; }
+    set effect(e) { this._drop(); this._effect = e; if (e) e._of = this; this._show(); }
+    get pending() { return false; }
+    _promise() { this.finished = new Promise((yes, no) => { this._yes = yes; this._no = no; }); this.finished.catch(() => { }); this._over = false; }
+    get _end() { return this._effect ? this._effect._end : 0; }
+    get currentTime() {
+      if (this._held !== null) return this._held;
+      if (this._start === null) return null;
+      const t = (now() - this._start) * this._rate;
+      return this._rate > 0 ? Math.min(t, this._end) : Math.max(t, 0);
+    }
+    set currentTime(t) {
+      if (t === null) return;
+      t = +t;
+      if (this._start === null) this._held = t; else this._start = now() - t / (this._rate || 1);
+      if (this._over && t < this._end) this._promise();
+      this._show();
+    }
+    get startTime() { return this._start; }
+    set startTime(t) { this._start = t === null ? null : +t; if (t !== null) this._held = null; this._show(); }
+    get playbackRate() { return this._rate; }
+    set playbackRate(r) { const t = this.currentTime; this._rate = +r; if (this._start !== null && t !== null) this._start = now() - t / (this._rate || 1); this._show(); }
+    updatePlaybackRate(r) { this.playbackRate = r; }
+    get playState() {
+      const t = this.currentTime;
+      if (t === null) return 'idle';
+      if (this._start === null) return this._over ? 'finished' : 'paused';
+      return (this._rate > 0 && t >= this._end) || (this._rate < 0 && t <= 0) ? 'finished' : 'running';
+    }
+    play() {
+      let t = this.currentTime;
+      if (this._rate >= 0 && (t === null || t < 0 || t >= this._end)) t = 0;
+      else if (this._rate < 0 && (t === null || t <= 0 || t > this._end)) { if (this._end === Infinity) throw new DOMException('It never ends', 'InvalidStateError'); t = this._end; }
+      if (this._over) this._promise();
+      this._held = null; this._start = now() - t / (this._rate || 1);
+      this._show();
+    }
+    pause() { const t = this.currentTime; this._held = t === null ? 0 : t; this._start = null; this._show(); }
+    reverse() { this._rate = -this._rate; const t = this.currentTime; if (this._start !== null && t !== null) this._start = now() - t / this._rate; this.play(); }
+    finish() {
+      if (!this._rate || (this._rate > 0 && this._end === Infinity)) throw new DOMException('It never ends', 'InvalidStateError');
+      const t = this._rate > 0 ? this._end : 0;
+      this._held = null; this._start = now() - t / this._rate; this._show();
+    }
+    cancel() {
+      if (this.playState !== 'idle') { this._no(new DOMException('The animation was cancelled', 'AbortError')); this._promise(); timer(() => this._say('cancel'), 0, false, []); }
+      this._held = this._start = null; this._drop();
+    }
+    persist() { this.replaceState = 'persisted'; }
+    commitStyles() {
+      const e = this._effect, f = e && e.target && e._frames[(this._rate < 0) !== (e._timing.direction === 'reverse') ? 0 : e._frames.length - 1];
+      if (f) for (const [k, v] of this._css(f)) e.target.style.setProperty(k, v);
+    }
+    _css(f) { return Object.entries(f).filter(([k]) => !['offset', 'computedOffset', 'easing', 'composite'].includes(k)).map(([k, v]) => [k === 'cssOffset' ? 'offset' : dashed(k), String(v)]); }
+    _say(type) { const e = new Event(type); e.currentTime = this.currentTime; e.timelineTime = now(); this.dispatchEvent(e); }
+    _drop() { clearTimer(this._timer); this._timer = 0; moving.delete(this); const e = this._effect; if (this._shown && e && e.target) acting.push({ id: e.target._id, n: this._n, stop: true }); this._shown = false; }
+    _show() {
+      clearTimer(this._timer); this._timer = 0;
+      const e = this._effect, t = this.currentTime;
+      if (t === null) return this._drop();
+      if (!e) return;
+      const o = e._timing, back = this._rate < 0, rate = Math.abs(this._rate) || 1, state = this.playState, held = state === 'paused' || !this._rate;
+      const fill = Math.max(0, FILLS.indexOf(o.fill)), done = state === 'finished';
+      const keeps = !done || (back ? fill & 1 : fill & 2);
+      if (!keeps) this._drop();
+      else {
+        moving.add(this);
+        if (e.target && !e.pseudoElement) {
+          let way = Math.max(0, WAYS.indexOf(o.direction)), at = t, delay = +o.delay, f = fill;
+          if (back) {
+            // Backwards is the same from its other end.
+            const even = way > 1 && o.iterations % 2 === 0;
+            way = even ? way : way ^ 1; at = e._end - t; delay = +o.endDelay; f = (fill & 1) << 1 | fill >> 1;
+          }
+          acting.push({ id: e.target._id, n: this._n, frames: e._frames.map(k => [k.computedOffset, this._css(k).map(([k, v]) => k + ':' + v).join(';'), k.easing || 'linear']), last: e._last / rate, delay: delay / rate, count: o.iterations === Infinity ? -1 : +o.iterations, way, fill: f, ease: o.easing || 'linear', at: at / rate, held });
+          this._shown = true;
+        }
+      }
+      if (done) { if (!this._over) this._finish(); }
+      else if (!held) { const left = (back ? t : this._end - t) / rate; if (left < 2e9) this._timer = timer(() => { this._timer = 0; this._show(); }, Math.max(0, left) + 1, false, []); }
+    }
+    _finish() { this._over = true; this._yes(this); timer(() => this._say('finish'), 0, false, []); }
   }
   for (const [n, get] of [['offsetWidth', b => b[2]], ['offsetHeight', b => b[3]], ['clientWidth', b => b[2]], ['clientHeight', b => b[3]], ['scrollWidth', b => b[2]], ['scrollHeight', b => b[3]], ['offsetTop', b => b[1]], ['offsetLeft', b => b[0]]])
     Object.defineProperty(Element.prototype, n, { get() { return Math.round(get(this._box())); }, set() { }, configurable: true, enumerable: true });
@@ -1823,7 +1971,7 @@
     queryCommandValue(n) { return commandValue(n); }
     queryCommandIndeterm() { return false; }
     getSelection() { return selection; }
-    getAnimations() { return []; }
+    getAnimations() { return [...moving]; }
     startViewTransition(f) { const d = Promise.resolve(typeof f === 'function' ? f() : f && f.update && f.update()); return { finished: d, ready: d, updateCallbackDone: d, skipTransition() { } }; }
     exitFullscreen() { return leaveFull(); }
     webkitExitFullscreen() { leaveFull(); }
@@ -4011,6 +4159,7 @@
     if (mark !== marked) { marked = mark; out.caret = mark ? JSON.parse(mark) : false; }
     if (mails.length) out.mail = mails.splice(0);
     if (ups.length) out.up = ups.splice(0).pop();
+    if (acting.length) out.play = acting.splice(0);
     if (films.length) out.films = films.splice(0);
     if (errands.length) out.errands = errands.splice(0);
     if (post) { out.post = post; post = null; }
@@ -4146,7 +4295,7 @@
           case 'min-height': return view.height >= pixels(v);
           case 'max-height': return view.height <= pixels(v);
           case 'orientation': return (v === 'landscape') === view.width >= view.height;
-          case 'prefers-reduced-motion': return v !== 'no-preference';
+          case 'prefers-reduced-motion': return v === 'no-preference';
           case 'prefers-color-scheme': return v === (view.dark ? 'dark' : 'light');
           case 'hover': case 'any-hover': return v !== 'none';
           case 'pointer': case 'any-pointer': return v !== 'coarse' && v !== 'none';
@@ -4348,7 +4497,7 @@
   class HTMLCollection { static [Symbol.hasInstance](v) { return Array.isArray(v) && typeof v.namedItem === 'function'; } }
   Object.assign(window, kinds, interfaces, {
     window, self: window, top: window, parent: window, frames: window, globalThis: window, closed: false, opener: null, name: '', length: 0, origin: '', isSecureContext: true, crossOriginIsolated: false, frameElement: null, event: undefined, devicePixelRatio: 1, screenX: 0, screenY: 0, screenLeft: 0, screenTop: 0,
-    document, EventTarget, Window, Node, Element, HTMLElement, SVGElement, SVGSVGElement: SVGElement, SVGGraphicsElement: SVGElement, SVGPathElement: SVGElement, MathMLElement: SVGElement, CharacterData, Text, Comment, CDATASection: Text, DocumentFragment: Fragment, ShadowRoot, Document, HTMLDocument: Document, XMLDocument: Document, DocumentType: class DocumentType { }, Attr, XPathEvaluator, XPathResult: { ORDERED_NODE_ITERATOR_TYPE: 5, ORDERED_NODE_SNAPSHOT_TYPE: 7, FIRST_ORDERED_NODE_TYPE: 9 }, NodeList, HTMLCollection, NamedNodeMap: class NamedNodeMap { }, DOMTokenList, DOMException, DOMRect, DOMRectReadOnly: DOMRect, DOMParser, XMLSerializer, Range, Selection, DataTransfer, DataTransferItem, DataTransferItemList, StaticRange: Range, NodeFilter, TreeWalker, NodeIterator: TreeWalker,
+    document, EventTarget, Animation, KeyframeEffect, AnimationEffect: KeyframeEffect, DocumentTimeline: class DocumentTimeline { }, Window, Node, Element, HTMLElement, SVGElement, SVGSVGElement: SVGElement, SVGGraphicsElement: SVGElement, SVGPathElement: SVGElement, MathMLElement: SVGElement, CharacterData, Text, Comment, CDATASection: Text, DocumentFragment: Fragment, ShadowRoot, Document, HTMLDocument: Document, XMLDocument: Document, DocumentType: class DocumentType { }, Attr, XPathEvaluator, XPathResult: { ORDERED_NODE_ITERATOR_TYPE: 5, ORDERED_NODE_SNAPSHOT_TYPE: 7, FIRST_ORDERED_NODE_TYPE: 9 }, NodeList, HTMLCollection, NamedNodeMap: class NamedNodeMap { }, DOMTokenList, DOMException, DOMRect, DOMRectReadOnly: DOMRect, DOMParser, XMLSerializer, Range, Selection, DataTransfer, DataTransferItem, DataTransferItemList, StaticRange: Range, NodeFilter, TreeWalker, NodeIterator: TreeWalker,
     CSSStyleDeclaration, CSSStyleSheet, StyleSheet: CSSStyleSheet, CSSRule: class CSSRule { }, CSS, customElements, CustomElementRegistry: class CustomElementRegistry { },
     MediaSource, SourceBuffer, MediaError, TextTrack, CanvasRenderingContext2D, CanvasGradient, Path2D, ImageData, Image, Audio, Option,
     MutationObserver, IntersectionObserver, ResizeObserver, PerformanceObserver, IntersectionObserverEntry: class IntersectionObserverEntry { get isIntersecting() { return true; } get intersectionRatio() { return 1; } },
@@ -4520,6 +4669,17 @@
         under = to;
       }
       if (to) { to.dispatchEvent(mouse('pointermove')); to.dispatchEvent(mouse('mousemove')); }
+      return '';
+    },
+    // What happened to the animations and transitions of the page.
+    stirred(all) {
+      for (const [id, type, name, after, part] of all) {
+        const el = byId.get(id);
+        if (!el) continue;
+        const animation = type.startsWith('animation');
+        const e = new (animation ? AnimationEvent : TransitionEvent)(type, Object.assign({ bubbles: true, cancelable: !animation, elapsedTime: after, pseudoElement: ['', '::before', '::after'][part] }, animation ? { animationName: name } : { propertyName: name }));
+        el.dispatchEvent(e);
+      }
       return '';
     },
     // What happened to a film; what its controls are used for.

@@ -103,6 +103,41 @@ pub struct Boxes {
 }
 
 impl Boxes {
+    /// Like [`Boxes::swap`]; gives the places of the page that look different for it:
+    /// `None` when that is not known.
+    pub fn swap_seen(&mut self, by: &BTreeMap<usize, Rc<Style>>, spots: &BTreeMap<usize, crate::paint::Spot>, dom: &Dom) -> Option<Vec<[f32; 4]>> {
+        let mut ids = Vec::new();
+        let mut known = true;
+        for (i, b) in self.all.iter().enumerate() {
+            if by.contains_key(&(Rc::as_ptr(&b.style) as usize)) {
+                known &= b.style.moving || b.style.motion.is_some();
+                // Theirs is the background of the window.
+                known &= !b.node.is_some_and(|n| matches!(dom.tag(n), "html" | "body"));
+                ids.push(i);
+            }
+            if let Kind::Lines(run) = &b.kind {
+                known &= !run.spans.iter().any(|s| !Rc::ptr_eq(&s.style, &b.style) && by.contains_key(&(Rc::as_ptr(&s.style) as usize)));
+            }
+        }
+        let mut out = Vec::new();
+        let look = |all: &[Bx], out: &mut Vec<[f32; 4]>| {
+            for i in &ids {
+                let (Some(p), b) = (spots.get(i), &all[*i]) else { continue };
+                if p.tilted {
+                    return false;
+                }
+                let q = turned(b);
+                let k = b.spill + 1.0;
+                out.push([q[0] - b.x + p.x - k, q[1] - b.y + p.y - k, q[2] - b.x + p.x + k, q[3] - b.y + p.y + k]);
+            }
+            true
+        };
+        known &= look(&self.all, &mut out);
+        self.swap(by);
+        known &= look(&self.all, &mut out);
+        known.then_some(out)
+    }
+
     /// Puts styles that only look different in place of the old ones.
     pub fn swap(&mut self, by: &BTreeMap<usize, Rc<Style>>) {
         for b in &mut self.all {

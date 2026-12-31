@@ -25,6 +25,11 @@ pub enum Fx {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
         pub enum Prop { Custom, $($id,)* }
+        impl Prop {
+            pub fn name(self) -> &'static str {
+                match self { Prop::Custom => "", $(Prop::$id => $name,)* }
+            }
+        }
         static BY_NAME: &[(&str, Prop)] = &[$(($name, Prop::$id), $(($also, Prop::$id),)*)*];
     };
 }
@@ -71,8 +76,12 @@ props! {
     ObjectFit "object-fit"; ObjectPosition "object-position"; AspectRatio "aspect-ratio"; VerticalAlign "vertical-align"; TextOverflow "text-overflow";
     LineClamp "-webkit-line-clamp", "line-clamp"; Content "content"; TableLayout "table-layout"; Fill "fill"; Stroke "stroke"; Filter "filter", "-webkit-filter"; BackdropFilter "backdrop-filter", "-webkit-backdrop-filter"; ScrollbarWidth "scrollbar-width"; Clip "clip"; ClipPath "clip-path";
     Animation "animation", "-webkit-animation"; AnimationName "animation-name", "-webkit-animation-name"; AnimationFill "animation-fill-mode", "-webkit-animation-fill-mode";
+    AnimationDuration "animation-duration", "-webkit-animation-duration"; AnimationDelay "animation-delay", "-webkit-animation-delay"; AnimationEase "animation-timing-function", "-webkit-animation-timing-function";
+    AnimationCount "animation-iteration-count", "-webkit-animation-iteration-count"; AnimationWay "animation-direction", "-webkit-animation-direction"; AnimationState "animation-play-state", "-webkit-animation-play-state";
+    Transition "transition", "-webkit-transition"; TransitionProperty "transition-property", "-webkit-transition-property"; TransitionDuration "transition-duration", "-webkit-transition-duration";
+    TransitionDelay "transition-delay", "-webkit-transition-delay"; TransitionEase "transition-timing-function", "-webkit-transition-timing-function";
     ColumnCount "column-count"; Columns "columns"; Appearance "appearance", "-webkit-appearance"; CaptionSide "caption-side"; CounterReset "counter-reset"; CounterIncrement "counter-increment";
-    AccentColor "accent-color"; Ignored "transition", "-webkit-font-smoothing", "user-select", "resize", "will-change", "scroll-behavior", "tab-size", "isolation", "mix-blend-mode", "touch-action";
+    AccentColor "accent-color"; Ignored "-webkit-font-smoothing", "user-select", "resize", "will-change", "scroll-behavior", "tab-size", "isolation", "mix-blend-mode", "touch-action";
 }
 
 impl Prop {
@@ -225,6 +234,8 @@ pub struct Shadow {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Move {
     By(Len, Len),
+    /// Degrees.
+    Turn(f32),
     Matrix([f32; 4]),
 }
 
@@ -413,8 +424,9 @@ pub struct Style {
     pub content: Option<Vec<Piece>>,
     pub fixed_table: bool,
     pub hidden_clip: bool,
-    pub animation: String,
-    pub fills: bool,
+    pub motion: Option<Rc<crate::motion::Motion>>,
+    /// It is on its way to another look.
+    pub moving: bool,
     pub columns: u32,
     pub plain: bool,
     pub caption_below: bool,
@@ -533,8 +545,8 @@ impl Default for Style {
             content: None,
             fixed_table: false,
             hidden_clip: false,
-            animation: String::new(),
-            fills: false,
+            motion: None,
+            moving: false,
             columns: 0,
             plain: false,
             caption_below: false,
@@ -599,6 +611,11 @@ impl Style {
         self.accent = p.accent;
     }
 
+    /// Whether what is inside an element looks the same with either.
+    pub fn same_for_kids(&self, o: &Style) -> bool {
+        self.child() == o.child()
+    }
+
     /// Whether both take the same room, whatever their colors.
     pub fn same_shape(&self, o: &Style) -> bool {
         let mut a = self.clone();
@@ -630,6 +647,8 @@ impl Style {
         a.radius = o.radius.clone();
         a.untouchable = o.untouchable;
         a.accent = o.accent;
+        a.motion = o.motion.clone();
+        a.moving = o.moving;
         a == *o
     }
 
@@ -659,6 +678,14 @@ impl Style {
         !self.moves.is_empty() || self.translate.is_some() || self.scale.is_some() || self.rotate != 0.0
     }
 
+    /// What is transformed is painted apart, and holds what is out of the flow.
+    pub fn lift(&mut self) {
+        if self.pos == Pos::Static && self.moved() {
+            self.pos = Pos::Relative;
+            self.inset = Style::default().inset;
+        }
+    }
+
     /// The transform for a box `w` by `h`: a matrix and a shift.
     pub fn transform(&self, w: f32, h: f32) -> ([f32; 4], f32, f32) {
         let mut m = [1.0, 0.0, 0.0, 1.0];
@@ -681,6 +708,7 @@ impl Style {
         for t in &self.moves {
             match t {
                 Move::By(dx, dy) => times(SAME, dx.px(w), dy.px(h)),
+                Move::Turn(d) => times(turned(*d), 0.0, 0.0),
                 Move::Matrix(k) => times(*k, 0.0, 0.0),
             }
         }
@@ -725,7 +753,7 @@ impl Style {
         self.set(prop, v, &self.units(cx), cx);
     }
 
-    fn copy(&mut self, prop: Prop, s: &Style) {
+    pub(crate) fn copy(&mut self, prop: Prop, s: &Style) {
         use Prop as P;
         macro_rules! take { ($($f:ident),*) => {{ $(self.$f = s.$f.clone();)* }}; }
         macro_rules! side { ($f:ident, $($i:expr),*) => {{ $(self.$f[$i] = s.$f[$i].clone();)* }}; }
@@ -810,7 +838,7 @@ impl Style {
             P::Content => take!(content),
             P::VerticalAlign => take!(valign),
             P::Fill => take!(fill),
-            P::Animation | P::AnimationName => take!(animation, fills),
+            P::Animation | P::AnimationName | P::Transition => take!(motion),
             P::Clip | P::ClipPath => take!(hidden_clip),
             _ => {}
         }
@@ -1194,12 +1222,9 @@ impl Style {
             P::Stroke => self.stroke = if v == "none" { Some(CLEAR) } else { color(v).map(|c| self.shade(c)) },
             P::Clip => self.hidden_clip = v.replace("px", "").replace([',', ' '], "").starts_with("rect(0000") || v.replace("px", "").replace([',', ' '], "").starts_with("rect(1111"),
             P::ClipPath => self.hidden_clip = matches!(v, "inset(50%)" | "inset(100%)" | "circle(0)" | "polygon(0 0,0 0,0 0,0 0)"),
-            P::Animation => {
-                self.animation = String::from(v);
-                self.fills = v.contains("forwards") || v.contains("both");
+            P::Animation | P::AnimationName | P::AnimationFill | P::AnimationDuration | P::AnimationDelay | P::AnimationEase | P::AnimationCount | P::AnimationWay | P::AnimationState | P::Transition | P::TransitionProperty | P::TransitionDuration | P::TransitionDelay | P::TransitionEase => {
+                Rc::make_mut(self.motion.get_or_insert_with(Default::default)).set(prop, v);
             }
-            P::AnimationName => self.animation = String::from(v),
-            P::AnimationFill => self.fills = v.contains("forwards") || v.contains("both"),
             P::ColumnCount | P::Columns => self.columns = words(v).into_iter().find_map(num).unwrap_or(0.0) as u32,
             P::Appearance => self.plain = v == "none",
             P::CaptionSide => self.caption_below = v == "bottom",
@@ -1726,7 +1751,7 @@ fn moves(v: &str, u: &Units) -> Vec<Move> {
             "scale" | "scale3d" => Move::Matrix([n(0).unwrap_or(1.0), 0.0, 0.0, n(1).or(n(0)).unwrap_or(1.0)]),
             "scaleX" | "scalex" => Move::Matrix([n(0).unwrap_or(1.0), 0.0, 0.0, 1.0]),
             "scaleY" | "scaley" => Move::Matrix([1.0, 0.0, 0.0, n(0).unwrap_or(1.0)]),
-            "rotate" | "rotateZ" => Move::Matrix(turned(deg(0))),
+            "rotate" | "rotateZ" => Move::Turn(deg(0)),
             "rotateX" => Move::Matrix([1.0, 0.0, 0.0, justmath::cos(deg(0).to_radians() as f64) as f32]),
             "rotateY" => Move::Matrix([justmath::cos(deg(0).to_radians() as f64) as f32, 0.0, 0.0, 1.0]),
             "skewX" | "skew" => Move::Matrix([1.0, tan(deg(1)), tan(deg(0)), 1.0]),

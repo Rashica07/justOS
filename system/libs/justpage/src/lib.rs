@@ -14,6 +14,7 @@ pub mod css;
 mod inline;
 mod layout;
 mod paint;
+pub mod motion;
 pub mod player;
 pub mod shelf;
 pub mod style;
@@ -342,6 +343,11 @@ pub struct Page {
     /// How tall the page is.
     pub height: f32,
     pub width: f32,
+    motions: motion::Motions,
+    /// Styles just left.
+    worn: Vec<Rc<Style>>,
+    /// Where what may move was last painted.
+    pub(crate) spots: core::cell::RefCell<BTreeMap<usize, paint::Spot>>,
 }
 
 impl Page {
@@ -365,6 +371,9 @@ impl Page {
             stuck: Default::default(),
             height: 0.0,
             width: 0.0,
+            motions: Default::default(),
+            worn: Vec::new(),
+            spots: Default::default(),
         }
     }
 
@@ -588,6 +597,11 @@ impl Page {
         let own = looks.own.clone();
         self.dom.nodes[n].looks = Some(looks);
         if own.display == style::Display::None {
+            if !self.motions.none() {
+                let mut keys = Vec::new();
+                self.dom.gather(n, &mut |d, k| keys.push(d.node(k).key));
+                keys.into_iter().for_each(|k| self.motions.forget(k));
+            }
             return;
         }
         for i in 0..self.dom.node(n).kids.len() {
@@ -644,20 +658,24 @@ impl Page {
         if self.dom.has(n, "data-full") {
             own.over_all();
         }
-        let own = Rc::new(own);
-        let extra = |part: Part| {
+        let extra = |own: &Style, part: Part| {
             let l = collect(part);
             if l.is_empty() {
                 return None;
             }
-            Some(Rc::new(self.computed(&l, own.child(), &own, root)))
+            Some(self.computed(&l, own.child(), own, root))
         };
-        let shown = |s: &Rc<Style>| s.content.is_some() && s.display != style::Display::None;
+        let shown = |s: &Style| s.content.is_some() && s.display != style::Display::None;
+        let before = extra(&own, Part::Before).filter(shown);
+        let after = extra(&own, Part::After).filter(shown);
+        let marker = extra(&own, Part::Marker).map(Rc::new);
+        let placeholder = extra(&own, Part::Placeholder).map(|s| value::fade(s.color, s.opacity));
+        let own = self.moved(n, 0, own, parent, root);
         Looks {
-            before: extra(Part::Before).filter(shown),
-            after: extra(Part::After).filter(shown),
-            marker: extra(Part::Marker),
-            placeholder: extra(Part::Placeholder).map(|s| value::fade(s.color, s.opacity)),
+            before: before.map(|s| self.moved(n, 1, s, &own, root)),
+            after: after.map(|s| self.moved(n, 2, s, &own, root)),
+            marker,
+            placeholder,
             own,
         }
     }
@@ -681,19 +699,136 @@ impl Page {
                 }
             }
         }
-        // An animation is shown where it ends, when it stays there.
-        if s.fills && !s.animation.is_empty() {
-            for name in value::words(&s.animation.replace(',', " ")) {
-                if let Some(end) = self.sheets.frames.get(name) {
-                    for d in end.iter().filter(|d| d.prop != Prop::Custom) {
-                        if let Some(v) = style::resolve(&d.value, s.vars.0.as_deref(), initial, atoms, 0) {
-                            s.apply(d.prop, &v, &cx);
-                        }
-                    }
-                }
+        s
+    }
+
+    /// `s` as a keyframe changes it.
+    fn said(&self, s: &Style, decls: &[Decl], parent: &Style, root: f32) -> Style {
+        let atoms = &self.dom.atoms;
+        let initial = &self.sheets.initial;
+        let cx = Ctx { parent, ua: parent, root, vw: self.env.w / 100.0, vh: self.env.h / 100.0, px: self.env.zoom };
+        let mut out = s.clone();
+        for d in decls.iter().filter(|d| d.prop != Prop::Custom) {
+            if let Some(v) = style::resolve(&d.value, s.vars.0.as_deref(), initial, atoms, 0) {
+                out.apply(d.prop, v.trim(), &cx);
             }
         }
-        s
+        out
+    }
+
+    /// The style as it is now, on its way to `own`.
+    fn moved(&mut self, n: NodeId, part: u8, own: Style, parent: &Style, root: f32) -> Rc<Style> {
+        if own.motion.is_none() && self.motions.none() {
+            return Rc::new(own);
+        }
+        let mut m = core::mem::take(&mut self.motions);
+        let out = m.settle(self.dom.node(n).key, part, own, &self.sheets.frames, &|s, d| self.said(s, d, parent, root));
+        self.motions = m;
+        out
+    }
+
+    /// The time, in milliseconds: until there is one nothing moves.
+    pub fn clock(&mut self, now: f64) {
+        self.motions.now = Some(now);
+    }
+
+    /// The page has just been painted: what moves in it starts.
+    pub fn seen(&mut self) {
+        self.motions.begin();
+    }
+
+    /// When something moves next, by [`Page::clock`].
+    pub fn moves(&self) -> f64 {
+        self.motions.next()
+    }
+
+    /// What happened to animations and transitions since the last time.
+    pub fn told(&mut self) -> Vec<motion::Told> {
+        core::mem::take(&mut self.motions.told)
+    }
+
+    /// Moves what is on its way: what to paint again, `None` for all of it.
+    pub fn advance(&mut self) -> Option<Vec<justgfx::Rect>> {
+        let mut out = Some(Vec::new());
+        if !self.styled {
+            return out;
+        }
+        let all = self.motions.step();
+        self.wear(all, &mut out);
+        out
+    }
+
+    fn wear(&mut self, all: Vec<((u32, u8), Rc<Style>)>, out: &mut Option<Vec<justgfx::Rect>>) {
+        let mut swaps: BTreeMap<usize, Rc<Style>> = BTreeMap::new();
+        for ((key, part), s) in all {
+            let Some(n) = self.dom.by_key(key) else { continue };
+            let Some(l) = &mut self.dom.nodes[n].looks else { continue };
+            let place = match part {
+                0 => Some(&mut l.own),
+                1 => l.before.as_mut(),
+                _ => l.after.as_mut(),
+            };
+            let Some(place) = place else { continue };
+            let was = core::mem::replace(place, s.clone());
+            if part == 0 && !was.same_for_kids(&s) {
+                // What is in it changes with it.
+                self.again(n);
+                *out = None;
+            } else if !was.same_shape(&s) {
+                self.boxed = false;
+                *out = None;
+            }
+            swaps.insert(Rc::as_ptr(&was) as usize, s);
+            // Its address must not be another's before the boxes are done.
+            self.worn.push(was);
+        }
+        if self.boxed && !swaps.is_empty() {
+            let areas = self.swap_seen(&swaps);
+            match (out.as_mut(), areas) {
+                (Some(o), Some(a)) => o.extend(a),
+                _ => *out = None,
+            }
+        }
+        self.worn.clear();
+    }
+
+    /// Does what a script says of the animations of an element.
+    pub fn animate(&mut self, v: &Value) -> Option<Vec<justgfx::Rect>> {
+        let mut out = Some(Vec::new());
+        let key = v.get("id").as_i64().unwrap_or(0) as u32;
+        let n = v.get("n").as_i64().unwrap_or(0);
+        let Some(node) = self.dom.by_key(key) else { return out };
+        let Some(own) = self.dom.node(node).looks.as_ref().map(|l| l.own.clone()) else { return out };
+        let num = |k: &str, or: f64| v.get(k).as_f64().unwrap_or(or);
+        let shown = if v.get("stop").is_null() {
+            let mut stops = Vec::new();
+            for f in v.get("frames").as_array() {
+                let decls = css::decls(f.at(1).str(), &mut self.dom.atoms);
+                stops.push(motion::Stop { at: f.at(0).as_f64().unwrap_or(0.0) as f32, ease: motion::Ease::read(f.at(2).str()), decls });
+            }
+            let count = num("count", -1.0);
+            let timing = motion::Timing {
+                last: num("last", 0.0),
+                delay: num("delay", 0.0),
+                ease: motion::Ease::Curve(0.0, 0.0, 1.0, 1.0),
+                count: if count < 0.0 { f64::INFINITY } else { count },
+                way: num("way", 0.0) as u8,
+                fill: num("fill", 0.0) as u8,
+                whole: motion::Ease::read(v.get("ease").str()),
+            };
+            let above = self.dom.parent(node).and_then(|p| self.dom.node(p).looks.as_ref().map(|l| l.own.clone())).unwrap_or_default();
+            let root = self.root_size();
+            let mut m = core::mem::take(&mut self.motions);
+            let s = m.play(key, n, &own, Rc::new(motion::sorted(stops)), timing, num("at", 0.0), num("held", 0.0) != 0.0, &|s, d| self.said(s, d, &above, root));
+            self.motions = m;
+            Some(s)
+        } else {
+            self.motions.stop(key, n)
+        };
+        if let Some(s) = shown {
+            self.wear(Vec::from([((key, 0), s)]), &mut out);
+        }
+        out
     }
 
     /// What the attributes of old pages say, as declarations.
@@ -766,7 +901,7 @@ impl Page {
 
     /// What follows from the whole style, or from where the element is.
     fn settle(&self, n: NodeId, s: &mut Style, parent: &Style) {
-        use style::{Display as D, Pos, Side};
+        use style::{Display as D, Side};
         let d = &self.dom;
         // Inside a closed `<details>` only its summary shows.
         if let Some(p) = d.parent(n).filter(|p| d.tag(*p) == "details" && !d.has(*p, "open")) {
@@ -791,10 +926,7 @@ impl Page {
                 x => x,
             };
         }
-        if s.pos == Pos::Static && (s.moved()) {
-            s.pos = Pos::Relative;
-            s.inset = [const { style_auto() }; 4];
-        }
+        s.lift();
         // An underline does not reach into boxes of their own.
         if matches!(s.display, D::InlineBlock | D::InlineFlex | D::InlineGrid | D::InlineTable) || s.out_of_flow() || s.float != Side::None {
             if s.lines == parent.lines && d.tag(n) != "a" {
@@ -829,6 +961,11 @@ impl Page {
             return false;
         }
         self.lay_out(root, pictures);
+        self.spots.borrow_mut().clear();
+        if !self.motions.none() {
+            let dom = &self.dom;
+            self.motions.keep(|k| dom.by_key(k).is_some());
+        }
         self.boxed = true;
         true
     }
@@ -911,10 +1048,6 @@ impl Page {
         }
         changed
     }
-}
-
-const fn style_auto() -> value::Len {
-    value::Len::Auto
 }
 
 /// Colors of old attributes may lack their `#`.

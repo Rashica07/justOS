@@ -173,6 +173,13 @@ pub struct Tab {
     /// Where the caret was painted, and whether it is to be again.
     pub mark_at: Option<Rect>,
     pub mark_dirty: bool,
+    /// What the animations of the page changed on it, when they moved and
+    /// when they do again.
+    stirred: Vec<Rect>,
+    stirred_at: u64,
+    pub stirs: u64,
+    /// How long painting them took.
+    stir_ms: u64,
     /// Where going up and down began, across.
     column: Option<i32>,
 }
@@ -275,6 +282,10 @@ impl Tab {
             show_mark: false,
             mark_at: None,
             mark_dirty: false,
+            stirred: Vec::new(),
+            stirred_at: 0,
+            stirs: u64::MAX,
+            stir_ms: 0,
             column: None,
         }
     }
@@ -885,6 +896,10 @@ impl Tab {
                 self.wire(c, net);
             }
         }
+        for c in v.get("play").as_array() {
+            let all = self.page.animate(c);
+            self.stirred_by(all);
+        }
         for c in v.get("films").as_array() {
             self.film(c);
         }
@@ -1093,8 +1108,11 @@ impl Tab {
             self.hits = page.paint(&mut c, &self.shelf, look);
             self.hits_old = false;
             self.paint_ms = now_ms() - start;
+            self.stir_ms = self.paint_ms;
         }
         self.painted = Some(self.scroll);
+        self.page.seen();
+        self.stirred.clear();
         self.frames_dirty.clear();
         self.mark_at = None;
         self.mark_dirty = false;
@@ -1111,6 +1129,7 @@ impl Tab {
     /// Paints the films again and nothing else: where they are, and the
     /// canvas of the page.
     pub fn draw_films(&mut self) -> Option<(Vec<Rect>, Rc<Canvas>)> {
+        let start = now_ms();
         if self.reader.is_some() {
             return None;
         }
@@ -1118,7 +1137,9 @@ impl Tab {
         self.fresh_hits(c.w, c.h);
         let mut at = self.films.take_dirty(&self.page, &self.hits);
         at.extend(core::mem::take(&mut self.frames_dirty).into_iter().filter_map(|id| self.page.film_rect(&self.hits, id)));
-        let look = Look { area: Rect::new(0, 0, c.w, c.h), scroll: self.scroll, caret: None, chosen: self.chosen };
+        let caret = self.edit.as_ref().filter(|_| self.caret).map(|e| (e.line.at, e.line.from));
+        let look = Look { area: Rect::new(0, 0, c.w, c.h), scroll: self.scroll, caret, chosen: self.chosen };
+        at.append(&mut self.stirred);
         let old = c.clip();
         if core::mem::take(&mut self.mark_dirty) {
             at.extend(self.mark_at);
@@ -1129,9 +1150,61 @@ impl Tab {
             self.paint_mark(&mut c);
         }
         c.set_clip(old);
+        self.stir_ms = now_ms() - start;
         let c = Rc::new(c);
         self.canvas = Some(c.clone());
         Some((at, c))
+    }
+
+    /// Moves the animations of the page on.
+    pub fn stir(&mut self, front: bool) {
+        let now = now_ms();
+        self.page.clock(now as f64);
+        self.stirs = u64::MAX;
+        let from = self.page.moves();
+        if !front || self.reader.is_some() || from == f64::INFINITY {
+            return;
+        }
+        if from > now as f64 {
+            self.stirs = from as u64 + 1;
+            return;
+        }
+        // As often as this computer can paint them.
+        let pace = (self.stir_ms * 2).clamp(16, 120);
+        if now < self.stirred_at + pace {
+            self.stirs = self.stirred_at + pace;
+            return;
+        }
+        (self.stirred_at, self.stirs) = (now, now + pace);
+        let (w, h) = self.view();
+        self.fresh_hits(w, h);
+        let all = self.page.advance();
+        self.stirred_by(all);
+        let told = self.page.told();
+        if !told.is_empty() {
+            let all: Vec<String> = told.iter().map(|t| format!("[{},'{}',{},{},{}]", t.key, t.what, quote(&t.name), t.after, t.part)).collect();
+            self.call(&format!("__page.stirred([{}])", all.join(",")));
+            self.hurry();
+        }
+    }
+
+    fn stirred_by(&mut self, all: Option<Vec<Rect>>) {
+        let (w, h) = self.view();
+        let area = Rect::new(0, 0, w, h);
+        let Some(all) = all else { return self.repaint() };
+        for r in all.iter().map(|r| r.intersect(&area)).filter(|r| !r.is_empty()) {
+            match self.stirred.iter_mut().find(|a| a.overlaps(&r)) {
+                Some(a) => *a = a.union(&r),
+                None => self.stirred.push(r),
+            }
+        }
+        if self.stirred.iter().map(|r| i64::from(r.w) * i64::from(r.h)).sum::<i64>() > i64::from(w) * i64::from(h) {
+            self.stirred = Vec::from([area]);
+        }
+    }
+
+    pub fn has_stirred(&self) -> bool {
+        !self.stirred.is_empty()
     }
 
     /// How the page is looked at now.

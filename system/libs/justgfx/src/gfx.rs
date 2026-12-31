@@ -729,6 +729,62 @@ impl Canvas {
         }
     }
 
+    /// The border of a rounded rectangle, inside it, where each side has its
+    /// own width and color: top, right, bottom, left. They meet along the
+    /// line from the outer corner to the inner one.
+    pub fn ring(&mut self, r: Rect, rads: [i32; 4], width: [i32; 4], color: [u32; 4]) {
+        let r = self.up(r);
+        let w = width.map(|v| v * self.scale);
+        let inner = Rect::new(r.x + w[3], r.y + w[0], r.w - w[1] - w[3], r.h - w[0] - w[2]);
+        let rads = rads.map(|v| (v * self.scale).min(r.w / 2).min(r.h / 2).max(0));
+        // The radii of the inner corners: across and down.
+        let (rx, ry) = (
+            [rads[0] - w[3], rads[1] - w[1], rads[2] - w[1], rads[3] - w[3]].map(|v| v.max(0) as f32),
+            [rads[0] - w[0], rads[1] - w[0], rads[2] - w[2], rads[3] - w[2]].map(|v| v.max(0) as f32),
+        );
+        let root = |v: f32| justmath::sqrt(f64::from(v)) as f32;
+        let area = r.intersect(&self.clip);
+        for y in area.y..area.bottom() {
+            let mut x = area.x;
+            while x < area.right() {
+                let mut inn = 0;
+                if inner.contains(x, y) {
+                    let (fx, fy) = (x as f32 + 0.5 - inner.x as f32, y as f32 + 0.5 - inner.y as f32);
+                    let (iw, ih) = (inner.w as f32, inner.h as f32);
+                    let k = match (fx < iw / 2.0, fy < ih / 2.0) {
+                        (true, true) => 0,
+                        (false, true) => 1,
+                        (false, false) => 2,
+                        (true, false) => 3,
+                    };
+                    let dx = rx[k] - if k == 0 || k == 3 { fx } else { iw - fx };
+                    let dy = ry[k] - if k < 2 { fy } else { ih - fy };
+                    inn = 16;
+                    if dx > 0.0 && dy > 0.0 {
+                        // How far outside the ellipse, in pixels.
+                        let (a, b) = (dx / rx[k], dy / ry[k]);
+                        let d = root(a * a + b * b);
+                        let slope = root((a / rx[k]) * (a / rx[k]) + (b / ry[k]) * (b / ry[k])) / d.max(0.001);
+                        inn = ((0.5 - (d - 1.0) / slope.max(0.0001)).clamp(0.0, 1.0) * 16.0) as u32;
+                    } else if ry.iter().all(|v| fy >= *v && ih - fy >= *v) && fx >= 1.0 {
+                        // Nothing to draw up to the other side.
+                        x = inner.right();
+                        continue;
+                    }
+                }
+                let cov = corners_cover(&r, rads, x, y).saturating_sub(inn);
+                if cov > 0 {
+                    // The side whose own width it is the least deep into.
+                    let deep = [2 * (y - r.y) + 1, 2 * (r.right() - x) - 1, 2 * (r.bottom() - y) - 1, 2 * (x - r.x) + 1];
+                    let i = (0..4).filter(|i| w[*i] > 0).min_by_key(|i| deep[*i] * 256 / w[*i]).unwrap_or(0);
+                    let c = color[i];
+                    self.put(x, y, c, (c >> 24) * cov / 16);
+                }
+                x += 1;
+            }
+        }
+    }
+
     /// The light edge along the top of a rounded rectangle, inside it,
     /// `width` units thick: full along the straight top, thinning out round
     /// the corners (what CSS draws for `box-shadow: inset 0 1px 0`).

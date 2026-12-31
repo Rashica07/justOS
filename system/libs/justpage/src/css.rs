@@ -222,8 +222,7 @@ fn font_face(body: &str) -> Option<FontFace> {
 pub struct Sheets {
     pub rules: Vec<Rule>,
     layers: Vec<String>,
-    /// Where `@keyframes` end (and begin, for those that run backwards).
-    pub frames: BTreeMap<String, Rc<Vec<Decl>>>,
+    pub frames: BTreeMap<String, crate::motion::Frames>,
     /// The initial values of `@property`.
     pub initial: BTreeMap<Atom, Rc<str>>,
     /// The typefaces the page brings.
@@ -461,16 +460,26 @@ impl Sheets {
             "scope" | "document" | "-moz-document" | "starting-style" => place.conds = with(Cond::Off),
             "keyframes" | "-webkit-keyframes" => {
                 let mut rest = body;
-                let mut last: Option<Vec<Decl>> = None;
+                let mut all = Vec::new();
                 while let Some(i) = rest.find('{') {
                     let (b, after) = block(&rest[i + 1..]);
-                    if split(&rest[..i], b',').iter().any(|s| *s == "to" || *s == "100%") {
-                        last.get_or_insert_with(Vec::new).extend(decls(b, atoms));
+                    for s in split(&rest[..i], b',') {
+                        let place = match s.trim() {
+                            "from" => 0.0,
+                            "to" => 1.0,
+                            s => match s.strip_suffix('%').and_then(value::num) {
+                                Some(n) if (0.0..=100.0).contains(&n) => n / 100.0,
+                                _ => continue,
+                            },
+                        };
+                        let mut own = decls(b, atoms);
+                        let ease = own.iter().rev().find(|d| d.prop == Prop::AnimationEase).and_then(|d| crate::motion::Ease::read(&d.value));
+                        own.retain(|d| d.prop != Prop::AnimationEase && !d.important);
+                        all.push(crate::motion::Stop { at: place, ease, decls: own });
                     }
                     rest = after;
                 }
-                // Without an end it is the element as it is styled.
-                self.frames.insert(value::unquote(what), Rc::new(last.unwrap_or_default()));
+                self.frames.insert(value::unquote(what), Rc::new(crate::motion::sorted(all)));
                 return;
             }
             "font-face" => {
@@ -709,7 +718,7 @@ fn feature(f: &str, env: &Env) -> bool {
     }
     let Some((name, v)) = f.split_once(':') else {
         return match f {
-            "hover" | "any-hover" | "pointer" | "any-pointer" | "scripting" | "color-gamut" | "prefers-reduced-motion" => true,
+            "hover" | "any-hover" | "pointer" | "any-pointer" | "scripting" | "color-gamut" => true,
             _ => actual(f).is_some_and(|v| v != 0.0),
         };
     };
@@ -728,7 +737,7 @@ fn feature(f: &str, env: &Env) -> bool {
     }
     match name {
         "prefers-color-scheme" => (v == "dark") == env.dark,
-        "prefers-reduced-motion" => v == "reduce",
+        "prefers-reduced-motion" => v == "no-preference",
         "prefers-contrast" | "prefers-reduced-transparency" | "prefers-reduced-data" => v == "no-preference",
         "orientation" => (v == "landscape") == (env.w >= env.h),
         "hover" | "any-hover" => v == "hover",

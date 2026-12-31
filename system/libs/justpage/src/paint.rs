@@ -38,7 +38,18 @@ pub struct Look {
 
 const NO_CLIP: Rect = Rect { x: 0, y: 0, w: 0, h: 0 };
 
+/// Where something that may move is painted, before its own transform.
+#[derive(Clone, Copy)]
+pub(crate) struct Spot {
+    pub x: f32,
+    pub y: f32,
+    /// On something that is turned.
+    pub tilted: bool,
+}
+
 pub(crate) struct Painter<'a> {
+    spots: BTreeMap<usize, Spot>,
+    tilted: bool,
     pub(crate) b: &'a [Bx],
     dom: &'a Dom,
     meter: &'a Meter,
@@ -86,6 +97,7 @@ impl Page {
     pub fn paint(&self, c: &mut Canvas, pics: &dyn Pictures, look: Look) -> Vec<Hit> {
         let mut p = self.painter(pics, look);
         p.clip = look.area.intersect(&c.clip());
+        let p_whole = p.clip == look.area;
         let old = c.clip();
         c.set_clip(look.area.intersect(&old));
         c.fill(look.area, 0xFFFF_FFFF);
@@ -93,6 +105,7 @@ impl Page {
             p.window(c);
         }
         c.set_clip(old);
+        self.keep_spots(p.spots, p_whole);
         *self.stuck.borrow_mut() = p.stuck;
         p.hits
     }
@@ -128,6 +141,7 @@ impl Page {
         if !p.b.is_empty() {
             p.window(&mut Canvas::new(1, 1, 0));
         }
+        self.keep_spots(p.spots, true);
         p.hits
     }
 
@@ -146,6 +160,8 @@ impl Page {
 
     pub(crate) fn painter<'a>(&'a self, pics: &'a dyn Pictures, look: Look) -> Painter<'a> {
         Painter {
+            spots: BTreeMap::new(),
+            tilted: false,
             b: &self.boxes.all,
             dom: &self.dom,
             meter: &self.meter,
@@ -165,6 +181,17 @@ impl Page {
             ink: None,
             base: &self.base,
         }
+    }
+
+    fn keep_spots(&self, new: BTreeMap<usize, Spot>, whole: bool) {
+        let mut all = self.spots.borrow_mut();
+        if whole { *all = new } else { all.extend(new) }
+    }
+
+    /// Changes the styles of boxes; the places that look different for it.
+    pub(crate) fn swap_seen(&mut self, by: &BTreeMap<usize, alloc::rc::Rc<Style>>) -> Option<Vec<Rect>> {
+        let all = self.boxes.swap_seen(by, &self.spots.borrow(), &self.dom)?;
+        Some(all.iter().map(|q| rect(q[0], q[1], q[2] - q[0], q[3] - q[1])).collect())
     }
 
     /// Paints what comes into view when the page goes from the scroll `from`
@@ -430,10 +457,18 @@ impl Painter<'_> {
         own.overlaps(&self.clip)
     }
 
+    fn spot(&mut self, id: Id, s: &Style, x: f32, y: f32) {
+        if s.moving || s.motion.is_some() {
+            let spot = Spot { x: x + self.off.0 as f32, y: y + self.off.1 as f32, tilted: self.tilted };
+            self.spots.entry(id).or_insert(spot);
+        }
+    }
+
     /// Paints `id` and what it holds, with its opacity and its transform.
     fn layer(&mut self, c: &mut Canvas, id: Id, x: f32, y: f32) {
         let s = self.b[id].style.clone();
         let (bw, bh) = (self.b[id].w, self.b[id].h);
+        self.spot(id, &s, x, y);
         let (mut x, mut y) = (x, y);
         let opacity = s.opacity * self.b[id].fade;
         if opacity < 0.004 && !self.ghost {
@@ -478,7 +513,10 @@ impl Painter<'_> {
         let first = self.hits.len();
         let ghost = core::mem::take(&mut self.ghost);
         self.apply(&mut sheet);
+        let tilted = self.tilted;
+        self.tilted |= turn.is_some();
         self.context(&mut sheet, id, x - part.x as f32, y - part.y as f32);
+        self.tilted = tilted;
         self.ghost = ghost;
         self.off = off;
         self.clip = clip;
@@ -633,6 +671,7 @@ impl Painter<'_> {
         let b = &self.b[id];
         let s = b.style.clone();
         let r = rect(x, y, b.w, b.h);
+        self.spot(id, &s, x, y);
         if !s.visible || s.hidden_clip && s.out_of_flow() {
             return;
         }
@@ -819,7 +858,13 @@ impl Painter<'_> {
                 }
             }
         };
-        if rads == [0; 4] { draw(c) } else { c.with_round_corners(r, rads, draw) }
+        if rads == [0; 4] {
+            draw(c);
+        } else if s.dashed {
+            c.with_round_corners(r, rads, draw);
+        } else {
+            c.ring(r, rads, w, color);
+        }
     }
 
     /// The pictures of a background, the first on top.

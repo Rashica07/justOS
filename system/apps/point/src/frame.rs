@@ -162,6 +162,7 @@ impl Tab {
     /// there is more to do right away.
     pub fn step(&mut self, front: bool, net: &mut Net, store: &Store) -> bool {
         self.play_films(net, front);
+        self.stir(front);
         self.listen(net);
         let mut more = self.work(front, net, store);
         self.save_now_and_then(store);
@@ -260,12 +261,12 @@ impl Tab {
 
     /// Something of the page is to be painted again, and nothing else is.
     pub fn films_dirty(&self) -> bool {
-        self.films.dirty() || !self.frames_dirty.is_empty() || self.mark_dirty
+        self.films.dirty() || self.has_stirred() || !self.frames_dirty.is_empty() || self.mark_dirty
     }
 
     /// When the tab, or something in it, has something to do.
     pub fn sleeps(&self) -> u64 {
-        let own = self.wakes().min(self.films.wakes()).min(self.wires.wakes());
+        let own = self.wakes().min(self.stirs).min(self.films.wakes()).min(self.wires.wakes());
         let own = if self.aim != self.scroll.1 { own.min(now_ms() + 10) } else { own };
         let inner = self.frames.values().filter_map(|f| f.tab.try_borrow().ok().map(|t| if t.dirty() && f.size.get().0 > 0 { now_ms() } else { t.sleeps() })).min();
         own.min(inner.unwrap_or(u64::MAX))
