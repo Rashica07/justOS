@@ -139,6 +139,11 @@ impl Dom {
 
     pub fn set(&mut self, n: NodeId, name: &str, value: Option<&str>) {
         let a = self.atoms.of(name);
+        match name {
+            "id" => self.nodes[n].id = value.map_or(0, |v| self.atoms.of(v)),
+            "class" => self.nodes[n].classes = value.unwrap_or("").split_ascii_whitespace().map(|c| self.atoms.of(c)).collect(),
+            _ => {}
+        }
         let node = &mut self.nodes[n];
         match value {
             None => node.attrs.retain(|(k, _)| *k != a),
@@ -399,9 +404,22 @@ impl Page {
         self.boxed = false;
     }
 
-    /// Puts new pieces in place of old ones: `[[key, node], …]`.
+    /// Puts new pieces in place of old ones: `[[key, node], …]`, or gives an
+    /// element new attributes (null: takes one away): `[key, 0, {…}]`.
     pub fn patch(&mut self, pieces: &Value) {
+        let mut around: Vec<NodeId> = Vec::new();
         for p in pieces.as_array() {
+            if let Value::Obj(attrs) = p.at(2) {
+                let Some(n) = p.at(0).as_i64().and_then(|k| self.dom.by_key(k as u32)) else { continue };
+                for (k, v) in attrs {
+                    self.dom.set(n, k, (!v.is_null()).then(|| v.str()));
+                }
+                let top = self.dom.node(n).parent.unwrap_or(n);
+                if !around.contains(&top) {
+                    around.push(top);
+                }
+                continue;
+            }
             let Some(old) = p.at(0).as_i64().and_then(|k| self.dom.by_key(k as u32)) else { continue };
             let (parent, at, scope) = {
                 let n = self.dom.node(old);
@@ -422,6 +440,15 @@ impl Page {
                 self.restyle(parent.unwrap_or(new));
             }
             self.boxed = false;
+        }
+        if around.len() > 16 {
+            around = self.root.into_iter().collect();
+        }
+        for n in around {
+            // One replaced just now is styled anew already.
+            if self.dom.node(n).tag != 0 {
+                self.again(n);
+            }
         }
     }
 

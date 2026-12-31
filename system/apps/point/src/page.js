@@ -224,6 +224,15 @@
 
   // What changed since Point last had the page.
   let changed = new Set();
+  // Of these the look of an element hangs, not what is in it: they are told alone.
+  const LIGHT = /^(style|class|hidden|aria-.*|data-(?!jc|film|full|shadow|scope|action).*)$/;
+  let tints = new Map();           // element -> the names of its new attributes
+  function tint(node, name) {
+    if (!LIGHT.test(name) || node._ns || !sent.has(node._id) || changed.size >= 60) return touch(node);
+    dirty = true;
+    const names = tints.get(node);
+    if (names) names.add(name); else tints.set(node, new Set([name]));
+  }
   function touch(node) { dirty = true; if (changed.size < 60) changed.add(node); }
 
   const list = a => { a.item = i => a[i] || null; return a; };
@@ -562,7 +571,7 @@
       n = this._name(n); v = String(v);
       if (!n || /[\s>\/=]/.test(n)) throw new DOMException("'" + n + "' is not a valid attribute name", 'InvalidCharacterError');
       const oldValue = has(this.attrs, n) ? this.attrs[n] : null;
-      if (oldValue !== v) { this.attrs[n] = v; touch(this); }
+      if (oldValue !== v) { this.attrs[n] = v; tint(this, n); }
       this._changed(n, oldValue, v);
     }
     _changed(n, oldValue, v) {
@@ -580,7 +589,7 @@
       n = this._name(n);
       if (!has(this.attrs, n)) return;
       const oldValue = this.attrs[n];
-      delete this.attrs[n]; touch(this);
+      delete this.attrs[n]; tint(this, n);
       this._changed(n, oldValue, null);
     }
     removeAttributeNS(_, n) { this.removeAttribute(n); }
@@ -4130,6 +4139,8 @@
   };
   // What changed, as the smallest pieces that hold it; null for all of it.
   function pieces() {
+    if (tints.size > 400) return null;
+    for (const n of tints.keys()) if (n.localName === 'link' || n.localName === 'style') return null;
     if (!sent.size || changed.size >= 60) return null;
     const head = document.head, body = document.body, html = document.documentElement;
     const out = new Set();
@@ -4155,7 +4166,10 @@
     const some = whole ? null : pieces();
     everywhere = [window, document, document.body, document.documentElement].some(listens) || !!document.body && document.body.childNodes.some(n => n instanceof Element && (listens(n) || Object.keys(n).some(k => k.startsWith('__reactContainer') || k.startsWith('_reactListening'))));
     if (some) {
-      if (some.length) out.patch = some.map(n => { let inside = false; for (let e = n.parentNode; e && e !== document.body; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (e instanceof Element && clickable(e) && e.parentNode !== document.body) { inside = true; break; } return [n._id, dump(n, inside)]; });
+      const seen = n => { for (let e = n; e; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (some.includes(e)) return true; return false; };
+      const light = [];
+      for (const [n, names] of tints) if (n.isConnected && sent.has(n._id) && !seen(n)) { const o = {}; for (const k of names) o[k] = k in n.attrs ? n.attrs[k] : null; light.push([n._id, 0, o]); }
+      if (some.length || light.length) out.patch = some.map(n => { let inside = false; for (let e = n.parentNode; e && e !== document.body; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (e instanceof Element && clickable(e) && e.parentNode !== document.body) { inside = true; break; } return [n._id, dump(n, inside)]; }).concat(light);
     } else {
       { const kept = [...waited].map(id => [id, byId.get(id)]); byId.clear(); sent.clear(); for (const [id, e] of kept) if (e) byId.set(id, e); }
       looks = headLooks();
@@ -4164,7 +4178,7 @@
       if (sheets.length && top[0]) top[0][2].unshift(...sheets);
       out.dom = top;
     }
-    dirty = false; changed = new Set();
+    dirty = false; changed = new Set(); tints = new Map();
   }
   // Asks Point how the page looks now, told first of what changed: a page
   // that changes and measures without end gets old measures after a while.
@@ -4172,7 +4186,7 @@
   const waited = new Set();        // scripts on their way
   function ask(what, about) {
     measured = true;
-    if (dirty && spent < 500) {
+    if (dirty && spent < 3000) {
       const start = Date.now(), out = {};
       flush(out, false);
       if (out.dom || out.patch) host(4, JSON.stringify(out));
