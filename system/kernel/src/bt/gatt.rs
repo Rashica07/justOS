@@ -26,6 +26,8 @@ const CONFIRM: u8 = 0x1E;
 
 const UUID_PRIMARY: u16 = 0x2800;
 const UUID_CHARACTERISTIC: u16 = 0x2803;
+const UUID_BATTERY: u16 = 0x180F;
+const UUID_BATTERY_LEVEL: u16 = 0x2A19;
 const UUID_HID: u16 = 0x1812;
 const UUID_REPORT_MAP: u16 = 0x2A4B;
 const UUID_REPORT: u16 = 0x2A4D;
@@ -46,8 +48,18 @@ pub fn receive(handle: u16, p: &[u8]) {
             }
             let attr = le16(p, 1);
             let report = {
-                let st = ST.lock();
-                let Some(c) = st.conns.iter().find(|c| c.handle == handle) else { return };
+                let mut st = ST.lock();
+                let Some(ci) = st.conns.iter().position(|c| c.handle == handle) else { return };
+                if st.conns[ci].battery_handle == Some(attr) {
+                    if let Some(&lvl) = p.get(3) {
+                        let addr = st.conns[ci].addr;
+                        if let Some(d) = st.devices.iter_mut().find(|d| d.addr == addr) {
+                            d.battery = Some(lvl.min(100));
+                        }
+                    }
+                    return;
+                }
+                let c = &st.conns[ci];
                 let Some(&(_, id)) = c.reports.iter().find(|r| r.0 == attr) else { return };
                 let ids = c.hid.as_ref().is_some_and(HidIn::uses_ids);
                 let mut r = Vec::with_capacity(p.len());
@@ -235,5 +247,42 @@ pub fn hogp(handle: u16) -> Result<Vec<u8>, String> {
         return Err("il dispositivo non manda input".to_string());
     }
     crate::info!("bt", "HID over GATT: report map of {} bytes, {inputs} input reports", map.len());
+    // Best-effort read & subscribe to the GATT Battery Service (0x180F / 0x2A19).
+    let _ = battery(handle);
     Ok(map)
+}
+
+/// Discovers the GATT Battery Service (`0x180F`), reads Battery Level (`0x2A19`),
+/// stores it on the peer device, and enables notifications if supported.
+pub fn battery(handle: u16) -> Option<u8> {
+    let mut req = range_req(FIND_BY_TYPE_REQ as u16, 1, 0xFFFF, UUID_PRIMARY);
+    req.extend_from_slice(&UUID_BATTERY.to_le_bytes());
+    let svc = request(handle, &req).ok()?;
+    if svc.len() < 5 {
+        return None;
+    }
+    let (start, end) = (le16(&svc, 1), le16(&svc, 3));
+    let chars = characteristics(handle, start, end);
+    let (idx, chr) = chars.iter().enumerate().find(|(_, c)| c.uuid == UUID_BATTERY_LEVEL)?;
+    let rsp = request(handle, &[READ_REQ, chr.value as u8, (chr.value >> 8) as u8]).ok()?;
+    let pct = (*rsp.get(1)?).min(100);
+    {
+        let mut st = ST.lock();
+        if let Some(ci) = st.conns.iter().position(|c| c.handle == handle) {
+            st.conns[ci].battery_handle = Some(chr.value);
+            let addr = st.conns[ci].addr;
+            if let Some(d) = st.devices.iter_mut().find(|d| d.addr == addr) {
+                d.battery = Some(pct);
+            }
+        }
+    }
+    if chr.props & 0x10 != 0 {
+        let last = chars.get(idx + 1).map_or(end, |n| n.decl - 1);
+        let descs = descriptors(handle, chr.value + 1, last);
+        if let Some(&(cccd, _)) = descs.iter().find(|d| d.1 == UUID_CCCD) {
+            let _ = request(handle, &[WRITE_REQ, cccd as u8, (cccd >> 8) as u8, 0x01, 0x00]);
+        }
+    }
+    crate::info!("bt", "GATT Battery Service: {pct}%");
+    Some(pct)
 }

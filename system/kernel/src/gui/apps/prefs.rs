@@ -1383,9 +1383,13 @@ impl Prefs {
                 (false, _) => "non associato",
             };
             let radio = if d.le { "Bluetooth LE" } else { "Bluetooth" };
+            let mut sub = format!("{} · {radio} · {state}", capital(d.kind.name()));
+            if let Some(pct) = d.battery {
+                sub.push_str(&format!(" · {pct}%"));
+            }
             rows.push(row(
                 &d.name,
-                &format!("{} · {radio} · {state}", capital(d.kind.name())),
+                &sub,
                 Ctl::BtDevice(d.addr.clone(), d.paired, d.connected),
             ));
         }
