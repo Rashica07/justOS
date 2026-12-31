@@ -85,6 +85,43 @@ Il workflow Release le prende dai secret del repository
 `JUSTOS_KERNEL_KEY` (il contenuto di `kernel.key`); senza, ogni release ha
 chiavi nuove.
 
+## Aggiornare da GitHub
+
+Dalla 0.24 una release su GitHub porta anche `justos-<v>.slot` (kernel e
+driver), `justos-<v>-files.tar.gz` (app e file di sistema) e
+`justos-update.txt`, con la loro somma SHA-256 (`scripts/pack-update.sh`).
+Quando la release è più nuova del sistema, il pulsante *Installa* di *Info
+sistema*, o `sysupdate install` nel Terminale, li scarica, controlla le
+somme e scrive lo slot nell'altra copia; i file vanno al loro posto al
+primo avvio della versione nuova.
+
+- La fiducia sta nella connessione sicura a github.com e in chi può
+  pubblicare le release, non in una firma: per questo non parte mai da
+  solo, a differenza degli aggiornamenti dell'indice firmato.
+- Con l'avvio sicuro attivo non si usa: le chiavi di una release senza
+  secret sono nuove, e JustBoot rifiuterebbe lo slot.
+- `system/firmware` (138 MB) e `system/startup` non vengono toccati.
+- Se la versione nuova non parte torna la precedente, ma app e file di
+  sistema possono essere già quelli nuovi.
+
+La 0.23 sa solo annunciare la 0.24. Per passarci senza chiavetta, nel
+Terminale:
+
+```
+fetch https://github.com/justapps-it/justOS/releases/download/v0.24.0/justos-0.24.0.slot /home/j.slot
+sysupdate install --unsigned /home/j.slot
+restart
+```
+
+e, ripartito con la 0.24, le app e i file di sistema:
+
+```
+sysupdate files
+restart
+```
+
+`sysupdate rollback` torna alla versione precedente.
+
 Comandi utili:
 
 ```sh

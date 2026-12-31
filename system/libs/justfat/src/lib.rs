@@ -122,12 +122,19 @@ impl Geo {
         }
         let sector = le16(b, 11) as u32;
         let per_cluster = b[13] as u32;
-        if !matches!(sector, 512 | 1024 | 2048 | 4096) || !per_cluster.is_power_of_two() || b[0] != 0xEB && b[0] != 0xE9 {
+        if !matches!(sector, 512 | 1024 | 2048 | 4096) || !per_cluster.is_power_of_two() {
+            return Err(Error::Corrupt);
+        }
+        // Without the jump some tools leave out, the media byte must be right.
+        if b[0] != 0xEB && b[0] != 0xE9 && b[21] != 0xF0 && b[21] < 0xF8 {
             return Err(Error::Corrupt);
         }
         let reserved = le16(b, 14) as u64;
         let fats = b[16] as u32;
-        let root_entries = le16(b, 17) as u64;
+        // Only FAT32 leaves the short size of its FATs empty, however few its
+        // clusters are; it has no fixed root folder, whatever is written there.
+        let fat32 = le16(b, 22) == 0;
+        let root_entries = if fat32 { 0 } else { le16(b, 17) as u64 };
         let total = match le16(b, 19) {
             0 => le32(b, 32) as u64,
             n => n as u64,
@@ -146,7 +153,9 @@ impl Geo {
             return Err(Error::Corrupt);
         }
         let clusters = ((total - first_data) / per_cluster as u64) as u32;
-        let flavor = if clusters < 4085 {
+        let flavor = if fat32 {
+            Flavor::Fat32
+        } else if clusters < 4085 {
             Flavor::Fat12
         } else if clusters < 65525 {
             Flavor::Fat16
@@ -160,12 +169,15 @@ impl Geo {
         let label = if b[ext + 2] == 0x29 { trim_label(&b[ext + 7..ext + 18]) } else { String::new() };
         let fsinfo = if flavor == Flavor::Fat32 { le16(b, 48) as u64 } else { 0 };
         // The FAT must have room for every cluster.
-        let need = match flavor {
-            Flavor::Fat12 => (clusters as u64 + 2) * 3 / 2,
-            Flavor::Fat16 => (clusters as u64 + 2) * 2,
-            _ => (clusters as u64 + 2) * 4,
+        let room = match flavor {
+            Flavor::Fat12 => fat_sectors * s * 2 / 3,
+            Flavor::Fat16 => fat_sectors * s / 2,
+            _ => fat_sectors * s / 4,
         };
-        if need > fat_sectors * s {
+        // Some tools make it a little short: the last clusters are then not
+        // used, as Linux does.
+        let clusters = (clusters as u64).min(room.saturating_sub(2)) as u32;
+        if clusters == 0 {
             return Err(Error::Corrupt);
         }
         Ok(Geo {
@@ -301,12 +313,20 @@ impl<D: BlockDevice> FatFs<D> {
     pub fn mount(mut dev: D, clock: &'static dyn Clock) -> Result<FatFs<D>> {
         let mut boot = [0u8; 512];
         read_bytes(&mut dev, 0, &mut boot)?;
-        let geo = Geo::parse(&boot)?;
+        let mut geo = Geo::parse(&boot)?;
         let end = geo.heap + geo.clusters as u64 * geo.cluster as u64;
-        if end > dev.block_count() * BLOCK_SIZE as u64 + BLOCK_SIZE as u64 {
-            return Err(Error::Corrupt);
+        let size = dev.block_count() * BLOCK_SIZE as u64;
+        let mut read_only = dev.read_only();
+        if end > size + BLOCK_SIZE as u64 {
+            // It says it is larger than where it is: what is there can still
+            // be read, and nothing is written. exFAT's own bitmap counts on
+            // every cluster.
+            if geo.flavor == Flavor::ExFat || geo.heap >= size {
+                return Err(Error::Corrupt);
+            }
+            geo.clusters = ((size - geo.heap) / geo.cluster as u64) as u32;
+            read_only = true;
         }
-        let read_only = dev.read_only();
         let root = Info {
             parent: ROOT,
             at: u64::MAX,

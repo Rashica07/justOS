@@ -11,7 +11,7 @@ on:
       tag:
         description: "Tag of the release (made on the chosen branch if it does not exist)"
         required: true
-        default: "v0.23.0"
+        default: "v0.24.0"
 
 permissions:
   contents: write
@@ -71,7 +71,11 @@ jobs:
             echo "::error::justos-img.zip is $size bytes: over the 2 GiB a release file may have"
             exit 1
           fi
-          (cd dist && sha256sum justos.iso justos-img.zip > SHA256SUMS)
+          # What an installed justOS updates itself from.
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' system/Cargo.toml | head -1)
+          make "build/justos-$v.slot"
+          scripts/pack-update.sh "$v" build/liveroot-nowine "build/justos-$v.slot" dist
+          (cd dist && sha256sum justos.iso justos-img.zip justos-*.slot justos-*-files.tar.gz > SHA256SUMS)
           ls -l dist
 
       # What the signed index of updates is made from: the system slot and
@@ -79,7 +83,6 @@ jobs:
       # published from a computer that has it (scripts/sign-updates.sh).
       - name: Updates (unsigned)
         run: |
-          make "build/justos-$(sed -n 's/^version = "\(.*\)"/\1/p' system/Cargo.toml | head -1).slot"
           mkdir -p upd/live-root
           cp -r build/liveroot-nowine/store upd/live-root/store
           cp build/justos-*.slot upd/

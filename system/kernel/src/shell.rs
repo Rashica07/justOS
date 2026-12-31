@@ -1216,13 +1216,17 @@ impl Shell {
                     (Some("check"), None, _) => match crate::update::check_now(false) {
                         State::UpToDate => println!("justOS is up to date"),
                         State::Available(v) => println!("justOS {v} is available: sysupdate install"),
-                        State::Released(v) => println!("justOS {v} is released on GitHub (not in the update index yet)"),
+                        State::Released(v) => println!("justOS {v} is released on GitHub: sysupdate install"),
                         State::Staged(v) => println!("justOS {v} starts at the next restart"),
                         State::Failed(e) => println!("{ERR}sysupdate: {e}{RESET}"),
                         _ => println!("already busy"),
                     },
                     (Some("install"), None, _) => match crate::update::install() {
                         Ok(v) => println!("justOS {v} is installed in the other slot: it starts at the next restart"),
+                        Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
+                    },
+                    (Some("files"), None, _) => match crate::update::get_files() {
+                        Ok(()) => println!("the files of justOS {} are here: they go into place at the next restart", crate::VERSION),
                         Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
                     },
                     (Some("install"), Some(a), b) if (a == "--unsigned") == b.is_some() => {
@@ -1254,7 +1258,7 @@ impl Shell {
                         Ok(()) => println!("this version starts again at the next restart"),
                         Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
                     },
-                    _ => println!("usage: sysupdate | sysupdate check | sysupdate install [[--unsigned] <file>] | sysupdate rollback | sysupdate cancel"),
+                    _ => println!("usage: sysupdate | sysupdate check | sysupdate install [[--unsigned] <file>] | sysupdate files | sysupdate rollback | sysupdate cancel"),
                 }
             }
             "install-system" => self.install_system(&rest),
@@ -2025,6 +2029,7 @@ impl Shell {
                 println!("{DIM}{doing}{RESET}");
                 last = String::from(doing);
             }
+            true
         });
         match r {
             Ok(log) => {

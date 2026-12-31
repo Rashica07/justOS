@@ -731,7 +731,7 @@ fn update_label() -> String {
     use crate::update::State;
     match crate::update::state() {
         State::Checking => String::from("Controllo…"),
-        State::Available(v) => format!("Installa {v}"),
+        State::Available(v) | State::Released(v) => format!("Installa {v}"),
         State::Downloading { done, total, .. } => format!("Scarico… {}%", done * 100 / total.max(1)),
         State::Installing { done, total, .. } => format!("Installo… {}%", done * 100 / total.max(1)),
         State::Staged(_) => String::from("Riavvia ora"),
@@ -1190,7 +1190,7 @@ impl Prefs {
                     State::Checking => (String::from("Controllo…"), String::from("Chiedo l'ultima versione")),
                     State::UpToDate => (String::from("justOS è aggiornato"), format!("La {} è l'ultima versione", crate::VERSION)),
                     State::Available(v) => (String::from("C'è una versione nuova"), format!("justOS {v} è pronto da installare")),
-                    State::Released(v) => (String::from("C'è una versione nuova"), format!("justOS {v} è nelle release su GitHub")),
+                    State::Released(v) => (String::from("C'è una versione nuova"), format!("justOS {v} si installa da qui, dalle release su GitHub")),
                     State::Downloading { version, done, total } => {
                         (format!("Scarico justOS {version}"), format!("{}%", done * 100 / total.max(1)))
                     }
@@ -1960,7 +1960,7 @@ impl Prefs {
             Ctl::Osk => ui::button(c, r, "Apri", false, hot(0)),
             Ctl::SysUpdate => {
                 use crate::update::State;
-                let primary = matches!(crate::update::state(), State::Available(_) | State::Staged(_));
+                let primary = matches!(crate::update::state(), State::Available(_) | State::Released(_) | State::Staged(_));
                 ui::button(c, r, &update_label(), primary, hot(0));
             }
             Ctl::AppUpdates => ui::button(c, r, "Apri il Negozio", false, hot(0)),
@@ -2333,7 +2333,7 @@ impl Prefs {
             Ctl::SysUpdate => {
                 use crate::update::State;
                 match crate::update::state() {
-                    State::Available(_) => crate::update::install_in_background(),
+                    State::Available(_) | State::Released(_) => crate::update::install_in_background(),
                     State::Staged(_) => crate::acpi::reboot(),
                     State::Checking | State::Downloading { .. } | State::Installing { .. } => {}
                     _ => crate::update::check(false),

@@ -29,7 +29,7 @@ use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 justdrv::driver! {
     name: "usbstorage",
-    version: "1.0.3",
+    version: "1.0.4",
     probe: probe,
     remove: remove,
 }
@@ -86,6 +86,8 @@ struct Msd {
     care: u8,
     /// Data was read from its medium.
     proven: AtomicBool,
+    /// It failed a large request and took it in small ones: only those now.
+    small: AtomicBool,
     /// Calls from the kernel in progress.
     busy: AtomicU32,
 }
@@ -278,18 +280,35 @@ impl Lun {
             // SAFETY: the kernel passes a buffer of `count` blocks.
             let data = unsafe { core::slice::from_raw_parts_mut(buf, count as usize * self.block_size as usize) };
             // A device that went silent twice gets small requests.
-            let step = if m.care >= 2 { (4096 / self.block_size).max(1) } else { count };
-            let mut st = OK;
-            for (i, part) in data.chunks_mut(step as usize * self.block_size as usize).enumerate() {
-                st = self.piece(lba + i as u64 * step as u64, part.len() as u32 / self.block_size, part, write);
-                if st != OK {
-                    break;
+            let few = (4096 / self.block_size).max(1);
+            if m.care >= 2 || m.small.load(Ordering::Acquire) {
+                self.pieces(lba, few, data, write)
+            } else {
+                let st = self.piece(lba, count, data, write);
+                if st == OK || st == E_GONE || count <= few || m.gone.load(Ordering::Acquire) {
+                    st
+                } else {
+                    let st = self.pieces(lba, few, data, write);
+                    if st == OK && !m.small.swap(true, Ordering::AcqRel) {
+                        justdrv::warn!("a request of {count} blocks failed, small ones work: only those from now on");
+                    }
+                    st
                 }
             }
-            st
         };
         m.busy.fetch_sub(1, Ordering::AcqRel);
         st
+    }
+
+    /// `data` in requests of `step` blocks.
+    fn pieces(&self, lba: u64, step: u32, data: &mut [u8], write: bool) -> Status {
+        for (i, part) in data.chunks_mut(step as usize * self.block_size as usize).enumerate() {
+            let st = self.piece(lba + i as u64 * step as u64, part.len() as u32 / self.block_size, part, write);
+            if st != OK {
+                return st;
+            }
+        }
+        OK
     }
 
     fn piece(&self, lba: u64, count: u32, data: &mut [u8], write: bool) -> Status {
@@ -486,6 +505,7 @@ fn probe(dev: &DeviceInfo) -> Status {
         care,
         // One that only waits for its eject is not started over.
         proven: AtomicBool::new(MODESWITCH.iter().any(|&(v, p, _)| (v, p) == id)),
+        small: AtomicBool::new(false),
         busy: AtomicU32::new(0),
     }));
     if care > 0 || justdrv::time_ms() > BOOT_MS {

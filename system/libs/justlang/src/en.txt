@@ -1670,8 +1670,8 @@ A new version is available
 justOS {} è pronto da installare.
 justOS {} is ready to install.
 
-justOS {} è nelle release su GitHub.
-justOS {} is in the releases on GitHub.
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} installs from here, from the releases on GitHub.
 
 Scarico
 Downloading
@@ -1685,6 +1685,10 @@ Installing
 Scrivo justOS {} accanto a questo sistema… {}%
 Writing justOS {} next to this system… {}%
 
+Scarico {} di {}…
+Downloading {} of {}…
+Aspetto l'altra installazione…
+Waiting for the other installation…
 Pronto al riavvio
 Ready to restart
 
@@ -3443,8 +3447,8 @@ La {} è l'ultima versione
 justOS {} è pronto da installare
 justOS {} is ready to install
 
-justOS {} è nelle release su GitHub
-justOS {} is in the releases on GitHub
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} installs from here, from the releases on GitHub
 
 {}%, accanto a questo sistema
 {}%, next to this system
@@ -7026,3 +7030,34 @@ Il computer la vede, ma non contiene un formato che justOS conosce.
 The computer sees it, but it holds no format justOS knows.
 Barra laterale
 Sidebar
+Chiavetta: formato non letto
+USB stick: unknown format
+La chiavetta non risponde
+The USB stick does not answer
+
+Il computer non è collegato a internet.
+The computer is not connected to the internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+The network does not answer when looking up the address (DNS).
+
+Non esiste un sito con questo indirizzo.
+There is no site at this address.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+The secure connection failed. Check the date and time too.
+
+Il server non ha risposto in tempo.
+The server did not answer in time.
+
+Il server non si raggiunge.
+The server cannot be reached.
+
+La pagina non si apre
+The page does not open
+
+Scrivi un indirizzo o qualcosa da cercare.
+Type an address or something to search for.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} is out: install it from About This System.

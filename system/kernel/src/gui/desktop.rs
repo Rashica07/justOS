@@ -3317,7 +3317,8 @@ fn draw_month(c: &mut Canvas, g: Rect, d: &DateTime, fg: u32, dim: u32) {
     }
     let first = time::from_epoch(time::to_epoch(d.year, d.month, 1, 12, 0, 0)).weekday as i32;
     let days = time::days_in_month(d.year, d.month) as i32;
-    let row_h = ((g.h - 90) / 6).clamp(24, 52);
+    // The rows this month has, over the whole height.
+    let row_h = ((g.h - 90) / ((first + days + 6) / 7)).clamp(24, 52);
     for day in 1..=days {
         let slot = first + day - 1;
         let (col, row) = (slot % 7, slot / 7);

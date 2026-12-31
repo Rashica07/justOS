@@ -1359,14 +1359,12 @@ impl Desktop {
                 c.fill_round(bar, 1, th::ink());
             }
             if p.kind.sizes().len() > 1 {
-                let cr = corner(g);
                 let lit = hot == Some(Hot::Corner(p.kind))
                     || self.desk.edit.as_ref().and_then(|e| e.held).is_some_and(|h| h.resize && h.kind == p.kind);
                 let col = fade(if lit { th::white() } else { th::w(0xC8FF_FFFF) }, (s.min(1.0) * 255.0) as u32);
                 // A quarter of a ring hugging the corner.
                 let rr = RAD - 8;
-                c.arc_span(g.right() - 8 - rr, g.bottom() - 8 - rr, rr, 4, 0, 250, col);
-                let _ = cr;
+                c.arc_span(g.right() - 8 - rr, g.bottom() - 8 - rr, rr, 4, 250, 250, col);
             }
         }
     }
@@ -1392,7 +1390,7 @@ impl Desktop {
                 if !name.is_empty() {
                     // The owner's name as written ("Prova" is not a word to translate).
                     let _raw = justlang::Raw::begin();
-                    text::draw(c, Font::Text20, inner.x + 1, inner.bottom() - 26, &text::fit(Font::Text20, &name, inner.w), th::t2());
+                    text::draw(c, Font::Text20, inner.x + 1, inner.bottom() - 26, &text::fit(Font::Text20, &name, inner.w), th::white());
                 }
             }
             Kind::Calendar if p.size == WSize::Large => draw_month(c, g.grow(-4), &d, th::white(), th::t2()),

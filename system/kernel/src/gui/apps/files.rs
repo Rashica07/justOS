@@ -215,6 +215,10 @@ pub struct Files {
     grid_at: Rect,
     /// Items whose thumbnail arrived since the last drawing.
     fresh: Vec<usize>,
+    /// Everything is to be drawn, not only the tiles in `fresh`.
+    all_new: bool,
+    /// The sticks and cards in, under the places: volume and shown name.
+    sticks: Vec<(String, String)>,
     /// The search, while open (the items are then what it found).
     search: Option<Search>,
     /// The quick look (the space bar on an item, as on macOS), while open.
@@ -354,6 +358,8 @@ impl Files {
             hot: None,
             grid_at: Rect::EMPTY,
             fresh: Vec::new(),
+            all_new: false,
+            sticks: sticks(),
             search: None,
             quick: None,
         };
@@ -519,8 +525,32 @@ impl Files {
         (col < cols && i < self.items.len()).then_some(i)
     }
 
+    /// The places, then the sticks under a small gap.
     fn place_rect(i: usize, area: Rect) -> Rect {
-        Rect::new(area.x + 12, area.y + 44 + i as i32 * PLACE_STEP, SIDEBAR - 26, PLACE_H)
+        let gap = if i >= PLACES.len() { 10 } else { 0 };
+        Rect::new(area.x + 12, area.y + 44 + gap + i as i32 * PLACE_STEP, SIDEBAR - 26, PLACE_H)
+    }
+
+    /// The place or the stick under a point of the window.
+    fn place_at(&self, ax: i32, ay: i32, area: Rect) -> Option<usize> {
+        let n = PLACES.len() + self.sticks.len();
+        (0..n).find(|&i| {
+            let r = Self::place_rect(i, area);
+            r.contains(ax, ay) && (i < PLACES.len() || r.bottom() <= area.bottom())
+        })
+    }
+
+    /// The folder place `i` stands for, made if it is missing; a stick's is
+    /// its root.
+    fn place_dir(&self, i: usize) -> Option<Path> {
+        if let Some((vol, _)) = i.checked_sub(PLACES.len()).map(|s| self.sticks.get(s)).unwrap_or(None) {
+            return Some(Path::root(vol));
+        }
+        let p = fs::abs(PLACES.get(i)?.1).ok()?;
+        if !fs::exists(&p) {
+            let _ = fs::make_dir(&p);
+        }
+        Some(p)
     }
 
     /// The back button, in the folder's header.
@@ -531,7 +561,7 @@ impl Files {
 
     /// What is under a point of the window (absolute coordinates).
     fn hot_at(&self, ax: i32, ay: i32, area: Rect) -> Option<Hot> {
-        if let Some(i) = (0..PLACES.len()).find(|&i| Self::place_rect(i, area).contains(ax, ay)) {
+        if let Some(i) = self.place_at(ax, ay, area) {
             return Some(Hot::Place(i));
         }
         if self.tabs.len() > 1 {
@@ -572,7 +602,7 @@ impl Files {
         if self.trash {
             return (self.content(area).contains(ax, ay) || area.contains(ax, ay)).then_some(Target::Here);
         }
-        if let Some(i) = (0..PLACES.len()).find(|&i| Self::place_rect(i, area).contains(ax, ay)) {
+        if let Some(i) = self.place_at(ax, ay, area) {
             return Some(Target::Place(i));
         }
         if self.tabs.len() > 1 {
@@ -603,13 +633,7 @@ impl Files {
         match t {
             Target::Item(i) => self.items.get(i).map(|it| self.path_of(it)),
             Target::Here => Some(self.dir.clone()),
-            Target::Place(i) => {
-                let p = fs::abs(PLACES.get(i)?.1).ok()?;
-                if !fs::exists(&p) {
-                    let _ = fs::make_dir(&p);
-                }
-                Some(p)
-            }
+            Target::Place(i) => self.place_dir(i),
             Target::Tab(i) => self.tabs.get(i).cloned(),
         }
     }
@@ -1406,7 +1430,7 @@ impl Files {
             None => {
                 let n = dir.name();
                 if n.is_empty() {
-                    format!("{}:", dir.volume)
+                    sticks().into_iter().find(|(v, _)| *v == dir.volume).map_or_else(|| format!("{}:", dir.volume), |(_, name)| name)
                 } else {
                     String::from(n)
                 }
@@ -1471,6 +1495,12 @@ fn place_symbol(name: &str) -> &'static str {
         "Progetti" => "folder-code",
         _ => "folder",
     }
+}
+
+/// The volumes on sticks and cards: name and what to call them.
+fn sticks() -> Vec<(String, String)> {
+    let named = |v: &fs::Volume| if v.label.is_empty() { v.name.clone() } else { v.label.clone() };
+    fs::volumes().iter().filter(|v| v.removable() && v.name != "sys").map(|v| (v.name.clone(), named(v))).collect()
 }
 
 /// The home folder.
@@ -1624,6 +1654,20 @@ impl App for Files {
             let r = Self::place_rect(i, area);
             let radii = justkit::group_corners(i, PLACES.len(), open, 20, 6, false);
             ui::nav_row(c, r, radii, place_symbol(name), place_tint(name), name, open == Some(i), self.hot == Some(Hot::Place(i)), 0);
+            if self.drop_at == Some(Target::Place(i)) {
+                c.fill_round(r, PLACE_H / 2, DROP_FILL);
+                c.stroke_round(r, PLACE_H / 2, 2, DROP_EDGE);
+            }
+        }
+        let on = self.sticks.iter().position(|(vol, _)| *vol == self.dir.volume);
+        for (s, (_, name)) in self.sticks.iter().enumerate() {
+            let i = PLACES.len() + s;
+            let r = Self::place_rect(i, area);
+            if r.bottom() > area.bottom() {
+                break;
+            }
+            let radii = justkit::group_corners(s, self.sticks.len(), on, 20, 6, false);
+            ui::nav_row(c, r, radii, "usb", ui::tint::GREEN, name, on == Some(s), self.hot == Some(Hot::Place(i)), 0);
             if self.drop_at == Some(Target::Place(i)) {
                 c.fill_round(r, PLACE_H / 2, DROP_FILL);
                 c.stroke_round(r, PLACE_H / 2, 2, DROP_EDGE);
@@ -1916,16 +1960,11 @@ impl App for Files {
                 return Action::Redraw;
             }
         }
-        for (i, (_, path)) in PLACES.iter().enumerate() {
-            if Self::place_rect(i, area).contains(ax, ay) {
-                if let Ok(p) = fs::abs(path) {
-                    if !fs::exists(&p) {
-                        let _ = fs::make_dir(&p);
-                    }
-                    self.go(p);
-                }
-                return Action::Redraw;
+        if let Some(i) = self.place_at(ax, ay, area) {
+            if let Some(p) = self.place_dir(i) {
+                self.go(p);
             }
+            return Action::Redraw;
         }
         if self.back_btn(area).contains(ax, ay) {
             let parent = Path::parse("..", &self.dir).unwrap_or_else(|_| self.dir.clone());
@@ -2077,11 +2116,30 @@ impl App for Files {
             };
             self.items[i].preview = preview;
         }
-        !self.fresh.is_empty()
+        // A stick came or went; the folder shown may have been on it.
+        let now = sticks();
+        if now != self.sticks {
+            self.sticks = now;
+            self.hot = None;
+            for t in &mut self.tabs {
+                if fs::volume(&t.volume).is_none() {
+                    *t = home();
+                }
+            }
+            if fs::volume(&self.dir.volume).is_none() {
+                self.go(home());
+            }
+            self.all_new = true;
+        }
+        self.all_new || !self.fresh.is_empty()
     }
 
     /// Only the tiles that got their thumbnail.
     fn changed(&mut self, area: Rect) -> Option<Rect> {
+        if core::mem::take(&mut self.all_new) {
+            self.fresh.clear();
+            return None;
+        }
         let (grid, cols) = self.grid(area);
         let fresh = core::mem::take(&mut self.fresh);
         let r = fresh.into_iter().map(|i| self.tile(grid, cols, i)).reduce(|a, b| a.union(&b))?;

@@ -192,3 +192,41 @@ fn fsck(name: &str, disk: &[u8]) {
 
 #[allow(dead_code)]
 fn _is_block_device<D: BlockDevice>(_: &D) {}
+
+/// What other tools get slightly wrong and Linux opens all the same.
+#[test]
+fn opens_what_is_a_little_off() {
+    type Change = fn(&mut MemDisk);
+    let cases: [(&str, bool, Change); 5] = [
+        ("no jump", false, |d| d.data[0] = 0),
+        ("root entries written", false, |d| d.data[17..19].copy_from_slice(&512u16.to_le_bytes())),
+        ("FATs a sector short", false, |d| {
+            // The volume says it has as many clusters more as a sector counts.
+            let total = u32::from_le_bytes(d.data[32..36].try_into().unwrap());
+            let fat = u32::from_le_bytes(d.data[36..40].try_into().unwrap());
+            let first = u16::from_le_bytes([d.data[14], d.data[15]]) as u32 + d.data[16] as u32 * fat;
+            let most = first + (fat * 128 + 100) * d.data[13] as u32;
+            assert!(most > total);
+            d.data[32..36].copy_from_slice(&most.to_le_bytes());
+            d.data.resize(most.next_multiple_of(8) as usize * 512, 0);
+        }),
+        ("larger than its partition", true, |d| {
+            let total = u32::from_le_bytes(d.data[32..36].try_into().unwrap());
+            d.data[32..36].copy_from_slice(&(total + 64).to_le_bytes());
+        }),
+        ("both", true, |d| {
+            d.data[0] = 0;
+            let total = u32::from_le_bytes(d.data[32..36].try_into().unwrap());
+            d.data[32..36].copy_from_slice(&(total + 64).to_le_bytes());
+        }),
+    ];
+    for (what, read_only, change) in cases {
+        let mut disk = image("fat32");
+        change(&mut disk);
+        let mut fs = FatFs::mount(disk, &NoClock).unwrap_or_else(|e| panic!("{what}: {e}"));
+        assert_eq!(fs.flavor(), Flavor::Fat32, "{what}");
+        assert_eq!(fs.read_only(), read_only, "{what}");
+        let id = fs.lookup("/grande.bin").unwrap();
+        assert_eq!(fs.read_all(id).unwrap(), expected_big(), "{what}");
+    }
+}

@@ -331,15 +331,26 @@ fn tell_if_unusable(disk: &Arc<Disk>) {
     if *disk.gone.lock() || list().iter().any(|d| mine(d) && crate::fs::is_mounted_on(&d.name)) {
         return;
     }
-    let mut first = alloc::vec![0u8; disk.sector_size as usize];
-    let text = if disk.read(0, &mut first) != OK {
-        "Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta."
-    } else {
-        "Il computer la vede, ma non contiene un formato che justOS conosce."
-    };
+    // What there is, for the log: each part's kind and the name its boot
+    // sector gives.
+    let mut answers = true;
+    for d in list().iter().filter(|d| mine(d)) {
+        let mut first = alloc::vec![0u8; d.sector_size as usize];
+        if d.read(0, &mut first) != OK {
+            answers = false;
+            crate::warn!("disk", "{}: {} cannot be read", d.name, if d.kind.is_empty() { "the disk" } else { &d.kind });
+        } else if first.len() >= 512 {
+            let oem: String = first[3..11].iter().map(|&c| if (0x20..0x7F).contains(&c) { c as char } else { '.' }).collect();
+            crate::warn!("disk", "{}: kind \"{}\", starts with {:02x} \"{oem}\", ends with {:02x}{:02x}", d.name, d.kind, first[0], first[510], first[511]);
+        }
+    }
     crate::warn!("disk", "{}: nothing on it can be opened", disk.name);
-    let name = if disk.model.is_empty() { "Chiavetta" } else { &disk.model };
-    crate::gui::notify(name, text, "usb");
+    let (title, text) = if answers {
+        ("Chiavetta: formato non letto", "Il computer la vede, ma non contiene un formato che justOS conosce.")
+    } else {
+        ("La chiavetta non risponde", "Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.")
+    };
+    crate::gui::notify(title, text, "disks");
 }
 
 /// Removes the disks of a device (driver unloaded). Fails while one of them

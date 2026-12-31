@@ -295,8 +295,8 @@ C'è una versione nuova
 Há uma nova versão
 justOS {} è pronto da installare.
 justOS {} está pronto para instalar.
-justOS {} è nelle release su GitHub.
-justOS {} está nas releases no GitHub.
+justOS {} si installa da qui, dalle release su GitHub.
+O justOS {} instala-se daqui, a partir das versões no GitHub.
 Scarico
 Baixando
 justOS {}: {} di {} ({}%)
@@ -305,6 +305,10 @@ Installo
 Instalando
 Scrivo justOS {} accanto a questo sistema… {}%
 Escrevendo justOS {} ao lado deste sistema… {}%
+Scarico {} di {}…
+A transferir {} de {}…
+Aspetto l'altra installazione…
+À espera da outra instalação…
 Pronto al riavvio
 Pronto para reiniciar
 justOS {} parte al prossimo riavvio.
@@ -1512,8 +1516,8 @@ La {} è l'ultima versione
 A {} é a última versão
 justOS {} è pronto da installare
 justOS {} está pronto para instalar
-justOS {} è nelle release su GitHub
-justOS {} está nas releases no GitHub
+justOS {} si installa da qui, dalle release su GitHub
+O justOS {} instala-se daqui, a partir das versões no GitHub
 {}%, accanto a questo sistema
 {}%, ao lado deste sistema
 justOS {} parte al prossimo riavvio
@@ -5618,3 +5622,34 @@ Il computer la vede, ma non contiene un formato che justOS conosce.
 O computador a vê, mas ela não contém um formato que o justOS conheça.
 Barra laterale
 Barra lateral
+Chiavetta: formato non letto
+Pen USB: formato desconhecido
+La chiavetta non risponde
+A pen USB não responde
+
+Il computer non è collegato a internet.
+O computador não está ligado à internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+A rede não responde à procura do endereço (DNS).
+
+Non esiste un sito con questo indirizzo.
+Não existe um site com este endereço.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+A ligação segura falhou. Verifique também a data e a hora.
+
+Il server non ha risposto in tempo.
+O servidor não respondeu a tempo.
+
+Il server non si raggiunge.
+Não é possível chegar ao servidor.
+
+La pagina non si apre
+A página não abre
+
+Scrivi un indirizzo o qualcosa da cercare.
+Escreva um endereço ou algo para procurar.
+
+È uscito justOS {}: si installa da Info sistema.
+Saiu o justOS {}: instala-se em Informações do sistema.

@@ -618,7 +618,7 @@ fn deb_upgrade(auto: bool) {
         return;
     }
     crate::info!("updates", "debian: updating {} packages", list.len());
-    match debinst::install_prepared(&p, &mut |_, _| {}) {
+    match debinst::install_prepared(&p, &mut |_, _| true) {
         Ok(_) => notify("Pacchetti aggiornati", &what),
         Err((why, detail)) => crate::warn!("updates", "debian: {why} {detail}"),
     }

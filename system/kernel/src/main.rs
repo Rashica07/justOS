@@ -194,6 +194,7 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     gui::boot_progress(75);
     driver::process_inbox();
     driver::start_monitor();
+    update::settle();
     host::load();
     syslog::start();
     net::start();

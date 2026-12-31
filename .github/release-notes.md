@@ -2,6 +2,20 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.24.0
+
+- **justOS si aggiorna da solo, senza chiavetta**: quando esce una versione nuova, *Info sistema* la scarica da GitHub e la installa col pulsante *Installa*. Se non parte, al riavvio torna quella di prima.
+- **Chiavette USB**: le chiavette FAT32 con dati non proprio regolari ora si aprono lo stesso, quelle che si leggono a fatica si leggono a pezzi più piccoli, e tutte compaiono di lato in File.
+- **Negozio**: un'installazione si annulla premendo il cerchio che gira, e più app si scaricano insieme.
+- **Rete**: gli indirizzi dei siti si ricordano, e un errore passeggero del router non ferma più una pagina. Quando una pagina non si apre, Point dice perché.
+- **Widget**: il segno per ridimensionare sta sull'angolo e il nome nel saluto si legge bene.
+
+### Da sapere
+
+**Queste novità sono state provate in QEMU, non ancora su un PC vero.** L'aggiornamento da GitHub si fida della connessione sicura e delle somme SHA-256 pubblicate con la release, non di una firma: per questo parte solo quando lo chiedi tu. Il firmware dei dispositivi non viene aggiornato in questo modo.
+
+Dalla 0.23 il pulsante non c'è ancora: si passa alla 0.24 dal Terminale, come spiegato in [docs/avvio-sicuro.md](https://github.com/justapps-it/justOS/blob/main/docs/avvio-sicuro.md), o dalla chiavetta.
+
 ## Novità della 0.23.0
 
 - **Point ha un motore nuovo**, scritto per justOS, e l'aspetto delle altre app, con segnalibri, schede e pagine recenti in una barra di lato. I siti usano i propri caratteri, le animazioni, i disegni e i riquadri con altre pagine; si scrive testo formattato, si inviano file e ci sono `WebSocket`, `Worker` e `indexedDB`.

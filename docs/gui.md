@@ -318,7 +318,8 @@ Presa a modello da macOS:
   *Scarico…*, *Installo…* e *Riavvia*. Accanto ci sono *Annulla* e *Torna a
   <versione precedente>*. Se la versione nuova non parte, justOS torna da
   solo alla precedente e lo dice. Una release su GitHub che l'indice non ha
-  ancora è solo annunciata.
+  ancora è annunciata, e si installa solo col pulsante *Installa* (vedi
+  [avvio-sicuro.md](avvio-sicuro.md)).
 
 ### Lo stile: just UI
 

@@ -524,7 +524,7 @@ impl About {
             State::Checking => ("Controllo…", String::from("Chiedo a GitHub l'ultima versione."), ui::text_dim()),
             State::UpToDate => ("justOS è aggiornato", format!("La {} è l'ultima versione.", crate::VERSION), ui::GREEN),
             State::Available(v) => ("C'è una versione nuova", format!("justOS {v} è pronto da installare."), ui::ORANGE),
-            State::Released(v) => ("C'è una versione nuova", format!("justOS {v} è nelle release su GitHub."), ui::ORANGE),
+            State::Released(v) => ("C'è una versione nuova", format!("justOS {v} si installa da qui, dalle release su GitHub."), ui::ORANGE),
             State::Downloading { version, done, total } => {
                 ("Scarico", format!("justOS {version}: {} di {} ({}%)", Size(*done), Size(*total), percent(*done, *total)), ui::text_dim())
             }
@@ -545,13 +545,13 @@ impl About {
         let b = Self::update_rect(area);
         let label = match &state {
             State::Checking => String::from("Controllo…"),
-            State::Available(v) => format!("Installa {v}"),
+            State::Available(v) | State::Released(v) => format!("Installa {v}"),
             State::Downloading { done, total, .. } => format!("Scarico… {}%", percent(*done, *total)),
             State::Installing { done, total, .. } => format!("Installo… {}%", percent(*done, *total)),
             State::Staged(_) => String::from("Riavvia ora"),
             _ => String::from("Cerca aggiornamenti"),
         };
-        ui::button(c, b, &label, matches!(state, State::Available(_) | State::Staged(_)), self.hot == Some(Hot::Update));
+        ui::button(c, b, &label, matches!(state, State::Available(_) | State::Released(_) | State::Staged(_)), self.hot == Some(Hot::Update));
         match second_action() {
             Some(Second::Cancel) => ui::button(c, Self::second_rect(area), "Annulla", false, self.hot == Some(Hot::Second)),
             Some(Second::Switch(v)) => {
@@ -662,7 +662,7 @@ impl App for About {
             }
             Some(Hot::Device(i)) => self.sel = if self.sel == Some(i) { None } else { Some(i) },
             Some(Hot::Update) => match crate::update::state() {
-                State::Available(_) => crate::update::install_in_background(),
+                State::Available(_) | State::Released(_) => crate::update::install_in_background(),
                 State::Staged(_) => crate::acpi::reboot(),
                 State::Checking | State::Downloading { .. } | State::Installing { .. } => {}
                 _ => crate::update::check(false),

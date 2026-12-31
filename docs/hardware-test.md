@@ -90,8 +90,13 @@ riportare se non va (sempre con `log 200`).
    partire mai. `usbstorage` 1.0.3 fa come Linux: aspetta un secondo dopo
    l'inserimento, legge i primi blocchi prima di ogni domanda facoltativa e
    dà 20 secondi a ogni comando. Se nulla si apre, un avviso dice perché.
-   In QEMU (EHCI e xHCI, chiavetta inserita a sistema acceso) funziona;
-   **sul Dell è da provare**, e se non va serve la foto di `log 50`.
+   Con la 0.23.0 (31 dicembre 2026) la chiavetta **si legge sul Dell**: il
+   disco e la partizione FAT32 compaiono, ma il volume non si apre. Causa
+   non nota, manca il registro. La 0.24.0 accetta i volumi FAT32 un po' fuori
+   dalle regole (più lunghi della partizione: in sola lettura), rilegge a
+   pezzi di 4 KiB ciò che non arriva e scrive nel registro perché un volume
+   non si apre. In QEMU funziona; **sul Dell è da provare**, e se non va
+   serve la foto di `log 50`.
 5. **Tethering USB** (telefono Samsung): `usbnet` ottiene l'indirizzo e l'ora,
    poi il DNS spesso non risponde. Causa non ancora trovata.
 6. **Driver mancanti con due chiavette inserite.** Un avvio dal disco interno

@@ -5,18 +5,34 @@
 //! slot that is not running ([`crate::sysupdate`]) and starts at the next
 //! restart. With automatic updates that happens by itself, else Info
 //! sistema offers it. A newer release on GitHub that the index does not
-//! offer yet is only announced.
+//! offer is announced, and installs only when the owner asks for it: what
+//! vouches for it is the HTTPS connection to the project's releases and
+//! the SHA-256 sums published there, not the index's signature.
+//!
+//! A release has two files for this: the system slot, and the files of the
+//! System volume that go with it (apps, icons, fonts), put aside in
+//! [`ASIDE`] and moved into place by [`settle`] when that version starts.
 //!
 //! Checked once the network is up, with the daily check of the index, and
 //! on request from Info sistema.
 
 use crate::appupdate::SystemOffer;
+use crate::fs;
+use crate::net::http;
 use crate::sync::IrqLock;
 use alloc::format;
 use alloc::string::String;
+use alloc::vec::Vec;
 
 /// Where justOS is released.
 pub const REPO: &str = "justapps-it/justOS";
+
+/// The list of a release's files for updating: "<sha256> <bytes> <name>".
+const LIST: &str = "justos-update.txt";
+/// Where the files of a version to come wait, in a folder with its name.
+const ASIDE: &str = "sys:/system/update";
+/// The most a file of an update may take.
+const MOST: u64 = 512 << 20;
 
 #[derive(Clone, PartialEq, Eq)]
 pub enum State {
@@ -25,7 +41,7 @@ pub enum State {
     UpToDate,
     /// A newer version that installs from here, as "0.7.0".
     Available(String),
-    /// A newer release on GitHub only.
+    /// A newer release on GitHub, which the index does not offer.
     Released(String),
     Downloading { version: String, done: u64, total: u64 },
     Installing { version: String, done: u64, total: u64 },
@@ -103,7 +119,7 @@ pub fn check_now(announce: bool) -> State {
         Err(e) => State::Failed(indexed.err().unwrap_or(e)),
     };
     if let (true, State::Released(v)) = (announce, &result) {
-        notify("Aggiornamento disponibile", &format!("È uscito justOS {v}: lo trovi nelle release su GitHub."));
+        notify("Aggiornamento disponibile", &format!("È uscito justOS {v}: si installa da Info sistema."));
     }
     set(result);
     state()
@@ -148,9 +164,12 @@ pub fn offered(o: SystemOffer, announce: bool) {
     }
 }
 
-/// Downloads the offered justOS and writes it into the other slot (in this
-/// thread). Returns its version.
+/// Downloads the new justOS, the index's or else GitHub's, and writes it
+/// into the other slot (in this thread). Returns its version.
 pub fn install() -> Result<String, String> {
+    if let State::Released(v) = state() {
+        return install_release(&v);
+    }
     let o = OFFER.lock().clone().ok_or_else(|| String::from("nessun aggiornamento di sistema"))?;
     let v = o.version.clone();
     {
@@ -168,6 +187,11 @@ pub fn install() -> Result<String, String> {
         set(State::Installing { version: v.clone(), done: 0, total: 1 });
         crate::sysupdate::install(&image, &mut |done, total| set(State::Installing { version: v.clone(), done, total }))
     });
+    ended(&v, result)
+}
+
+/// Says how installing `v` went.
+fn ended(v: &str, result: Result<String, String>) -> Result<String, String> {
     match result {
         Ok(version) => {
             set(State::Staged(version.clone()));
@@ -181,6 +205,158 @@ pub fn install() -> Result<String, String> {
             Err(e)
         }
     }
+}
+
+/// [`install`] for a release of GitHub's.
+fn install_release(v: &str) -> Result<String, String> {
+    {
+        let mut s = STATE.lock();
+        if s.busy() {
+            return Err(String::from("sto già aggiornando"));
+        }
+        *s = State::Downloading { version: v.into(), done: 0, total: 0 };
+    }
+    let result = get_release(v);
+    if result.is_err() {
+        if let Ok(p) = fs::abs(&format!("{ASIDE}/{v}")) {
+            let _ = fs::remove_all(&p);
+        }
+    }
+    ended(v, result)
+}
+
+fn get_release(v: &str) -> Result<String, String> {
+    if !crate::sysupdate::supported() {
+        return Err(String::from("questo computer non è partito da un disco con le due copie del sistema"));
+    }
+    // The boot loader would refuse it: a release's slot is signed with
+    // another key than the one this computer knows.
+    if crate::efi::secure_boot() == Some(true) {
+        return Err(String::from("con l'avvio sicuro attivo questa versione si installa da una chiavetta"));
+    }
+    let names = [format!("justos-{v}.slot"), format!("justos-{v}-files.tar.gz")];
+    let found = listed(v, &names)?;
+    let total = found.iter().map(|f| f.1).sum();
+    let image = get(v, &names[0], &found[0], 0, total)?;
+    put_aside(v, &get(v, &names[1], &found[1], found[0].1, total)?)?;
+    set(State::Installing { version: v.into(), done: 0, total: 1 });
+    crate::sysupdate::install(&image, &mut |done, total| set(State::Installing { version: v.into(), done, total }))
+}
+
+/// Downloads this version's own files (apps, pictures, the store's list)
+/// and leaves them ready for the next start: for a system whose slot was
+/// installed by itself.
+pub fn get_files() -> Result<(), String> {
+    let v = crate::VERSION;
+    let before = {
+        let mut s = STATE.lock();
+        if s.busy() {
+            return Err(String::from("sto già aggiornando"));
+        }
+        core::mem::replace(&mut *s, State::Downloading { version: v.into(), done: 0, total: 0 })
+    };
+    let names = [format!("justos-{v}-files.tar.gz")];
+    let result = listed(v, &names).and_then(|f| get(v, &names[0], &f[0], 0, f[0].1)).and_then(|packed| put_aside(v, &packed));
+    set(before);
+    result
+}
+
+/// The SHA-256 and the size of each of `names`, in release `v`'s list.
+fn listed(v: &str, names: &[String]) -> Result<Vec<(String, u64)>, String> {
+    let at = format!("https://github.com/{REPO}/releases/download/v{v}");
+    let r = http::get(&format!("{at}/{LIST}"))?;
+    if !r.ok() {
+        return Err(format!("la release {v} non ha i file per aggiornare da qui"));
+    }
+    let list = String::from_utf8_lossy(&r.body).into_owned();
+    let find = |name: &str| {
+        let line = list.lines().map(|l| l.split_whitespace().collect::<Vec<_>>()).find(|l| l.len() == 3 && l[2] == name)?;
+        let size = line[1].parse::<u64>().ok().filter(|s| *s <= MOST)?;
+        Some((String::from(line[0]), size))
+    };
+    names.iter().map(|n| find(n)).collect::<Option<Vec<_>>>().ok_or_else(|| format!("la release {v} non ha i file per aggiornare da qui"))
+}
+
+/// Downloads `name` of release `v` and checks it; `before` of `total` bytes
+/// are here already.
+fn get(v: &str, name: &str, (sum, size): &(String, u64), before: u64, total: u64) -> Result<Vec<u8>, String> {
+    let url = format!("https://github.com/{REPO}/releases/download/v{v}/{name}");
+    let r = http::fetch(&http::Request::get(&url), &mut |done, _| {
+        set(State::Downloading { version: v.into(), done: before + done, total });
+        done <= *size
+    })?;
+    if !r.ok() {
+        return Err(format!("{name}: il download non è riuscito ({})", r.status));
+    }
+    if r.body.len() as u64 != *size || justdeb::hex(&justtls::sha2::Sha256::digest(&r.body)) != *sum {
+        return Err(format!("{name} non corrisponde alla somma della release"));
+    }
+    Ok(r.body)
+}
+
+/// Whether an update may write `name`: justOS's own files, not what the
+/// owner keeps there.
+fn ours(name: &str) -> bool {
+    ["apps/", "store/", "system/"].iter().any(|d| name.starts_with(d)) && !name.split('/').any(|p| p.is_empty() || p == "." || p == "..")
+}
+
+/// Unpacks the files of version `v` into its folder of [`ASIDE`]; "ready"
+/// comes last.
+fn put_aside(v: &str, packed: &[u8]) -> Result<(), String> {
+    let broken = || String::from("l'archivio dei file è danneggiato");
+    let files = justzip::untar(&justzip::gunzip(packed).ok_or_else(broken)?).ok_or_else(broken)?;
+    let dir = format!("{ASIDE}/{v}");
+    let write = |name: &str, data: &[u8]| {
+        fs::abs(&format!("{dir}/{name}")).and_then(|p| fs::write_file(&p, data)).map_err(|e| format!("non riesco a salvare {name}: {e}"))
+    };
+    if let Ok(p) = fs::abs(ASIDE) {
+        let _ = fs::remove_all(&p);
+    }
+    crate::store::make_dirs(&dir);
+    for f in &files {
+        let name = f.name.trim_start_matches("./");
+        if f.dir || f.link.is_some() || !ours(name) {
+            continue;
+        }
+        if let Some((folder, _)) = name.rsplit_once('/') {
+            crate::store::make_dirs(&format!("{dir}/files/{folder}"));
+        }
+        write(&format!("files/{name}"), &f.data)?;
+    }
+    write("ready", b"")
+}
+
+/// At start, before anything reads them: the files put aside for this
+/// version go into place.
+pub fn settle() {
+    let Ok(all) = fs::abs(ASIDE) else { return };
+    let dir = all.join(crate::VERSION);
+    if !fs::exists(&dir.join("ready")) {
+        return;
+    }
+    let mut moved = 0u32;
+    let mut todo = alloc::vec![String::new()];
+    while let Some(at) = todo.pop() {
+        let Ok(from) = fs::abs(&format!("{ASIDE}/{}/files{at}", crate::VERSION)) else { continue };
+        for (e, _) in fs::list_dir(&from).unwrap_or_default() {
+            let name = format!("{at}/{}", e.name);
+            if e.kind == justfs::Kind::Dir {
+                todo.push(name);
+                continue;
+            }
+            let Ok(to) = fs::abs(&format!("sys:{name}")) else { continue };
+            if let Some((folder, _)) = name.rsplit_once('/') {
+                crate::store::make_dirs(&format!("sys:{folder}"));
+            }
+            let _ = fs::remove(&to);
+            match fs::rename(&from.join(&e.name), &to) {
+                Ok(()) => moved += 1,
+                Err(e) => crate::warn!("update", "{name}: {e}"),
+            }
+        }
+    }
+    let _ = fs::remove_all(&all);
+    crate::info!("update", "{moved} files of justOS {} put in place", crate::VERSION);
 }
 
 /// [`install`] in a thread of its own (for Info sistema).

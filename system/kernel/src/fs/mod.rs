@@ -296,6 +296,7 @@ pub fn offer(disk: &Arc<Disk>) {
     let mut block0 = [0u8; justfs::BLOCK_SIZE];
     let mut dev = DiskBlocks::new(disk.clone());
     if dev.read_block(0, &mut block0).is_err() {
+        crate::warn!("fs", "{}: its first block cannot be read", disk.name);
         return;
     }
     if Fs::<MemDisk>::probe(&block0) {
@@ -316,8 +317,8 @@ pub fn offer(disk: &Arc<Disk>) {
     }
     let dev = DiskBlocks::whole(disk.clone());
     let fs: core::result::Result<VolFs, Error> = if let Some(flavor) = justfat::probe(&block0) {
-        justfat::FatFs::mount(dev, &CLOCK).map(|f| Box::new(f) as VolFs).inspect_err(|_| {
-            crate::warn!("fs", "{}: {} volume not mounted", disk.name, flavor.name());
+        justfat::FatFs::mount(dev, &CLOCK).map(|f| Box::new(f) as VolFs).inspect_err(|e| {
+            crate::warn!("fs", "{}: {} volume not mounted: {e}", disk.name, flavor.name());
         })
     } else if justntfs::probe(&block0) {
         justntfs::NtfsFs::mount_rw(dev, &CLOCK)
@@ -328,8 +329,8 @@ pub fn offer(disk: &Arc<Disk>) {
                 }
             })
             .map(|f| Box::new(f) as VolFs)
-            .inspect_err(|_| {
-                crate::warn!("fs", "{}: NTFS volume not mounted", disk.name);
+            .inspect_err(|e| {
+                crate::warn!("fs", "{}: NTFS volume not mounted: {e}", disk.name);
             })
     } else if justext::probe(&block0) {
         justext::ExtFs::mount(dev)
@@ -339,8 +340,8 @@ pub fn offer(disk: &Arc<Disk>) {
                 }
             })
             .map(|f| Box::new(f) as VolFs)
-            .inspect_err(|_| {
-                crate::warn!("fs", "{}: ext volume not mounted", disk.name);
+            .inspect_err(|e| {
+                crate::warn!("fs", "{}: ext volume not mounted: {e}", disk.name);
             })
     } else {
         return;

@@ -1673,8 +1673,8 @@ Eine neue Version ist da
 justOS {} è pronto da installare.
 justOS {} ist bereit zur Installation.
 
-justOS {} è nelle release su GitHub.
-justOS {} ist in den Releases auf GitHub.
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} lässt sich von hier installieren, aus den Releases auf GitHub.
 
 Scarico
 Lade herunter
@@ -1688,6 +1688,10 @@ Installiere
 Scrivo justOS {} accanto a questo sistema… {}%
 Schreibe justOS {} neben dieses System… {} %
 
+Scarico {} di {}…
+Lade {} von {}…
+Aspetto l'altra installazione…
+Warte auf die andere Installation…
 Pronto al riavvio
 Bereit zum Neustart
 
@@ -3446,8 +3450,8 @@ La {} è l'ultima versione
 justOS {} è pronto da installare
 justOS {} ist bereit zur Installation
 
-justOS {} è nelle release su GitHub
-justOS {} ist in den Releases auf GitHub
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} lässt sich von hier installieren, aus den Releases auf GitHub
 
 {}%, accanto a questo sistema
 {} %, neben diesem System
@@ -7029,3 +7033,34 @@ Il computer la vede, ma non contiene un formato che justOS conosce.
 Der Computer sieht ihn, aber er enthält kein Format, das justOS kennt.
 Barra laterale
 Seitenleiste
+Chiavetta: formato non letto
+USB-Stick: unbekanntes Format
+La chiavetta non risponde
+Der USB-Stick antwortet nicht
+
+Il computer non è collegato a internet.
+Der Computer ist nicht mit dem Internet verbunden.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Das Netzwerk beantwortet die Adresssuche (DNS) nicht.
+
+Non esiste un sito con questo indirizzo.
+Unter dieser Adresse gibt es keine Website.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Die sichere Verbindung ist fehlgeschlagen. Prüfe auch Datum und Uhrzeit.
+
+Il server non ha risposto in tempo.
+Der Server hat nicht rechtzeitig geantwortet.
+
+Il server non si raggiunge.
+Der Server ist nicht erreichbar.
+
+La pagina non si apre
+Die Seite lässt sich nicht öffnen
+
+Scrivi un indirizzo o qualcosa da cercare.
+Gib eine Adresse oder einen Suchbegriff ein.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} ist da: Installation über Systeminfo.

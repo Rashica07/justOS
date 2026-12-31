@@ -722,11 +722,15 @@ pub struct Job {
     /// Taking the program away, not installing it.
     pub removing: bool,
     pub phase: &'static str,
+    /// The owner asked to stop it.
+    pub cancel: bool,
     /// The app's name, for the dynamic bar.
     pub name: String,
     /// Set when it is over: Ok, or why it failed.
     pub result: Option<Result<(), String>>,
 }
+
+pub use crate::gui::debinst::CANCELLED;
 
 static JOBS: IrqLock<BTreeMap<String, Job>> = IrqLock::new(BTreeMap::new());
 
@@ -744,50 +748,92 @@ pub fn clear_job(id: &str) {
 }
 
 fn set_phase(id: &str, phase: &'static str) {
-    JOBS.lock().entry(id.to_string()).or_default().phase = phase;
+    let mut jobs = JOBS.lock();
+    let j = jobs.entry(id.to_string()).or_default();
+    if !j.cancel {
+        j.phase = phase;
+    }
 }
 
-/// Starts installing a catalog program in the background.
-/// The store's jobs, one at a time and in the order asked: dpkg runs one
-/// installation at once, so a second "Installa" pressed meanwhile waits
-/// its turn ("In attesa") instead of failing.
-static NEXT_TICKET: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
-static SERVING: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+/// Asks the installation `id` to stop: it does between two pieces of a
+/// download, or once dpkg is at rest (what it had installed goes again).
+pub fn cancel(id: &str) {
+    if let Some(j) = JOBS.lock().get_mut(id).filter(|j| !j.removing && j.result.is_none()) {
+        j.cancel = true;
+        j.phase = "Annullo";
+    }
+}
 
-/// Its turn in the queue: held until dropped.
-struct Turn;
+fn cancelled(id: &str) -> bool {
+    JOBS.lock().get(id).is_some_and(|j| j.cancel)
+}
+
+/// Installations at once: more would only share the same line.
+const AT_ONCE: usize = 3;
+/// The store's jobs in the order asked: (its number, whether it works
+/// alone). The first [`AT_ONCE`] go on together (dpkg itself takes one at
+/// a time: see debinst); a removal waits for those before it and holds
+/// those after, which may need what it takes away.
+static LINE: IrqLock<Vec<(u64, bool)>> = IrqLock::new(Vec::new());
+static NEXT_TICKET: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+/// Its place in the line: held until dropped.
+struct Turn(u64);
 
 impl Turn {
-    fn wait() -> Turn {
-        use core::sync::atomic::Ordering;
-        let mine = NEXT_TICKET.fetch_add(1, Ordering::SeqCst);
-        while SERVING.load(Ordering::SeqCst) != mine {
+    /// Waits its turn; None if the job `id` was cancelled meanwhile.
+    fn wait(id: &str, alone: bool) -> Option<Turn> {
+        let turn = {
+            let mut line = LINE.lock();
+            let mine = NEXT_TICKET.fetch_add(1, core::sync::atomic::Ordering::SeqCst);
+            line.push((mine, alone));
+            Turn(mine)
+        };
+        loop {
+            let ready = {
+                let line = LINE.lock();
+                let at = line.iter().position(|(n, _)| *n == turn.0).unwrap_or(0);
+                if alone { at == 0 } else { at < AT_ONCE && !line[..at].iter().any(|(_, a)| *a) }
+            };
+            if ready {
+                return Some(turn);
+            }
+            if cancelled(id) {
+                return None;
+            }
             crate::task::sleep_ms(200);
         }
-        Turn
     }
 }
 
 impl Drop for Turn {
     fn drop(&mut self) {
-        SERVING.fetch_add(1, core::sync::atomic::Ordering::SeqCst);
+        LINE.lock().retain(|(n, _)| *n != self.0);
         // The folder Applicazioni follows what was installed or removed.
         crate::gui::appfolder::changed();
     }
 }
 
+/// Runs `work` in its turn, under the job `id` shown as `label`, and leaves
+/// how it ended in the job.
+fn in_turn(id: &str, work: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
+    let r = match Turn::wait(id, false) {
+        Some(_turn) => work(),
+        None => Err(String::from(CANCELLED)),
+    };
+    if let Some(j) = JOBS.lock().get_mut(id) {
+        j.result = Some(r.clone());
+    }
+    r
+}
+
+/// Starts installing a catalog program in the background.
 pub fn start_install(app: CatalogApp) {
     JOBS.lock().insert(app.id.clone(), Job { phase: "In attesa", name: app.name.clone(), ..Default::default() });
     let id = app.id.clone();
     let spawned = crate::task::spawn("store", move || {
-        let turn = Turn::wait();
-        let r = install_remote(&app);
-        drop(turn);
-        if let Err(e) = &r {
+        if let Err(e) = in_turn(&app.id, || install_remote(&app)) {
             crate::warn!("store", "{}: {e}", app.id);
-        }
-        if let Some(j) = JOBS.lock().get_mut(&app.id) {
-            j.result = Some(r);
         }
     });
     if spawned.is_none() {
@@ -803,13 +849,7 @@ pub fn start_install(app: CatalogApp) {
 /// after the other and needs to know how each ended.
 pub fn install_queued(app: &CatalogApp, label: String) -> Result<(), String> {
     JOBS.lock().insert(app.id.clone(), Job { phase: "In attesa", name: label, ..Default::default() });
-    let turn = Turn::wait();
-    let r = install_remote(app);
-    drop(turn);
-    if let Some(j) = JOBS.lock().get_mut(&app.id) {
-        j.result = Some(r.clone());
-    }
-    r
+    in_turn(&app.id, || install_remote(app))
 }
 
 /// Installs the Debian package `name` (with what it needs), as `deb get`
@@ -817,13 +857,7 @@ pub fn install_queued(app: &CatalogApp, label: String) -> Result<(), String> {
 pub fn install_deb_queued(name: &str, label: String) -> Result<(), String> {
     let id = format!("deb:{name}");
     JOBS.lock().insert(id.clone(), Job { phase: "In attesa", name: label, ..Default::default() });
-    let turn = Turn::wait();
-    let r = install_debs(&id, &[name], &deb_names(), 1000);
-    drop(turn);
-    if let Some(j) = JOBS.lock().get_mut(&id) {
-        j.result = Some(r.clone());
-    }
-    r
+    in_turn(&id, || install_debs(&id, &[name], &deb_names(), 1000).map(|_| ()))
 }
 
 /// Whether the Debian package `name` is installed.
@@ -862,6 +896,9 @@ fn install_part(app: &CatalogApp) -> Result<(), String> {
     Ok(())
 }
 
+/// Held while the Android runtime installs.
+static RUNTIME: crate::sync::Mutex<()> = crate::sync::Mutex::new(());
+
 fn install_remote(app: &CatalogApp) -> Result<(), String> {
     if part(&app.id).is_some() || kept(&app.id).is_some() {
         return install_part(app);
@@ -876,18 +913,26 @@ fn install_remote(app: &CatalogApp) -> Result<(), String> {
         // Android apps open with the Android Translation Layer: it comes
         // first, from its own catalog entry.
         set_phase(&app.id, "Installo App Android");
-        let rt = catalog().into_iter().find(|a| a.id == ANDROID_RUNTIME).ok_or("il catalogo non ha il runtime App Android")?;
-        install_tarball(&rt)?;
+        // Two apps at once: the second waits for the first to bring it.
+        let _one = RUNTIME.lock();
+        if !android_ready() {
+            let rt = catalog().into_iter().find(|a| a.id == ANDROID_RUNTIME).ok_or("il catalogo non ha il runtime App Android")?;
+            install_tarball(&rt)?;
+        }
     }
     let id = app.id.clone();
     let mut report = |done: u64, total: Option<u64>| {
         if let Some(j) = JOBS.lock().get_mut(&id) {
             j.done = done;
             j.total = total;
+            return !j.cancel;
         }
         true
     };
     let (version, url, program) = download_release(app, &mut |phase| set_phase(&app.id, phase), &mut report)?;
+    if cancelled(&app.id) {
+        return Err(String::from(CANCELLED));
+    }
     save(app, &version, &url, &program)
 }
 
@@ -1142,13 +1187,18 @@ pub fn catalog_app_for(p: &PackageInfo) -> Option<CatalogApp> {
 }
 
 /// How far a Debian installation is: `done` thousandths in phase `phase`.
-fn report_permille(id: &str, phase: &'static str, done: u64) {
+/// False once it has been cancelled.
+fn report_permille(id: &str, phase: &'static str, done: u64) -> bool {
     if let Some(j) = JOBS.lock().get_mut(id) {
+        if j.cancel {
+            return false;
+        }
         j.phase = phase;
         j.done = done.min(1000);
         j.total = Some(1000);
         j.permille = true;
     }
+    true
 }
 
 /// The names of the installed Debian packages.
@@ -1163,7 +1213,7 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
     let id = app.id.as_str();
     let before = deb_names();
     let names: Vec<&str> = app.deb.split_whitespace().collect();
-    install_debs(id, &names, &before, 1000)?;
+    let brought = install_debs(id, &names, &before, 1000)?;
     // A tool without a window (FFmpeg, Pandoc): its `command` in Debian's
     // PATH, which the Terminal and the apps (justScript's `os.run`) find.
     let tool = app.desktop.is_empty();
@@ -1177,7 +1227,7 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
             .or_else(|| names.first().and_then(|n| debinst::package_program(n)))
             .ok_or_else(|| format!("{} non ha una finestra da aprire", app.name))?
     };
-    let extra: Vec<String> = deb_names().into_iter().filter(|n| !before.contains(n) && !names.contains(&n.as_str())).collect();
+    let extra: Vec<String> = brought.into_iter().filter(|n| !names.contains(&n.as_str())).collect();
     let version = crate::apt::installed()
         .into_iter()
         .find(|p| Some(p.name.as_str()) == names.first().copied())
@@ -1209,14 +1259,14 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
 /// Installs the Debian packages `names` that are not installed yet, as
 /// `deb get` does, reporting in the first `share` thousandths of the job.
 /// One may come with an earlier one (libice6 with libsm6): what is
-/// installed is looked at again before each.
-fn install_debs(id: &str, names: &[&str], before: &[String], share: u64) -> Result<(), String> {
+/// installed is looked at again before each. The packages it brought, those
+/// asked for and those they needed (not what another installation brings
+/// meanwhile); when it is cancelled they go away again.
+fn install_debs(id: &str, names: &[&str], before: &[String], share: u64) -> Result<Vec<String>, String> {
     use crate::gui::debinst;
     let parts = names.len().max(1) as u64;
-    for (i, name) in names.iter().enumerate() {
-        if before.iter().any(|b| b == name) || (i > 0 && deb_names().iter().any(|b| b == name)) {
-            continue;
-        }
+    let mut brought: Vec<String> = Vec::new();
+    let one = |i: usize, name: &str, brought: &mut Vec<String>| -> Result<(), String> {
         let base = i as u64 * share / parts;
         report_permille(id, "Preparo", base);
         let prepared = debinst::prepare_name(name, &mut |s| {
@@ -1226,11 +1276,28 @@ fn install_debs(id: &str, names: &[&str], before: &[String], share: u64) -> Resu
         })?;
         debinst::install_prepared(&prepared, &mut |done, _| {
             let phase = if done < 400 && prepared.downloads() { "Scarico" } else { "Installo" };
-            report_permille(id, phase, base + (share * 15 / 100 + u64::from(done) * share * 85 / 100 / 1000) / parts);
+            report_permille(id, phase, base + (share * 15 / 100 + u64::from(done) * share * 85 / 100 / 1000) / parts)
         })
         .map_err(|(why, _)| why)?;
+        brought.extend(prepared.packages().filter(|n| !before.iter().any(|b| b == n)).map(String::from));
+        Ok(())
+    };
+    for (i, name) in names.iter().enumerate() {
+        if before.iter().any(|b| b == name) || (i > 0 && deb_names().iter().any(|b| b == name)) {
+            continue;
+        }
+        if let Err(e) = one(i, name, &mut brought) {
+            if cancelled(id) {
+                for n in names[..i].iter().filter(|n| brought.iter().any(|b| b == *n)) {
+                    let _ = debinst::remove(n);
+                }
+            }
+            return Err(e);
+        }
     }
-    Ok(())
+    brought.sort();
+    brought.dedup();
+    Ok(brought)
 }
 
 /// Where the store keeps a download while it comes (Linux path too).
@@ -1250,10 +1317,9 @@ fn install_tarball(app: &CatalogApp) -> Result<(), String> {
     }
     let before = deb_names();
     let names: Vec<&str> = app.needs.split_whitespace().collect();
-    install_debs(id, &names, &before, 150)?;
     // Only what this installation brought goes away with it (the system's
     // own Mesa, which Wine uses too, stays).
-    let brought: Vec<String> = deb_names().into_iter().filter(|n| !before.contains(n)).collect();
+    let brought = install_debs(id, &names, &before, 150)?;
 
     // The archive, piece by piece into a file: it is bigger than the
     // memory a small computer has to spare.
@@ -1276,10 +1342,12 @@ fn install_tarball(app: &CatalogApp) -> Result<(), String> {
             }
             buf.clear();
         }
-        report_permille(id, "Scarico", 150 + got.min(total) * 650 / total);
-        true
+        report_permille(id, "Scarico", 150 + got.min(total) * 650 / total)
     });
     let done = (|| {
+        if cancelled(id) {
+            return Err(String::from(CANCELLED));
+        }
         let r = r?;
         if !r.ok() {
             return Err(format!("il download non è riuscito ({})", r.status));
@@ -1295,7 +1363,14 @@ fn install_tarball(app: &CatalogApp) -> Result<(), String> {
         debinst::unpack_tarball(&format!("{DOWNLOADS_LINUX}/{id}.tar.xz"), &tree)
     })();
     let _ = fs::remove(&fp);
-    done?;
+    if done.is_err() || cancelled(id) {
+        let _ = debinst::remove_tree(&tree);
+        for n in names.iter().filter(|n| brought.iter().any(|b| b == *n)) {
+            let _ = debinst::remove(n);
+        }
+        done?;
+        return Err(String::from(CANCELLED));
+    }
 
     // How the launcher and a double click find it.
     report_permille(id, "Installo", 980);
@@ -1340,7 +1415,7 @@ pub fn remove_now(id: &str) -> Result<(), String> {
     if !p.removes_slowly() {
         return remove(id).map_err(|e| e.to_string());
     }
-    let _turn = Turn::wait();
+    let _turn = Turn::wait(id, true);
     remove_deb(id, &p)
 }
 
@@ -1352,7 +1427,7 @@ pub fn start_remove(id: &str) {
     let id = id.to_string();
     let id_copy = id.clone();
     let spawned = crate::task::spawn("store", move || {
-        let turn = Turn::wait();
+        let turn = Turn::wait(&id, true);
         let r = remove_deb(&id, &p);
         drop(turn);
         if let Err(e) = &r {
