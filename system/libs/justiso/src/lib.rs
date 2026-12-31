@@ -12,7 +12,7 @@ use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
-use justfs::{BlockDevice, DirEntry, Error, FileSystem, Kind, Node, NodeId, Result, BLOCK_SIZE};
+use justfs::{BlockDevice, DirEntry, Error, FileSystem, Kind, Node, NodeId, Result, BLOCK_SIZE, ROOT};
 
 const ISO_SECTOR: usize = 2048;
 const PVD_SECTOR: u64 = 16;
@@ -23,6 +23,8 @@ struct IsoNode {
     extent_lba: u32,
     size: u32,
     is_dir: bool,
+    /// The folder it is in (the root: itself).
+    parent: NodeId,
 }
 
 /// Mounted read-only ISO 9660 volume.
@@ -31,7 +33,8 @@ pub struct IsoFs {
     label: String,
     joliet: bool,
     total_blocks: u64,
-    /// `NodeId(0)` is the root directory; every opened/discovered entry gets a stable `NodeId`.
+    /// `ROOT` (1) is the root directory, and so is 0, which nobody asks for;
+    /// every entry found gets a `NodeId` that stays its own.
     nodes: Vec<IsoNode>,
 }
 
@@ -121,15 +124,15 @@ impl IsoFs {
             label,
             joliet,
             total_blocks,
-            nodes: vec![IsoNode { extent_lba: root_lba, size: root_size, is_dir: true }],
+            nodes: vec![IsoNode { extent_lba: root_lba, size: root_size, is_dir: true, parent: ROOT }; 2],
         })
     }
 
     /// An empty file may share its first sector with the file after it: the
     /// size tells them apart.
     fn alloc_node(&mut self, node: IsoNode) -> NodeId {
-        if let Some(pos) = self.nodes.iter().position(|n| n.extent_lba == node.extent_lba && n.size == node.size && n.is_dir == node.is_dir) {
-            return pos as NodeId;
+        if let Some(pos) = self.nodes.iter().skip(1).position(|n| n.extent_lba == node.extent_lba && n.size == node.size && n.is_dir == node.is_dir) {
+            return pos as NodeId + 1;
         }
         let id = self.nodes.len() as NodeId;
         self.nodes.push(node);
@@ -176,7 +179,7 @@ impl FileSystem for IsoFs {
             kind: if n.is_dir { Kind::Dir } else { Kind::File },
             size: n.size as u64,
             mode: if n.is_dir { 0o555 } else { 0o444 },
-            parent: 0,
+            parent: n.parent,
             created: 0,
             modified: 0,
             flags: 0,
@@ -242,7 +245,7 @@ impl FileSystem for IsoFs {
                     let data_size = le32(&rec[10..14]);
                     let name = decode_iso_name(raw_name, self.joliet);
                     if !name.is_empty() {
-                        let node = self.alloc_node(IsoNode { extent_lba, size: data_size, is_dir });
+                        let node = self.alloc_node(IsoNode { extent_lba, size: data_size, is_dir, parent: dir });
                         out.push(DirEntry { name, node, kind: if is_dir { Kind::Dir } else { Kind::File } });
                     }
                 }
@@ -315,8 +318,10 @@ mod tests {
         let mut iso = IsoFs::mount(Box::new(disk)).expect("ISO9660 mount should succeed");
         assert_eq!(iso.label(), "MYDISC");
         assert!(iso.read_only());
-        let id = iso.find(0, "hello.txt").expect("file should be found");
+        let id = iso.lookup("/hello.txt").expect("file should be found");
         let data = iso.read_all(id).expect("read_all should succeed");
         assert_eq!(data, b"hello cdrom");
+        assert_eq!(iso.lookup("/").unwrap(), ROOT);
+        assert_eq!(iso.node(id).unwrap().parent, ROOT);
     }
 }
