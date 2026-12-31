@@ -48,6 +48,7 @@ mod alongside;
 mod extra;
 mod fat;
 mod fat32;
+pub mod grub;
 
 use crate::dev::block::{self, Disk, DiskBlocks};
 use crate::fs::{self, Path};

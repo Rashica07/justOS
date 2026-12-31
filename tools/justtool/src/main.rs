@@ -8,6 +8,7 @@
 //!               [--efi <BOOTX64.efi>] [--size 256M] [--files <dir>] [--version <v>] [--slot-size 24M]
 //! justtool iso <out.iso> (the same, --efi required) [--size 16M]   a live CD
 //! justtool slot <out.slot> --kernel <elf> --drivers <dir> [--version <v>]   a system update
+//! justtool grub-cfg <out.cfg> [--bios] [--timeout 5]   a modified GRUB config for justOS dual-boot
 //! justtool fs <image> ls [path] | cat <path> | put <local> <path> | get <path> <local>
 //!               | mkdir <path> | rm <path> | check
 //! justtool updates <store dir> <out dir> --key <file> --base-url <url> [--slot <file>]   the signed index of updates
@@ -52,6 +53,7 @@ fn main() -> ExitCode {
         Some("image") => cmd_image(&args[1..]),
         Some("iso") => cmd_iso(&args[1..]),
         Some("slot") => cmd_slot(&args[1..]),
+        Some("grub-cfg") => cmd_grub_cfg(&args[1..]),
         Some("fs") => cmd_fs(&args[1..]),
         Some("mkfs") => cmd_mkfs(&args[1..]),
         Some("updates") => updates::cmd_updates(&args[1..]),
@@ -622,6 +624,78 @@ fn cmd_slot(args: &[String]) -> Result<()> {
     }
     fs::write(&inputs.out, &image).map_err(|e| format!("{}: {e}", inputs.out))?;
     println!("{}: {} KiB — {}", inputs.out, image.len() >> 10, inputs.summary());
+    Ok(())
+}
+
+/// Writes a modified GRUB2 `grub.cfg` configured to boot justOS (UEFI or BIOS)
+/// alongside Windows and firmware settings.
+fn cmd_grub_cfg(args: &[String]) -> Result<()> {
+    let usage = "usage: justtool grub-cfg <out.cfg> [--bios] [--timeout 5]";
+    let (mut out, mut uefi, mut timeout) = (None, true, 5u32);
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--bios" => uefi = false,
+            "--uefi" => uefi = true,
+            "--timeout" => {
+                let s = it.next().ok_or(usage)?;
+                timeout = s.parse().map_err(|_| format!("invalid timeout: {s}"))?;
+            }
+            s if s.starts_with('-') => return Err(format!("unknown flag: {s}\n{usage}")),
+            _ if out.is_none() => out = Some(a.clone()),
+            _ => return Err(usage.into()),
+        }
+    }
+    let Some(out) = out else { return Err(usage.into()) };
+    let cfg = if uefi {
+        format!(
+            "# Modified GRUB configuration for justOS\n\
+set default=0\n\
+set timeout={timeout}\n\
+set menu_color_normal=white/black\n\
+set menu_color_highlight=black/light-gray\n\n\
+# justOS-grub-entry\n\
+menuentry \"justOS\" --class os {{\n\
+    insmod part_gpt\n\
+    insmod part_msdos\n\
+    insmod fat\n\
+    search --no-floppy --file --set=root /EFI/JUSTOS/BOOTX64.EFI\n\
+    chainloader /EFI/JUSTOS/BOOTX64.EFI\n\
+}}\n\n\
+menuentry \"Windows\" --class windows {{\n\
+    insmod part_gpt\n\
+    insmod fat\n\
+    search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi\n\
+    chainloader /EFI/Microsoft/Boot/bootmgfw.efi\n\
+}}\n\n\
+menuentry \"UEFI Firmware Settings\" {{\n\
+    fwsetup\n\
+}}\n"
+        )
+    } else {
+        format!(
+            "# Modified GRUB configuration for justOS (BIOS)\n\
+set default=0\n\
+set timeout={timeout}\n\n\
+# justOS-grub-entry\n\
+menuentry \"justOS\" --class os {{\n\
+    insmod part_msdos\n\
+    insmod fat\n\
+    insmod chain\n\
+    search --no-floppy --file --set=root /JUSTOS/BOOT.CTL\n\
+    chainloader +1\n\
+}}\n\n\
+menuentry \"Windows (BIOS)\" --class windows {{\n\
+    insmod part_msdos\n\
+    insmod ntfs\n\
+    insmod chain\n\
+    search --no-floppy --file --set=root /bootmgr\n\
+    chainloader +1\n\
+}}\n"
+        )
+    };
+    fs::write(&out, cfg.as_bytes()).map_err(|e| format!("{out}: {e}"))?;
+    println!("{out}: modified GRUB config ({}, timeout {timeout}s)", if uefi { "UEFI" } else { "BIOS" });
     Ok(())
 }
 

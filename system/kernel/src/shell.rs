@@ -1262,6 +1262,33 @@ impl Shell {
                 }
             }
             "install-system" => self.install_system(&rest),
+            "grub-cfg" => match (rest.first().copied(), rest.get(1).copied(), rest.get(2).copied()) {
+                (Some("inject"), Some(path_str), mode) => {
+                    let uefi = mode != Some("--bios");
+                    let res = fs::abs(path_str).and_then(|p| {
+                        let existing = fs::read_file(&p).map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
+                        let updated = crate::install::grub::inject_entry(&existing, uefi);
+                        fs::write_file(&p, updated.as_bytes())
+                    });
+                    match res {
+                        Ok(()) => println!("{OK}updated GRUB config at {path_str}{RESET}"),
+                        Err(e) => println!("{ERR}{path_str}: {e}{RESET}"),
+                    }
+                }
+                (target, mode, _) => {
+                    let uefi = target != Some("--bios") && mode != Some("--bios");
+                    let file = target.filter(|&a| a != "--bios");
+                    let cfg = crate::install::grub::generate_cfg(uefi, 5);
+                    if let Some(path_str) = file {
+                        match fs::abs(path_str).and_then(|p| fs::write_file(&p, cfg.as_bytes())) {
+                            Ok(()) => println!("{OK}wrote modified GRUB config to {path_str}{RESET}"),
+                            Err(e) => println!("{ERR}{path_str}: {e}{RESET}"),
+                        }
+                    } else {
+                        println!("{cfg}");
+                    }
+                }
+            },
             "efi" => {
                 if !crate::efi::available() {
                     println!("{DIM}no UEFI runtime services (started by BIOS, or by an older loader){RESET}");

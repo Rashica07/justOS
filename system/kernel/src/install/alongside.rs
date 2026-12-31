@@ -254,6 +254,8 @@ pub fn run(name: &str, code: &str, report: &mut dyn FnMut(&Progress)) -> Result<
         let b = fat.create(j, "SLOTB.BIN", slot_bytes as u32)?;
         let ctl = fat.create(j, "BOOT.CTL", SECTOR as u32)?;
         let loaders = fat.create(j, LOADERS, loaders.len() as u32)?;
+        let grub_bytes = super::grub::generate_cfg(true, 5).into_bytes();
+        let grub_at = fat.create(j, "GRUB.CFG", grub_bytes.len() as u32)?;
         let ej = fat.mkdir(efi_dir, "JUSTOS")?;
         let loader = fat.create(ej, "BOOTX64.EFI", boot.efi.len() as u32)?;
         let mut shim = Vec::new();
@@ -261,9 +263,9 @@ pub fn run(name: &str, code: &str, report: &mut dyn FnMut(&Progress)) -> Result<
             let dir = if name.ends_with(".CER") { j } else { ej };
             shim.push(fat.create(dir, name, data.len() as u32)?);
         }
-        Ok((a, b, ctl, loaders, loader, shim))
+        Ok((a, b, ctl, loaders, grub_at, grub_bytes, loader, shim))
     })();
-    let (a_at, b_at, ctl_at, loaders_at, efi_at, shim_at) = plan.map_err(|e| {
+    let (a_at, b_at, ctl_at, loaders_at, grub_at, mut grub_bytes, efi_at, shim_at) = plan.map_err(|e| {
         early(format!("{e}: la partizione EFI ha {} liberi, ne servono circa {}", size_text(fat.free_clusters() as u64 * fat.cluster_bytes()), size_text(2 * slot_bytes + boot.efi.len() as u64)))
     })?;
     let part_slot = gpt.free_entry().ok_or_else(|| early(String::from("la GPT del disco non ha più posti per una partizione")))?;
@@ -317,6 +319,8 @@ pub fn run(name: &str, code: &str, report: &mut dyn FnMut(&Progress)) -> Result<
             wr(&esp, *at, &data)?;
         }
         wr(&esp, loaders_at, &loaders)?;
+        grub_bytes.resize(grub_bytes.len().next_multiple_of(SECTOR), 0);
+        wr(&esp, grub_at, &grub_bytes)?;
         let mut ctl = vec![0u8; SECTOR];
         ctl[..8].copy_from_slice(b"ARCCTL01");
         put32(&mut ctl, 0x08, (esp_lba + a_at) as u32);
