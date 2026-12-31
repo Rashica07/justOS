@@ -634,9 +634,19 @@ fn probe(dev: &DeviceInfo) -> Status {
             let Some(ident) = channel.lock().identify(slave) else { continue };
             match ident {
                 Identify::Atapi(id) => {
+                    let drive_name = model(&id);
+                    let tur_cdb = [0x00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // TEST UNIT READY
+                    let cap_cdb = [0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // READ CAPACITY(10)
                     let mut cap = [0u8; 8];
-                    let cap_cdb = [0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-                    // The first command after a reset is refused to tell of the reset.
+                    // Give a spinning-up optical drive up to ~2.5 s (and clear UNIT ATTENTION).
+                    for attempt in 0..5 {
+                        if channel.lock().packet_read(slave, &tur_cdb, &mut []) == OK {
+                            break;
+                        }
+                        if attempt < 4 {
+                            justdrv::sleep_ms(500);
+                        }
+                    }
                     let sectors = if (0..3).any(|_| channel.lock().packet_read(slave, &cap_cdb, &mut cap) == OK) {
                         let last = u32::from_be_bytes([cap[0], cap[1], cap[2], cap[3]]) as u64;
                         let blk = u32::from_be_bytes([cap[4], cap[5], cap[6], cap[7]]);
@@ -645,10 +655,10 @@ fn probe(dev: &DeviceInfo) -> Status {
                         0
                     };
                     if sectors == 0 {
-                        justdrv::info!("{} {}: optical drive, no disc", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" });
+                        justdrv::info!("{} {}: optical drive ({drive_name}), no disc", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" });
                         continue;
                     }
-                    justdrv::info!("{} {}: ATAPI optical ({} MiB)", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" }, sectors * 2 / 1024);
+                    justdrv::info!("{} {}: ATAPI optical ({drive_name}, {} MiB)", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" }, sectors * 2 / 1024);
                     let disk: &'static Disk = Box::leak(Box::new(Disk { channel, slave, lba48: false, atapi: true, sectors, dma: AtomicBool::new(false) }));
                     let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {
                         ctx: disk as *const Disk as *mut c_void,
@@ -658,7 +668,7 @@ fn probe(dev: &DeviceInfo) -> Status {
                         read,
                         write,
                         flush: None,
-                        model: justdrv::model_name(&model(&id)),
+                        model: justdrv::model_name(&drive_name),
                     }));
                     if justdrv::block_register(dev.id, desc) >= 0 {
                         found += 1;
