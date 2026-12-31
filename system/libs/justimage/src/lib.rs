@@ -9,6 +9,7 @@
 
 extern crate alloc;
 
+mod bmp;
 mod gif;
 mod jpeg;
 mod jpeg_enc;
@@ -38,6 +39,8 @@ pub fn decode(data: &[u8]) -> Option<Canvas> {
         gif::decode(data)
     } else if data.starts_with(b"RIFF") && data.get(8..12) == Some(b"WEBP") {
         webp::decode(data)
+    } else if data.starts_with(b"BM") {
+        bmp::decode(data)
     } else if svg::sniff(data) {
         svg::decode(data)
     } else {
@@ -56,6 +59,9 @@ pub fn size(data: &[u8]) -> Option<(u32, u32)> {
     }
     if data.starts_with(&[0xFF, 0xD8]) {
         return jpeg::size(data);
+    }
+    if data.starts_with(b"BM") {
+        return bmp::size(data);
     }
     None
 }
