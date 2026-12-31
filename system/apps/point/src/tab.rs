@@ -711,7 +711,7 @@ impl Tab {
         let (w, h) = self.view();
         let look = Look { area: Rect::new(0, 0, w, h), scroll: self.scroll, caret: None, chosen: None };
         let url = if self.own { OWN } else { self.url.as_str() };
-        let mut near = Near { page: &mut self.page, shelf: &self.shelf, url, look, changed: false, places: None, hits: None };
+        let mut near = Near { page: &mut self.page, shelf: &self.shelf, url, origin: &self.origin, look, changed: false, places: None, hits: None };
         near.page.clock(now_ms() as f64);
         let got = self.js.as_mut()?.eval_with(code, &mut |what, said| near.asked(what, said));
         self.turned |= near.changed;
@@ -1952,6 +1952,7 @@ struct Near<'a> {
     page: &'a mut Page,
     shelf: &'a Shelf,
     url: &'a str,
+    origin: &'a str,
     look: Look,
     changed: bool,
     places: Option<Vec<(u32, f32, f32, f32, f32)>>,
@@ -1962,6 +1963,7 @@ impl Near<'_> {
     fn asked(&mut self, what: u32, said: &str) -> Option<Vec<u8>> {
         match what {
             4..=9 => self.look(what, said).map(String::into_bytes),
+            10 => net::wait(said, self.url, self.origin),
             _ => crate::ask::host(what, said),
         }
     }

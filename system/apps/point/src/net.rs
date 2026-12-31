@@ -169,6 +169,49 @@ pub struct Net {
     folder: String,
 }
 
+/// Where Point keeps its things.
+static mut HOME: String = String::new();
+
+/// An answer a script waits for, and the page with it: `importScripts` and
+/// old requests. On a line of its own, with the cookies and the cache on the
+/// disk. `said`: `{url, method, headers, body, any}`.
+pub fn wait(said: &str, page: &str, from: &str) -> Option<Vec<u8>> {
+    let v = justjson::parse(said)?;
+    // SAFETY: a program has one thread, and `Net::new` set it at the start.
+    let home = unsafe { (*core::ptr::addr_of!(HOME)).clone() };
+    let mut net = Net::new(&home);
+    let headers = match v.get("headers") {
+        justjson::Value::Obj(o) => o.iter().map(|(k, v)| (k.clone(), v.str().to_string())).collect(),
+        _ => Vec::new(),
+    };
+    // A script may be of any site.
+    let any = v.get("any").as_bool() == Some(true);
+    net.ask(Ask {
+        tab: 0,
+        want: if any { Want::Script } else { Want::Fetch(0) },
+        method: v.get("method").str().to_string(),
+        url: v.get("url").str().to_string(),
+        headers,
+        body: v.get("body").str().as_bytes().to_vec(),
+        origin: if any { String::new() } else { String::from(from) },
+        page: String::from(page),
+        credentials: v.get("all").as_bool() == Some(true),
+        fresh: false,
+    });
+    let end = justui::now_ms() + 15_000;
+    while justui::now_ms() < end {
+        if let Some(d) = net.poll().pop() {
+            let got = d.got.ok()?;
+            let head = got.headers.iter().map(|(k, v)| format!("{}: {v}\n", k.to_ascii_lowercase())).collect::<String>();
+            let mut out = format!("{}\n{}\n{head}\n", got.status, got.url).into_bytes();
+            out.extend_from_slice(&got.body);
+            return Some(out);
+        }
+        justrt::time::sleep_ms(2);
+    }
+    None
+}
+
 /// "https://host:port" of an address.
 pub fn origin(url: &str) -> &str {
     let from = url.find("://").map_or(0, |i| i + 3);
@@ -259,6 +302,13 @@ fn simple(ask: &Ask) -> bool {
 
 impl Net {
     pub fn new(home: &str) -> Net {
+        // SAFETY: one thread; `wait` passes what is there already.
+        unsafe {
+            let kept = &mut *core::ptr::addr_of_mut!(HOME);
+            if kept.is_empty() {
+                *kept = String::from(home);
+            }
+        }
         let mut jar = Jar::new();
         if let Ok(t) = fs::read_to_string(&format!("{home}/cookies")) {
             jar.load(&t, now());

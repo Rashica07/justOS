@@ -31,6 +31,7 @@
   }
   // An exception nobody caught: the page may want to know.
   function uncaught(e) {
+    if (atWork) { atWork.failed(e); return; }
     report(e);
     try {
       const event = new ErrorEvent('error', { message: String(e && e.message || e), error: e, cancelable: true });
@@ -3078,8 +3079,8 @@
 
   // ---- Bytes ----
 
-  const { __utf8: toUtf8, __text: fromUtf8, __latin: toLatin, __host: host } = globalThis;
-  for (const n of ['__utf8', '__text', '__latin', '__host']) delete globalThis[n];
+  const { __utf8: toUtf8, __text: fromUtf8, __latin: toLatin, __host: host, __realm: realm, __script: execute } = globalThis;
+  for (const n of ['__utf8', '__text', '__latin', '__host', '__realm', '__script']) delete globalThis[n];
   class TextEncoder {
     get encoding() { return 'utf-8'; }
     encode(s) { return toUtf8(s === undefined ? '' : String(s)); }
@@ -3324,13 +3325,17 @@
     static error() { const r = new Response(null); r.status = 0; r.ok = false; r.type = 'error'; return r; }
     static redirect(url, status) { return new Response(null, { status: status || 302, headers: { location: url } }); }
   }
+  function dataOf(url) {
+    const m = /^data:([^,]*?)(;base64)?,(.*)$/s.exec(url) || [, '', '', ''];
+    return { status: 200, url, headers: { 'content-type': m[1] || 'text/plain' }, bytes: m[2] ? Uint8Array.from(atob(decodeURIComponent(m[3])), c => c.charCodeAt(0)) : toUtf8(decodeURIComponent(m[3])) };
+  }
   function fetch(input, init) {
     return new Promise((done, fail) => {
       const r = new Request(input, init);
       if (r.signal.aborted) { fail(r.signal.reason); return; }
       if (r.url.startsWith('data:')) {
-        const m = /^data:([^,]*?)(;base64)?,(.*)$/s.exec(r.url) || [, '', '', ''];
-        done(new Response(m[2] ? Uint8Array.from(atob(decodeURIComponent(m[3])), c => c.charCodeAt(0)) : decodeURIComponent(m[3]), { headers: { 'content-type': m[1] || 'text/plain' } }));
+        const d = dataOf(r.url);
+        done(new Response(d.bytes, { headers: d.headers }));
         return;
       }
       if (blobs.has(r.url)) { done(new Response(blobs.get(r.url))); return; }
@@ -3354,7 +3359,7 @@
   }
   class XMLHttpRequest extends EventTarget {
     constructor() { super(); this.readyState = 0; this.status = 0; this.statusText = ''; this.response = this.responseText = ''; this.responseType = ''; this.timeout = 0; this.withCredentials = false; this.upload = new EventTarget(); this.responseURL = ''; }
-    open(method, url) { this._method = method; this._url = url; this._sent = new Headers(); this._got = null; this._step(1); }
+    open(method, url, later) { this._now = later === false; this._method = method; this._url = url; this._sent = new Headers(); this._got = null; this._step(1); }
     _step(n) { this.readyState = n; this.dispatchEvent(new Event('readystatechange')); }
     setRequestHeader(k, v) { this._sent.append(k, v); }
     getResponseHeader(k) { return this._got ? this._got.get(k) : null; }
@@ -3363,8 +3368,7 @@
     send(body) {
       this._stop = new AbortController();
       const end = type => { this.dispatchEvent(new ProgressEvent(type, { loaded: this._size || 0, total: this._size || 0, lengthComputable: true })); this.dispatchEvent(new ProgressEvent('loadend')); };
-      this.dispatchEvent(new ProgressEvent('loadstart'));
-      fetch(this._url, { method: this._method, body: /^(get|head)$/i.test(this._method) ? null : body, headers: this._sent, signal: this._stop.signal, credentials: this.withCredentials ? 'include' : 'same-origin' }).then(r => r._take().then(h => {
+      const come = (r, h) => {
         const k = this.responseType;
         this.status = r.status; this.responseURL = r.url; this._got = r.headers; this._size = h.plain ? h.text.length : h.bytes.length;
         this._step(2); this._step(3);
@@ -3372,7 +3376,16 @@
         else if (k === 'json') { try { this.response = JSON.parse(h.text); } catch (_) { this.response = null; } }
         else this.response = k === 'arraybuffer' ? h.bytes.slice().buffer : k === 'blob' ? new Blob([h.bytes], { type: r.headers.get('content-type') || '' }) : parseDocument(h.text);
         this._step(4); end('load');
-      })).catch(e => { this.status = 0; this._step(4); end(this._stop.signal.aborted ? 'abort' : 'error'); });
+      };
+      if (this._now) {
+        const url = resolve(this._url), q = new Request(url, { method: this._method, body: /^(get|head)$/i.test(this._method) ? null : body, headers: this._sent });
+        const r = /^data:/.test(url) ? dataOf(url) : waitFor(url, { method: q.method, headers: q.headers.map, body: q._held ? q._held.text : '', all: this.withCredentials });
+        if (!r) { this._step(4); throw new DOMException("Failed to load '" + url + "'", 'NetworkError'); }
+        come({ status: r.status, url: r.url, headers: new Headers(r.headers) }, new Held(r.bytes));
+        return;
+      }
+      this.dispatchEvent(new ProgressEvent('loadstart'));
+      fetch(this._url, { method: this._method, body: /^(get|head)$/i.test(this._method) ? null : body, headers: this._sent, signal: this._stop.signal, credentials: this.withCredentials ? 'include' : 'same-origin' }).then(r => r._take().then(h => come(r, h))).catch(e => { this.status = 0; this._step(4); end(this._stop.signal.aborted ? 'abort' : 'error'); });
     }
     get responseXML() { return this.responseText ? new DOMParser().parseFromString(this.responseText, 'text/xml') : null; }
     abort() { if (this._stop) this._stop.abort(); }
@@ -3959,7 +3972,7 @@
   function runCode(code, name, script) {
     const before = document.currentScript;
     document.currentScript = script || null;
-    try { (0, eval)(dynamic(code, name === 'inline' ? pageURL : name) + '\n//# sourceURL=' + name); } catch (e) { uncaught(e); } finally { document.currentScript = before; }
+    try { execute(dynamic(code, name === 'inline' ? pageURL : name), name); } catch (e) { uncaught(e); } finally { document.currentScript = before; }
   }
   function runModule(s) {
     const src = s.attrs.src ? resolve(s.attrs.src) : '';
@@ -4238,34 +4251,190 @@
     constructor(message, name) { super(message); Object.defineProperty(this, 'name', { value: name || 'Error', configurable: true }); }
     get code() { return { NotFoundError: 8, NotSupportedError: 9, SyntaxError: 12, AbortError: 20, QuotaExceededError: 22 }[this.name] || 0; }
   }
-  function structuredClone(v, seen) {
+  // A copy for `to`, another global object (a worker's) or this one's; what is
+  // in `moved` goes there itself.
+  function structuredClone(v, seen, to, moved) {
+    to = to || window;
     seen = seen instanceof Map ? seen : new Map();
+    const kind = v !== null && typeof v === 'object' ? Object.prototype.toString.call(v).slice(8, -1) : '';
+    const of = x => structuredClone(x, seen, to, moved);
     if (v === null || typeof v !== 'object') { if (typeof v === 'function' || typeof v === 'symbol') throw new DOMException('The object could not be cloned', 'DataCloneError'); return v; }
     if (seen.has(v)) return seen.get(v);
     if (v instanceof Date) return new Date(+v);
-    if (v instanceof RegExp) return new RegExp(v.source, v.flags);
-    if (v instanceof ArrayBuffer) return v.slice(0);
-    if (ArrayBuffer.isView(v)) return v.slice ? v.slice() : new DataView(v.buffer.slice(0));
+    if (kind === 'RegExp') return new to.RegExp(v.source, v.flags);
+    if (v instanceof ArrayBuffer) { const b = moved && moved.includes(v) ? v.transfer() : v.slice(0); seen.set(v, b); return b; }
+    if (ArrayBuffer.isView(v)) { const b = new v.constructor(of(v.buffer), v.byteOffset, v instanceof DataView ? v.byteLength : v.length); seen.set(v, b); return b; }
     if (v instanceof Node) throw new DOMException('The object could not be cloned', 'DataCloneError');
     const keep = o => { seen.set(v, o); return o; };
-    if (v instanceof Map) { const o = keep(new Map()); for (const [a, b] of v) o.set(structuredClone(a, seen), structuredClone(b, seen)); return o; }
-    if (v instanceof Set) { const o = keep(new Set()); for (const a of v) o.add(structuredClone(a, seen)); return o; }
-    if (v instanceof Error) { const o = keep(Object.create(Object.getPrototypeOf(v))); o.message = v.message; o.stack = v.stack; return o; }
-    if (v instanceof Blob || v instanceof MessagePort) return v;
-    const o = keep(Array.isArray(v) ? new Array(v.length) : {});
-    for (const k of Object.keys(v)) o[k] = structuredClone(v[k], seen);
+    if (v instanceof Map) { const o = keep(new Map()); for (const [a, b] of v) o.set(of(a), of(b)); return o; }
+    if (v instanceof Set) { const o = keep(new Set()); for (const a of v) o.add(of(a)); return o; }
+    if (kind === 'Error' || v instanceof Error) { const o = keep(new (/^(Eval|Range|Reference|Syntax|Type|URI)Error$/.test(v.name) ? to[v.name] : to.Error)(v.message)); o.stack = v.stack; return o; }
+    if (v instanceof ImageData) return new ImageData(v.data.slice(), v.width, v.height);
+    if (v instanceof Blob || v instanceof MessagePort || v instanceof CryptoKey) return v;
+    if (v instanceof EventTarget || v instanceof Response || v instanceof ReadableStream) throw new DOMException('The object could not be cloned', 'DataCloneError');
+    const o = keep(Array.isArray(v) ? new to.Array(v.length) : new to.Object());
+    for (const k of Object.keys(v)) o[k] = of(v[k]);
     return o;
   }
   class MessagePort extends EventTarget {
     postMessage(data, passed) {
       if (this._far) { mailTo(this._far[0], data, '*', this._far[1], Array.isArray(passed) ? passed : passed && passed.transfer); return; }
-      data = structuredClone(data); const to = this._other; if (to) timer(() => to.dispatchEvent(new MessageEvent('message', { data })), 0, false, []);
+      const other = this._other;
+      if (!other) return;
+      const moved = Array.isArray(passed) ? passed : passed && passed.transfer || [];
+      data = structuredClone(data, null, other._home, moved);
+      const come = () => timer(() => atHome(other._home, () => other.dispatchEvent(new MessageEvent('message', { data, ports: moved.filter(p => p instanceof MessagePort) }))), 0, false, []);
+      if (other._held) other._held.push(come); else come();
     }
-    start() { }
+    // What comes before somebody listens waits.
+    start() { const all = this._held; this._held = null; if (all) for (const f of all) f(); }
+    get onmessage() { return this._hears || null; }
+    set onmessage(f) { this._hears = f; this.start(); if (atWork) this._home = atWork.g; }
     close() { }
   }
-  class MessageChannel { constructor() { this.port1 = new MessagePort(); this.port2 = new MessagePort(); this.port1._other = this.port2; this.port2._other = this.port1; } }
-  class BroadcastChannel extends EventTarget { constructor(name) { super(); this.name = name; } postMessage() { } close() { } }
+  class MessageChannel { constructor() { this.port1 = new MessagePort(); this.port2 = new MessagePort(); this.port1._held = []; this.port2._held = []; this.port1._other = this.port2; this.port2._other = this.port1; } }
+  const channels = new Set();
+  class BroadcastChannel extends EventTarget {
+    constructor(name) { super(); this.name = String(name); channels.add(this); }
+    postMessage(data) {
+      if (!channels.has(this)) throw new DOMException('The channel is closed', 'InvalidStateError');
+      for (const c of channels) if (c !== this && c.name === this.name) { const copy = structuredClone(data, null, c._home); timer(() => { if (channels.has(c)) atHome(c._home, () => c.dispatchEvent(new MessageEvent('message', { data: copy, origin: window.origin }))); }, 0, false, []); }
+    }
+    close() { channels.delete(this); }
+  }
+
+  // ---- Workers ----
+  // A worker has a global object of its own in the same engine, and works when
+  // the page rests: it is apart, not alongside.
+
+  // An answer at once: the page waits. Null when there is none.
+  function waitFor(url, o) {
+    if (blobs.has(url)) return { status: 200, url, headers: { 'content-type': blobs.get(url).type }, bytes: blobs.get(url)._held.bytes };
+    const b = host(10, JSON.stringify(Object.assign({ url, method: 'GET' }, o)));
+    if (!b) return null;
+    let at = 0;
+    const line = () => { const end = b.indexOf(10, at), s = plainText(b.subarray(at, end)); at = end + 1; return s; };
+    const status = +line(), from = line(), headers = {};
+    for (let s; (s = line());) { const i = s.indexOf(': '); headers[s.slice(0, i)] = s.slice(i + 2); }
+    return { status, url: from, headers, bytes: b.slice(at) };
+  }
+  let atWork = null;               // the worker whose code runs
+  const homes = new WeakMap();     // its global object -> the worker
+  function atHome(home, f) {
+    const staff = home && homes.get(home), was = atWork;
+    if (home && !staff) return;
+    atWork = staff || null;
+    try { return f(); } catch (e) { uncaught(e); } finally { atWork = was; }
+  }
+  class WorkerGlobalScope extends EventTarget { }
+  class DedicatedWorkerGlobalScope extends WorkerGlobalScope { }
+  class SharedWorkerGlobalScope extends WorkerGlobalScope { }
+  // The same objects on both sides: what comes from here is what it says there.
+  const SHARED = words('Map Set WeakMap WeakSet Date ArrayBuffer DataView Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float32Array Float64Array BigInt64Array BigUint64Array');
+  const TOOLS = words('Event EventTarget MessageEvent ErrorEvent CustomEvent CloseEvent ProgressEvent PromiseRejectionEvent DOMException Blob File FileReader FileList FormData URL URLSearchParams Headers Response AbortController AbortSignal EventSource TextEncoder TextDecoder TextEncoderStream TextDecoderStream ReadableStream WritableStream TransformStream CompressionStream DecompressionStream crypto Crypto SubtleCrypto CryptoKey performance btoa atob MessageChannel MessagePort BroadcastChannel ImageData OffscreenCanvas createImageBitmap ImageBitmap Path2D indexedDB IDBFactory IDBDatabase IDBTransaction IDBObjectStore IDBIndex IDBCursor IDBCursorWithValue IDBRequest IDBOpenDBRequest IDBKeyRange IDBVersionChangeEvent navigator console clearTimeout clearInterval cancelAnimationFrame isSecureContext crossOriginIsolated origin');
+  function staff(url, o, owner, shared) {
+    const g = realm(), run = g.__script;
+    delete g.__script;
+    const me = {
+      g, alive: true, waiting: [],
+      failed(e) {
+        const event = new ErrorEvent('error', { message: 'Uncaught ' + String(e && e.name || 'Error') + ': ' + String(e && e.message || e), error: null, filename: url, cancelable: true });
+        const was = atWork; atWork = null;
+        try { if (owner.dispatchEvent(event) !== false) report(e); } finally { atWork = was; }
+      },
+      // Something to do there: once its script has run.
+      give(f) { if (me.waiting) me.waiting.push(f); else timer(() => { if (me.alive) atHome(g, f); }, 0, false, []); },
+      stop() { me.alive = false; me.waiting = []; homes.delete(g); for (const t of timers.filter(t => t.home === g)) clearTimer(t.id); },
+    };
+    homes.set(g, me);
+    const from = /^(blob|data):/.test(url) ? baseURL || pageURL : url;
+    const put = (name, value) => Object.defineProperty(g, name, { value, writable: true, configurable: true, enumerable: false });
+    for (const n of SHARED) put(n, globalThis[n]);
+    for (const n of TOOLS) if (n in window) put(n, window[n]);
+    const later = (fn, ms, every, args) => { const id = timer(() => { if (me.alive) atHome(g, () => typeof fn === 'function' ? fn(...args) : g.eval(String(fn))); }, ms, every, []); timers[timers.length - 1].home = g; return id; };
+    const near = x => x instanceof Request ? x : resolve(String(x), from);
+    const load = (u, name) => {
+      const known = sources.get(u);
+      let text = known;
+      if (known === undefined) {
+        const r = /^data:/.test(u) ? dataOf(u) : waitFor(u, { any: true });
+        if (!r || r.status >= 400) throw new DOMException("Failed to load '" + name + "'", 'NetworkError');
+        text = plainText(r.bytes);
+      }
+      run(dynamic(text, u), u);
+    };
+    const at = parseURL(url) || {};
+    const all = {
+      self: g, name: String(o.name || ''),
+      location: Object.assign(Object.create({ toString() { return url; } }), { href: url, origin: window.origin, protocol: at.protocol, host: at.host, hostname: at.hostname, port: at.port, pathname: at.pathname, search: at.search, hash: at.hash }),
+      onerror: null, onunhandledrejection: null, close() { me.stop(); },
+      setTimeout: (f, ms, ...a) => later(f, ms, false, a), setInterval: (f, ms, ...a) => later(f, ms, true, a), requestAnimationFrame: f => later(() => f(now()), 16, false, []),
+      queueMicrotask: f => { Promise.resolve().then(() => atHome(g, f)); }, reportError: e => me.failed(e),
+      structuredClone: (v, w) => structuredClone(v, null, g, w && w.transfer),
+      fetch: (i, init) => fetch(near(i), init), Request: class extends Request { constructor(i, init) { super(near(i), init); } },
+      XMLHttpRequest: class extends XMLHttpRequest { open(m, u, ...r) { super.open(m, near(u), ...r); } },
+      WebSocket: class extends WebSocket { constructor(u, p) { super(near(u).replace(/^http/, 'ws'), p); } }, Worker: class extends Worker { constructor(u, w) { super(near(u), w); } },
+      importScripts(...urls) { if (o.type === 'module') throw new TypeError('Module scripts do not import scripts'); for (const u of urls) load(near(u), u); },
+      WorkerGlobalScope, __import: window.__import, __moduleURL: window.__moduleURL, __moduleSource: window.__moduleSource, __moduleMeta: window.__moduleMeta,
+    };
+    const home = c => class extends c { constructor(...a) { super(...a); this._home = g; } };
+    all.BroadcastChannel = home(BroadcastChannel);
+    if (shared) Object.assign(all, { onconnect: null, SharedWorkerGlobalScope });
+    else Object.assign(all, { onmessage: null, onmessageerror: null, DedicatedWorkerGlobalScope,
+      postMessage(data, passed) {
+        const moved = Array.isArray(passed) ? passed : passed && passed.transfer || [];
+        data = structuredClone(data, null, null, moved);
+        timer(() => { if (me.alive || !me.dropped) atHome(owner._home, () => owner.dispatchEvent(new MessageEvent('message', { data, ports: moved.filter(p => p instanceof MessagePort) }))); }, 0, false, []);
+      } });
+    for (const n in all) put(n, all[n]);
+    Object.setPrototypeOf(g, (shared ? SharedWorkerGlobalScope : DedicatedWorkerGlobalScope).prototype);
+    const begin = () => { const list = me.waiting; me.waiting = null; for (const f of list) me.give(f); };
+    const fail = e => { if (me.alive) { owner.dispatchEvent(new Event('error', { cancelable: true })); report(e); } me.stop(); };
+    // Ahead of time, so that the page does not wait for them.
+    const ahead = text => Promise.all([...text.matchAll(/importScripts\s*\(([^)]{1,2000})\)/g)].flatMap(m => [...m[1].matchAll(/(["'`])([^"'`$]+)\1/g)]).map(m => near(m[2])).filter(u => !blobs.has(u)).map(u => fetchSource(u).catch(() => { asked.delete(u); })));
+    if (o.type === 'module') graph(url, new Set()).then(() => me.alive && atHome(g, () => g.eval('u => import(u)')(url))).then(begin, fail);
+    else fetch(url).then(async r => {
+      if (!r.ok) throw new TypeError('Failed to load the worker ' + url + ' (' + r.status + ')');
+      const text = await r.text();
+      await ahead(text);
+      if (!me.alive) return;
+      atHome(g, () => run(dynamic(text, from), url));
+      begin();
+    }).catch(fail);
+    return me;
+  }
+  const workerURL = url => {
+    const u = resolve(String(url));
+    if (!/^(blob|data):/.test(u) && parseURL(u).origin !== parseURL(pageURL).origin) throw new DOMException("Script at '" + u + "' cannot be accessed from origin '" + window.origin + "'", 'SecurityError');
+    return u;
+  };
+  let workers = 0;
+  class Worker extends EventTarget {
+    constructor(url, o) {
+      super();
+      if (++workers > 64) throw new DOMException('Too many workers', 'QuotaExceededError');
+      this._home = atWork ? atWork.g : undefined;
+      Object.defineProperty(this, '_staff', { value: staff(workerURL(url), o || {}, this, false) });
+    }
+    postMessage(data, passed) {
+      const me = this._staff, moved = Array.isArray(passed) ? passed : passed && passed.transfer || [];
+      data = structuredClone(data, null, me.g, moved);
+      me.give(() => me.g.dispatchEvent(new MessageEvent('message', { data, ports: moved.filter(p => p instanceof MessagePort) })));
+    }
+    terminate() { if (this._staff.alive) workers--; this._staff.dropped = true; this._staff.stop(); }
+  }
+  const sharedWorkers = new Map();
+  class SharedWorker extends EventTarget {
+    constructor(url, o) {
+      super();
+      const u = workerURL(url), name = typeof o === 'string' ? o : o && o.name || '';
+      let me = sharedWorkers.get(u + ' ' + name);
+      if (!me) sharedWorkers.set(u + ' ' + name, me = staff(u, typeof o === 'object' && o || { name }, this, true));
+      const c = new MessageChannel();
+      this.port = c.port1; c.port2._home = me.g;
+      me.give(() => me.g.dispatchEvent(new MessageEvent('connect', { data: '', ports: [c.port2], source: c.port2 })));
+    }
+  }
   // Random bytes from the system, taken ahead; what is not there yet is of
   // the engine, on a system too old to give any.
   let chance = new Uint8Array(0), chances = 0;
@@ -4548,7 +4717,7 @@
     requestIdleCallback: f => timer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, []), cancelIdleCallback: clearTimer,
     queueMicrotask: f => { Promise.resolve().then(() => { try { f(); } catch (e) { uncaught(e); } }); }, reportError: uncaught,
     fetch, Headers, Request, Response, AbortController, AbortSignal, XMLHttpRequest, XMLHttpRequestEventTarget: EventTarget, WebSocket, EventSource, FormData, URL, URLSearchParams, Blob, File, FileReader, FileList: class FileList { }, DataTransfer: class DataTransfer { constructor() { this.items = []; this.files = list([]); this.types = []; } setData() { } getData() { return ''; } },
-    TextEncoder, TextDecoder, TextEncoderStream, TextDecoderStream, ReadableStream, WritableStream, TransformStream, btoa, atob, structuredClone: v => structuredClone(v), MessageChannel, MessagePort, BroadcastChannel,
+    TextEncoder, TextDecoder, TextEncoderStream, TextDecoderStream, ReadableStream, WritableStream, TransformStream, btoa, atob, structuredClone: v => structuredClone(v), MessageChannel, MessagePort, BroadcastChannel, Worker, SharedWorker,
     Storage, History, Location, Navigator, navigator, history, performance, crypto, Crypto, SubtleCrypto, CryptoKey, matchMedia, getComputedStyle, getSelection: () => selection,
     scrollTo(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; if (o.top !== undefined) scroll = [0, +o.left || 0, Math.max(0, +o.top || 0)]; },
     scroll(x, y) { window.scrollTo(x, y); },

@@ -258,12 +258,44 @@ static JSValue host(JSContext *ctx, JSValueConst self, int argc, JSValueConst *a
     return bytes;
 }
 
+// Runs a script as a page does: what it declares, `let` too, is there for the
+// next one. `eval` keeps that to itself.
+static JSValue script(JSContext *ctx, JSValueConst self, int argc, JSValueConst *argv) {
+    size_t len;
+    const char *text = JS_ToCStringLen(ctx, &len, argv[0]);
+    if (!text) return JS_EXCEPTION;
+    const char *name = JS_ToCString(ctx, argv[1]);
+    JSValue out = name ? JS_Eval(ctx, text, len, name, JS_EVAL_TYPE_GLOBAL) : JS_EXCEPTION;
+    JS_FreeCString(ctx, text);
+    if (name) JS_FreeCString(ctx, name);
+    return out;
+}
+
+static void add_script(JSContext *ctx) {
+    JSValue global = JS_GetGlobalObject(ctx);
+    JS_DefinePropertyValueStr(ctx, global, "__script", JS_NewCFunction(ctx, script, "script", 2), JS_PROP_CONFIGURABLE);
+    JS_FreeValue(ctx, global);
+}
+
+// Another global object, with nothing in it but the language: for a worker.
+// What it is made of keeps the context.
+static JSValue realm(JSContext *ctx, JSValueConst self, int argc, JSValueConst *argv) {
+    JSContext *other = JS_NewContext(JS_GetRuntime(ctx));
+    if (!other) return JS_ThrowOutOfMemory(ctx);
+    add_script(other);
+    JSValue global = JS_GetGlobalObject(other);
+    JS_FreeContext(other);
+    return global;
+}
+
 static void helpers(JSContext *ctx) {
+    add_script(ctx);
     JSValue global = JS_GetGlobalObject(ctx);
     JS_DefinePropertyValueStr(ctx, global, "__utf8", JS_NewCFunction(ctx, to_utf8, "encode", 1), JS_PROP_CONFIGURABLE);
     JS_DefinePropertyValueStr(ctx, global, "__text", JS_NewCFunction(ctx, from_utf8, "decode", 1), JS_PROP_CONFIGURABLE);
     JS_DefinePropertyValueStr(ctx, global, "__latin", JS_NewCFunction(ctx, to_latin, "latin", 1), JS_PROP_CONFIGURABLE);
     JS_DefinePropertyValueStr(ctx, global, "__host", JS_NewCFunction(ctx, host, "host", 2), JS_PROP_CONFIGURABLE);
+    JS_DefinePropertyValueStr(ctx, global, "__realm", JS_NewCFunction(ctx, realm, "realm", 0), JS_PROP_CONFIGURABLE);
     JS_FreeValue(ctx, global);
 }
 
