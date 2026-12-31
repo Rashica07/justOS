@@ -107,6 +107,9 @@ fn probe(dev: &DeviceInfo) -> Status {
 
     if let Some(core) = dot11 {
         ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_PHY_CLKEN);
+        // Switch BAR0 back to the 802.11 core before reading PHY/Radio registers
+        // (sprom::read_and_parse leaves PCI_BAR0_WIN pointing at ChipCommon).
+        io.set_window(core.base);
         let phy_info = phy::probe(&io);
         justdrv::info!(
             "stage 5: 802.11 core rev {} enabled={}, PHY type={} rev={}, Radio {:04x} rev {}",
