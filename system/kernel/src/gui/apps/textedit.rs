@@ -693,7 +693,7 @@ impl TextEdit {
                 let count = match (self.find.text.is_empty(), n, self.area.found) {
                     (true, _, _) => String::new(),
                     (false, 0, _) => String::from("Nessuno"),
-                    (false, n, Some(i)) => format!("{} di {n}", i + 1),
+                    (false, n, Some(i)) => format!("{} {} {n}", i + 1, justlang::of()),
                     (false, n, None) => format!("{n} trovati"),
                 };
                 if !count.is_empty() {

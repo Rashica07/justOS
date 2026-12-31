@@ -252,25 +252,25 @@ pub fn keys_label(k: &KeyEvent) -> String {
         s.push_str("Alt+");
     }
     if k.shift {
-        s.push_str("Maiusc+");
+        s.push_str(justlang::pick("Maiusc+", "Shift+", "Shift+", "Shift+"));
     }
     let name: String = match k.key {
-        Key::Char(' ') => String::from("Spazio"),
+        Key::Char(' ') => String::from(justlang::pick("Spazio", "Space", "Leertaste", "Espaço")),
         Key::Char(c) => c.to_uppercase().collect(),
-        Key::Enter => String::from("Invio"),
+        Key::Enter => String::from(justlang::pick("Invio", "Enter", "Enter", "Enter")),
         Key::Escape => String::from("Esc"),
         Key::Backspace => String::from("Backspace"),
-        Key::Delete => String::from("Canc"),
+        Key::Delete => String::from(justlang::pick("Canc", "Del", "Entf", "Del")),
         Key::Tab => String::from("Tab"),
         // The fonts have no arrows: their names.
-        Key::Up => String::from("Su"),
-        Key::Down => String::from("Giù"),
-        Key::Left => String::from("Sinistra"),
-        Key::Right => String::from("Destra"),
-        Key::Home => String::from("Inizio"),
-        Key::End => String::from("Fine"),
-        Key::PageUp => String::from("PagSu"),
-        Key::PageDown => String::from("PagGiù"),
+        Key::Up => String::from(justlang::pick("Su", "Up", "Oben", "Cima")),
+        Key::Down => String::from(justlang::pick("Giù", "Down", "Unten", "Baixo")),
+        Key::Left => String::from(justlang::pick("Sinistra", "Left", "Links", "Esquerda")),
+        Key::Right => String::from(justlang::pick("Destra", "Right", "Rechts", "Direita")),
+        Key::Home => String::from(justlang::pick("Inizio", "Home", "Pos1", "Home")),
+        Key::End => String::from(justlang::pick("Fine", "End", "Ende", "End")),
+        Key::PageUp => String::from(justlang::pick("PagSu", "PgUp", "Bild auf", "PgUp")),
+        Key::PageDown => String::from(justlang::pick("PagGiù", "PgDn", "Bild ab", "PgDn")),
         Key::F(n) => format!("F{n}"),
         _ => String::new(),
     };

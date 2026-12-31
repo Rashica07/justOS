@@ -438,7 +438,7 @@ impl Viewer {
         }
         sub.push_str(&size_text(it.bytes));
         if self.items.len() > 1 {
-            sub.push_str(&format!(" · {} di {}", self.cur + 1, self.items.len()));
+            sub.push_str(&format!(" · {} {} {}", self.cur + 1, justlang::of(), self.items.len()));
         }
         k.text_fit(c, Font::Small, m.x + 22, m.y + 52, m.w - 140, &sub, ui::text_dim());
         let st = self.stage(area);
@@ -589,8 +589,8 @@ impl App for Viewer {
                     m::item("Immagine precedente", "chevron-left", m::key(K::Left)),
                     m::item("Immagine successiva", "chevron-right", m::key(K::Right)),
                     m::line(),
-                    m::item("Prima", "chevrons-left", m::key(K::Home)),
-                    m::item("Ultima", "chevrons-right", m::key(K::End))
+                    m::item(justlang::pick("Prima", "First", "Erstes", "Primeira"), "chevrons-left", m::key(K::Home)),
+                    m::item(justlang::pick("Ultima", "Last", "Letztes", "Última"), "chevrons-right", m::key(K::End))
                 ]
             )
         ]

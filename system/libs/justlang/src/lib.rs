@@ -296,6 +296,24 @@ const PT_DAYS: [&str; 7] = ["segunda-feira", "terça-feira", "quarta-feira", "qu
 const PT_MONTHS: [&str; 12] =
     ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
+/// One of four words, by the language of the interface: for a word the
+/// catalog cannot tell apart ("Invio" the key and "Invio" the sending), or
+/// too short to be found inside a longer text ("di"). Each must differ from
+/// the catalog's Italian keys, or it would be translated again.
+pub fn pick(it: &'static str, en: &'static str, de: &'static str, pt: &'static str) -> &'static str {
+    match current() {
+        Lang::It => it,
+        Lang::En => en,
+        Lang::De => de,
+        Lang::Pt => pt,
+    }
+}
+
+/// "di" in "3 di 10".
+pub fn of() -> &'static str {
+    pick("di", "of", "von", "de")
+}
+
 /// The name of a day of the week (0 Monday) in the language of the
 /// interface, lower case in Italian as the sources write it.
 pub fn weekday(i: usize) -> &'static str {

@@ -919,13 +919,13 @@ impl Prefs {
         let Some(st) = &self.wifi else {
             return vec![card(vec![row(
                 "Nessuna scheda Wi-Fi trovata.",
-                "justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.",
+                "Se il computer ne ha una, justOS non ha ancora il suo driver.",
                 Ctl::Text,
             )])];
         };
         let addr = crate::net::config(st.iface).filter(|c| c.1).map(|c| format!("{}", c.0.ip));
         let state = match (st.state, addr) {
-            (justwifi::sta::State::Connected, Some(a)) => format!("{} a {} · {a}", st.text(), st.ssid),
+            (justwifi::sta::State::Connected, Some(a)) => format!("{} {} {} · {a}", justlang::tr(&st.text()), justlang::pick("a", "to", "mit", "a"), st.ssid),
             (justwifi::sta::State::Connected, None) => format!("{} a {} · in attesa di un indirizzo", st.text(), st.ssid),
             _ if st.scanning => String::from("Ricerca delle reti…"),
             _ => st.text(),
@@ -1269,7 +1269,7 @@ impl Prefs {
         let Some((name, addr, on)) = crate::bt::adapter() else {
             return vec![card(vec![row(
                 "Nessun adattatore Bluetooth trovato.",
-                "Compare qui quando ce n'è uno: per ora i Realtek USB (come l'RTL8852BE) e gli adattatori USB standard.",
+                "Compare qui quando justOS ne trova uno.",
                 Ctl::Text,
             )])];
         };
@@ -1295,7 +1295,7 @@ impl Prefs {
             let radio = if d.le { "Bluetooth LE" } else { "Bluetooth" };
             rows.push(row(
                 &d.name,
-                &format!("{} · {radio} · {state}", capital(d.kind.name())),
+                &format!("{} · {radio} · {}", justlang::tr(&capital(d.kind.name())), justlang::tr(state)),
                 Ctl::BtDevice(d.addr.clone(), d.paired, d.connected),
             ));
         }
@@ -1359,10 +1359,20 @@ impl Prefs {
         let denied = answers.iter().filter(|a| matches!(a, Some(Answer::Deny | Answer::DeniedOnce))).count();
         let mut parts = Vec::new();
         if allowed > 0 {
-            parts.push(format!("{allowed} app {}", if allowed == 1 { "consentita" } else { "consentite" }));
+            let what = if allowed == 1 {
+                justlang::pick("app consentita", "app allowed", "App erlaubt", "app permitido")
+            } else {
+                justlang::pick("app consentite", "apps allowed", "Apps erlaubt", "apps permitidos")
+            };
+            parts.push(format!("{allowed} {what}"));
         }
         if denied > 0 {
-            parts.push(format!("{denied} {}", if denied == 1 { "negata" } else { "negate" }));
+            let what = if denied == 1 {
+                justlang::pick("negata", "denied", "verweigert", "negado")
+            } else {
+                justlang::pick("negate", "denied", "verweigert", "negados")
+            };
+            parts.push(format!("{denied} {what}"));
         }
         if parts.is_empty() {
             return format!("{} app, non ancora chiesto", answers.len());

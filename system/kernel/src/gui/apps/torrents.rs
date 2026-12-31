@@ -191,7 +191,7 @@ impl Torrents {
 
     fn says(r: &Row) -> (String, u32) {
         let speed = |n: u64| format!("{}/s", torrent::size(n));
-        let of = format!("{} di {}", torrent::size(r.done), torrent::size(r.total));
+        let of = format!("{} {} {}", torrent::size(r.done), justlang::of(), torrent::size(r.total));
         match r.state {
             State::Off => (format!("In pausa · {of}"), ui::text_dim()),
             State::Looking => (format!("Cerco chi ce l'ha… · {} connessi", r.peers), ui::text_dim()),

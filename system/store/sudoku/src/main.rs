@@ -287,6 +287,7 @@ impl Game {
 }
 
 fn main(_args: &str) -> i32 {
+    justui::use_system_language();
     let Ok(mut win) = Window::new("Sudoku", W, H) else { return 1 };
     let mut g = Game::new(0, Rng::new());
     loop {

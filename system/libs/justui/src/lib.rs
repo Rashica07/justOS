@@ -34,6 +34,15 @@ extern crate alloc;
 
 pub mod ui;
 
+/// Draws the program's texts in the language chosen for the system, from
+/// justlang's catalog. For programs whose texts are justOS's own: not for
+/// those that show what someone else wrote.
+pub fn use_system_language() {
+    if let Some(lang) = justrt::process::env("JUST_LANG").and_then(|c| justlang::Lang::from_code(&c)) {
+        justlang::set(lang);
+    }
+}
+
 pub use justgfx::{gfx, qoi, Canvas, Font, Fonts, Rect};
 pub use justrt::console::{Key, KeyEvent};
 

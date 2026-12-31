@@ -1000,7 +1000,7 @@ impl Setup {
                     cx,
                     top + 226,
                     card.w - 140,
-                    "justOS non ha ancora i fusi orari: l'orologio del computer è l'ora locale. Se è sbagliato, correggilo con + e -.",
+                    "Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.",
                     ui::text_dim(),
                 );
             }
@@ -1223,7 +1223,7 @@ impl Setup {
         }
         let mut ny = y + 36;
         if !up {
-            ny = self.note(c, cx, ny, card.w - 100, "Il Wi-Fi non è ancora supportato: collega un cavo di rete.", ui::text_dim());
+            ny = self.note(c, cx, ny, card.w - 100, "Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.", ui::text_dim());
         }
         self.note(c, cx, ny, card.w - 100, "Puoi continuare anche senza rete: la colleghi più tardi.", ui::text_faint());
     }

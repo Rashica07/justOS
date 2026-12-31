@@ -937,7 +937,7 @@ impl Monitor {
         let link = ifaces.iter().any(|i| i.link);
         let tiles = [
             ("Ricezione", format!("{}/s", Size(last(&self.rx_hist)))),
-            ("Invio", format!("{}/s", Size(last(&self.tx_hist)))),
+            (justlang::pick("Invio", "Sent", "Gesendet", "Envio"), format!("{}/s", Size(last(&self.tx_hist)))),
             ("Stato", String::from(if link { "Connessa" } else { "Non connessa" })),
             ("Ricevuti", format!("{}", Size(rx))),
             ("Inviati", format!("{}", Size(tx))),

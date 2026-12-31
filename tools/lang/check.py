@@ -36,6 +36,17 @@ SOURCES = [
     "system/libs/justkit/src",
     "system/libs/justsetup/src",
     "system/libs/justwifi/src",
+    "system/kernel/src/dropzone.rs",
+    "system/kernel/src/update.rs",
+    "system/kernel/src/torrent.rs",
+    "system/kernel/src/host.rs",
+    "system/kernel/src/sleep.rs",
+    "system/kernel/src/freeze.rs",
+    "system/kernel/src/user.rs",
+    "system/kernel/src/share",
+    "system/store",
+    "system/apps/point/src",
+    "system/apps/hello/src",
 ]
 CATALOGS = os.path.join(ROOT, "system/libs/justlang/src")
 IGNORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ignore.txt")
@@ -133,6 +144,9 @@ def words(t):
 
 
 def interface(s, before):
+    # justlang::pick holds its four words itself.
+    if "justlang::pick(" in before:
+        return False
     if LOG.search(before.rstrip()) or re.search(r"#\[|\bconcat!\(|include_\w+!\(", before):
         return False
     t = s.strip()

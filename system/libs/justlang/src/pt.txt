@@ -22,8 +22,8 @@ Uma nova versão de {} está disponível.
 {} apps têm uma nova versão.
 Aggiornamenti disponibili
 Atualizações disponíveis
-{} Aprile dal Negozio.
-{} Abra pela Loja.
+{} Apri il Negozio.
+{} Abra a Loja.
 Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
 Pacotes Debian com uma nova versão: {}. No terminal: deb upgrade.
 Pacchetti aggiornati
@@ -1410,8 +1410,8 @@ Negato
 Negado
 Non ancora chiesto: lo chiederà quando serve
 Ainda não pedido: pedirá quando precisar
-justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.
-O justOS tem o driver das Realtek RTL8852BE; as outras placas ainda não.
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Se este computador tiver uma, o justOS ainda não tem o driver dela.
 {} a {} · in attesa di un indirizzo
 {} a {} · aguardando um endereço
 Ricerca delle reti…
@@ -1558,8 +1558,8 @@ Blocca dopo
 Bloquear após
 Senza usare il computer
 Sem usar o computador
-Compare qui quando ce n'è uno: per ora i Realtek USB (come l'RTL8852BE) e gli adattatori USB standard.
-Aparece aqui quando houver um: por ora os Realtek USB (como o RTL8852BE) e os adaptadores USB padrão.
+Compare qui quando justOS ne trova uno.
+Aparece aqui quando o justOS encontra um.
 Per qualche secondo: tastiere, mouse e altri dispositivi vicini
 Por alguns segundos: teclados, mouses e outros dispositivos próximos
 Cerca dispositivi
@@ -1938,14 +1938,14 @@ Novità
 Novidades
 Descrizione
 Descrição
-\n\nPermessi: può chiederti di usare {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
-\n\nPermissões: pode pedir para usar {}. Você decide na primeira vez, e pode mudar em Configurações, na opção Privacidade dos apps.
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nPermissões: pode pedir para {}. Você decide na primeira vez, e pode mudar em Configurações, na opção Privacidade dos apps.
 \n\nÈ disponibile la versione {} (hai la {}).
 \n\nEstá disponível a versão {} (você tem a {}).
 \n\nSi usa nel Terminale con il comando «{}».
 \n\nUse no Terminal com o comando «{}».
- È un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
- É um programa para Windows: o justOS o inicia com o winrun, que conhece uma parte das funções do Windows.
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nÉ um programa para Windows: o justOS o inicia com o winrun, que conhece uma parte das funções do Windows.
 Controlla gli aggiornamenti
 Verificar atualizações
 Categorie
@@ -2683,8 +2683,8 @@ Ore
 Horas
 Minuti
 Minutos
-justOS non ha ancora i fusi orari: l'orologio del computer è l'ora locale. Se è sbagliato, correggilo con + e -.
-O justOS ainda não tem fusos horários: o relógio do computador é a hora local. Se estiver errado, corrija com + e -.
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Confira a hora: se estiver errada, corrija com + e -. O fuso horário pode ser mudado em Ajustes.
 Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
 Os apps da Loja veem só a própria pasta: pedem permissão quando precisam de mais (Configurações, Privacidade).
 Tutto pronto, {}!
@@ -2739,8 +2739,8 @@ Internet funziona
 A internet funciona
 Rete locale soltanto
 Só rede local
-Il Wi-Fi non è ancora supportato: collega un cavo di rete.
-O Wi-Fi ainda não é suportado: conecte um cabo de rede.
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Conecte um cabo de rede ou escolha o Wi-Fi em Ajustes.
 Puoi continuare anche senza rete: la colleghi più tardi.
 Você pode continuar mesmo sem rede: conecta mais tarde.
 Configurazione
@@ -5642,3 +5642,565 @@ cartão de memória
 
 un disco esterno
 um disco externo
+
+# giochi, Point, kernel, descrizioni delle app e parole singole
+
+giorno {} di 365
+dia {} de 365
+
+Mancano
+Faltam
+
+{} giorni
+{} dias
+
+Messaggio
+Mensagem
+
+Riapri la scheda chiusa
+Reabrir aba fechada
+
+Salva la pagina
+Salvar página
+
+Trova nella pagina
+Buscar na página
+
+Vista lettura
+Modo de leitura
+
+Rimpicciolisci
+Reduzir
+
+Pagina iniziale
+Página inicial
+
+Impostazioni di Point
+Configurações do Point
+
+Ci sono già 8 schede: chiudine una.
+Já há 8 abas: feche uma.
+
+Aggiunta ai segnalibri
+Adicionada aos favoritos
+
+Tolta dai segnalibri
+Removida dos favoritos
+
+Niente apre questo collegamento.
+Nada abre este link.
+
+Non scaricato: errore {}
+Não baixado: erro {}
+
+Non scaricato: {}
+Não baixado: {}
+
+In Scaricati:
+Em Downloads:
+
+Dati dei siti cancellati
+Dados dos sites apagados
+
+Copia l'indirizzo del collegamento
+Copiar endereço do link
+
+Scarica il collegamento
+Baixar link
+
+Apri l'immagine
+Abrir imagem
+
+Salva l'immagine
+Salvar imagem
+
+Cerca il testo sul web
+Buscar o texto na web
+
+Cerca o scrivi un indirizzo
+Busque ou digite um endereço
+
+Point non ha il permesso di usare la rete.
+O Point não tem permissão para usar a rede.
+
+Il server non ha risposto in tempo.
+O servidor não respondeu a tempo.
+
+Il server non si raggiunge.
+Não foi possível conectar ao servidor.
+
+Il sito rimanda sempre a un altro indirizzo.
+O site redireciona sem parar.
+
+Riapri le schede dell'ultima volta
+Reabrir as abas da última vez
+
+Scrivi un indirizzo o qualcosa da cercare.
+Digite um endereço ou algo para buscar.
+
+Nessuna pagina visitata.
+Nenhuma página visitada.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Nenhum favorito: a estrela ao lado do endereço adiciona um.
+
+Pagine
+Páginas
+
+JavaScript
+JavaScript
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Sem ele, as páginas ficam mais leves, mas muitas não funcionam
+
+Blocco della pubblicità
+Bloqueio de anúncios
+
+Dati
+Dados
+
+Cancella cookie, dati dei siti e cache
+Apagar cookies, dados dos sites e cache
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Como o Point se identifica aos sites (justOS, Windows, Mac, Linux ou Android) é escolhido nas Configurações do sistema.
+
+Pagina non aperta
+Página não aberta
+
+La pagina non si apre
+A página não abre
+
+Lista di filtri
+Lista de filtros
+
+Ad blocker
+Bloqueador de anúncios
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Bloqueia anúncios, rastreadores e avisos de cookies
+
+Point non apre questo tipo di indirizzo.
+O Point não abre este tipo de endereço.
+
+Questo sito non si lascia mostrare dentro un altro.
+Este site não permite ser mostrado dentro de outro.
+
+Il server ha risposto con l'errore
+O servidor respondeu com o erro
+
+Non c'è abbastanza memoria per questa pagina.
+Não há memória suficiente para esta página.
+
+La pagina continua a mandare altrove: fermata.
+A página continua redirecionando: interrompida.
+
+Il file non si legge.
+Não foi possível ler o arquivo.
+
+Il file è troppo grande per questa pagina.
+O arquivo é grande demais para esta página.
+
+In questa pagina non c'è un testo da leggere.
+Nesta página não há texto para ler.
+
+Link è spento
+O Link está desligado
+
+Nessun telefono
+Nenhum telefone
+
+Solo file, non cartelle
+Só arquivos, não pastas
+
+Niente da comprimere
+Nada para compactar
+
+Estrai testo
+Extrair texto
+
+Nessun testo
+Nenhum texto
+
+Nessun file da inviare.
+Nenhum arquivo para enviar.
+
+Non inviato: {}.
+Não enviado: {}.
+
+Il file va al telefono.
+O arquivo vai para o telefone.
+
+{} file vanno al telefono.
+{} arquivos vão para o telefone.
+
+Troppi file per un archivio.
+Arquivos demais para um arquivo compactado.
+
+Non si legge {}.
+Não foi possível ler {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Grande demais para compactar (mais de 512 MB).
+
+Niente da comprimere.
+Nada para compactar.
+
+Non si scrive l'archivio qui.
+Não é possível gravar o arquivo compactado aqui.
+
+Nessun testo in questi file.
+Nenhum texto nestes arquivos.
+
+Troppo grande (oltre 512 MB).
+Grande demais (mais de 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Nenhum texto legível (talvez seja uma digitalização).
+
+Testo copiato, ma non si salva qui.
+Texto copiado, mas não é possível salvar aqui.
+
+{} parole copiate negli appunti e in {}.
+{} palavras copiadas para a área de transferência e em {}.
+
+{} parole copiate negli appunti.
+{} palavras copiadas para a área de transferência.
+
+il sistema non si mette in pausa
+o sistema não pode ser pausado
+
+il programma non c'è più
+o programa não existe mais
+
+Scrivi un nome
+Digite um nome
+
+Al massimo 63 caratteri
+No máximo 63 caracteres
+
+Non può iniziare o finire con un trattino
+Não pode começar nem terminar com hífen
+
+Solo lettere senza accenti, cifre e trattini
+Só letras sem acentos, dígitos e hífens
+
+non si può scrivere in Scaricati
+não é possível gravar em Downloads
+
+disco pieno
+disco cheio
+
+lettura non riuscita
+falha na leitura
+
+Sospensione non riuscita
+Falha ao suspender
+
+Non è un file torrent valido.
+Não é um arquivo torrent válido.
+
+Il link magnet non è valido.
+O link magnet não é válido.
+
+Non si scarica: {}
+Não é possível baixar: {}
+
+Il server risponde con l'errore {}.
+O servidor respondeu com o erro {}.
+
+Un file scaricato è più corto di prima.
+Um arquivo baixado está menor que antes.
+
+Non si scrive sul disco: {}
+Não é possível gravar no disco: {}
+
+Questo torrent non si può leggere.
+Não é possível ler este torrent.
+
+Servono {} liberi sul disco, ce ne sono {}.
+São necessários {} livres no disco, há {}.
+
+Il download è finito: è in Scaricati.
+O download terminou: está em Downloads.
+
+Aggiornamento disponibile
+Atualização disponível
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Saiu o justOS {}: está nas releases no GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Saiu o justOS {}: este computador não iniciou de um disco com slots, instale manualmente.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+O justOS {} está pronto para instalar: veja em Informações do sistema.
+
+nessun aggiornamento di sistema
+nenhuma atualização do sistema
+
+sto già aggiornando
+já estou atualizando
+
+justOS {} è pronto
+O justOS {} está pronto
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Inicia no próximo reinício: reinicie quando quiser.
+
+justOS {}: {}
+justOS {}: {}
+
+Aggiornamento di sistema non riuscito
+A atualização do sistema falhou
+
+L'app si è chiusa per un errore.
+O app fechou por um erro.
+
+Facile
+Fácil
+
+Difficile
+Difícil
+
+In {} secondi
+Em {} segundos
+
+Clic per un'altra partita
+Clique para jogar de novo
+
+Nuova partita
+Nova partida
+
+Metti o togli la bandierina
+Colocar ou tirar bandeira
+
+Partita
+Jogo
+
+Livello
+Nível
+
+Campo minato
+Campo minado
+
+Cerchio
+Círculo
+
+Riempi
+Preencher
+
+{}/Disegno {}.qoi
+{}/Desenho {}.qoi
+
+Disegno.qoi
+Desenho.qoi
+
+ in Immagini
+ em Imagens
+
+Salvato{} come «{}»
+Salvo{} como «{}»
+
+Salvato come «{}»
+Salvo como «{}»
+
+Non è un'immagine QOI
+Não é uma imagem QOI
+
+Disegno
+Desenho
+
+Disegno apre le immagini QOI
+O Desenho abre imagens QOI
+
+Unisci le tessere fino a 2048
+Una as peças até 2048
+
+Continua per un punteggio più alto
+Continue para fazer mais pontos
+
+Premi un tasto freccia
+Pressione uma tecla de seta
+
+Fine partita
+Fim de jogo
+
+Invio per ricominciare
+Enter para recomeçar
+
+Serpente
+Cobrinha
+
+Pronto?
+Pronto?
+
+Premi una freccia per partire
+Pressione uma seta para começar
+
+Spazio per riprendere
+Espaço para retomar
+
+{} mele
+{} maçãs
+
+Invio o clic per ricominciare
+Enter ou clique para recomeçar
+
+Sudoku
+Sudoku
+
+Errori: {}
+Erros: {}
+
+Matita: sì
+Lápis: sim
+
+Matita: no
+Lápis: não
+
+In {}:{} con {} errori
+Em {}:{} com {} erros
+
+Clic per una nuova partita
+Clique para um novo jogo
+
+Tris
+Jogo da velha
+
+Pareggio
+Empate
+
+Tocca a te (X)
+Sua vez (X)
+
+justOS ci pensa…
+O justOS está pensando…
+
+vuota
+vazia
+
+collegato
+conectado
+
+associato
+pareado
+
+tastiera
+teclado
+
+dispositivo
+dispositivo
+
+aperta
+aberta
+
+disponibile
+disponível
+
+installato
+instalado
+
+scaricato
+baixado
+
+scarico
+baixando
+
+ieri
+ontem
+
+alle
+às
+
+altro
+outro
+
+gestito
+gerenciado
+
+telefono
+telefone
+
+{} app consentita
+{} app permitido
+
+{} app consentite
+{} apps permitidos
+
+{} negata
+{} negado
+
+{} negate
+{} negados
+
+{} app consentita, {} negata
+{} app permitido, {} negado
+
+{} app consentita, {} negate
+{} app permitido, {} negados
+
+{} app consentite, {} negata
+{} apps permitidos, {} negado
+
+{} app consentite, {} negate
+{} apps permitidos, {} negados
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Mova todas as peças com as setas: quando duas peças com o mesmo número se tocam, viram uma só, com o dobro do valor. Cada jogada traz uma peça nova. Consegue chegar a 2048? O recorde fica salvo.
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Lápis, pincel e borracha em três tamanhos, linhas, retângulos e círculos, o balde para preencher áreas e uma paleta de quatorze cores. Desfaz os últimos passos e salva os desenhos na pasta Imagens, onde o app Fotos os abre.
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Um número diz quantas minas tocam a casa. Clique para revelar, clique direito (ou F) para colocar uma bandeira. Três níveis: Fácil, Médio e Difícil. A primeira jogada nunca é uma mina.
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Alinhe três X antes que o justOS alinhe três O. No Fácil o computador erra de vez em quando; no Difícil nunca perde.
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Cada partida é nova e tem uma única solução. Três níveis de dificuldade, o lápis para anotações, os erros marcados em vermelho e o tempo correndo.
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+O clássico jogo da cobrinha: você a guia com as setas, a barra de espaço pausa. Quanto mais maçãs comer, mais comprida e rápida a cobra fica.
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+O sistema limpo: Point, Arquivos e Gerenciamento de disco. Em breve: o mapa do espaço em disco, as versões anteriores dos arquivos e a desinstalação completa.
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords para tocar (cifras, afinador, metrônomo e modo palco), Audacity para gravar e editar áudio, MuseScore para escrever partituras.
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, o Visualizador de documentos, Xournal++ para anotações à mão e Tesseract para o texto em imagens. Em breve: modo Foco com timer Pomodoro, áreas de trabalho salvas como sessões e anotações nas capturas.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+O navegador do justOS: leve, rápido e sem anúncios.
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Tem um motor próprio, escrito em Rust junto com o sistema: estilos modernos, imagens, formulários e os scripts das páginas, inclusive de apps web. Tem abas, favoritos, histórico, busca na página, modo de leitura, zoom, downloads, e bloqueia anúncios e avisos de cookies antes que carreguem. Vídeos não aparecem na página: um clique os baixa.
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+O cliente torrent do justOS. Busca entre as obras livres do Internet Archive, abre links magnet e arquivos .torrent, inclusive do navegador, e retoma os downloads depois de reiniciar. Os arquivos vão para Downloads. Já faz parte do sistema: instalar apenas o ativa, sem baixar nada. Não criptografa o tráfego e ainda não aceita conexões de entrada.
+
+Visualizzatore di documenti
+Visualizador de documentos
+
+Solitario
+Paciência
+
+App Android
+Apps Android
+
+dispositivo non trovato
+dispositivo não encontrado
+
+Mele {}   ·   Record {}
+Maçãs {}   ·   Recorde {}
+
+# system/apps/point/src/main.rs
+
+Vai avanti
+Avançar

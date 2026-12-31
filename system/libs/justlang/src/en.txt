@@ -3263,8 +3263,8 @@ Denied
 Non ancora chiesto: lo chiederà quando serve
 Not asked yet: it will ask when needed
 
-justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.
-justOS has a driver for the Realtek RTL8852BE; other adapters not yet.
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+If this computer has one, justOS doesn't have its driver yet.
 
 {} a {} · in attesa di un indirizzo
 {} to {} · waiting for an address
@@ -3533,8 +3533,8 @@ Lock after
 Senza usare il computer
 Without using the computer
 
-Compare qui quando ce n'è uno: per ora i Realtek USB (come l'RTL8852BE) e gli adattatori USB standard.
-Appears here when there is one: for now Realtek USB (like the RTL8852BE) and standard USB adapters.
+Compare qui quando justOS ne trova uno.
+Appears here when justOS finds one.
 
 Per qualche secondo: tastiere, mouse e altri dispositivi vicini
 For a few seconds: keyboards, mice and other nearby devices
@@ -4013,8 +4013,8 @@ What's New
 Descrizione
 Description
 
-\n\nPermessi: può chiederti di usare {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
-\n\nPermissions: it may ask to use {}. You decide the first time, and you can change it in Settings, under App Privacy.
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nPermissions: it may ask to {}. You decide the first time, and you can change it in Settings, under App Privacy.
 
 \n\nÈ disponibile la versione {} (hai la {}).
 \n\nVersion {} is available (you have {}).
@@ -4022,8 +4022,8 @@ Description
 \n\nSi usa nel Terminale con il comando «{}».
 \n\nIt's used in the Terminal with the command “{}”.
 
- È un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
- It's a Windows program: justOS starts it with winrun, which knows part of the Windows functions.
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nIt's a Windows program: justOS starts it with winrun, which knows part of the Windows functions.
 
 Controlla gli aggiornamenti
 Check for Updates
@@ -4082,8 +4082,8 @@ A new version of {} is available.
 Aggiornamenti disponibili
 Updates available
 
-{} Aprile dal Negozio.
-{} Open them from the Store.
+{} Apri il Negozio.
+{} Open the Store.
 
 nessun aggiornamento per questa app
 no update for this app
@@ -5081,8 +5081,8 @@ Hours
 Minuti
 Minutes
 
-justOS non ha ancora i fusi orari: l'orologio del computer è l'ora locale. Se è sbagliato, correggilo con + e -.
-justOS doesn't have time zones yet: the computer's clock is local time. If it's wrong, fix it with + and -.
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Check the time: if it's wrong, fix it with + and -. You can change the time zone in Settings.
 
 Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
 Store apps see only their own folder: they ask your permission when they need more (Settings, Privacy).
@@ -5168,8 +5168,8 @@ Internet works
 Rete locale soltanto
 Local network only
 
-Il Wi-Fi non è ancora supportato: collega un cavo di rete.
-Wi-Fi isn't supported yet: plug in a network cable.
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Plug in a network cable, or choose a Wi-Fi network in Settings.
 
 Puoi continuare anche senza rete: la colleghi più tardi.
 You can continue without a network too: connect it later.
@@ -7050,3 +7050,638 @@ Il computer la vede, ma non contiene un formato che justOS conosce.
 The computer sees it, but it holds no format justOS knows.
 Barra laterale
 Sidebar
+
+# system/apps/hello (widget)
+
+Hello
+Hello
+
+giorno {} di 365
+day {} of 365
+
+Mancano
+Remaining
+
+{} giorni
+{} days
+
+# system/apps/point
+
+Messaggio
+Message
+
+Riapri la scheda chiusa
+Reopen Closed Tab
+
+Salva la pagina
+Save Page
+
+Trova nella pagina
+Find in Page
+
+Vista lettura
+Reader View
+
+Rimpicciolisci
+Zoom Out
+
+Pagina iniziale
+Home Page
+
+Impostazioni di Point
+Point Settings
+
+Ci sono già 8 schede: chiudine una.
+There are already 8 tabs: close one.
+
+Aggiunta ai segnalibri
+Added to bookmarks
+
+Tolta dai segnalibri
+Removed from bookmarks
+
+Niente apre questo collegamento.
+Nothing opens this link.
+
+Sto scaricando…
+Downloading…
+
+Non scaricato: errore {}
+Not downloaded: error {}
+
+Non scaricato: {}
+Not downloaded: {}
+
+In Scaricati:
+In Downloads:
+
+Dati dei siti cancellati
+Site data cleared
+
+Copia l'indirizzo del collegamento
+Copy Link Address
+
+Scarica il collegamento
+Download Link
+
+Apri l'immagine
+Open Image
+
+Salva l'immagine
+Save Image
+
+Cerca il testo sul web
+Search the Web for Text
+
+Cerca o scrivi un indirizzo
+Search or enter an address
+
+Point non ha il permesso di usare la rete.
+Point isn't allowed to use the network.
+
+Il server non ha risposto in tempo.
+The server didn't answer in time.
+
+Il server non si raggiunge.
+The server can't be reached.
+
+Il sito rimanda sempre a un altro indirizzo.
+The site keeps redirecting to another address.
+
+Riapri le schede dell'ultima volta
+Reopen last session's tabs
+
+Scrivi un indirizzo o qualcosa da cercare.
+Type an address or something to search for.
+
+Nessuna pagina visitata.
+No pages visited.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+No bookmarks: the star next to the address adds one.
+
+Pagine
+Pages
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Without it, pages are lighter but many don't work
+
+Blocco della pubblicità
+Ad blocking
+
+Dati
+Data
+
+Cancella cookie, dati dei siti e cache
+Clear cookies, site data and cache
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+How Point identifies itself to websites (justOS, Windows, Mac, Linux or Android) is chosen in the system Settings.
+
+Pagina non aperta
+Page not opened
+
+La pagina non si apre
+The page doesn't open
+
+Lista di filtri
+Filter list
+
+Ad blocker
+Ad blocker
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Stops ads, tracking and cookie banners
+
+Point non apre questo tipo di indirizzo.
+Point doesn't open this kind of address.
+
+Questo sito non si lascia mostrare dentro un altro.
+This site doesn't allow being shown inside another one.
+
+Il server ha risposto con l'errore
+The server answered with error
+
+Non c'è abbastanza memoria per questa pagina.
+There isn't enough memory for this page.
+
+La pagina continua a mandare altrove: fermata.
+The page keeps redirecting elsewhere: stopped.
+
+Il file non si legge.
+The file can't be read.
+
+Il file è troppo grande per questa pagina.
+The file is too large for this page.
+
+In questa pagina non c'è un testo da leggere.
+There's no text to read on this page.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS's browser: light, fast and without ads.
+
+# system/kernel/src/dropzone.rs
+
+Link è spento
+Link is off
+
+Nessun telefono
+No phone
+
+Solo file, non cartelle
+Files only, not folders
+
+Niente da comprimere
+Nothing to compress
+
+Niente da comprimere.
+Nothing to compress.
+
+Estrai testo
+Extract Text
+
+Nessun testo
+No text
+
+Nessun file da inviare.
+No files to send.
+
+Non inviato: {}.
+Not sent: {}.
+
+Il file va al telefono.
+The file is on its way to the phone.
+
+{} file vanno al telefono.
+{} files are on their way to the phone.
+
+Troppi file per un archivio.
+Too many files for one archive.
+
+Non si legge {}.
+Can't read {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Too large for an archive (over 512 MB).
+
+Non si scrive l'archivio qui.
+Can't write the archive here.
+
+Nessun testo in questi file.
+No text in these files.
+
+Troppo grande (oltre 512 MB).
+Too large (over 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+No readable text (maybe it's a scan).
+
+Testo copiato, ma non si salva qui.
+Text copied, but it can't be saved here.
+
+{} parole copiate negli appunti e in {}.
+{} words copied to the clipboard and to {}.
+
+{} parole copiate negli appunti.
+{} words copied to the clipboard.
+
+# system/kernel: freeze, host, share, sleep, user
+
+il sistema non si mette in pausa
+the system can't be paused
+
+il programma non c'è più
+the program is gone
+
+Scrivi un nome
+Enter a name
+
+Al massimo 63 caratteri
+At most 63 characters
+
+Non può iniziare o finire con un trattino
+Can't start or end with a hyphen
+
+Solo lettere senza accenti, cifre e trattini
+Only unaccented letters, digits and hyphens
+
+dispositivo non trovato
+device not found
+
+non si può scrivere in Scaricati
+can't write to Downloads
+
+disco pieno
+disk full
+
+lettura non riuscita
+read failed
+
+Sospensione non riuscita
+Couldn't sleep
+
+L'app si è chiusa per un errore.
+The app quit because of an error.
+
+# system/kernel/src/torrent.rs, gui/apps/torrents.rs
+
+Non è un file torrent valido.
+Not a valid torrent file.
+
+Il link magnet non è valido.
+The magnet link isn't valid.
+
+Non si scarica: {}
+Can't download: {}
+
+Il server risponde con l'errore {}.
+The server answers with error {}.
+
+Un file scaricato è più corto di prima.
+A downloaded file is shorter than before.
+
+Non si scrive sul disco: {}
+Can't write to the disk: {}
+
+Questo torrent non si può leggere.
+This torrent can't be read.
+
+Servono {} liberi sul disco, ce ne sono {}.
+{} free is needed on the disk, there is {}.
+
+Il download è finito: è in Scaricati.
+The download is finished: it's in Downloads.
+
+{} · {} · {} connessi
+{} · {} · {} connected
+
+{} · {} · {} connessi{}
+{} · {} · {} connected{}
+
+Finito · {} · condivido a {}
+Finished · {} · sharing at {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS's torrent client. It searches the free works of the Internet Archive, opens magnet links and .torrent files, also from the browser, and resumes downloads after a restart. Files go to Downloads. It's already part of the system: installing it switches it on, without downloading anything. It doesn't encrypt traffic and doesn't accept incoming connections yet.
+
+# system/kernel/src/update.rs
+
+Aggiornamento disponibile
+Update available
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} is out: find it in the releases on GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} is out: this computer didn't start from a disk with slots, so install it by hand.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} is ready to install: find it in About This Computer.
+
+nessun aggiornamento di sistema
+no system update
+
+sto già aggiornando
+already updating
+
+justOS {} è pronto
+justOS {} is ready
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+It starts at the next restart: restart whenever you like.
+
+Aggiornamento di sistema non riuscito
+System update failed
+
+# system/store (games)
+
+Campo minato
+Minesweeper
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+A number says how many mines touch the square. Click to uncover, right-click (or F) to place a flag. Three levels: Easy, Medium and Hard. The first move is never a mine.
+
+Partita
+Game
+
+Livello
+Level
+
+Nuova partita
+New Game
+
+Metti o togli la bandierina
+Place or Remove Flag
+
+Facile
+Easy
+
+Difficile
+Hard
+
+Hai vinto!
+You won!
+
+Boom!
+Boom!
+
+In {} secondi
+In {} seconds
+
+Mancavano {} celle
+{} squares were left
+
+Clic per un'altra partita
+Click to play again
+
+Disegno
+Drawing
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Pencil, brush and eraser in three sizes, lines, rectangles and circles, a paint bucket to fill areas and a palette of fourteen colors. Undo your last steps and save drawings in the Pictures folder, where the Photos app opens them.
+
+Cerchio
+Circle
+
+Riempi
+Fill
+
+ in Immagini
+ in Pictures
+
+Salvato come «{}»
+Saved as “{}”
+
+Salvato{} come «{}»
+Saved{} as “{}”
+
+Aperto «{}»
+Opened “{}”
+
+Non è un'immagine QOI
+Not a QOI image
+
+Disegno apre le immagini QOI
+Drawing opens QOI images
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Slide all the tiles with the arrow keys: when two tiles with the same number touch, they become one worth double. Every move brings a new tile. Can you reach 2048? Your best score is saved.
+
+PUNTI
+SCORE
+
+RECORD
+BEST
+
+Unisci le tessere fino a 2048
+Merge tiles up to 2048
+
+Continua per un punteggio più alto
+Keep going for a higher score
+
+Premi un tasto freccia
+Press an arrow key
+
+Fine partita
+Game Over
+
+{} punti
+{} points
+
+Invio per ricominciare
+Enter to start again
+
+Serpente
+Snake
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+The classic snake game: steer with the arrow keys, the space bar pauses. The more apples you eat, the longer and faster the snake gets.
+
+Pronto?
+Ready?
+
+Premi una freccia per partire
+Press an arrow key to start
+
+Spazio per riprendere
+Space to resume
+
+{} mele
+{} apples
+
+Invio o clic per ricominciare
+Enter or click to start again
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Every game is new and has only one solution. Three difficulty levels, a pencil for notes, mistakes marked in red and a running timer.
+
+TEMPO
+TIME
+
+Errori: {}
+Mistakes: {}
+
+Matita: sì
+Pencil: on
+
+Matita: no
+Pencil: off
+
+Risolto!
+Solved!
+
+In {}:{} con {} errori
+In {}:{} with {} mistakes
+
+Clic per una nuova partita
+Click for a new game
+
+Tris
+Tic-Tac-Toe
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Line up three Xs before justOS lines up three Os. On Easy the computer makes a mistake now and then; on Hard it never loses.
+
+Pareggio
+Draw
+
+Vince justOS
+justOS wins
+
+Tocca a te (X)
+Your turn (X)
+
+justOS ci pensa…
+justOS is thinking…
+
+# Lower-case words and composed texts
+
+vuota
+empty
+
+gestito
+managed
+
+alle
+at
+
+ieri
+yesterday
+
+oggi
+today
+
+collegato
+connected
+
+associato
+paired
+
+tastiera
+keyboard
+
+mouse
+mouse
+
+dispositivo
+device
+
+cuffie
+headphones
+
+Mouse
+Mouse
+
+Tastiera e mouse
+Keyboard and mouse
+
+Cuffie o cassa
+Headphones or speaker
+
+aperta
+open
+
+disponibile
+available
+
+installato
+installed
+
+scaricato
+downloaded
+
+scarico
+downloading
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Apples {}   ·   Best {}
+
+TEMPO DEL GIRO
+LAP TIME
+
+TOTALE
+TOTAL
+
+Ho guardato in {} cartelle.
+Looked in {} folders.
+
+PIN
+PIN
+
+{} in pausa
+{} paused
+
+memoria
+memory
+
+batteria
+battery
+
+Abbinato a «{}»
+Paired with “{}”
+
+romperebbe
+would break
+
+disco
+disk
+
+altro
+other
+
+formattazione
+formatting
+
+# rootfs/system/profiles
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+The clean system: Point, Files and Disk Management. Coming: the disk space map, previous versions of files and complete uninstall.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords for playing (chords, tuner, metronome and stage mode), Audacity to record and edit audio, MuseScore to write sheet music.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, the Document Viewer, Xournal++ for handwritten notes and Tesseract for the text in images. Coming: Focus mode with a Pomodoro timer, desktops saved as sessions and annotations on screenshots.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+# system/apps/point/src/main.rs
+
+Vai avanti
+Forward

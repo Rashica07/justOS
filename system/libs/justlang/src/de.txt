@@ -539,7 +539,6 @@ Bild ab
 {} non può andare dentro sé stessa
 {} kann nicht in sich selbst verschoben werden
 
-
 # Apps
 
 Note
@@ -665,7 +664,6 @@ Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il
 I pacchetti .msix non funzionano su justOS.
 .msix-Pakete laufen nicht auf justOS.
 
-
 # Connect
 
 Appunti ricevuti da {}
@@ -679,7 +677,6 @@ möchte sich mit diesem Computer verbinden
 
 Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
 Gib diesen Code auf dem Handy ein. Wenn du es nicht warst, lehne ab.
-
 
 # Store catalog
 
@@ -1538,7 +1535,6 @@ Sektoren mit 4096 Byte: Der Computer kann davon nur im UEFI-Modus starten, und j
 justOS userà i primi {} dei {} del disco
 justOS verwendet die ersten {} von {} des Datenträgers
 
-
 # About
 
 Panoramica
@@ -1736,7 +1732,6 @@ Ansicht
 Info sistema
 Über diesen Computer
 
-
 # Bluetooth pairing
 
 Associa solo se il dispositivo mostra lo stesso codice.
@@ -1750,7 +1745,6 @@ Gib den Code ein, den das Gerät zeigt.
 
 Associa
 Koppeln
-
 
 # Calculator
 
@@ -1792,7 +1786,6 @@ Einfügen
 
 Cancella
 Löschen
-
 
 # Calendar
 
@@ -1914,7 +1907,7 @@ Dura tutto il giorno, senza un orario.
 Dauert den ganzen Tag, ohne Uhrzeit.
 
 Dalle
-Ab
+Von
 
 Colore
 Farbe
@@ -1933,7 +1926,6 @@ Zu heute
 
 Calendario
 Kalender
-
 
 # Camera
 
@@ -1969,7 +1961,6 @@ Die Kamera startet…
 
 Collega una webcam USB: si accende da sola.
 Schließe eine USB-Webcam an: Sie schaltet sich von selbst ein.
-
 
 # Clock
 
@@ -2141,7 +2132,6 @@ Stadt oder Wecker hinzufügen
 Orologio
 Uhr
 
-
 # Link
 
 Spento: i telefoni non trovano questo computer
@@ -2203,7 +2193,6 @@ Code für {}: {}
 
 {} non trovato
 {} nicht gefunden
-
 
 # Debian packages
 
@@ -2453,7 +2442,6 @@ das geladene „{}“ passt nicht zum signierten Index
 non riesco a salvare i pacchetti scaricati (spazio?)
 geladene Pakete können nicht gespeichert werden (Platz?)
 
-
 # Default apps
 
 Immagini
@@ -2476,7 +2464,6 @@ Mit Paint öffnen
 
 Apri con Editor di testo
 Mit Texteditor öffnen
-
 
 # Disks
 
@@ -2509,7 +2496,6 @@ Unbekannt
 
 {}: non espulso ({})
 {}: nicht ausgeworfen ({})
-
 
 # Emoji
 
@@ -2557,7 +2543,6 @@ Zwischenablage
 
 Cancella tutto
 Alles löschen
-
 
 # Files
 
@@ -2708,7 +2693,6 @@ Archive
 Codice
 Code
 
-
 # Task manager
 
 Processi
@@ -2825,7 +2809,6 @@ Threads ausblenden
 Mostra i thread
 Threads einblenden
 
-
 # Music
 
 La mia musica
@@ -2903,7 +2886,6 @@ Titel
 Aggiungi ai preferiti
 Zu Favoriten hinzufügen
 
-
 # Notes
 
 Nuova nota
@@ -2969,12 +2951,10 @@ Kopieren
 Elenco puntato
 Aufzählung
 
-
 # On-screen keyboard
 
 Canc
 Entf
-
 
 # Paint
 
@@ -3022,7 +3002,6 @@ Apri…
 
 Salva con nome…
 Speichern unter…
-
 
 # Photos
 
@@ -3110,7 +3089,6 @@ Info
 Chiudi la foto
 Foto schließen
 
-
 # File picker
 
 Salva come
@@ -3127,7 +3105,6 @@ Keine Dateien
 
 {}: apri
 {}: öffnen
-
 
 # Settings
 
@@ -3248,8 +3225,8 @@ Verweigert
 Non ancora chiesto: lo chiederà quando serve
 Noch nicht gefragt: fragt bei Bedarf
 
-justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.
-justOS hat einen Treiber für die Realtek RTL8852BE; andere Karten noch nicht.
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Falls der Computer eine hat, gibt es in justOS noch keinen Treiber dafür.
 
 {} a {} · in attesa di un indirizzo
 {} mit {} · wartet auf eine Adresse
@@ -3518,8 +3495,8 @@ Sperren nach
 Senza usare il computer
 Ohne Benutzung des Computers
 
-Compare qui quando ce n'è uno: per ora i Realtek USB (come l'RTL8852BE) e gli adattatori USB standard.
-Erscheint hier, wenn einer da ist: vorerst Realtek-USB (wie der RTL8852BE) und Standard-USB-Adapter.
+Compare qui quando justOS ne trova uno.
+Erscheint hier, sobald justOS einen findet.
 
 Per qualche secondo: tastiere, mouse e altri dispositivi vicini
 Einige Sekunden: Tastaturen, Mäuse und andere Geräte in der Nähe
@@ -3710,7 +3687,6 @@ Start
 Contenuto
 Inhalt
 
-
 # Recorder
 
 Il microfono non è consentito: cambialo in Impostazioni › Privacy
@@ -3748,7 +3724,6 @@ Aufnehmen
 
 Senza il microfono non si registra
 Ohne Mikrofon keine Aufnahme
-
 
 # Reminders
 
@@ -3829,7 +3804,6 @@ Fällig
 
 Tra una settimana
 In einer Woche
-
 
 # Store
 
@@ -3998,7 +3972,7 @@ Neuerungen
 Descrizione
 Beschreibung
 
-\n\nPermessi: può chiederti di usare {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
 \n\nBerechtigungen: Sie kann dich um Erlaubnis bitten, {}. Du entscheidest beim ersten Mal und kannst es in Einstellungen unter App-Datenschutz ändern.
 
 \n\nÈ disponibile la versione {} (hai la {}).
@@ -4007,8 +3981,8 @@ Beschreibung
 \n\nSi usa nel Terminale con il comando «{}».
 \n\nWird im Terminal mit dem Befehl „{}“ verwendet.
 
- È un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
- Es ist ein Windows-Programm: justOS startet es mit winrun, das einen Teil der Windows-Funktionen kennt.
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nEs ist ein Windows-Programm: justOS startet es mit winrun, das einen Teil der Windows-Funktionen kennt.
 
 Controlla gli aggiornamenti
 Nach Updates suchen
@@ -4033,7 +4007,6 @@ GitHub bittet, vor der nächsten Suche etwas zu warten
 
 GitHub ha mandato una risposta illeggibile
 GitHub hat eine unlesbare Antwort geschickt
-
 
 # App updates
 
@@ -4067,8 +4040,8 @@ Eine neue Version von {} ist verfügbar.
 Aggiornamenti disponibili
 Updates verfügbar
 
-{} Aprile dal Negozio.
-{} Öffne sie im Store.
+{} Apri il Negozio.
+{} Öffne den Store.
 
 nessun aggiornamento per questa app
 kein Update für diese App
@@ -4093,7 +4066,6 @@ geladen, wird beim Schließen installiert
 
 non riuscito: {}
 fehlgeschlagen: {}
-
 
 # Terminal
 
@@ -4123,7 +4095,6 @@ Bildschirm leeren
 
 Interrompi il comando
 Befehl abbrechen
-
 
 # Text editor
 
@@ -4202,7 +4173,6 @@ Die Datei gibt es nicht mehr
 Il testo è stato salvato in Documenti come «{}».
 Der Text wurde als „{}“ in Dokumente gespeichert.
 
-
 # Viewer
 
  · {} di {}
@@ -4249,7 +4219,6 @@ Vorheriges Bild
 
 Immagine successiva
 Nächstes Bild
-
 
 # Welcome
 
@@ -4322,7 +4291,6 @@ wineboot endete mit {}, Präfix vollständig: {}
 meno di un minuto
 weniger als eine Minute
 
-
 # Permissions
 
 usare la fotocamera
@@ -4378,7 +4346,6 @@ Sie kann dir Hinweise auf dem Schreibtisch zeigen.
 
 Potrà leggere e cambiare i file che ci sono.
 Sie kann die Dateien dort lesen und ändern.
-
 
 # Installer
 
@@ -4868,7 +4835,6 @@ in der EFI-Partition ist nicht genug zusammenhängender freier Platz
 la partizione EFI ha cartelle troppo annidate
 die EFI-Partition hat zu tief verschachtelte Ordner
 
-
 # System updates
 
 {}: errore del disco ({})
@@ -4942,7 +4908,6 @@ im anderen Slot ist keine Version, die funktioniert hat
 
 La nuova versione non è partita: justOS è tornato alla {}.
 Die neue Version ist nicht gestartet: justOS ist zur Version {} zurückgekehrt.
-
 
 # Setup
 
@@ -5063,8 +5028,8 @@ Stunden
 Minuti
 Minuten
 
-justOS non ha ancora i fusi orari: l'orologio del computer è l'ora locale. Se è sbagliato, correggilo con + e -.
-justOS hat noch keine Zeitzonen: Die Computeruhr ist die Ortszeit. Ist sie falsch, korrigiere sie mit + und -.
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Prüfe die Uhrzeit: Stimmt sie nicht, korrigiere sie mit + und -. Die Zeitzone änderst du in den Einstellungen.
 
 Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
 Store-Apps sehen nur ihren eigenen Ordner: Sie fragen dich, wenn sie mehr brauchen (Einstellungen, Datenschutz).
@@ -5150,8 +5115,8 @@ Internet funktioniert
 Rete locale soltanto
 Nur lokales Netzwerk
 
-Il Wi-Fi non è ancora supportato: collega un cavo di rete.
-WLAN wird noch nicht unterstützt: Stecke ein Netzwerkkabel ein.
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Schließe ein Netzwerkkabel an oder wähle das WLAN in den Einstellungen.
 
 Puoi continuare anche senza rete: la colleghi più tardi.
 Du kannst auch ohne Netzwerk weitermachen und es später verbinden.
@@ -5207,7 +5172,6 @@ id {} schon verwendet
 serve un solo profilo con required=yes
 genau ein Profil mit required=yes ist nötig
 
-
 # Network, Wi-Fi
 
 Ricerca della rete…
@@ -5248,7 +5212,6 @@ das Serverzertifikat ist nicht das erwartete
 
 il server di autenticazione non risponde come dovrebbe
 der Authentifizierungsserver antwortet nicht wie erwartet
-
 
 # Bluetooth
 
@@ -5366,7 +5329,6 @@ Verschlüsselung fehlgeschlagen (Code {})
 nessuna chiave: il dispositivo va associato di nuovo
 kein Schlüssel: Das Gerät muss neu gekoppelt werden
 
-
 # Same words
 
 Point
@@ -5419,7 +5381,6 @@ Link
 
 Scorciatoie da tastiera
 Tastenkürzel
-
 
 # More texts
 
@@ -6263,7 +6224,6 @@ getrennt
 Layout tedesco
 QWERTZ-Layout
 
-
 # JustShare
 
 Condividi
@@ -6692,7 +6652,7 @@ Il sudoku, da facile a molto difficile.
 Sudoku, von leicht bis sehr schwer.
 
 Il campo minato.
-Das Minenfeld.
+Minesweeper.
 
 Il solitario con le tessere del mahjong.
 Das Solitaire mit Mahjong-Steinen.
@@ -7047,3 +7007,666 @@ Il computer la vede, ma non contiene un formato che justOS conosce.
 Der Computer erkennt das Laufwerk, aber es enthält kein Format, das justOS kennt.
 Barra laterale
 Seitenleiste
+
+# Point (system/apps/point)
+
+Messaggio
+Meldung
+
+Riapri la scheda chiusa
+Geschlossenen Tab öffnen
+
+Salva la pagina
+Seite speichern
+
+Trova nella pagina
+Auf der Seite suchen
+
+Vista lettura
+Leseansicht
+
+Rimpicciolisci
+Verkleinern
+
+Pagina iniziale
+Startseite
+
+Impostazioni di Point
+Point-Einstellungen
+
+Ci sono già 8 schede: chiudine una.
+Schon 8 Tabs offen: Schließe einen.
+
+Aggiunta ai segnalibri
+Lesezeichen hinzugefügt
+
+Tolta dai segnalibri
+Lesezeichen entfernt
+
+Niente apre questo collegamento.
+Nichts kann diesen Link öffnen.
+
+Non scaricato: errore {}
+Nicht geladen: Fehler {}
+
+Non scaricato: {}
+Nicht geladen: {}
+
+In Scaricati:
+In Downloads:
+
+Sto scaricando…
+Wird geladen…
+
+Dati dei siti cancellati
+Website-Daten gelöscht
+
+Copia l'indirizzo del collegamento
+Linkadresse kopieren
+
+Scarica il collegamento
+Linkziel laden
+
+Apri l'immagine
+Bild öffnen
+
+Salva l'immagine
+Bild speichern
+
+Cerca il testo sul web
+Text im Web suchen
+
+Cerca o scrivi un indirizzo
+Suchen oder Adresse eingeben
+
+Point non ha il permesso di usare la rete.
+Point darf das Netzwerk nicht verwenden.
+
+Il server non ha risposto in tempo.
+Der Server hat nicht rechtzeitig geantwortet.
+
+Il server non si raggiunge.
+Der Server ist nicht erreichbar.
+
+Il sito rimanda sempre a un altro indirizzo.
+Die Seite leitet immer wieder weiter.
+
+Riapri le schede dell'ultima volta
+Tabs vom letzten Mal öffnen
+
+Scrivi un indirizzo o qualcosa da cercare.
+Gib eine Adresse oder einen Suchbegriff ein.
+
+Nessuna pagina visitata.
+Noch keine Seiten besucht.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Keine Lesezeichen: Der Stern neben der Adresse fügt eines hinzu.
+
+Pagine
+Seiten
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Ohne sind Seiten leichter, aber viele funktionieren nicht
+
+Blocco della pubblicità
+Werbeblocker
+
+Dati
+Daten
+
+Cancella cookie, dati dei siti e cache
+Cookies, Website-Daten und Cache löschen
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Als was Point sich bei Websites ausgibt (justOS, Windows, Mac, Linux oder Android), wählst du in den Systemeinstellungen.
+
+Pagina non aperta
+Seite nicht geöffnet
+
+La pagina non si apre
+Die Seite lässt sich nicht öffnen
+
+Lista di filtri
+Filterliste
+
+JavaScript
+JavaScript
+
+Sudoku
+Sudoku
+
+Hello
+Hallo
+
+Ad blocker
+Werbeblocker
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Blockiert Werbung, Tracker und Cookie-Hinweise
+
+Point non apre questo tipo di indirizzo.
+Point öffnet diese Art von Adresse nicht.
+
+Questo sito non si lascia mostrare dentro un altro.
+Diese Seite lässt sich nicht in einer anderen anzeigen.
+
+Il server ha risposto con l'errore
+Der Server antwortete mit Fehler
+
+Non c'è abbastanza memoria per questa pagina.
+Nicht genug Speicher für diese Seite.
+
+La pagina continua a mandare altrove: fermata.
+Die Seite leitet ständig weiter: gestoppt.
+
+Il file non si legge.
+Die Datei ist nicht lesbar.
+
+Il file è troppo grande per questa pagina.
+Die Datei ist zu groß für diese Seite.
+
+In questa pagina non c'è un testo da leggere.
+Auf dieser Seite gibt es keinen lesbaren Text.
+
+# Games and apps of the store (system/store, system/apps/hello)
+
+Campo minato
+Minesweeper
+
+Disegno
+Zeichnen
+
+Serpente
+Snake
+
+Tris
+Tic-Tac-Toe
+
+Facile
+Leicht
+
+Difficile
+Schwer
+
+Partita
+Spiel
+
+Livello
+Stufe
+
+Nuova partita
+Neues Spiel
+
+Metti o togli la bandierina
+Fahne setzen oder entfernen
+
+Hai vinto!
+Gewonnen!
+
+Boom!
+Bumm!
+
+Mine {}
+Minen {}
+
+In {} secondi
+In {} Sekunden
+
+Mancavano {} celle
+Es fehlten noch {} Felder
+
+Clic per un'altra partita
+Klicken für ein neues Spiel
+
+Cerchio
+Kreis
+
+Riempi
+Füllen
+
+ in Immagini
+ in Bilder
+
+Salvato in Immagini come «{}»
+In Bilder als „{}“ gespeichert
+
+Salvato come «{}»
+Als „{}“ gespeichert
+
+Salvato{} come «{}»
+Als „{2}“{1} gespeichert
+
+Aperto «{}»
+„{}“ geöffnet
+
+Non è un'immagine QOI
+Kein QOI-Bild
+
+Disegno apre le immagini QOI
+Zeichnen öffnet QOI-Bilder
+
+PUNTI
+PUNKTE
+
+RECORD
+REKORD
+
+Unisci le tessere fino a 2048
+Verbinde Kacheln bis 2048
+
+Continua per un punteggio più alto
+Spiel weiter für mehr Punkte
+
+Premi un tasto freccia
+Drücke eine Pfeiltaste
+
+Fine partita
+Spiel vorbei
+
+{} punti
+{} Punkte
+
+Invio per ricominciare
+Eingabe für neues Spiel
+
+Mele {}   ·   Record {}
+Äpfel {}   ·   Rekord {}
+
+Pronto?
+Bereit?
+
+Premi una freccia per partire
+Drücke eine Pfeiltaste zum Start
+
+Spazio per riprendere
+Leertaste zum Fortsetzen
+
+{} mele
+{} Äpfel
+
+Invio o clic per ricominciare
+Eingabe oder Klick für neues Spiel
+
+Errori: {}
+Fehler: {}
+
+TEMPO
+ZEIT
+
+Matita: sì
+Notizen: an
+
+Matita: no
+Notizen: aus
+
+Risolto!
+Gelöst!
+
+In {}:{} con {} errori
+In {}:{} mit {} Fehlern
+
+Clic per una nuova partita
+Klicken für ein neues Spiel
+
+Pareggio
+Unentschieden
+
+Tocca a te (X)
+Du bist dran (X)
+
+justOS ci pensa…
+justOS überlegt…
+
+Vince justOS
+justOS gewinnt
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Du {}  ·  Remis {}  ·  justOS {}
+
+giorno {} di 365
+Tag {} von 365
+
+Mancano
+Noch
+
+{} giorni
+{} Tage
+
+# Descriptions: store apps, profiles, Point and Torrent
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Schiebe alle Kacheln mit den Pfeiltasten: Berühren sich zwei Kacheln mit derselben Zahl, werden sie zu einer mit dem doppelten Wert. Jeder Zug bringt eine neue Kachel. Schaffst du die 2048? Der Rekord bleibt gespeichert.
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Bleistift, Pinsel und Radierer in drei Größen, Linien, Rechtecke und Kreise, der Farbeimer zum Füllen von Flächen und eine Palette mit vierzehn Farben. Macht die letzten Schritte rückgängig und speichert Zeichnungen im Ordner Bilder, wo die App Fotos sie öffnet.
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Eine Zahl sagt, wie viele Minen an das Feld grenzen. Klick deckt auf, Rechtsklick (oder F) setzt eine Fahne. Drei Stufen: Leicht, Mittel und Schwer. Der erste Zug ist nie eine Mine.
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Bring drei X in eine Reihe, bevor justOS drei O schafft. Auf Leicht macht der Computer manchmal Fehler; auf Schwer verliert er nie.
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Jedes Spiel ist neu und hat genau eine Lösung. Drei Schwierigkeitsstufen, der Bleistift für Notizen, rot markierte Fehler und eine laufende Uhr.
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Der Klassiker mit der Schlange: Gesteuert wird mit den Pfeiltasten, die Leertaste pausiert. Je mehr Äpfel du frisst, desto länger und schneller wird die Schlange.
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Das aufgeräumte System: Point, Dateien und Datenträgerverwaltung. Demnächst: die Speicherplatz-Karte, frühere Dateiversionen und die vollständige Deinstallation.
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords zum Spielen (Akkorde, Stimmgerät, Metronom und Bühnenmodus), Audacity zum Aufnehmen und Schneiden, MuseScore zum Notenschreiben.
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, der Dokumentenbetrachter, Xournal++ für handschriftliche Notizen und Tesseract für Text in Bildern. Demnächst: Fokusmodus mit Pomodoro-Timer, als Sitzungen gespeicherte Schreibtische und Anmerkungen auf Bildschirmfotos.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Der Browser von justOS: leicht, schnell und ohne Werbung.
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Er hat eine eigene Engine, zusammen mit dem System in Rust geschrieben: moderne Stile, Bilder, Formulare und die Skripte der Seiten, auch von Web-Apps. Mit Tabs, Lesezeichen, Verlauf, Suche auf der Seite, Leseansicht, Zoom und Downloads; Werbung und Cookie-Hinweise werden blockiert, bevor sie laden. Videos laufen nicht in der Seite: Ein Klick lädt sie herunter.
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Der Torrent-Client von justOS. Sucht in den freien Werken des Internet Archive, öffnet Magnet-Links und .torrent-Dateien, auch aus dem Browser, und setzt Downloads nach einem Neustart fort. Die Dateien landen in Downloads. Er gehört schon zum System: Installieren schaltet ihn ein, ohne etwas zu laden. Er verschlüsselt den Verkehr nicht und nimmt noch keine eingehenden Verbindungen an.
+
+# Kernel: dropped files, host, updates, torrents, share, sleep
+
+Link è spento
+Link ist aus
+
+Nessun telefono
+Kein Handy
+
+Solo file, non cartelle
+Nur Dateien, keine Ordner
+
+Niente da comprimere
+Nichts zu komprimieren
+
+Estrai testo
+Text extrahieren
+
+Nessun testo
+Kein Text
+
+Nessun file da inviare.
+Keine Dateien zum Senden.
+
+Non inviato: {}.
+Nicht gesendet: {}.
+
+Il file va al telefono.
+Die Datei geht ans Handy.
+
+{} file vanno al telefono.
+{} Dateien gehen ans Handy.
+
+Troppi file per un archivio.
+Zu viele Dateien für ein Archiv.
+
+Non si legge {}.
+{} ist nicht lesbar.
+
+Troppo grande per un archivio (oltre 512 MB).
+Zu groß für ein Archiv (über 512 MB).
+
+Niente da comprimere.
+Nichts zu komprimieren.
+
+Non si scrive l'archivio qui.
+Das Archiv kann hier nicht gespeichert werden.
+
+Nessun testo in questi file.
+Kein Text in diesen Dateien.
+
+Troppo grande (oltre 512 MB).
+Zu groß (über 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Kein lesbarer Text (vielleicht ein Scan).
+
+Testo copiato, ma non si salva qui.
+Text kopiert, aber hier nicht speicherbar.
+
+{} parole copiate negli appunti e in {}.
+{} Wörter in die Zwischenablage und in {} kopiert.
+
+{} parole copiate negli appunti.
+{} Wörter in die Zwischenablage kopiert.
+
+il sistema non si mette in pausa
+das System lässt sich nicht pausieren
+
+il programma non c'è più
+das Programm gibt es nicht mehr
+
+Scrivi un nome
+Gib einen Namen ein
+
+Al massimo 63 caratteri
+Höchstens 63 Zeichen
+
+Non può iniziare o finire con un trattino
+Darf nicht mit Bindestrich beginnen oder enden
+
+Solo lettere senza accenti, cifre e trattini
+Nur Buchstaben ohne Akzente, Ziffern, Bindestriche
+
+dispositivo non trovato
+Gerät nicht gefunden
+
+non si può scrivere in Scaricati
+Schreiben in Downloads nicht möglich
+
+disco pieno
+Laufwerk voll
+
+lettura non riuscita
+Lesen fehlgeschlagen
+
+{}; {}
+{}; {}
+
+Sospensione non riuscita
+Standby fehlgeschlagen
+
+Non è un file torrent valido.
+Keine gültige Torrent-Datei.
+
+Il link magnet non è valido.
+Der Magnet-Link ist ungültig.
+
+Non si scarica: {}
+Download nicht möglich: {}
+
+Il server risponde con l'errore {}.
+Der Server antwortet mit Fehler {}.
+
+Un file scaricato è più corto di prima.
+Eine geladene Datei ist kürzer als zuvor.
+
+Non si scrive sul disco: {}
+Schreiben auf das Laufwerk nicht möglich: {}
+
+Questo torrent non si può leggere.
+Dieser Torrent ist nicht lesbar.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Es werden {} freier Platz benötigt, vorhanden sind {}.
+
+Il download è finito: è in Scaricati.
+Der Download ist fertig: Er liegt in Downloads.
+
+Aggiornamento disponibile
+Update verfügbar
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} ist erschienen: Du findest es in den Releases auf GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} ist erschienen: Dieser Computer ist nicht von einem Laufwerk mit Slots gestartet, installiere es von Hand.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} ist bereit zur Installation: in „Über diesen Computer“.
+
+nessun aggiornamento di sistema
+kein Systemupdate
+
+sto già aggiornando
+Update läuft bereits
+
+justOS {} è pronto
+justOS {} ist bereit
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Startet beim nächsten Neustart: Starte neu, wann du willst.
+
+justOS {}: {}
+justOS {}: {}
+
+Aggiornamento di sistema non riuscito
+Systemupdate fehlgeschlagen
+
+L'app si è chiusa per un errore.
+Die App wurde wegen eines Fehlers beendet.
+
+# Single words and composed lines drawn by the system
+
+vuota
+leer
+
+gestito
+verwaltet
+
+alle
+bis
+
+ieri
+gestern
+
+mai
+nie
+
+collegato
+verbunden
+
+associato
+gekoppelt
+
+tastiera
+Tastatur
+
+mouse
+Maus
+
+dispositivo
+Gerät
+
+Mouse
+Maus
+
+Cuffie o cassa
+Kopfhörer oder Lautsprecher
+
+Tastiera e mouse
+Tastatur und Maus
+
+aperta
+offen
+
+consentita
+erlaubt
+
+consentite
+erlaubt
+
+negata
+verweigert
+
+negate
+verweigert
+
+disponibile
+verfügbar
+
+installato
+installiert
+
+scaricato
+geladen
+
+scarico
+wird geladen
+
+romperebbe
+beschädigt
+
+altro
+andere
+
+disco
+Laufwerk
+
+formattazione
+Formatierung
+
+telefono
+Handy
+
+memoria
+Speicher
+
+batteria
+Akku
+
+altri
+weitere
+
+{} · {} core
+{} · {} Kerne
+
+{} × {} · {} monitor
+{} × {} · {} Monitore
+
+{} min
+{} Min.
+
+{} min {} s
+{} Min. {} s
+
+{} in pausa
+{} pausiert
+
+Aggiungo…
+Füge hinzu…
+
+{} · {} · {} connessi{}
+{} · {} · {} verbunden{}
+
+Finito · {} · condivido a {}
+Fertig · {} · teile mit {}
+
+Ho guardato in {} cartelle.
+{} Ordner durchsucht.
+
+In Immagini: {}
+In Bilder: {}
+
+In Immagini › Ritagli
+In Bilder › Ausschnitte
+
+Abbinato a «{}»
+Gekoppelt mit „{}“
+
+l'id va scritto in minuscolo, senza spazi
+die ID muss kleingeschrieben sein, ohne Leerzeichen
+
+Alpe di Siusi
+Seiser Alm
+
+# system/apps/point/src/main.rs
+
+Vai avanti
+Vorwärts
