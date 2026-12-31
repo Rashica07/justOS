@@ -120,6 +120,9 @@ fn probe(dev: &DeviceInfo) -> Status {
     }));
     CONTROLLERS.lock().push((dev.id, c as *const Controller as usize));
 
+    // Without it the computer could not sleep any more.
+    justdrv::power_hooks(dev.id, c as *const Controller as *mut c_void, None, resume);
+
     let mut bus = I2cBus::default();
     match justdrv::i2c_bus(dev.id, &mut bus, &mut []) {
         E_BUSY => {
@@ -128,6 +131,17 @@ fn probe(dev: &DeviceInfo) -> Status {
         n if n > 0 => attach_children(c),
         _ => {}
     }
+    OK
+}
+
+/// After sleep: the controller may have lost its ports and its enable bit.
+unsafe extern "C" fn resume(ctx: *mut c_void) -> Status {
+    // SAFETY: ctx is the leaked Controller.
+    let c = unsafe { &*(ctx as *const Controller) };
+    let _smb = c.smb.lock();
+    let pci = Pci(c.device);
+    pci.enable(true, false, false);
+    pci.write16(PCI_HOSTC, pci.read16(PCI_HOSTC) | u16::from(HOSTC_HST_EN));
     OK
 }
 
