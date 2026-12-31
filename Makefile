@@ -200,8 +200,9 @@ endif
 ISO      := $(BUILD)/justos.iso
 # Size of the live CD's system volume (it lives in memory). 128M ran out
 # once the Bluetooth and Wi-Fi firmware grew, 160M once the graphics drivers
-# drove their monitors, 192M once they drove their render engines.
-LIVE_SIZE ?= 224M
+# drove their monitors, 192M once they drove their render engines, 224M with
+# forty languages.
+LIVE_SIZE ?= 256M
 # The live CD needs Debian's trust keys for `deb get`, not the full Linux tree.
 LIVE_KEYRING := $(BUILD)/live-keyring-$(LINUX_DIST)/usr/share/keyrings/debian-archive-keyring.pgp
 # App updates: the signing key (kept out of the repository) and where the
