@@ -195,6 +195,143 @@ pub fn mbr_single(total_sectors: u64, sector_size: usize, kind: u8, disk_sig: u3
     Some(mbr)
 }
 
+/// Well-known GPT partition type GUIDs (mixed-endian on-disk layout).
+pub const GPT_EFI_SYSTEM: [u8; 16] = [0x28, 0x73, 0x2A, 0xC1, 0x1F, 0xF8, 0xD2, 0x11, 0xBA, 0x4B, 0x00, 0xA0, 0xC9, 0x3E, 0xC9, 0x3B];
+pub const GPT_BASIC_DATA: [u8; 16] = [0xA2, 0xA0, 0xD0, 0xEB, 0xE5, 0xB9, 0x33, 0x44, 0x87, 0xC0, 0x68, 0xB6, 0xB7, 0x26, 0x99, 0xC7];
+pub const GPT_LINUX_FS: [u8; 16] = [0xAF, 0x3D, 0xC6, 0x0F, 0x83, 0x84, 0x72, 0x47, 0x8E, 0x79, 0x3D, 0x69, 0xD8, 0x47, 0x7D, 0xE4];
+
+/// Specification for one partition entry passed to [`gpt_build`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GptSpec<'a> {
+    pub type_guid: [u8; 16],
+    pub unique_guid: [u8; 16],
+    pub start: u64,
+    pub sectors: u64,
+    pub attrs: u64,
+    pub name: &'a str,
+}
+
+/// Complete on-disk GPT structures ready to be written to a block device:
+/// protective MBR (`lba 0`), primary header (`lba 1`), primary entry array
+/// (`lba 2..`), backup entry array (`backup_entries_lba..`), and backup header
+/// (`backup_header_lba = total_sectors - 1`).
+#[derive(Clone, Debug)]
+pub struct GptImage {
+    pub protective_mbr: Vec<u8>,
+    pub primary_header: Vec<u8>,
+    pub entries: Vec<u8>,
+    pub backup_header: Vec<u8>,
+    pub entries_lba: u64,
+    pub backup_entries_lba: u64,
+    pub backup_header_lba: u64,
+    pub first_usable: u64,
+    pub last_usable: u64,
+}
+
+/// Builds a valid Protective MBR + Primary/Backup GPT image for a disk of
+/// `total_sectors` sectors of `sector_size` bytes (`>= 512`, power of two).
+pub fn gpt_build(sector_size: usize, total_sectors: u64, disk_guid: [u8; 16], specs: &[GptSpec<'_>]) -> Result<GptImage, &'static str> {
+    if sector_size < 512 || !sector_size.is_power_of_two() {
+        return Err("invalid sector size");
+    }
+    const ENTRY_COUNT: usize = 128;
+    const ENTRY_SIZE: usize = 128;
+    if specs.len() > ENTRY_COUNT {
+        return Err("too many GPT partitions (max 128)");
+    }
+    let table_bytes = ENTRY_COUNT * ENTRY_SIZE;
+    let table_sectors = table_bytes.div_ceil(sector_size) as u64;
+    let first_usable = 2 + table_sectors;
+    let min_sectors = first_usable + table_sectors + 2;
+    if total_sectors < min_sectors {
+        return Err("disk is too small for GPT");
+    }
+    let backup_header_lba = total_sectors - 1;
+    let backup_entries_lba = backup_header_lba - table_sectors;
+    let last_usable = backup_entries_lba - 1;
+
+    // Validate partition bounds and overlaps before building.
+    let mut ranges: Vec<(u64, u64)> = Vec::with_capacity(specs.len());
+    for sp in specs {
+        if sp.type_guid == [0; 16] {
+            return Err("empty GPT partition type GUID");
+        }
+        if sp.sectors == 0 {
+            return Err("empty GPT partition");
+        }
+        let end = sp.start.checked_add(sp.sectors - 1).ok_or("GPT partition range overflow")?;
+        if sp.start < first_usable || end > last_usable {
+            return Err("GPT partition outside usable LBA range");
+        }
+        if ranges.iter().any(|&(a, b)| sp.start <= b && a <= end) {
+            return Err("GPT partitions overlap");
+        }
+        ranges.push((sp.start, end));
+    }
+
+    // Protective MBR (LBA 0) with a single 0xEE entry spanning the disk.
+    let mut protective_mbr = vec![0u8; sector_size];
+    let pmbr_len = (total_sectors - 1).min(u32::MAX as u64) as u32;
+    let e0 = &mut protective_mbr[0x1BE..0x1CE];
+    e0[1..4].copy_from_slice(&[0x00, 0x02, 0x00]);
+    e0[4] = 0xEE;
+    e0[5..8].copy_from_slice(&[0xFF, 0xFF, 0xFF]);
+    e0[8..12].copy_from_slice(&1u32.to_le_bytes());
+    e0[12..16].copy_from_slice(&pmbr_len.to_le_bytes());
+    protective_mbr[510] = 0x55;
+    protective_mbr[511] = 0xAA;
+
+    // 128-entry Partition Entry Array.
+    let mut entries = vec![0u8; table_sectors as usize * sector_size];
+    for (i, sp) in specs.iter().enumerate() {
+        let e = &mut entries[i * ENTRY_SIZE..(i + 1) * ENTRY_SIZE];
+        e[0..16].copy_from_slice(&sp.type_guid);
+        e[16..32].copy_from_slice(&sp.unique_guid);
+        e[32..40].copy_from_slice(&sp.start.to_le_bytes());
+        e[40..48].copy_from_slice(&(sp.start + sp.sectors - 1).to_le_bytes());
+        e[48..56].copy_from_slice(&sp.attrs.to_le_bytes());
+        // UTF-16LE name (max 36 UTF-16 code units in bytes 56..128).
+        for (j, unit) in sp.name.encode_utf16().take(36).enumerate() {
+            e[56 + j * 2..58 + j * 2].copy_from_slice(&unit.to_le_bytes());
+        }
+    }
+    let entries_crc = justzip::crc32(&entries[..table_bytes]);
+
+    let make_header = |my_lba: u64, alt_lba: u64, entries_lba: u64| -> Vec<u8> {
+        let mut h = vec![0u8; sector_size];
+        h[0..8].copy_from_slice(b"EFI PART");
+        h[8..12].copy_from_slice(&0x0001_0000u32.to_le_bytes());
+        h[12..16].copy_from_slice(&92u32.to_le_bytes());
+        h[24..32].copy_from_slice(&my_lba.to_le_bytes());
+        h[32..40].copy_from_slice(&alt_lba.to_le_bytes());
+        h[40..48].copy_from_slice(&first_usable.to_le_bytes());
+        h[48..56].copy_from_slice(&last_usable.to_le_bytes());
+        h[56..72].copy_from_slice(&disk_guid);
+        h[72..80].copy_from_slice(&entries_lba.to_le_bytes());
+        h[80..84].copy_from_slice(&(ENTRY_COUNT as u32).to_le_bytes());
+        h[84..88].copy_from_slice(&(ENTRY_SIZE as u32).to_le_bytes());
+        h[88..92].copy_from_slice(&entries_crc.to_le_bytes());
+        let hcrc = justzip::crc32(&h[..92]);
+        h[16..20].copy_from_slice(&hcrc.to_le_bytes());
+        h
+    };
+
+    let primary_header = make_header(1, backup_header_lba, 2);
+    let backup_header = make_header(backup_header_lba, 1, backup_entries_lba);
+
+    Ok(GptImage {
+        protective_mbr,
+        primary_header,
+        entries,
+        backup_header,
+        entries_lba: 2,
+        backup_entries_lba,
+        backup_header_lba,
+        first_usable,
+        last_usable,
+    })
+}
+
 fn le32(b: &[u8], o: usize) -> u32 {
     u32::from_le_bytes([b[o], b[o + 1], b[o + 2], b[o + 3]])
 }
@@ -531,5 +668,57 @@ mod tests {
         let t2 = d.table().unwrap();
         assert_eq!(short(&t2), [(1, 2048, 4096), (2, 6144, 4096)]);
         assert_eq!(t2.mbr_free(512, 20_000), Some((10240, 8192)));
+    }
+
+    #[test]
+    fn gpt_build_round_trip_and_backup_recovery() {
+        for ss in [512usize, 4096usize] {
+            let total = 20_000u64;
+            let specs = [
+                GptSpec {
+                    type_guid: GPT_EFI_SYSTEM,
+                    unique_guid: [1; 16],
+                    start: 2048,
+                    sectors: 4096,
+                    attrs: 0,
+                    name: "EFI System",
+                },
+                GptSpec {
+                    type_guid: GPT_LINUX_FS,
+                    unique_guid: [2; 16],
+                    start: 6144,
+                    sectors: 8192,
+                    attrs: 0,
+                    name: "justOS",
+                },
+            ];
+            let img = gpt_build(ss, total, [0x42; 16], &specs).expect("gpt_build");
+            let mut d = D::new(total as usize, ss);
+            d.0[..ss].copy_from_slice(&img.protective_mbr);
+            d.0[ss..2 * ss].copy_from_slice(&img.primary_header);
+            let pe_off = img.entries_lba as usize * ss;
+            d.0[pe_off..pe_off + img.entries.len()].copy_from_slice(&img.entries);
+            let be_off = img.backup_entries_lba as usize * ss;
+            d.0[be_off..be_off + img.entries.len()].copy_from_slice(&img.entries);
+            let bh_off = img.backup_header_lba as usize * ss;
+            d.0[bh_off..bh_off + ss].copy_from_slice(&img.backup_header);
+
+            let t = d.table().expect("reads primary GPT");
+            assert!(matches!(t, Table::Gpt { copy: Copy::Primary, .. }));
+            assert_eq!(short(&t), [(1, 2048, 4096), (2, 6144, 8192)]);
+
+            // Corrupt primary header -> reader must seamlessly recover from backup GPT.
+            d.0[ss + 20] ^= 0xFF;
+            let t_bak = d.table().expect("recovers backup GPT");
+            assert!(matches!(t_bak, Table::Gpt { copy: Copy::Backup, .. }));
+            assert_eq!(short(&t_bak), [(1, 2048, 4096), (2, 6144, 8192)]);
+        }
+
+        // Rejects overlapping partitions.
+        let bad = [
+            GptSpec { type_guid: GPT_BASIC_DATA, unique_guid: [1; 16], start: 2048, sectors: 4096, attrs: 0, name: "A" },
+            GptSpec { type_guid: GPT_BASIC_DATA, unique_guid: [2; 16], start: 4096, sectors: 4096, attrs: 0, name: "B" },
+        ];
+        assert!(gpt_build(512, 20_000, [9; 16], &bad).is_err());
     }
 }
