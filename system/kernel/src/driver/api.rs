@@ -396,6 +396,14 @@ unsafe extern "C" fn api_display_wait(display: u32, ctx: *mut c_void, wait: just
     dev::display::register_wait(display, ctx, wait)
 }
 
+unsafe extern "C" fn api_display_power(display: u32, power: *const DisplayPower) -> Status {
+    if power.is_null() {
+        return E_INVAL;
+    }
+    // SAFETY: the module passes valid hooks for the duration of the call.
+    dev::display::register_power(display, unsafe { *power })
+}
+
 unsafe extern "C" fn api_acpi_table(signature: *const u8, len: *mut usize) -> *const u8 {
     if signature.is_null() || len.is_null() {
         return core::ptr::null();
@@ -521,4 +529,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     pci_domain_add: api_pci_domain_add,
     display_wait: api_display_wait,
     block_discard: api_block_discard,
+    display_power: api_display_power,
 };

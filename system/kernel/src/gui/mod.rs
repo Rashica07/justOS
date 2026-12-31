@@ -599,6 +599,10 @@ pub fn set_screen_off(off: bool) {
     if was != off {
         if off {
             DIMMED.store(false, core::sync::atomic::Ordering::Release);
+            crate::dev::display::set_power(false);
+        } else {
+            crate::dev::display::set_power(true);
+            crate::dev::display::set_backlight(brightness() as u8);
         }
         REDRAW.store(true, core::sync::atomic::Ordering::Release);
         crate::dev::input::wake_gui_soon();
@@ -608,6 +612,8 @@ pub fn set_screen_off(off: bool) {
 pub fn set_dimmed(dim: bool) {
     let was = DIMMED.swap(dim, core::sync::atomic::Ordering::AcqRel);
     if was != dim {
+        let lvl = if dim { brightness().min(25) } else { brightness() };
+        crate::dev::display::set_backlight(lvl as u8);
         REDRAW.store(true, core::sync::atomic::Ordering::Release);
         crate::dev::input::wake_gui_soon();
     }
@@ -765,7 +771,11 @@ pub fn brightness() -> u32 {
 
 pub fn set_brightness(level: u32) {
     backlight_is(level);
-    crate::acpi::backlight::set(brightness() as u8);
+    let b = brightness() as u8;
+    crate::acpi::backlight::set(b);
+    if !DARK.load(core::sync::atomic::Ordering::Acquire) {
+        crate::dev::display::set_backlight(b);
+    }
 }
 
 /// The brightness the screen has already.

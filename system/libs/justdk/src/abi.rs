@@ -566,6 +566,25 @@ pub type DisplaySetHeads =
 /// framebuffer (see `KernelApi::display_wait`).
 pub type DisplayWait = unsafe extern "C" fn(ctx: *mut c_void, y: u32, height: u32);
 
+/// Turns display output power on or off (DPMS / panel backlight power).
+pub type DisplaySetPower = unsafe extern "C" fn(ctx: *mut c_void, on: bool) -> Status;
+
+/// Sets hardware panel backlight brightness (`0..=100` percent).
+pub type DisplaySetBacklight = unsafe extern "C" fn(ctx: *mut c_void, percent: u8) -> Status;
+
+/// Optional display power and hardware backlight controls registered via
+/// `KernelApi::display_power`.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct DisplayPower {
+    pub ctx: *mut c_void,
+    pub set_power: Option<DisplaySetPower>,
+    pub set_backlight: Option<DisplaySetBacklight>,
+}
+
+// SAFETY: the context belongs to the driver, which serialises calls.
+unsafe impl Send for DisplayPower {}
+
 /// A display controller that drives several monitors (see
 /// `KernelApi::display_heads`). Without it a controller has one monitor,
 /// which shows all of the framebuffer of `DisplayDesc::set_mode`.
@@ -799,6 +818,10 @@ pub struct KernelApi {
     /// Says that disk `disk` (the number `block_register` returned) takes
     /// [`BlockDiscard`], with the `ctx` of its [`BlockDesc`].
     pub block_discard: unsafe extern "C" fn(disk: u32, discard: BlockDiscard) -> Status,
+    // Display power & hardware backlight
+    /// Registers optional DPMS power and hardware backlight controls for
+    /// display `display` (the number `display_register` returned).
+    pub display_power: unsafe extern "C" fn(display: u32, power: *const DisplayPower) -> Status,
 }
 
 // ----------------------------------------------------------------------------
