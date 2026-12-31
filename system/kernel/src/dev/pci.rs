@@ -1,6 +1,6 @@
 //! PCI configuration space (mechanism #1, ports 0xCF8/0xCFC) and bus scan.
 
-use crate::arch::cpu::{inl, outl};
+use crate::arch::cpu::{inl, outb, outl, outw};
 use crate::sync::IrqLock;
 use alloc::vec::Vec;
 use justdk::{DeviceInfo, PciDomain, Resource, BUS_PCI, IRQ_NONE, RES_64BIT, RES_IO, RES_MEMORY, RES_PREFETCH};
@@ -73,14 +73,34 @@ pub fn read(loc: u32, off: u16, width: u8) -> u32 {
 }
 
 pub fn write(loc: u32, off: u16, width: u8, value: u32) {
+    if loc >> 16 == 0 {
+        // PCI mechanism #1 supports direct 8- and 16-bit writes to 0xCFC + (off & 3):
+        // avoids a read-modify-write that would clear adjacent R/WC status bits
+        // (e.g. writing Command at 0x04 without touching Status at 0x06) and keeps
+        // the access atomic under CONFIG.
+        let _g = CONFIG.lock();
+        outl(0xCF8, address(loc, off));
+        match width {
+            1 => outb(0xCFC + (off & 3), value as u8),
+            2 if off & 1 == 0 => outw(0xCFC + (off & 2), value as u16),
+            4 => outl(0xCFC, value),
+            _ => {}
+        }
+        return;
+    }
     match width {
         4 => write32(loc, off & !3, value),
         1 | 2 => {
+            let Some((_, d)) = domain(loc >> 16) else { return };
             let aligned = off & !3;
             let shift = (off & 3) * 8;
             let mask = if width == 1 { 0xFFu32 } else { 0xFFFF } << shift;
-            let old = read32(loc, aligned);
-            write32(loc, aligned, (old & !mask) | ((value << shift) & mask));
+            let _g = CONFIG.lock();
+            // SAFETY: the driver's own function with its own context.
+            let old = unsafe { (d.read)(d.ctx, loc & 0xFFFF, aligned) };
+            let next = (old & !mask) | ((value << shift) & mask);
+            // SAFETY: the driver's own function with its own context.
+            unsafe { (d.write)(d.ctx, loc & 0xFFFF, aligned, next) };
         }
         _ => {}
     }
