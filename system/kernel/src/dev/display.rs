@@ -22,7 +22,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, Ordering};
-use justdk::{DisplayDesc, DisplayHead, DisplayHeads, DisplayMode, DisplayOutput, DisplayWait, Framebuffer, Status, E_INVAL, OK, OUTPUT_CONNECTED};
+use justdk::{DisplayDesc, DisplayHead, DisplayHeads, DisplayMode, DisplayOutput, DisplayPower, DisplayWait, Framebuffer, Status, E_INVAL, OK, OUTPUT_CONNECTED};
 
 struct Controller {
     device: u32,
@@ -32,6 +32,8 @@ struct Controller {
     heads: Option<DisplayHeads>,
     /// Waits for the monitor to be elsewhere, if it can.
     wait: Option<(*mut c_void, DisplayWait)>,
+    /// Optional DPMS power and hardware backlight controls.
+    power: Option<DisplayPower>,
 }
 
 /// A monitor: an output of the controller and the rectangle of the screen
@@ -94,7 +96,7 @@ pub fn register(device: u32, desc: *const DisplayDesc) -> Status {
     let mut c = CONTROLLERS.lock();
     let n = c.len();
     crate::info!("display", "display{n}: {name}");
-    c.push(Some(Controller { device, name, desc, heads: None, wait: None }));
+    c.push(Some(Controller { device, name, desc, heads: None, wait: None, power: None }));
     n as Status
 }
 
@@ -114,6 +116,48 @@ pub fn register_wait(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Statu
     ctl.wait = Some((ctx, wait));
     crate::info!("display", "display{display}: new pictures wait for the monitor's reading");
     OK
+}
+
+/// Registers optional DPMS power and hardware backlight controls for `display`.
+pub fn register_power(display: u32, power: DisplayPower) -> Status {
+    let mut c = CONTROLLERS.lock();
+    let Some(ctl) = c.get_mut(display as usize).and_then(|s| s.as_mut()) else { return E_INVAL };
+    ctl.power = Some(power);
+    crate::info!("display", "display{display}: hardware power/backlight controls registered");
+    OK
+}
+
+/// Turns display hardware power (DPMS / panel backlight) on or off on any
+/// registered controller that supports it. Returns true if a driver handled it.
+pub fn set_power(on: bool) -> bool {
+    let hooks: Vec<DisplayPower> = CONTROLLERS.lock().iter().flatten().filter_map(|c| c.power).collect();
+    let mut handled = false;
+    for p in hooks {
+        if let Some(f) = p.set_power {
+            // SAFETY: the driver's hook, registered until device removal.
+            if unsafe { f(p.ctx, on) } == OK {
+                handled = true;
+            }
+        }
+    }
+    handled
+}
+
+/// Sets hardware panel backlight (`0..=100` percent) on any registered
+/// display controller that supports it. Returns true if a driver handled it.
+pub fn set_backlight(percent: u8) -> bool {
+    let percent = percent.min(100);
+    let hooks: Vec<DisplayPower> = CONTROLLERS.lock().iter().flatten().filter_map(|c| c.power).collect();
+    let mut handled = false;
+    for p in hooks {
+        if let Some(f) = p.set_backlight {
+            // SAFETY: the driver's hook, registered until device removal.
+            if unsafe { f(p.ctx, percent) } == OK {
+                handled = true;
+            }
+        }
+    }
+    handled
 }
 
 /// Before rows `y` to `y + h` of the screen are written: waits until the

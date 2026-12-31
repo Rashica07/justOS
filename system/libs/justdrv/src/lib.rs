@@ -1000,6 +1000,13 @@ pub fn display_wait(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Status
     unsafe { (api().display_wait)(display, ctx, wait) }
 }
 
+/// Registers optional DPMS power and hardware backlight controls for display `display`.
+pub fn display_power(display: u32, ctx: *mut c_void, set_power: Option<DisplaySetPower>, set_backlight: Option<DisplaySetBacklight>) -> Status {
+    let power = DisplayPower { ctx, set_power, set_backlight };
+    // SAFETY: kernel call; the kernel copies the hooks.
+    unsafe { (api().display_power)(display, &power) }
+}
+
 /// A monitor was attached to display `display` or taken away.
 pub fn display_changed(display: u32) {
     // SAFETY: kernel call.

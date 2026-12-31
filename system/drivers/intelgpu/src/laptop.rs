@@ -9,6 +9,7 @@ use crate::heads::Regs;
 use alloc::boxed::Box;
 use alloc::vec::Vec;
 use core::ffi::c_void;
+use core::sync::atomic::{AtomicU8, Ordering};
 use intel_gt::display::Io;
 use intel_gt::gm45::{self, Panel, Saved};
 use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Mutex, Pci, Status, E_INVAL, E_IO, OK, RES_MEMORY};
@@ -24,6 +25,8 @@ struct Laptop {
     asleep: Mutex<Option<Asleep>>,
     screen: Framebuffer,
     panel: Option<Panel>,
+    /// Last non-zero legacy backlight byte (`LBB`), for DPMS on/off restore.
+    lbb_level: AtomicU8,
 }
 
 struct Asleep {
@@ -121,17 +124,57 @@ pub fn start(dev: &DeviceInfo, screen: Framebuffer, name: &str) -> bool {
         justdrv::info!("intelgpu: the panel is {}x{}{}", p.width, p.height, if whole { "" } else { ", without memory for it" });
         whole
     });
-    let l: &'static Laptop =
-        Box::leak(Box::new(Laptop { pci: Pci(dev.id), regs, gtt, entries, asleep: Mutex::new(None), screen, panel }));
+    let pci = Pci(dev.id);
+    let init_lbb = (pci.read32(LBB) & 0xFF) as u8;
+    let l: &'static Laptop = Box::leak(Box::new(Laptop {
+        pci,
+        regs,
+        gtt,
+        entries,
+        asleep: Mutex::new(None),
+        screen,
+        panel,
+        lbb_level: AtomicU8::new(if init_lbb > 0 { init_lbb } else { 0xFF }),
+    }));
     let ctx = l as *const Laptop as *mut c_void;
     let desc: &'static DisplayDesc =
         Box::leak(Box::new(DisplayDesc { ctx, modes, set_mode, flush: None, name: justdrv::model_name(name) }));
     let n = justdrv::display_register(dev.id, desc);
     if n >= 0 {
         justdrv::display_wait(n as u32, ctx, wait);
+        if init_lbb > 0 {
+            justdrv::display_power(n as u32, ctx, Some(set_power), Some(set_backlight));
+        }
     }
     justdrv::power_hooks(dev.id, ctx, Some(suspend), resume);
     true
+}
+
+fn write_lbb(pci: &Pci, byte: u8) {
+    let cur = pci.read32(LBB);
+    pci.write32(LBB, (cur & !0xFF) | u32::from(byte));
+}
+
+unsafe extern "C" fn set_backlight(ctx: *mut c_void, percent: u8) -> Status {
+    // SAFETY: ctx is the leaked Laptop.
+    let l = unsafe { &*(ctx as *const Laptop) };
+    let byte = if percent == 0 {
+        0
+    } else {
+        let v = ((u32::from(percent.min(100)) * 255) / 100).max(8) as u8;
+        l.lbb_level.store(v, Ordering::Relaxed);
+        v
+    };
+    write_lbb(&l.pci, byte);
+    OK
+}
+
+unsafe extern "C" fn set_power(ctx: *mut c_void, on: bool) -> Status {
+    // SAFETY: ctx is the leaked Laptop.
+    let l = unsafe { &*(ctx as *const Laptop) };
+    let byte = if on { l.lbb_level.load(Ordering::Relaxed).max(8) } else { 0 };
+    write_lbb(&l.pci, byte);
+    OK
 }
 
 unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
