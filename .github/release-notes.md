@@ -2,6 +2,21 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## justOS 1.0 beta
+
+La prima beta della 1.0. justOS si installa su un PC vero e ha la sua scrivania, i file, il Wi-Fi, l'audio, il Negozio, il browser Point, le app Android, i programmi Linux e, installando Wine dal Negozio, molti di quelli Windows. Si aggiorna da solo, con la versione di prima sempre pronta se qualcosa non va.
+
+Ha tutto quello che c'è nella 0.25.0 (qui sotto). In più justOS distingue una beta dalla versione definitiva: quando uscirà la 1.0, sarà proposta anche a chi ha la beta.
+
+### È una beta
+
+- L'abbiamo usata per lo più in macchina virtuale; il PC vero su cui la proviamo di più è un Dell Inspiron 1750. Molti driver, soprattutto di schede video e Wi-Fi recenti, sono scritti ma non ancora provati sull'hardware.
+- In Point mancano WebGL, WebAssembly e i video WebM: alcuni siti non funzionano. Nel Negozio ci sono altri browser.
+- La sospensione non parte se un dispositivo non sa riaccendersi da solo.
+- **Fai una copia dei tuoi file prima di installarla**, e se qualcosa non va [scrivicelo](https://github.com/justapps-it/justOS/issues).
+
+Dalla 0.24 in poi si aggiorna con *Installa* in *Info sistema*.
+
 ## Novità della 0.25.0
 
 - **Taglia, copia e incolla dappertutto**: Ctrl+X, Ctrl+C e Ctrl+V valgono in File, anche fra cartelle e chiavette, e nei campi di testo di Impostazioni, Negozio, Musica, Note, Monitor e della configurazione iniziale. Le password si incollano ma non si copiano.

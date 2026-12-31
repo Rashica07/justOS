@@ -11,7 +11,10 @@ on:
       tag:
         description: "Tag of the release (made on the chosen branch if it does not exist)"
         required: true
-        default: "v0.25.0"
+        default: "v1.0.0-beta"
+      at:
+        description: "When it comes out, within 5 hours and a half (2027-01-01T00:00:00+01:00); empty: at once"
+        default: ""
 
 permissions:
   contents: write
@@ -98,10 +101,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          AT: ${{ github.event.inputs.at }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
           else
-            gh release create "$TAG" dist/* --target "$GITHUB_SHA" \
+            # With a time, a draft: nobody sees it until the job below.
+            gh release create "$TAG" dist/* ${AT:+--draft} --target "$GITHUB_SHA" \
               --title "justOS $TAG" --notes-file .github/release-notes.md
           fi
+
+  # A release made ahead comes out by itself at its time.
+  publish:
+    needs: release
+    if: github.event.inputs.at != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - name: Wait, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.inputs.tag }}
+          AT: ${{ github.event.inputs.at }}
+        run: |
+          left=$(( $(date -d "$AT" +%s) - $(date +%s) ))
+          echo "$TAG comes out in $left seconds"
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          for i in 1 2 3 4 5; do
+            gh release edit "$TAG" --draft=false --latest && exit 0
+            sleep 10
+          done
+          exit 1

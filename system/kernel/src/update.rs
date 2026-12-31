@@ -79,14 +79,20 @@ fn set(s: State) {
     *STATE.lock() = s;
 }
 
-/// "v0.7.0" or "0.7" as numbers, for comparing.
-fn parse(v: &str) -> [u32; 3] {
-    let mut out = [0; 3];
-    for (i, part) in v.trim().trim_start_matches(['v', 'V']).split(['.', '-']).take(3).enumerate() {
+/// "v0.7.0" or "0.7" as numbers, for comparing. The last one puts a beta
+/// before its final version: 1.0.0-beta, 1.0.0-beta.2, 1.0.0.
+fn parse(v: &str) -> [u32; 4] {
+    let v = v.trim().trim_start_matches(['v', 'V']);
+    let (v, pre) = v.split_once('-').map_or((v, None), |(v, p)| (v, Some(p)));
+    let mut out = [0; 4];
+    for (i, part) in v.split('.').take(3).enumerate() {
         out[i] = part.parse().unwrap_or(0);
     }
+    out[3] = pre.map_or(u32::MAX, |p| p.rsplit('.').next().and_then(|n| n.parse().ok()).unwrap_or(0));
     out
 }
+
+const _: () = assert!(crate::VERSION.len() <= 31, "a slot's header has 31 bytes for the version");
 
 /// Whether `tag` is a newer version than `current`.
 pub fn newer(tag: &str, current: &str) -> bool {
