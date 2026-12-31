@@ -23,6 +23,19 @@ pub enum Ease {
 const EASE: Ease = Ease::Curve(0.25, 0.1, 0.25, 1.0);
 
 impl Ease {
+    fn says(&self) -> String {
+        for name in ["linear", "ease", "ease-in", "ease-out", "ease-in-out"] {
+            if Ease::read(name).as_ref() == Some(self) {
+                return String::from(name);
+            }
+        }
+        match self {
+            Ease::Curve(a, b, c, d) => alloc::format!("cubic-bezier({a}, {b}, {c}, {d})"),
+            Ease::Steps(n, start, end) => alloc::format!("steps({n}{})", if *start && !end { ", start" } else { "" }),
+            Ease::Line(_) => String::from("linear"),
+        }
+    }
+
     pub fn read(s: &str) -> Option<Ease> {
         Some(match s {
             "ease" => EASE,
@@ -180,6 +193,30 @@ fn count(s: &str) -> Option<f32> {
 }
 
 impl Motion {
+    /// What `getComputedStyle()` gives for a property of these.
+    pub fn says(&self, name: &str) -> Option<String> {
+        fn all<T>(v: &[T], none: &str, f: impl Fn(&T) -> String) -> String {
+            if v.is_empty() { String::from(none) } else { v.iter().map(f).collect::<Vec<_>>().join(", ") }
+        }
+        let time = |t: &f32| alloc::format!("{}s", t / 1000.0);
+        let own = |s: &String| s.clone();
+        Some(match name {
+            "animation-name" => all(&self.names, "none", own),
+            "animation-duration" => all(&self.lasts, "0s", time),
+            "animation-delay" => all(&self.delays, "0s", time),
+            "animation-timing-function" => all(&self.eases, "ease", Ease::says),
+            "animation-iteration-count" => all(&self.counts, "1", |c| if *c == f32::INFINITY { String::from("infinite") } else { alloc::format!("{c}") }),
+            "animation-direction" => all(&self.ways, "normal", |w| String::from(["normal", "reverse", "alternate", "alternate-reverse"][usize::from(*w & 3)])),
+            "animation-fill-mode" => all(&self.fills, "none", |w| String::from(["none", "backwards", "forwards", "both"][usize::from(*w & 3)])),
+            "animation-play-state" => all(&self.paused, "running", |p| String::from(if *p { "paused" } else { "running" })),
+            "transition-property" => all(&self.props, "all", own),
+            "transition-duration" => all(&self.p_lasts, "0s", time),
+            "transition-delay" => all(&self.p_delays, "0s", time),
+            "transition-timing-function" => all(&self.p_eases, "ease", Ease::says),
+            _ => return None,
+        })
+    }
+
     pub fn set(&mut self, p: Prop, v: &str) {
         let all = split(v, b',');
         let each = || all.iter().map(|s| s.trim());

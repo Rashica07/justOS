@@ -17,7 +17,6 @@
   let pageURL = 'about:blank';
   let baseURL = '';
   let view = { width: 1000, height: 700 };
-  let boxes = null;                // element id -> [x, y, w, h], once Point tells
   let scroll = null;                // where the page asked to be scrolled: [element, x, y]
   let above = null;                // the page this one is in
   let windows = [];                // addresses to open in tabs of their own
@@ -115,7 +114,12 @@
         }
       }
       if (typeof handler === 'function') {
-        try { if (handler.call(node, event) === false) event.preventDefault(); } catch (e) { uncaught(e); }
+        const wrong = event.type === 'error';
+        try {
+          // The window's own hears of errors in pieces.
+          if (wrong && node === window && event instanceof ErrorEvent) { if (handler.call(node, event.message, event.filename || pageURL, event.lineno || 0, event.colno || 0, event.error) === true) event.preventDefault(); }
+          else if (handler.call(node, event) === false) event.preventDefault();
+        } catch (e) { if (wrong) report(e); else uncaught(e); }
       }
     }
     const list = node._on && node._on[event.type];
@@ -645,20 +649,19 @@
     }
     get shadowRoot() { return this.shadow && this.shadow.mode === 'open' ? this.shadow : null; }
     get assignedSlot() { return null; }
-    // Where it was last drawn; in the middle of the script's work, before the
-    // page is drawn again, that is all there is.
+    // Where it is in the page: x, y, width, height.
     _box() {
-      measured = true;
-      const b = boxes && boxes.get(this._id);
-      if (b) return b;
+      const got = this.isConnected ? ask(5, this._id) : '';
+      if (got) return got.split(',').map(Number);
+      if (got === '') return [0, 0, 0, 0];
       const tag = this.localName;
       if (tag === 'html' || tag === 'body') return [0, 0, view.width, view.height];
       const w = parseFloat(this.attrs.width), h = parseFloat(this.attrs.height);
-      if ((tag === 'canvas' || tag === 'img') && w >= 0 && h >= 0) return [0, 0, w, h];
-      // Never drawn: a container without a size of its own is as wide as its parent.
-      if (!boxes && this.isConnected && this.parentNode instanceof Element) return [0, 0, this.parentNode._box()[2], 0];
-      return [0, 0, 0, 0];
+      return (tag === 'canvas' || tag === 'img') && w >= 0 && h >= 0 ? [0, 0, w, h] : [0, 0, 0, 0];
     }
+    // Its borders from the top, how large what is in it is, how much it
+    // scrolled, what it hangs from.
+    _inner() { const got = this.isConnected && ask(7, this._id); return got ? got.split(',').map(Number) : [0, 0, 0, 0, 0, 0, 0, 0, 0]; }
     getBoundingClientRect() { const [x, y, w, h] = this._box(); return new DOMRect(x, y - (view.scroll || 0), w, h); }
     getClientRects() { const r = this.getBoundingClientRect(); return list(r.width || r.height ? [r] : []); }
     checkVisibility() { return this.isConnected; }
@@ -838,8 +841,11 @@
     }
     _finish() { this._over = true; this._yes(this); timer(() => this._say('finish'), 0, false, []); }
   }
-  for (const [n, get] of [['offsetWidth', b => b[2]], ['offsetHeight', b => b[3]], ['clientWidth', b => b[2]], ['clientHeight', b => b[3]], ['scrollWidth', b => b[2]], ['scrollHeight', b => b[3]], ['offsetTop', b => b[1]], ['offsetLeft', b => b[0]]])
-    Object.defineProperty(Element.prototype, n, { get() { return Math.round(get(this._box())); }, set() { }, configurable: true, enumerable: true });
+  const offset = (e, i) => { const b = e._box(), p = e.offsetParent; if (!p) return b[i]; const q = p._box(); return p.localName === 'body' ? b[i] : b[i] - q[i] - p._inner()[i ? 0 : 3]; };
+  const within = (e, i) => { if (rootOf(e)) return e.localName === 'html' ? (i ? view.height : view.width) : e._box()[2 + i]; const b = e._box(), k = e._inner(); return b[2 + i] - (i ? k[0] + k[2] : k[1] + k[3]); };
+  for (const [n, get] of [['offsetWidth', e => e._box()[2]], ['offsetHeight', e => e._box()[3]], ['clientWidth', e => within(e, 0)], ['clientHeight', e => within(e, 1)], ['offsetTop', e => offset(e, 1)], ['offsetLeft', e => offset(e, 0)],
+    ['scrollWidth', e => Math.max(within(e, 0), e._inner()[4])], ['scrollHeight', e => rootOf(e) ? Math.max(view.height, document.documentElement._box()[3]) : Math.max(within(e, 1), e._inner()[5])], ['clientTop', e => e._inner()[0]], ['clientLeft', e => e._inner()[3]]])
+    Object.defineProperty(Element.prototype, n, { get() { return Math.round(get(this)); }, set() { }, configurable: true, enumerable: true });
   const rootOf = el => el.localName === 'html' || el.localName === 'body';
   function scrollElement(el, x, y) {
     if (rootOf(el)) return window.scrollTo(x, y);
@@ -854,9 +860,7 @@
       get() { return rootOf(this) ? (i ? view.scroll || 0 : 0) : (tops.get(this._id) || [0, 0])[i]; },
       set(v) { if (i) scrollElement(this, undefined, v); else scrollElement(this, v, undefined); }, configurable: true,
     });
-  for (const n of ['clientTop', 'clientLeft'])
-    Object.defineProperty(Element.prototype, n, { get() { return this['_' + n] || 0; }, set(v) { this['_' + n] = +v || 0; }, configurable: true, enumerable: true });
-  Object.defineProperty(Element.prototype, 'offsetParent', { get() { return this.isConnected && this.localName !== 'body' ? document.body : null; }, configurable: true });
+  Object.defineProperty(Element.prototype, 'offsetParent', { get() { return this.localName === 'body' || !this.isConnected ? null : byId.get(this._inner()[8]) || null; }, configurable: true });
 
   class DOMTokenList {
     constructor(el, attr) { this._el = el; this._attr = attr; }
@@ -900,7 +904,7 @@
         getOwnPropertyDescriptor: (_, k) => has(el.attrs, name(k)) ? { value: el.attrs[name(k)], enumerable: true, configurable: true, writable: true } : undefined,
       }));
     }
-    get innerText() { return this.textContent; }
+    get innerText() { const got = this.isConnected ? ask(9, this._id) : null; return got === null ? this.textContent : got; }
     set innerText(v) { this.textContent = v; }
     get outerText() { return this.textContent; }
     get isContentEditable() { return !!hostOf(this); }
@@ -1922,8 +1926,8 @@
       return e;
     }
     getElementsByName(n) { return gather(this, e => e.attrs.name === n); }
-    elementFromPoint() { return this.body; }
-    elementsFromPoint() { return this.body ? [this.body] : []; }
+    elementsFromPoint(x, y) { if (!(x >= 0 && y >= 0 && x < view.width && y < view.height)) return []; const got = ask(8, Math.floor(x) + ' ' + Math.floor(y)); const all = (got || '').split(',').map(k => byId.get(+k)).filter(Boolean); const top = all[0] || this.body, out = []; for (let n = top; n instanceof Element; n = n.parentNode || (n instanceof ShadowRoot ? n.host : null)) out.push(n); return out; }
+    elementFromPoint(x, y) { return this.elementsFromPoint(x, y)[0] || null; }
     // In the middle of the page's reading, right after the script that writes.
     write(...html) {
       const nodes = parseHTML(html.join(''));
@@ -4146,6 +4150,39 @@
     const all = [...out].filter(p => { for (let n = p.parentNode; n; n = n.parentNode || (n instanceof ShadowRoot ? n.host : null)) if (out.has(n)) return false; return true; });
     return all.length > 20 ? null : all;
   }
+  // What changed in the document since Point last knew, put in `out`.
+  function flush(out, whole) {
+    const some = whole ? null : pieces();
+    everywhere = [window, document, document.body, document.documentElement].some(listens) || !!document.body && document.body.childNodes.some(n => n instanceof Element && (listens(n) || Object.keys(n).some(k => k.startsWith('__reactContainer') || k.startsWith('_reactListening'))));
+    if (some) {
+      if (some.length) out.patch = some.map(n => { let inside = false; for (let e = n.parentNode; e && e !== document.body; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (e instanceof Element && clickable(e) && e.parentNode !== document.body) { inside = true; break; } return [n._id, dump(n, inside)]; });
+    } else {
+      { const kept = [...waited].map(id => [id, byId.get(id)]); byId.clear(); sent.clear(); for (const [id, e] of kept) if (e) byId.set(id, e); }
+      looks = headLooks();
+      const top = document.childNodes.filter(k => k instanceof Element).map(k => dump(k, false));
+      const sheets = (document._sheets || []).map(s => ['style', {}, [s.text], 0]);
+      if (sheets.length && top[0]) top[0][2].unshift(...sheets);
+      out.dom = top;
+    }
+    dirty = false; changed = new Set();
+  }
+  // Asks Point how the page looks now, told first of what changed: a page
+  // that changes and measures without end gets old measures after a while.
+  let spent = 0;
+  const waited = new Set();        // scripts on their way
+  function ask(what, about) {
+    measured = true;
+    if (dirty && spent < 500) {
+      const start = Date.now(), out = {};
+      flush(out, false);
+      if (out.dom || out.patch) host(4, JSON.stringify(out));
+      const got = host(what, String(about));
+      spent += Date.now() - start;
+      return got ? fromUtf8(got) : null;
+    }
+    const got = host(what, String(about));
+    return got ? fromUtf8(got) : null;
+  }
   function state(whole) {
     const out = { fetch: fetches, errors: errors.splice(0), go, next: 0, title: document.title };
     fetches = []; go = null;
@@ -4173,24 +4210,10 @@
     if (session.changed) { out.session = Object.fromEntries(session.map); session.changed = false; }
     if (timers.length) { let at = Infinity; for (const t of timers) at = Math.min(at, t.at); out.next = Math.max(50, at - Date.now()); }
     out.scripts = added.map(s => ({ src: resolve(s.attrs.src), id: s._id }));
-    for (const s of added) byId.set(s._id, s);
+    for (const s of added) { byId.set(s._id, s); waited.add(s._id); }
     added = [];
-    if (dirty || whole) {
-      const some = whole ? null : pieces();
-      everywhere = [window, document, document.body, document.documentElement].some(listens) || !!document.body && document.body.childNodes.some(n => n instanceof Element && (listens(n) || Object.keys(n).some(k => k.startsWith('__reactContainer') || k.startsWith('_reactListening'))));
-      if (some) {
-        if (some.length) out.patch = some.map(n => { let inside = false; for (let e = n.parentNode; e && e !== document.body; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (e instanceof Element && clickable(e) && e.parentNode !== document.body) { inside = true; break; } return [n._id, dump(n, inside)]; });
-      } else {
-        byId.clear(); sent.clear();
-        for (const s of out.scripts) byId.set(s.id, gather(document, e => e._id === s.id, true)[0]);
-        looks = headLooks();
-        const top = document.childNodes.filter(k => k instanceof Element).map(k => dump(k, false));
-        const sheets = (document._sheets || []).map(s => ['style', {}, [s.text], 0]);
-        if (sheets.length && top[0]) top[0][2].unshift(...sheets);
-        out.dom = top;
-      }
-      dirty = false; changed = new Set();
-    }
+    if (dirty || whole) flush(out, whole);
+    spent = 0;
     out.places = measured;
     return JSON.stringify(out);
   }
@@ -4310,9 +4333,14 @@
   const USUAL = { position: 'static', opacity: '1', overflow: 'visible', 'overflow-x': 'visible', 'overflow-y': 'visible', visibility: 'visible', float: 'none', transform: 'none', 'font-size': '16px', 'line-height': 'normal', 'z-index': 'auto', 'transition-duration': '0s', 'transition-delay': '0s', 'transition-property': 'all', 'animation-duration': '0s', 'animation-delay': '0s', 'animation-name': 'none', 'box-sizing': 'border-box', direction: 'ltr', color: 'rgb(0, 0, 0)', 'background-color': 'rgba(0, 0, 0, 0)', 'pointer-events': 'auto', cursor: 'auto', 'text-align': 'start' };
   // Point works the styles out by itself: here is what the element says of
   // its own, its size, and the usual values for the rest.
-  function getComputedStyle(el) {
-    const own = el.style;
+  function getComputedStyle(el, pseudo) {
+    if (!(el instanceof Element)) throw new TypeError('not an element');
+    const own = el.style, part = /before/.test(pseudo || '') ? 1 : /after/.test(pseudo || '') ? 2 : 0;
     const value = k => {
+      if (!el.isConnected) return '';
+      const got = ask(6, el._id + ' ' + part + ' ' + k);
+      if (got !== null) return got;
+      if (part) return USUAL[k] || '';
       const v = own && own.getPropertyValue(k);
       if (v && !/^(width|height)$/.test(k)) return v;
       if (k === 'display') return el.hidden || /^(script|style|head|template)$/.test(el.localName) ? 'none' : INLINE.has(el.localName) ? 'inline' : 'block';
@@ -4774,14 +4802,14 @@
     frameLoaded(id) { const e = aimed.get(id); if (e) e.dispatchEvent(new Event('load')); return ''; },
     frameFull(id, on) { const e = aimed.get(id); if (e && on) setFull(e); else if (document.fullscreenElement === e) setFull(null); return ''; },
     body(id) { window.__out = bodies.get(id); bodies.delete(id); return ''; },
-    boxes(all, more) {
-      boxes = new Map(Object.entries(all).map(([k, b]) => [+k, b]));
+    boxes(more) {
       Object.assign(view, more);
       for (const r of resizers) { try { r._look(); } catch (e) { uncaught(e); } }
       return '';
     },
     scriptDone(id, code) {
       const s = byId.get(id);
+      waited.delete(id);
       if (!s) return '';
       if (code === null) s.dispatchEvent(new Event('error'));
       else { runCode(code, resolve(s.attrs.src), s); s.dispatchEvent(new Event('load')); }

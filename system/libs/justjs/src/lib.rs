@@ -166,6 +166,20 @@ impl Sandbox {
         Ok(Sandbox { js, stack: alloc::vec![0; STACK / 16] })
     }
 
+    /// Like [`Sandbox::eval`]; what the page asks of the program meanwhile
+    /// (`__host`) is asked of `host`.
+    pub fn eval_with(&mut self, source: &str, host: &mut Asked<'_>) -> Result<String, String> {
+        // SAFETY: only the length of its life changes: it is taken away again
+        // before this returns, and nothing unwinds here.
+        let host = unsafe { core::mem::transmute::<*mut Asked<'_>, *mut Asked<'static>>(host) };
+        // SAFETY: a program has one thread.
+        let old = unsafe { core::ptr::replace(&raw mut NEAR, Some(host)) };
+        let out = self.eval(source);
+        // SAFETY: as above.
+        unsafe { NEAR = old };
+        out
+    }
+
     /// The value of `source` as text ("" for undefined and null), or the error.
     pub fn eval(&mut self, source: &str) -> Result<String, String> {
         let mut bytes = Vec::with_capacity(source.len() + 1);
@@ -216,7 +230,11 @@ impl Drop for Sandbox {
 /// what, a text; the answer, if there is one.
 pub type Host = fn(u32, &str) -> Option<Vec<u8>>;
 
+/// The same, for as long as one [`Sandbox::eval_with`].
+pub type Asked<'a> = dyn FnMut(u32, &str) -> Option<Vec<u8>> + 'a;
+
 static mut HOST: Option<Host> = None;
+static mut NEAR: Option<*mut Asked<'static>> = None;
 
 pub fn set_host(f: Host) {
     // SAFETY: a program has one thread, and no script runs now.
@@ -229,7 +247,21 @@ pub fn set_host(f: Host) {
 unsafe extern "C" fn jh_host(what: i32, text: *const u8, len: usize, out: *mut usize) -> *mut u8 {
     // SAFETY: see above; one thread.
     let (text, host) = unsafe { (core::slice::from_raw_parts(text, len), HOST) };
-    let Some(answer) = host.and_then(|f| f(what as u32, &String::from_utf8_lossy(text))) else { return null_mut() };
+    let text = String::from_utf8_lossy(text);
+    // SAFETY: `eval_with` holds it while the page runs; taken away while it
+    // is used, so that it is never borrowed twice.
+    let near = unsafe { core::ptr::replace(&raw mut NEAR, None) };
+    let answer = match near {
+        Some(f) => {
+            // SAFETY: as above.
+            let a = unsafe { (*f)(what as u32, &text) };
+            // SAFETY: as above.
+            unsafe { NEAR = near };
+            a
+        }
+        None => host.and_then(|f| f(what as u32, &text)),
+    };
+    let Some(answer) = answer else { return null_mut() };
     let to = jh_alloc(answer.len().max(1));
     if !to.is_null() {
         // SAFETY: as long as the answer.

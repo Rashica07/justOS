@@ -178,6 +178,8 @@ pub struct Tab {
     stirred: Vec<Rect>,
     stirred_at: u64,
     pub stirs: u64,
+    /// A script had the page changed and measured in the middle of its work.
+    turned: bool,
     /// How long painting them took.
     stir_ms: u64,
     /// Where going up and down began, across.
@@ -285,6 +287,7 @@ impl Tab {
             stirred: Vec::new(),
             stirred_at: 0,
             stirs: u64::MAX,
+            turned: false,
             stir_ms: 0,
             column: None,
         }
@@ -705,7 +708,14 @@ impl Tab {
     }
 
     pub fn call(&mut self, code: &str) -> Option<String> {
-        match self.js.as_mut()?.eval(code) {
+        let (w, h) = self.view();
+        let look = Look { area: Rect::new(0, 0, w, h), scroll: self.scroll, caret: None, chosen: None };
+        let url = if self.own { OWN } else { self.url.as_str() };
+        let mut near = Near { page: &mut self.page, shelf: &self.shelf, url, look, changed: false, places: None, hits: None };
+        near.page.clock(now_ms() as f64);
+        let got = self.js.as_mut()?.eval_with(code, &mut |what, said| near.asked(what, said));
+        self.turned |= near.changed;
+        match got {
             Ok(s) => Some(s),
             Err(e) => {
                 justrt::println!("point: {}: {e}", self.url);
@@ -871,7 +881,7 @@ impl Tab {
         if let Some(u) = v.get("url").as_str() {
             self.moved(u, v.get("at").as_i64().unwrap_or(0) as usize);
         }
-        let mut changed = false;
+        let mut changed = core::mem::take(&mut self.turned);
         if !v.get("dom").is_null() {
             self.page.load(v.get("dom"), if self.own { OWN } else { &self.url });
             changed = true;
@@ -1338,10 +1348,7 @@ impl Tab {
     /// Tells the scripts where everything is.
     fn measure(&mut self, w: i32, h: i32, dark: bool) {
         let mut code = String::from("__page.boxes({");
-        for (k, x, y, bw, bh) in self.page.places() {
-            code.push_str(&format!("{k}:[{x:.1},{y:.1},{bw:.1},{bh:.1}],"));
-        }
-        code.push_str(&format!("}},{{width:{w},height:{h},scroll:{},dark:{dark}}})", self.scroll.1));
+        code.push_str(&format!("width:{w},height:{h},scroll:{},dark:{dark}}})", self.scroll.1));
         self.call(&code);
         self.next = self.next.min(now_ms() + 20);
     }
@@ -1937,5 +1944,80 @@ fn names(k: &KeyEvent) -> (String, String) {
         Key::PageUp => same("PageUp"),
         Key::PageDown => same("PageDown"),
         _ => (String::new(), String::new()),
+    }
+}
+
+/// The page, for a script that asks how it looks in the middle of its work.
+struct Near<'a> {
+    page: &'a mut Page,
+    shelf: &'a Shelf,
+    url: &'a str,
+    look: Look,
+    changed: bool,
+    places: Option<Vec<(u32, f32, f32, f32, f32)>>,
+    hits: Option<Vec<Hit>>,
+}
+
+impl Near<'_> {
+    fn asked(&mut self, what: u32, said: &str) -> Option<Vec<u8>> {
+        match what {
+            4..=9 => self.look(what, said).map(String::into_bytes),
+            _ => crate::ask::host(what, said),
+        }
+    }
+
+    fn look(&mut self, what: u32, said: &str) -> Option<String> {
+        if what == 4 {
+            // What changed since.
+            let v = justjson::parse(said)?;
+            if !v.get("dom").is_null() {
+                self.page.load(v.get("dom"), self.url);
+            } else {
+                self.page.patch(v.get("patch"));
+            }
+            self.changed = true;
+            return Some(String::new());
+        }
+        self.page.root()?;
+        let a = self.look.area;
+        if self.page.refresh(a.w as f32, a.h as f32, !justkit::color::light(), self.shelf) {
+            // It is to be painted anew, and its scripts told.
+            self.changed = true;
+            (self.places, self.hits) = (None, None);
+        }
+        let mut words = said.splitn(3, ' ');
+        let mut num = || words.next().and_then(|w| w.parse::<f32>().ok()).unwrap_or(0.0);
+        Some(match what {
+            // Where an element is.
+            5 => {
+                let key = num() as u32;
+                let page = &*self.page;
+                let all = self.places.get_or_insert_with(|| page.places());
+                all.binary_search_by_key(&key, |p| p.0).map_or_else(|_| String::new(), |i| format!("{:.2},{:.2},{:.2},{:.2}", all[i].1, all[i].2, all[i].3, all[i].4))
+            }
+            6 => {
+                let (key, part) = (num() as u32, num() as u8);
+                self.page.says(key, part, words.next()?)?
+            }
+            7 => {
+                let key = num() as u32;
+                let v = self.page.inside(key)?;
+                format!("{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{}", v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], self.page.holder(key).unwrap_or(0))
+            }
+            8 => {
+                let (x, y) = (num() as i32, num() as i32);
+                let (page, shelf, look) = (&*self.page, self.shelf, self.look);
+                let hits = self.hits.get_or_insert_with(|| page.hits(shelf, look));
+                let mut keys: Vec<String> = Vec::new();
+                for h in hits.iter().rev().filter(|h| h.rect.contains(x, y)) {
+                    let k = format!("{}", page.dom.node(h.node).key);
+                    if !keys.contains(&k) {
+                        keys.push(k);
+                    }
+                }
+                keys.join(",")
+            }
+            _ => self.page.shown_text(num() as u32)?,
+        })
     }
 }
