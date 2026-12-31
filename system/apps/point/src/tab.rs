@@ -4,6 +4,7 @@ use crate::film::Films;
 use crate::line::{Did, Line};
 use crate::net::{self, is_text, Ask, Done, Got, Net, Want};
 use crate::pages::{self, OWN};
+use crate::wire::Wires;
 use crate::store::{Place, Store};
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
@@ -113,9 +114,10 @@ pub struct Tab {
     pub hits: Vec<Hit>,
     hits_old: bool,
     pub films: Films,
+    pub wires: Wires,
     /// An element of the page takes the whole window.
     pub full: bool,
-    js: Option<Sandbox>,
+    pub js: Option<Sandbox>,
     phase: Phase,
     since: u64,
     next: u64,
@@ -203,6 +205,7 @@ impl Tab {
             hits: Vec::new(),
             hits_old: true,
             films: Films::default(),
+            wires: Wires::default(),
             full: false,
             js: None,
             phase: Phase::Still,
@@ -418,6 +421,7 @@ impl Tab {
         self.painted = None;
         self.shelf.clear();
         self.films.clear();
+        self.wires.clear();
         self.full = false;
         // The old one first: two would take twice the memory.
         self.js = None;
@@ -780,6 +784,17 @@ impl Tab {
             self.painted = None;
             self.styles(net, store);
             self.sync();
+        }
+        for c in v.get("errands").as_array() {
+            if let Some(id) = c.get("sum").as_i64() {
+                let data = c.get("raw").as_i64().map(|n| self.body(n)).unwrap_or_default();
+                let got = crate::crypt::sum(c, &data);
+                let good = got.is_some_and(|g| self.js.as_mut().is_some_and(|js| js.put(&g)));
+                self.call(&format!("__page.sum({id},{good})"));
+                self.next = 0;
+            } else {
+                self.wire(c, net);
+            }
         }
         for c in v.get("films").as_array() {
             self.film(c);

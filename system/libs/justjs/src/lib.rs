@@ -211,3 +211,32 @@ impl Drop for Sandbox {
         unsafe { justjs_free(self.js) };
     }
 }
+
+/// What the page's side asks of the program at once (`__host`): a number for
+/// what, a text; the answer, if there is one.
+pub type Host = fn(u32, &str) -> Option<Vec<u8>>;
+
+static mut HOST: Option<Host> = None;
+
+pub fn set_host(f: Host) {
+    // SAFETY: a program has one thread, and no script runs now.
+    unsafe { HOST = Some(f) };
+}
+
+/// # Safety
+/// `text` is `len` bytes, `out` is writable. The answer is of `jh_alloc`.
+#[no_mangle]
+unsafe extern "C" fn jh_host(what: i32, text: *const u8, len: usize, out: *mut usize) -> *mut u8 {
+    // SAFETY: see above; one thread.
+    let (text, host) = unsafe { (core::slice::from_raw_parts(text, len), HOST) };
+    let Some(answer) = host.and_then(|f| f(what as u32, &String::from_utf8_lossy(text))) else { return null_mut() };
+    let to = jh_alloc(answer.len().max(1));
+    if !to.is_null() {
+        // SAFETY: as long as the answer.
+        unsafe {
+            core::ptr::copy_nonoverlapping(answer.as_ptr(), to, answer.len());
+            out.write(answer.len());
+        }
+    }
+    to
+}

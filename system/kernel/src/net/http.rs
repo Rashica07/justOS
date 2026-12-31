@@ -316,6 +316,38 @@ impl Stream {
         }
     }
 
+    /// Reads what has come, without waiting: None when nothing has.
+    pub fn try_read(&mut self, out: &mut [u8]) -> Result<Option<usize>, String> {
+        if !self.buf.is_empty() || self.tls.as_ref().is_some_and(|t| t.pending() > 0) {
+            return self.read(out).map(Some);
+        }
+        if self.tls.is_none() {
+            return tcp::try_recv(self.conn, out).map_err(|e| e.to_string()).map(|r| match r {
+                tcp::Read::Data(n) => Some(n),
+                tcp::Read::Eof => Some(0),
+                tcp::Read::Empty => None,
+            });
+        }
+        let mut raw = alloc::vec![0u8; 16384];
+        loop {
+            let t = self.tls.as_mut().unwrap();
+            if t.pending() > 0 {
+                return Ok(Some(t.read(out)));
+            }
+            if t.peer_closed() {
+                return Ok(Some(0));
+            }
+            let n = match tcp::try_recv(self.conn, &mut raw).map_err(|e| e.to_string())? {
+                tcp::Read::Data(n) => n,
+                tcp::Read::Eof => return Ok(Some(0)),
+                tcp::Read::Empty => return Ok(None),
+            };
+            let r = t.feed(&raw[..n]);
+            self.flush_tls()?;
+            r.map_err(|e| e.describe().to_string())?;
+        }
+    }
+
     /// Reads up to the blank line after the headers; returns them.
     fn read_head(&mut self) -> Result<String, String> {
         let mut head = Vec::new();

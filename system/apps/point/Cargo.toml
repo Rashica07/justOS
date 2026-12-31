@@ -20,6 +20,7 @@ justkit.workspace = true
 justjs.workspace = true
 justpage.workspace = true
 justmedia.workspace = true
+justtls.workspace = true
 justjson.workspace = true
 justhttp.workspace = true
 justzip.workspace = true

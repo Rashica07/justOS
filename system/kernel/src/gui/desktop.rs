@@ -3684,6 +3684,12 @@ impl Desktop {
                         self.raise(l, id);
                     }
                 }
+                let asked: Vec<(u32, bool)> = self.windows.iter_mut().filter_map(|w| w.app.take_full().map(|on| (w.id, on))).collect();
+                for (id, on) in asked {
+                    if self.window(id).is_some_and(|w| w.full() != on) {
+                        self.full(l, id);
+                    }
+                }
                 // A window that opened minimised takes its program's size
                 // once it is restored.
                 let sizes: Vec<(u32, (i32, i32))> =

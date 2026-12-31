@@ -243,6 +243,12 @@ impl Window {
         call(sys::WIN_MENU, self.handle, text.as_ptr() as u64, text.len() as u64, 0, 0);
     }
 
+    /// The whole screen for the content, without the title row, or back. An
+    /// older system ignores it.
+    pub fn set_full(&self, on: bool) {
+        call(sys::WIN_FULL, self.handle, on as u64, 0, 0, 0);
+    }
+
     /// The content in two panes, as the system's apps with a sidebar: the
     /// sidebar `width` units wide at the left, the content from `width +
     /// WIN_PANE_GAP` (0: one pane). The panes are the window's; the program

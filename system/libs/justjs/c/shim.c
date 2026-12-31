@@ -100,6 +100,9 @@ int pthread_once(pthread_once_t *once, void (*f)(void)) {
 ssize_t readlink(const char *restrict path, char *restrict buf, size_t n) { return -1; }
 _Noreturn void exit(int status) { jh_abort(); }
 
+// How long the program kept the script waiting: not its fault.
+static unsigned long long waited;
+
 typedef struct {
     JSRuntime *runtime;
     JSContext *context;
@@ -109,7 +112,7 @@ typedef struct {
 } justjs;
 
 static int interrupted(JSRuntime *rt, void *opaque) {
-    return jh_now_ms() > ((justjs *)opaque)->deadline;
+    return jh_now_ms() > ((justjs *)opaque)->deadline + waited;
 }
 
 // ---- Modules: the page names them and has their source ready, in the
@@ -237,11 +240,30 @@ static JSValue to_latin(JSContext *ctx, JSValueConst self, int argc, JSValueCons
     return text;
 }
 
+// What only the program can do: a number for what, a text; bytes or null.
+extern uint8_t *jh_host(int what, const uint8_t *text, size_t len, size_t *out);
+static JSValue host(JSContext *ctx, JSValueConst self, int argc, JSValueConst *argv) {
+    int what = 0;
+    size_t len, n = 0;
+    if (JS_ToInt32(ctx, &what, argv[0])) return JS_EXCEPTION;
+    const char *text = JS_ToCStringLen(ctx, &len, argv[1]);
+    if (!text) return JS_EXCEPTION;
+    unsigned long long from = jh_now_ms();
+    uint8_t *out = jh_host(what, (const uint8_t *)text, len, &n);
+    waited += jh_now_ms() - from;
+    JS_FreeCString(ctx, text);
+    if (!out) return JS_NULL;
+    JSValue bytes = bytes_copy(ctx, out, n);
+    free(out);
+    return bytes;
+}
+
 static void helpers(JSContext *ctx) {
     JSValue global = JS_GetGlobalObject(ctx);
     JS_DefinePropertyValueStr(ctx, global, "__utf8", JS_NewCFunction(ctx, to_utf8, "encode", 1), JS_PROP_CONFIGURABLE);
     JS_DefinePropertyValueStr(ctx, global, "__text", JS_NewCFunction(ctx, from_utf8, "decode", 1), JS_PROP_CONFIGURABLE);
     JS_DefinePropertyValueStr(ctx, global, "__latin", JS_NewCFunction(ctx, to_latin, "latin", 1), JS_PROP_CONFIGURABLE);
+    JS_DefinePropertyValueStr(ctx, global, "__host", JS_NewCFunction(ctx, host, "host", 2), JS_PROP_CONFIGURABLE);
     JS_FreeValue(ctx, global);
 }
 
@@ -329,6 +351,7 @@ static int turn(JSContext *ctx) {
 int justjs_eval(justjs *js, const char *source, size_t len, unsigned long long ms) {
     JS_UpdateStackTop(js->runtime);
     js->deadline = jh_now_ms() + ms;
+    waited = 0;
     JSValue value = JS_Eval(js->context, source, len, "page", JS_EVAL_TYPE_GLOBAL);
     int failed = JS_IsException(value);
     if (failed) {
@@ -345,10 +368,10 @@ int justjs_eval(justjs *js, const char *source, size_t len, unsigned long long m
     unsigned long long enough = jh_now_ms() + TURNS_MS;
     for (;;) {
         int left;
-        while (jh_now_ms() <= js->deadline && (left = JS_ExecutePendingJob(js->runtime, &of)) != 0) {
+        while (jh_now_ms() <= js->deadline + waited && (left = JS_ExecutePendingJob(js->runtime, &of)) != 0) {
             if (left < 0) JS_FreeValue(js->context, JS_GetException(js->context));
         }
-        if (jh_now_ms() > enough || jh_now_ms() > js->deadline || !turn(js->context)) break;
+        if (jh_now_ms() > enough || jh_now_ms() > js->deadline + waited || !turn(js->context)) break;
     }
     return failed;
 }

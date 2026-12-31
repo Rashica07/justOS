@@ -232,6 +232,25 @@ pub const SOUND_FLUSH: u64 = 5;
 pub const SOUND_CLOSE: u64 = 6;
 /// a: the frames per second change (what plays faster or slower).
 pub const SOUND_RATE: u64 = 7;
+/// (handle, on) -> 0: the window takes the whole screen without its title
+/// row (1), or goes back to what it was (0). `WIN_EV_RESIZE` says the size.
+/// The user may leave it with the keys of any window in full screen.
+pub const WIN_FULL: u64 = 55;
+/// (what, line, a, b): a connection that stays open, for a program with the
+/// "network" permission. Nothing here waits: `Timeout` means later.
+pub const LINE: u64 = 56;
+pub const LINES: usize = 16;
+/// a, b: address and length of `http://host:port` or `https://…` (with TLS)
+/// -> its number. `Full` past [`LINES`].
+pub const LINE_OPEN: u64 = 0;
+/// a, b: buffer and its size -> bytes read, 0 once the other side has closed;
+/// `Io` when it could not be opened or fell.
+pub const LINE_READ: u64 = 1;
+/// a, b: bytes and how many -> 0 once all are sent.
+pub const LINE_WRITE: u64 = 2;
+pub const LINE_CLOSE: u64 = 3;
+/// (buf, len) -> 0: fills up to 4096 bytes with random numbers fit for keys.
+pub const RANDOM: u64 = 57;
 
 pub const PORT_MSG_MAX: u64 = 64 << 10;
 pub const PORT_QUEUE_MAX: usize = 64;

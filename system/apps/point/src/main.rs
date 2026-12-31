@@ -6,12 +6,15 @@
 
 extern crate alloc;
 
+mod ask;
+mod crypt;
 mod film;
 mod line;
 mod net;
 mod pages;
 mod store;
 mod tab;
+mod wire;
 
 use alloc::boxed::Box;
 use alloc::format;
@@ -217,6 +220,7 @@ fn symbols() -> Option<&'static Symbols> {
 }
 
 fn main(args: &str) -> i32 {
+    justjs::set_host(ask::host);
     let env = |n: &str| justrt::process::env(n).filter(|v| !v.is_empty());
     let language = env("JUST_LANG").unwrap_or_else(|| String::from("it"));
     justlang::set(justlang::Lang::from_code(&language).unwrap_or(justlang::Lang::It));
@@ -1320,7 +1324,7 @@ impl App {
                 wait = wait.min(at.saturating_sub(now));
             }
             for t in &self.tabs {
-                wait = wait.min(t.films.wakes().saturating_sub(now));
+                wait = wait.min(t.films.wakes().min(t.wires.wakes()).saturating_sub(now));
             }
             let t = &self.tabs[i];
             if t.aim != t.scroll.1 {
@@ -1381,12 +1385,14 @@ impl App {
             for n in 0..self.tabs.len() {
                 let front = n == self.at;
                 self.tabs[n].play_films(&mut self.net, front);
+                self.tabs[n].listen(&mut self.net);
                 more |= self.tabs[n].work(front, &mut self.net, &self.store);
                 self.tabs[n].save_now_and_then(&self.store);
             }
             self.acts();
             if self.full != self.tabs[self.at].full {
                 self.full = !self.full;
+                self.win.set_full(self.full);
                 self.arrange();
             }
             let t = &mut self.tabs[self.at];

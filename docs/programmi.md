@@ -294,6 +294,9 @@ File e cartelle aperti sono **handle** numerici, non descrittori Unix.
 | 52 | `HTTP_POLL` | come va una richiesta di `HTTP_START`: se è finita, la sua risposta; anche per lasciarla perdere |
 | 53 | `CLIPBOARD` | mette un testo negli appunti (1) o lo legge (0); si legge solo se l'utente ha appena usato la finestra del programma |
 | 54 | `SOUND` | il suono che fa il programma: apre un flusso, ci scrive i campioni, dice quanto se n'è sentito, lo ferma, ne cambia il volume, lo chiude |
+| 55 | `WIN_FULL` | la finestra prende tutto lo schermo senza la riga del titolo (1), o torna com'era (0) |
+| 56 | `LINE` | una connessione che resta aperta, anche con TLS: la apre, legge e scrive senza aspettare, la chiude |
+| 57 | `RANDOM` | riempie un buffer (fino a 4096 byte) di numeri casuali adatti alle chiavi |
 
 Due errori riguardano la sandbox: `Denied` (permesso negato) e `Cancelled`
 (l'utente ha chiuso il selettore).

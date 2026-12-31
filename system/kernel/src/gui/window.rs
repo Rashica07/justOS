@@ -39,6 +39,10 @@ pub struct Shared {
     size: (i32, i32),
     /// The sidebar's pane, in units (0: one pane; `WIN_SIDEBAR`).
     sidebar: i32,
+    /// It asked for the whole screen (`WIN_FULL`), and the desktop is still
+    /// to do so.
+    full: bool,
+    full_asked: bool,
     /// The menus of its title row (`WIN_MENU`).
     menus: Vec<super::wm::Menu>,
     resizable: bool,
@@ -110,6 +114,8 @@ pub fn create(pid: u32, title: &str, w: i32, h: i32, flags: u64) -> Result<u64, 
         icon,
         size: (w, h),
         sidebar: 0,
+        full: false,
+        full_asked: false,
         menus: Vec::new(),
         resizable: flags & sys::WIN_RESIZABLE != 0,
         frame: Canvas::new_layer(w, h),
@@ -223,6 +229,19 @@ pub fn set_sidebar(pid: u32, handle: u64, width: u64) -> Result<(), sys::Error> 
     s.sidebar = width.min(MAX_W as u64) as i32;
     // Drawn again with the next frame.
     s.generation += 1;
+    drop(s);
+    crate::dev::input::wake_gui_soon();
+    Ok(())
+}
+
+/// `WIN_FULL`: the whole screen for the content, or back.
+pub fn set_full(pid: u32, handle: u64, on: bool) -> Result<(), sys::Error> {
+    let win = get(handle, pid).ok_or(sys::Error::BadHandle)?;
+    let mut s = win.lock();
+    if s.full != on {
+        (s.full, s.full_asked) = (on, true);
+        s.generation += 1;
+    }
     drop(s);
     crate::dev::input::wake_gui_soon();
     Ok(())
@@ -401,6 +420,15 @@ impl App for UserWindow {
 
     fn resizable(&self) -> bool {
         self.shared.lock().resizable
+    }
+
+    fn bare(&self) -> bool {
+        self.shared.lock().full
+    }
+
+    fn take_full(&mut self) -> Option<bool> {
+        let mut s = self.shared.lock();
+        core::mem::take(&mut s.full_asked).then_some(s.full)
     }
 
     fn sidebar(&self) -> i32 {

@@ -2119,8 +2119,8 @@
 
   // ---- Bytes ----
 
-  const { __utf8: toUtf8, __text: fromUtf8, __latin: toLatin } = globalThis;
-  for (const n of ['__utf8', '__text', '__latin']) delete globalThis[n];
+  const { __utf8: toUtf8, __text: fromUtf8, __latin: toLatin, __host: host } = globalThis;
+  for (const n of ['__utf8', '__text', '__latin', '__host']) delete globalThis[n];
   class TextEncoder {
     get encoding() { return 'utf-8'; }
     encode(s) { return toUtf8(s === undefined ? '' : String(s)); }
@@ -2419,16 +2419,218 @@
     abort() { if (this._stop) this._stop.abort(); }
   }
   for (const c of [XMLHttpRequest]) Object.assign(c, { UNSENT: 0, OPENED: 1, HEADERS_RECEIVED: 2, LOADING: 3, DONE: 4 }), Object.assign(c.prototype, { UNSENT: 0, OPENED: 1, HEADERS_RECEIVED: 2, LOADING: 3, DONE: 4 });
-  // Lines kept open are not there: they fail as when the network is down.
-  class Offline extends EventTarget {
-    constructor(url) { super(); this.url = resolve(String(url)); this.readyState = 0; timer(() => { this.readyState = this.constructor.CLOSED; this.dispatchEvent(new Event('error')); this.dispatchEvent(new kinds.CloseEvent('close')); }, 1000, false, []); }
-    send() { }
-    close() { }
+  // Connections that stay open: Point keeps them, the page hears of them.
+  const lines = new Map(), errands = [];
+  let lineCount = 0;
+  const plainText = b => new TextDecoder().decode(b);
+  class WebSocket extends EventTarget {
+    constructor(url, protocols) {
+      super();
+      const u = parseURL(resolve(String(url)).replace(/^http/, 'ws'));
+      if (!u || !/^wss?:$/.test(u.protocol) || u.hash) throw new DOMException('Not the address of a socket', 'SyntaxError');
+      if (/^https:/.test(pageURL) && u.protocol === 'ws:' && !/^(localhost|127\.)/.test(u.hostname)) throw new DOMException('A secure page needs a secure socket', 'SecurityError');
+      const all = protocols === undefined ? [] : [].concat(protocols).map(String);
+      Object.assign(this, { url: u.href, protocol: '', extensions: '', readyState: 0, bufferedAmount: 0, binaryType: 'blob', _n: ++lineCount });
+      lines.set(this._n, this);
+      errands.push({ line: this._n, do: 'socket', url: u.href.replace(/^ws/, 'http'), protocols: all.join(', ') });
+    }
+    send(d) {
+      if (this.readyState === 0) throw new DOMException('Still connecting', 'InvalidStateError');
+      if (this.readyState !== 1) return;
+      if (typeof d === 'string' || !(d instanceof Blob || d instanceof ArrayBuffer || ArrayBuffer.isView(d))) errands.push({ line: this._n, do: 'text', text: String(d) });
+      else errands.push({ line: this._n, do: 'bytes', raw: parcel((d instanceof Blob ? d._held.bytes : bytesOf(d)).slice()) });
+    }
+    close(code, reason) {
+      if (code !== undefined && code !== 1000 && !(code >= 3000 && code < 5000)) throw new DOMException('Not a code a page may give', 'InvalidAccessError');
+      if (this.readyState > 1) return;
+      this.readyState = 2;
+      errands.push({ line: this._n, do: 'close', code: code || 1000, reason: String(reason === undefined ? '' : reason) });
+    }
+    _hears(e) {
+      if (e.e === 'open') { this.readyState = 1; this.protocol = e.protocol; this.dispatchEvent(new Event('open')); }
+      else if (e.e === 'text' || e.e === 'bytes') {
+        if (this.readyState !== 1) return;
+        const data = e.e === 'text' ? e.text : this.binaryType === 'arraybuffer' ? window.__in.slice().buffer : new Blob([window.__in.slice()]);
+        this.dispatchEvent(new MessageEvent('message', { data, origin: parseURL(this.url).origin }));
+      } else {
+        this.readyState = 3; lines.delete(this._n);
+        if (!e.clean) this.dispatchEvent(new Event('error'));
+        this.dispatchEvent(new kinds.CloseEvent('close', { wasClean: !!e.clean, code: e.code || 1006, reason: e.reason || '' }));
+      }
+    }
   }
-  class WebSocket extends Offline { }
-  Object.assign(WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
-  class EventSource extends Offline { }
-  Object.assign(EventSource, { CONNECTING: 0, OPEN: 1, CLOSED: 2 });
+  for (const to of [WebSocket, WebSocket.prototype]) Object.assign(to, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
+  class EventSource extends EventTarget {
+    constructor(url, o) {
+      super();
+      Object.assign(this, { url: resolve(String(url)), readyState: 0, withCredentials: !!(o && o.withCredentials), _n: ++lineCount, _last: '', _wait: 3000 });
+      this._start();
+    }
+    _start() {
+      this._text = ''; this._decoder = new TextDecoder(); this._data = []; this._kind = '';
+      lines.set(this._n, this);
+      errands.push({ line: this._n, do: 'events', url: this.url, last: this._last, credentials: this.withCredentials });
+    }
+    close() { if (this.readyState === 2) return; this.readyState = 2; lines.delete(this._n); errands.push({ line: this._n, do: 'drop' }); }
+    _hears(e) {
+      if (e.e === 'open') { this.readyState = 1; this.dispatchEvent(new Event('open')); return; }
+      if (e.e === 'bytes') {
+        this._text += this._decoder.decode(window.__in, { stream: true });
+        const all = this._text.replace(/\r\n/g, '\n').split(/[\n\r]/);
+        this._text = all.pop();
+        for (const l of all) this._line(l);
+        return;
+      }
+      lines.delete(this._n);
+      if (e.never) this.readyState = 2;
+      else { this.readyState = 0; timer(() => { if (this.readyState === 0) this._start(); }, this._wait, false, []); }
+      this.dispatchEvent(new Event('error'));
+    }
+    _line(l) {
+      if (l === '') {
+        if (this._data.length && this.readyState === 1) this.dispatchEvent(new MessageEvent(this._kind || 'message', { data: this._data.join('\n'), lastEventId: this._last, origin: parseURL(this.url).origin }));
+        this._data = []; this._kind = '';
+        return;
+      }
+      const i = l.indexOf(':'), k = i < 0 ? l : l.slice(0, i), v = i < 0 ? '' : l.slice(i + 1).replace(/^ /, '');
+      if (k === 'data') this._data.push(v); else if (k === 'event') this._kind = v; else if (k === 'id') this._last = v; else if (k === 'retry' && /^\d+$/.test(v)) this._wait = +v;
+    }
+  }
+  for (const to of [EventSource, EventSource.prototype]) Object.assign(to, { CONNECTING: 0, OPEN: 1, CLOSED: 2 });
+
+  // Keys and what they do: Point computes, the page waits for the promise.
+  const sums = new Map();
+  function sum(op, parts, more) {
+    return new Promise((ok, no) => {
+      const id = ++packets;
+      sums.set(id, [ok, no]);
+      parts = parts.map(p => bytesOf(p));
+      errands.push(Object.assign({ sum: id, op, cuts: parts.map(p => p.length), raw: parcel(joined(parts)) }, more));
+    });
+  }
+  const badKey = (why, name) => { throw new DOMException(why || 'The key does not fit', name || 'DataError'); };
+  const algorithm = a => typeof a === 'string' ? { name: a } : a;
+  const hashOf = a => { const n = String(algorithm(a.hash || a).name).toUpperCase(); if (!/^SHA-(1|256|384|512)$/.test(n)) badKey('No such hash', 'NotSupportedError'); return n; };
+  const b64u = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const ub64 = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  class CryptoKey { get [Symbol.toStringTag]() { return 'CryptoKey'; } }
+  const makeKey = (type, algorithm, extractable, usages, more) => { const k = Object.assign(new CryptoKey(), { type, algorithm, extractable: !!extractable, usages: [...usages || []] }); for (const n in more) Object.defineProperty(k, n, { value: more[n] }); return k; };
+  const size = curve => ({ 'P-256': 32, 'P-384': 48 })[curve] || badKey('No such curve', 'NotSupportedError');
+  // DER, as far as keys go: [tag, content, all of it].
+  function der(b, at) {
+    let n = b[at + 1], p = at + 2;
+    if (n & 128) { let c = n & 127; n = 0; while (c--) n = n * 256 + b[p++]; }
+    return { tag: b[at], body: b.subarray(p, p + n), end: p + n };
+  }
+  const inside = b => { const out = []; for (let i = 0; i < b.length;) { const d = der(b, i); out.push(d); i = d.end; } return out; };
+  const pack = (tag, ...parts) => { const b = joined(parts.map(p => p instanceof Uint8Array ? p : Uint8Array.from(p))), n = b.length; return joined([Uint8Array.from(n < 128 ? [tag, n] : n < 256 ? [tag, 129, n] : [tag, 130, n >> 8, n & 255]), b]); };
+  const EC = [6, 7, 42, 134, 72, 206, 61, 2, 1], CURVES = { 'P-256': [6, 8, 42, 134, 72, 206, 61, 3, 1, 7], 'P-384': [6, 5, 43, 129, 4, 0, 34] }, RSA = [6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0];
+  const unsigned = b => { let i = 0; while (i < b.length - 1 && !b[i]) i++; return b.slice(i); };
+  const signed = b => b[0] & 128 ? joined([Uint8Array.of(0), b]) : b;
+  const isEC = n => n === 'ECDSA' || n === 'ECDH', isRSA = n => /^RS/.test(n);
+  class SubtleCrypto {
+    async digest(a, data) { return sum('digest', [bytesOf(data).slice()], { hash: hashOf(a) }); }
+    async generateKey(a, extractable, usages) {
+      a = algorithm(a); const n = a.name.toUpperCase();
+      if (/^AES-/.test(n)) return makeKey('secret', { name: n, length: a.length }, extractable, usages, { _raw: crypto.getRandomValues(new Uint8Array(a.length / 8)) });
+      if (n === 'HMAC') { const hash = hashOf(a), length = a.length || (/384|512/.test(hash) ? 1024 : 512); return makeKey('secret', { name: n, hash: { name: hash }, length }, extractable, usages, { _raw: crypto.getRandomValues(new Uint8Array(length / 8)) }); }
+      if (isEC(n)) {
+        const s = size(a.namedCurve), alg = { name: n, namedCurve: a.namedCurve };
+        const got = new Uint8Array(await sum('pair', [], { curve: a.namedCurve })), d = got.slice(0, s), point = got.slice(s);
+        const has = (...w) => (usages || []).filter(u => w.includes(u));
+        return { privateKey: makeKey('private', alg, extractable, has('sign', 'deriveKey', 'deriveBits'), { _d: d, _raw: point }), publicKey: makeKey('public', alg, true, has('verify'), { _raw: point }) };
+      }
+      badKey('Point does not make such keys', 'NotSupportedError');
+    }
+    async importKey(format, data, a, extractable, usages) {
+      a = algorithm(a); const n = a.name.toUpperCase();
+      const b = format === 'jwk' ? null : bytesOf(data).slice();
+      const secret = () => format === 'raw' ? b : format === 'jwk' && data.kty === 'oct' ? ub64(data.k) : badKey();
+      if (/^AES-/.test(n)) { const k = secret(); if (![16, 24, 32].includes(k.length)) badKey(); return makeKey('secret', { name: n, length: k.length * 8 }, extractable, usages, { _raw: k }); }
+      if (n === 'HMAC') { const k = secret(); return makeKey('secret', { name: n, hash: { name: hashOf(a) }, length: k.length * 8 }, extractable, usages, { _raw: k }); }
+      if (n === 'PBKDF2' || n === 'HKDF') return makeKey('secret', { name: n }, false, usages, { _raw: secret() });
+      if (isEC(n)) {
+        const s = size(a.namedCurve), alg = { name: n, namedCurve: a.namedCurve };
+        let d = null, point;
+        if (format === 'raw') point = b;
+        else if (format === 'jwk') { point = joined([Uint8Array.of(4), ub64(data.x), ub64(data.y)]); if (data.d) d = ub64(data.d); }
+        else if (format === 'spki') point = inside(der(b, 0).body)[1].body.slice(1);
+        else if (format === 'pkcs8') {
+          const own = inside(der(inside(der(b, 0).body)[2].body, 0).body);
+          d = own[1].body.slice();
+          const pub = own.find(x => x.tag === 0xA1);
+          point = pub ? der(pub.body, 0).body.slice(1) : new Uint8Array(await sum('public', [d], { curve: a.namedCurve }));
+        }
+        if (!point || point.length !== 2 * s + 1 || point[0] !== 4) badKey();
+        return makeKey(d ? 'private' : 'public', alg, extractable, usages, { _raw: point, _d: d });
+      }
+      if (isRSA(n)) {
+        let k;
+        if (format === 'jwk') { if (data.d) badKey('Point does not take private RSA keys', 'NotSupportedError'); k = [ub64(data.n), ub64(data.e)]; }
+        else if (format === 'spki') k = inside(der(inside(der(b, 0).body)[1].body.slice(1), 0).body).map(x => unsigned(x.body));
+        else badKey('Point does not take private RSA keys', 'NotSupportedError');
+        return makeKey('public', { name: a.name, hash: { name: hashOf(a) }, modulusLength: k[0].length * 8, publicExponent: k[1] }, extractable, usages, { _n: k[0], _e: k[1] });
+      }
+      badKey('Point does not know such keys', 'NotSupportedError');
+    }
+    async exportKey(format, k) {
+      if (!k.extractable) badKey('This key stays where it is', 'InvalidAccessError');
+      const n = k.algorithm.name, jwk = o => Object.assign(o, { ext: true, key_ops: [...k.usages] });
+      if (k.type === 'secret') {
+        if (format === 'raw') return k._raw.slice().buffer;
+        if (format === 'jwk') return jwk({ kty: 'oct', k: b64u(k._raw), alg: n === 'HMAC' ? 'HS' + k.algorithm.hash.name.slice(4) : 'A' + k.algorithm.length + n.slice(4) });
+      } else if (isEC(n)) {
+        const s = size(k.algorithm.namedCurve), oid = pack(48, EC, CURVES[k.algorithm.namedCurve]);
+        if (format === 'raw' && k.type === 'public') return k._raw.slice().buffer;
+        if (format === 'jwk') return jwk(Object.assign({ kty: 'EC', crv: k.algorithm.namedCurve, x: b64u(k._raw.subarray(1, 1 + s)), y: b64u(k._raw.subarray(1 + s)) }, k._d ? { d: b64u(k._d) } : {}));
+        if (format === 'spki' && k.type === 'public') return pack(48, oid, pack(3, [0], k._raw)).buffer;
+        if (format === 'pkcs8' && k._d) return pack(48, [2, 1, 0], oid, pack(4, pack(48, [2, 1, 1], pack(4, k._d), pack(0xA1, pack(3, [0], k._raw))))).buffer;
+      } else if (isRSA(n)) {
+        if (format === 'jwk') return jwk({ kty: 'RSA', n: b64u(k._n), e: b64u(k._e), alg: ({ 'RSA-PSS': 'PS', 'RSA-OAEP': 'RSA-OAEP-' })[n] || 'RS' + k.algorithm.hash.name.slice(4) });
+        if (format === 'spki') return pack(48, pack(48, RSA), pack(3, [0], pack(48, pack(2, signed(k._n)), pack(2, signed(k._e))))).buffer;
+      }
+      badKey('Not in this format', 'NotSupportedError');
+    }
+    async sign(a, k, data) {
+      a = algorithm(a); const n = k.algorithm.name;
+      if (!k.usages.includes('sign')) badKey('This key does not sign', 'InvalidAccessError');
+      if (n === 'HMAC') return sum('hmac', [k._raw, bytesOf(data).slice()], { hash: k.algorithm.hash.name });
+      if (n === 'ECDSA' && k._d) return sum('sign', [k._d, bytesOf(data).slice()], { hash: hashOf(a), curve: k.algorithm.namedCurve });
+      badKey('Point does not sign with such keys', 'NotSupportedError');
+    }
+    async verify(a, k, signature, data) {
+      a = algorithm(a); const n = k.algorithm.name, sig = bytesOf(signature).slice(), d = bytesOf(data).slice();
+      if (!k.usages.includes('verify')) badKey('This key does not verify', 'InvalidAccessError');
+      const good = n === 'HMAC' ? sum('hmac-verify', [k._raw, d, sig], { hash: k.algorithm.hash.name })
+        : n === 'ECDSA' ? sum('verify', [k._raw, d, sig], { hash: hashOf(a), curve: k.algorithm.namedCurve })
+          : sum('rsa', [k._n, k._e, d, sig], { hash: k.algorithm.hash.name, pss: n.toUpperCase() === 'RSA-PSS' });
+      return new Uint8Array(await good)[0] === 1;
+    }
+    _cipher(a, k, data, seal) {
+      a = algorithm(a); const n = k.algorithm.name, iv = bytesOf(a.iv || a.counter).slice();
+      if (!/^AES-(GCM|CBC|CTR)$/.test(n)) badKey('Point does not know this cipher', 'NotSupportedError');
+      if (a.name.toUpperCase() !== n) badKey('The key is for another cipher', 'InvalidAccessError');
+      if (n === 'AES-GCM' && a.tagLength !== undefined && a.tagLength !== 128) badKey('Only tags of 128 bits', 'NotSupportedError');
+      return sum(n.toLowerCase(), [k._raw, iv, a.additionalData ? bytesOf(a.additionalData).slice() : new Uint8Array(0), bytesOf(data).slice()], { seal, bits: a.length });
+    }
+    async encrypt(a, k, data) { return this._cipher(a, k, data, true); }
+    async decrypt(a, k, data) { return this._cipher(a, k, data, false); }
+    async deriveBits(a, k, bits) {
+      a = algorithm(a); const n = a.name.toUpperCase();
+      if (n === 'PBKDF2') return sum('pbkdf2', [k._raw, bytesOf(a.salt).slice()], { hash: hashOf(a), rounds: a.iterations, bytes: bits / 8 });
+      if (n === 'HKDF') return sum('hkdf', [k._raw, bytesOf(a.salt).slice(), bytesOf(a.info).slice()], { hash: hashOf(a), bytes: bits / 8 });
+      if (n === 'ECDH' && k._d) { const got = await sum('shared', [k._d, a.public._raw], { curve: k.algorithm.namedCurve }); return bits ? got.slice(0, bits / 8) : got; }
+      badKey('Point does not derive from such keys', 'NotSupportedError');
+    }
+    async deriveKey(a, k, to, extractable, usages) {
+      to = algorithm(to);
+      const n = to.name.toUpperCase(), bits = /^AES/.test(n) ? to.length : n === 'HMAC' ? to.length || (/384|512/.test(hashOf(to)) ? 1024 : 512) : 0;
+      return this.importKey('raw', await this.deriveBits(a, k, bits || undefined), to, extractable, usages);
+    }
+    async wrapKey(format, k, by, a) { const b = await this.exportKey(format, k); return this._cipher(a, by, format === 'jwk' ? new TextEncoder().encode(JSON.stringify(b)) : b, true); }
+    async unwrapKey(format, data, by, a, to, extractable, usages) { const b = await this._cipher(a, by, data, false); return this.importKey(format, format === 'jwk' ? JSON.parse(plainText(b)) : b, to, extractable, usages); }
+  }
+
 
   const entry = (v, name) => !(v instanceof Blob) ? String(v) : v instanceof File && name === undefined ? v : Object.assign(new File([], name === undefined ? 'blob' : name, { type: v.type }), { _held: v._held });
   class FormData {
@@ -2999,6 +3201,7 @@
     for (const m of medias) m._sync();
     if (fullTurn !== null) { out.full = fullTurn; fullTurn = null; }
     if (films.length) out.films = films.splice(0);
+    if (errands.length) out.errands = errands.splice(0);
     if (post) { out.post = post; post = null; }
     if (choosing) { out.choose = [choosing.multiple, choosing.attrs.accept || '']; chooser = choosing; choosing = null; }
     if (scroll) { out.scroll = scroll; scroll = null; }
@@ -3063,11 +3266,24 @@
   }
   class MessageChannel { constructor() { this.port1 = new MessagePort(); this.port2 = new MessagePort(); this.port1._other = this.port2; this.port2._other = this.port1; } }
   class BroadcastChannel extends EventTarget { constructor(name) { super(); this.name = name; } postMessage() { } close() { } }
-  // Numbers no page may trust for secrets: the engine's own.
-  const crypto = {
-    getRandomValues(a) { const b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 256; return a; },
+  // Random bytes from the system, taken ahead; what is not there yet is of
+  // the engine, on a system too old to give any.
+  let chance = new Uint8Array(0), chances = 0;
+  class Crypto { }
+  const crypto = Object.assign(new Crypto(), {
+    subtle: new SubtleCrypto(),
+    getRandomValues(a) {
+      const b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
+      if (b.length > 65536) throw new DOMException('Too many at once', 'QuotaExceededError');
+      for (let i = 0; i < b.length; i++) {
+        if (chances >= chance.length) { chance = host(1, '4096') || chance; chances = 0; }
+        b[i] = chances < chance.length ? chance[chances] : Math.random() * 256;
+        if (chances < chance.length) chance[chances++] = 0;
+      }
+      return a;
+    },
     randomUUID() { const h = [...this.getRandomValues(new Uint8Array(16))]; h[6] = h[6] & 15 | 64; h[8] = h[8] & 63 | 128; const s = h.map(b => b.toString(16).padStart(2, '0')).join(''); return s.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5'); },
-  };
+  });
   const marks = [];
   const performance = {
     now, timeOrigin: started, timing: { navigationStart: started, loadEventEnd: started, domContentLoadedEventEnd: started, responseStart: started }, navigation: { type: 0 }, memory: undefined,
@@ -3328,12 +3544,12 @@
     queueMicrotask: f => { Promise.resolve().then(() => { try { f(); } catch (e) { uncaught(e); } }); }, reportError: uncaught,
     fetch, Headers, Request, Response, AbortController, AbortSignal, XMLHttpRequest, XMLHttpRequestEventTarget: EventTarget, WebSocket, EventSource, FormData, URL, URLSearchParams, Blob, File, FileReader, FileList: class FileList { }, DataTransfer: class DataTransfer { constructor() { this.items = []; this.files = list([]); this.types = []; } setData() { } getData() { return ''; } },
     TextEncoder, TextDecoder, TextEncoderStream, TextDecoderStream, ReadableStream, WritableStream, TransformStream, btoa, atob, structuredClone: v => structuredClone(v), MessageChannel, MessagePort, BroadcastChannel,
-    Storage, History, Location, Navigator, navigator, history, performance, crypto, matchMedia, getComputedStyle, getSelection: () => selection,
+    Storage, History, Location, Navigator, navigator, history, performance, crypto, Crypto, SubtleCrypto, CryptoKey, matchMedia, getComputedStyle, getSelection: () => selection,
     scrollTo(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; if (o.top !== undefined) scroll = [0, +o.left || 0, Math.max(0, +o.top || 0)]; },
     scroll(x, y) { window.scrollTo(x, y); },
     scrollBy(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; window.scrollTo(0, (view.scroll || 0) + (+o.top || 0)); },
     focus() { }, blur() { }, close() { }, stop() { }, print() { }, moveTo() { }, resizeTo() { }, postMessage(data) { timer(() => window.dispatchEvent(new MessageEvent('message', { data, origin: parseURL(pageURL).origin, source: window })), 0, false, []); },
-    open(url, name) { if (url) { if (name === '_self') leave(url); else windows.push(resolve(String(url))); } return null; }, alert(t) { said.push(String(t === undefined ? '' : t)); }, confirm: () => false, prompt: () => null,
+    open(url, name) { if (url) { if (name === '_self') leave(url); else windows.push(resolve(String(url))); } return null; }, alert(t) { said.push(String(t === undefined ? '' : t)); }, confirm: t => !!host(2, String(t === undefined ? '' : t)), prompt(t, v) { const b = host(3, String(t === undefined ? '' : t) + '\0' + (v === undefined ? '' : v)); return b ? plainText(b) : null; },
     console: Object.fromEntries(words('log info debug warn trace group groupCollapsed groupEnd table dir dirxml time timeEnd timeLog count countReset assert clear').map(n => [n, () => { }])),
   });
   window.console.error = (...a) => report(a.map(x => x instanceof Error ? x.name + ': ' + x.message : typeof x === 'object' ? '[object]' : x).join(' '));
@@ -3535,6 +3751,11 @@
       return '';
     },
     // The bytes request `id` sends, left in `__out`.
+    line(n, e) { const l = lines.get(n); if (l) l._hears(e); },
+    sum(id, good) {
+      const w = sums.get(id); sums.delete(id);
+      if (w) good ? w[0](window.__in.slice().buffer) : w[1](new DOMException('The operation failed', 'OperationError'));
+    },
     body(id) { window.__out = bodies.get(id); bodies.delete(id); return ''; },
     boxes(all, more) {
       boxes = new Map(Object.entries(all).map(([k, b]) => [+k, b]));

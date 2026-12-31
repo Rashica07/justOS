@@ -299,6 +299,10 @@ impl Net {
         self.save(home);
     }
 
+    pub fn cookies(&self, url: &str) -> Option<String> {
+        self.jar.get(url, now())
+    }
+
     /// Writes the cookies, if they changed.
     pub fn save(&mut self, home: &str) {
         if core::mem::take(&mut self.jar_changed) {

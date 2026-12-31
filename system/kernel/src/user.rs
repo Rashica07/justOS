@@ -1104,6 +1104,7 @@ fn teardown(pid: u32, cr3: u64) -> ! {
     HTTP_LEFT.lock().retain(|(p, _)| *p != pid);
     ALONGSIDE.lock().retain(|r| r.pid != pid);
     sound_end(pid);
+    lines_end(pid);
     crate::linux::forget(pid);
     crate::linux::signal::forget_stopped(pid);
     cpu::disable_irq();
@@ -2497,6 +2498,7 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
             crate::gui::window::set_title(task::current_pid(), a[0], &title).map(|_| 0)
         }
         sys::WIN_SIDEBAR => crate::gui::window::set_sidebar(task::current_pid(), a[0], a[1]).map(|_| 0),
+        sys::WIN_FULL => crate::gui::window::set_full(task::current_pid(), a[0], a[1] != 0).map(|_| 0),
         sys::WIN_MENU => {
             let text = user_str(a[1], a[2].min(16 << 10))?.to_string();
             crate::gui::window::set_menus(task::current_pid(), a[0], &text).map(|_| 0)
@@ -2531,6 +2533,11 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
                 return Err(Error::NoMemory);
             }
             Ok(id)
+        }
+        sys::LINE => line(task::current_pid(), &a),
+        sys::RANDOM => {
+            crate::rand::fill(user_slice_mut(a[0], a[1].min(4096))?);
+            Ok(0)
         }
         sys::HTTP_POLL => {
             let pid = task::current_pid();
@@ -2893,6 +2900,85 @@ static NEXT_ALONGSIDE: core::sync::atomic::AtomicU64 = core::sync::atomic::Atomi
 type Sound = (u32, u64, alloc::sync::Arc<crate::dev::audio::Stream>, u32);
 static SOUNDS: IrqLock<Vec<Sound>> = IrqLock::new(Vec::new());
 
+/// A connection of `LINE`: whose, its number, and the stream once it is
+/// open.
+struct Line {
+    pid: u32,
+    id: u64,
+    stream: Option<Result<alloc::sync::Arc<crate::sync::Mutex<crate::net::http::Stream>>, Error>>,
+}
+
+static LINES: IrqLock<Vec<Line>> = IrqLock::new(Vec::new());
+
+fn lines_end(pid: u32) {
+    let ended: Vec<Line> = {
+        let mut all = LINES.lock();
+        let (ended, kept) = core::mem::take(&mut *all).into_iter().partition(|l| l.pid == pid);
+        *all = kept;
+        ended
+    };
+    // Closed outside the lock: closing sends.
+    drop(ended);
+}
+
+fn line(pid: u32, a: &[u64]) -> Result<u64, Error> {
+    if a[0] == sys::LINE_OPEN {
+        let url = crate::net::http::Url::parse(user_str(a[2], a[3])?).ok_or(Error::InvalidName)?;
+        if !crate::sandbox::device_allowed(pid, "network") {
+            return Err(Error::Denied);
+        }
+        let id = NEXT_ALONGSIDE.fetch_add(1, core::sync::atomic::Ordering::Relaxed);
+        {
+            let mut all = LINES.lock();
+            if all.iter().filter(|l| l.pid == pid).count() >= sys::LINES {
+                return Err(Error::Full);
+            }
+            all.push(Line { pid, id, stream: None });
+        }
+        let run = move || {
+            let got = crate::net::http::Stream::open(&url).map(|s| alloc::sync::Arc::new(crate::sync::Mutex::new(s))).map_err(|_| Error::Io);
+            // Given up meanwhile: closed when `got` goes, outside the lock.
+            let mut got = Some(got);
+            if let Some(l) = LINES.lock().iter_mut().find(|l| l.id == id) {
+                l.stream = got.take();
+            }
+        };
+        if task::spawn_big("line", 256 << 10, run).is_none() {
+            LINES.lock().retain(|l| l.id != id);
+            return Err(Error::NoMemory);
+        }
+        return Ok(id);
+    }
+    if a[0] == sys::LINE_CLOSE {
+        let gone = {
+            let mut all = LINES.lock();
+            let i = all.iter().position(|l| l.pid == pid && l.id == a[1]).ok_or(Error::NotFound)?;
+            all.swap_remove(i)
+        };
+        drop(gone);
+        return Ok(0);
+    }
+    let stream = match &LINES.lock().iter().find(|l| l.pid == pid && l.id == a[1]).ok_or(Error::NotFound)?.stream {
+        None => return Err(Error::Timeout),
+        Some(Err(e)) => return Err(*e),
+        Some(Ok(s)) => s.clone(),
+    };
+    match a[0] {
+        sys::LINE_READ => {
+            let mut got = alloc::vec![0u8; a[3].min(64 << 10) as usize];
+            let n = stream.lock().try_read(&mut got).map_err(|_| Error::Io)?.ok_or(Error::Timeout)?;
+            user_slice_mut(a[2], n as u64)?.copy_from_slice(&got[..n]);
+            Ok(n as u64)
+        }
+        sys::LINE_WRITE => {
+            let data = user_slice(a[2], a[3].min(16 << 20))?.to_vec();
+            stream.lock().write(&data).map_err(|_| Error::Io)?;
+            Ok(0)
+        }
+        _ => Err(Error::InvalidName),
+    }
+}
+
 fn sound_end(pid: u32) {
     let ended: Vec<Sound> = {
         let mut all = SOUNDS.lock();
@@ -2956,7 +3042,7 @@ fn http_request(req: &[u8], agent: Option<String>, going: &mut dyn FnMut() -> bo
     let head = core::str::from_utf8(&req[..split]).map_err(|_| Error::InvalidName)?;
     let mut lines = head.split('\n');
     let (method, url) = lines.next().and_then(|l| l.split_once(' ')).ok_or(Error::InvalidName)?;
-    if !matches!(method, "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD")
+    if !matches!(method, "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS")
         || !(url.starts_with("http://") || url.starts_with("https://"))
     {
         return Err(Error::InvalidName);

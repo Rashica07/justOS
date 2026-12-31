@@ -2509,7 +2509,9 @@ impl Desktop {
                 self.go(l, back);
                 return true;
             }
-            if self.sh.fs.esc_exits(true) {
+            // A program that asked for the whole screen hears of it itself.
+            let bare = self.sh.fs.window.and_then(|id| self.window(id)).is_some_and(|w| w.app.bare());
+            if !bare && self.sh.fs.esc_exits(true) {
                 if let Some(id) = self.sh.fs.window {
                     self.full(l, id);
                 }
