@@ -343,6 +343,8 @@ pub fn offer(disk: &Arc<Disk>) {
             .inspect_err(|e| {
                 crate::warn!("fs", "{}: ext volume not mounted: {e}", disk.name);
             })
+    } else if let Ok(iso) = justiso::IsoFs::mount(Box::new(dev) as Box<dyn BlockDevice + Send>) {
+        Ok(Box::new(iso) as VolFs)
     } else {
         return;
     };

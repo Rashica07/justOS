@@ -293,6 +293,7 @@ dependencies = [
  "justfs",
  "justgfx",
  "justimage",
+ "justiso",
  "justjson",
  "justkit",
  "justlang",
@@ -406,6 +407,13 @@ dependencies = [
  "justmath",
  "justwebp",
  "justzip",
+]
+
+[[package]]
+name = "justiso"
+version = "0.24.0"
+dependencies = [
+ "justfs",
 ]
 
 [[package]]

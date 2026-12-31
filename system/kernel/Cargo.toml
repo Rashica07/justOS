@@ -17,6 +17,7 @@ justdk.workspace = true
 justfs.workspace = true
 justext.workspace = true
 justfat.workspace = true
+justiso.workspace = true
 justntfs.workspace = true
 justgfx.workspace = true
 justtls.workspace = true
