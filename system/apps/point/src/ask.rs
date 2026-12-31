@@ -17,7 +17,7 @@ const PAD: i32 = 20;
 const MOST_LINES: usize = 14;
 
 /// The program's side of `__host`.
-pub fn host(what: u32, said: &str) -> Option<Vec<u8>> {
+pub fn host(what: u32, said: &str, _: &[u8]) -> Option<Vec<u8>> {
     match what {
         1 => {
             let mut b = vec![0; said.parse::<usize>().ok()?.min(4096)];

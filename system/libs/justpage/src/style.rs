@@ -323,6 +323,8 @@ pub struct Style {
     pub family: Family,
     /// The names of its typefaces, as the page says them.
     pub fonts: Rc<str>,
+    /// Whether its size, or that it follows, was given in pixels.
+    pub absolute: bool,
     pub variations: Rc<str>,
     /// Its lines should be about as long as each other.
     pub balance: bool,
@@ -449,6 +451,7 @@ impl Default for Style {
             italic: false,
             family: Family::Serif,
             fonts: Rc::default(),
+            absolute: false,
             variations: Rc::default(),
             balance: false,
             line: Line::Normal,
@@ -584,6 +587,7 @@ impl Style {
         self.italic = p.italic;
         self.family = p.family;
         self.fonts = p.fonts.clone();
+        self.absolute = p.absolute;
         self.variations = p.variations.clone();
         self.balance = p.balance;
         self.line = p.line;
@@ -759,12 +763,12 @@ impl Style {
         macro_rules! side { ($f:ident, $($i:expr),*) => {{ $(self.$f[$i] = s.$f[$i].clone();)* }}; }
         match prop {
             P::Color | P::TextFillColor => take!(color),
-            P::FontSize => take!(size),
+            P::FontSize => take!(size, absolute),
             P::FontWeight => take!(bold, weight),
             P::FontStyle => take!(italic),
             P::FontFamily => take!(family, fonts),
             P::FontVariations => take!(variations),
-            P::Font => take!(size, bold, weight, italic, family, fonts, line),
+            P::Font => take!(size, absolute, bold, weight, italic, family, fonts, line),
             P::LineHeight => take!(line),
             P::TextAlign => take!(text_align),
             P::TextIndent => take!(indent),
@@ -1253,6 +1257,25 @@ impl Style {
             },
         };
         self.size = size.clamp(0.0, 500.0);
+        let v = v.trim_end();
+        if v.ends_with(|c: char| c.is_ascii_alphabetic()) && v.starts_with(|c: char| c.is_ascii_digit() || c == '.') {
+            let own = ["em", "ex", "ch"].iter().any(|u| v.ends_with(u));
+            self.absolute = !own || cx.parent.absolute;
+        } else if v.starts_with(|c: char| c.is_ascii_alphabetic()) && !v.contains('(') && !v.starts_with("smaller") && !v.starts_with("larger") {
+            self.absolute = false;
+        }
+    }
+
+    /// Letters of `monospace` and nothing else are smaller, unless their size
+    /// is in pixels: `was` tells whether they were when the size was found.
+    pub fn fit_mono(&mut self, was: bool) {
+        if self.fixed() != was && !self.absolute {
+            self.size *= if was { 16.0 / 13.0 } else { 13.0 / 16.0 };
+        }
+    }
+
+    pub fn fixed(&self) -> bool {
+        &*self.fonts == "monospace"
     }
 
     fn heavy(&mut self, weight: u16) {
@@ -2229,10 +2252,9 @@ pub fn ua(tag: &str, s: &mut Style) {
     }
 }
 
-/// Fixed width letters are smaller, once.
 fn mono(s: &mut Style) {
-    if s.family != Family::Mono {
-        s.family = Family::Mono;
-        s.size *= 13.0 / 16.0;
-    }
+    let was = s.fixed();
+    s.family = Family::Mono;
+    s.fonts = Rc::from("monospace");
+    s.fit_mono(was);
 }

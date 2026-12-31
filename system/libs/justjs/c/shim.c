@@ -240,16 +240,22 @@ static JSValue to_latin(JSContext *ctx, JSValueConst self, int argc, JSValueCons
     return text;
 }
 
-// What only the program can do: a number for what, a text; bytes or null.
-extern uint8_t *jh_host(int what, const uint8_t *text, size_t len, size_t *out);
+// What only the program can do: a number for what, a text, bytes if there are
+// any; bytes or null.
+extern uint8_t *jh_host(int what, const uint8_t *text, size_t len, const uint8_t *data, size_t size, size_t *out);
 static JSValue host(JSContext *ctx, JSValueConst self, int argc, JSValueConst *argv) {
     int what = 0;
-    size_t len, n = 0;
+    size_t len, size = 0, n = 0;
     if (JS_ToInt32(ctx, &what, argv[0])) return JS_EXCEPTION;
     const char *text = JS_ToCStringLen(ctx, &len, argv[1]);
     if (!text) return JS_EXCEPTION;
+    const uint8_t *data = argc > 2 && JS_IsObject(argv[2]) ? JS_GetUint8Array(ctx, &size, argv[2]) : 0;
+    if (!data) {
+        size = 0;
+        JS_FreeValue(ctx, JS_GetException(ctx));
+    }
     unsigned long long from = jh_now_ms();
-    uint8_t *out = jh_host(what, (const uint8_t *)text, len, &n);
+    uint8_t *out = jh_host(what, (const uint8_t *)text, len, data, size, &n);
     waited += jh_now_ms() - from;
     JS_FreeCString(ctx, text);
     if (!out) return JS_NULL;

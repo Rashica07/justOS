@@ -15,6 +15,7 @@ use alloc::vec::Vec;
 use justgfx::{Canvas, Rect};
 use justjs::Sandbox;
 use justjson::Value;
+use justpage::board::Boards;
 use justpage::caret::Spot;
 use justpage::shelf::Shelf;
 use justpage::{Hit, Look, NodeId, Page, Pictures, absolute, field_text};
@@ -123,6 +124,12 @@ pub struct Tab {
     /// The pages inside it, by the number of their element.
     pub frames: BTreeMap<u32, Rc<Frame>>,
     pub frames_dirty: BTreeSet<u32>,
+    /// What the page draws itself, on `canvas` and out of sight.
+    boards: Boards,
+    /// The pictures its scripts wait for.
+    awaited: BTreeSet<String>,
+    /// Whether another site lets the pixels of its picture be read.
+    open: BTreeSet<String>,
     /// The one with the keyboard, the one under the pointer, and the one
     /// that asked for a choice.
     pub active: Option<u32>,
@@ -246,6 +253,9 @@ impl Tab {
             wires: Wires::default(),
             frames: BTreeMap::new(),
             frames_dirty: BTreeSet::new(),
+            boards: Boards::default(),
+            awaited: BTreeSet::new(),
+            open: BTreeSet::new(),
             active: None,
             under: None,
             asks_in: None,
@@ -510,6 +520,9 @@ impl Tab {
         self.places = false;
         self.painted = None;
         self.shelf.clear();
+        self.boards.clear();
+        self.awaited.clear();
+        self.open.clear();
         self.films.clear();
         self.wires.clear();
         self.drop_frames(net);
@@ -587,7 +600,13 @@ impl Tab {
 
     fn pictures(&mut self, net: &mut Net, store: &Store) {
         for url in self.shelf.wanted() {
-            if self.asked.insert(url.clone()) {
+            if url.starts_with("blob:") {
+                if self.asked.insert(url.clone()) {
+                    self.call(&format!("__page.blobPicture({})", quote(&url)));
+                    self.page.stale();
+                    self.painted = None;
+                }
+            } else if self.asked.insert(url.clone()) {
                 if store.blocked(&url, &self.url) {
                     self.shelf.put(&url, &[]);
                 } else {
@@ -664,8 +683,19 @@ impl Tab {
                 self.next = 0;
             }
             Want::Picture => {
-                let data = d.got.ok().filter(|g| g.status < 400).map_or_else(|| Rc::new(Vec::new()), |g| g.body);
-                if self.shelf.put(&d.url, &data) {
+                let data = d.got.ok().filter(|g| g.status < 400).map_or_else(
+                    || Rc::new(Vec::new()),
+                    |g| {
+                        let allowed = g.header("access-control-allow-origin").trim();
+                        if net::origin(&g.url) == self.origin || allowed == "*" || allowed == self.origin {
+                            self.open.insert(d.url.clone());
+                        }
+                        g.body
+                    },
+                );
+                let shown = self.shelf.put(&d.url, &data);
+                self.pictured(&d.url);
+                if shown {
                     self.page.stale();
                     if let Some(r) = &mut self.reader {
                         r.stale();
@@ -707,14 +737,39 @@ impl Tab {
         self.next = 0;
     }
 
+    /// What was drawn on is shown again, and only that.
+    fn boards_shown(&mut self) {
+        for id in core::mem::take(&mut self.boards.gone) {
+            self.shelf.films.remove(&id);
+        }
+        for id in self.boards.take_dirty() {
+            if let Some(b) = self.boards.all.get(&id) {
+                self.shelf.films.insert(id, b.clone());
+                self.frames_dirty.insert(id);
+            }
+        }
+    }
+
+    /// Tells the scripts that wait for a picture how large it is; 0 when
+    /// there is none.
+    fn pictured(&mut self, url: &str) {
+        if self.shelf.has(url) && self.awaited.remove(url) {
+            let (w, h) = self.shelf.size(url).unwrap_or((0.0, 0.0));
+            let open = self.open.contains(url);
+            self.call(&format!("__page.pictured({},{w},{h},{open})", quote(url)));
+            self.next = 0;
+        }
+    }
+
     pub fn call(&mut self, code: &str) -> Option<String> {
         let (w, h) = self.view();
         let look = Look { area: Rect::new(0, 0, w, h), scroll: self.scroll, caret: None, chosen: None };
         let url = if self.own { OWN } else { self.url.as_str() };
-        let mut near = Near { page: &mut self.page, shelf: &self.shelf, url, origin: &self.origin, look, changed: false, places: None, hits: None };
+        let mut near = Near { page: &mut self.page, shelf: &mut self.shelf, boards: &mut self.boards, url, origin: &self.origin, look, changed: false, places: None, hits: None };
         near.page.clock(now_ms() as f64);
-        let got = self.js.as_mut()?.eval_with(code, &mut |what, said| near.asked(what, said));
+        let got = self.js.as_mut()?.eval_with(code, &mut |what, said, data| near.asked(what, said, data));
         self.turned |= near.changed;
+        self.boards_shown();
         match got {
             Ok(s) => Some(s),
             Err(e) => {
@@ -902,6 +957,13 @@ impl Tab {
                 let good = got.is_some_and(|g| self.js.as_mut().is_some_and(|js| js.put(&g)));
                 self.call(&format!("__page.sum({id},{good})"));
                 self.next = 0;
+            } else if let Some(url) = c.get("img").as_str() {
+                self.awaited.insert(String::from(url));
+                if self.shelf.has(url) {
+                    self.pictured(url);
+                } else if c.get("lazy").as_bool() != Some(true) {
+                    self.shelf.want(url);
+                }
             } else {
                 self.wire(c, net);
             }
@@ -1950,7 +2012,8 @@ fn names(k: &KeyEvent) -> (String, String) {
 /// The page, for a script that asks how it looks in the middle of its work.
 struct Near<'a> {
     page: &'a mut Page,
-    shelf: &'a Shelf,
+    shelf: &'a mut Shelf,
+    boards: &'a mut Boards,
     url: &'a str,
     origin: &'a str,
     look: Look,
@@ -1960,13 +2023,54 @@ struct Near<'a> {
 }
 
 impl Near<'_> {
-    fn asked(&mut self, what: u32, said: &str) -> Option<Vec<u8>> {
+    fn asked(&mut self, what: u32, said: &str, data: &[u8]) -> Option<Vec<u8>> {
         match what {
             4..=9 => self.look(what, said).map(String::into_bytes),
             10 => net::wait(said, self.url, self.origin),
             11 | 12 => net::data(what, said, self.origin),
-            _ => crate::ask::host(what, said),
+            13..=21 => self.drawn(what, said, data),
+            _ => crate::ask::host(what, said, data),
         }
+    }
+
+    /// The page's own drawings, `board.rs`.
+    fn drawn(&mut self, what: u32, said: &str, data: &[u8]) -> Option<Vec<u8>> {
+        let mut words = said.split(' ');
+        let mut num = || words.next().and_then(|w| w.parse::<i64>().ok()).unwrap_or(0);
+        match what {
+            13 => self.boards.run(said, &self.page.meter(), self.shelf),
+            14 => {
+                let (id, x, y, w) = (num() as u32, num() as i32, num() as i32, num() as i32);
+                let part = Rect::new(num() as i32, num() as i32, num() as i32, num() as i32);
+                self.boards.write(id, (x, y), w, part, data);
+            }
+            15 => {
+                let id = num() as u32;
+                return self.boards.read(id, Rect::new(num() as i32, num() as i32, num() as i32, num() as i32));
+            }
+            16 => {
+                let (font, text) = said.split_once('\n')?;
+                return Some(self.boards.measure(font, text, &self.page.meter()).into_bytes());
+            }
+            17 => return justpage::value::color(said).map(|c| c.to_string().into_bytes()),
+            18 => {
+                let id = num() as u32;
+                let (kind, quality) = (words.next()?, words.next()?.parse().unwrap_or(-1.0));
+                return self.boards.file(id, kind, quality);
+            }
+            19 => return self.boards.inside(said)?.then(|| alloc::vec![1]),
+            20 => {
+                let c = if justimage::svg::sniff(data) { justimage::svg::decode(data) } else { justimage::decode(data) }?;
+                self.boards.put(num() as u32, &c)?;
+                return Some(format!("{} {}", c.pixel_width(), c.pixel_height()).into_bytes());
+            }
+            _ => {
+                self.shelf.put(said, data);
+                let (w, h) = self.shelf.size(said)?;
+                return Some(format!("{w} {h}").into_bytes());
+            }
+        }
+        None
     }
 
     fn look(&mut self, what: u32, said: &str) -> Option<String> {
@@ -2009,7 +2113,7 @@ impl Near<'_> {
             }
             8 => {
                 let (x, y) = (num() as i32, num() as i32);
-                let (page, shelf, look) = (&*self.page, self.shelf, self.look);
+                let (page, shelf, look) = (&*self.page, &*self.shelf, self.look);
                 let hits = self.hits.get_or_insert_with(|| page.hits(shelf, look));
                 let mut keys: Vec<String> = Vec::new();
                 for h in hits.iter().rev().filter(|h| h.rect.contains(x, y)) {

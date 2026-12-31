@@ -228,10 +228,10 @@ impl Drop for Sandbox {
 
 /// What the page's side asks of the program at once (`__host`): a number for
 /// what, a text; the answer, if there is one.
-pub type Host = fn(u32, &str) -> Option<Vec<u8>>;
+pub type Host = fn(u32, &str, &[u8]) -> Option<Vec<u8>>;
 
 /// The same, for as long as one [`Sandbox::eval_with`].
-pub type Asked<'a> = dyn FnMut(u32, &str) -> Option<Vec<u8>> + 'a;
+pub type Asked<'a> = dyn FnMut(u32, &str, &[u8]) -> Option<Vec<u8>> + 'a;
 
 static mut HOST: Option<Host> = None;
 static mut NEAR: Option<*mut Asked<'static>> = None;
@@ -242,24 +242,26 @@ pub fn set_host(f: Host) {
 }
 
 /// # Safety
-/// `text` is `len` bytes, `out` is writable. The answer is of `jh_alloc`.
+/// `text` is `len` bytes, `data` `size` or null, `out` is writable. The answer is of `jh_alloc`.
 #[no_mangle]
-unsafe extern "C" fn jh_host(what: i32, text: *const u8, len: usize, out: *mut usize) -> *mut u8 {
+unsafe extern "C" fn jh_host(what: i32, text: *const u8, len: usize, data: *const u8, size: usize, out: *mut usize) -> *mut u8 {
     // SAFETY: see above; one thread.
     let (text, host) = unsafe { (core::slice::from_raw_parts(text, len), HOST) };
     let text = String::from_utf8_lossy(text);
+    // SAFETY: as above; the page does not run meanwhile.
+    let data = if data.is_null() { &[][..] } else { unsafe { core::slice::from_raw_parts(data, size) } };
     // SAFETY: `eval_with` holds it while the page runs; taken away while it
     // is used, so that it is never borrowed twice.
     let near = unsafe { core::ptr::replace(&raw mut NEAR, None) };
     let answer = match near {
         Some(f) => {
             // SAFETY: as above.
-            let a = unsafe { (*f)(what as u32, &text) };
+            let a = unsafe { (*f)(what as u32, &text, data) };
             // SAFETY: as above.
             unsafe { NEAR = near };
             a
         }
-        None => host.and_then(|f| f(what as u32, &text)),
+        None => host.and_then(|f| f(what as u32, &text, data)),
     };
     let Some(answer) = answer else { return null_mut() };
     let to = jh_alloc(answer.len().max(1));

@@ -665,7 +665,20 @@ impl Lay<'_> {
             "img" => {
                 let src = d.get(n, "src").filter(|s| !s.is_empty());
                 let name = src.map(|u| if u.starts_with("data:") { String::from(u) } else { crate::absolute(self.base, u) }).unwrap_or_default();
-                let size = self.size_of(&name);
+                let state = self.pics.state(&name);
+                // Its words, where there is no picture.
+                if let Some(alt) = d.get(n, "alt").filter(|a| !a.trim().is_empty() && (src.is_none() || state == Some(false))) {
+                    let mut run = Run::new(Some(n), Rc::new(s.clone()));
+                    run.push(0, alt, self.meter);
+                    return Some(Kind::Lines(run));
+                }
+                // One that may wait is asked for when it comes into sight, if
+                // its room is known.
+                if state.is_none() && d.get(n, "loading") == Some("lazy") && attr("width").is_some() && attr("height").is_some() {
+                    return picture(name, None);
+                }
+                let dense = attr("data-density").filter(|k| *k > 0.0).unwrap_or(1.0);
+                let size = self.size_of(&name).map(|s| (s.0 / dense, s.1 / dense));
                 return picture(name, size);
             }
             "input" => match d.get(n, "type").unwrap_or("text").to_ascii_lowercase().as_str() {

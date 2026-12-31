@@ -9,6 +9,7 @@ extern crate alloc;
 #[cfg(test)]
 extern crate std;
 
+pub mod board;
 pub mod caret;
 pub mod css;
 mod inline;
@@ -41,6 +42,11 @@ pub type NodeId = usize;
 pub trait Pictures {
     /// How large it is; `None` until it is there.
     fn size(&self, name: &str) -> Option<(f32, f32)>;
+    /// Whether it is there, without asking for it: false for one that could
+    /// not be had, `None` while nobody knows.
+    fn state(&self, _name: &str) -> Option<bool> {
+        None
+    }
     /// The picture, for a place `w` by `h`.
     fn get(&self, name: &str, w: i32, h: i32) -> Option<Rc<Canvas>>;
     /// The film that plays in the element with this key.
@@ -383,6 +389,11 @@ impl Page {
         }
     }
 
+    /// How wide text is on this page, and with which typefaces.
+    pub fn meter(&self) -> &Meter {
+        &self.meter
+    }
+
     /// Shows another document, as the page's scripts describe it.
     pub fn load(&mut self, document: &Value, url: &str) {
         let focus = self.dom.focus.map(|f| self.dom.node(f).key);
@@ -715,7 +726,9 @@ impl Page {
         let ua = s.clone();
         let cx = Ctx { parent, ua: &ua, root, vw: self.env.w / 100.0, vh: self.env.h / 100.0, px: self.env.zoom };
         // The size of the text first: other lengths follow it.
-        let first = |p: Prop| matches!(p, Prop::FontSize | Prop::Font);
+        let first = |p: Prop| matches!(p, Prop::FontSize | Prop::Font | Prop::FontFamily);
+        let sized = list.iter().any(|d| matches!(d.prop, Prop::FontSize | Prop::Font));
+        let was = if sized { parent.fixed() } else { s.fixed() };
         for pass in [true, false] {
             for d in list.iter().filter(|d| d.prop != Prop::Custom && (first(d.prop) == pass)) {
                 if d.vars {
@@ -725,6 +738,9 @@ impl Page {
                 } else {
                     s.apply(d.prop, &d.value, &cx);
                 }
+            }
+            if pass {
+                s.fit_mono(was);
             }
         }
         s

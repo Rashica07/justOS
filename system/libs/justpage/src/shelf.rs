@@ -57,6 +57,16 @@ impl Shelf {
         copies.pixels = 0;
     }
 
+    /// A picture as it is, or, where it is drawn again at every size, as
+    /// large as asked.
+    pub fn whole(&self, name: &str, w: i32, h: i32) -> Option<Rc<Canvas>> {
+        match self.kept.get(name)? {
+            Kept::Raster(c) => Some(c.clone()),
+            Kept::Vector(..) => self.get(name, w, h),
+            Kept::Nothing => None,
+        }
+    }
+
     pub fn has(&self, name: &str) -> bool {
         self.kept.contains_key(name)
     }
@@ -68,6 +78,11 @@ impl Shelf {
 
     pub fn clear(&mut self) {
         *self = Shelf::default();
+    }
+
+    /// Asks for a picture that is not shown yet.
+    pub fn want(&self, name: &str) {
+        self.miss(name);
     }
 
     fn miss(&self, name: &str) {
@@ -86,6 +101,10 @@ fn film_key(name: &str) -> Option<u32> {
 impl Pictures for Shelf {
     fn film(&self, key: u32) -> Option<&dyn Film> {
         self.films.get(&key).map(|f| &**f)
+    }
+
+    fn state(&self, name: &str) -> Option<bool> {
+        self.kept.get(name).map(|k| !matches!(k, Kept::Nothing))
     }
 
     fn size(&self, name: &str) -> Option<(f32, f32)> {

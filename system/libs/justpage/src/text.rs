@@ -116,10 +116,9 @@ impl Cut {
         self.font.advance(g, &self.place) * self.k
     }
 
-    /// Draws a glyph with its origin at (`x`, `y`).
-    fn draw(&self, c: &mut Canvas, g: u16, x: f32, y: i32, color: u32) {
-        let k = c.scale();
-        let x = x * k as f32;
+    /// A glyph with its origin `x` pixels in, at `k` pixels per unit: how it
+    /// covers them, and where its own first one is.
+    fn mask(&self, g: u16, x: f32, k: i32) -> (Rc<Mask>, i32) {
         let whole = near_down(x);
         // A quarter of a pixel is as fine as the eye tells.
         let part = ((x - whole as f32) * 4.0) as u8 & 3;
@@ -129,8 +128,15 @@ impl Cut {
             masks.clear();
         }
         let m = masks.entry(key).or_insert_with(|| Rc::new(justfont::mask(&self.font.outline(g, &self.place), self.k * k as f32, f32::from(part) / 4.0, self.lean, self.bold * k as f32)));
+        (m.clone(), whole + m.x)
+    }
+
+    /// Draws a glyph with its origin at (`x`, `y`).
+    fn draw(&self, c: &mut Canvas, g: u16, x: f32, y: i32, color: u32) {
+        let k = c.scale();
+        let (m, x) = self.mask(g, x * k as f32, k);
         if m.w > 0 {
-            c.draw_mask_px(&m.cover, m.w, m.h, whole + m.x, y * k + m.y, color);
+            c.draw_mask_px(&m.cover, m.w, m.h, x, y * k + m.y, color);
         }
     }
 }
@@ -410,6 +416,39 @@ impl Meter {
             return self.shape(f, s, text, 0.0, |_, _| {});
         }
         text.chars().map(|c| self.atlas(f, c) + s.letter).sum()
+    }
+
+    /// The letters of `text` as they cover pixels, from `x` on: each with
+    /// where it goes, from the baseline. Those of the atlas, and where they
+    /// start, come back.
+    pub fn masks(&self, s: &Style, f: &Face, text: &str, x: f32, mut each: impl FnMut(Rc<Mask>, i32)) -> Vec<(f32, char)> {
+        let mut rest = Vec::new();
+        self.shape(f, s, text, s.word, |at, p| match p {
+            Part::Glyph(cut, g) => {
+                let (m, x) = cut.mask(g, x + at, 1);
+                each(m, x);
+            }
+            Part::Letter(c) => rest.push((x + at, c)),
+        });
+        rest
+    }
+
+    /// The outlines of `text`: each with where it starts, pixels in a unit
+    /// of it, how it leans and how much thicker it is to be.
+    pub fn outlines(&self, s: &Style, f: &Face, text: &str, mut each: impl FnMut(&[justfont::Op], f32, f32, f32, f32)) -> Vec<(f32, char)> {
+        let mut rest = Vec::new();
+        self.shape(f, s, text, s.word, |at, p| match p {
+            Part::Glyph(cut, g) => each(&cut.font.outline(g, &cut.place), at, cut.k, cut.lean, cut.bold),
+            Part::Letter(c) => rest.push((at, c)),
+        });
+        rest
+    }
+
+    /// Draws one letter of the atlas, its baseline at `y`.
+    pub fn letter_on(&self, c: &mut Canvas, f: &Face, (x, y): (i32, i32), letter: char, color: u32) {
+        if let Some(fonts) = self.fonts {
+            fonts.face_draw(c, f.index, x, y - fonts.face_metrics(f.index).1, letter.encode_utf8(&mut [0; 4]), color);
+        }
     }
 
     /// Draws `text` with its baseline at `y`.

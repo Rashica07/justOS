@@ -14,4 +14,4 @@ pub mod qoi;
 pub mod rtl;
 
 pub use font::{Font, Fonts};
-pub use gfx::{blend, mix, Canvas, Rect};
+pub use gfx::{blend, mix, Canvas, Rect, over};

@@ -1,7 +1,7 @@
 //! SVG, the part icons and logos are drawn with: paths and the basic shapes,
 //! groups, transforms, `use`, fills and strokes, linear and radial gradients
-//! and simple style sheets. Text, clip paths, masks, filters, dashes and
-//! embedded pictures are not drawn.
+//! and simple style sheets. Text, filters and embedded pictures are not
+//! drawn.
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -296,20 +296,20 @@ fn color(s: &str) -> Option<Color> {
 
 /// x' = a x + c y + e, y' = b x + d y + f.
 #[derive(Clone, Copy)]
-struct Matrix {
-    a: f64,
-    b: f64,
-    c: f64,
-    d: f64,
-    e: f64,
-    f: f64,
+pub struct Matrix {
+    pub a: f64,
+    pub b: f64,
+    pub c: f64,
+    pub d: f64,
+    pub e: f64,
+    pub f: f64,
 }
 
-const IDENTITY: Matrix = Matrix { a: 1.0, b: 0.0, c: 0.0, d: 1.0, e: 0.0, f: 0.0 };
+pub const IDENTITY: Matrix = Matrix { a: 1.0, b: 0.0, c: 0.0, d: 1.0, e: 0.0, f: 0.0 };
 
 impl Matrix {
     /// `self` after `m`.
-    fn then(self, m: Matrix) -> Matrix {
+    pub fn then(self, m: Matrix) -> Matrix {
         Matrix {
             a: self.a * m.a + self.c * m.b,
             b: self.b * m.a + self.d * m.b,
@@ -320,11 +320,11 @@ impl Matrix {
         }
     }
 
-    fn apply(&self, p: Point) -> Point {
+    pub fn apply(&self, p: Point) -> Point {
         (self.a * p.0 + self.c * p.1 + self.e, self.b * p.0 + self.d * p.1 + self.f)
     }
 
-    fn invert(&self) -> Option<Matrix> {
+    pub fn invert(&self) -> Option<Matrix> {
         let det = self.a * self.d - self.b * self.c;
         (det.abs() > 1e-12).then_some(Matrix {
             a: self.d / det,
@@ -337,7 +337,7 @@ impl Matrix {
     }
 
     /// How much it stretches lengths, at most.
-    fn stretch(&self) -> f64 {
+    pub fn stretch(&self) -> f64 {
         hypot(self.a, self.b).max(hypot(self.c, self.d))
     }
 }
@@ -372,35 +372,35 @@ fn transform(s: &str) -> Matrix {
 
 // ---- Outlines ----
 
-type Point = (f64, f64);
+pub type Point = (f64, f64);
 
-struct Sub {
-    points: Vec<Point>,
-    closed: bool,
+pub struct Sub {
+    pub points: Vec<Point>,
+    pub closed: bool,
 }
 
 /// An outline being drawn, its curves turned into short lines.
-struct Path {
-    subs: Vec<Sub>,
+pub struct Path {
+    pub subs: Vec<Sub>,
     at: Point,
     start: Point,
     total: usize,
     /// How far a line may stray from its curve, in the outline's own units.
-    near: f64,
+    pub near: f64,
 }
 
 impl Path {
-    fn new(near: f64) -> Path {
+    pub fn new(near: f64) -> Path {
         Path { subs: Vec::new(), at: (0.0, 0.0), start: (0.0, 0.0), total: 0, near }
     }
 
-    fn move_to(&mut self, p: Point) {
+    pub fn move_to(&mut self, p: Point) {
         self.subs.push(Sub { points: alloc::vec![p], closed: false });
         self.at = p;
         self.start = p;
     }
 
-    fn line_to(&mut self, p: Point) {
+    pub fn line_to(&mut self, p: Point) {
         if self.total >= MAX_POINTS {
             return;
         }
@@ -414,7 +414,7 @@ impl Path {
         self.at = p;
     }
 
-    fn cubic_to(&mut self, a: Point, b: Point, p: Point) {
+    pub fn cubic_to(&mut self, a: Point, b: Point, p: Point) {
         let o = self.at;
         let bend = |u: Point, v: Point, w: Point| hypot(u.0 - 2.0 * v.0 + w.0, u.1 - 2.0 * v.1 + w.1);
         let most = bend(o, a, b).max(bend(a, b, p));
@@ -427,7 +427,7 @@ impl Path {
         }
     }
 
-    fn quad_to(&mut self, q: Point, p: Point) {
+    pub fn quad_to(&mut self, q: Point, p: Point) {
         let o = self.at;
         let third = |from: Point| (from.0 + 2.0 / 3.0 * (q.0 - from.0), from.1 + 2.0 / 3.0 * (q.1 - from.1));
         self.cubic_to(third(o), third(p), p);
@@ -483,7 +483,7 @@ impl Path {
         self.at = p;
     }
 
-    fn close(&mut self) {
+    pub fn close(&mut self) {
         if let Some(s) = self.subs.last_mut() {
             s.closed = true;
         }
@@ -491,7 +491,7 @@ impl Path {
     }
 
     /// The `d` attribute of a path; drawing stops at the first mistake.
-    fn data(&mut self, d: &str) {
+    pub fn data(&mut self, d: &str) {
         let mut scan = Scan::new(d);
         let mut command = 0u8;
         // The second control point of the last curve, for `S` and `T`.
@@ -588,22 +588,84 @@ impl Path {
 // ---- Strokes ----
 
 #[derive(Clone, Copy, PartialEq)]
-enum Cap {
+pub enum Cap {
     Butt,
     Round,
     Square,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+pub enum Join {
+    /// A tip, no longer than this many times the pen's width.
+    Miter(f64),
+    Round,
+    Bevel,
+}
+
+/// The dashes of an outline: `lens` are the lengths drawn and left out in
+/// turn, the first `from` of them gone already.
+pub fn dashes(path: &Path, lens: &[f64], from: f64) -> Path {
+    let mut out = Path::new(path.near);
+    let whole: f64 = lens.iter().sum::<f64>() * if lens.len() % 2 == 1 { 2.0 } else { 1.0 };
+    let bad = !whole.is_finite() || whole < 1e-3 || lens.iter().any(|l| *l < 0.0);
+    for sub in &path.subs {
+        let mut points = sub.points.clone();
+        if bad {
+            out.subs.push(Sub { points, closed: sub.closed });
+            continue;
+        }
+        if sub.closed {
+            points.push(points[0]);
+        }
+        let mut left = from - floor(from / whole) * whole;
+        let mut i = 0;
+        while left >= lens[i % lens.len()] {
+            left -= lens[i % lens.len()];
+            i += 1;
+        }
+        left = lens[i % lens.len()] - left;
+        if i % 2 == 0 {
+            out.move_to(points[0]);
+        }
+        for w in points.windows(2) {
+            let (a, b) = (w[0], w[1]);
+            let len = hypot(b.0 - a.0, b.1 - a.1);
+            let mut done = 0.0;
+            while len - done > left {
+                done += left;
+                let p = (a.0 + (b.0 - a.0) * done / len, a.1 + (b.1 - a.1) * done / len);
+                if i % 2 == 0 {
+                    out.line_to(p);
+                } else {
+                    out.move_to(p);
+                }
+                i += 1;
+                left = lens[i % lens.len()];
+                out.total += 1;
+                if out.total >= MAX_POINTS {
+                    return out;
+                }
+            }
+            left -= len - done;
+            if i % 2 == 0 {
+                out.line_to(b);
+            }
+        }
+    }
+    out
+}
+
 /// The area a pen of width `w` covers along the outline, as pieces that all
 /// turn the same way, so that filling them by winding number gives their
-/// union. Joins are round.
-fn stroke(path: &Path, w: f64, cap: Cap) -> Vec<Vec<Point>> {
+/// union.
+pub fn stroke(path: &Path, w: f64, cap: Cap, join: Join) -> Vec<Vec<Point>> {
     let half = w / 2.0;
     let mut out = Vec::new();
     let mut total = 0;
     let mut disc = Path::new(path.near);
     disc.ellipse((0.0, 0.0), (half, half));
     let disc = disc.subs.pop().map(|s| s.points).unwrap_or_default();
+    let round = |p: Point| -> Vec<Point> { disc.iter().map(|d| (d.0 + p.0, d.1 + p.1)).collect() };
     for sub in &path.subs {
         let mut points = sub.points.clone();
         if sub.closed {
@@ -611,10 +673,25 @@ fn stroke(path: &Path, w: f64, cap: Cap) -> Vec<Vec<Point>> {
         }
         points.dedup_by(|a, b| hypot(a.0 - b.0, a.1 - b.1) < 1e-9);
         let last = points.len().saturating_sub(1);
+        if last == 0 {
+            // A dot, of a line that goes nowhere.
+            if let Some(p) = points.first().filter(|_| sub.points.len() > 1 || sub.closed) {
+                match cap {
+                    Cap::Round => out.push(round(*p)),
+                    Cap::Square => out.push(alloc::vec![(p.0 - half, p.1 - half), (p.0 + half, p.1 - half), (p.0 + half, p.1 + half), (p.0 - half, p.1 + half)]),
+                    Cap::Butt => {}
+                }
+            }
+            continue;
+        }
+        let along = |i: usize| {
+            let (a, b) = (points[i], points[i + 1]);
+            let len = hypot(b.0 - a.0, b.1 - a.1);
+            ((b.0 - a.0) / len, (b.1 - a.1) / len)
+        };
         for i in 0..last {
             let (mut a, mut b) = (points[i], points[i + 1]);
-            let len = hypot(b.0 - a.0, b.1 - a.1);
-            let (ux, uy) = ((b.0 - a.0) / len, (b.1 - a.1) / len);
+            let (ux, uy) = along(i);
             if cap == Cap::Square && !sub.closed {
                 if i == 0 {
                     a = (a.0 - ux * half, a.1 - uy * half);
@@ -626,14 +703,38 @@ fn stroke(path: &Path, w: f64, cap: Cap) -> Vec<Vec<Point>> {
             let (nx, ny) = (-uy * half, ux * half);
             out.push(alloc::vec![(a.0 - nx, a.1 - ny), (b.0 - nx, b.1 - ny), (b.0 + nx, b.1 + ny), (a.0 + nx, a.1 + ny)]);
             total += 4;
-        }
-        for (i, p) in points.iter().enumerate() {
-            let end = !sub.closed && (i == 0 || i == last);
-            let wanted = if end { cap == Cap::Round } else { i < last || points.len() == 1 };
-            if wanted && total < MAX_POINTS {
-                out.push(disc.iter().map(|d| (d.0 + p.0, d.1 + p.1)).collect());
-                total += disc.len();
+            // What joins it to the next one.
+            let next = if i + 1 < last { i + 1 } else if sub.closed { 0 } else { continue };
+            let p = points[i + 1];
+            let (vx, vy) = along(next);
+            let (cross, dot) = (ux * vy - uy * vx, ux * vx + uy * vy);
+            if cross.abs() < 1e-9 && dot > 0.0 {
+                continue;
             }
+            // The parts of a curve are too little apart to be told.
+            if join == Join::Round && dot < 0.97 {
+                out.push(round(p));
+                total += disc.len();
+                continue;
+            }
+            let side = if cross > 0.0 { -half } else { half };
+            let (n1, n2) = ((p.0 - uy * side, p.1 + ux * side), (p.0 - vy * side, p.1 + vx * side));
+            let mut piece = alloc::vec![p, n1];
+            if matches!(join, Join::Miter(most) if dot > -0.9999 && 2.0 / (1.0 + dot) <= most * most) {
+                let k = side / (1.0 + dot);
+                piece.push((p.0 - (uy + vy) * k, p.1 + (ux + vx) * k));
+            }
+            piece.push(n2);
+            if cross <= 0.0 {
+                piece.reverse();
+            }
+            total += 4;
+            out.push(piece);
+        }
+        if cap == Cap::Round && !sub.closed {
+            out.push(round(points[0]));
+            out.push(round(points[last]));
+            total += disc.len() * 2;
         }
         if total >= MAX_POINTS {
             break;
@@ -704,13 +805,14 @@ fn lay_over(to: u32, p: u32) -> u32 {
     all << 24 | part(16) << 16 | part(8) << 8 | part(0)
 }
 
-/// Fills the polygons (already in pixels) with `paint` at `opacity`.
-fn fill(px: &mut [u32], w: usize, h: usize, polygons: &[Vec<Point>], even_odd: bool, paint: &Paint, opacity: f64) {
+/// How much of each pixel of a `w` by `h` picture the polygons (in pixels)
+/// cover, a row at a time: `row(y, x, cover)`, where any.
+pub fn scan(w: usize, h: usize, polygons: &[Vec<Point>], even_odd: bool, row: &mut dyn FnMut(usize, usize, &[f32])) {
     // Every edge, going down: its top, bottom, x at the top, slope, direction.
     let mut edges = Vec::new();
     for poly in polygons {
         for i in 0..poly.len() {
-            let (a, b) = (poly[i], poly[(i + 1) % poly.len()]);
+            let (a, b) = (poly[i], poly[if i + 1 == poly.len() { 0 } else { i + 1 }]);
             if a.1 == b.1 || !(a.0.is_finite() && a.1.is_finite() && b.0.is_finite() && b.1.is_finite()) {
                 continue;
             }
@@ -720,21 +822,26 @@ fn fill(px: &mut [u32], w: usize, h: usize, polygons: &[Vec<Point>], even_odd: b
             }
         }
     }
-    if edges.is_empty() {
+    if edges.is_empty() || w == 0 {
         return;
     }
-    edges.sort_by(|a, b| a.0.total_cmp(&b.0));
+    edges.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+    let samples = if edges.len() < 3000 { SAMPLES * 2 } else { SAMPLES };
+    let part = 1.0 / samples as f32;
+    let wide = w as f64;
     let first = floor(edges[0].0).max(0.0) as usize;
-    let mut cover = alloc::vec![0f64; w];
+    // How much each pixel differs from the one before it.
+    let mut steps = alloc::vec![0f32; w + 2];
+    let mut cover = alloc::vec![0f32; w];
     let mut live: Vec<usize> = Vec::new();
     let mut next = 0;
     let mut crossings: Vec<(f64, i32)> = Vec::new();
-    for row in first..h {
-        while next < edges.len() && edges[next].0 < (row + 1) as f64 {
+    for y in first..h {
+        while next < edges.len() && edges[next].0 < (y + 1) as f64 {
             live.push(next);
             next += 1;
         }
-        live.retain(|&i| edges[i].1 > row as f64);
+        live.retain(|&i| edges[i].1 > y as f64);
         if live.is_empty() {
             if next == edges.len() {
                 break;
@@ -742,16 +849,18 @@ fn fill(px: &mut [u32], w: usize, h: usize, polygons: &[Vec<Point>], even_odd: b
             continue;
         }
         let (mut low, mut high) = (w, 0);
-        for s in 0..SAMPLES {
-            let y = row as f64 + (s as f64 + 0.5) / SAMPLES as f64;
+        for s in 0..samples {
+            let at = y as f64 + (s as f64 + 0.5) / samples as f64;
             crossings.clear();
             for &i in &live {
                 let (top, bottom, x, slope, dir) = edges[i];
-                if y >= top && y < bottom {
-                    crossings.push((x + (y - top) * slope, dir));
+                if at >= top && at < bottom {
+                    crossings.push((x + (at - top) * slope, dir));
                 }
             }
-            crossings.sort_by(|a, b| a.0.total_cmp(&b.0));
+            if crossings.len() > 1 {
+                crossings.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+            }
             let mut winding = 0;
             let mut from = 0.0;
             for &(x, dir) in &crossings {
@@ -761,31 +870,50 @@ fn fill(px: &mut [u32], w: usize, h: usize, polygons: &[Vec<Point>], even_odd: b
                 if !was && inside(winding) {
                     from = x;
                 } else if was && !inside(winding) {
-                    let (a, b) = (from.clamp(0.0, w as f64), x.clamp(0.0, w as f64));
+                    let (a, b) = (from.clamp(0.0, wide), x.clamp(0.0, wide));
                     if b > a {
-                        let (i, j) = (a as usize, (ceil(b) as usize).min(w));
-                        for (k, c) in cover.iter_mut().enumerate().take(j).skip(i) {
-                            *c += (b.min((k + 1) as f64) - a.max(k as f64)) / SAMPLES as f64;
-                        }
+                        let (i, j) = (a as usize, b as usize);
+                        let (p, q) = ((a - i as f64) as f32 * part, (b - j as f64) as f32 * part);
+                        steps[i] += part - p;
+                        steps[i + 1] += p;
+                        steps[j] -= part - q;
+                        steps[j + 1] -= q;
                         low = low.min(i);
-                        high = high.max(j);
+                        high = high.max((j + 1).min(w));
                     }
                 }
             }
         }
-        for x in low..high {
-            let cov = core::mem::take(&mut cover[x]).min(1.0);
-            if cov <= 0.0 {
-                continue;
+        if low < high {
+            let mut sum = 0.0;
+            for (c, d) in cover[low..high].iter_mut().zip(&mut steps[low..high]) {
+                sum += core::mem::take(d);
+                *c = sum.clamp(0.0, 1.0);
             }
-            let c = match paint {
-                Paint::Solid(c) => *c,
-                Paint::Gradient(g) => g.color_at((x as f64 + 0.5, row as f64 + 0.5)),
-            };
-            let a = (c.a * opacity * cov).clamp(0.0, 1.0);
-            over(&mut px[row * w + x], c.rgb, (a * 255.0 + 0.5) as u32);
+            steps[high] = 0.0;
+            steps[high + 1] = 0.0;
+            row(y, low, &cover[low..high]);
         }
     }
+}
+
+/// Fills the polygons (already in pixels) with `paint` at `opacity`.
+fn fill(px: &mut [u32], w: usize, h: usize, polygons: &[Vec<Point>], even_odd: bool, paint: &Paint, opacity: f64) {
+    scan(w, h, polygons, even_odd, &mut |y, from, cover| {
+        for (i, cov) in cover.iter().enumerate() {
+            // Not what rounding left.
+            if *cov < 0.002 {
+                continue;
+            }
+            let x = from + i;
+            let c = match paint {
+                Paint::Solid(c) => *c,
+                Paint::Gradient(g) => g.color_at((x as f64 + 0.5, y as f64 + 0.5)),
+            };
+            let a = (c.a * opacity * f64::from(*cov)).clamp(0.0, 1.0);
+            over(&mut px[y * w + x], c.rgb, (a * 255.0 + 0.5) as u32);
+        }
+    });
 }
 
 /// `rgb` at alpha `a` over the pixel, neither premultiplied.
@@ -808,6 +936,9 @@ struct Style {
     stroke: String,
     stroke_width: f64,
     cap: Cap,
+    join: Join,
+    dash: Vec<f64>,
+    dash_from: f64,
     even_odd: bool,
     fill_opacity: f64,
     stroke_opacity: f64,
@@ -904,6 +1035,22 @@ impl Doc {
                 "square" => Cap::Square,
                 _ => Cap::Butt,
             };
+        }
+        if let Some(v) = own("stroke-linejoin") {
+            s.join = match v.as_str() {
+                "round" => Join::Round,
+                "bevel" => Join::Bevel,
+                _ => Join::Miter(4.0),
+            };
+        }
+        if let (Join::Miter(m), Some(v)) = (&mut s.join, own("stroke-miterlimit").and_then(|v| length(&v, 1.0))) {
+            *m = v;
+        }
+        if let Some(v) = own("stroke-dasharray") {
+            s.dash = if v == "none" { Vec::new() } else { numbers(&v) };
+        }
+        if let Some(v) = own("stroke-dashoffset").and_then(|v| length(&v, 1.0)) {
+            s.dash_from = v;
         }
         if let Some(v) = own("fill-rule") {
             s.even_odd = v == "evenodd";
@@ -1027,7 +1174,8 @@ impl Doc {
         }
         if style.stroke_width > 0.0 {
             if let Some(paint) = self.paint(&style.stroke, style, m, bounds) {
-                let polygons = device(stroke(path, style.stroke_width, style.cap));
+                let cut = (!style.dash.is_empty()).then(|| dashes(path, &style.dash, style.dash_from));
+                let polygons = device(stroke(cut.as_ref().unwrap_or(path), style.stroke_width, style.cap, style.join));
                 fill(&mut self.px, self.w, self.h, &polygons, false, &paint, style.opacity * style.stroke_opacity);
             }
         }
@@ -1052,7 +1200,7 @@ impl Doc {
         let mut above_px = core::mem::replace(&mut self.px, blank2);
         for (i, id) in cuts.into_iter().enumerate() {
             let Some(id) = id else { continue };
-            let plain = Style { fill: "black".into(), stroke: "none".into(), stroke_width: 1.0, cap: Cap::Butt, even_odd: false, fill_opacity: 1.0, stroke_opacity: 1.0, opacity: 1.0, color: BLACK, hidden: false };
+            let plain = Style { fill: "black".into(), stroke: "none".into(), stroke_width: 1.0, cap: Cap::Butt, join: Join::Miter(4.0), dash: Vec::new(), dash_from: 0.0, even_odd: false, fill_opacity: 1.0, stroke_opacity: 1.0, opacity: 1.0, color: BLACK, hidden: false };
             let style = self.style(id, &plain);
             let whole = self.property(id, if i == 0 { "clipPathUnits" } else { "maskContentUnits" }).as_deref() != Some("objectBoundingBox");
             let light = i == 1 && self.property(id, "mask-type").as_deref() != Some("alpha");
@@ -1242,6 +1390,9 @@ fn render(nodes: Vec<Node>, w: f64, h: f64, scale: f64) -> Option<Canvas> {
         stroke: "none".into(),
         stroke_width: 1.0,
         cap: Cap::Butt,
+        join: Join::Miter(4.0),
+        dash: Vec::new(),
+        dash_from: 0.0,
         even_odd: false,
         fill_opacity: 1.0,
         stroke_opacity: 1.0,

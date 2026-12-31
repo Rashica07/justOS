@@ -16,6 +16,7 @@ bench = false
 justrt.workspace = true
 justui.workspace = true
 justgfx.workspace = true
+justimage.workspace = true
 justkit.workspace = true
 justjs.workspace = true
 justpage.workspace = true
