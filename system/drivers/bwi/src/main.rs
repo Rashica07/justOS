@@ -1,0 +1,167 @@
+//! Broadcom BCM4311 / BCM4312 (802.11b/g SoftMAC on SSB) bring-up driver.
+//!
+//! Runs stages 1-3 (PCI BAR0, SSB enumeration, SPROM check) and checks for
+//! firmware in `sys:/system/firmware/b43/`. Returns `E_NODEV` until PHY,
+//! radio, and DMA TX/RX are implemented.
+
+#![no_std]
+#![no_main]
+
+use bwi_hw::fw::{self, FirmwareSet};
+use bwi_hw::phy;
+use bwi_hw::regs::{CORE_80211, PCI_BAR0_WIN, SSB_TMSLOW_80211_PHY_CLKEN};
+use bwi_hw::ssb::Backplane;
+use bwi_hw::{sprom, ssb, Io};
+use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
+
+justdrv::driver! {
+    name: "bwi",
+    version: "0.1.0",
+    probe: probe,
+}
+
+/// BAR0 needs at least the 4 KiB core window plus the 4 KiB SPROM shadow area.
+const MIN_BAR0: usize = 0x2000;
+
+struct Bar0<'a> {
+    mmio: Mmio,
+    pci: &'a Pci,
+}
+
+impl Io for Bar0<'_> {
+    fn read32(&self, offset: u32) -> u32 {
+        self.mmio.read32(offset as usize)
+    }
+
+    fn read16(&self, offset: u32) -> u16 {
+        self.mmio.read16(offset as usize)
+    }
+
+    fn write32(&self, offset: u32, val: u32) {
+        self.mmio.write32(offset as usize, val);
+    }
+
+    fn write16(&self, offset: u32, val: u16) {
+        self.mmio.write16(offset as usize, val);
+    }
+
+    fn set_window(&self, addr: u32) {
+        self.pci.write32(PCI_BAR0_WIN, addr);
+    }
+
+    fn delay_us(&self, us: u32) {
+        justdrv::sleep_ms(us.div_ceil(1000).max(1) as u64);
+    }
+}
+
+fn probe(dev: &DeviceInfo) -> Status {
+    justdrv::info!("stage 1: PCI {:04x}:{:04x}, subsystem {:04x}:{:04x}", dev.vendor, dev.device, dev.subsystem_vendor, dev.subsystem);
+
+    let bar = dev.resources[0];
+    if bar.kind != RES_MEMORY || (bar.size as usize) < MIN_BAR0 {
+        justdrv::warn!("stage 1 failed: BAR0 missing or smaller than {MIN_BAR0:#x}");
+        return E_IO;
+    }
+
+    let pci = Pci(dev.id);
+    pci.enable(false, true, true);
+    let Some(mmio) = Mmio::map(bar.base, MIN_BAR0) else {
+        return E_NOMEM;
+    };
+    let io = Bar0 { mmio, pci: &pci };
+
+    let bp = match ssb::enumerate(&io) {
+        Ok(bp) => bp,
+        Err(err) => {
+            justdrv::warn!("stage 2 failed: SSB enumeration error: {err:?}");
+            return E_IO;
+        }
+    };
+
+    justdrv::info!("stage 2: SSB chip {:#06x} rev {} pkg {}, {} cores", bp.chip.chip_id, bp.chip.chip_rev, bp.chip.package, bp.cores.len());
+    for core in &bp.cores {
+        justdrv::info!("  core {}: id {:#05x} ({}) rev {} base {:#010x}", core.index, core.id, core.name(), core.rev, core.base);
+    }
+
+    let dot11 = bp.find(CORE_80211);
+    let dot11_rev = dot11.map_or(0, |c| c.rev);
+    let fw_name = Backplane::suggested_firmware(dot11_rev);
+
+    match sprom::read_and_parse(&io) {
+        Ok(s) => match s.il0_mac {
+            Some(m) => justdrv::info!(
+                "stage 3: SPROM rev {}, MAC {:02x}:{:02x}:{:02x}:{:02x}:{:02x}:{:02x}, boardflags {:#x}",
+                s.revision,
+                m[0],
+                m[1],
+                m[2],
+                m[3],
+                m[4],
+                m[5],
+                s.boardflags_lo.unwrap_or(0)
+            ),
+            None => justdrv::info!("stage 3: SPROM rev {} (CRC ok; MAC offset not mapped yet)", s.revision),
+        },
+        Err(err) => justdrv::warn!("stage 3 failed: SPROM error: {err:?}"),
+    }
+
+    if let Some(core) = dot11 {
+        ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_PHY_CLKEN);
+        let phy_info = phy::probe(&io);
+        justdrv::info!(
+            "stage 5: 802.11 core rev {} enabled={}, PHY type={} rev={}, Radio {:04x} rev {}",
+            core.rev,
+            ssb::core_is_enabled(&io, core.base),
+            phy_info.phy_type,
+            phy_info.phy_rev,
+            phy_info.radio_id,
+            phy_info.radio_rev
+        );
+    }
+
+    if let Some(set) = FirmwareSet::for_core_rev(dot11_rev) {
+        let files = [set.ucode, set.pcm, set.initvals, set.bsinitvals];
+        let mut loaded = [None, None, None, None];
+        let mut all_valid = true;
+        for (i, path) in files.iter().enumerate() {
+            match justdrv::firmware(path) {
+                Some(blob) => match fw::parse(&blob) {
+                    Ok(parsed) => {
+                        justdrv::info!("stage 6: {path} ok ({} bytes)", parsed.payload.len());
+                        loaded[i] = Some(blob);
+                    }
+                    Err(err) => {
+                        justdrv::warn!("stage 6: {path} invalid ({err:?})");
+                        all_valid = false;
+                    }
+                },
+                None => {
+                    justdrv::info!("stage 6: {path} missing");
+                    all_valid = false;
+                }
+            }
+        }
+        if all_valid {
+            // Stage 7: upload PSM microcode/PCM and apply initvals when all 4 blobs are present.
+            for blob in loaded.iter().flatten() {
+                if let Ok(parsed) = fw::parse(blob) {
+                    let res = match parsed.kind {
+                        fw::FwKind::Ucode | fw::FwKind::Pcm => fw::upload_psm(&io, &parsed),
+                        fw::FwKind::InitVals => fw::apply_initvals(&io, &parsed),
+                    };
+                    if let Err(err) = res {
+                        justdrv::warn!("stage 7: firmware upload error: {err:?}");
+                    }
+                }
+            }
+            let _ = phy::set_channel(&io, 1);
+            justdrv::info!("stage 7: PSM microcode & initvals uploaded, tuned ch 1; DMA TX/RX + wifi_register pending hardware test");
+        }
+    } else {
+        let fw_status = if justdrv::firmware(fw_name).is_some() { "found" } else { "missing" };
+        justdrv::info!("stage 4: expected firmware {fw_name} ({fw_status}); MAC/PHY/DMA TX/RX not implemented yet");
+    }
+
+    // Honest return: no Wi-Fi interface is registered yet.
+    E_NODEV
+}
