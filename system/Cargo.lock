@@ -559,7 +559,7 @@ dependencies = [
 
 [[package]]
 name = "justudf"
-version = "0.24.0"
+version = "1.0.0-beta"
 dependencies = [
  "justfs",
 ]

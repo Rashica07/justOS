@@ -219,6 +219,8 @@ impl Display {
     fn write_row(&self, x: i32, y: i32, src: &[u32]) {
         let level = if DARK.load(core::sync::atomic::Ordering::Acquire) {
             0
+        } else if crate::dev::display::has_backlight() && !crate::acpi::backlight::active() {
+            100 // the panel does it, the dimmed one too
         } else if DIMMED.load(core::sync::atomic::Ordering::Acquire) {
             brightness().min(25)
         } else if crate::acpi::backlight::active() {
@@ -602,7 +604,7 @@ pub fn set_screen_off(off: bool) {
             crate::dev::display::set_power(false);
         } else {
             crate::dev::display::set_power(true);
-            crate::dev::display::set_backlight(brightness() as u8);
+            panel_backlight();
         }
         REDRAW.store(true, core::sync::atomic::Ordering::Release);
         crate::dev::input::wake_gui_soon();
@@ -612,8 +614,7 @@ pub fn set_screen_off(off: bool) {
 pub fn set_dimmed(dim: bool) {
     let was = DIMMED.swap(dim, core::sync::atomic::Ordering::AcqRel);
     if was != dim {
-        let lvl = if dim { brightness().min(25) } else { brightness() };
-        crate::dev::display::set_backlight(lvl as u8);
+        panel_backlight();
         REDRAW.store(true, core::sync::atomic::Ordering::Release);
         crate::dev::input::wake_gui_soon();
     }
@@ -637,6 +638,9 @@ pub fn after_sleep() {
     REDRAW.store(true, core::sync::atomic::Ordering::Release);
     // The firmware may have put the backlight back to its own.
     crate::acpi::backlight::set(brightness() as u8);
+    // It may have gone to sleep with the panel off.
+    crate::dev::display::set_power(true);
+    panel_backlight();
     crate::dev::input::wake_gui_soon();
 }
 
@@ -771,11 +775,18 @@ pub fn brightness() -> u32 {
 
 pub fn set_brightness(level: u32) {
     backlight_is(level);
-    let b = brightness() as u8;
-    crate::acpi::backlight::set(b);
-    if !DARK.load(core::sync::atomic::Ordering::Acquire) {
-        crate::dev::display::set_backlight(b);
+    crate::acpi::backlight::set(brightness() as u8);
+    panel_backlight();
+}
+
+/// Gives the graphics driver's backlight the brightness of now, unless the
+/// firmware's (ACPI) is in use: the two would add up.
+pub fn panel_backlight() {
+    if DARK.load(core::sync::atomic::Ordering::Acquire) || crate::acpi::backlight::active() {
+        return;
     }
+    let dim = DIMMED.load(core::sync::atomic::Ordering::Acquire);
+    crate::dev::display::set_backlight(if dim { brightness().min(25) } else { brightness() } as u8);
 }
 
 /// The brightness the screen has already.

@@ -35,11 +35,10 @@ impl Io for PortIo {
     }
 
     fn delay_us(&self, us: u32) {
-        if us >= 1000 {
-            justdrv::sleep_ms((us / 1000) as u64);
-        } else {
-            justdrv::yield_now();
+        for _ in 0..us {
+            port::io_wait(); // about a microsecond
         }
+        justdrv::yield_now();
     }
 }
 
@@ -95,15 +94,19 @@ fn probe(dev: &DeviceInfo) -> Status {
     pci.enable(true, false, false);
     let hostc16 = pci.read16(PCI_HOSTC);
     let hostc = hostc16 as u8;
-    if hostc & HOSTC_HST_EN == 0 || hostc & HOSTC_SMI_EN != 0 {
-        let updated = (hostc | HOSTC_HST_EN) & !HOSTC_SMI_EN;
-        pci.write16(PCI_HOSTC, (hostc16 & 0xFF00) | u16::from(updated));
+    if hostc & HOSTC_SMI_EN != 0 {
+        justdrv::info!("the firmware uses this SMBus itself (SMI): left alone");
+        return E_NODEV;
+    }
+    if hostc & HOSTC_HST_EN == 0 {
+        pci.write16(PCI_HOSTC, hostc16 | u16::from(HOSTC_HST_EN));
     }
 
     let smb = Smbus::new(PortIo(base));
     let mut spd_found = 0u32;
     for addr in 0x50u8..=0x53 {
-        if smb.quick_probe(addr) {
+        // Read, never the quick write: it can damage the EEPROM of some laptops.
+        if smb.read_byte(addr).is_ok() {
             spd_found += 1;
             justdrv::debug!("SPD EEPROM present at {addr:#04x}");
         }

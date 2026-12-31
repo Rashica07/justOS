@@ -120,11 +120,20 @@ pub fn register_wait(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Statu
 
 /// Registers optional DPMS power and hardware backlight controls for `display`.
 pub fn register_power(display: u32, power: DisplayPower) -> Status {
-    let mut c = CONTROLLERS.lock();
-    let Some(ctl) = c.get_mut(display as usize).and_then(|s| s.as_mut()) else { return E_INVAL };
-    ctl.power = Some(power);
+    {
+        let mut c = CONTROLLERS.lock();
+        let Some(ctl) = c.get_mut(display as usize).and_then(|s| s.as_mut()) else { return E_INVAL };
+        ctl.power = Some(power);
+    }
+    // The picture is no longer dimmed for it: the panel takes the level.
+    crate::gui::panel_backlight();
     crate::info!("display", "display{display}: hardware power/backlight controls registered");
     OK
+}
+
+/// Whether a driver sets the panel's backlight.
+pub fn has_backlight() -> bool {
+    CONTROLLERS.lock().iter().flatten().any(|c| c.power.is_some_and(|p| p.set_backlight.is_some()))
 }
 
 /// Turns display hardware power (DPMS / panel backlight) on or off on any

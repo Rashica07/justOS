@@ -16,6 +16,9 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Mutex, Pc
 
 /// The legacy brightness, a byte the firmware and the panel's PWM use.
 const LBB: u16 = 0xF4;
+/// Backlight PWM control 2: bit 31 the PWM runs, bit 30 `LBB` scales it
+/// (without it the byte does nothing).
+const BLC_CTL2: usize = 0x61250;
 
 struct Laptop {
     pci: Pci,
@@ -142,7 +145,7 @@ pub fn start(dev: &DeviceInfo, screen: Framebuffer, name: &str) -> bool {
     let n = justdrv::display_register(dev.id, desc);
     if n >= 0 {
         justdrv::display_wait(n as u32, ctx, wait);
-        if init_lbb > 0 {
+        if init_lbb > 0 && l.regs.0.read32(BLC_CTL2) >> 30 == 0b11 {
             justdrv::display_power(n as u32, ctx, Some(set_power), Some(set_backlight));
         }
     }

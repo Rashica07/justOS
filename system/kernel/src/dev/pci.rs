@@ -245,33 +245,38 @@ fn scan_bus(bus: u8, visited: &mut [bool; 256], queue: &mut Vec<u8>, out: &mut V
     }
 }
 
-/// Every PCI function reachable from the root host bridges and their
-/// PCI-to-PCI / CardBus bridges (avoids probing 256 buses on every periodic
-/// hotplug scan while preserving bridge and hotplug discovery).
+/// The buses that no bridge leads to (bus 0, and those of other host
+/// bridges), found by the first scan.
+static ROOTS: IrqLock<Vec<u8>> = IrqLock::new(Vec::new());
+
+/// Every PCI function: the root buses and what is behind their bridges. The
+/// first scan also asks every other bus, as some machines have root buses
+/// that nothing on bus 0 tells of; the periodic ones need not.
 pub fn scan() -> Vec<DeviceInfo> {
     let mut out = Vec::new();
     let mut visited = [false; 256];
-    let mut queue = Vec::new();
-
-    // Bus 0 is always present; a multi-function host bridge at 00:00.x may
-    // expose additional root buses (one per present function).
-    visited[0] = true;
-    queue.push(0u8);
-    if read32(0, 0) & 0xFFFF != 0xFFFF && read(0, 0x0E, 1) & 0x80 != 0 {
-        for func in 1..8u8 {
-            if read32(u32::from(func), 0) & 0xFFFF != 0xFFFF && !visited[func as usize] {
-                visited[func as usize] = true;
-                queue.push(func);
-            }
+    let known = ROOTS.lock().clone();
+    let first = known.is_empty();
+    let mut roots = Vec::new();
+    for root in if first { (0..=255).collect() } else { known } {
+        if visited[root as usize] {
+            continue;
+        }
+        visited[root as usize] = true;
+        let before = out.len();
+        let mut queue = alloc::vec![root];
+        while let Some(bus) = queue.pop() {
+            scan_bus(bus, &mut visited, &mut queue, &mut out);
+        }
+        if root == 0 || out.len() > before {
+            roots.push(root);
         }
     }
-
-    let mut i = 0;
-    while i < queue.len() {
-        let bus = queue[i];
-        i += 1;
-        scan_bus(bus, &mut visited, &mut queue, &mut out);
+    if first {
+        *ROOTS.lock() = roots;
     }
+    // In the order of their places, which numbers the devices.
+    out.sort_by_key(|d| d.location);
     out
 }
 

@@ -231,6 +231,11 @@ fn try_synaptics() -> Option<bool> {
         return None;
     }
     let caps = synaptics_query(0x02).unwrap_or([0, 0, 0]);
+    // A pad that passes a pointing stick on (ThinkPads) stays a plain mouse:
+    // the stick's packets would have to be unpacked.
+    if caps[2] & 0x80 != 0 {
+        return None;
+    }
     let w_mode = (caps[0] & 0x80) != 0;
     // Mode byte: bit 7 = absolute mode, bit 6 = high rate (80/s), bit 0 = W-mode.
     let mode = 0xC0 | u8::from(w_mode);

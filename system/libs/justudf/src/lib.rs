@@ -137,6 +137,23 @@ fn decode_dstring(field: &[u8]) -> String {
     String::from(decode_cs0(&field[..n]).trim())
 }
 
+/// An extent that was never written: it reads as zeros.
+const HOLE: u32 = u32::MAX;
+
+/// The (block, bytes) of an allocation descriptor; none if it is empty.
+fn extent(ad: &[u8]) -> Result<Option<(u32, u32)>> {
+    let raw = le32(&ad[0..4]);
+    let len = raw & 0x3FFF_FFFF;
+    match raw >> 30 {
+        _ if len == 0 => Ok(None),
+        0 => Ok(Some((le32(&ad[4..8]), len))),
+        // More descriptors in another block: not followed, so not a file to
+        // show with wrong contents.
+        3 => Err(Error::Corrupt),
+        _ => Ok(Some((HOLE, len))),
+    }
+}
+
 /// Fast probe for a UDF Volume Recognition Sequence (`BEA01` + `NSR02`/`NSR03`).
 pub fn probe(dev: &mut dyn BlockDevice) -> bool {
     let mut sec = [0u8; 8];
@@ -186,7 +203,7 @@ impl UdfFs {
         let count = (mvds_len / sector_size).min(64);
         let mut desc = vec![0u8; sector_size as usize];
         for i in 0..count {
-            let off = u64::from(mvds_loc + i) * u64::from(sector_size);
+            let off = (u64::from(mvds_loc) + u64::from(i)) * u64::from(sector_size);
             read_bytes(&mut *dev, off, &mut desc)?;
             let Some(tid) = tag_id(&desc) else { continue };
             match tid {
@@ -220,7 +237,7 @@ impl UdfFs {
         }
 
         let mut fsd = vec![0u8; block_size as usize];
-        read_bytes(&mut *dev, u64::from(part_start + fsd_rel) * u64::from(block_size), &mut fsd)?;
+        read_bytes(&mut *dev, (u64::from(part_start) + u64::from(fsd_rel)) * u64::from(block_size), &mut fsd)?;
         if tag_id(&fsd) != Some(TAG_FSD) || fsd.len() < 416 {
             return Err(Error::Corrupt);
         }
@@ -283,12 +300,7 @@ impl UdfFs {
                 // Short allocation descriptors (8 bytes each)
                 let mut exts = Vec::new();
                 for chunk in ad_slice.as_chunks::<8>().0 {
-                    let raw_len = le32(&chunk[0..4]);
-                    let len = raw_len & 0x3FFF_FFFF;
-                    let pos = le32(&chunk[4..8]);
-                    if len > 0 {
-                        exts.push((pos, len));
-                    }
+                    exts.extend(extent(chunk)?);
                 }
                 DataLoc::Extents(exts)
             }
@@ -296,12 +308,7 @@ impl UdfFs {
                 // Long allocation descriptors (16 bytes each)
                 let mut exts = Vec::new();
                 for chunk in ad_slice.as_chunks::<16>().0 {
-                    let raw_len = le32(&chunk[0..4]);
-                    let len = raw_len & 0x3FFF_FFFF;
-                    let pos = le32(&chunk[4..8]);
-                    if len > 0 {
-                        exts.push((pos, len));
-                    }
+                    exts.extend(extent(chunk)?);
                 }
                 DataLoc::Extents(exts)
             }
@@ -334,8 +341,13 @@ impl UdfFs {
                     }
                     let within = offset.saturating_sub(cursor);
                     let take = ((ext_len - within) as usize).min(max_read - copied);
-                    let byte_off = self.block_off(blk) + within;
-                    read_bytes(&mut *self.dev, byte_off, &mut out[copied..copied + take])?;
+                    let part = &mut out[copied..copied + take];
+                    if blk == HOLE {
+                        part.fill(0);
+                    } else {
+                        let byte_off = self.block_off(blk) + within;
+                        read_bytes(&mut *self.dev, byte_off, part)?;
+                    }
                     copied += take;
                     cursor = ext_end;
                     if copied >= max_read {
@@ -664,5 +676,15 @@ mod tests {
         let idx = fs.lookup("BDMV/INDEX.BDMV").expect("lookup BDMV/INDEX.BDMV");
         let n = fs.read(idx, 0, &mut buf).expect("read INDEX.BDMV");
         assert_eq!(&buf[..n], b"INDX0200");
+    }
+
+    #[test]
+    fn extents_never_written_or_continued() {
+        let ad = |kind: u32, len: u32| [(kind << 30 | len).to_le_bytes(), 7u32.to_le_bytes()].concat();
+        assert_eq!(extent(&ad(0, 100)).unwrap(), Some((7, 100)));
+        assert_eq!(extent(&ad(1, 100)).unwrap(), Some((HOLE, 100)));
+        assert_eq!(extent(&ad(2, 100)).unwrap(), Some((HOLE, 100)));
+        assert_eq!(extent(&ad(0, 0)).unwrap(), None);
+        assert!(extent(&ad(3, 100)).is_err());
     }
 }

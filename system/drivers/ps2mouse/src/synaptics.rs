@@ -37,7 +37,9 @@ pub fn decode(p: &[u8; 6]) -> Option<Packet> {
     let y = ((u16::from(p[3] & 0x20)) << 7) | ((u16::from(p[1] & 0xF0)) << 4) | u16::from(p[5]);
     let z = p[2];
     let w = ((p[0] & 0x30) >> 2) | ((p[0] & 0x04) >> 1) | ((p[3] & 0x04) >> 2);
-    let left = (p[0] & 0x01) != 0;
+    // Pads that are one button report it as the middle one: the difference
+    // between the two copies of the bit.
+    let left = (p[0] | (p[0] ^ p[3])) & 0x01 != 0;
     let right = (p[0] & 0x02) != 0;
     Some(Packet { x, y, z, w, left, right })
 }
@@ -48,6 +50,9 @@ const RIGHT_EDGE_X: u16 = 4900;
 const MAX_DELTA: i32 = 800;
 const MOVE_DIV: i32 = 12;
 const SCROLL_STEP: i32 = 140;
+/// A tap: at most this many packets (80 a second) and this much movement.
+const TAP_PACKETS: u32 = 16;
+const TAP_TRAVEL: i32 = 160;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Mode {
@@ -66,6 +71,9 @@ pub struct Tracker {
     rem_y: i32,
     scroll_y: i32,
     scroll_x: i32,
+    /// Packets since the finger landed, and how far it went.
+    packets: u32,
+    travel: i32,
     pub w_mode: bool,
 }
 
@@ -79,6 +87,8 @@ impl Tracker {
             rem_y: 0,
             scroll_y: 0,
             scroll_x: 0,
+            packets: 0,
+            travel: 0,
             w_mode: true,
         }
     }
@@ -99,6 +109,11 @@ impl Tracker {
 
         let touching = if self.mode == Mode::Idle { pkt.z >= TOUCH_ON_Z } else { pkt.z >= TOUCH_OFF_Z };
         if !touching || (pkt.x == 0 && pkt.y == 0) {
+            // In this mode the pad leaves the tap to us. The button goes up
+            // with the next packet: they go on for a second.
+            if self.mode == Mode::Move && self.packets <= TAP_PACKETS && self.travel < TAP_TRAVEL {
+                out.buttons |= 1;
+            }
             self.reset();
             return out;
         }
@@ -117,6 +132,8 @@ impl Tracker {
             self.rem_y = 0;
             self.scroll_x = 0;
             self.scroll_y = 0;
+            self.packets = 0;
+            self.travel = 0;
             self.mode = if two_fingers {
                 Mode::TwoFingerScroll
             } else if pkt.x >= RIGHT_EDGE_X {
@@ -125,6 +142,11 @@ impl Tracker {
                 Mode::Move
             };
             return out;
+        }
+
+        self.packets = self.packets.saturating_add(1);
+        if two_fingers || pkt.left || pkt.right {
+            self.travel = TAP_TRAVEL; // no tap any more
         }
 
         // Switch seamlessly into two-finger scroll if a second finger lands.
@@ -148,6 +170,7 @@ impl Tracker {
         let raw_dy = i32::from(pkt.y) - i32::from(self.last_y);
         self.last_x = pkt.x;
         self.last_y = pkt.y;
+        self.travel = self.travel.saturating_add(raw_dx.abs() + raw_dy.abs());
 
         if raw_dx.abs() > MAX_DELTA || raw_dy.abs() > MAX_DELTA {
             return out;
@@ -202,7 +225,7 @@ mod tests {
             | (u8::from(right) << 1);
         let b1 = ((y >> 4) as u8 & 0xF0) | ((x >> 8) as u8 & 0x0F);
         let b2 = z;
-        let b3 = 0xC0 | ((y >> 7) as u8 & 0x20) | ((x >> 8) as u8 & 0x10) | ((w & 0x01) << 2);
+        let b3 = 0xC0 | ((y >> 7) as u8 & 0x20) | ((x >> 8) as u8 & 0x10) | ((w & 0x01) << 2) | u8::from(left) | (u8::from(right) << 1);
         let b4 = (x & 0xFF) as u8;
         let b5 = (y & 0xFF) as u8;
         [b0, b1, b2, b3, b4, b5]
@@ -236,5 +259,27 @@ mod tests {
         let _ = tr.feed(decode(&encode(5100, 3500, 55, 4, false, false)).unwrap());
         let o = tr.feed(decode(&encode(5100, 3200, 55, 4, false, false)).unwrap());
         assert_eq!((o.dx, o.dy, o.wheel), (0, 0, 2));
+    }
+
+    #[test]
+    fn a_short_touch_is_a_click() {
+        let touch = |tr: &mut Tracker, packets: usize, step: u16| {
+            for i in 0..packets as u16 {
+                tr.feed(decode(&encode(3000 + i * step, 3000, 50, 4, false, false)).unwrap());
+            }
+            let up = decode(&encode(0, 0, 0, 4, false, false)).unwrap();
+            (tr.feed(up).buttons, tr.feed(up).buttons)
+        };
+        let mut tr = Tracker::new();
+        assert_eq!(touch(&mut tr, 8, 1), (1, 0)); // pressed, then up
+        assert_eq!(touch(&mut tr, 40, 1), (0, 0)); // rested
+        assert_eq!(touch(&mut tr, 8, 60), (0, 0)); // moved
+    }
+
+    #[test]
+    fn a_pad_that_is_a_button_clicks() {
+        let mut raw = encode(3000, 3000, 50, 4, false, false);
+        raw[3] |= 1;
+        assert!(decode(&raw).unwrap().left);
     }
 }

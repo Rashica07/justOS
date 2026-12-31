@@ -332,6 +332,15 @@ impl Channel {
         }
         port::outsw(self.base + DATA, &pkt);
 
+        if out.is_empty() {
+            // No data: the status comes at once, or when the drive is done.
+            self.delay();
+            return match self.wait_not_busy(10_000) {
+                Ok(st) if st & (ERR | DF) != 0 => E_IO,
+                Ok(_) => OK,
+                Err(e) => e,
+            };
+        }
         let mut done = 0usize;
         while done < out.len() {
             let st = match self.wait_not_busy(10_000) {
@@ -638,13 +647,21 @@ fn probe(dev: &DeviceInfo) -> Status {
                     let tur_cdb = [0x00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // TEST UNIT READY
                     let cap_cdb = [0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // READ CAPACITY(10)
                     let mut cap = [0u8; 8];
-                    // Give a spinning-up optical drive up to ~2.5 s (and clear UNIT ATTENTION).
-                    for attempt in 0..5 {
+                    let sense_cdb = [0x03, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0]; // REQUEST SENSE
+                    // A disc that is spinning up gets a few seconds; an empty
+                    // drive says so, and is not waited for.
+                    for _ in 0..8 {
                         if channel.lock().packet_read(slave, &tur_cdb, &mut []) == OK {
                             break;
                         }
-                        if attempt < 4 {
-                            justdrv::sleep_ms(500);
+                        let mut sense = [0u8; 18];
+                        if channel.lock().packet_read(slave, &sense_cdb, &mut sense) != OK {
+                            break;
+                        }
+                        match (sense[2] & 0xF, sense[12]) {
+                            (6, _) => {} // tells of the reset: ask again
+                            (2, 0x04) => justdrv::sleep_ms(500),
+                            _ => break,
                         }
                     }
                     let sectors = if (0..3).any(|_| channel.lock().packet_read(slave, &cap_cdb, &mut cap) == OK) {
