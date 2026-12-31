@@ -42,8 +42,11 @@ const SEARCH: &str = "https://html.duckduckgo.com/html/?q=";
 const MAX_TABS: usize = 8;
 const BAR: i32 = 48;
 const STRIP: i32 = 36;
+/// How wide the bar at the side is, and its rows are tall.
+const SIDE: i32 = 224;
+const LINE: i32 = 34;
 const ZOOMS: [i32; 11] = [50, 67, 80, 90, 100, 110, 125, 150, 175, 200, 250];
-const MENUS: &str = "# File\nNuova scheda\tCtrl+T\tplus\nChiudi la scheda\tCtrl+W\tx\nRiapri la scheda chiusa\tCtrl+Shift+T\trotate-ccw\n-\nSalva la pagina\tCtrl+S\tdownload\n# Modifica\nCopia\tCtrl+C\tcopy\nIncolla\tCtrl+V\tclipboard-paste\n-\nTrova nella pagina\tCtrl+F\tsearch\n# Vista\nRicarica\tCtrl+R\trotate-cw\nVista lettura\tCtrl+Shift+R\tbook-open\n-\nIngrandisci\tCtrl++\tzoom-in\nRimpicciolisci\tCtrl+-\tzoom-out\nDimensione normale\tCtrl+0\tscan\n# Vai\nIndietro\tAlt+Left\tarrow-left\nAvanti\tAlt+Right\tarrow-right\nPagina iniziale\tAlt+Home\thouse\n-\nSegnalibri\tCtrl+B\tbookmark\nCronologia\tCtrl+H\thistory\nImpostazioni di Point\tCtrl+,\tsettings\n";
+const MENUS: &str = "# File\nNuova scheda\tCtrl+T\tplus\nChiudi la scheda\tCtrl+W\tx\nRiapri la scheda chiusa\tCtrl+Shift+T\trotate-ccw\n-\nSalva la pagina\tCtrl+S\tdownload\n# Modifica\nCopia\tCtrl+C\tcopy\nIncolla\tCtrl+V\tclipboard-paste\n-\nTrova nella pagina\tCtrl+F\tsearch\n# Vista\nRicarica\tCtrl+R\trotate-cw\nBarra laterale\t\tpanel-left\nVista lettura\tCtrl+Shift+R\tbook-open\n-\nIngrandisci\tCtrl++\tzoom-in\nRimpicciolisci\tCtrl+-\tzoom-out\nDimensione normale\tCtrl+0\tscan\n# Vai\nIndietro\tAlt+Left\tarrow-left\nAvanti\tAlt+Right\tarrow-right\nPagina iniziale\tAlt+Home\thouse\n-\nSegnalibri\tCtrl+B\tbookmark\nCronologia\tCtrl+H\thistory\nImpostazioni di Point\tCtrl+,\tsettings\n";
 
 static mut VIEW: (i32, i32) = (1000, 600);
 
@@ -117,6 +120,9 @@ enum Do {
     FindOn,
     FindEnd,
     Toast,
+    Side,
+    /// One of the places in the bar at the side.
+    Place(usize),
 }
 
 /// Something chosen in a menu over the page.
@@ -206,6 +212,9 @@ struct App {
     /// What can be pressed around the page.
     spots: Vec<(Rect, Do)>,
     pointer: (i32, i32),
+    /// Where the places of the side bar lead, and how far it scrolled.
+    places: Vec<String>,
+    down: i32,
     held: Held,
     /// The bar is to be drawn again; what lies over the page is.
     bar: bool,
@@ -256,6 +265,8 @@ fn main(args: &str) -> i32 {
         toast: None,
         spots: Vec::new(),
         pointer: (-1, -1),
+        places: Vec::new(),
+        down: 0,
         held: Held::Nothing,
         bar: true,
         over: true,
@@ -289,12 +300,17 @@ impl App {
         if self.full {
             return 0;
         }
-        BAR + if self.tabs.len() > 1 { STRIP } else { 0 } + if self.find.is_some() { 44 } else { 0 }
+        BAR + if self.tabs.len() > 1 && self.left() == 0 { STRIP } else { 0 } + if self.find.is_some() { 44 } else { 0 }
+    }
+
+    /// How much of the window the bar at the side takes.
+    fn left(&self) -> i32 {
+        if self.full || !self.store.side || self.win.width() < 760 { 0 } else { SIDE }
     }
 
     fn sized(&mut self, w: i32, h: i32) {
         // SAFETY: programs have a single thread.
-        unsafe { VIEW = (w.max(1), (h - self.top()).max(1)) };
+        unsafe { VIEW = ((w - self.left()).max(1), (h - self.top()).max(1)) };
         self.bar = true;
         self.over = true;
         self.popup = None;
@@ -405,6 +421,17 @@ impl App {
             Do::Tab(n) => self.choose(n),
             Do::Close(n) => self.close(n),
             Do::Address => {}
+            Do::Side => {
+                self.store.side = !self.store.side;
+                self.store.save_settings();
+                self.arrange();
+                self.tabs[i].repaint();
+            }
+            Do::Place(n) => {
+                if let Some(u) = self.places.get(n).cloned() {
+                    self.go(&u);
+                }
+            }
             Do::FindOn => self.look_for(1),
             Do::FindBack => self.look_for(-1),
             Do::FindEnd => self.end_find(),
@@ -444,6 +471,7 @@ impl App {
                 }
             }
             "Ricarica" => self.act(Do::Reload),
+            "Barra laterale" => self.act(Do::Side),
             "Vista lettura" => self.act(Do::Reader),
             "Ingrandisci" => self.zoom(1),
             "Rimpicciolisci" => self.zoom(-1),
@@ -577,10 +605,11 @@ impl App {
 
     /// The right button.
     fn context(&mut self, x: i32, y: i32) {
-        let top = self.top();
-        if y < top {
+        let (left, top) = (self.left(), self.top());
+        if y < top || x < left {
             return;
         }
+        let x = x - left;
         let (vw, vh) = view();
         let t = &mut self.tabs[self.at];
         t.fresh_hits(vw, vh);
@@ -610,7 +639,7 @@ impl App {
                 items.push(one(n, i, Pick::Command(n)));
             }
         }
-        self.menu(x, y, items, None, 0);
+        self.menu(x + left, y, items, None, 0);
     }
 
     fn picked(&mut self, p: Pick) {
@@ -722,10 +751,15 @@ impl App {
             return;
         }
         let (vw, vh) = view();
-        let top = self.top();
+        let (left, top) = (self.left(), self.top());
+        if x < left {
+            self.down += dy * 48;
+            self.bar = true;
+            return;
+        }
         let t = &mut self.tabs[self.at];
         t.fresh_hits(vw, vh);
-        t.wheel(x, y - top, dx as f32 * 48.0, dy as f32 * 48.0, vh);
+        t.wheel(x - left, y - top, dx as f32 * 48.0, dy as f32 * 48.0, vh);
     }
 
     fn spot(&self, x: i32, y: i32) -> Option<Do> {
@@ -772,7 +806,7 @@ impl App {
             }
             self.popup = None;
             self.over = true;
-            if y >= self.top() {
+            if y >= self.top() && x >= self.left() {
                 self.typing = None;
                 self.bar = true;
                 return;
@@ -805,17 +839,17 @@ impl App {
         if self.typing.take().is_some() {
             self.bar = true;
         }
-        let top = self.top();
-        if y < top {
+        let (left, top) = (self.left(), self.top());
+        if y < top || x < left {
             return;
         }
-        let y = y - top;
+        let (x, y) = (x - left, y - top);
         let (vw, vh) = view();
         let t = &mut self.tabs[self.at];
         if x >= vw - 14 && t.height() > vh as f32 {
             let (a, len) = thumb(t.height(), t.scroll.1, vh);
             self.held = Held::Bar(if y >= a && y < a + len { y - a } else { len / 2 });
-            self.moved(x, y + top, true);
+            self.moved(x + left, y + top, true);
             return;
         }
         t.fresh_hits(vw, vh);
@@ -826,7 +860,7 @@ impl App {
         if let Some((key, all, now, r)) = t.choices_at(x, y) {
             self.held = Held::Nothing;
             let items = all.into_iter().map(|(v, text)| Item { text, icon: None, pick: Pick::Value(key, v) }).collect();
-            return self.menu(r.x, r.bottom() + top + 2, items, Some(now), r.w);
+            return self.menu(r.x + left, r.bottom() + top + 2, items, Some(now), r.w);
         }
         if t.take_field(x, y) {
             if double {
@@ -856,7 +890,7 @@ impl App {
     fn moved(&mut self, x: i32, y: i32, held: bool) {
         let before = self.pointer;
         self.pointer = (x, y);
-        let top = self.top();
+        let (left, top) = (self.left(), self.top());
         let (vw, vh) = view();
         if !held {
             self.held = Held::Nothing;
@@ -879,7 +913,7 @@ impl App {
                 t.scroll_by(0.0, to - t.aim, vh, false);
                 return;
             }
-            Held::Field => return self.tabs[self.at].drag_field(x, y - top),
+            Held::Field => return self.tabs[self.at].drag_field(x - left, y - top),
             Held::Address => {
                 let r = self.address_text();
                 if let Some(mut l) = self.typing.take() {
@@ -889,7 +923,7 @@ impl App {
                 }
                 return;
             }
-            Held::Page(px, py) if (x - px).abs() + (y - top - py).abs() > 4 => {
+            Held::Page(px, py) if (x - left - px).abs() + (y - top - py).abs() > 4 => {
                 let t = &self.tabs[self.at];
                 self.held = Held::Text(px as f32 + t.scroll.0, py as f32 + t.scroll.1);
             }
@@ -901,15 +935,15 @@ impl App {
             // At the edges the page moves along.
             let by = if y < top + 8 { -24.0 } else if y > top + vh - 8 { 24.0 } else { 0.0 };
             t.scroll_by(0.0, by, vh, false);
-            t.chosen = Some([ax, ay, x as f32 + t.scroll.0, (y - top) as f32 + t.scroll.1]);
+            t.chosen = Some([ax, ay, (x - left) as f32 + t.scroll.0, (y - top) as f32 + t.scroll.1]);
             t.repaint();
             return;
         }
-        if y >= top && y < top + vh && x < vw {
+        if y >= top && y < top + vh && x >= left && x < left + vw {
             t.fresh_hits(vw, vh);
-            let link = t.link_at(before.0, before.1 - top);
-            t.over(Some((x, y - top)));
-            if link != t.link_at(x, y - top) {
+            let link = t.link_at(before.0 - left, before.1 - top);
+            t.over(Some((x - left, y - top)));
+            if link != t.link_at(x - left, y - top) {
                 self.over = true;
             }
         } else {
@@ -1063,7 +1097,7 @@ impl App {
     fn draw_bar(&mut self) {
         let kit = self.kit();
         let w = self.win.width();
-        let top = self.top();
+        let (left, top) = (self.left(), self.top());
         let (px, py) = self.pointer;
         self.spots.clear();
         if self.full {
@@ -1078,7 +1112,7 @@ impl App {
         c.px[..rows].fill(0);
         let mut spots: Vec<(Rect, Do)> = Vec::new();
         let mut y = 0;
-        if self.tabs.len() > 1 {
+        if self.tabs.len() > 1 && left == 0 {
             let n = self.tabs.len() as i32;
             let each = ((w - 12) / n).min(220);
             for (i, t) in self.tabs.iter().enumerate() {
@@ -1121,12 +1155,13 @@ impl App {
                 spots.push((r, d));
             }
         };
-        button(c, 8, "arrow-left", Do::Back, t.can_go(-1), &mut spots);
-        button(c, 42, "arrow-right", Do::Forward, t.can_go(1), &mut spots);
-        button(c, 76, if t.loading() { "x" } else { "rotate-cw" }, Do::Reload, true, &mut spots);
+        button(c, left + 8, "panel-left", Do::Side, true, &mut spots);
+        button(c, left + 42, "arrow-left", Do::Back, t.can_go(-1), &mut spots);
+        button(c, left + 76, "arrow-right", Do::Forward, t.can_go(1), &mut spots);
+        button(c, left + 110, if t.loading() { "x" } else { "rotate-cw" }, Do::Reload, true, &mut spots);
         button(c, w - 40, "ellipsis-vertical", Do::Menu, true, &mut spots);
         button(c, w - 74, "plus", Do::New, true, &mut spots);
-        let r = Rect::new(116, y + 7, (w - 116 - 82).max(60), 34);
+        let r = Rect::new(left + 150, y + 7, (w - left - 150 - 82).max(60), 34);
         let mid = r.y + r.h / 2;
         spots.push((r, Do::Address));
         let sure = t.url.starts_with("https://");
@@ -1174,12 +1209,12 @@ impl App {
         }
         c.set_clip(clip);
         if t.loading() {
-            let r = Rect::new(0, y + BAR - 2, w, 2);
+            let r = Rect::new(left, y + BAR - 2, w - left, 2);
             kit.bar(c, r, t.progress(&self.net), fg(6), accent());
         }
         y += BAR;
         if let Some((l, (n, all))) = &self.find {
-            let r = Rect::new(8, y + 4, (w - 160).clamp(80, 420), 32);
+            let r = Rect::new(left + 8, y + 4, (w - left - 160).clamp(80, 420), 32);
             kit.field(c, r, &Field { kind: FieldKind::Search, focused: self.typing.is_none(), icon: icon("search"), ..Field::default() });
             let mid = r.y + 16;
             let s = l.string();
@@ -1206,6 +1241,112 @@ impl App {
         }
         self.win.canvas.set_clip(old);
         self.spots = spots;
+        self.draw_side(left);
+    }
+
+    /// The bar at the side: places, tabs, bookmarks, and where one was.
+    fn draw_side(&mut self, w: i32) {
+        if w == 0 {
+            return;
+        }
+        let kit = self.kit();
+        let h = self.win.height();
+        let (px, py) = self.pointer;
+        let url = self.tabs[self.at].url.clone();
+        // What there is: a title, a place, or a tab.
+        enum Row {
+            Title(&'static str),
+            Place(&'static str, String, String),
+            Tab(usize),
+        }
+        let mut rows = Vec::new();
+        for (ic, name, to) in [("house", "Inizio", "about:start"), ("star", "Segnalibri", "about:bookmarks"), ("history", "Cronologia", "about:history"), ("settings", "Impostazioni", "about:settings")] {
+            rows.push(Row::Place(ic, tr(name).to_string(), String::from(to)));
+        }
+        rows.push(Row::Title("Schede"));
+        rows.extend((0..self.tabs.len()).map(Row::Tab));
+        let name = |p: &Place| if p.title.is_empty() { short(&p.url) } else { p.title.clone() };
+        if !self.store.bookmarks.is_empty() {
+            rows.push(Row::Title("Segnalibri"));
+            rows.extend(self.store.bookmarks.iter().take(8).map(|p| Row::Place("star", name(p), p.url.clone())));
+        }
+        let mut seen: Vec<&str> = Vec::new();
+        let recent: Vec<Row> = self
+            .store
+            .history
+            .iter()
+            .filter(|p| p.url != url && !self.store.marked(&p.url) && !seen.contains(&p.url.as_str()) && {
+                seen.push(&p.url);
+                true
+            })
+            .take(12)
+            .map(|p| Row::Place("history", name(p), p.url.clone()))
+            .collect();
+        if !recent.is_empty() {
+            rows.push(Row::Title("Recenti"));
+            rows.extend(recent);
+        }
+        let tall = |r: &Row| if matches!(r, Row::Title(_)) { 32 } else { LINE };
+        let all: i32 = rows.iter().map(tall).sum::<i32>() + 16;
+        self.down = self.down.clamp(0, (all - h).max(0));
+        self.places.clear();
+        let c = &mut self.win.canvas;
+        // The glass of the window shows under it.
+        let (s, pw) = (c.scale(), (c.w * c.scale()) as usize);
+        for y in 0..(h * s) as usize {
+            let at = y * pw;
+            c.px[at..at + (w * s) as usize].fill(0);
+        }
+        let old = c.clip();
+        c.set_clip(Rect::new(0, 0, w, h).intersect(&old));
+        let mut y = 8 - self.down;
+        for row in rows {
+            let r = Rect::new(8, y, w - 14, LINE - 2);
+            let mid = r.y + r.h / 2;
+            y += tall(&row);
+            let hover = r.contains(px, py);
+            let mut back = |on: bool| {
+                if on || hover {
+                    c.fill_round(r, 10, fg(if on { 14 } else { 6 }));
+                }
+            };
+            match row {
+                Row::Title(t) => {
+                    kit.text_mid(c, Font::Small, r.x + 8, y - 13, t, dim());
+                }
+                Row::Place(ic, name, to) => {
+                    // A tab says it already, when the page is not Point's.
+                    let on = to == url && to.starts_with("about:");
+                    back(on);
+                    kit.icon_mid(c, ic, 15, r.x + 17, mid, if on { accent() } else { dim() });
+                    justlang::raw(|| kit.text_fit(c, Font::Small, r.x + 34, mid, r.w - 42, &name, if on { text() } else { muted() }));
+                    self.spots.push((r, Do::Place(self.places.len())));
+                    self.places.push(to);
+                }
+                Row::Tab(i) => {
+                    let t = &self.tabs[i];
+                    let on = i == self.at;
+                    back(on);
+                    match t.icon(16) {
+                        Some(p) => c.draw_image(&p, r.x + 9, mid - 8, 256),
+                        None => kit.icon_mid(c, "globe", 15, r.x + 17, mid, dim()),
+                    }
+                    let name = if t.title.is_empty() { short(&t.url) } else { t.title.clone() };
+                    let name = if name.is_empty() { tr("Nuova scheda").to_string() } else { name };
+                    justlang::raw(|| kit.text_fit(c, Font::Small, r.x + 34, mid, r.w - 42 - if hover || on { 22 } else { 0 }, &name, if on { text() } else { muted() }));
+                    self.spots.push((r, Do::Tab(i)));
+                    if hover || on {
+                        let x = Rect::new(r.right() - 26, mid - 10, 20, 20);
+                        if x.contains(px, py) {
+                            c.fill_round(x, 10, fg(14));
+                        }
+                        kit.icon_mid(c, "x", 12, x.x + 10, x.y + 10, muted());
+                        self.spots.push((x, Do::Close(i)));
+                    }
+                }
+            }
+        }
+        c.set_clip(old);
     }
 
     fn draw(&mut self) {
@@ -1222,7 +1363,7 @@ impl App {
             self.title = name;
         }
         let (vw, vh) = view();
-        let top = self.top();
+        let (left, top) = (self.left(), self.top());
         let caret = self.typing.is_none() && self.find.is_none() && (now_ms() - self.blink) % 1000 < 500;
         let paint = self.tabs[self.at].dirty() || self.over;
         let scale = self.win.scale();
@@ -1230,7 +1371,7 @@ impl App {
             self.draw_bar();
         }
         if paint {
-            let area = Rect::new(0, top, vw, vh);
+            let area = Rect::new(left, top, vw, vh);
             // The start of a page may take a while: the bar goes first.
             match self.tabs[self.at].draw(vw, vh, scale, caret, &mut self.net, &self.store) {
                 Some(p) => self.win.canvas.blit_opaque(&p, 0, 0, area),
@@ -1240,13 +1381,13 @@ impl App {
         }
         let mut films = false;
         if !paint && self.tabs[self.at].films_dirty() {
-            let area = Rect::new(0, top, vw, vh);
+            let area = Rect::new(left, top, vw, vh);
             let lone = self.popup.is_none() && self.toast.is_none();
             if let Some((at, p)) = self.tabs[self.at].draw_films() {
                 films = !at.is_empty();
                 for r in at.iter().filter(|_| lone) {
-                    let to = r.offset(0, top).intersect(&area);
-                    self.win.canvas.blit_opaque(&p, to.x, to.y - top, to);
+                    let to = r.offset(left, top).intersect(&area);
+                    self.win.canvas.blit_opaque(&p, to.x - left, to.y - top, to);
                 }
                 if films && !lone {
                     self.win.canvas.blit_opaque(&p, 0, 0, area);
@@ -1275,11 +1416,11 @@ impl App {
             let r = Rect::new(area.right() - w - 3, area.y + a + 2, w, len - 4);
             c.fill_round(r, w / 2, 0x8080_8080);
         }
-        if self.popup.is_none() && py >= area.y && px >= 0 && self.held == Held::Nothing {
-            if let Some(l) = t.link_at(px, py - area.y).filter(|l| !l.starts_with(pages::OWN) && !l.starts_with("javascript:")) {
+        if self.popup.is_none() && py >= area.y && px >= area.x && self.held == Held::Nothing {
+            if let Some(l) = t.link_at(px - area.x, py - area.y).filter(|l| !l.starts_with(pages::OWN) && !l.starts_with("javascript:")) {
                 let l: String = l.chars().take(200).collect();
                 let w = (kit.width(Font::Small, &l) + 20).min(area.w * 2 / 3);
-                let r = Rect::new(6, area.bottom() - 30, w, 24);
+                let r = Rect::new(area.x + 6, area.bottom() - 30, w, 24);
                 c.fill_round(r, 8, if light_chosen() { 0xF2FF_FFFF } else { 0xF22A_2A30 });
                 c.stroke_round(r, 8, 1, fg(12));
                 justlang::raw(|| kit.text_fit(c, Font::Small, r.x + 10, r.y + 12, w - 20, &l, muted()));

@@ -43,6 +43,8 @@ pub struct Store {
     pub javascript: bool,
     /// How large pages are, in percent.
     pub zoom: i32,
+    /// The bar at the side: places, tabs, bookmarks.
+    pub side: bool,
     pub extensions: Vec<Extension>,
     history_changed: bool,
 }
@@ -147,6 +149,7 @@ impl Store {
             bookmarks: places(&format!("{home}/bookmarks.json")),
             history: places(&format!("{home}/history.json")),
             javascript: settings.get("javascript").as_bool().unwrap_or(true),
+            side: settings.get("side").as_bool().unwrap_or(true),
             zoom: settings.get("zoom").as_f64().map_or(100, |z| z as i32).clamp(50, 300),
             extensions,
             history_changed: false,
@@ -159,8 +162,9 @@ impl Store {
             Value::Obj(all) => all,
             _ => Vec::new(),
         };
-        v.retain(|(k, _)| k != "javascript" && k != "zoom");
+        v.retain(|(k, _)| k != "javascript" && k != "zoom" && k != "side");
         v.push((String::from("javascript"), Value::Bool(self.javascript)));
+        v.push((String::from("side"), Value::Bool(self.side)));
         v.push((String::from("zoom"), Value::Num(f64::from(self.zoom))));
         let _ = fs::write(&format!("{}/settings.json", self.home), Value::Obj(v).to_string().as_bytes());
         let off = Value::Arr(self.extensions.iter().filter(|e| !e.on).map(|e| Value::string(&e.name)).collect());
