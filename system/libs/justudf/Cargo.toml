@@ -1,0 +1,13 @@
+[package]
+name = "justudf"
+description = "Read-only UDF (ECMA-167 / DVD / Blu-ray) file system for justOS"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[dependencies]
+justfs.workspace = true
+
+[lints]
+workspace = true

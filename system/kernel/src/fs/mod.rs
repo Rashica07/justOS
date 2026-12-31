@@ -347,6 +347,14 @@ pub fn offer(disk: &Arc<Disk>) {
             .inspect_err(|e| {
                 crate::warn!("fs", "{}: ext volume not mounted: {e}", disk.name);
             })
+    } else if {
+        let mut probe_dev = DiskBlocks::whole(disk.clone());
+        justudf::probe(&mut probe_dev)
+    } {
+        match justudf::UdfFs::mount(Box::new(DiskBlocks::whole(disk.clone())) as Box<dyn BlockDevice + Send>) {
+            Ok(udf) => Ok(Box::new(udf) as VolFs),
+            Err(_) => justiso::IsoFs::mount(Box::new(dev) as Box<dyn BlockDevice + Send>).map(|f| Box::new(f) as VolFs),
+        }
     } else if let Ok(iso) = justiso::IsoFs::mount(Box::new(dev) as Box<dyn BlockDevice + Send>) {
         Ok(Box::new(iso) as VolFs)
     } else {
