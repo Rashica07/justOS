@@ -9,6 +9,7 @@ extern crate alloc;
 mod ask;
 mod crypt;
 mod film;
+mod frame;
 mod line;
 mod net;
 mod pages;
@@ -351,6 +352,7 @@ impl App {
         }
         let mut t = self.tabs.remove(i);
         t.save_site(&self.store);
+        t.drop_frames(&mut self.net);
         self.net.drop_tab(t.id);
         if !t.url.starts_with("about:") {
             self.closed.push(Place { url: t.url.clone(), title: t.title.clone() });
@@ -468,6 +470,8 @@ impl App {
     fn copy(&mut self) {
         if let Some(t) = self.tabs[self.at].copied() {
             let _ = justrt::process::copy(&t);
+        } else {
+            self.tabs[self.at].key(&KeyEvent { key: Key::Char('c'), ctrl: true, alt: false, shift: false }, &mut self.net, &self.store);
         }
     }
 
@@ -580,15 +584,14 @@ impl App {
         let (vw, vh) = view();
         let t = &mut self.tabs[self.at];
         t.fresh_hits(vw, vh);
-        let node = t.node_at(x, y - top).map(|h| h.0);
         let one = |name: &str, ic: &str, pick: Pick| Item { text: tr(name).to_string(), icon: icon(ic), pick };
         let mut items = Vec::new();
-        if let Some(l) = node.and_then(|n| t.link(n)) {
+        if let Some(l) = t.link_at(x, y - top) {
             items.push(one("Apri in una nuova scheda", "plus", Pick::Open(l.clone())));
             items.push(one("Copia l'indirizzo del collegamento", "link", Pick::Copy(l.clone())));
             items.push(one("Scarica il collegamento", "download", Pick::Save(l)));
         }
-        if let Some(p) = node.and_then(|n| t.picture(n)).filter(|p| p.starts_with("http")) {
+        if let Some(p) = t.picture_at(x, y - top).filter(|p| p.starts_with("http")) {
             items.push(one("Apri l'immagine", "image", Pick::Open(p.clone())));
             items.push(one("Salva l'immagine", "download", Pick::Save(p)));
         }
@@ -596,8 +599,10 @@ impl App {
             let few: String = s.trim().chars().take(80).collect();
             items.push(one("Copia", "copy", Pick::Copy(s)));
             items.push(one("Cerca il testo sul web", "search", Pick::Open(address(&format!(" {few} ")))));
+        } else if t.has_marked() {
+            items.push(one("Copia", "copy", Pick::Command("Copia")));
         }
-        if t.edit.is_some() {
+        if t.editing() {
             items.push(one("Incolla", "clipboard-paste", Pick::Command("Incolla")));
         }
         if items.is_empty() {
@@ -818,20 +823,14 @@ impl App {
             t.repaint();
         }
         self.held = Held::Page(x, y);
-        if let Some(n) = t.node_at(x, y).map(|h| h.0) {
-            if let Some((key, all, now)) = t.choices(n) {
-                self.held = Held::Nothing;
-                let r = t.hits.iter().rev().find(|h| h.rect.contains(x, y)).map_or(Rect::new(x, y, 0, 0), |h| h.rect);
-                let items = all.into_iter().map(|(v, text)| Item { text, icon: None, pick: Pick::Value(key, v) }).collect();
-                return self.menu(r.x, r.bottom() + top + 2, items, Some(now), r.w);
-            }
+        if let Some((key, all, now, r)) = t.choices_at(x, y) {
+            self.held = Held::Nothing;
+            let items = all.into_iter().map(|(v, text)| Item { text, icon: None, pick: Pick::Value(key, v) }).collect();
+            return self.menu(r.x, r.bottom() + top + 2, items, Some(now), r.w);
         }
         if t.take_field(x, y) {
             if double {
-                if let Some(e) = &mut t.edit {
-                    let i = e.line.at;
-                    e.line.word_at(i);
-                }
+                t.pick_word();
             }
             t.press(x, y, false, &mut self.net, &self.store);
             self.held = Held::Field;
@@ -844,6 +843,9 @@ impl App {
 
     fn release(&mut self) {
         let held = core::mem::replace(&mut self.held, Held::Nothing);
+        if let Held::Text(..) = held {
+            self.tabs[self.at].tell_chosen();
+        }
         if let Held::Page(x, y) = held {
             let t = &mut self.tabs[self.at];
             t.press(x, y, false, &mut self.net, &self.store);
@@ -905,9 +907,9 @@ impl App {
         }
         if y >= top && y < top + vh && x < vw {
             t.fresh_hits(vw, vh);
-            let link = t.node_at(before.0, before.1 - top).and_then(|h| t.link(h.0));
+            let link = t.link_at(before.0, before.1 - top);
             t.over(Some((x, y - top)));
-            if link != t.node_at(x, y - top).and_then(|h| t.link(h.0)) {
+            if link != t.link_at(x, y - top) {
                 self.over = true;
             }
         } else {
@@ -922,6 +924,7 @@ impl App {
 
     fn key(&mut self, k: KeyEvent) {
         self.blink = now_ms();
+        self.tabs[self.at].caret = true;
         self.over = true;
         if let Some(p) = &mut self.popup {
             let last = p.items.len().saturating_sub(1);
@@ -962,6 +965,7 @@ impl App {
                     ('+' | '=', _) => "Ingrandisci",
                     ('-', _) => "Rimpicciolisci",
                     ('0', _) => "Dimensione normale",
+                    ('b', _) if self.typing.is_none() && self.find.is_none() && self.tabs[self.at].writing() => "",
                     ('b', _) => "Segnalibri",
                     ('h', _) => "Cronologia",
                     (',', _) => "Impostazioni di Point",
@@ -1020,7 +1024,7 @@ impl App {
             }
             return;
         }
-        if k.ctrl && matches!(k.key, Key::Char('c' | 'C')) && self.tabs[self.at].edit.is_none() {
+        if k.ctrl && matches!(k.key, Key::Char('c' | 'C')) && !self.tabs[self.at].editing() && self.tabs[self.at].copied().is_some() {
             return self.copy();
         }
         let vh = view().1;
@@ -1229,23 +1233,23 @@ impl App {
             let area = Rect::new(0, top, vw, vh);
             // The start of a page may take a while: the bar goes first.
             match self.tabs[self.at].draw(vw, vh, scale, caret, &mut self.net, &self.store) {
-                Some(p) => self.win.canvas.blit_opaque(p, 0, 0, area),
+                Some(p) => self.win.canvas.blit_opaque(&p, 0, 0, area),
                 None => self.win.canvas.fill(area, if light_chosen() { 0xFFFF_FFFF } else { 0xFF1C_1C1E }),
             }
             self.draw_over(area);
         }
         let mut films = false;
-        if !paint && self.tabs[self.at].films.dirty() {
+        if !paint && self.tabs[self.at].films_dirty() {
             let area = Rect::new(0, top, vw, vh);
             let lone = self.popup.is_none() && self.toast.is_none();
             if let Some((at, p)) = self.tabs[self.at].draw_films() {
                 films = !at.is_empty();
                 for r in at.iter().filter(|_| lone) {
                     let to = r.offset(0, top).intersect(&area);
-                    self.win.canvas.blit_opaque(p, to.x, to.y - top, to);
+                    self.win.canvas.blit_opaque(&p, to.x, to.y - top, to);
                 }
                 if films && !lone {
-                    self.win.canvas.blit_opaque(p, 0, 0, area);
+                    self.win.canvas.blit_opaque(&p, 0, 0, area);
                     self.draw_over(area);
                 }
             }
@@ -1272,7 +1276,7 @@ impl App {
             c.fill_round(r, w / 2, 0x8080_8080);
         }
         if self.popup.is_none() && py >= area.y && px >= 0 && self.held == Held::Nothing {
-            if let Some(l) = t.node_at(px, py - area.y).and_then(|h| t.link(h.0)).filter(|l| !l.starts_with(pages::OWN) && !l.starts_with("javascript:")) {
+            if let Some(l) = t.link_at(px, py - area.y).filter(|l| !l.starts_with(pages::OWN) && !l.starts_with("javascript:")) {
                 let l: String = l.chars().take(200).collect();
                 let w = (kit.width(Font::Small, &l) + 20).min(area.w * 2 / 3);
                 let r = Rect::new(6, area.bottom() - 30, w, 24);
@@ -1320,23 +1324,20 @@ impl App {
                 wait = 12;
             }
             for (n, t) in self.tabs.iter().enumerate() {
-                let at = t.wakes().saturating_add(if n == i { 0 } else { 1000 });
+                let at = t.sleeps().saturating_add(if n == i { 0 } else { 1000 });
                 wait = wait.min(at.saturating_sub(now));
-            }
-            for t in &self.tabs {
-                wait = wait.min(t.films.wakes().min(t.wires.wakes()).saturating_sub(now));
             }
             let t = &self.tabs[i];
             if t.aim != t.scroll.1 {
                 wait = wait.min(10);
             }
-            if t.edit.is_some() || self.typing.is_some() || self.find.is_some() {
+            if t.editing() || self.typing.is_some() || self.find.is_some() {
                 wait = wait.min(500 - (now - self.blink) % 500);
             }
             if let Some(t) = &self.toast {
                 wait = wait.min(t.until.saturating_sub(now));
             }
-            if self.bar || self.over || t.dirty() || t.films.dirty() {
+            if self.bar || self.over || t.dirty() || t.films_dirty() {
                 wait = 1;
             }
             let phase = |now: u64, b: u64| (now - b) / 500 % 2;
@@ -1366,8 +1367,8 @@ impl App {
             if phase(now, self.blink) != before {
                 if self.typing.is_some() || self.find.is_some() {
                     self.bar = true;
-                } else if self.tabs[self.at].edit.is_some() {
-                    self.tabs[self.at].repaint();
+                } else {
+                    self.tabs[self.at].blink((now - self.blink) % 1000 < 500);
                 }
             }
             if self.toast.as_ref().is_some_and(|t| now >= t.until) {
@@ -1377,17 +1378,18 @@ impl App {
             for d in self.net.poll() {
                 if d.want == Want::Save {
                     self.saved(d);
-                } else if let Some(t) = self.tabs.iter_mut().find(|t| t.id == d.tab) {
-                    t.got(d, &mut self.net, &self.store);
+                } else {
+                    let mut left = Some(d);
+                    for t in &mut self.tabs {
+                        let Some(d) = left else { break };
+                        left = t.deliver(d, &mut self.net, &self.store);
+                    }
                 }
             }
             let mut more = false;
             for n in 0..self.tabs.len() {
                 let front = n == self.at;
-                self.tabs[n].play_films(&mut self.net, front);
-                self.tabs[n].listen(&mut self.net);
-                more |= self.tabs[n].work(front, &mut self.net, &self.store);
-                self.tabs[n].save_now_and_then(&self.store);
+                more |= self.tabs[n].step(front, &mut self.net, &self.store);
             }
             self.acts();
             if self.full != self.tabs[self.at].full {
@@ -1425,6 +1427,8 @@ impl App {
                     Act::Own(w) if n == self.at => self.own(&w),
                     Act::Own(_) => {}
                     Act::Magnet(u) => self.desktop(&u),
+                    Act::Download(u) => self.save(&u),
+                    Act::Top(u) => self.tabs[n].go(&u, How::Visit, &mut self.net, &self.store),
                     Act::Choose => {
                         let file = justrt::app::pick_open();
                         let paths: Vec<String> = file.into_iter().collect();

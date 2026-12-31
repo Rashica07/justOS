@@ -2183,6 +2183,16 @@ pub fn ua(tag: &str, s: &mut Style) {
             let (y, x) = if tag == "button" { (2.0, 8.0) } else { (2.0, 4.0) };
             s.padding = [px(y), px(x), px(y), px(x)];
         }
+        "checkbox" | "radio" | "range" => {
+            s.display = Display::InlineBlock;
+            s.border_box = true;
+            s.size = 13.333;
+            s.margin = match tag {
+                "checkbox" => [px(3.0), px(3.0), px(3.0), px(4.0)],
+                "radio" => [px(3.0), px(3.0), px(0.0), px(5.0)],
+                _ => core::array::from_fn(|_| px(2.0)),
+            };
+        }
         "img" | "video" | "canvas" | "iframe" | "embed" | "object" | "svg" | "audio" | "progress" | "meter" => {
             if tag == "iframe" {
                 s.border = [2.0; 4];

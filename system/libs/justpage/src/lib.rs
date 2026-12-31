@@ -9,6 +9,7 @@ extern crate alloc;
 #[cfg(test)]
 extern crate std;
 
+pub mod caret;
 pub mod css;
 mod inline;
 mod layout;
@@ -604,7 +605,9 @@ impl Page {
         let hints = self.hints(n);
         let hints = css::decls(&hints, &mut self.dom.atoms);
         let mut base = parent.child();
-        style::ua(self.dom.tag(n), &mut base);
+        let tag = self.dom.tag(n);
+        let kind = if tag == "input" { self.dom.get(n, "type").unwrap_or("") } else { "" };
+        style::ua(if matches!(kind, "checkbox" | "radio" | "range") { kind } else { tag }, &mut base);
         if let "ul" | "ol" | "menu" | "dir" = self.dom.tag(n) {
             let mut deep = 0;
             let mut at = n;

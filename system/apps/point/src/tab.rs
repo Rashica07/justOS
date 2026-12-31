@@ -4,6 +4,7 @@ use crate::film::Films;
 use crate::line::{Did, Line};
 use crate::net::{self, is_text, Ask, Done, Got, Net, Want};
 use crate::pages::{self, OWN};
+use crate::frame::{Above, Frame};
 use crate::wire::Wires;
 use crate::store::{Place, Store};
 use alloc::collections::{BTreeMap, BTreeSet};
@@ -14,6 +15,7 @@ use alloc::vec::Vec;
 use justgfx::{Canvas, Rect};
 use justjs::Sandbox;
 use justjson::Value;
+use justpage::caret::Spot;
 use justpage::shelf::Shelf;
 use justpage::{Hit, Look, NodeId, Page, Pictures, absolute, field_text};
 use justrt::console::{Key, KeyEvent};
@@ -80,6 +82,9 @@ pub enum Act {
     Choose,
     Open(String),
     Say(String),
+    /// For the window above the frame that says it.
+    Top(String),
+    Download(String),
     /// A link of Point's own pages.
     Own(String),
     Magnet(String),
@@ -115,6 +120,21 @@ pub struct Tab {
     hits_old: bool,
     pub films: Films,
     pub wires: Wires,
+    /// The pages inside it, by the number of their element.
+    pub frames: BTreeMap<u32, Rc<Frame>>,
+    pub frames_dirty: BTreeSet<u32>,
+    /// The one with the keyboard, the one under the pointer, and the one
+    /// that asked for a choice.
+    pub active: Option<u32>,
+    pub under: Option<u32>,
+    pub asks_in: Option<u32>,
+    /// The page around it, when it is in one, and how large it is there.
+    pub above: Option<Above>,
+    pub size: Option<(i32, i32)>,
+    pub caret: bool,
+    /// What its scripts say to other pages, and what is for the one above.
+    pub letters: Vec<Value>,
+    pub sent: Vec<Value>,
     /// An element of the page takes the whole window.
     pub full: bool,
     pub js: Option<Sandbox>,
@@ -125,7 +145,7 @@ pub struct Tab {
     visits: Vec<Visit>,
     at: usize,
     doc: u32,
-    origin: String,
+    pub origin: String,
     sources: BTreeMap<String, Source>,
     /// Requests of the scripts for a file that is coming already.
     waiting: Vec<(i64, String)>,
@@ -134,7 +154,7 @@ pub struct Tab {
     sessions: BTreeMap<String, String>,
     local: Option<String>,
     local_saved: u64,
-    canvas: Option<Canvas>,
+    canvas: Option<Rc<Canvas>>,
     /// What the canvas shows is right, for this scroll.
     painted: Option<(f32, f32)>,
     paint_ms: u64,
@@ -146,6 +166,15 @@ pub struct Tab {
     scrolled: bool,
     /// It is in the history.
     seen: bool,
+    /// What is chosen in the page, from and to, and whether it is written in.
+    mark: Option<(Spot, Spot, bool)>,
+    /// The caret is to be brought in sight.
+    show_mark: bool,
+    /// Where the caret was painted, and whether it is to be again.
+    pub mark_at: Option<Rect>,
+    pub mark_dirty: bool,
+    /// Where going up and down began, across.
+    column: Option<i32>,
 }
 
 /// One made ahead, while there was nothing else to do.
@@ -206,6 +235,16 @@ impl Tab {
             hits_old: true,
             films: Films::default(),
             wires: Wires::default(),
+            frames: BTreeMap::new(),
+            frames_dirty: BTreeSet::new(),
+            active: None,
+            under: None,
+            asks_in: None,
+            above: None,
+            size: None,
+            caret: true,
+            letters: Vec::new(),
+            sent: Vec::new(),
             full: false,
             js: None,
             phase: Phase::Still,
@@ -232,7 +271,33 @@ impl Tab {
             fresh: false,
             scrolled: false,
             seen: true,
+            mark: None,
+            show_mark: false,
+            mark_at: None,
+            mark_dirty: false,
+            column: None,
         }
+    }
+
+    /// How large the page is on the screen.
+    fn view(&self) -> (i32, i32) {
+        self.size.unwrap_or_else(crate::view)
+    }
+
+    /// Its scripts have started.
+    pub fn live(&self) -> bool {
+        self.going.is_none() && matches!(self.phase, Phase::Live | Phase::Still)
+    }
+
+    pub fn shown_canvas(&self) -> Option<Rc<Canvas>> {
+        self.canvas.clone()
+    }
+
+    /// Puts a document written by the page around it.
+    pub fn put(&mut self, html: &str, url: &str, net: &mut Net, store: &Store) {
+        net.drop_tab(self.id);
+        self.going = Some(Going { url: String::from(url), how: How::Instead });
+        self.show(html, url, false, net, store);
     }
 
     // --------------------------------------------------------------- going
@@ -352,6 +417,9 @@ impl Tab {
             Ok(g) => g,
             Err(why) => return self.show(&pages::error(&url, &why), &url, true, net, store),
         };
+        if !self.may_show(&got) {
+            return self.show(&pages::error(&url, "Questo sito non si lascia mostrare dentro un altro."), &url, true, net, store);
+        }
         let kind = got.header("content-type").split(';').next().unwrap_or("").trim().to_ascii_lowercase();
         let place = got.header("content-disposition");
         let named = place.split(';').filter_map(|p| p.trim().strip_prefix("filename=")).map(|n| n.trim_matches('"').to_string()).next();
@@ -359,6 +427,11 @@ impl Tab {
         let text = kind.starts_with("text/") || kind.is_empty() || ["json", "xml", "javascript"].iter().any(|k| kind.contains(k));
         let from = if url.contains('#') && !got.url.contains('#') { format!("{}#{}", got.url, url.split_once('#').map_or("", |p| p.1)) } else { got.url.clone() };
         if place.trim_start().to_ascii_lowercase().starts_with("attachment") || !(text || kind.starts_with("image/")) {
+            if self.above.is_some() {
+                self.going = None;
+                self.acts.push(Act::Download(got.url.clone()));
+                return;
+            }
             self.offer = Some((got.url.clone(), name.clone()));
             return self.show(&pages::offer(&got.url, &name), &from, true, net, store);
         }
@@ -404,7 +477,10 @@ impl Tab {
         self.url = String::from(url);
         self.own = own;
         self.seen = own;
-        self.origin = String::from(net::origin(url));
+        self.origin = match &self.above {
+            Some(a) if a.shared => a.origin.clone(),
+            _ => String::from(net::origin(url)),
+        };
         self.title = String::new();
         self.icon = String::new();
         self.scroll = (0.0, 0.0);
@@ -422,6 +498,8 @@ impl Tab {
         self.shelf.clear();
         self.films.clear();
         self.wires.clear();
+        self.drop_frames(net);
+        self.letters.clear();
         self.full = false;
         // The old one first: two would take twice the memory.
         self.js = None;
@@ -437,14 +515,15 @@ impl Tab {
             self.acts.push(Act::Say(String::from("Non c'è abbastanza memoria per questa pagina.")));
             return;
         }
-        let quiet = own || !store.javascript;
+        let quiet = own || !store.javascript || self.above.as_ref().is_some_and(|a| a.quiet);
         let cookies = Value::Obj(net.jar.seen(url, net::now()).into_iter().map(|(k, v)| (String::from(k), Value::string(v))).collect());
         let session = self.sessions.get(&self.origin).map_or("{}", String::as_str);
         let local = if quiet { String::from("{}") } else { store.site(&self.origin) };
-        let (w, h) = crate::view();
+        let (w, h) = self.view();
+        let frame = self.above.as_ref().map_or(String::from("null"), |a| format!("{{origin:{},url:{},name:{},deep:{},own:{}}}", quote(&a.origin), quote(&a.url), quote(&a.name), a.deep > 1, if a.shared { quote(&a.origin) } else { String::from("null") }));
         let language = net.languages.split(',').next().unwrap_or("it");
         let code = format!(
-            "__page.load({},{},{{view:{{width:{w},height:{h},dark:{}}},language:{},local:{local},session:{session},cookies:{cookies},quiet:{quiet}}})",
+            "__page.load({},{},{{view:{{width:{w},height:{h},dark:{}}},language:{},local:{local},session:{session},cookies:{cookies},quiet:{quiet},frame:{frame}}})",
             quote(html),
             quote(if own { OWN } else { url }),
             justkit::color::light().then_some("false").unwrap_or("true"),
@@ -695,7 +774,7 @@ impl Tab {
     }
 
     fn find_icon(&mut self, net: &mut Net, store: &Store) {
-        if self.own || !self.icon.is_empty() {
+        if self.own || self.above.is_some() || !self.icon.is_empty() {
             return;
         }
         let Some(root) = self.page.root() else { return };
@@ -768,6 +847,16 @@ impl Tab {
         if !v.get("choose").is_null() {
             self.acts.push(Act::Choose);
         }
+        if let Some(s) = v.get("copy").as_str() {
+            let _ = justrt::process::copy(s);
+        }
+        let m = v.get("caret");
+        if !m.is_null() {
+            let spot = |v: &Value| Spot { parent: v.at(0).as_i64().unwrap_or(0) as u32, ix: v.at(1).as_i64().unwrap_or(-1) as i32, at: v.at(2).as_i64().unwrap_or(0) as u32 };
+            self.mark = m.at(0).at(0).as_i64().map(|_| (spot(m.at(0)), spot(m.at(1)), m.at(2).as_bool() == Some(true)));
+            self.show_mark = self.writing_here();
+            self.painted = None;
+        }
         if let Some(u) = v.get("url").as_str() {
             self.moved(u, v.get("at").as_i64().unwrap_or(0) as usize);
         }
@@ -798,6 +887,13 @@ impl Tab {
         }
         for c in v.get("films").as_array() {
             self.film(c);
+        }
+        for c in v.get("frames").as_array() {
+            self.frame(c, net, store);
+        }
+        self.letters.extend(v.get("mail").as_array().iter().cloned());
+        if let Some(u) = v.get("up").as_str() {
+            self.acts.push(Act::Top(String::from(u)));
         }
         if let Some(on) = v.get("full").as_bool() {
             self.full = on;
@@ -843,6 +939,9 @@ impl Tab {
 
     /// The files chosen for the field that wanted them.
     pub fn chosen(&mut self, paths: &[String], net: &mut Net, store: &Store) {
+        if let Some(f) = self.asks_in.take().and_then(|id| self.frames.get(&id)).cloned() {
+            return f.tab.borrow_mut().chosen(paths, net, store);
+        }
         for p in paths {
             let name = p.rsplit('/').next().unwrap_or(p);
             let Ok(data) = justrt::fs::read(p) else {
@@ -950,11 +1049,11 @@ impl Tab {
     }
 
     /// The page as large as `area`, up to date, on its canvas.
-    pub fn draw(&mut self, w: i32, h: i32, scale: i32, caret: bool, net: &mut Net, store: &Store) -> Option<&Canvas> {
+    pub fn draw(&mut self, w: i32, h: i32, scale: i32, caret: bool, net: &mut Net, store: &Store) -> Option<Rc<Canvas>> {
         let dark = !justkit::color::light();
         if self.phase == Phase::Styles && self.asked_count > 0 && self.canvas.is_some() && now_ms() < self.since + STYLES_MS {
             // The page before it stays, rather than one without its looks.
-            return self.canvas.as_ref();
+            return self.canvas.clone();
         }
         let start = now_ms();
         let page = match &mut self.reader {
@@ -976,10 +1075,16 @@ impl Tab {
         if laid && self.places && self.reader.is_none() {
             self.measure(w, h, dark);
         }
+        if core::mem::take(&mut self.show_mark) {
+            self.show_caret(w, h, most.1);
+        }
         let page = self.reader.as_ref().unwrap_or(&self.page);
         let old = self.canvas.take().filter(|c| c.w == w && c.h == h && c.scale() == scale);
-        let whole = old.is_none() || laid || self.painted.is_none();
-        let mut c = old.unwrap_or_else(|| Canvas::new_at(w, h, 0xFFFF_FFFF, scale));
+        let marked = self.reader.is_none() && self.chosen.is_none() && self.mark.is_some_and(|m| m.2 || m.0 != m.1);
+        let whole = old.is_none() || laid || self.painted.is_none() || marked;
+        let whole = whole || old.as_ref().is_some_and(|c| Rc::strong_count(c) > 1);
+        let mut c = old.and_then(|c| Rc::try_unwrap(c).ok()).unwrap_or_else(|| Canvas::new_at(w, h, 0xFFFF_FFFF, scale));
+        self.caret = caret;
         let caret = self.edit.as_ref().filter(|_| caret).map(|e| (e.line.at, e.line.from));
         let look = Look { area: Rect::new(0, 0, w, h), scroll: self.scroll, caret, chosen: self.chosen };
         if !whole && self.painted.is_some_and(|from| page.paint_scrolled(&mut c, &self.shelf, look, from)) {
@@ -990,28 +1095,166 @@ impl Tab {
             self.paint_ms = now_ms() - start;
         }
         self.painted = Some(self.scroll);
-        self.canvas = Some(c);
+        self.frames_dirty.clear();
+        self.mark_at = None;
+        self.mark_dirty = false;
+        if marked {
+            self.fresh_hits(w, h);
+            self.paint_mark(&mut c);
+        }
+        self.canvas = Some(Rc::new(c));
         self.typefaces(net, store);
         self.pictures(net, store);
-        self.canvas.as_ref()
+        self.canvas.clone()
     }
 
     /// Paints the films again and nothing else: where they are, and the
     /// canvas of the page.
-    pub fn draw_films(&mut self) -> Option<(Vec<Rect>, &Canvas)> {
-        if self.reader.is_some() || self.hits_old {
+    pub fn draw_films(&mut self) -> Option<(Vec<Rect>, Rc<Canvas>)> {
+        if self.reader.is_some() {
             return None;
         }
-        let at = self.films.take_dirty(&self.page, &self.hits);
-        let c = self.canvas.as_mut()?;
+        let mut c = Rc::try_unwrap(self.canvas.take()?).ok()?;
+        self.fresh_hits(c.w, c.h);
+        let mut at = self.films.take_dirty(&self.page, &self.hits);
+        at.extend(core::mem::take(&mut self.frames_dirty).into_iter().filter_map(|id| self.page.film_rect(&self.hits, id)));
         let look = Look { area: Rect::new(0, 0, c.w, c.h), scroll: self.scroll, caret: None, chosen: self.chosen };
         let old = c.clip();
+        if core::mem::take(&mut self.mark_dirty) {
+            at.extend(self.mark_at);
+        }
         for r in &at {
             c.set_clip(*r);
-            self.page.paint(c, &self.shelf, look);
+            self.page.paint(&mut c, &self.shelf, look);
+            self.paint_mark(&mut c);
         }
         c.set_clip(old);
+        let c = Rc::new(c);
+        self.canvas = Some(c.clone());
         Some((at, c))
+    }
+
+    /// How the page is looked at now.
+    fn look(&self, w: i32, h: i32) -> Look {
+        Look { area: Rect::new(0, 0, w, h), scroll: self.scroll, caret: None, chosen: None }
+    }
+
+    /// What is written in the page itself, not in a field, is changing.
+    pub fn writing_here(&self) -> bool {
+        self.edit.is_none() && self.reader.is_none() && self.mark.is_some_and(|m| m.2)
+    }
+
+    /// The same, here or in a frame.
+    pub fn writing(&self) -> bool {
+        self.writing_here() || self.active_frame().is_some_and(|f| f.tab.borrow().writing())
+    }
+
+    /// Whether the scripts, or the keys, have chosen some text.
+    pub fn has_marked(&self) -> bool {
+        self.mark.is_some_and(|m| m.0 != m.1) || self.active_frame().is_some_and(|f| f.tab.borrow().has_marked())
+    }
+
+    /// The caret of what is written in the page, or what is chosen there,
+    /// over the page just painted.
+    fn paint_mark(&mut self, c: &mut Canvas) {
+        let Some((a, b, w)) = self.mark.filter(|m| self.chosen.is_none() && (m.2 || m.0 != m.1)) else { return };
+        let area = Rect::new(0, 0, c.w, c.h);
+        let look = self.look(c.w, c.h);
+        let seen = self.page.seen_through(&self.hits, area, b);
+        let old = c.clip();
+        c.set_clip(old.intersect(&seen));
+        if a != b {
+            for r in self.page.marked(&self.shelf, look, a, b) {
+                c.fill(r, 0x5A33_90FF);
+            }
+        } else if w && self.edit.is_none() {
+            self.mark_at = self.page.marked(&self.shelf, look, b, b).first().copied();
+            if let Some(r) = self.mark_at.filter(|_| self.caret) {
+                let ink = self.page.ink_of(b.parent);
+                c.fill(r, ink);
+            }
+        }
+        c.set_clip(old);
+    }
+
+    /// Scrolls so that the caret of the page can be seen.
+    fn show_caret(&mut self, w: i32, h: i32, most: f32) {
+        let Some((_, b, _)) = self.mark else { return };
+        self.hits_old = true;
+        self.fresh_hits(w, h);
+        let mut at = self.page.marked(&self.shelf, self.look(w, h), b, b).first().copied();
+        if at.is_none() {
+            // A screen above, or below.
+            let mut look = self.look(w, h * 3);
+            look.scroll.1 -= h as f32;
+            at = self.page.marked(&self.shelf, look, b, b).first().map(|r| r.offset(0, -h));
+        }
+        let Some(r) = at else { return };
+        let up = self.page.reveal(&self.hits, b, r);
+        self.hits_old = true;
+        let r = r.offset(0, -up);
+        let by = (r.bottom() + 8 - h).max(0) - (8 - r.y).max(0);
+        if by != 0 {
+            self.scroll.1 = (self.scroll.1 + by as f32).clamp(0.0, most);
+            self.aim = self.scroll.1;
+            self.scrolled = true;
+        }
+    }
+
+    /// The caret goes to a place, or what is chosen reaches there.
+    fn put_caret(&mut self, s: Spot, more: bool) {
+        self.call(&format!("__page.put({},{},{},{more})", s.parent, s.ix, s.at));
+        self.next = 0;
+    }
+
+    /// Up, down, and to the ends of a line, which only the painted page knows.
+    fn move_caret(&mut self, k: &KeyEvent) -> bool {
+        let Some((_, b, _)) = self.mark else { return false };
+        let (w, h) = self.view();
+        // As it would be seen in a view three times as tall.
+        let mut look = self.look(w, h);
+        let mut at = self.page.marked(&self.shelf, look, b, b).first().copied();
+        if at.is_none_or(|r| r.y < 60 || r.bottom() > h - 60) {
+            look = self.look(w, h * 3);
+            look.scroll.1 -= h as f32;
+            at = self.page.marked(&self.shelf, look, b, b).first().copied().or(at);
+        }
+        let Some(r) = at else { return false };
+        let host = self.page.dom.by_key(b.parent).and_then(|n| self.page.writable(n));
+        let mid = (r.y + r.h / 2) as f32;
+        let to = match k.key {
+            Key::Home => self.page.spot(&self.shelf, look, host, -1.0e5, mid),
+            Key::End => self.page.spot(&self.shelf, look, host, 1.0e5, mid),
+            _ => {
+                let x = *self.column.get_or_insert(r.x) as f32;
+                let sign = if k.key == Key::Up { -1.0 } else { 1.0 };
+                let mut far = r.h as f32 * 0.75;
+                let mut found = None;
+                while found.is_none() && far < 400.0 {
+                    found = self.page.spot(&self.shelf, look, host, x, mid + sign * far).filter(|s| {
+                        self.page.marked(&self.shelf, look, *s, *s).first().is_some_and(|q| (q.y + q.h / 2 - r.y - r.h / 2) as f32 * sign > r.h.min(q.h) as f32 / 3.0)
+                    });
+                    far += 10.0;
+                }
+                found
+            }
+        };
+        if let Some(s) = to {
+            self.put_caret(s, k.shift);
+        }
+        true
+    }
+
+    /// What was chosen with the pointer is told to the page's scripts.
+    pub fn tell_chosen(&mut self) {
+        let Some([ax, ay, bx, by]) = self.chosen.filter(|_| self.reader.is_none()) else { return };
+        let (w, h) = self.view();
+        let (sx, sy) = self.scroll;
+        let spot = |t: &Tab, x: f32, y: f32| t.page.spot(&t.shelf, t.look(w, h), None, x - sx, y - sy);
+        if let (Some(a), Some(b)) = (spot(self, ax, ay), spot(self, bx, by)) {
+            self.put_caret(a, false);
+            self.put_caret(b, true);
+        }
     }
 
     /// How long the page takes to paint: a slow one does not glide.
@@ -1042,7 +1285,7 @@ impl Tab {
         } else if !s.at(3).is_null() {
             self.page.scrolls.insert(id, (x, y));
         } else {
-            let (w, h) = crate::view();
+            let (w, h) = self.view();
             let dark = !justkit::color::light();
             self.page.refresh(w as f32, h as f32, dark, &self.shelf);
             if let Some(p) = self.page.dom.by_key(id).and_then(|n| self.page.place_of(n)) {
@@ -1097,6 +1340,13 @@ impl Tab {
     }
 
     pub fn wheel(&mut self, x: i32, y: i32, dx: f32, dy: f32, h: i32) -> bool {
+        if let Some((_, f, ix, iy)) = self.frame_at(x, y) {
+            let mut t = f.tab.borrow_mut();
+            let h = t.view().1;
+            if t.wheel(ix, iy, dx, dy, h) {
+                return true;
+            }
+        }
         let hits = core::mem::take(&mut self.hits);
         let inside = self.shown().scroll_at(&hits, x, y, dx, dy);
         let key = if inside { Page::hit(&hits, x, y).map(|t| t.node) } else { None };
@@ -1166,6 +1416,14 @@ impl Tab {
 
     /// The pointer is somewhere else. True when the page looks different.
     pub fn over(&mut self, at: Option<(i32, i32)>) -> bool {
+        let inner = at.and_then(|(x, y)| self.frame_at(x, y));
+        if let Some(f) = self.under.filter(|u| inner.as_ref().is_none_or(|i| i.0 != *u)).and_then(|u| self.frames.get(&u)) {
+            f.tab.borrow_mut().over(None);
+        }
+        self.under = inner.as_ref().map(|i| i.0);
+        if let Some((_, f, x, y)) = inner {
+            f.tab.borrow_mut().over(Some((x, y)));
+        }
         let n = at.and_then(|(x, y)| self.node_at(x, y)).map(|h| h.0);
         if let Some(n) = n.filter(|_| self.reader.is_none()) {
             self.film_pointed(n);
@@ -1189,9 +1447,31 @@ impl Tab {
 
     /// The text field at a point takes what is typed.
     pub fn take_field(&mut self, x: i32, y: i32) -> bool {
+        let inner = self.frame_at(x, y);
+        if self.active != inner.as_ref().map(|i| i.0) {
+            if let Some(f) = self.active_frame() {
+                f.tab.borrow_mut().blur();
+            }
+        }
+        self.active = inner.as_ref().map(|i| i.0);
+        if let Some((_, f, x, y)) = inner {
+            self.blur();
+            return f.tab.borrow_mut().take_field(x, y);
+        }
         let Some((n, _)) = self.node_at(x, y).filter(|_| self.reader.is_none()) else { return false };
         if !is_text_field(&self.page.dom, n) || self.page.dom.has(n, "disabled") {
-            return false;
+            let Some(host) = self.page.writable(n).filter(|_| self.js.is_some()) else { return false };
+            if matches!(self.page.dom.tag(n), "button" | "select" | "input") {
+                return false;
+            }
+            if self.edit.is_some() {
+                self.blur();
+            }
+            let (w, h) = self.view();
+            let Some(s) = self.page.spot(&self.shelf, self.look(w, h), Some(host), x as f32, y as f32) else { return false };
+            self.column = None;
+            self.put_caret(s, false);
+            return true;
         }
         let at = self.page.letter_at(&self.hits, n, x, y);
         self.focus(n);
@@ -1204,6 +1484,20 @@ impl Tab {
 
     /// The caret goes to the letter at a point, choosing what is between.
     pub fn drag_field(&mut self, x: i32, y: i32) {
+        if let Some(f) = self.active_frame() {
+            if let Some(r) = self.active.and_then(|id| self.page.film_rect(&self.hits, id)) {
+                f.tab.borrow_mut().drag_field(x - r.x, y - r.y);
+            }
+            return;
+        }
+        if self.writing_here() {
+            let (w, h) = self.view();
+            let host = self.mark.and_then(|m| self.page.dom.by_key(m.0.parent)).and_then(|n| self.page.writable(n));
+            if let Some(s) = self.page.spot(&self.shelf, self.look(w, h), host, x as f32, y as f32).filter(|s| self.mark.is_none_or(|m| m.1 != *s)) {
+                self.put_caret(s, true);
+            }
+            return;
+        }
         let Some(n) = self.page.dom.focus else { return };
         let at = self.page.letter_at(&self.hits, n, x, y);
         if let Some(e) = &mut self.edit {
@@ -1211,6 +1505,20 @@ impl Tab {
                 e.line.at = at;
                 self.painted = None;
             }
+        }
+    }
+
+    /// The word at the caret is chosen.
+    pub fn pick_word(&mut self) {
+        if let Some(f) = self.active_frame() {
+            return f.tab.borrow_mut().pick_word();
+        }
+        if let Some(e) = &mut self.edit {
+            let i = e.line.at;
+            e.line.word_at(i);
+        } else if self.mark.is_some() {
+            self.call("__page.word()");
+            self.next = 0;
         }
     }
 
@@ -1285,6 +1593,9 @@ impl Tab {
     }
 
     pub fn choose(&mut self, key: u32, value: &str, net: &mut Net, store: &Store) {
+        if let Some(f) = self.asks_in.take().and_then(|id| self.frames.get(&id)).cloned() {
+            return f.tab.borrow_mut().choose(key, value, net, store);
+        }
         self.call(&format!("__page.values([[{key},{}]],[])", quote(value)));
         self.settle(net, store);
     }
@@ -1292,6 +1603,10 @@ impl Tab {
     /// A click.
     pub fn press(&mut self, x: i32, y: i32, apart: bool, net: &mut Net, store: &Store) {
         self.jumps = 0;
+        if let Some((_, f, x, y)) = self.frame_at(x, y) {
+            self.call("__page.framePressed()");
+            return f.tab.borrow_mut().press(x, y, apart, net, store);
+        }
         let Some((n, _)) = self.node_at(x, y) else { return };
         if self.reader.is_some() {
             if let Some(l) = self.link(n) {
@@ -1300,12 +1615,6 @@ impl Tab {
             return;
         }
         let d = &self.page.dom;
-        if let Some(f) = self.up(n, |d, x| d.tag(x) == "iframe") {
-            if let Some(s) = d.get(f, "src").filter(|s| !s.is_empty()) {
-                self.acts.push(Act::Open(absolute(&self.page.base, s)));
-                return;
-            }
-        }
         if d.tag(n) == "input" && d.get(n, "type") == Some("range") {
             if let Some(h) = Page::hit(&self.hits, x, y) {
                 let num = |a: &str, v: f32| d.get(n, a).and_then(|s| s.parse().ok()).unwrap_or(v);
@@ -1348,6 +1657,9 @@ impl Tab {
         if self.reader.is_some() {
             return false;
         }
+        if let Some(f) = self.active_frame() {
+            return f.tab.borrow_mut().key(k, net, store);
+        }
         let (name, code) = names(k);
         let plain = matches!(k.key, Key::Up | Key::Down | Key::Escape | Key::Tab | Key::PageUp | Key::PageDown);
         if self.edit.is_none() || plain {
@@ -1358,7 +1670,28 @@ impl Tab {
             self.settle(net, store);
             self.follow_focus();
             if on.as_deref() == Some("false") {
+                self.column = None;
                 return true;
+            }
+            if self.writing_here() {
+                match k.key {
+                    Key::Up | Key::Down | Key::Home | Key::End if self.move_caret(k) => {
+                        if matches!(k.key, Key::Home | Key::End) {
+                            self.column = None;
+                        }
+                        self.settle(net, store);
+                        return true;
+                    }
+                    Key::Char('v' | 'V') if k.ctrl => {
+                        if let Ok(s) = justrt::process::paste() {
+                            self.call(&format!("__page.paste({})", quote(&s)));
+                            self.settle(net, store);
+                        }
+                        return true;
+                    }
+                    Key::Escape => return false,
+                    _ => {}
+                }
             }
         }
         let Some(e) = &mut self.edit else {
@@ -1427,7 +1760,7 @@ impl Tab {
         self.call(&format!("__page.press({key},0,0,false)"));
         self.next = 0;
         if let Some(p) = self.page.place_of(n) {
-            let h = crate::view().1 as f32;
+            let h = self.view().1 as f32;
             if p.1 < self.scroll.1 || p.1 + p.3 > self.scroll.1 + h {
                 self.scroll.1 = (p.1 - h / 3.0).max(0.0);
                 self.aim = self.scroll.1;
@@ -1503,6 +1836,9 @@ impl Tab {
     pub fn rest_back(&mut self) {
         self.canvas = None;
         self.painted = None;
+        for f in self.frames.values() {
+            f.rest_back();
+        }
     }
 }
 

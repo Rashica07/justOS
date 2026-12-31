@@ -326,7 +326,11 @@ impl Lay<'_> {
         let node = self.dom.node(n);
         if node.tag == 0 {
             if !node.text.is_empty() {
+                let from = to.run.as_ref().map_or(0, |r| r.text.len()) as u32;
                 self.text(&node.text, span, to);
+                if let Some(r) = &mut to.run {
+                    r.marks.push((from, n));
+                }
             }
             return;
         }
@@ -347,7 +351,9 @@ impl Lay<'_> {
         }
         let tag = self.dom.tag(n);
         if tag == "br" {
-            self.run(to).new_line();
+            let run = self.run(to);
+            run.marks.push((run.text.len() as u32, n));
+            run.new_line();
             return;
         }
         if s.display == Display::Contents {

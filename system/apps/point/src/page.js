@@ -19,6 +19,7 @@
   let view = { width: 1000, height: 700 };
   let boxes = null;                // element id -> [x, y, w, h], once Point tells
   let scroll = null;                // where the page asked to be scrolled: [element, x, y]
+  let above = null;                // the page this one is in
   let windows = [];                // addresses to open in tabs of their own
   let said = [];                   // what alert() said
   const tops = new Map();          // element id -> [left, top], when scrolled
@@ -291,6 +292,8 @@
       if (at === this.childNodes.length && fresh.length < 1000) this.childNodes.push(...fresh);
       else this.childNodes.splice(at, 0, ...fresh);
       for (let i = 0; i < fresh.length; i++) fresh[i]._at = at + i;
+      const sel = selection._r;
+      if (sel) { if (sel._sc === this && sel._so > at) sel._so += fresh.length; if (sel._ec === this && sel._eo > at) sel._eo += fresh.length; }
       touch(this);
       record(this, 'childList', { addedNodes: fresh, previousSibling: this.childNodes[at - 1] || null, nextSibling: ref || null });
       if ((definitions.size || this._scripts || fresh.some(n => n instanceof Element)) && this.isConnected) for (const n of fresh) arrived(n);
@@ -308,6 +311,11 @@
       if (!n || n.parentNode !== this) throw new DOMException('The node to be removed is not a child of this node', 'NotFoundError');
       const i = n._index;
       const live = definitions.size && n.isConnected;
+      const sel = selection._r;
+      if (sel) {
+        if (n.contains(sel._sc)) { sel._sc = this; sel._so = i; } else if (sel._sc === this && sel._so > i) sel._so--;
+        if (n.contains(sel._ec)) { sel._ec = this; sel._eo = i; } else if (sel._ec === this && sel._eo > i) sel._eo--;
+      }
       this.childNodes.splice(i, 1);
       n.parentNode = null;
       touch(this);
@@ -320,6 +328,8 @@
       const old = this.childNodes;
       const live = definitions.size && this.isConnected;
       this.childNodes = NONE;
+      const sel = selection._r;
+      if (sel && this.contains(sel._sc) && (this !== sel._sc || this !== sel._ec)) { sel._sc = sel._ec = this; sel._so = sel._eo = 0; }
       for (const n of old) n.parentNode = null;
       if (old.length) { touch(this); record(this, 'childList', { removedNodes: old.slice() }); }
       if (live) old.forEach(departed);
@@ -745,7 +755,7 @@
     get innerText() { return this.textContent; }
     set innerText(v) { this.textContent = v; }
     get outerText() { return this.textContent; }
-    get isContentEditable() { return this.attrs.contenteditable !== undefined && this.attrs.contenteditable !== 'false'; }
+    get isContentEditable() { return !!hostOf(this); }
     get hidden() { return this.hasAttribute('hidden'); }
     set hidden(v) { this.toggleAttribute('hidden', !!v); }
     get tabIndex() { const t = this.attrs.tabindex; return t !== undefined ? parseInt(t) || 0 : /^(a|button|input|select|textarea)$/.test(this.localName) ? 0 : -1; }
@@ -885,9 +895,6 @@
   }
   tag('HTMLSlotElement', 'slot', null, HTMLSlotElement);
   props(HTMLSlotElement, text('name', 'name'));
-  class HTMLIFrameElement extends HTMLElement { get contentWindow() { return null; } get contentDocument() { return null; } }
-  tag('HTMLIFrameElement', 'iframe', null, HTMLIFrameElement);
-  props(HTMLIFrameElement, link('src'), text('name', 'name'), text('width', 'width'), text('height', 'height'), text('allow', 'allow'), text('srcdoc', 'srcdoc'));
   class HTMLDetailsElement extends HTMLElement {}
   tag('HTMLDetailsElement', 'details', null, HTMLDetailsElement);
   props(HTMLDetailsElement, flag('open'));
@@ -937,7 +944,13 @@
       if (this.type === 'file') return this._files && this._files[0] ? 'C:\\fakepath\\' + this._files[0].name : '';
       if (this._value !== undefined) return this._value;
       const v = this.attrs.value;
-      return v !== undefined ? v : this.type === 'checkbox' || this.type === 'radio' ? 'on' : '';
+      if (v !== undefined) return v;
+      switch (this.type) {
+        case 'checkbox': case 'radio': return 'on';
+        case 'color': return '#000000';
+        case 'range': { const a = parseFloat(this.attrs.min) || 0, b = parseFloat(this.attrs.max); return String((a + (b >= a ? b : 100)) / 2); }
+      }
+      return '';
     }
     set value(v) {
       v = v === null || v === undefined ? '' : String(v);
@@ -1057,13 +1070,162 @@
       else if ((by && by.attrs.formmethod || this.method).toLowerCase() === 'post') {
         if (how === 'multipart/form-data') { const [h, type] = bodyOf(full); bodies.set(0, h.bytes); post = [to, null, type]; } else post = [to, data];
       }
-      else go = to.split('#')[0].split('?')[0] + '?' + data;
+      else aim(to.split('#')[0].split('?')[0] + '?' + data, by && by.attrs.formtarget || this.target);
     }
   }
   tag('HTMLFormElement', 'form', null, HTMLFormElement);
   props(HTMLFormElement, text('name', 'name'), text('target', 'target'), text('enctype', 'enctype'), flag('noValidate', 'novalidate'), text('autocomplete', 'autocomplete'), text('acceptCharset', 'accept-charset'));
   tag('HTMLProgressElement', 'progress'); tag('HTMLMeterElement', 'meter');
   for (const n of ['Progress', 'Meter']) Object.defineProperties(C(n).prototype, { value: { get() { return parseFloat(this.attrs.value) || 0; }, set(v) { this.setAttribute('value', v); }, configurable: true }, max: { get() { return parseFloat(this.attrs.max) || 1; }, set(v) { this.setAttribute('max', v); }, configurable: true } });
+
+  // ---- Pages inside the page: each is one of its own, that Point runs ----
+
+  const framesAll = new Set(), frameDo = [], mails = []; // what Point is to do, and the letters
+  const aimed = new Map();         // the frames in the page, by number
+  const ups = [];                  // addresses for the page above
+  let letterNo = 0;
+  const ports = new Map();         // the ends of channels whose other end is in another page
+  const denied = () => { throw new DOMException('Blocked a frame from accessing a page of another site', 'SecurityError'); };
+  // A value as text, and back: what JSON has no word for is marked with $.
+  const bin = b => { let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); };
+  const unbin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const VIEWS = { Uint8Array, Int8Array, Uint8ClampedArray, Uint16Array, Int16Array, Uint32Array, Int32Array, Float32Array, Float64Array, BigInt64Array, BigUint64Array, DataView };
+  function packed(v, to, deep) {
+    deep = deep || 0;
+    const no = () => { throw new DOMException('The object could not be cloned', 'DataCloneError'); };
+    const go = x => packed(x, to, deep + 1);
+    if (deep > 200) no();
+    switch (typeof v) {
+      case 'undefined': return { $: 'u' };
+      case 'bigint': return { $: 'n', v: String(v) };
+      case 'number': return Number.isFinite(v) ? v : { $: 'f', v: String(v) };
+      case 'string': case 'boolean': return v;
+      case 'function': case 'symbol': return no();
+    }
+    if (v === null) return v;
+    if (Array.isArray(v)) return Array.from(v, go);
+    if (v instanceof Date) return { $: 'd', v: +v };
+    if (v instanceof RegExp) return { $: 'r', v: v.source, f: v.flags };
+    if (v instanceof ArrayBuffer) return { $: 'b', v: bin(new Uint8Array(v)) };
+    if (ArrayBuffer.isView(v)) return { $: 'v', k: v.constructor.name, v: bin(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)) };
+    if (v instanceof Map) return { $: 'm', v: [...v].map(([a, b]) => [go(a), go(b)]) };
+    if (v instanceof Set) return { $: 's', v: [...v].map(go) };
+    if (v instanceof Error) return { $: 'e', k: v.name, v: v.message };
+    if (v instanceof Blob) return { $: 'B', k: v.type, n: v.name, v: bin(v._held.bytes) };
+    if (v instanceof MessagePort) {
+      if (to === undefined) return no();
+      if (!v._pass) { v._pass = Math.random().toString(36).slice(2) + ++letterNo; const o = v._other; if (o) { o._far = [to, v._pass]; ports.set(v._pass, o); } }
+      return { $: 'p', v: v._pass };
+    }
+    if (v instanceof Node || v === window) return no();
+    const o = Object.fromEntries(Object.keys(v).map(k => [k, go(v[k])]));
+    return '$' in o ? { $: 'o', v: Object.entries(o) } : o;
+  }
+  function unpacked(v, from, got) {
+    if (v === null || typeof v !== 'object') return v;
+    const go = x => unpacked(x, from, got);
+    if (Array.isArray(v)) return v.map(go);
+    switch (v.$) {
+      case undefined: for (const k in v) v[k] = go(v[k]); return v;
+      case 'u': return undefined;
+      case 'n': return BigInt(v.v);
+      case 'f': return Number(v.v);
+      case 'd': return new Date(v.v);
+      case 'r': return new RegExp(v.v, v.f);
+      case 'b': return unbin(v.v).buffer;
+      case 'v': return new (VIEWS[v.k] || Uint8Array)(unbin(v.v).buffer);
+      case 'm': return new Map(v.v.map(([a, b]) => [go(a), go(b)]));
+      case 's': return new Set(v.v.map(go));
+      case 'e': return Object.assign(new (window[v.k] && window[v.k].prototype instanceof Error ? window[v.k] : Error)(v.v), {});
+      case 'B': return v.n === undefined ? new Blob([unbin(v.v)], { type: v.k }) : new File([unbin(v.v)], v.n, { type: v.k });
+      case 'p': { let p = ports.get(v.v); if (!p) { p = new MessagePort(); p._far = [from, v.v]; ports.set(v.v, p); } if (got) got.push(p); return p; }
+      default: return Object.fromEntries(v.v.map(([k, x]) => [k, go(x)]));
+    }
+  }
+  const mailTo = (to, data, where, port, passed) => mails.push({ to, at: where, port, data: JSON.stringify([packed(data, to), (passed || []).filter(p => p instanceof MessagePort).map(p => packed(p, to))]) });
+  // The window of a page Point runs elsewhere.
+  function farWindow(to, more) {
+    const w = {
+      postMessage(data, where, passed) {
+        if (where && typeof where === 'object' && !Array.isArray(where)) { passed = where.transfer; where = where.targetOrigin; }
+        where = where === undefined || where === '/' ? pageOrigin() : String(where);
+        mailTo(to, data, where === '*' ? where : parseURL(resolve(where)).origin, undefined, passed);
+      },
+      closed: false, length: 0, focus() { }, blur() { }, close() { }, toString: () => '[object Window]', then: undefined,
+    };
+    w.window = w.self = w.frames = w;
+    return Object.defineProperties(w, Object.assign({ document: { get: denied, configurable: true }, localStorage: { get: denied }, sessionStorage: { get: denied } }, more));
+  }
+  const pageOrigin = () => window.origin;
+  class HTMLIFrameElement extends HTMLElement {
+    constructor(tag) { super(tag); framesAll.add(this); }
+    get _blank() { return this.attrs.srcdoc === undefined && /^(about:blank|javascript:.*)?$/i.test((this.attrs.src || '').trim()); }
+    get contentWindow() {
+      if (!this.isConnected) return null;
+      if (this._win && this._was === this._blank) return this._win;
+      const el = this, loc = { configurable: true, enumerable: true, get: () => el._blank ? Object.assign(new URL('about:blank'), { replace(v) { el.src = resolve(String(v)); }, assign(v) { el.src = resolve(String(v)); } }) : { replace(v) { el.src = resolve(String(v)); }, get href() { return denied(); }, set href(v) { el.src = resolve(String(v)); }, toString: denied }, set(v) { el.src = resolve(String(v)); } };
+      this._was = this._blank;
+      if (!this._blank) return this._win = farWindow(this._id, { location: loc, parent: { value: window }, top: { get: () => window.top } });
+      // An empty one is written by the page around it: it is made here, and
+      // shown as it then is.
+      const w = this._win = Object.create(window), d = this._doc = parseDocument('');
+      let text = null;
+      Object.defineProperties(d, {
+        open: { value() { text = ''; return d; } },
+        write: { value(...h) { if (text === null) text = ''; text += h.join(''); parseInto(d, text); } },
+        writeln: { value(...h) { d.write(...h, '\n'); } },
+        close: { value() { text = null; } },
+        defaultView: { value: w },
+      });
+      const far = farWindow(this._id);
+      return Object.defineProperties(w, {
+        document: { value: d }, window: { value: w }, self: { value: w }, frames: { value: w }, parent: { value: window }, top: { value: window.top }, frameElement: { value: this },
+        location: loc, postMessage: { value: far.postMessage }, length: { value: 0 }, name: { value: this.name, writable: true },
+      });
+    }
+    get contentDocument() { return this._blank && this.contentWindow ? this._doc : null; }
+    getSVGDocument() { return null; }
+    // Tells Point what is to be shown in it.
+    _sync() {
+      const id = this._id;
+      if (!this.isConnected) {
+        if (this._went !== undefined) { frameDo.push({ id, do: 'drop' }); this._went = this._win = this._doc = this._said = undefined; aimed.delete(id); framesAll.delete(this); }
+        return;
+      }
+      const blank = this._blank, went = this.attrs.srcdoc !== undefined ? 'd' + this.attrs.srcdoc : 'u' + (blank ? '' : this.src);
+      const name = this.attrs.name || '';
+      if (went !== this._went) {
+        if (!aimed.has(id)) {
+          const n = aimed.size;
+          if (!(n in window)) Object.defineProperty(window, n, { get: () => { const e = [...aimed.values()][n]; return e && e.contentWindow || undefined; }, configurable: true });
+          if (name && !(name in window)) Object.defineProperty(window, name, { get: () => { const e = [...aimed.values()].find(e => e.attrs.name === name); return e && e.contentWindow || undefined; }, configurable: true });
+        }
+        this._went = went; this._said = '';
+        aimed.set(id, this); window.length = aimed.size;
+        if (blank) timer(() => this.dispatchEvent(new Event('load')), 0, false, []);
+        else {
+          const box = this.attrs.sandbox;
+          frameDo.push({ id, do: 'go', url: went[0] === 'd' ? undefined : went.slice(1), html: went[0] === 'd' ? went.slice(1) : undefined, name, quiet: box !== undefined && !/allow-scripts/i.test(box), lazy: this.attrs.loading === 'lazy' });
+        }
+      }
+      if (blank && this._doc) {
+        const d = this._doc, now = (d.head && d.head.childNodes.length) || (d.body && (d.body.childNodes.length || Object.keys(d.body.attrs).length)) ? d.documentElement.outerHTML : '';
+        if (now !== this._said) { this._said = now; frameDo.push({ id, do: 'go', html: now, name }); }
+      }
+    }
+  }
+  tag('HTMLIFrameElement', 'iframe', null, HTMLIFrameElement);
+  props(HTMLIFrameElement, link('src'), text('name', 'name'), text('width', 'width'), text('height', 'height'), text('allow', 'allow'), text('srcdoc', 'srcdoc'), text('loading', 'loading'), text('referrerPolicy', 'referrerpolicy'), flag('allowFullscreen', 'allowfullscreen'));
+  Object.defineProperty(HTMLIFrameElement.prototype, 'sandbox', { get() { return new DOMTokenList(this, 'sandbox'); }, set(v) { this.setAttribute('sandbox', v); }, configurable: true });
+  // Goes to an address in the window that a link or a form names.
+  function aim(url, target) {
+    if (!target) { const b = document.querySelector('base[target]'); target = b ? b.attrs.target : ''; }
+    const t = target.toLowerCase();
+    if (!t || t === '_self' || ((t === '_top' || t === '_parent') && window.parent === window)) go = url;
+    else if (t === '_top' || t === '_parent') { if (touched) ups.push(url); }
+    else if (t[0] !== '_') { const f = [...aimed.values()].find(e => e.attrs.name === target); if (f) f.src = url; else if (t === String(window.name).toLowerCase()) go = url; else windows.push(url); }
+    else windows.push(url);
+  }
 
   // ---- Sound and video: Point plays them, and is told what to do ----
 
@@ -1640,7 +1802,7 @@
     get URL() { return pageURL; }
     get documentURI() { return pageURL; }
     get domain() { return parseURL(pageURL).hostname; }
-    get referrer() { return ''; }
+    get referrer() { return above ? above.url : ''; }
     get forms() { return gather(this, e => e.localName === 'form'); }
     get images() { return gather(this, e => e.localName === 'img'); }
     get links() { return gather(this, e => e.localName === 'a' && e.attrs.href !== undefined); }
@@ -1654,8 +1816,12 @@
     get implementation() { return { createHTMLDocument: t => parseDocument('<title>' + escape(t || '') + '</title>'), createDocument: () => parseDocument(''), hasFeature: () => true }; }
     get timeline() { return { currentTime: now() }; }
     hasFocus() { return true; }
-    execCommand() { return false; }
-    queryCommandSupported() { return false; }
+    execCommand(name, ui, value) { return command(name, value); }
+    queryCommandSupported(n) { n = String(n).toLowerCase(); return n in COMMANDS || n in CHANGES; }
+    queryCommandEnabled(n) { return this.queryCommandSupported(n) && (!!selection._live || n === 'copy'); }
+    queryCommandState(n) { return commandState(n); }
+    queryCommandValue(n) { return commandValue(n); }
+    queryCommandIndeterm() { return false; }
     getSelection() { return selection; }
     getAnimations() { return []; }
     startViewTransition(f) { const d = Promise.resolve(typeof f === 'function' ? f() : f && f.update && f.update()); return { finished: d, ready: d, updateCallbackDone: d, skipTransition() { } }; }
@@ -1719,37 +1885,669 @@
     return named(out);
   }
 
+  const lengthOf = n => n instanceof CharacterData ? n._data.length : n.childNodes.length;
+  // Whether a place in the document is before (-1), at, or after another.
+  function order(an, ao, bn, bo) {
+    if (an === bn) return Math.sign(ao - bo);
+    if (an.contains(bn)) { let c = bn; while (c.parentNode !== an) c = c.parentNode; return c._index < ao ? 1 : -1; }
+    if (bn.contains(an)) return -order(bn, bo, an, ao);
+    return an.compareDocumentPosition(bn) & 4 ? -1 : 1;
+  }
   class Range {
-    constructor() { this.startContainer = this.endContainer = document; this.startOffset = this.endOffset = 0; }
-    get collapsed() { return this.startContainer === this.endContainer && this.startOffset === this.endOffset; }
-    get commonAncestorContainer() { let n = this.startContainer; while (n && !n.contains(this.endContainer)) n = n.parentNode; return n || document; }
-    setStart(n, o) { this.startContainer = n; this.startOffset = o; }
-    setEnd(n, o) { this.endContainer = n; this.endOffset = o; }
+    constructor() { this._sc = this._ec = document; this._so = this._eo = 0; }
+    get startContainer() { return this._sc; }
+    get endContainer() { return this._ec; }
+    get startOffset() { return this._so; }
+    get endOffset() { return this._eo; }
+    get collapsed() { return this._sc === this._ec && this._so === this._eo; }
+    get commonAncestorContainer() { let n = this._sc; while (n && !n.contains(this._ec)) n = n.parentNode; return n || document; }
+    _check(n, o) { if (!(n instanceof Node)) throw new TypeError('Not a node'); if (o < 0 || o > lengthOf(n)) throw new DOMException('The offset ' + o + ' is larger than the node\'s length', 'IndexSizeError'); }
+    setStart(n, o) { o >>>= 0; this._check(n, o); this._sc = n; this._so = o; if (n.getRootNode() !== this._ec.getRootNode() || order(n, o, this._ec, this._eo) > 0) { this._ec = n; this._eo = o; } this._tell(); }
+    setEnd(n, o) { o >>>= 0; this._check(n, o); this._ec = n; this._eo = o; if (n.getRootNode() !== this._sc.getRootNode() || order(this._sc, this._so, n, o) > 0) { this._sc = n; this._so = o; } this._tell(); }
+    _tell() { if (selection._r === this) picked(); }
     setStartBefore(n) { this.setStart(n.parentNode, n._index); }
     setStartAfter(n) { this.setStart(n.parentNode, n._index + 1); }
     setEndBefore(n) { this.setEnd(n.parentNode, n._index); }
     setEndAfter(n) { this.setEnd(n.parentNode, n._index + 1); }
     selectNode(n) { this.setStartBefore(n); this.setEndAfter(n); }
-    selectNodeContents(n) { this.setStart(n, 0); this.setEnd(n, n instanceof CharacterData ? n.length : n.childNodes.length); }
-    collapse(toStart) { if (toStart) this.setEnd(this.startContainer, this.startOffset); else this.setStart(this.endContainer, this.endOffset); }
-    cloneRange() { return Object.assign(new Range(), this); }
-    // What lies between two places of the same parent: how libraries use it.
-    _inside() { return this.startContainer === this.endContainer && !(this.startContainer instanceof CharacterData) ? this.startContainer.childNodes.slice(this.startOffset, this.endOffset) : []; }
-    deleteContents() { for (const n of this._inside()) n.remove(); this.endOffset = this.startOffset; }
-    extractContents() { const f = new Fragment(); f.append(...this._inside()); this.endOffset = this.startOffset; return f; }
-    cloneContents() { const f = new Fragment(); f.append(...this._inside().map(n => n.cloneNode(true))); return f; }
-    insertNode(n) { this.startContainer.insertBefore(n, this.startContainer.childNodes[this.startOffset] || null); }
-    surroundContents(n) { n.append(this.extractContents()); this.insertNode(n); }
+    selectNodeContents(n) { this.setStart(n, 0); this.setEnd(n, lengthOf(n)); }
+    collapse(toStart) { if (toStart) { this._ec = this._sc; this._eo = this._so; } else { this._sc = this._ec; this._so = this._eo; } this._tell(); }
+    cloneRange() { return span(this._sc, this._so, this._ec, this._eo); }
+    comparePoint(n, o) { return order(n, o, this._sc, this._so) < 0 ? -1 : order(n, o, this._ec, this._eo) > 0 ? 1 : 0; }
+    isPointInRange(n, o) { return n.getRootNode() === this._sc.getRootNode() && this.comparePoint(n, o) === 0; }
+    intersectsNode(n) { const p = n.parentNode; if (!p) return true; const i = n._index; return order(p, i, this._ec, this._eo) < 0 && order(p, i + 1, this._sc, this._so) > 0; }
+    compareBoundaryPoints(how, r) {
+      const [a, b] = [[this._sc, this._so], [this._ec, this._eo], [this._ec, this._eo], [this._sc, this._so]][how], [c, d] = how === 0 || how === 1 ? [r._sc, r._so] : [r._ec, r._eo];
+      return order(a, b, c, d);
+    }
+    deleteContents() { carve(this, false, false); this._tell(); }
+    extractContents() { const f = carve(this, false, true); this._tell(); return f; }
+    cloneContents() { return carve(this.cloneRange(), true, true); }
+    insertNode(n) {
+      const c = this._sc;
+      const flat = this.collapsed, last = n instanceof Fragment ? n.lastChild : n;
+      let ref;
+      if (c instanceof Text) ref = this._so === 0 ? c : this._so >= c.length ? c.nextSibling : c.splitText(this._so); else ref = c.childNodes[this._so] || null;
+      const p = c instanceof Text ? c.parentNode : c, first = n instanceof Fragment ? n.firstChild : n;
+      if (ref === n) ref = n.nextSibling;
+      p.insertBefore(n, ref);
+      if (first && !(c instanceof Text && this._so > 0)) { this._sc = p; this._so = first._index; }
+      if (last && (flat || this._ec === p)) { this._ec = p; this._eo = Math.max(last._index + 1, flat ? 0 : Math.min(this._eo, lengthOf(p))); }
+      this._tell();
+    }
+    surroundContents(n) { const f = this.extractContents(); n.replaceChildren(); this.insertNode(n); n.append(f); this.selectNode(n); }
     createContextualFragment(html) { const f = new Fragment(); f.append(...parseHTML(String(html))); return f; }
-    getBoundingClientRect() { const n = this.startContainer; return (n instanceof Element ? n : n.parentElement || document.body).getBoundingClientRect(); }
+    getBoundingClientRect() { const n = this._sc instanceof CharacterData ? this._sc : this._sc.childNodes[this._so] || this._sc; return (n instanceof Element ? n : n.parentElement || document.body).getBoundingClientRect(); }
     getClientRects() { return list([this.getBoundingClientRect()]); }
     detach() { }
-    toString() { return this._inside().map(n => n.textContent).join(''); }
+    toString() {
+      if (this._sc === this._ec && this._sc instanceof CharacterData) return this._sc._data.slice(this._so, this._eo);
+      return textsIn(this).map(([t, a, b]) => t._data.slice(a, b)).join('');
+    }
   }
-  const selection = {
-    anchorNode: null, focusNode: null, anchorOffset: 0, focusOffset: 0, isCollapsed: true, rangeCount: 0, type: 'None',
-    getRangeAt() { return new Range(); }, removeAllRanges() { }, addRange() { }, empty() { }, collapse() { }, extend() { }, selectAllChildren() { }, setBaseAndExtent() { }, containsNode: () => false, toString: () => '',
+  Object.assign(Range, { START_TO_START: 0, START_TO_END: 1, END_TO_END: 2, END_TO_START: 3 });
+  function span(a, b, c, d) { const r = new Range(); r._sc = a; r._so = b; r._ec = c; r._eo = d; return r; }
+  // The pieces of text in a range: [text, from, to].
+  function textsIn(r) {
+    const out = [], top = r.commonAncestorContainer;
+    const see = n => {
+      if (n instanceof Text) {
+        const a = n === r._sc ? r._so : 0, b = n === r._ec ? r._eo : n.length;
+        if (a < b && order(n, b, r._sc, r._so) > 0 && order(n, a, r._ec, r._eo) < 0) out.push([n, a, b]);
+      } else if (n === top || !n.parentNode || r.intersectsNode(n)) for (const k of n.childNodes) see(k);
+    };
+    see(top);
+    return out;
+  }
+  // Takes what a range holds out of the page, or copies it.
+  function carve(r, keep, take) {
+    const f = new Fragment(), { _sc: sn, _so: so, _ec: en, _eo: eo } = r;
+    if (r.collapsed) return f;
+    const part = (n, a, b, into) => {
+      if (take) { const c = n.cloneNode(false); c._data = n._data.slice(a, b); into.append(c); }
+      if (!keep) n.data = n._data.slice(0, a) + n._data.slice(b);
+    };
+    if (sn === en && sn instanceof CharacterData) { part(sn, so, eo, f); if (!keep) { r._ec = sn; r._eo = r._so = so; } return f; }
+    const common = r.commonAncestorContainer;
+    const under = n => { while (n.parentNode !== common) n = n.parentNode; return n; };
+    const first = sn === common ? null : under(sn), last = en === common ? null : under(en);
+    const mid = common.childNodes.slice(first ? first._index + 1 : so, last ? last._index : eo);
+    const edge = (n, a, b, c, d) => {
+      if (n instanceof CharacterData) return part(n, n === a ? b : 0, n === c ? d : n.length, f);
+      const c0 = take ? n.cloneNode(false) : null, inner = carve(span(a, b, c, d), keep, take);
+      if (take) { c0.append(inner); f.append(c0); }
+    };
+    if (first) edge(first, sn, so, first, lengthOf(first));
+    for (const n of mid) { if (keep) f.append(n.cloneNode(true)); else if (take) f.append(n); else n.remove(); }
+    if (last) edge(last, last, 0, en, eo);
+    if (!keep) { if (first) { r._sc = r._ec = common; r._so = r._eo = first._index + 1; } else { r._ec = sn; r._eo = r._so = so; } }
+    return f;
+  }
+  let pickedSoon = false;
+  function picked() {
+    if (pickedSoon) return;
+    pickedSoon = true;
+    timer(() => { pickedSoon = false; document.dispatchEvent(new Event('selectionchange')); }, 0, false, []);
+  }
+  class Selection {
+    constructor() { this._r = null; this._back = false; }
+    // The range, if it still is in the page.
+    get _live() {
+      const r = this._r;
+      if (!r) return null;
+      if (!r._sc.isConnected || !r._ec.isConnected) return (this._r = null);
+      r._so = Math.min(r._so, lengthOf(r._sc)); r._eo = Math.min(r._eo, lengthOf(r._ec));
+      return r;
+    }
+    get rangeCount() { return this._live ? 1 : 0; }
+    get isCollapsed() { const r = this._live; return !r || r.collapsed; }
+    get type() { const r = this._live; return !r ? 'None' : r.collapsed ? 'Caret' : 'Range'; }
+    get direction() { return this.isCollapsed ? 'none' : this._back ? 'backward' : 'forward'; }
+    get anchorNode() { const r = this._live; return r ? this._back ? r._ec : r._sc : null; }
+    get anchorOffset() { const r = this._live; return r ? this._back ? r._eo : r._so : 0; }
+    get focusNode() { const r = this._live; return r ? this._back ? r._sc : r._ec : null; }
+    get focusOffset() { const r = this._live; return r ? this._back ? r._so : r._eo : 0; }
+    get baseNode() { return this.anchorNode; } get baseOffset() { return this.anchorOffset; }
+    get extentNode() { return this.focusNode; } get extentOffset() { return this.focusOffset; }
+    getRangeAt(i) { const r = this._live; if (i || !r) throw new DOMException('0 is not a valid index', 'IndexSizeError'); return r; }
+    getComposedRanges() { const r = this._live; return r ? [r] : []; }
+    addRange(r) { if (!this._live && r._sc.isConnected) { this._r = r; this._back = false; picked(); } }
+    removeRange(r) { if (this._r === r) this.removeAllRanges(); }
+    removeAllRanges() { if (this._r) { this._r = null; picked(); } }
+    empty() { this.removeAllRanges(); }
+    collapse(n, o) { if (!n) return this.removeAllRanges(); this.setBaseAndExtent(n, o || 0, n, o || 0); }
+    setPosition(n, o) { this.collapse(n, o); }
+    collapseToStart() { const r = this.getRangeAt(0); this.collapse(r._sc, r._so); }
+    collapseToEnd() { const r = this.getRangeAt(0); this.collapse(r._ec, r._eo); }
+    extend(n, o) { this.setBaseAndExtent(this.anchorNode || n, this.anchorOffset, n, o || 0); }
+    selectAllChildren(n) { this.setBaseAndExtent(n, 0, n, lengthOf(n)); }
+    setBaseAndExtent(a, b, c, d) {
+      const r = new Range();
+      r._check(a, b); r._check(c, d);
+      if (!a.isConnected || !c.isConnected) return;
+      this._back = order(a, b, c, d) > 0;
+      const now = this._back ? span(c, d, a, b) : span(a, b, c, d), old = this._r;
+      if (old && old._sc === now._sc && old._so === now._so && old._ec === now._ec && old._eo === now._eo) return;
+      this._r = now;
+      const h = hostOf(c);
+      if (h && document._focus !== h && !(document._focus instanceof Control)) focus(h);
+      picked();
+    }
+    containsNode(n, partly) { const r = this._live; return !!r && (partly ? r.intersectsNode(n) : order(n.parentNode, n._index, r._sc, r._so) >= 0 && order(n.parentNode, n._index + 1, r._ec, r._eo) <= 0); }
+    deleteFromDocument() { const r = this._live; if (r) r.deleteContents(); }
+    modify(how, where, what) {
+      if (!this._live) return;
+      const dir = /^(backward|left)$/.test(where) ? -1 : 1;
+      if (how === 'move' && !this.isCollapsed) return dir < 0 ? this.collapseToStart() : this.collapseToEnd();
+      const to = step(this.focusNode, this.focusOffset, dir, what === 'word', hostOf(this.focusNode) || document.body);
+      if (!to) return;
+      if (how === 'extend') this.extend(to[0], to[1]); else this.collapse(to[0], to[1]);
+    }
+    toString() {
+      const r = this._live;
+      if (!r) return '';
+      let out = '', was = null;
+      for (const [t, a, b] of textsIn(r)) {
+        const block = blockOf(t, document.body);
+        if (was && was !== block) out += '\n';
+        was = block;
+        const s = t._data.slice(a, b);
+        out += keepsSpace(t) ? s : s.replace(/[ \t\r\n]+/g, ' ');
+      }
+      return out;
+    }
+  }
+  const selection = new Selection();
+
+  // ---- Writing in the page itself (contenteditable) ----
+
+  const editable = e => e.attrs && e.attrs.contenteditable !== undefined ? e.attrs.contenteditable.toLowerCase() !== 'false' : null;
+  // The element around a place that can be written in, all of it.
+  function hostOf(n) {
+    let host = null;
+    for (; n && n !== document; n = n.parentNode) { const e = n instanceof Element ? editable(n) : null; if (e === false) return host; if (e) host = n; }
+    return host || (document.designMode === 'on' ? document.body : null);
+  }
+  const BLOCK = /^(address|article|aside|blockquote|body|center|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)$/;
+  const isBlock = n => n instanceof Element && BLOCK.test(n.localName);
+  const blockOf = (n, host) => { while (n && n !== host && !isBlock(n)) n = n.parentNode; return n || host; };
+  const keepsSpace = n => { const e = n instanceof Element ? n : n.parentElement; return !!e && /^(pre|break)/.test(getComputedStyle(e).whiteSpace || ''); };
+  const whole = n => n instanceof Element && (/^(br|img|hr|video|audio|canvas|iframe|svg|input|button|select|textarea|object|embed|math)$/.test(n.localName) || editable(n) === false);
+  // What a caret can be next to: texts, and what counts as one letter.
+  function leaves(host) {
+    const out = [];
+    const see = n => {
+      if (n instanceof Text) { if (n._data && (/[^ \t\r\n]/.test(n._data) || !(isBlock(n.previousSibling) || isBlock(n.nextSibling) || n.parentNode.childNodes.length === 1) || keepsSpace(n))) out.push(n); }
+      else if (whole(n)) out.push(n);
+      else if (n instanceof Element && !/^(script|style|template)$/.test(n.localName)) for (const k of n.childNodes) see(k);
+    };
+    for (const k of host.childNodes) see(k);
+    return out;
+  }
+  const before = n => [n.parentNode, n._index], after = n => [n.parentNode, n._index + 1];
+  // Where a letter, as people see one, ends or starts.
+  function letterEnd(s, at, dir) {
+    const one = i => { const c = s.codePointAt(i); return c > 0xffff ? 2 : 1; };
+    const joins = c => (c >= 0x300 && c < 0x370) || c === 0x200d || (c >= 0xfe00 && c <= 0xfe0f) || (c >= 0x1f3fb && c <= 0x1f3ff) || (c >= 0x20d0 && c < 0x2100);
+    if (dir > 0) {
+      let i = at + one(at);
+      while (i < s.length && (joins(s.codePointAt(i)) || s.charCodeAt(i - 1) === 0x200d)) i += one(i);
+      return i;
+    }
+    const back = i => (i > 1 && (s.charCodeAt(i - 1) & 0xfc00) === 0xdc00 ? i - 2 : i - 1);
+    let i = back(at);
+    while (i > 0 && (joins(s.codePointAt(i)) || s.charCodeAt(i - 1) === 0x200d)) i = back(i);
+    return i;
+  }
+  // The place a letter, or a word, away; null at the ends.
+  function step(n, o, dir, word, host) {
+    const all = leaves(host);
+    let i;
+    if (!(n instanceof Text)) {
+      const k = n.childNodes[dir > 0 ? o : o - 1];
+      i = dir > 0 ? all.findIndex(l => order(l.parentNode, l._index, n, o) >= 0) : all.findLastIndex(l => order(l.parentNode, l._index + 1, n, o) <= 0);
+      if (i < 0) return null;
+      const l = all[i];
+      if (blockOf(l, host) !== blockOf(k && isBlock(k) ? k : n, host)) return dir > 0 ? l instanceof Text ? [l, 0] : before(l) : l instanceof Text ? [l, l.length] : l.localName === 'br' ? before(l) : after(l);
+      if (!(l instanceof Text)) return dir > 0 ? after(l) : before(l);
+      n = l; o = dir > 0 ? 0 : l.length;
+    } else i = all.indexOf(n);
+    const s = n._data, soft = !keepsSpace(n), blank = c => /[ \t\r\n]/.test(c);
+    if (word) {
+      const m = dir > 0 ? /^[^\p{L}\p{N}_]*[\p{L}\p{N}_]*/u.exec(s.slice(o)) : /[\p{L}\p{N}_]*[^\p{L}\p{N}_]*$/u.exec(s.slice(0, o));
+      if (m && m[0]) return [n, o + dir * m[0].length];
+    } else if (dir > 0 ? o < s.length : o > 0) {
+      let to = letterEnd(s, o, dir);
+      if (soft && blank(s[dir > 0 ? o : o - 1])) while (dir > 0 ? to < s.length && blank(s[to]) : to > 0 && blank(s[to - 1])) to += dir;
+      return [n, to];
+    }
+    const l = i < 0 ? null : all[i + dir];
+    if (!l) return null;
+    if (blockOf(l, host) !== blockOf(n, host)) return l instanceof Text ? [l, dir > 0 ? 0 : l.length] : dir > 0 || l.localName === 'br' ? before(l) : after(l);
+    if (!(l instanceof Text)) return dir > 0 ? after(l) : before(l);
+    return step(l, dir > 0 ? 0 : l.length, dir, word, host) || [l, dir > 0 ? l.length : 0];
+  }
+  // An empty block needs something to be as tall as a line.
+  function fill(b) { if (!b.textContent && !gather(b, whole, true).length) { b.replaceChildren(document.createElement('br')); return true; } return false; }
+  // Deletes a range, joining the blocks it leaves cut.
+  function wipe(r, host) {
+    const a = blockOf(r._sc, host), b = blockOf(r._ec, host);
+    r.deleteContents();
+    let at = [r._sc, r._so];
+    if (a !== b && a !== host && b !== a && b.isConnected && !a.contains(b)) {
+      const end = lengthOf(a);
+      if (b !== host && !b.contains(a)) { const kids = b.childNodes.slice(); if (a.textContent && kids.length === 1 && kids[0].localName === 'br') kids[0].remove(); else a.append(...kids); let e = b; while (e !== host && !e.textContent && !gather(e, whole, true).length) { const p = e.parentNode; e.remove(); e = p; } }
+      else { const more = []; for (let n = a.nextSibling; n && !isBlock(n); n = n.nextSibling) more.push(n); a.append(...more); }
+      at = [a, end];
+    } else if (a === host && b !== host && b.isConnected) { const kids = b.childNodes.slice(), i = b._index; b.replaceWith(...kids); at = [host, i]; }
+    if (fill(a.isConnected ? a : host)) at = [a.isConnected ? a : host, 0];
+    // In the text next to it, where typing goes on.
+    const [n, o] = at;
+    if (!(n instanceof Text)) { const p = n.childNodes[o - 1], q = n.childNodes[o]; if (p instanceof Text) at = [p, p.length]; else if (q instanceof Text) at = [q, 0]; }
+    selection.collapse(at[0], at[1]);
+  }
+  function putText(text, host) {
+    let r = selection._live;
+    if (!r.collapsed) { wipe(r, host); r = selection._live; }
+    let n = r._sc, o = r._so;
+    if (!(n instanceof Text)) {
+      const p = n.childNodes[o - 1], q = n.childNodes[o];
+      if (p instanceof Text) { n = p; o = p.length; }
+      else if (q instanceof Text) { n = q; o = 0; }
+      else {
+        const t = new Text('');
+        n.insertBefore(t, q || null);
+        if (q && q.localName === 'br' && !q.nextSibling && !(p && p.localName === 'br')) q.remove();
+        n = t; o = 0;
+      }
+    }
+    const s = n._data;
+    let head = s.slice(0, o);
+    if (!keepsSpace(n)) {
+      text = text.replace(/[\t\r\n]/g, ' ').replace(/ {2}/g, ' \u00a0');
+      if (text[0] === ' ' && /[^\s]\u00a0$/.test(head)) { head = head.slice(0, -1) + ' '; text = '\u00a0' + text.slice(1); }
+      else if (text[0] === ' ' && (!head || /[ \u00a0]$/.test(head))) text = '\u00a0' + text.slice(1);
+      else if (text[0] !== ' ' && /[^\s]\u00a0$/.test(head)) head = head.slice(0, -1) + ' ';
+      if (text.endsWith(' ') && !s.slice(o)) text = text.slice(0, -1) + '\u00a0';
+    }
+    n.data = head + text + s.slice(o);
+    selection.collapse(n, head.length + text.length);
+  }
+  function putBreak(host) {
+    let r = selection._live;
+    if (!r.collapsed) { wipe(r, host); r = selection._live; }
+    if (keepsSpace(r._sc)) {
+      const last = !r._sc.nextSibling && r._so === lengthOf(r._sc);
+      return putText(last && !/\n$/.test(r._sc.textContent) ? '\n\n' : '\n', host), last && selection.collapse(selection.focusNode, selection.focusOffset - (selection.focusNode._data.endsWith('\n\n') ? 1 : 0));
+    }
+    const br = document.createElement('br');
+    r.insertNode(br);
+    if (!br.nextSibling || isBlock(br.nextSibling) || (br.nextSibling instanceof Text && !br.nextSibling._data && !br.nextSibling.nextSibling)) br.after(document.createElement('br'));
+    selection.collapse(br.parentNode, br._index + 1);
+  }
+  let paragraph = 'div';
+  function putParagraph(host) {
+    let r = selection._live;
+    if (!r.collapsed) { wipe(r, host); r = selection._live; }
+    let b = blockOf(r._sc, host);
+    if (b === host || /^(td|th|body)$/.test(b.localName)) {
+      // The line it is in becomes a block of its own.
+      const top = b;
+      let n = r._sc, i = r._so;
+      while (n !== top) { i = n._index; n = n.parentNode; }
+      const kids = top.childNodes;
+      let from = Math.min(i, kids.length), to = from;
+      if (r._sc !== top) to = from + 1;
+      while (from > 0 && !isBlock(kids[from - 1])) from--;
+      while (to < kids.length && !isBlock(kids[to])) to++;
+      const at = [r._sc, r._so], line = kids.slice(from, to), next = kids[to] || null;
+      b = document.createElement(paragraph);
+      top.insertBefore(b, next);
+      const o = at[0] === top ? at[1] - from : at[1];
+      b.append(...line);
+      selection.collapse(at[0] === top ? b : at[0], Math.min(o, lengthOf(at[0] === top ? b : at[0])));
+      r = selection._live;
+    }
+    if (b.localName === 'pre') return putBreak(host);
+    if (b.localName === 'li' && !b.textContent.trim() && !gather(b, e => whole(e) && e.localName !== 'br', true).length) {
+      // An empty item ends its list.
+      const l = b.parentNode, p = document.createElement(paragraph), rest = l.childNodes.slice(b._index + 1);
+      p.append(document.createElement('br'));
+      l.after(p);
+      if (rest.some(n => n instanceof Element)) { const m = l.cloneNode(false); m.append(...rest); p.after(m); }
+      b.remove();
+      if (!l.children.length) l.remove();
+      return selection.collapse(p, 0);
+    }
+    const tail = span(r._sc, r._so, b, lengthOf(b)).extractContents();
+    const next = /^h[1-6]$/.test(b.localName) && !tail.textContent ? document.createElement(paragraph) : b.cloneNode(false);
+    next.removeAttribute('id');
+    next.append(tail);
+    b.after(next);
+    fill(b); fill(next);
+    const first = leaves(next)[0];
+    if (first instanceof Text) selection.collapse(first, 0); else selection.collapse(next, 0);
+  }
+  function putHTML(html, host) {
+    const r = selection._live;
+    if (!r.collapsed) wipe(r, host);
+    const f = new Fragment();
+    f.append(...(typeof html === 'string' ? parseHTML(html) : html));
+    for (const e of gather(f, e => /^(script|style|meta|link|title)$/.test(e.localName))) e.remove();
+    const last = f.lastChild;
+    if (!last) return;
+    let here = selection._live;
+    if (f.childNodes.some(isBlock)) {
+      // Blocks go between blocks.
+      const b = blockOf(here._sc, host);
+      if (b !== host && b.localName !== 'li' && !/^t[dh]$/.test(b.localName)) {
+        const tail = span(here._sc, here._so, b, lengthOf(b)).extractContents();
+        b.after(f);
+        if (tail.textContent) { const c = b.cloneNode(false); c.append(tail); last.after(c); }
+        if (!b.textContent && !gather(b, e => whole(e) && e.localName !== 'br', true).length) b.remove();
+        here = null;
+      }
+    }
+    if (here) here.insertNode(f);
+    const end = leaves(last).pop() || last;
+    selection.collapse(...(end instanceof Text ? [end, end.length] : end === last && end instanceof Element && !whole(end) ? [end, lengthOf(end)] : after(end)));
+  }
+  // Pieces of a range as texts of their own, whole.
+  function cutTexts(r) {
+    const keep = [];
+    for (const [t, a, b] of textsIn(r)) {
+      if (!/\S/.test(t._data) && !keepsSpace(t) && (isBlock(t.previousSibling) || isBlock(t.nextSibling))) continue;
+      let n = t;
+      if (b < n.length) n.splitText(b);
+      if (a > 0) n = n.splitText(a);
+      keep.push(n);
+    }
+    return keep;
+  }
+  const STYLES = { bold: ['b', /^(b|strong)$/], italic: ['i', /^(i|em)$/], underline: ['u', /^u$/], strikethrough: ['s', /^(s|strike|del)$/], subscript: ['sub', /^sub$/], superscript: ['sup', /^sup$/], code: ['code', /^code$/] };
+  const LOOK = { forecolor: 'color', backcolor: 'background-color', hilitecolor: 'background-color', fontname: 'font-family', fontsize: 'font-size' };
+  const SIZES = ['', 'x-small', 'small', 'medium', 'large', 'x-large', 'xx-large', 'xxx-large'];
+  const around = (n, host, test) => { for (n = n instanceof Element ? n : n.parentNode; n && n !== host; n = n.parentNode) if (n instanceof Element && test(n)) return n; return null; };
+  // Takes `n` out of the element `a` around it, which stays around the rest.
+  function outOf(n, a) {
+    const l = a.cloneNode(false), r = a.cloneNode(false);
+    l.append(span(a, 0, ...before(n)).extractContents());
+    r.append(span(...after(n), a, lengthOf(a)).extractContents());
+    if (l.textContent || gather(l, whole, true).length) a.before(l);
+    if (r.textContent || gather(r, whole, true).length) a.after(r);
+    a.replaceWith(...a.childNodes.slice());
+  }
+  function format(name, value, host) {
+    const r = selection._live;
+    if (!r) return false;
+    const flat = r.collapsed;
+    let texts;
+    if (flat) {
+      // For what will be typed.
+      const t = new Text('\u200b');
+      r.insertNode(t);
+      texts = [t];
+    } else texts = cutTexts(r);
+    if (!texts.length) return false;
+    const inline = STYLES[name];
+    if (inline || name === 'removeformat' || name === 'unlink') {
+      const test = name === 'unlink' ? e => e.localName === 'a' : inline ? e => inline[1].test(e.localName) : e => /^(b|strong|i|em|u|s|strike|del|sub|sup|code|font|span|mark|small|big)$/.test(e.localName);
+      const all = !inline || texts.every(t => around(t, host, test));
+      for (const t of texts) {
+        if (all) { let a; while ((a = around(t, host, test))) outOf(t, a); }
+        else if (!around(t, host, test)) { const e = document.createElement(inline[0]); t.replaceWith(e); e.append(t); }
+      }
+    } else {
+      for (const t of texts) {
+        const e = document.createElement(name === 'createlink' ? 'a' : 'span');
+        if (name === 'createlink') { const a = around(t, host, e => e.localName === 'a'); if (a) { a.setAttribute('href', value); continue; } e.setAttribute('href', value); }
+        else e.style.setProperty(LOOK[name], name === 'fontsize' ? SIZES[value] || value : value);
+        t.replaceWith(e); e.append(t);
+      }
+    }
+    const [a, b] = [texts[0], texts[texts.length - 1]];
+    if (flat) selection.collapse(a, 1); else selection.setBaseAndExtent(a, 0, b, b.length);
+    return true;
+  }
+  // The blocks what is chosen lies in.
+  function blocks(host) {
+    const r = selection._live;
+    if (blockOf(r._sc, host) === host && !host.childNodes.some(isBlock)) { const b = document.createElement(paragraph), [n, o] = [r._sc, r._so]; b.append(...host.childNodes.slice()); host.append(b); selection.collapse(n === host ? b : n, o); return [b]; }
+    const all = r.collapsed ? [blockOf(r._sc, host)] : [...new Set(textsIn(r).map(t => blockOf(t[0], host)))];
+    return all.filter(b => b !== host);
+  }
+  const same = f => { const r = selection._live, s = [r._sc, r._so, r._ec, r._eo]; f(); if (s[0].isConnected && s[2].isConnected) selection.setBaseAndExtent(s[0], Math.min(s[1], lengthOf(s[0])), s[2], Math.min(s[3], lengthOf(s[2]))); };
+  function reblock(name, host) {
+    same(() => { for (const b of blocks(host)) if (b.localName !== 'li') { const n = document.createElement(name); n.append(...b.childNodes.slice()); b.replaceWith(n); } });
+    return true;
+  }
+  function relist(name, host) {
+    const all = blocks(host);
+    if (!all.length) return false;
+    same(() => {
+      if (all.every(b => b.localName === 'li' && b.parentNode.localName === name)) {
+        for (const b of all) { const l = b.parentNode, p = document.createElement(paragraph), rest = l.childNodes.slice(b._index + 1); p.append(...b.childNodes.slice()); l.after(p); if (rest.some(n => n instanceof Element)) { const m = l.cloneNode(false); m.append(...rest); p.after(m); } b.remove(); if (!l.children.length) l.remove(); }
+        return;
+      }
+      if (all.every(b => b.localName === 'li')) { for (const l of new Set(all.map(b => b.parentNode))) { const n = document.createElement(name); n.append(...l.childNodes.slice()); l.replaceWith(n); } return; }
+      const l = document.createElement(name);
+      all[0].before(l);
+      for (const b of all) { const i = document.createElement('li'); i.append(...b.childNodes.slice()); l.append(i); b.remove(); }
+    });
+    return true;
+  }
+  // What was there before each change, to go back.
+  const past = new WeakMap();
+  const pathTo = (n, host) => { const p = []; for (; n !== host; n = n.parentNode) { if (!n.parentNode) return null; p.unshift(n._index); } return p; };
+  const snap = host => { const r = selection._live; return { kids: host.childNodes.map(n => n.cloneNode(true)), a: r && pathTo(r._sc, host), b: r && r._so }; };
+  function remember(host, kind) {
+    let p = past.get(host);
+    if (!p) past.set(host, p = { back: [], forth: [], kind: '', at: 0 });
+    const t = now();
+    if (kind !== p.kind || kind !== 'insertText' || t - p.at > 1500 || !p.back.length) { p.back.push(snap(host)); if (p.back.length > 100) p.back.shift(); }
+    p.kind = kind; p.at = t; p.forth = [];
+  }
+  function goBack(host, from, to) {
+    const p = past.get(host);
+    if (!p || !p[from].length) return false;
+    p[to].push(snap(host)); p.kind = '';
+    const s = p[from].pop();
+    host.replaceChildren(...s.kids);
+    let n = host;
+    for (const i of s.a || []) n = n.childNodes[i] || n;
+    selection.collapse(n, Math.min(s.b || 0, lengthOf(n)));
+    return true;
+  }
+  // One change to what is written, unless the page makes it itself.
+  function write(type, data, more) {
+    let r = selection._live;
+    const host = r && hostOf(r._sc);
+    if (!host) return false;
+    if (r.collapsed && !(r._sc instanceof Text)) { const at = nearest(r._sc, r._so); if (host.contains(at[0])) selection.collapse(at[0], at[1]); r = selection._live; }
+    const o = Object.assign({ bubbles: true, cancelable: true, composed: true, isTrusted: true, inputType: type, data: data === undefined ? null : data, view: window }, more);
+    let gone = r;
+    const dir = /Backward$/.test(type) ? -1 : 1;
+    if (/^delete(Content|Word|SoftLine)/.test(type) && r.collapsed) {
+      const to = step(r._sc, r._so, dir, /Word/.test(type), host);
+      if (!to) { if (!host.dispatchEvent(Object.assign(new InputEvent('beforeinput', o), { getTargetRanges: () => [r] }))) return true; return false; }
+      gone = dir < 0 ? span(to[0], to[1], r._sc, r._so) : span(r._sc, r._so, to[0], to[1]);
+    }
+    const ev = new InputEvent('beforeinput', o);
+    ev.getTargetRanges = () => [gone.cloneRange()];
+    if (!host.dispatchEvent(ev)) return true;
+    if (!selection._live || !host.isConnected) return true;
+    if (type !== 'historyUndo' && type !== 'historyRedo') remember(host, type);
+    switch (type) {
+      case 'insertText': case 'insertReplacementText': putText(String(data), host); break;
+      case 'insertParagraph': putParagraph(host); break;
+      case 'insertLineBreak': putBreak(host); break;
+      case 'insertFromPaste': case 'insertHTML':
+        if (more && more.html) putHTML(more.html, host);
+        else String(data).replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n').forEach((l, i) => { if (i) { if (/^plaintext/i.test(host.attrs.contenteditable) || keepsSpace(host)) putBreak(host); else putParagraph(host); } if (l) putText(l, host); });
+        break;
+      case 'historyUndo': if (!goBack(host, 'back', 'forth')) return false; break;
+      case 'historyRedo': if (!goBack(host, 'forth', 'back')) return false; break;
+      default: if (/^delete/.test(type)) wipe(gone, host);
+    }
+    host.dispatchEvent(new InputEvent('input', Object.assign(o, { cancelable: false })));
+    return true;
+  }
+  const COMMANDS = {
+    inserttext: v => write('insertText', v), inserthtml: v => write('insertHTML', null, { html: v }), insertparagraph: () => write('insertParagraph'), insertlinebreak: () => write('insertLineBreak'),
+    insertimage: v => write('insertHTML', null, { html: '<img src="' + escape(v) + '">' }), inserthorizontalrule: () => write('insertHTML', null, { html: '<hr>' }),
+    delete: () => write('deleteContentBackward'), forwarddelete: () => write('deleteContentForward'), undo: () => write('historyUndo'), redo: () => write('historyRedo'),
+    selectall: () => { const h = selection._live && hostOf(selection._live._sc); selection.selectAllChildren(h || document.body); return true; },
+    copy: () => clip('copy'), cut: () => clip('cut'), paste: () => false,
+    defaultparagraphseparator: v => { paragraph = String(v).toLowerCase() === 'p' ? 'p' : 'div'; return true; }, stylewithcss: () => true, enableobjectresizing: () => true, enableinlinetableediting: () => true,
   };
+  const KINDS = { bold: 'formatBold', italic: 'formatItalic', underline: 'formatUnderline', strikethrough: 'formatStrikeThrough', insertorderedlist: 'insertOrderedList', insertunorderedlist: 'insertUnorderedList' };
+  const CHANGES = {
+    formatblock: (h, v) => reblock(String(v).replace(/[<>]/g, '').toLowerCase(), h), insertorderedlist: h => relist('ol', h), insertunorderedlist: h => relist('ul', h),
+    justifyleft: h => aligned(h, 'left'), justifycenter: h => aligned(h, 'center'), justifyright: h => aligned(h, 'right'), justifyfull: h => aligned(h, 'justify'),
+    indent: h => { same(() => { for (const b of blocks(h)) { const q = document.createElement('blockquote'); b.before(q); q.append(b); } }); return true; },
+    outdent: h => { same(() => { for (const b of blocks(h)) { const q = around(b.parentNode, h, e => e.localName === 'blockquote'); if (q) q.replaceWith(...q.childNodes.slice()); } }); return true; },
+  };
+  const aligned = (h, v) => { for (const b of blocks(h)) b.style.textAlign = v; return true; };
+  for (const n of [...Object.keys(STYLES), ...Object.keys(LOOK), 'removeformat', 'unlink', 'createlink']) CHANGES[n] = (h, v) => format(n, v, h);
+  function command(name, value) {
+    name = String(name).toLowerCase();
+    if (COMMANDS[name]) return COMMANDS[name](value);
+    const r = selection._live, host = r && hostOf(r._sc);
+    if (!CHANGES[name] || !host) return false;
+    const o = { bubbles: true, cancelable: true, composed: true, inputType: KINDS[name] || 'format' + name, data: value === undefined ? null : value };
+    if (!host.dispatchEvent(new InputEvent('beforeinput', o))) return true;
+    remember(host, name);
+    const did = CHANGES[name](host, value);
+    if (did) host.dispatchEvent(new InputEvent('input', Object.assign(o, { cancelable: false })));
+    return did;
+  }
+  function commandState(name) {
+    const r = selection._live, i = STYLES[String(name).toLowerCase()];
+    if (!r) return false;
+    if (i) return !!around(r._sc, document.body, e => i[1].test(e.localName));
+    const l = { insertorderedlist: 'ol', insertunorderedlist: 'ul' }[String(name).toLowerCase()];
+    return !!l && !!around(r._sc, document.body, e => e.localName === l);
+  }
+  function commandValue(name) {
+    const r = selection._live;
+    name = String(name).toLowerCase();
+    if (!r) return '';
+    const e = r._sc instanceof Element ? r._sc : r._sc.parentNode;
+    if (LOOK[name]) return getComputedStyle(e).getPropertyValue(LOOK[name]);
+    if (name === 'formatblock') { const b = blockOf(e, hostOf(e) || document.body); return b && b !== hostOf(e) ? b.localName : ''; }
+    return String(commandState(name));
+  }
+  class DataTransferItem {
+    constructor(kind, type, held) { this.kind = kind; this.type = type; this._held = held; }
+    getAsString(f) { if (this.kind === 'string') timer(() => f(this._held), 0, false, []); }
+    getAsFile() { return this.kind === 'file' ? this._held : null; }
+    webkitGetAsEntry() { return null; }
+  }
+  class DataTransferItemList {
+    constructor() { this._all = []; }
+    get length() { return this._all.length; }
+    [Symbol.iterator]() { return this._all[Symbol.iterator](); }
+    add(v, type) { const i = v instanceof File ? new DataTransferItem('file', v.type, v) : new DataTransferItem('string', String(type).toLowerCase(), String(v)); this[this._all.length] = i; this._all.push(i); return i; }
+    remove(i) { this._put(this._all.filter((_, k) => k !== i)); }
+    clear() { this._put([]); }
+    _put(all) { for (let i = 0; i < this._all.length; i++) delete this[i]; this._all = all; all.forEach((x, i) => { this[i] = x; }); }
+  }
+  const dataKind = t => { t = String(t).toLowerCase(); return t === 'text' ? 'text/plain' : t === 'url' ? 'text/uri-list' : t; };
+  class DataTransfer {
+    constructor() { this.items = new DataTransferItemList(); this.dropEffect = 'none'; this.effectAllowed = 'all'; }
+    get types() { const t = this.items._all.filter(i => i.kind === 'string').map(i => i.type); if (this.files.length) t.push('Files'); return t; }
+    get files() { return list(this.items._all.filter(i => i.kind === 'file').map(i => i._held)); }
+    getData(t) { t = dataKind(t); const i = this.items._all.find(i => i.kind === 'string' && i.type === t); return i ? i._held : ''; }
+    setData(t, v) { t = dataKind(t); this.clearData(t); this.items.add(String(v), t); }
+    clearData(t) { t = t === undefined ? t : dataKind(t); this.items._put(this.items._all.filter(i => i.kind !== 'string' || (t !== undefined && i.type !== t))); }
+    setDragImage() { }
+  }
+  let marked = '';                 // where Point has the caret
+  let toCopy = null;               // what is to go to the clipboard
+  // Copies or cuts what is chosen, or lets the page do it.
+  function clip(type) {
+    const f = document._focus, field = f instanceof Control && f.selectionStart !== undefined ? f : null;
+    const r = selection._live, host = r && hostOf(r._sc);
+    const data = new DataTransfer(), at = field || host || (r && (r._sc instanceof Element ? r._sc : r._sc.parentNode)) || document.body;
+    if (!at) return false;
+    if (!at.dispatchEvent(new kinds.ClipboardEvent(type, { bubbles: true, cancelable: true, composed: true, clipboardData: data }))) { toCopy = data.getData('text/plain'); return true; }
+    const text = field ? String(field.value).slice(field.selectionStart, field.selectionEnd) || field.value : selection.toString();
+    if (!text) return false;
+    toCopy = text;
+    if (type === 'cut' && host && !field) write('deleteByCut');
+    return true;
+  }
+  function paste(text) {
+    const r = selection._live, host = r && hostOf(r._sc);
+    const data = new DataTransfer();
+    data.setData('text/plain', text);
+    const at = host || document._focus || document.body;
+    if (at && at.dispatchEvent(new kinds.ClipboardEvent('paste', { bubbles: true, cancelable: true, composed: true, isTrusted: true, clipboardData: data })) && host) write('insertFromPaste', text);
+  }
+  // What a key does to what is written, when the page leaves it alone.
+  function typed(name, m) {
+    const r = selection._live, host = r && hostOf(r._sc), f = document._focus;
+    if (r && !r.collapsed && m.ctrlKey && !m.altKey && name.toLowerCase() === 'c' && !(f instanceof Control)) return clip('copy');
+    if (!host || !f || !host.contains(f) || (f !== host && isControl(f))) return false;
+    if (m.altKey && name.length > 1) return false;
+    const word = m.ctrlKey, how = m.shiftKey ? 'extend' : 'move';
+    if (m.ctrlKey && !m.altKey && name.length === 1) {
+      switch (name.toLowerCase()) {
+        case 'a': selection.selectAllChildren(host); return true;
+        case 'b': command('bold'); return true;
+        case 'i': command('italic'); return true;
+        case 'u': command('underline'); return true;
+        case 'z': write(m.shiftKey ? 'historyRedo' : 'historyUndo'); return true;
+        case 'y': write('historyRedo'); return true;
+        case 'c': clip('copy'); return true;
+        case 'x': clip('cut'); return true;
+      }
+      return false;
+    }
+    switch (name) {
+      case 'Backspace': write(word ? 'deleteWordBackward' : 'deleteContentBackward'); return true;
+      case 'Delete': write(word ? 'deleteWordForward' : 'deleteContentForward'); return true;
+      case 'Enter': write(m.shiftKey ? 'insertLineBreak' : 'insertParagraph'); return true;
+      case 'Home': case 'End': if (!m.ctrlKey) return false; { const o = name === 'Home' ? 0 : lengthOf(host), to = nearest(host, o); if (m.shiftKey) selection.extend(to[0], to[1]); else selection.collapse(to[0], to[1]); } return true;
+      case 'ArrowLeft': selection.modify(how, 'left', word ? 'word' : 'character'); return true;
+      case 'ArrowRight': selection.modify(how, 'right', word ? 'word' : 'character'); return true;
+    }
+    if (name.length === 1 || (name.length === 2 && name.codePointAt(0) > 0xffff)) { write('insertText', name); return true; }
+    return false;
+  }
+  // A place as Point counts, and back: [element, child, letters].
+  const childAt = (p, i) => p.childNodes.slice(0, i).filter(k => !(k instanceof Comment)).length;
+  function placeOf(n, o) {
+    [n, o] = nearest(n, o);
+    if (n instanceof Text) return n.parentNode instanceof Element ? [n.parentNode._id, childAt(n.parentNode, n._index), o] : null;
+    if (!(n instanceof Element)) return null;
+    const k = n.childNodes[o], l = n.childNodes[o - 1];
+    if (k && k.localName === 'br') return [n._id, childAt(n, o), 0];
+    if (l && l.localName === 'br') return [n._id, childAt(n, o - 1), 1];
+    return [n._id, -1, 0];
+  }
+  // The same place, in a text when there is one there.
+  function nearest(n, o) {
+    for (let i = 0; i < 100; i++) {
+      const k = n.childNodes[o], l = n.childNodes[o - 1];
+      if (n instanceof CharacterData) break;
+      if (k instanceof Text && (k._data || !l)) return [k, 0];
+      if (l instanceof Text && !(k instanceof Element && isBlock(k) && !/\S/.test(l._data))) return [l, l.length];
+      if ((k && k.localName === 'br') || (l && l.localName === 'br')) break;
+      if (k instanceof Element && !whole(k)) { n = k; o = 0; continue; }
+      if (l instanceof Element && !whole(l)) { n = l; o = lengthOf(l); continue; }
+      break;
+    }
+    return [n, o];
+  }
+  function placeIn(id, ix, at) {
+    const p = byId.get(id);
+    if (!p) return null;
+    if (ix < 0) return [p, 0];
+    let i = -1;
+    for (const k of p.childNodes) if (!(k instanceof Comment) && ++i === ix) return k instanceof Text ? [k, Math.min(at, k.length)] : [p, k._index + (at ? 1 : 0)];
+    return [p, lengthOf(p)];
+  }
   const NodeFilter = { FILTER_ACCEPT: 1, FILTER_REJECT: 2, FILTER_SKIP: 3, SHOW_ALL: 0xffffffff, SHOW_ELEMENT: 1, SHOW_TEXT: 4, SHOW_COMMENT: 128, SHOW_DOCUMENT: 256, SHOW_DOCUMENT_FRAGMENT: 1024 };
   class TreeWalker {
     constructor(root, show, filter, iterator) { this.root = root; this.currentNode = root; this.whatToShow = show === undefined || show === null ? 0xffffffff : show; this.filter = filter || null; this._first = !!iterator; }
@@ -2899,7 +3697,7 @@
   }
   class Location { }
   const loc = new Proxy(Object.setPrototypeOf({
-    assign: leave, replace: leave, reload() { go = pageURL; }, toString: () => pageURL, ancestorOrigins: list([]),
+    assign: leave, replace: leave, reload() { go = pageURL; }, toString: () => pageURL, get ancestorOrigins() { return list(above ? [above.origin] : []); },
   }, Location.prototype), {
     get: (t, k) => k in t || typeof k === 'symbol' ? k === Symbol.toPrimitive ? () => pageURL : t[k] : parseURL(pageURL)[k],
     set(_, k, v) {
@@ -3048,6 +3846,8 @@
     edited = null;
     e.dispatchEvent(new Event('change', { bubbles: true }));
   }
+  // Whether the keys go to what is chosen in the page.
+  const writes = () => { const h = hostOf(selection.focusNode), f = document._focus; return !!h && !!f && h.contains(f) && (f === h || !isControl(f)); };
   function focus(el) {
     const old = document._focus || null;
     if (old === el) return;
@@ -3055,9 +3855,11 @@
     document._focus = el;
     const tell = (n, a, b, other) => { n.dispatchEvent(new FocusEvent(a, { relatedTarget: other, composed: true, view: window })); n.dispatchEvent(new FocusEvent(b, { relatedTarget: other, bubbles: true, composed: true, view: window })); };
     if (old) tell(old, 'blur', 'focusout', el);
+    if (el && hostOf(el) === el && !(selection._live && el.contains(selection._live._sc))) { const to = nearest(el, 0); selection.collapse(to[0], to[1]); }
     if (el) tell(el, 'focus', 'focusin', old);
   }
-  const focusable = el => el.closest('a[href],button,input,select,textarea,[tabindex]');
+  const focusable = el => el.closest('a[href],button,input,select,textarea,[tabindex]') || hostOf(el);
+  const takesFocus = el => { const h = hostOf(el); return h && !el.closest('button,input,select,textarea') ? h : focusable(el); };
   const ticked = el => el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio');
   const changedByUser = el => { el.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, isTrusted: true })); el.dispatchEvent(new Event('change', { bubbles: true, isTrusted: true })); };
   // A script's own click(): the event, then what the element does.
@@ -3069,7 +3871,7 @@
     if (ticked(el) && el.checked !== was) changedByUser(el);
     if (follow(el)) return;
     const a = el.closest('a[href]'), b = el.closest('button,input');
-    if (a && a.attrs.target !== '_blank') leave(a.href);
+    if (a && !a.attrs.target) leave(a.href); else if (a) aim(a.href, a.attrs.target);
     else if (b && b.form && b.type === 'submit') b.form.requestSubmit(b);
   }
   // What the page does by itself at a click; true when that is all.
@@ -3122,6 +3924,7 @@
     for (const k in node.attrs) if (!(k[0] === 'o' && k[1] === 'n') && k !== 'data-jc' && k !== 'srcdoc') attrs[k] = node.attrs[k];
     if (node === document.fullscreenElement) attrs['data-full'] = '';
     const id = node._id;
+    if (tag === 'iframe') attrs['data-film'] = 'film:' + id;
     sent.add(id); byId.set(id, node);
     const own = clickable(node);
     if (own || inside || node instanceof Control || tag === 'summary' || ((everywhere || tag === 'a' || tag === 'label') && (tag === 'a' || tag === 'label' || attrs.role === 'button' || attrs.tabindex !== undefined || attrs['data-action'] !== undefined)))
@@ -3200,6 +4003,14 @@
     fetches = []; go = null;
     for (const m of medias) m._sync();
     if (fullTurn !== null) { out.full = fullTurn; fullTurn = null; }
+    for (const f of framesAll) f._sync();
+    if (frameDo.length) out.frames = frameDo.splice(0);
+    if (toCopy !== null) { out.copy = toCopy; toCopy = null; }
+    const live = selection._live, a = live && placeOf(selection.anchorNode, selection.anchorOffset), b = a && placeOf(selection.focusNode, selection.focusOffset);
+    const mark = b ? JSON.stringify([a, b, writes()]) : '';
+    if (mark !== marked) { marked = mark; out.caret = mark ? JSON.parse(mark) : false; }
+    if (mails.length) out.mail = mails.splice(0);
+    if (ups.length) out.up = ups.splice(0).pop();
     if (films.length) out.films = films.splice(0);
     if (errands.length) out.errands = errands.splice(0);
     if (post) { out.post = post; post = null; }
@@ -3254,13 +4065,16 @@
     if (v instanceof Map) { const o = keep(new Map()); for (const [a, b] of v) o.set(structuredClone(a, seen), structuredClone(b, seen)); return o; }
     if (v instanceof Set) { const o = keep(new Set()); for (const a of v) o.add(structuredClone(a, seen)); return o; }
     if (v instanceof Error) { const o = keep(Object.create(Object.getPrototypeOf(v))); o.message = v.message; o.stack = v.stack; return o; }
-    if (v instanceof Blob) return v;
+    if (v instanceof Blob || v instanceof MessagePort) return v;
     const o = keep(Array.isArray(v) ? new Array(v.length) : {});
     for (const k of Object.keys(v)) o[k] = structuredClone(v[k], seen);
     return o;
   }
   class MessagePort extends EventTarget {
-    postMessage(data) { const to = this._other; timer(() => to.dispatchEvent(new MessageEvent('message', { data })), 0, false, []); }
+    postMessage(data, passed) {
+      if (this._far) { mailTo(this._far[0], data, '*', this._far[1], Array.isArray(passed) ? passed : passed && passed.transfer); return; }
+      data = structuredClone(data); const to = this._other; if (to) timer(() => to.dispatchEvent(new MessageEvent('message', { data })), 0, false, []);
+    }
     start() { }
     close() { }
   }
@@ -3509,7 +4323,7 @@
     userAgent: AGENT_NAME, appVersion: AGENT_NAME.slice(8), appName: 'Netscape', appCodeName: 'Mozilla', product: 'Gecko', productSub: '20030107', vendor: '', vendorSub: '', language, languages: [language], onLine: true, cookieEnabled: true, doNotTrack: null, webdriver: false, hardwareConcurrency: 2, deviceMemory: 4, maxTouchPoints: phone ? 5 : 0, pdfViewerEnabled: false, plugins: list([]), mimeTypes: list([]),
     platform: /Windows/.test(AGENT_NAME) ? 'Win32' : /Mac/.test(AGENT_NAME) ? 'MacIntel' : phone ? 'Linux armv8l' : 'Linux x86_64',
     sendBeacon: (url, body) => { if (parseURL(resolve(url)).origin === parseURL(pageURL).origin) fetch(url, { method: 'POST', body }).catch(() => { }); return true; }, vibrate: () => false, javaEnabled: () => false,
-    clipboard: { writeText: () => Promise.resolve(), readText: () => Promise.reject(new DOMException('Not allowed', 'NotAllowedError')), write: () => Promise.resolve() },
+    clipboard: { writeText: t => { toCopy = String(t); return Promise.resolve(); }, readText: () => Promise.reject(new DOMException('Not allowed', 'NotAllowedError')), write: async items => { for (const i of items) if (i.types.includes('text/plain')) toCopy = await (await i.getType('text/plain')).text(); } },
     permissions: { query: () => Promise.resolve(Object.assign(new EventTarget(), { state: 'denied' })) },
     geolocation: { getCurrentPosition(_, no) { if (no) timer(() => no({ code: 1, message: 'Not allowed' }), 1, false, []); }, watchPosition: () => 0, clearWatch() { } },
     mediaDevices: { enumerateDevices: () => Promise.resolve([]), getUserMedia: () => Promise.reject(new DOMException('Not allowed', 'NotAllowedError')), addEventListener() { } },
@@ -3534,7 +4348,7 @@
   class HTMLCollection { static [Symbol.hasInstance](v) { return Array.isArray(v) && typeof v.namedItem === 'function'; } }
   Object.assign(window, kinds, interfaces, {
     window, self: window, top: window, parent: window, frames: window, globalThis: window, closed: false, opener: null, name: '', length: 0, origin: '', isSecureContext: true, crossOriginIsolated: false, frameElement: null, event: undefined, devicePixelRatio: 1, screenX: 0, screenY: 0, screenLeft: 0, screenTop: 0,
-    document, EventTarget, Window, Node, Element, HTMLElement, SVGElement, SVGSVGElement: SVGElement, SVGGraphicsElement: SVGElement, SVGPathElement: SVGElement, MathMLElement: SVGElement, CharacterData, Text, Comment, CDATASection: Text, DocumentFragment: Fragment, ShadowRoot, Document, HTMLDocument: Document, XMLDocument: Document, DocumentType: class DocumentType { }, Attr, XPathEvaluator, XPathResult: { ORDERED_NODE_ITERATOR_TYPE: 5, ORDERED_NODE_SNAPSHOT_TYPE: 7, FIRST_ORDERED_NODE_TYPE: 9 }, NodeList, HTMLCollection, NamedNodeMap: class NamedNodeMap { }, DOMTokenList, DOMException, DOMRect, DOMRectReadOnly: DOMRect, DOMParser, XMLSerializer, Range, Selection: class Selection { }, NodeFilter, TreeWalker, NodeIterator: TreeWalker,
+    document, EventTarget, Window, Node, Element, HTMLElement, SVGElement, SVGSVGElement: SVGElement, SVGGraphicsElement: SVGElement, SVGPathElement: SVGElement, MathMLElement: SVGElement, CharacterData, Text, Comment, CDATASection: Text, DocumentFragment: Fragment, ShadowRoot, Document, HTMLDocument: Document, XMLDocument: Document, DocumentType: class DocumentType { }, Attr, XPathEvaluator, XPathResult: { ORDERED_NODE_ITERATOR_TYPE: 5, ORDERED_NODE_SNAPSHOT_TYPE: 7, FIRST_ORDERED_NODE_TYPE: 9 }, NodeList, HTMLCollection, NamedNodeMap: class NamedNodeMap { }, DOMTokenList, DOMException, DOMRect, DOMRectReadOnly: DOMRect, DOMParser, XMLSerializer, Range, Selection, DataTransfer, DataTransferItem, DataTransferItemList, StaticRange: Range, NodeFilter, TreeWalker, NodeIterator: TreeWalker,
     CSSStyleDeclaration, CSSStyleSheet, StyleSheet: CSSStyleSheet, CSSRule: class CSSRule { }, CSS, customElements, CustomElementRegistry: class CustomElementRegistry { },
     MediaSource, SourceBuffer, MediaError, TextTrack, CanvasRenderingContext2D, CanvasGradient, Path2D, ImageData, Image, Audio, Option,
     MutationObserver, IntersectionObserver, ResizeObserver, PerformanceObserver, IntersectionObserverEntry: class IntersectionObserverEntry { get isIntersecting() { return true; } get intersectionRatio() { return 1; } },
@@ -3549,7 +4363,9 @@
     scroll(x, y) { window.scrollTo(x, y); },
     scrollBy(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; window.scrollTo(0, (view.scroll || 0) + (+o.top || 0)); },
     focus() { }, blur() { }, close() { }, stop() { }, print() { }, moveTo() { }, resizeTo() { }, postMessage(data) { timer(() => window.dispatchEvent(new MessageEvent('message', { data, origin: parseURL(pageURL).origin, source: window })), 0, false, []); },
-    open(url, name) { if (url) { if (name === '_self') leave(url); else windows.push(resolve(String(url))); } return null; }, alert(t) { said.push(String(t === undefined ? '' : t)); }, confirm: t => !!host(2, String(t === undefined ? '' : t)), prompt(t, v) { const b = host(3, String(t === undefined ? '' : t) + '\0' + (v === undefined ? '' : v)); return b ? plainText(b) : null; },
+    open(url, name) { if (url) { if (name === '_self') leave(url); else windows.push(resolve(String(url))); }
+      const w = { closed: false, focus() { }, blur() { }, close() { w.closed = true; }, postMessage() { }, opener: window };
+      return name === '_self' ? window : Object.defineProperty(w, 'location', { get: () => ({ set href(v) { windows.push(resolve(String(v))); }, replace(v) { windows.push(resolve(String(v))); } }), set(v) { windows.push(resolve(String(v))); } }); }, alert(t) { said.push(String(t === undefined ? '' : t)); }, confirm: t => !!host(2, String(t === undefined ? '' : t)), prompt(t, v) { const b = host(3, String(t === undefined ? '' : t) + '\0' + (v === undefined ? '' : v)); return b ? plainText(b) : null; },
     console: Object.fromEntries(words('log info debug warn trace group groupCollapsed groupEnd table dir dirxml time timeEnd timeLog count countReset assert clear').map(n => [n, () => { }])),
   });
   window.console.error = (...a) => report(a.map(x => x instanceof Error ? x.name + ': ' + x.message : typeof x === 'object' ? '[object]' : x).join(' '));
@@ -3570,10 +4386,17 @@
       o = o || {};
       pageURL = url; visits = [{ url, state: null }];
       Object.assign(view, o.view);
+      above = o.frame || null;
+      if (above) {
+        const w = to => farWindow(to, { location: { get: () => ({ get href() { return denied(); }, set href(v) { if (touched) ups.push(resolve(String(v))); }, replace(v) { if (touched) ups.push(resolve(String(v))); }, toString: denied }), set(v) { if (touched) ups.push(resolve(String(v))); } } });
+        const p = w('parent'), t = above.deep ? w('top') : p;
+        p.parent = p.top = t.parent = t.top = t; if (above.deep) p.parent = t;
+        window.parent = p; Object.defineProperty(window, 'top', { get: () => t, configurable: true }); window.name = above.name || '';
+      }
       if (o.language) { language = o.language; navigator.language = language; navigator.languages = [language, language.slice(0, 2)]; }
       quiet = !!o.quiet;
       local = storage(o.local); session = storage(o.session); jar = o.cookies || {};
-      window.origin = parseURL(url).origin;
+      window.origin = above && above.own || parseURL(url).origin;
       parseInto(document, html);
       document.readyState = 'loading';
       const base = gather(document, e => e.localName === 'base' && e.attrs.href, true)[0];
@@ -3619,14 +4442,14 @@
         if (!el || el.value === v) continue;
         frames = 0;
         focus(el);
-        if (el instanceof HTMLSelectElement) { for (const o of el.options) o._selected = o.value === v; changedByUser(el); continue; }
+        if (el instanceof HTMLSelectElement) { for (const o of el.options) o._selected = o.value === v; touch(el); changedByUser(el); continue; }
         const last = v.slice(-1) || 'Backspace', [, up] = key(el, last);
-        el._value = v;
+        el._value = v; touch(el);
         edited = el;
         el.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, data: last, inputType: 'insertText', isTrusted: true, view: window }));
         up();
       }
-      for (const [at, on] of checks) { const el = byId.get(at); if (el && el.checked !== on) el._checked = on; }
+      for (const [at, on] of checks) { const el = byId.get(at); if (el && el.checked !== on) { el._checked = on; touch(el); } }
       return '';
     },
     click(id) {
@@ -3635,11 +4458,17 @@
       let proceed = true;
       frames = 0;
       if (el && !(isControl(el) && el.disabled)) {
-        for (const t of ['pointerover', 'mouseover', 'pointerdown', 'mousedown']) el.dispatchEvent(mouse(t));
-        focus(focusable(el));
+        for (const t of ['pointerover', 'mouseover', 'pointerdown']) el.dispatchEvent(mouse(t));
+        if (el.dispatchEvent(mouse('mousedown'))) {
+          const to = takesFocus(el);
+          focus(to);
+          if (!hostOf(el) && !(to && isControl(to))) selection.removeAllRanges();
+        }
         for (const t of ['pointerup', 'mouseup']) el.dispatchEvent(mouse(t));
+        const was = ticked(el) && el.checked;
+        if (ticked(el)) el.checked = el.type === 'radio' || !was;
         proceed = el.dispatchEvent(mouse('click'));
-        if (ticked(el)) changedByUser(el);
+        if (ticked(el)) { if (!proceed) el.checked = was; else if (el.checked !== was) changedByUser(el); }
         else if (proceed) {
           if (follow(el)) proceed = false;
           const b = el.closest('button,input');
@@ -3658,8 +4487,9 @@
       const near = el.closest('a[href],button,input');
       if (!near) return '';
       if (near.localName === 'a') {
+        if (hostOf(near)) return '';
         const to = resolve(near.attrs.href.trim());
-        if (apart || near.attrs.target === '_blank') windows.push(to); else go = to;
+        if (apart) windows.push(to); else aim(to, near.attrs.target);
       } else if (near.form && (near.type === 'submit' || near.type === 'image')) {
         if (near.form.hasAttribute('novalidate') || near.form.checkValidity()) near.form._send(near);
       }
@@ -3717,8 +4547,9 @@
       if (!el) return 'true';
       touched = true;
       const [on, up] = key(el, name, Object.assign({ code }, mods));
+      const did = on && typed(name, mods);
       up();
-      return String(on);
+      return String(on && !did);
     },
     // How far the page, or an element of it, was scrolled.
     scrolled(id, x, y) {
@@ -3730,6 +4561,18 @@
     },
     blur() { frames = 0; focus(null); return ''; },
     focused() { const e = document._focus; return String(e && e.isConnected ? e._id : 0); },
+    // The caret goes to a place, or what is chosen reaches there.
+    put(id, ix, at, more) {
+      const to = placeIn(id, ix, at);
+      if (!to) return '';
+      if (more && selection._live) selection.extend(to[0], to[1]);
+      else { const h = hostOf(to[0]); if (h) focus(h); selection.collapse(to[0], to[1]); }
+      return '';
+    },
+    word() { selection.modify('move', 'left', 'word'); selection.modify('extend', 'right', 'word'); return ''; },
+    unpick() { selection.removeAllRanges(); return ''; },
+    paste(text) { paste(text); return ''; },
+    copy() { return String(clip('copy')); },
     // Enter in a field.
     enter(id) {
       const el = byId.get(id);
@@ -3756,6 +4599,20 @@
       const w = sums.get(id); sums.delete(id);
       if (w) good ? w[0](window.__in.slice().buffer) : w[1](new DOMException('The operation failed', 'OperationError'));
     },
+    // A letter from another page; `port`: for one end of a channel.
+    mail(from, data, origin, port) {
+      const source = from === 'parent' ? window.parent : from === 'top' ? window.top : aimed.has(from) ? aimed.get(from).contentWindow : null;
+      const got = [];
+      let v;
+      try { const [a, b] = JSON.parse(data); v = unpacked(a, from); b.forEach(p => unpacked(p, from, got)); } catch (e) { uncaught(e); return ''; }
+      const to = port ? ports.get(port) : window;
+      if (to) to.dispatchEvent(new MessageEvent('message', port ? { data: v, ports: got } : { data: v, origin, source, ports: got }));
+      return '';
+    },
+    // A click in a frame counts as one here.
+    framePressed() { touched = true; return ''; },
+    frameLoaded(id) { const e = aimed.get(id); if (e) e.dispatchEvent(new Event('load')); return ''; },
+    frameFull(id, on) { const e = aimed.get(id); if (e && on) setFull(e); else if (document.fullscreenElement === e) setFull(null); return ''; },
     body(id) { window.__out = bodies.get(id); bodies.delete(id); return ''; },
     boxes(all, more) {
       boxes = new Map(Object.entries(all).map(([k, b]) => [+k, b]));

@@ -38,14 +38,14 @@ pub struct Look {
 
 const NO_CLIP: Rect = Rect { x: 0, y: 0, w: 0, h: 0 };
 
-struct Painter<'a> {
-    b: &'a [Bx],
+pub(crate) struct Painter<'a> {
+    pub(crate) b: &'a [Bx],
     dom: &'a Dom,
     meter: &'a Meter,
     pics: &'a dyn Pictures,
     scrolls: &'a BTreeMap<u32, (f32, f32)>,
     look: Look,
-    hits: Vec<Hit>,
+    pub(crate) hits: Vec<Hit>,
     /// What can be seen, in units of the canvas painted on.
     clip: Rect,
     /// Where what stays in place while the page scrolls is.
@@ -58,12 +58,14 @@ struct Painter<'a> {
     /// How far down the page the text looked for is.
     found: Option<Vec<f32>>,
     /// Painted without a trace: only its hits count.
-    ghost: bool,
+    pub(crate) ghost: bool,
     /// Where the canvas painted on starts, in the window.
     off: (i32, i32),
     /// All text in this color.
     ink: Option<u32>,
     base: &'a str,
+    /// Where the texts are, when that is wanted.
+    pub(crate) texts: Option<Vec<(Id, f32, f32)>>,
 }
 
 fn near(x: f32) -> i32 {
@@ -142,7 +144,7 @@ impl Page {
         p
     }
 
-    fn painter<'a>(&'a self, pics: &'a dyn Pictures, look: Look) -> Painter<'a> {
+    pub(crate) fn painter<'a>(&'a self, pics: &'a dyn Pictures, look: Look) -> Painter<'a> {
         Painter {
             b: &self.boxes.all,
             dom: &self.dom,
@@ -156,6 +158,7 @@ impl Page {
             needle: &self.needle,
             copy: None,
             copied: (0, 0.0),
+            texts: None,
             found: None,
             ghost: false,
             off: (0, 0),
@@ -402,7 +405,7 @@ impl Painter<'_> {
         self.b[id].node.and_then(|n| self.scrolls.get(&self.dom.node(n).key)).copied().unwrap_or((0.0, 0.0))
     }
 
-    fn window(&mut self, c: &mut Canvas) {
+    pub(crate) fn window(&mut self, c: &mut Canvas) {
         let a = self.look.area;
         let (x, y) = (a.x as f32 - self.look.scroll.0, a.y as f32 - self.look.scroll.1);
         // The background of the page: the root's, or the body's.
@@ -1122,6 +1125,9 @@ impl Painter<'_> {
 
     fn lines(&mut self, c: &mut Canvas, id: Id, run: &Run, x: f32, y: f32) {
         let all = self.b;
+        if let Some(t) = &mut self.texts {
+            t.push((id, x, y));
+        }
         for l in &run.lines {
             let top = y + l.y;
             // Letters may stick out of their line a little.
@@ -1330,6 +1336,7 @@ impl Painter<'_> {
                     crate::player::draw(c, fonts, r, tag == "audio", state);
                 }
             }
+            "iframe" if film.is_some() => {}
             "iframe" | "embed" | "object" => {
                 c.fill(r, 0xFFF6_F6F8);
                 let link = b.node.and_then(|n| self.dom.get(n, "title").filter(|t| !t.is_empty()).or(self.dom.get(n, "src"))).unwrap_or("");

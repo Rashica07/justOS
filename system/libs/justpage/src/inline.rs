@@ -34,6 +34,8 @@ pub struct Run {
     pub items: Vec<Item>,
     pub spans: Vec<Span>,
     pub lines: Vec<Line>,
+    /// Where in the text each piece of the page's own starts, and each `br`.
+    pub marks: Vec<(u32, NodeId)>,
     /// The last thing was a space that swallows the next one.
     spaced: bool,
     can_break: bool,
@@ -47,6 +49,8 @@ pub struct Line {
     pub base: f32,
     pub frags: Vec<Frag>,
     pub boxes: Vec<SpanBox>,
+    /// Something ends it, not its width.
+    pub forced: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -542,7 +546,7 @@ pub fn lines(l: &mut Lay<'_>, me: Id, run: &mut Run, width: f32, base_h: Option<
         if (owner.ellipsis && owner.flow[0] != Flow::Visible && x > room + 0.5) || last_shown {
             cut(l, run, &mut frags, room, &mut x);
         }
-        let mut line = Line { y, ..Line::default() };
+        let mut line = Line { y, forced, ..Line::default() };
         stack(l, run, &root, &mut frags, &mut line);
         for (span, a, b, start, end) in boxes {
             let sp = &run.spans[span as usize];
