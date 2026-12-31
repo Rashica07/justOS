@@ -134,7 +134,7 @@ struct Gpu {
 /// Atom): the screen under the right name.
 fn probe_other(dev: &DeviceInfo) -> Status {
     let name = format!("Intel {}", intel_gt::other_name(dev.device));
-    let laptop = dev.device == intel_gt::gm45::DEVICE && screen_of(dev).is_some_and(|fb| laptop::start(dev, fb, &name));
+    let laptop = intel_gt::gm45::is_supported(dev.device) && screen_of(dev).is_some_and(|fb| laptop::start(dev, fb, &name));
     let shown = laptop || take_screen(dev, &name).is_some();
     justdrv::info!(
         "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Broadwell to Arrow Lake for now)",

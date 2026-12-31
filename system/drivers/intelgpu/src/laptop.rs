@@ -97,12 +97,13 @@ unsafe extern "C" fn wait(ctx: *mut c_void, y: u32, height: u32) {
 /// else, nothing was registered.
 pub fn start(dev: &DeviceInfo, screen: Framebuffer, name: &str) -> bool {
     let (bar0, aperture) = (dev.resources[0], dev.resources[2]);
-    if bar0.kind != RES_MEMORY || bar0.base == 0 || bar0.size < 2 * gm45::GTT || aperture.kind != RES_MEMORY {
+    let gtt_off = gm45::gtt_offset(dev.device);
+    if bar0.kind != RES_MEMORY || bar0.base == 0 || bar0.size < 2 * gtt_off || aperture.kind != RES_MEMORY {
         justdrv::warn!("intelgpu: no register BAR: the computer stays awake");
         return false;
     }
-    let entries = (aperture.size / 4096).min(gm45::GTT / 4) as usize;
-    let maps = (Mmio::map(bar0.base, gm45::GTT as usize), Mmio::map(bar0.base + gm45::GTT, entries * 4));
+    let entries = (aperture.size / 4096).min(gtt_off / 4) as usize;
+    let maps = (Mmio::map(bar0.base, gtt_off as usize), Mmio::map(bar0.base + gtt_off, entries * 4));
     let (Some(regs), Some(gtt)) = maps else {
         justdrv::warn!("intelgpu: cannot map the registers: the computer stays awake");
         return false;
