@@ -2,7 +2,16 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
-## justOS 0.26.0
+## justOS 0.27.0
+
+- **Avvio da chiavetta**: dalla 0.21 justOS leggeva i file a pezzi fino a 256 KB, e certe chiavette economiche smettono di rispondere a richieste così grandi: l'avvio poteva fermarsi a metà ([#60](https://github.com/justapps-it/justOS/issues/60)). Ora legge 32 KB alla volta, come la 0.20.
+- **USB 3**: il controller riceve la misura giusta dei trasferimenti divisi in più parti, e se un comando non finisce il registro dice in che stato è.
+
+Provata in macchina virtuale, da chiavetta USB 2 e USB 3; non ancora sul PC della segnalazione. Se da chiavetta non parte, [scrivicelo](https://github.com/justapps-it/justOS/issues): all'avvio il tasto D mostra la console con gli errori.
+
+Dalla 0.24 si aggiorna con *Installa* in *Info sistema*.
+
+## Novità della 0.26.0
 
 ### Novità
 
