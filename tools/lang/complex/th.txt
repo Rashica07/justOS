@@ -1,0 +1,7939 @@
+# th: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+บัญชีของคอมพิวเตอร์เครื่องนี้
+
+Utente
+ผู้ใช้
+
+Togli dalla scrivania
+ลบออกจากเดสก์ท็อป
+
+Aggiungi alla scrivania
+เพิ่มไปยังเดสก์ท็อป
+
+Impostazioni di sistema…
+การตั้งค่าระบบ…
+
+Schermata
+ภาพหน้าจอ
+
+Blocca schermo
+ล็อกหน้าจอ
+
+Sospendi
+พักเครื่อง
+
+Rilascia qui
+ปล่อยที่นี่
+
+Con JustOS Link
+ด้วย JustOS Link
+
+Zip accanto al file
+บีบอัด Zip ไว้ข้างไฟล์
+
+Negli appunti
+ไปยังคลิปบอร์ด
+
+Cerca negli appunti
+ค้นหาในคลิปบอร์ด
+
+Quello che copi resta qui, anche dal telefono con Link.
+สิ่งที่คุณคัดลอกจะอยู่ที่นี่ แม้คัดลอกจากโทรศัพท์ผ่าน Link
+
+Prova con altre parole.
+ลองใช้คำอื่น
+
+Invio incolla · Canc toglie · in sync con Link
+Enter วาง · Del ลบ · ซิงค์กับ Link
+
+Sulla scrivania
+บนเดสก์ท็อป
+
+Suggerite
+แนะนำ
+
+Nessun risultato per “{}”
+ไม่พบผลลัพธ์สำหรับ “{}”
+
+Notifiche
+การแจ้งเตือน
+
+Notifica silenziata
+ปิดเสียงการแจ้งเตือนแล้ว
+
+premi un tasto per sbloccare
+กดปุ่มใดก็ได้เพื่อปลดล็อก
+
+premi un tasto per entrare
+กดปุ่มใดก็ได้เพื่อเข้าสู่ระบบ
+
+Bentornato
+ยินดีต้อนรับกลับ
+
+Password errata
+รหัสผ่านไม่ถูกต้อง
+
+Scrivi la password
+ป้อนรหัสผ่าน
+
+Non connesso
+ไม่ได้เชื่อมต่อ
+
+Nessun adattatore
+ไม่มีอะแดปเตอร์
+
+Disattivato
+ปิด
+
+Attivo
+เปิด
+
+Non disturbare
+ห้ามรบกวน
+
+Nessuna musica
+ไม่มีเพลง
+
+Apri Musica
+เปิดแอปเพลง
+
+Riavvia
+เริ่มระบบใหม่
+
+Spegni
+ปิดเครื่อง
+
+In carica
+กำลังชาร์จ
+
+Carica bassa
+แบตเตอรี่ต่ำ
+
+Batteria
+แบตเตอรี่
+
+Alimentazione
+พลังงาน
+
+Corrente
+เสียบปลั๊กอยู่
+
+Nessuna batteria
+ไม่มีแบตเตอรี่
+
+Programmi aperti · metti in pausa quelli che non usi
+โปรแกรมที่เปิดอยู่ · หยุดพักโปรแกรมที่ไม่ได้ใช้
+
+Nessun programma in esecuzione
+ไม่มีโปรแกรมทำงานอยู่
+
+Le app di sistema non si mettono in pausa.
+หยุดพักแอปของระบบไม่ได้
+
+Gestione attività…
+ตัวจัดการงาน…
+
+Nessuna notifica
+ไม่มีการแจ้งเตือน
+
+Le notifiche che arrivano restano qui.
+การแจ้งเตือนที่ได้รับจะอยู่ที่นี่
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (เลื่อนเพื่อดูเพิ่ม)
+
+Reti disponibili
+เครือข่ายที่ใช้ได้
+
+Nessuna rete trovata
+ไม่พบเครือข่าย
+
+Il Bluetooth è disattivato
+บลูทูธปิดอยู่
+
+Nessun dispositivo
+ไม่มีอุปกรณ์
+
+Impostazioni Wi-Fi…
+การตั้งค่า Wi-Fi…
+
+Impostazioni Bluetooth…
+การตั้งค่าบลูทูธ…
+
+Spegnere il computer?
+ปิดคอมพิวเตอร์หรือไม่
+
+Le app aperte verranno chiuse.
+แอปที่เปิดอยู่จะถูกปิด
+
+Windows non è pronto
+Windows ยังไม่พร้อม
+
+{} si apre da solo
+{} จะเปิดขึ้นเอง
+
+Calcolo il tempo che manca…
+กำลังประมาณเวลาที่เหลือ…
+
+Riprova
+ลองอีกครั้ง
+
+Da {}
+จาก {}
+
+Installata
+ติดตั้งแล้ว
+
+Download in corso
+กำลังดาวน์โหลด
+
+Solo questa volta
+ครั้งนี้เท่านั้น
+
+Ancora
+อีกครั้ง
+
+Trascina per scegliere un'area · Esc per uscire
+ลากเพื่อเลือกพื้นที่ · Esc เพื่อออก
+
+Fai clic su una finestra · Esc per uscire
+คลิกที่หน้าต่าง · Esc เพื่อออก
+
+Fai clic per catturare lo schermo · Esc per uscire
+คลิกเพื่อจับภาพหน้าจอ · Esc เพื่อออก
+
+Ritaglio salvato
+บันทึกภาพตัดแล้ว
+
+Ritaglio non salvato
+บันทึกภาพตัดไม่ได้
+
+Batteria al {}%
+แบตเตอรี่เหลือ {}%
+
+Collega l'alimentatore
+เสียบที่ชาร์จ
+
+Pronti da installare
+พร้อมติดตั้ง
+
+Disco quasi pieno
+ดิสก์ใกล้เต็ม
+
+Connesso
+เชื่อมต่อแล้ว
+
+Aggiungi widget
+เพิ่มวิดเจ็ต
+
+Fine
+เสร็จสิ้น
+
+Widget
+วิดเจ็ต
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+ไม่มีที่ว่างบนเดสก์ท็อปแล้ว: ลบวิดเจ็ตหรือย่อให้เล็กลง
+
+Non si può espellere: qualcosa la sta usando.
+นำออกไม่ได้: มีบางอย่างกำลังใช้งานอยู่
+
+Buongiorno
+สวัสดีตอนเช้า
+
+Buon pomeriggio
+สวัสดีตอนบ่าย
+
+Buonasera
+สวัสดีตอนเย็น
+
+Buonanotte
+ราตรีสวัสดิ์
+
+Prossimi eventi
+กิจกรรมที่จะมาถึง
+
+Nessun evento questa settimana
+ไม่มีกิจกรรมในสัปดาห์นี้
+
+Memoria {} su {}
+หน่วยความจำ {} จาก {}
+
+Acceso da {} h {} min
+เปิดมาแล้ว {} ชม. {} นาที
+
+Con la batteria
+ใช้แบตเตอรี่
+
+Collegata all'alimentatore
+เสียบปลั๊กอยู่
+
+Quasi scarica
+ใกล้หมด
+
+Carica sufficiente
+ประจุเพียงพอ
+
+Alimentazione di rete
+ใช้ไฟบ้าน
+
+Spazio
+พื้นที่เก็บข้อมูล
+
+Niente in riproduzione
+ไม่มีการเล่น
+
+Aggiungi un widget
+เพิ่มวิดเจ็ต
+
+Clic per aggiungerlo
+คลิกเพื่อเพิ่ม
+
+Sulla scrivania ci sono già tutti.
+ทุกรายการอยู่บนเดสก์ท็อปแล้ว
+
+Applicazioni
+แอปพลิเคชัน
+
+Non installato: {}
+ไม่ได้ติดตั้ง: {}
+
+Nessuna app può aprire questo tipo di file.
+ไม่มีแอปที่เปิดไฟล์ชนิดนี้ได้
+
+Non si è potuto avviare: {}
+เริ่มไม่ได้: {}
+
+«{}» si è chiuso per un errore.
+“{}” ปิดตัวลงเพราะเกิดข้อผิดพลาด
+
+Non si è avviato.
+ไม่สามารถเริ่มได้
+
+non trovo la voce di avvio di Windows
+ไม่พบรายการบูตของ Windows
+
+Non riesco a riavviare in Windows
+รีสตาร์ทเข้า Windows ไม่ได้
+
+Schermata salvata
+บันทึกภาพหน้าจอแล้ว
+
+Schermata non salvata
+บันทึกภาพหน้าจอไม่ได้
+
+Svuota cestino
+ล้างถังขยะ
+
+Mostra
+แสดง
+
+Nuova finestra
+หน้าต่างใหม่
+
+Rimuovi dal dock
+ลบออกจาก Dock
+
+Mantieni nel dock
+เก็บไว้ใน Dock
+
+Impostazioni del dock…
+การตั้งค่า Dock…
+
+Il Cestino è già vuoto.
+ถังขยะว่างอยู่แล้ว
+
+Cestino svuotato
+ล้างถังขยะแล้ว
+
+Cestino non svuotato
+ล้างถังขยะไม่ได้
+
+Esci da schermo intero
+ออกจากโหมดเต็มหน้าจอ
+
+Schermo intero
+เต็มหน้าจอ
+
+Riduci nel dock\tJust+M
+ย่อลง Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+แป้นพิมพ์ลัด\tJust+K
+
+Chiudi la finestra\tJust+W
+ปิดหน้าต่าง\tJust+W
+
+Chiudi l'app\tJust+Q
+ออกจากแอป\tJust+Q
+
+Non apre {}.
+เปิด {} ไม่ได้
+
+Nessuna finestra su questo desktop
+ไม่มีหน้าต่างบนเดสก์ท็อปนี้
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+คลิกหน้าต่างเพื่อเลือก · ลากไปยังเดสก์ท็อปเพื่อย้าย · Esc เพื่อออก
+
+Nascondi i widget
+ซ่อนวิดเจ็ต
+
+Mostra i widget
+แสดงวิดเจ็ต
+
+Cambia sfondo
+เปลี่ยนวอลเปเปอร์
+
+Impostazioni Schermo…
+การตั้งค่าจอแสดงผล…
+
+Info su justOS
+เกี่ยวกับ justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+เปิด “จาก Windows สู่ justOS” ด้วย Just+Space
+
+Finestra
+หน้าต่าง
+
+Chiudi l'app
+ออกจากแอป
+
+Riduci nel dock
+ย่อลง Dock
+
+Affianca
+จัดเรียงเคียงกัน
+
+Just+Su, Giù
+Just+ขึ้น, ลง
+
+Il primo menu
+เมนูแรก
+
+Cerca e apri
+ค้นหาและเปิด
+
+Desktop e finestre
+เดสก์ท็อปและหน้าต่าง
+
+Finestra successiva
+หน้าต่างถัดไป
+
+Queste scorciatoie
+แป้นพิมพ์ลัดเหล่านี้
+
+Blocca
+ล็อก
+
+Mostra la scrivania
+แสดงเดสก์ท็อป
+
+Emoji e simboli
+อีโมจิและสัญลักษณ์
+
+Cronologia degli appunti
+ประวัติคลิปบอร์ด
+
+Istantanea dello schermo
+ภาพหน้าจอ
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+กด Just ค้างเพื่อดู
+
+Saluto
+คำทักทาย
+
+Eventi
+กิจกรรม
+
+Il saluto e la data
+คำทักทายและวันที่
+
+Oggi, o tutto il mese
+วันนี้ หรือทั้งเดือน
+
+Memoria, rete e da quanto è acceso
+หน่วยความจำ เครือข่าย และเวลาที่เปิดเครื่อง
+
+Il brano che suona, con i comandi
+เพลงที่กำลังเล่น พร้อมปุ่มควบคุม
+
+L'ultima nota
+โน้ตล่าสุด
+
+Le cose da fare
+สิ่งที่ต้องทำ
+
+La carica della batteria
+ประจุแบตเตอรี่
+
+Lo spazio libero dei dischi
+พื้นที่ว่างบนดิสก์
+
+Le app di una cartella del launchpad
+แอปในโฟลเดอร์ของ launchpad
+
+Piccolo
+เล็ก
+
+Medio
+กลาง
+
+Grande
+ใหญ่
+
+justOS si è dovuto fermare
+justOS จำเป็นต้องหยุดทำงาน
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+เกิดปัญหาที่ระบบแก้ไขเองไม่ได้
+
+Spegni e riaccendi il computer.
+ปิดเครื่องคอมพิวเตอร์แล้วเปิดใหม่
+
+Tramonto
+พระอาทิตย์ตก
+
+Notte
+กลางคืน
+
+giù
+ลง
+
+paggiù
+pgdn
+
+Su
+ขึ้น
+
+Giù
+ลง
+
+Sinistra
+ซ้าย
+
+Destra
+ขวา
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} ไม่ใช่โฟลเดอร์
+
+{}: non si può spostare un volume
+{}: ย้ายวอลุ่มไม่ได้
+
+{} non c'è più
+{} ไม่มีอยู่แล้ว
+
+{} non può andare dentro sé stessa
+ย้าย {} เข้าไปในตัวเองไม่ได้
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+โน้ต
+
+Promemoria
+เตือนความจำ
+
+Foto
+รูปภาพ
+
+Negozio
+ร้านค้า
+
+Impostazioni
+การตั้งค่า
+
+Gestione attività
+ตัวจัดการงาน
+
+Terminale
+เทอร์มินัล
+
+Tastiera su schermo
+แป้นพิมพ์บนหน้าจอ
+
+Lente d'ingrandimento
+แว่นขยาย
+
+Strumento di cattura
+เครื่องมือตัดภาพ
+
+Registratore di suoni
+เครื่องบันทึกเสียง
+
+Da Windows a justOS
+จาก Windows สู่ justOS
+
+Produttività
+ประสิทธิภาพการทำงาน
+
+Multimedia
+มัลติมีเดีย
+
+Giochi
+เกม
+
+Sviluppatori
+นักพัฒนา
+
+Ufficio
+สำนักงาน
+
+Creatività
+ความคิดสร้างสรรค์
+
+Internet
+อินเทอร์เน็ต
+
+Strumenti
+เครื่องมือ
+
+Altre
+อื่น ๆ
+
+Le app per macOS non funzionano su justOS.
+แอป macOS ใช้บน justOS ไม่ได้
+
+Si sta avviando: la finestra arriva tra poco.
+กำลังเริ่ม: หน้าต่างจะปรากฏในไม่ช้า
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox เปิดอยู่แล้ว: เปิดที่อยู่จากในนั้น หรือปิดแล้วลองใหม่
+
+Serve Firefox per aprire le pagine web.
+ต้องใช้ Firefox เพื่อเปิดหน้าเว็บ
+
+Si avvia con Wine…
+กำลังเริ่มด้วย Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine เริ่มไม่ได้
+
+Un'altra installazione è ancora in corso.
+มีการติดตั้งอื่นกำลังทำงานอยู่
+
+L'installazione non è riuscita (codice {}).
+การติดตั้งล้มเหลว (รหัส {})
+
+L'installazione non è partita.
+การติดตั้งไม่เริ่มทำงาน
+
+Installo «{}»…
+กำลังติดตั้ง “{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+การเปิดไฟล์ Windows นี้ต้องใช้ Wine ซึ่งไม่มีในระบบนี้
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+AppImage ชนิดนี้ (รุ่นแรกที่ล้าสมัยแล้ว) เปิดบน justOS ไม่ได้
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+หากต้องการเปิด AppImage ให้คัดลอกไปยังโฟลเดอร์ใน Home ก่อน
+
+Si estrae, ci vuole un po'…
+กำลังแตกไฟล์ อาจใช้เวลาสักครู่…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+AppImage นี้ไม่เริ่มทำงาน: justOS ต้องการโปรแกรม Wayland ที่ไม่ใช้ FUSE
+
+Questo file .desktop non dice quale programma avviare.
+ไฟล์ .desktop นี้ไม่ได้ระบุว่าจะเริ่มโปรแกรมใด
+
+Il programma «{}» non è in questo sistema.
+ไม่มีโปรแกรม “{}” ในระบบนี้
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox เปิดอยู่แล้ว: เปิดหน้าจากในนั้น (Ctrl+O) หรือปิดแล้วลองใหม่
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+แพตช์ .msp ใช้บน justOS ไม่ได้: ต้องใช้โปรแกรมที่จะอัปเดตพร้อมตัวติดตั้งของมัน
+
+I pacchetti .msix non funzionano su justOS.
+แพ็กเกจ .msix ใช้บน justOS ไม่ได้
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+ได้รับคลิปบอร์ดจาก {}
+
+Link aperto da {}
+เปิดลิงก์จาก {}
+
+vuole collegarsi a questo computer
+ต้องการเชื่อมต่อกับคอมพิวเตอร์เครื่องนี้
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+พิมพ์รหัสนี้บนโทรศัพท์ หากไม่ใช่คุณ ให้ปฏิเสธ
+
+Scrivi lettere, tesi e documenti Word.
+เขียนจดหมาย วิทยานิพนธ์ และเอกสาร Word
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+โปรแกรมประมวลคำของ LibreOffice: เปิดและบันทึกไฟล์ Microsoft Word (.docx, .doc) และ OpenDocument พร้อมสไตล์ ตาราง รูปภาพ และ PDF จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Ritocca foto e disegna, come Photoshop.
+แต่งภาพถ่ายและวาดภาพ เหมือน Photoshop
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 แก้ไขภาพถ่ายและรูปภาพ: เลเยอร์ มาสก์ ฟิลเตอร์ พู่กัน ข้อความ และเปิดไฟล์ Photoshop (.psd) ได้ จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+กราฟิกเวกเตอร์: โลโก้ ไอคอน ภาพประกอบ
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape วาดกราฟิกเวกเตอร์และบันทึกเป็น SVG, PDF และ PNG เหมือน Illustrator จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Modellazione, animazione e rendering in 3D.
+งานปั้นโมเดล แอนิเมชัน และเรนเดอร์ 3 มิติ
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS ปั้นโมเดล สกัล ทำแอนิเมชัน และเรนเดอร์ 3 มิติ (EEVEE และ Cycles) พร้อมโหนด การจำลอง และตัดต่อวิดีโอ เป็นบิลด์ทางการจาก blender.org ที่ตรวจสอบกับผลรวม SHA-256 แล้ว วาดภาพด้วยโปรเซสเซอร์ (Mesa llvmpipe) จึงใช้งานได้แม้ไม่มีการ์ดจอ EEVEE ต้องใช้หน่วยความจำอย่างน้อย 4 GB
+
+Apre le app Android (.apk) con un doppio clic.
+เปิดแอป Android (.apk) ด้วยการดับเบิลคลิก
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+ติดตั้ง Android Translation Layer: รันไทม์ของ Android (ART) พร้อมเฟรมเวิร์กที่เขียนใหม่บน GTK 4 ทำให้แอป Android ทุกตัวเปิดในหน้าต่าง justOS เหมือนแอปอื่น เมื่อติดตั้งแล้ว ดับเบิลคลิกไฟล์ .apk จะเปิดได้เลย มาจากแพ็กเกจของ Alpine Linux ที่ตรวจสอบลายเซ็นแล้ว แอปจำนวนมากใช้บางส่วนของ Android ที่ยังไม่มี แอปเหล่านั้นจะปิดพร้อมแสดงข้อความ
+
+Cerca gli accordi, trasponili e suona.
+ค้นหาคอร์ด เปลี่ยนคีย์ และเล่น
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+แอปสำหรับนักดนตรีจาก JustApps สำหรับ justOS: ค้นหาคอร์ดของเพลงบน Ultimate Guitar และ Accordi e Spartiti แสดงเหนือเนื้อเพลง เปลี่ยนคีย์ (คีย์และคาโป) เขียนเป็น C D E หรือ Do Re Mi และเก็บเพลงไว้ในคลัง เขียนด้วย justScript: ร้านค้าดาวน์โหลดจากโฟลเดอร์ justos/ ของคลังโค้ด
+
+Le clip migliori di una live, dalla chat.
+คลิปเด็ดของไลฟ์สตรีมจากแชต
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+วางลิงก์วิดีโอ Twitch: JustClip จะอ่านแชต หาช่วงที่คนคึกคักที่สุด (หัวเราะ ตื่นเต้น อีโมจิ ตัวพิมพ์ใหญ่) แล้วสร้างคลิปแนวนอนหรือแนวตั้งด้วย FFmpeg ซึ่งร้านค้าจะติดตั้งให้ เขียนด้วย justScript: ร้านค้าดาวน์โหลดจากโฟลเดอร์ justos/ ของคลังโค้ด
+
+Converti video, audio, immagini e documenti.
+แปลงวิดีโอ เสียง รูปภาพ และเอกสาร
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+เลือกไฟล์และรูปแบบที่ต้องการ: JustConvert ใช้ FFmpeg สำหรับเสียงและวิดีโอ ImageMagick สำหรับรูปภาพ Pandoc และ LibreOffice สำหรับเอกสาร และแปลง JSON กับ CSV ได้เอง โดยจะบอกว่าขาดโปรแกรมใดแล้วร้านค้าจะติดตั้งให้ เขียนด้วย justScript: ร้านค้าดาวน์โหลดจากโฟลเดอร์ justos/ ของคลังโค้ด
+
+Un assistente AI che lavora nei tuoi progetti.
+ผู้ช่วย AI ที่ทำงานในโปรเจกต์ของคุณ
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+ให้ JustCode อ่าน เขียน หรือแก้ไฟล์ในโปรเจกต์: ใช้โมเดลที่คุณต้องการ (Gemini, Groq, OpenRouter, OpenAI หรือเซิร์ฟเวอร์ที่เข้ากันได้) ด้วยคีย์ของคุณ และทุกการเปลี่ยนแปลงกับคำสั่งต้องผ่านคุณก่อน เขียนด้วย justScript: ร้านค้าดาวน์โหลดจากโฟลเดอร์ justos/ ของคลังโค้ด
+
+La posta elettronica, con calendario e rubrica.
+อีเมล พร้อมปฏิทินและสมุดรายชื่อ
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird อ่านและเขียนอีเมลของทุกบัญชี (Gmail, Outlook หรือของคุณเอง) พร้อมตัวกรอง ปฏิทิน และรายชื่อผู้ติดต่อ จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Legge PDF e documenti da stampare.
+อ่านไฟล์ PDF และเอกสารสำหรับพิมพ์
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince เปิด PDF, PostScript, DjVu และหนังสือการ์ตูน (.cbz) พร้อมการค้นหา บุ๊กมาร์ก และคำอธิบายประกอบ จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Fogli di calcolo leggeri, apre i file Excel.
+สเปรดชีตเบา ๆ เปิดไฟล์ Excel ได้
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric เป็นสเปรดชีตที่เร็ว: มีสูตรและแผนภูมิ เปิดและบันทึกไฟล์ Excel (.xlsx, .xls) จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Appunti a mano e firme sui PDF.
+จดบันทึกด้วยลายมือและเซ็นชื่อบน PDF
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ จดบันทึกแบบวาดมือ และเขียนหรือเซ็นทับบน PDF จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Un editor di testo semplice e veloce.
+โปรแกรมแก้ไขข้อความที่เรียบง่ายและเร็ว
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad เปิดและแก้ไขไฟล์ข้อความ มีแท็บ การค้นหา และสีสำหรับโค้ด จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Un ambiente per scrivere codice, leggero.
+สภาพแวดล้อมเขียนโค้ดแบบเบา
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany เขียนโค้ดได้หลายสิบภาษา มีสี การเติมคำ และการคอมไพล์ จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Trasferisce file con FTP e SFTP.
+ถ่ายโอนไฟล์ผ่าน FTP และ SFTP
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla เชื่อมต่อคอมพิวเตอร์กับเซิร์ฟเวอร์ FTP, FTPS หรือ SFTP และคัดลอกไฟล์ได้ทั้งสองทาง จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Controlla da qui un altro computer.
+ควบคุมคอมพิวเตอร์เครื่องอื่นจากที่นี่
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina เปิดเดสก์ท็อปของคอมพิวเตอร์เครื่องอื่นผ่าน RDP (Windows), VNC หรือ SSH จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Guarda le foto, veloce.
+ดูรูปภาพอย่างรวดเร็ว
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto แสดงรูปในโฟลเดอร์ทีละภาพ แบบเต็มหน้าจอหรือภาพขนาดย่อ จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Oltre ottanta solitari con le carte.
+เกมไพ่โซลิแทร์กว่าแปดสิบแบบ
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider และเกมโซลิแทร์อีกแปดสิบแบบ จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Cerca testo in migliaia di file, velocissimo.
+ค้นหาข้อความในไฟล์หลายพันไฟล์ได้เร็วมาก
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep ค้นหานิพจน์ปกติในทุกไฟล์ของโฟลเดอร์ โดยเคารพ .gitignore ตัวอย่าง: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+ค้นหาไฟล์และโฟลเดอร์ตามชื่อ
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+ทางเลือกแทน find ที่เรียบง่ายและเร็ว ตัวอย่าง: fd .txt
+
+Mostra i file con i colori della sintassi.
+แสดงไฟล์พร้อมสีตามไวยากรณ์
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+เหมือน cat แต่มีการเน้นไวยากรณ์และเลขบรรทัด ตัวอย่าง: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+โปรแกรมดูเลขฐานสิบหกแบบมีสี
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+แสดงเนื้อหาไบนารีของไฟล์เป็นเลขฐานสิบหก แยกสีตามชนิดของไบต์
+
+Trova e sostituisci, facile.
+ค้นหาและแทนที่แบบง่าย ๆ
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+แทนที่ข้อความในไฟล์ด้วยไวยากรณ์ง่าย ๆ ตัวอย่าง: sd old new file.txt
+
+Ricerca approssimata interattiva.
+ตัวค้นหาแบบคลุมเครือเชิงโต้ตอบ
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+กรองรายการข้อความขณะพิมพ์ ตัวอย่าง: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+มีดพับสวิสสำหรับ JSON
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+อ่าน กรอง และแปลงข้อมูล JSON จากบรรทัดคำสั่ง
+
+jq per YAML, JSON e XML.
+jq สำหรับ YAML, JSON และ XML
+
+Legge e modifica file YAML, JSON, XML e TOML.
+อ่านและแก้ไขไฟล์ YAML, JSON, XML และ TOML
+
+Richieste web dal terminale.
+ส่งคำขอเว็บจากเทอร์มินัล
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+ไคลเอนต์ HTTP ที่ใช้ง่าย: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+อ่าน Markdown ในเทอร์มินัล
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+แสดงไฟล์ Markdown พร้อมหัวข้อ รายการ และสี ตัวอย่าง: glow README.md
+
+Quanto spazio occupano le cartelle.
+โฟลเดอร์ใช้พื้นที่เท่าใด
+
+Un du più chiaro, con barre: dust sys:/home
+du ที่อ่านง่ายกว่า พร้อมแถบกราฟ: dust sys:/home
+
+Conta le righe di codice.
+นับบรรทัดโค้ด
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+สถิติของโปรเจกต์แยกตามภาษา: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+รายการไฟล์แบบสมัยใหม่
+
+Come ls, con colori, icone e albero: eza --tree
+เหมือน ls แต่มีสี ไอคอน และแผนผังต้นไม้: eza --tree
+
+Differenze tra file, leggibili.
+ความแตกต่างระหว่างไฟล์ที่อ่านง่าย
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+แสดงความแตกต่างระหว่างสองไฟล์ด้วยสีและการเน้น
+
+Esempi pratici dei comandi.
+ตัวอย่างคำสั่งที่ใช้ได้จริง
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+หน้า tldr: ตัวอย่างสั้น ๆ ของคำสั่งหลายร้อยคำสั่ง ตัวอย่าง: tldr tar
+
+Un editor di testo nel terminale.
+โปรแกรมแก้ไขข้อความในเทอร์มินัล
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+โปรแกรมแก้ไขสมัยใหม่ รองรับเมาส์และแป้นพิมพ์ลัดที่คุ้นเคย (Ctrl+S, Ctrl+Q)
+
+Gestore di file nel terminale.
+ตัวจัดการไฟล์ในเทอร์มินัล
+
+Sfoglia le cartelle con la tastiera.
+เรียกดูโฟลเดอร์ด้วยแป้นพิมพ์
+
+La versione Windows di jq.
+jq รุ่น Windows
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+jq ตัวเดียวกันที่สร้างสำหรับ Windows: justOS รันด้วย winrun
+
+ripgrep compilato per Windows.
+ripgrep ที่สร้างสำหรับ Windows
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep รุ่น Windows (MinGW)
+
+Registra e modifica l'audio, traccia per traccia.
+บันทึกและตัดต่อเสียงทีละแทร็ก
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity บันทึกจากไมโครโฟนหรือการ์ดเสียง ตัด ต่อ และผสมแทร็ก ลดเสียงรบกวน เปลี่ยนความเร็วและระดับเสียง และบันทึกเป็น WAV, MP3, OGG และ FLAC จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Scrivi spartiti e ascoltali.
+เขียนโน้ตเพลงและฟัง
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore เขียนสกอร์ให้เครื่องดนตรีทุกชนิด: โน้ต คอร์ด เนื้อเพลง แท็บกีตาร์ เล่นด้วยเสียงในตัว พิมพ์ และส่งออกเป็น PDF, MusicXML และ MIDI จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Converte e taglia audio e video.
+แปลงและตัดต่อเสียงกับวิดีโอ
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg แปลงรูปแบบเสียงและวิดีโอได้เกือบทุกชนิด (MP4, MKV, WebM, MP3, WAV…) ตัด ปรับขนาด และดาวน์โหลดวิดีโอสตรีม ไม่มีหน้าต่าง: แอป (เช่น JustClip และ JustConvert) และเทอร์มินัลเป็นผู้ใช้งาน จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Converte e ridimensiona le immagini.
+แปลงและปรับขนาดรูปภาพ
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick แปลงรูปภาพระหว่าง PNG, JPEG, WebP, GIF, TIFF และรูปแบบอื่น ปรับขนาด หมุน และบีบอัด ไม่มีหน้าต่าง: แอป (เช่น JustClip และ JustConvert) และเทอร์มินัลเป็นผู้ใช้งาน จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Converte i documenti tra Markdown, Word e HTML.
+แปลงเอกสารระหว่าง Markdown, Word และ HTML
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc แปลงเอกสารระหว่าง Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX และรูปแบบอื่นอีกมาก ไม่มีหน้าต่าง: แอป (เช่น JustClip และ JustConvert) และเทอร์มินัลเป็นผู้ใช้งาน จากคลังของ Debian 13 ที่ Debian ลงนาม: ร้านค้าจะดาวน์โหลดแพ็กเกจที่จำเป็นและติดตั้งด้วย dpkg ให้ด้วย
+
+Scopri tutte le caselle senza far saltare una mina.
+เปิดทุกช่องโดยไม่ให้ระเบิดทำงาน
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+วาดและระบายสีด้วยเมาส์: พู่กัน รูปทรง สี และถังสี
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+ปริศนาตัวเลขชื่อดัง: รวมแผ่นที่เท่ากันจนได้ 2048
+
+Mangia le mele e cresci, senza morderti la coda.
+กินแอปเปิลให้ตัวยาวขึ้น โดยอย่ากัดหางตัวเอง
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+ทุกแถว ทุกคอลัมน์ และทุกช่องต้องมีเลข 1 ถึง 9
+
+Il gioco del tris contro il computer.
+เกมโอเอ็กซ์แข่งกับคอมพิวเตอร์
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} ต้องการส่ง {} ให้คุณ แต่มีพื้นที่ไม่พอ
+
+Registrazione
+กำลังบันทึก
+
+Invia al telefono
+ส่งไปยังโทรศัพท์
+
+Invio a {}
+กำลังส่งไปยัง {}
+
+Roma
+โรม
+
+Londra
+ลอนดอน
+
+Lisbona
+ลิสบอน
+
+Parigi
+ปารีส
+
+Berlino
+เบอร์ลิน
+
+Zurigo
+ซูริก
+
+Atene
+เอเธนส์
+
+Bucarest
+บูคาเรสต์
+
+Mosca
+มอสโก
+
+Il Cairo
+ไคโร
+
+Pechino
+ปักกิ่ง
+
+San Paolo
+เซาเปาลู
+
+parola
+คำ
+
+parole
+คำ
+
+carattere
+อักขระ
+
+caratteri
+อักขระ
+
+riga
+บรรทัด
+
+righe
+บรรทัด
+
+processore
+โปรเซสเซอร์
+
+processori
+โปรเซสเซอร์
+
+volta
+ครั้ง
+
+volte
+ครั้ง
+
+brano
+เพลง
+
+brani
+เพลง
+
+Invia a {}
+ส่งไปยัง {}
+
+Invia appunti
+ส่งคลิปบอร์ด
+
+Appunti inviati al telefono
+ส่งคลิปบอร์ดไปยังโทรศัพท์แล้ว
+
+gli appunti sono vuoti
+คลิปบอร์ดว่างเปล่า
+
+testo troppo lungo
+ข้อความยาวเกินไป
+
+CONNESSI
+เชื่อมต่อแล้ว
+
+ABBINATI
+จับคู่แล้ว
+
+batteria {}% in carica
+แบตเตอรี่ {}% กำลังชาร์จ
+
+batteria {}%
+แบตเตอรี่ {}%
+
+guarda lo schermo
+กำลังดูหน้าจอ
+
+elenca i comandi, o ne spiega uno
+แสดงรายการคำสั่ง หรืออธิบายคำสั่งใดคำสั่งหนึ่ง
+
+elenca i file di una cartella (anche: dir)
+แสดงรายการไฟล์ในโฟลเดอร์ (หรือ: dir)
+
+cambia la cartella corrente
+เปลี่ยนโฟลเดอร์ปัจจุบัน
+
+mostra un file di testo (anche: type)
+แสดงไฟล์ข้อความ (หรือ: type)
+
+mostra i byte di un file in esadecimale
+แสดงไบต์ของไฟล์เป็นเลขฐานสิบหก
+
+riscrive un file con un testo
+เขียนข้อความทับไฟล์
+
+aggiunge una riga di testo a un file
+เพิ่มบรรทัดข้อความลงในไฟล์
+
+crea una cartella (anche quelle intermedie)
+สร้างโฟลเดอร์ (รวมโฟลเดอร์ระหว่างทาง)
+
+elimina un file o una cartella (anche: del)
+ลบไฟล์หรือโฟลเดอร์ (หรือ: del)
+
+rinomina o sposta dentro lo stesso volume
+เปลี่ยนชื่อหรือย้ายภายในวอลุ่มเดียวกัน
+
+copia un file
+คัดลอกไฟล์
+
+elenca i volumi montati
+แสดงรายการวอลุ่มที่เมานต์อยู่
+
+elenca dischi e partizioni
+แสดงรายการดิสก์และพาร์ติชัน
+
+crea un volume JustFS su un disco
+สร้างวอลุ่ม JustFS บนดิสก์
+
+cerca errori in un volume
+ตรวจหาข้อผิดพลาดในวอลุ่ม
+
+smonta un volume (prima di togliere il disco)
+เลิกเมานต์วอลุ่ม (ก่อนถอดดิสก์ออก)
+
+elenca i dispositivi e i loro driver
+แสดงรายการอุปกรณ์และไดรเวอร์
+
+gestisce i driver
+จัดการไดรเวอร์
+
+mostra o cambia il layout della tastiera
+แสดงหรือเปลี่ยนผังแป้นพิมพ์
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+บลูทูธ: อะแดปเตอร์ อุปกรณ์ และการจับคู่
+
+quanta memoria è in uso
+ปริมาณหน่วยความจำที่ใช้อยู่
+
+programmi e thread in esecuzione
+โปรแกรมและเธรดที่กำลังทำงาน
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+สัญญาณที่รออยู่และมาสก์ของเธรดของโปรแกรม Linux (ไม่ระบุ pid: โปรแกรมที่มีสัญญาณรออยู่)
+
+termina un programma
+จบการทำงานของโปรแกรม
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+โปรแกรมที่ถูกพักด้วย Ctrl+Z หรือให้ทำต่อด้วย bg
+
+riprende in primo piano un programma sospeso
+ให้โปรแกรมที่พักไว้กลับมาทำงานเบื้องหน้า
+
+fa ripartire un programma sospeso senza aspettarlo
+ให้โปรแกรมที่พักไว้ทำงานต่อโดยไม่ต้องรอ
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+สิ่งที่โปรเซสเซอร์แต่ละตัวกำลังรัน และการล้าง TLB ที่โปรแกรมทำให้เกิด
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+ตำแหน่งที่เคอร์เนลรอล็อก และถือมิวเท็กซ์ไว้นานที่สุด
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+ตำแหน่งของเธรดในโปรแกรม Linux (ไลบรารี+ออฟเซ็ต) จากการสุ่มตัวอย่าง; busy: สี่เธรดที่ยุ่งที่สุด
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+ในช่วงไม่กี่วินาที (2): โปรเซสเซอร์แต่ละตัวว่างนานเท่าใด เธรดที่ยุ่งที่สุด และ system call ของโปรแกรม Linux
+
+le porte di messaggi con un nome, e di chi sono
+พอร์ตข้อความที่มีชื่อ และเจ้าของ
+
+cosa possono usare le app fuori dalla loro sandbox
+สิ่งที่แอปใช้ได้นอกแซนด์บ็อกซ์
+
+gli aggiornamenti delle app installate
+การอัปเดตของแอปที่ติดตั้ง
+
+gli aggiornamenti di justOS: i due slot di sistema
+การอัปเดตของ justOS: ช่องระบบสองช่อง
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+รายการบูตของเฟิร์มแวร์ UEFI; next: รายการสำหรับการเริ่มครั้งถัดไปครั้งเดียว
+
+installa justOS su un disco di questo computer, cancellandolo
+ติดตั้ง justOS ลงดิสก์ของคอมพิวเตอร์เครื่องนี้โดยลบข้อมูลทั้งหมด
+
+prova a spostare e copiare file come quando li trascini
+ทดลองย้ายและคัดลอกไฟล์เหมือนตอนลาก
+
+avvia un programma (basta anche: <programma>)
+เริ่มโปรแกรม (พิมพ์ <program> อย่างเดียวก็ได้)
+
+le linee di interrupt e gli interrupt a messaggio
+สายอินเทอร์รัปต์และอินเทอร์รัปต์แบบข้อความ
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+อินเทอร์เฟซเครือข่ายและที่อยู่; กำหนดที่อยู่เองหรือจาก DHCP
+
+manda richieste ICMP echo
+ส่งคำขอ ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+เครือข่าย Wi-Fi: สแกน เชื่อมต่อ ลืม
+
+cerca l'indirizzo di un nome di host
+ค้นหาที่อยู่ของชื่อโฮสต์
+
+scarica dal web (http e https)
+ดาวน์โหลดจากเว็บ (http และ https)
+
+la somma SHA-256 di un file
+ผลรวม SHA-256 ของไฟล์
+
+informazioni su questo computer
+ข้อมูลเกี่ยวกับคอมพิวเตอร์เครื่องนี้
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+แบตเตอรี่ อุณหภูมิ และเฟิร์มแวร์ (ACPI); sim: แบตเตอรี่จำลองสำหรับลองอินเทอร์เฟซ
+
+data e ora
+วันที่และเวลา
+
+il fuso orario e l'ora dalla rete
+เขตเวลาและเวลาจากเครือข่าย
+
+da quanto tempo il computer è acceso
+คอมพิวเตอร์เปิดมานานเท่าใด
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+บันทึกของระบบ รวมถึงของเซสชันก่อนหรือของการล่ม; save เขียนลงแฟลชไดรฟ์ USB
+
+mostra sullo schermo i messaggi di debug
+แสดงข้อความดีบักบนหน้าจอ
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+เขียน system call ของโปรแกรม Linux ลงบันทึก: เฉพาะที่ล้มเหลว เฉพาะบางรายการ หรือเฉพาะของเธรดหนึ่ง
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+สภาพแวดล้อมของโปรแกรม Linux ที่เริ่มนับจากนี้
+
+scrive un testo
+พิมพ์ข้อความ
+
+mostra una notifica sulla scrivania
+แสดงการแจ้งเตือนบนเดสก์ท็อป
+
+rallenta le animazioni della barra (per filmarle)
+ชะลอแอนิเมชันของแถบ (เพื่อถ่ายวิดีโอ)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+แฟลชไดรฟ์ USB ปลอมบนเดสก์ท็อป (สำหรับภาพหน้าจอ)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+เหมือนใช้สามนิ้วบนทัชแพด เลื่อน dx และ dy µm (ขวาและลงเป็นค่าบวก); end คือยกนิ้ว
+
+mostra il testo degli appunti, o ci mette quello dato
+แสดงข้อความในคลิปบอร์ด หรือใส่ข้อความที่ระบุลงไป
+
+pulisce lo schermo (anche: cls)
+ล้างหน้าจอ (หรือ: cls)
+
+riavvia il computer (anche: reboot)
+เริ่มคอมพิวเตอร์ใหม่ (หรือ: reboot)
+
+spegne il computer (anche: off)
+ปิดคอมพิวเตอร์ (หรือ: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+พักเครื่องโดยคงไฟเลี้ยงหน่วยความจำ (หรือ: sleep): ลง RAM (S3) หรือเปิดเครื่องค้างไว้ (s2idle); ปลุกด้วยแป้น ปุ่มเปิดปิด หรือหลังจากจำนวนวินาทีที่กำหนด
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+ติดตั้งโปรแกรมจากร้านค้า (หรือ: pkg); ไฟล์ .deb จะส่งให้ dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+แพ็กเกจ Debian: ติดตั้ง .deb พร้อมสิ่งที่ต้องใช้จากคลังของ Debian (เหมือน apt) หรือแพ็กเกจตามชื่อ; ดับเบิลคลิก .deb ก็ได้ผลเดียวกัน โดยมีหน้าต่างให้
+
+rimuove un programma installato dal Negozio
+ลบโปรแกรมที่ติดตั้งจากร้านค้า
+
+riproduce un file audio
+เล่นไฟล์เสียง
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+เล่นโน้ตเสียง (หากไม่ระบุค่า: 440 Hz นาน 500 ms)
+
+mostra o cambia il volume
+แสดงหรือเปลี่ยนระดับเสียง
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+เอาต์พุตเสียง (ลำโพง หูฟังบลูทูธ): แสดงรายการหรือเลือกที่ให้ระบบเล่นเสียง
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: อุปกรณ์ใกล้เคียง ส่งไฟล์และข้อความไปให้ ยอมรับหรือปฏิเสธสิ่งที่ส่งมา
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: โทรศัพท์ที่เชื่อมต่อและจับคู่แล้ว รหัสสำหรับจับคู่ ส่งไฟล์และทำให้โทรศัพท์ดัง
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+ชื่อคอมพิวเตอร์: แสดง เปลี่ยน หรือตรวจแพ็กเก็ต DHCP ที่ส่งชื่อนี้
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+ข้อความที่วาดแล้วแต่ไม่มีในแคตตาล็อกภาษาของอินเทอร์เฟซ (สำหรับทดสอบคำแปล)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+การตั้งค่าครั้งแรก: ทำไปถึงไหน หรือทำเครื่องหมายว่าเสร็จโดยไม่ถาม (สำหรับการทดสอบอัตโนมัติ)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+โปรไฟล์ (Base, Studio, Dev Kit): มีอะไรและเลือกอะไรไว้ ติดตั้งโปรแกรมไปถึงไหน; เพิ่มโปรไฟล์หรือลองโปรแกรมที่ล้มเหลวอีกครั้ง
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+แสดงความละเอียดหน้าจอ สลับความละเอียด เปลี่ยนขนาดอินเทอร์เฟซหรือการจัดวางจอ
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+อินเทอร์เฟซวาดกี่เฟรมในวินาทีล่าสุด; หรือกำหนดจำนวนสูงสุดต่อวินาที
+
+<disco> <etichetta>
+<ดิสก์> <ป้ายชื่อ>
+
+<file> <testo>
+<ไฟล์> <ข้อความ>
+
+<host> [numero]
+<โฮสต์> [จำนวน]
+
+<nome>
+<ชื่อ>
+
+<percorso>
+<พาธ>
+
+<programma> [argomenti]
+<โปรแกรม> [อาร์กิวเมนต์]
+
+<testo>
+<ข้อความ>
+
+<tid>|busy [campioni]
+<tid>|busy [ตัวอย่าง]
+
+<titolo> <testo> [icona]
+<หัวเรื่อง> <ข้อความ> [ไอคอน]
+
+[-r] <percorso>
+[-r] <พาธ>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[ชื่อ=ค่า | ชื่อ=]
+
+[add <profilo> | retry]
+[add <โปรไฟล์> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[คำสั่ง]
+
+[idle | ram] [secondi] | check
+[idle | ram] [วินาที] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <ดิสก์> [--yes-erase <รหัส>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <โซน> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <รายการ>]
+
+[nome | check]
+[ชื่อ | check]
+
+[nome]
+[ชื่อ]
+
+[numero]
+[หมายเลข]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[พาธ]
+
+[righe]
+[บรรทัด]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[วินาที]
+
+[testo]
+[ข้อความ]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <จำนวนเท่า> | normal
+
+usb <nome> | usb off
+usb <ชื่อ> | usb off
+
+Menu Start
+เมนูเริ่ม
+
+troppi file
+ไฟล์มากเกินไป
+
+troppi processi
+โปรเซสมากเกินไป
+
+{} ({} file)
+{} ({} ไฟล์)
+
+{} file
+{} ไฟล์
+
+nessuna risposta
+ไม่มีการตอบกลับ
+
+file cambiato
+ไฟล์เปลี่ยนแปลงแล้ว
+
+niente da inviare
+ไม่มีอะไรให้ส่ง
+
+non ricevuto
+ไม่ได้รับ
+
+risposta strana
+ได้คำตอบที่ไม่คาดคิด
+
+spazio esaurito
+พื้นที่หมด
+
+Scaricati pieno
+โฟลเดอร์ดาวน์โหลดเต็ม
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, คอมไพเลอร์ (C, C++, Rust, Go, Java, Python, JavaScript และอื่น ๆ: compila <file> จะคอมไพล์และรัน) และเครื่องมือเทอร์มินัล (ripgrep, fd, delta, jq) กำลังจะมา: เทอร์มินัลแบบเลื่อนลง ตัวตรวจสอบอินเทอร์เฟซ สถานะ Git ในโฟลเดอร์ของแอปไฟล์ และคีย์ SSH ในการตั้งค่า
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+โลโก้ justOS และข้อมูลของระบบ (หรือ: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+ไฟแบ็กไลต์แป้นพิมพ์ หากเฟิร์มแวร์ยอมให้ปรับ
+
+[livello | on | off | up | down]
+[ระดับ | on | off | up | down]
+
+Widget di {}
+วิดเจ็ตของ {}
+
+Il widget di un'app
+วิดเจ็ตของแอป
+
+L'app non lo mostra più
+แอปไม่แสดงอีกแล้ว
+
+Pacchetti Debian: {}.
+แพ็กเกจ Debian: {}
+
+Pacchetti Debian: {} e altri {}.
+แพ็กเกจ Debian: {} และอีก {}
+
+Pacchetti aggiornati
+อัปเดตแพ็กเกจแล้ว
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+แพ็กเกจ Debian ที่มีเวอร์ชันใหม่: {} ในเทอร์มินัล: deb upgrade
+
+Cavo scollegato
+สายถูกถอดออก
+
+[previous | crash] [righe] | save
+[previous | crash] [บรรทัด] | save
+
+justOS si era bloccato
+justOS เคยล่ม
+
+justOS non è stato spento
+justOS ไม่ได้ถูกปิดอย่างถูกต้อง
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+บันทึกของครั้งก่อนอยู่ใน sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+ไม่ใช่ไฟล์เสียงที่เล่นได้
+
+Questo tipo di file audio non è supportato
+ไม่รองรับไฟล์เสียงชนิดนี้
+
+Il file audio è rovinato
+ไฟล์เสียงเสียหาย
+
+programmi Linux sul disco di installazione: {}
+โปรแกรม Linux บนแผ่นติดตั้ง: {}
+
+i programmi Linux non sono aperti
+โปรแกรม Linux ไม่ได้เปิดอยู่
+
+programmi Linux: {}: {}
+โปรแกรม Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+ของจอหลัก: จออื่นใช้ของตัวเอง
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+เซกเตอร์ขนาด {} ไบต์: justOS ติดตั้งได้บนดิสก์ที่มีเซกเตอร์ 512 หรือ 4096 ไบต์
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+เซกเตอร์ 4096 ไบต์: คอมพิวเตอร์เริ่มได้เฉพาะโหมด UEFI และตอนนี้ justOS เริ่มจาก BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS จะใช้ {} แรกจากดิสก์ {}
+
+Panoramica
+ภาพรวม
+
+Memoria
+หน่วยความจำ
+
+Archiviazione
+พื้นที่เก็บข้อมูล
+
+Dispositivi
+อุปกรณ์
+
+Aggiornamenti
+การอัปเดต
+
+Sistema
+ระบบ
+
+Processore
+โปรเซสเซอร์
+
+Schermo
+จอแสดงผล
+
+Grafica
+กราฟิก
+
+Framebuffer del firmware
+เฟรมบัฟเฟอร์ของเฟิร์มแวร์
+
+Nessuno
+ไม่มี
+
+Energia
+พลังงาน
+
+Avvio sicuro
+Secure Boot
+
+Spento
+ปิด
+
+Acceso da
+เปิดมาแล้ว
+
+  {}: {} liberi su {} ({})\n
+  {}: ว่าง {} จาก {} ({})\n
+
+Copiate
+คัดลอกแล้ว
+
+Copia le informazioni
+คัดลอกข้อมูล
+
+Scritto da zero, in Rust · © just
+เขียนขึ้นใหม่ทั้งหมดด้วย Rust · © just
+
+{} in tutto
+ทั้งหมด {}
+
+In uso
+ใช้อยู่
+
+Quello che il sistema e le app tengono.
+ส่วนที่ระบบและแอปถือครองอยู่
+
+Cache dei dischi
+แคชดิสก์
+
+File letti di recente: si libera da sola quando serve.
+ไฟล์ที่เพิ่งอ่าน: ระบบคืนพื้นที่เองเมื่อจำเป็น
+
+Libera
+ว่าง
+
+Pronta per le app.
+พร้อมสำหรับแอป
+
+{} volumi · {} liberi su {}
+{} วอลุ่ม · ว่าง {} จาก {}
+
+{} liberi su {}{}
+ว่าง {} จาก {}{}
+
+In memoria: si svuota allo spegnimento
+ในหน่วยความจำ: ล้างเมื่อปิดเครื่อง
+
+{} dispositivi, tutti con un driver
+{} อุปกรณ์ ทุกตัวมีไดรเวอร์
+
+Tutti
+ทั้งหมด
+
+Senza driver
+ไม่มีไดรเวอร์
+
+Tutti hanno un driver
+ทุกตัวมีไดรเวอร์
+
+Ogni dispositivo di questo computer funziona con justOS.
+อุปกรณ์ทุกตัวในคอมพิวเตอร์เครื่องนี้ใช้งานกับ justOS ได้
+
+Classe
+คลาส
+
+Revisione
+รีวิชัน
+
+Nessun driver per questo dispositivo.
+ไม่มีไดรเวอร์สำหรับอุปกรณ์นี้
+
+gestito dal sistema
+จัดการโดยระบบ
+
+Non ancora controllato
+ยังไม่ได้ตรวจสอบ
+
+Cerca se c'è una versione nuova di justOS.
+ตรวจหา justOS เวอร์ชันใหม่
+
+justOS è aggiornato
+justOS เป็นเวอร์ชันล่าสุดแล้ว
+
+La {} è l'ultima versione.
+เวอร์ชัน {} เป็นเวอร์ชันล่าสุด
+
+C'è una versione nuova
+มีเวอร์ชันใหม่
+
+justOS {} è pronto da installare.
+justOS {} พร้อมติดตั้งแล้ว
+
+justOS {} è nelle release su GitHub.
+justOS {} อยู่ในรีลีสบน GitHub
+
+Scarico
+กำลังดาวน์โหลด
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} จาก {} ({}%)
+
+Installo
+กำลังติดตั้ง
+
+Scrivo justOS {} accanto a questo sistema… {}%
+กำลังเขียน justOS {} ไว้ข้างระบบนี้… {}%
+
+Pronto al riavvio
+พร้อมเริ่มระบบใหม่
+
+justOS {} parte al prossimo riavvio.
+justOS {} จะเริ่มเมื่อรีสตาร์ทครั้งถัดไป
+
+Non riuscito
+ล้มเหลว
+
+Riavvia ora
+เริ่มระบบใหม่ตอนนี้
+
+Cerca aggiornamenti
+ตรวจหาการอัปเดต
+
+Annulla
+ยกเลิก
+
+Passa a
+สลับไปที่
+
+Torna a
+กลับไปที่
+
+Le due copie di justOS
+สำเนาสองชุดของ justOS
+
+ (in prova: se non parte, si torna indietro)
+ (อยู่ระหว่างทดลอง: หากเริ่มไม่ได้จะกลับไปชุดเดิม)
+
+L'altra
+ชุดอื่น
+
+Al riavvio
+เมื่อรีสตาร์ท
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+การอัปเดตจะเขียนลงสำเนาอีกชุด ชุดที่ใช้อยู่ไม่เปลี่ยนแปลง
+
+Modifica
+แก้ไข
+
+Vista
+มุมมอง
+
+Info sistema
+เกี่ยวกับคอมพิวเตอร์เครื่องนี้
+
+Associa solo se il dispositivo mostra lo stesso codice.
+จับคู่ต่อเมื่ออุปกรณ์แสดงรหัสเดียวกันเท่านั้น
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+พิมพ์รหัสบนอุปกรณ์แล้วกด Enter ที่นั่น หน้าต่างนี้จะปิดเอง
+
+Scrivi il codice che mostra il dispositivo.
+ป้อนรหัสที่อุปกรณ์แสดง
+
+Associa
+จับคู่
+
+Errore
+ข้อผิดพลาด
+
+Troppo grande
+ใหญ่เกินไป
+
+Non si divide per zero
+หารด้วยศูนย์ไม่ได้
+
+Solo interi da 0 a 40
+ใช้ได้เฉพาะจำนวนเต็มตั้งแต่ 0 ถึง 40
+
+Base
+พื้นฐาน
+
+Scientifica
+วิทยาศาสตร์
+
+Cronologia
+ประวัติ
+
+un clic riprende il risultato.
+คลิกเพื่อนำผลลัพธ์มาใช้อีก
+
+Cancella la cronologia
+ล้างประวัติ
+
+Calcolatrice
+เครื่องคิดเลข
+
+Copia il risultato
+คัดลอกผลลัพธ์
+
+Incolla
+วาง
+
+Cancella
+ล้าง
+
+Lunedì
+วันจันทร์
+
+Martedì
+วันอังคาร
+
+Mercoledì
+วันพุธ
+
+Giovedì
+วันพฤหัสบดี
+
+Venerdì
+วันศุกร์
+
+Sabato
+วันเสาร์
+
+Domenica
+วันอาทิตย์
+
+Blu
+น้ำเงิน
+
+Verde
+เขียว
+
+Arancio
+ส้ม
+
+Viola
+ม่วง
+
+Rosso
+แดง
+
+Giallo
+เหลือง
+
+Tutto il giorno
+ทั้งวัน
+
+Capodanno
+วันขึ้นปีใหม่
+
+Epifania
+วันสมโภชพระคริสต์แสดงองค์
+
+Festa della Liberazione
+วันปลดปล่อย
+
+Festa del Lavoro
+วันแรงงาน
+
+Festa della Repubblica
+วันสาธารณรัฐ
+
+Ferragosto
+วันสมโภชแม่พระรับเกียรติยกขึ้นสวรรค์
+
+Ognissanti
+วันสมโภชนักบุญทั้งหลาย
+
+Immacolata
+วันสมโภชแม่พระปฏิสนธินิรมล
+
+Natale
+วันคริสต์มาส
+
+Pasqua
+วันอีสเตอร์
+
+Lunedì dell'Angelo
+วันจันทร์อีสเตอร์
+
+Oggi
+วันนี้
+
+Domani
+พรุ่งนี้
+
+Scrivi un titolo
+ป้อนชื่อเรื่อง
+
+L'ora d'inizio non va (es. 9:30)
+เวลาเริ่มไม่ถูกต้อง (เช่น 9:30)
+
+Nessun evento
+ไม่มีกิจกรรม
+
+Invio per aggiungerne uno
+กด Enter เพื่อเพิ่ม
+
+Nuovo evento
+กิจกรรมใหม่
+
+Mese
+เดือน
+
+Settimana
+สัปดาห์
+
+Modifica evento
+แก้ไขกิจกรรม
+
+Titolo
+ชื่อเรื่อง
+
+Giorno
+วัน
+
+A un'ora
+ตามเวลา
+
+Dura tutto il giorno, senza un orario.
+กินเวลาทั้งวัน ไม่ระบุเวลา
+
+Dalle
+จาก
+
+Colore
+สี
+
+Elimina
+ลบ
+
+Salva
+บันทึก
+
+Evento
+กิจกรรม
+
+Vai a oggi
+ไปที่วันนี้
+
+Calendario
+ปฏิทิน
+
+Fotocamera
+กล้อง
+
+Non salvata: {}
+ไม่ได้บันทึก: {}
+
+Usare la fotocamera?
+ใช้กล้องหรือไม่
+
+Fotocamera la usa solo mentre la finestra è aperta.
+แอปกล้องจะใช้กล้องเฉพาะขณะที่หน้าต่างเปิดอยู่
+
+Consenti
+อนุญาต
+
+Non consentire
+ไม่อนุญาต
+
+La fotocamera non è consentita
+ไม่อนุญาตให้ใช้กล้อง
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+คุณเปลี่ยนได้ที่ การตั้งค่า › ความเป็นส่วนตัว › กล้อง
+
+Nessuna fotocamera trovata
+ไม่พบกล้อง
+
+La fotocamera si sta avviando…
+กำลังเปิดกล้อง…
+
+Collega una webcam USB: si accende da sola.
+เสียบเว็บแคม USB: กล้องจะเปิดเอง
+
+Sono le {}.
+ขณะนี้เวลา {}
+
+Sveglia
+นาฬิกาปลุก
+
+Ora del mondo
+นาฬิกาโลก
+
+Sveglie
+นาฬิกาปลุก
+
+Cronometro
+นาฬิกาจับเวลา
+
+Timer
+ตัวจับเวลา
+
+lunedì
+วันจันทร์
+
+martedì
+วันอังคาร
+
+mercoledì
+วันพุธ
+
+giovedì
+วันพฤหัสบดี
+
+venerdì
+วันศุกร์
+
+sabato
+วันเสาร์
+
+domenica
+วันอาทิตย์
+
+Una volta
+ครั้งเดียว
+
+Ogni giorno
+ทุกวัน
+
+Giorni feriali
+วันธรรมดา
+
+Fine settimana
+วันหยุดสุดสัปดาห์
+
+tra meno di un minuto
+ในอีกไม่ถึงนาที
+
+Il tempo è scaduto.
+หมดเวลาแล้ว
+
+Nessuna città
+ไม่มีเมือง
+
+1 città
+1 เมือง
+
+{} città
+{} เมือง
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+เพิ่มเมืองด้วยปุ่ม + (หรือ Ctrl+N)
+
+Ieri
+เมื่อวาน
+
+Aggiungi una città
+เพิ่มเมือง
+
+Cerca una città
+ค้นหาเมือง
+
+Nessuna città trovata
+ไม่พบเมือง
+
+La prossima suona alle {}, {}
+การปลุกถัดไปจะดังเวลา {}, {}
+
+Nessuna sveglia
+ไม่มีการปลุก
+
+Nessuna sveglia attiva
+ไม่มีการปลุกที่เปิดอยู่
+
+Aggiungine una con il tasto + (o Ctrl+N).
+เพิ่มด้วยปุ่ม + (หรือ Ctrl+N)
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+นาฬิกาปลุกจะดังขณะแอปนาฬิกาเปิดอยู่ แม้ย่อหน้าต่างไว้
+
+Modifica sveglia
+แก้ไขการปลุก
+
+Nuova sveglia
+การปลุกใหม่
+
+Ora non valida
+เวลาไม่ถูกต้อง
+
+Ora
+เวลา
+
+Nome
+ชื่อ
+
+Ripeti
+ทำซ้ำ
+
+Ferma
+หยุด
+
+In corso
+กำลังทำงาน
+
+Premi Spazio per partire
+กด Space เพื่อเริ่ม
+
+Fermo
+หยุดแล้ว
+
+Giro
+รอบ
+
+Azzera
+รีเซ็ต
+
+Stop
+หยุด
+
+Avvia
+เริ่ม
+
+Tempo del giro
+เวลาต่อรอบ
+
+Totale
+รวม
+
+Il tempo è scaduto
+หมดเวลา
+
+In pausa
+หยุดชั่วคราวอยู่
+
+Pausa
+หยุดชั่วคราว
+
+Riprendi
+ทำต่อ
+
+Non valido: prova 7:30 o 90
+ไม่ถูกต้อง: ลอง 7:30 หรือ 90
+
+File
+ไฟล์
+
+Aggiungi una città o una sveglia
+เพิ่มเมืองหรือการปลุก
+
+Orologio
+นาฬิกา
+
+Spento: i telefoni non trovano questo computer
+ปิดอยู่: โทรศัพท์จะหาคอมพิวเตอร์เครื่องนี้ไม่เจอ
+
+Codice per abbinare {}
+รหัสสำหรับจับคู่ {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+เปิด JustOS Link บนโทรศัพท์ที่ใช้ Wi-Fi เครือข่ายเดียวกัน แล้วแตะคอมพิวเตอร์เครื่องนี้
+
+Accendi Link per collegare un telefono.
+เปิด Link เพื่อเชื่อมโทรศัพท์
+
+ · guarda lo schermo
+ · ดูหน้าจอ
+
+Invia file
+ส่งไฟล์
+
+Squilla
+ทำให้ดัง
+
+{} {} · {} di {}
+{} {} · {} จาก {}
+
+Invio
+กำลังส่ง
+
+Ricezione
+กำลังรับ
+
+Dimentica
+ลืม
+
+L'app per Android: justos.dev/link
+แอป Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+ในเบราว์เซอร์: http://{}:{} · แอป: justos.dev/link
+
+telefono non connesso
+โทรศัพท์ไม่ได้เชื่อมต่อ
+
+percorso non valido
+พาธไม่ถูกต้อง
+
+file non trovato
+ไม่พบไฟล์
+
+{} è connesso
+{} เชื่อมต่อแล้ว
+
+Codice per {}: {}
+รหัสสำหรับ {}: {}
+
+{} non inviato
+ไม่ได้ส่ง {}
+
+{} non trovato
+ไม่พบ {}
+
+ci mette troppo
+ใช้เวลานานเกินไป
+
+non riesco a preparare la cartella di lavoro
+เตรียมโฟลเดอร์ทำงานไม่ได้
+
+dpkg non c'è in questo sistema
+ไม่มี dpkg ในระบบนี้
+
+dpkg non parte: {}
+dpkg ไม่เริ่มทำงาน: {}
+
+{}: non è una cartella dello store
+{}: ไม่ใช่โฟลเดอร์ของร้านค้า
+
+non riesco a estrarre l'archivio: {}
+แตกไฟล์เก็บถาวรไม่ได้: {}
+
+non riesco a togliere {}: {}
+ลบ {} ไม่ได้: {}
+
+Non riesco a leggere il pacchetto: {}.
+อ่านแพ็กเกจไม่ได้: {}
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+ไฟล์นี้ไม่ใช่แพ็กเกจ Debian ที่ถูกต้อง หรือเสียหาย
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+แพ็กเกจนี้สำหรับโปรแกรม 32 บิต (i386): justOS ติดตั้งเฉพาะแพ็กเกจ amd64 หรือ “all”
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+แพ็กเกจนี้สำหรับโปรเซสเซอร์ชนิดอื่น ({}): justOS ติดตั้งเฉพาะแพ็กเกจ amd64 หรือ “all”
+
+nome di pacchetto non valido
+ชื่อแพ็กเกจไม่ถูกต้อง
+
+«{}» fa parte del sistema: non si toglie
+“{}” เป็นส่วนหนึ่งของระบบ: ลบไม่ได้
+
+«{}» non è installato
+ไม่ได้ติดตั้ง “{}”
+
+un'altra installazione è in corso
+มีการติดตั้งอื่นกำลังทำงานอยู่
+
+dpkg è finito con {}: {}
+dpkg จบด้วย {}: {}
+
+Si scarica dall'archivio di Debian: {}
+ดาวน์โหลดจากคลังของ Debian: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+ต้องใช้อีก 1 แพ็กเกจ ดาวน์โหลด {}
+
+Servono anche {} pacchetti, {} da scaricare
+ต้องใช้อีก {} แพ็กเกจ ดาวน์โหลด {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+แผ่น Live CD มีพื้นที่ไม่พอ (ต้องการพื้นที่ว่างประมาณ {}): ติดตั้ง justOS ลงดิสก์เพื่อเพิ่มโปรแกรม
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+พื้นที่ไม่พอ: ต้องการพื้นที่ว่างประมาณ {}
+
+«{}» è già installato, nella versione più recente ({})
+ติดตั้ง “{}” เวอร์ชันล่าสุด ({}) อยู่แล้ว
+
+non riesco a creare la cartella dei pacchetti
+สร้างโฟลเดอร์แพ็กเกจไม่ได้
+
+Scarico {} ({} di {})…
+กำลังดาวน์โหลด {} ({} จาก {})…
+
+Non riesco ad avviare l'installazione: {}.
+เริ่มการติดตั้งไม่ได้: {}
+
+Copio i file…
+กำลังคัดลอกไฟล์…
+
+Un'altra installazione è in corso: aspetta che finisca.
+มีการติดตั้งอื่นทำงานอยู่: รอให้เสร็จก่อน
+
+Lo scaricamento non è riuscito: {}.
+การดาวน์โหลดล้มเหลว: {}
+
+«{}» non risulta installato dopo dpkg.
+“{}” ไม่ปรากฏว่าติดตั้งแล้วหลังจาก dpkg
+
+Fatto
+เสร็จสิ้น
+
+non trovo il file
+ไม่พบไฟล์
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+คัดลอกแพ็กเกจเข้าระบบไม่ได้ (พื้นที่หมดหรือไม่)
+
+Scarico l'indice di {}: {} di {}
+กำลังดาวน์โหลดดัชนีของ {}: {} จาก {}
+
+Leggo l'indice dei pacchetti…
+กำลังอ่านดัชนีแพ็กเกจ…
+
+un altro pacchetto
+แพ็กเกจอื่น
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+ไฟล์ในแพ็กเกจนี้ ({}) เป็นของ “{}” อยู่แล้ว: จะไม่เขียนทับ
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+ติดตั้งไม่ได้: ต้องพึ่ง {} ซึ่งใช้กับระบบนี้ไม่ได้
+
+Non va d'accordo con «{}», che è già installato.
+ขัดแย้งกับ “{}” ซึ่งติดตั้งอยู่แล้ว
+
+Lo spazio è finito durante l'installazione.
+พื้นที่หมดระหว่างการติดตั้ง
+
+Il pacchetto è per un altro tipo di processore.
+แพ็กเกจนี้สำหรับโปรเซสเซอร์ชนิดอื่น
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+ขั้นตอนหนึ่งของการติดตั้ง (สคริปต์ของแพ็กเกจ) ล้มเหลว
+
+L'installazione non è riuscita.
+การติดตั้งล้มเหลว
+
+«{}» è installato
+ติดตั้ง “{}” แล้ว
+
+Lo trovi nel launcher.
+คุณจะพบได้ในตัวเปิดแอป
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+ไม่มีหน้าต่าง: ใช้จากเทอร์มินัลด้วยคำสั่ง “{}”
+
+Non ha una finestra né un comando da avviare.
+ไม่มีหน้าต่างและไม่มีคำสั่งให้เริ่ม
+
+«{}» è installato: lo trovi nel launcher.
+ติดตั้ง “{}” แล้ว: คุณจะพบได้ในตัวเปิดแอป
+
+«{}» è installato. {}
+ติดตั้ง “{}” แล้ว {}
+
+Reinstalla
+ติดตั้งใหม่
+
+Aggiorna
+อัปเดต
+
+Installa
+ติดตั้ง
+
+Chiudi
+ปิด
+
+Apri
+เปิด
+
+È già installato, nella stessa versione.
+ติดตั้งเวอร์ชันเดียวกันนี้อยู่แล้ว
+
+Ora c'è la versione {}: verrà sostituita.
+ตอนนี้ติดตั้งเวอร์ชัน {} อยู่: จะถูกแทนที่
+
+Dall'archivio di Debian: indice firmato, file controllati.
+จากคลังของ Debian: ดัชนีมีลายเซ็น ไฟล์ผ่านการตรวจสอบ
+
+Installazione di «{}»
+กำลังติดตั้ง “{}”
+
+Installazione
+การติดตั้ง
+
+Leggo il pacchetto…
+กำลังอ่านแพ็กเกจ…
+
+Cerco quello che gli serve…
+กำลังหาสิ่งที่ต้องใช้…
+
+«{}» non si installa
+ติดตั้ง “{}” ไม่ได้
+
+Non posso aprire il pacchetto
+เปิดแพ็กเกจไม่ได้
+
+Un momento.
+รอสักครู่
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+ขาดแพ็กเกจที่จำเป็นบางรายการ: กำลังค้นหาในคลังของ Debian
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+ดัชนีของ {} ไม่มีลายเซ็นที่ถูกต้องจากคีย์ของมัน: จะไม่ใช้
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+ดัชนีของ {} ไม่มีลายเซ็น Debian ที่ถูกต้อง: จะไม่ใช้
+
+l'indice di {} non è firmato: non lo uso
+ดัชนีของ {} ไม่ได้ลงนาม: จะไม่ใช้
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+ดัชนีของ {} หมดอายุแล้ว (หรือนาฬิกาเดินเร็วเกินไป)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+ดัชนีแพ็กเกจของ {} ไม่ตรงกับฉบับที่ลงนาม
+
+l'indice di {} è danneggiato
+ดัชนีของ {} เสียหาย
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+ไม่มีคีย์คลังของ Debian (debian-archive-keyring): ตรวจสอบสิ่งที่ดาวน์โหลดไม่ได้
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” ต้องใช้ “{}” ซึ่งไม่มีทั้งในระบบและในคลังของ Debian
+
+, che è installato
+ซึ่งติดตั้งอยู่
+
+non va d'accordo con
+ขัดแย้งกับ
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: จะไม่ลบแพ็กเกจเพื่อเปิดทางให้
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+ต้องใช้ “{}” เวอร์ชันใหม่กว่านี้ แต่ “{}” ต้องใช้เวอร์ชันที่ติดตั้งอยู่ ({})
+
+«{}» è per un altro tipo di processore ({}).
+“{}” สำหรับโปรเซสเซอร์ชนิดอื่น ({})
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” เป็นแพ็กเกจเสมือน: มีหลายแพ็กเกจที่ให้ได้ กรุณาเลือกหนึ่งรายการ
+
+«{}» non c'è nell'archivio di Debian
+ไม่มี “{}” ในคลังของ Debian
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+ดัชนีไม่ให้ผลรวม SHA-256 ของ “{}”: จะไม่ดาวน์โหลด
+
+«{}» scaricato non corrisponde all'indice firmato
+“{}” ที่ดาวน์โหลดมาไม่ตรงกับดัชนีที่ลงนาม
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+บันทึกแพ็กเกจที่ดาวน์โหลดไม่ได้ (พื้นที่หมดหรือไม่)
+
+Immagini
+รูปภาพ
+
+Anteprima
+ดูตัวอย่าง
+
+Pagine web
+หน้าเว็บ
+
+Editor di testo
+โปรแกรมแก้ไขข้อความ
+
+Apri con Anteprima
+เปิดด้วยดูตัวอย่าง
+
+Apri con Paint
+เปิดด้วย Paint
+
+Apri con Editor di testo
+เปิดด้วยโปรแกรมแก้ไขข้อความ
+
+Virtuale
+เสมือน
+
+Nessuna
+ไม่มี
+
+Gestione disco
+การจัดการดิสก์
+
+Dischi
+ดิสก์
+
+Nessun disco
+ไม่มีดิสก์
+
+{} · {} · liberi {} su {}
+{} · {} · ว่าง {} จาก {}
+
+Espelli
+นำออก
+
+Sconosciuta
+ไม่ทราบ
+
+{} · non montata
+{} · ยังไม่เมานต์
+
+{}: non espulso ({})
+{}: ไม่ได้นำออก ({})
+
+Faccine
+หน้ายิ้ม
+
+Persone
+ผู้คน
+
+Cuori
+หัวใจ
+
+Natura
+ธรรมชาติ
+
+Cibo
+อาหาร
+
+Attività
+กิจกรรม
+
+Viaggi
+การเดินทาง
+
+Oggetti
+วัตถุ
+
+Simboli
+สัญลักษณ์
+
+Le emoji che scegli compaiono qui
+อีโมจิที่คุณเลือกจะปรากฏที่นี่
+
+Niente negli appunti
+ไม่มีอะไรในคลิปบอร์ด
+
+Quello che copi resta qui finché non spegni
+สิ่งที่คุณคัดลอกจะอยู่ที่นี่จนกว่าจะปิดเครื่อง
+
+Emoji e appunti
+อีโมจิและคลิปบอร์ด
+
+Appunti
+คลิปบอร์ด
+
+Cancella tutto
+ล้างทั้งหมด
+
+Home
+โฮม
+
+Scrivania
+เดสก์ท็อป
+
+Documenti
+เอกสาร
+
+Scaricati
+ดาวน์โหลด
+
+Musica
+เพลง
+
+Video
+วิดีโอ
+
+Cestino
+ถังขยะ
+
+Immagine
+รูปภาพ
+
+Documento di testo
+เอกสารข้อความ
+
+Archivio
+ไฟล์เก็บถาวร
+
+Codice sorgente
+ซอร์สโค้ด
+
+Applicazione
+แอปพลิเคชัน
+
+Cartella
+โฟลเดอร์
+
+Non si può spostare nel Cestino: {}
+ย้ายไปถังขยะไม่ได้: {}
+
+Non si può eliminare: {}
+ลบไม่ได้: {}
+
+Nuova cartella
+โฟลเดอร์ใหม่
+
+Nuova cartella {}
+โฟลเดอร์ใหม่ {}
+
+Non si può creare: {}
+สร้างไม่ได้: {}
+
+Il file è vuoto
+ไฟล์ว่างเปล่า
+
+Ovunque
+ทุกที่
+
+Nessun risultato
+ไม่พบผลลัพธ์
+
+Cerca nei file
+ค้นหาไฟล์
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+ค้นตามชื่อ แม้พิมพ์แค่อักษรย่อหรือสะกดผิด ใส่เครื่องหมายคำพูดเพื่อค้นคำที่ตรงกัน ไฟล์ข้อความค้นจากเนื้อหาได้ด้วย
+
+Nulla si chiama così o lo dice, in nessun disco.
+ไม่มีสิ่งใดชื่อนั้นหรือมีข้อความนั้นในดิสก์ใดเลย
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+ไม่มีสิ่งใดใน “{}” ที่ชื่อนั้นหรือมีข้อความนั้น ลองค้นหาทุกที่
+
+Progetti
+โปรเจกต์
+
+Nuova scheda
+แท็บใหม่
+
+Chiudi la scheda
+ปิดแท็บ
+
+Rinomina
+เปลี่ยนชื่อ
+
+Sposta nel cestino
+ย้ายไปถังขยะ
+
+Seleziona tutto
+เลือกทั้งหมด
+
+Cerca
+ค้นหา
+
+Vai
+ไป
+
+Cartella superiore
+โฟลเดอร์ที่อยู่เหนือขึ้นไป
+
+Scheda successiva
+แท็บถัดไป
+
+Risorse
+ตำแหน่ง
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+สิ่งที่คุณลบจะอยู่ที่นี่จนกว่าจะล้างถังขยะ
+
+Il cestino è vuoto
+ถังขยะว่างเปล่า
+
+Trascina qui i file da copiare.
+ลากไฟล์มาที่นี่เพื่อคัดลอก
+
+La cartella è vuota
+โฟลเดอร์ว่างเปล่า
+
+Elimina definitivamente
+ลบถาวร
+
+Sposta nel Cestino
+ย้ายไปถังขยะ
+
+Apri in una nuova scheda
+เปิดในแท็บใหม่
+
+Mostra nella cartella
+แสดงในโฟลเดอร์
+
+Svuota il Cestino
+ล้างถังขยะ
+
+Tutti i tipi
+ทุกชนิด
+
+Cartelle
+โฟลเดอร์
+
+Archivi
+ไฟล์เก็บถาวร
+
+Codice
+โค้ด
+
+Processi
+โปรเซส
+
+Rete
+เครือข่าย
+
+Disco
+ดิสก์
+
+App
+แอป
+
+Programmi
+โปรแกรม
+
+Termina
+จบ
+
+ (nel dock)
+ (ใน Dock)
+
+Niente si chiama «{}».
+ไม่มีสิ่งใดชื่อ “{}”
+
+Nessun processo
+ไม่มีโปรเซส
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · หน่วยความจำ {} จาก {} · เครือข่าย {}/s · ดิสก์ {}/s · เปิดมา {} ชม. {} นาที
+
+Utilizzo
+การใช้งาน
+
+Del sistema
+ของระบบ
+
+Cambi di contesto
+การสลับบริบท
+
+Dei programmi
+ของโปรแกรม
+
+Di justOS
+justOS
+
+Ne usa di più
+ใช้มากที่สุด
+
+Nessuna scheda di rete
+ไม่มีอะแดปเตอร์เครือข่าย
+
+1 scheda di rete
+อะแดปเตอร์เครือข่าย 1 ตัว
+
+{} schede di rete
+อะแดปเตอร์เครือข่าย {} ตัว
+
+Ricevuti
+ได้รับ
+
+Inviati
+ส่งแล้ว
+
+Stato
+สถานะ
+
+Connessa
+เชื่อมต่อแล้ว
+
+Non connessa
+ไม่ได้เชื่อมต่อ
+
+Indirizzo fisico
+ที่อยู่ทางกายภาพ
+
+Letti
+อ่านแล้ว
+
+Scritti
+เขียนแล้ว
+
+Lettura
+การอ่าน
+
+Scrittura
+การเขียน
+
+Cache
+แคช
+
+Spazio in tutto
+พื้นที่ทั้งหมด
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+โปรแกรมจะปิดทันที: สิ่งที่ยังไม่ได้บันทึกจะหายไป
+
+Processo
+โปรเซส
+
+Passa all'app
+สลับไปที่แอป
+
+Chiudi la finestra
+ปิดหน้าต่าง
+
+Termina il programma
+จบโปรแกรม
+
+Nascondi i thread
+ซ่อนเธรด
+
+Mostra i thread
+แสดงเธรด
+
+La mia musica
+เพลงของฉัน
+
+Suoni di justOS
+เสียงของ justOS
+
+Tutti i brani
+เพลงทั้งหมด
+
+Preferiti
+รายการโปรด
+
+Nessuna scheda audio: collegane una per ascoltare
+ไม่มีการ์ดเสียง: เชื่อมต่อการ์ดเสียงเพื่อฟัง
+
+Libreria
+คลังเพลง
+
+In riproduzione
+กำลังเล่น
+
+Riproduci
+เล่น
+
+Casuale
+สุ่ม
+
+Cerca un brano
+ค้นหาเพลง
+
+Nessun brano
+ไม่มีเพลง
+
+Nessun preferito
+ไม่มีรายการโปรด
+
+Premi il cuore accanto a un brano (o L).
+กดรูปหัวใจข้างเพลง (หรือ L)
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+ใส่ไฟล์ MP3, FLAC หรือ WAV ลงในโฟลเดอร์เพลง
+
+Scegli un brano
+เลือกเพลง
+
+Controlli
+การควบคุม
+
+Riproduci o metti in pausa
+เล่นหรือหยุดชั่วคราว
+
+Brano successivo
+เพลงถัดไป
+
+Brano precedente
+เพลงก่อนหน้า
+
+Avanti di 10 secondi
+ไปข้างหน้า 10 วินาที
+
+Indietro di 10 secondi
+ย้อนกลับ 10 วินาที
+
+Alza il volume
+เพิ่มเสียง
+
+Abbassa il volume
+ลดเสียง
+
+Brano
+เพลง
+
+Aggiungi ai preferiti
+เพิ่มในรายการโปรด
+
+Nuova nota
+โน้ตใหม่
+
+Nessun altro testo
+ไม่มีข้อความเพิ่มเติม
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+ยินดีต้อนรับสู่โน้ต\n\nเขียนไอเดียของคุณที่นี่: บรรทัดแรกจะเป็นหัวเรื่อง และทุกอย่างบันทึกเอง\n\nแป้นพิมพ์ลัดบางรายการ:\n• Ctrl+N โน้ตใหม่\n• Ctrl+F ค้นหาในโน้ตทั้งหมด\n• Ctrl+L ทำรายการสัญลักษณ์หัวข้อย่อย\n• Ctrl+P ปักหมุดโน้ตไว้บนสุด\n
+
+Scrivi una nota…
+เขียนโน้ต…
+
+Fissate
+ปักหมุดไว้
+
+Prima
+ก่อนหน้า
+
+Nota
+โน้ต
+
+Cerca nelle note
+ค้นหาในโน้ต
+
+Nessuna nota
+ไม่มีโน้ต
+
+Premi Nuova nota per cominciare.
+กดโน้ตใหม่เพื่อเริ่ม
+
+Nessuna nota aperta
+ไม่ได้เปิดโน้ตใด
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+เลือกจากด้านซ้าย หรือเริ่มพิมพ์ได้เลย: โน้ตจะถูกสร้างขึ้นเอง
+
+Nota fissata
+โน้ตที่ปักหมุด
+
+Ultima modifica
+แก้ไขล่าสุด
+
+Salvata
+บันทึกแล้ว
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+โน้ตจะไปยังถังขยะ: ยังกู้คืนจากที่นั่นได้
+
+Fissa in alto
+ปักหมุดไว้บนสุด
+
+Elimina la nota
+ลบโน้ต
+
+Taglia
+ตัด
+
+Copia
+คัดลอก
+
+Elenco puntato
+รายการสัญลักษณ์หัวข้อย่อย
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+ดินสอ
+
+Pennello
+พู่กัน
+
+Evidenziatore
+ปากกาเน้นข้อความ
+
+Gomma
+ยางลบ
+
+Riempimento
+เติมสี
+
+Linea
+เส้น
+
+Rettangolo
+สี่เหลี่ยมผืนผ้า
+
+Ellisse
+วงรี
+
+Contagocce
+หลอดดูดสี
+
+Impossibile aprire l'immagine
+เปิดรูปภาพไม่ได้
+
+Non salvato: {}
+ไม่ได้บันทึก: {}
+
+Senza titolo
+ไม่มีชื่อ
+
+Nuovo
+ใหม่
+
+Apri…
+เปิด…
+
+Salva con nome…
+บันทึกเป็น…
+
+Tutte le foto
+รูปภาพทั้งหมด
+
+Preferite
+รายการโปรด
+
+Le mie immagini
+รูปภาพของฉัน
+
+Sfondi
+วอลเปเปอร์
+
+È lo sfondo ora
+ตั้งเป็นวอลเปเปอร์แล้ว
+
+Sfondo
+วอลเปเปอร์
+
+Piccole
+เล็ก
+
+Medie
+กลาง
+
+Grandi
+ใหญ่
+
+Nessuna preferita
+ไม่มีรายการโปรด
+
+Apri una foto e premi il cuore (o F).
+เปิดรูปแล้วกดรูปหัวใจ (หรือ F)
+
+Nessuno sfondo
+ไม่มีวอลเปเปอร์
+
+Gli sfondi di sistema non ci sono.
+ไม่พบวอลเปเปอร์ของระบบ
+
+Nessuna foto
+ไม่มีรูปภาพ
+
+{} di {}
+{} จาก {}
+
+Immagine non leggibile
+อ่านรูปภาพไม่ได้
+
+Il file è rovinato o è troppo grande.
+ไฟล์เสียหายหรือใหญ่เกินไป
+
+Tipo
+ชนิด
+
+Pixel
+พิกเซล
+
+Dimensione
+ขนาด
+
+Modificata
+แก้ไขเมื่อ
+
+Dove
+ตำแหน่ง
+
+Dettagli
+รายละเอียด
+
+Miniature più grandi
+ภาพขนาดย่อใหญ่ขึ้น
+
+Miniature più piccole
+ภาพขนาดย่อเล็กลง
+
+Aggiungi alle preferite
+เพิ่มในรายการโปรด
+
+Informazioni
+ข้อมูล
+
+Chiudi la foto
+ปิดรูปภาพ
+
+Salva come
+บันทึกเป็น
+
+Nome del file
+ชื่อไฟล์
+
+Nessun file
+ไม่มีไฟล์
+
+{}: salva
+{}: บันทึก
+
+{}: apri
+{}: เปิด
+
+Mai
+ไม่เลย
+
+Auto
+อัตโนมัติ
+
+Automatica
+อัตโนมัติ
+
+Non riuscito: {}
+ล้มเหลว: {}
+
+Il tuo nome
+ชื่อของคุณ
+
+Nome del dispositivo
+ชื่ออุปกรณ์
+
+Configurazione iniziale
+การตั้งค่าเริ่มต้น
+
+Risoluzione
+ความละเอียด
+
+Fuso orario
+เขตเวลา
+
+Indirizzo automatico
+ที่อยู่อัตโนมัติ
+
+Disposizione
+การจัดเรียง
+
+Duplica
+มิเรอร์
+
+Dimensione interfaccia
+ขนาดอินเทอร์เฟซ
+
+Disposizione dei tasti
+ผังแป้นพิมพ์
+
+Generale
+ทั่วไป
+
+Aspetto
+ลักษณะที่ปรากฏ
+
+Suono
+เสียง
+
+Tastiera
+แป้นพิมพ์
+
+Data e ora
+วันที่และเวลา
+
+Blocco e password
+การล็อกและรหัสผ่าน
+
+Accessibilità
+การช่วยการเข้าถึง
+
+App predefinite
+แอปเริ่มต้น
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+แป้นพิมพ์และเมาส์ไร้สาย ค้นหาอุปกรณ์หลังจากเปิดโหมดจับคู่แล้ว (โดยทั่วไปคือกดปุ่มค้างไว้)
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+แอปจะไม่มีสิทธิ์ใดจนกว่าคุณจะอนุญาต: ครั้งแรกที่ต้องใช้ แอปจะถามคุณ คุณเปลี่ยนใจได้ที่นี่
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+เวลาจะถูกต้องเองเมื่อมีเครือข่าย แม้เปลี่ยนเวลาออมแสง
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+เพื่อมองหน้าจอได้ชัดขึ้น และใช้ justOS โดยไม่ต้องมีแป้นพิมพ์จริง
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+การอัปเดตจะเขียนลง justOS อีกชุดหนึ่ง ชุดที่ใช้อยู่จะไม่เปลี่ยนจนกว่าจะรีสตาร์ท และหากชุดใหม่เริ่มไม่ได้จะกลับไปชุดเดิมเอง
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+แอปที่เปิดไฟล์แต่ละชนิดเมื่อดับเบิลคลิก หากต้องการเปิดครั้งเดียว: ในแอปไฟล์ คลิกขวา › เปิดด้วย
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+รหัสผ่านของเครือข่ายที่คุณเชื่อมต่อจะอยู่ในคอมพิวเตอร์เครื่องนี้ ซึ่งแอปเข้าถึงไม่ได้ เมื่อไม่มีการเชื่อมต่อ justOS จะเชื่อมต่อเครือข่ายที่รู้จักซึ่งสัญญาณแรงที่สุดเอง
+
+Collega
+เชื่อมต่อ
+
+Scollega
+ตัดการเชื่อมต่อ
+
+Neutro
+สีกลาง
+
+Turchese
+ฟ้าอมเขียว
+
+Arancione
+ส้ม
+
+Rosa
+ชมพู
+
+Consentito
+อนุญาตแล้ว
+
+Negato una volta: lo chiederà ancora una volta
+ปฏิเสธหนึ่งครั้ง: จะถามอีกครั้ง
+
+Negato
+ปฏิเสธแล้ว
+
+Non ancora chiesto: lo chiederà quando serve
+ยังไม่ได้ถาม: จะถามเมื่อจำเป็น
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+หากคอมพิวเตอร์เครื่องนี้มี justOS ก็ยังไม่มีไดรเวอร์
+
+{} a {} · in attesa di un indirizzo
+{} ไปยัง {} · กำลังรอที่อยู่
+
+Ricerca delle reti…
+กำลังค้นหาเครือข่าย…
+
+Rete conosciuta
+เครือข่ายที่รู้จัก
+
+Dal router: {}/{}
+จากเราเตอร์: {}/{}
+
+Lo chiede al router appena c'è la rete
+จะขอจากเราเตอร์ทันทีที่มีเครือข่าย
+
+Scritto a mano qui sotto
+ป้อนเองด้านล่าง
+
+Con il prefisso: 192.168.1.50/24
+พร้อม prefix: 192.168.1.50/24
+
+Il router della rete
+เราเตอร์ของเครือข่าย
+
+Vuoto: il router
+เว้นว่าง: ใช้เราเตอร์
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+ที่อยู่ไม่ถูกต้อง: ตัวอย่างเช่น 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+ไม่สอดคล้องกับที่อยู่ที่ป้อน
+
+Indirizzo salvato
+บันทึกที่อยู่แล้ว
+
+Come ti saluta justOS
+justOS ทักทายคุณอย่างไร
+
+La rifai al prossimo avvio
+ทำอีกครั้งเมื่อเริ่มครั้งถัดไป
+
+Versione
+เวอร์ชัน
+
+Tema
+ธีม
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+หน้าต่าง Dock และแถบ อัตโนมัติ: สว่างตั้งแต่ 7:00 ถึง 19:00
+
+Colore d'accento
+สีเน้น
+
+Pulsanti, interruttori e ciò che è selezionato
+ปุ่ม สวิตช์ และรายการที่เลือก
+
+Barra
+แถบ
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+ซ่อน: หลบเมื่ออยู่ใต้หน้าต่าง กลับมาเมื่อเลื่อนตัวชี้ลงล่างสุด
+
+Dietro le finestre e nella schermata di blocco
+อยู่หลังหน้าต่างและบนหน้าจอล็อก
+
+Scelta dal firmware: nessun driver video la può cambiare.
+เฟิร์มแวร์เป็นผู้เลือก: ไม่มีไดรเวอร์วิดีโอที่เปลี่ยนได้
+
+Testo e finestre più grandi
+ข้อความและหน้าต่างใหญ่ขึ้น
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% ต้องใช้หน้าจออย่างน้อย 1000 × 750
+
+Fluidità
+ความลื่นไหล
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+เฟรมสูงสุดต่อวินาที (อัตโนมัติ: {} Hz)
+
+Tutti mostrano la stessa scrivania
+ทุกจอแสดงเดสก์ท็อปเดียวกัน
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+แตะจอเพื่อตั้งเป็นจอหลัก: นาฬิกาและ Dock จะอยู่ที่จอนั้น
+
+Il monitor a sinistra passa a destra
+จอด้านซ้ายจะย้ายไปด้านขวา
+
+Tutti i monitor mostrano la stessa cosa
+ทุกจอแสดงภาพเดียวกัน
+
+Volume
+ระดับเสียง
+
+Suono di prova
+เสียงทดสอบ
+
+Un breve tono al volume scelto
+เสียงสั้น ๆ ที่ระดับเสียงที่เลือก
+
+Suono all'avvio
+เสียงตอนเริ่มระบบ
+
+Quando compare la scrivania
+เมื่อเดสก์ท็อปปรากฏ
+
+Scheda audio
+การ์ดเสียง
+
+Volume e suoni compaiono quando ce n'è una.
+ระดับเสียงและเสียงต่าง ๆ จะปรากฏเมื่อมีการ์ดเสียง
+
+Questa foto non si può modificare
+แก้ไขรูปนี้ไม่ได้
+
+Gli sfondi di sistema non si eliminano
+ลบวอลเปเปอร์ของระบบไม่ได้
+
+Nel Cestino
+ย้ายไปถังขยะแล้ว
+
+Copia salvata
+บันทึกสำเนาแล้ว
+
+Libero
+อิสระ
+
+Luce
+แสง
+
+Contrasto
+คอนทราสต์
+
+Calore
+ความอบอุ่น
+
+Salva una copia
+บันทึกสำเนา
+
+manca la memoria
+หน่วยความจำไม่พอ
+
+Manca la memoria
+หน่วยความจำไม่พอ
+
+Ruota e specchia
+หมุนและกลับด้าน
+
+Ritaglia
+ครอบตัด
+
+Ripristina
+รีเซ็ต
+
+la foto non si legge
+อ่านรูปภาพไม่ได้
+
+la foto è cambiata nel frattempo
+รูปภาพถูกเปลี่ยนแปลงไปแล้วระหว่างนี้
+
+modificata
+แก้ไขแล้ว
+
+Riduci movimento
+ลดการเคลื่อนไหว
+
+Finestre e barra cambiano subito, senza animazioni
+หน้าต่างและแถบเปลี่ยนทันที ไม่มีแอนิเมชัน
+
+Contrasto elevato
+คอนทราสต์สูง
+
+Finestre opache, testo e bordi più netti
+หน้าต่างทึบ ข้อความและเส้นขอบคมชัดขึ้น
+
+Segue il puntatore. Anche con Just + e Just -
+ตามตัวชี้ ใช้ Just + และ Just - ได้ด้วย
+
+Scrivi con il mouse o con il tocco
+พิมพ์ด้วยเมาส์หรือการแตะ
+
+Cerca se c'è una versione nuova di justOS
+ตรวจหา justOS เวอร์ชันใหม่
+
+Chiedo l'ultima versione
+กำลังขอเวอร์ชันล่าสุด
+
+La {} è l'ultima versione
+เวอร์ชัน {} เป็นเวอร์ชันล่าสุด
+
+justOS {} è pronto da installare
+justOS {} พร้อมติดตั้งแล้ว
+
+justOS {} è nelle release su GitHub
+justOS {} อยู่ในรีลีสบน GitHub
+
+{}%, accanto a questo sistema
+{}% ข้างระบบนี้
+
+justOS {} parte al prossimo riavvio
+justOS {} จะเริ่มเมื่อรีสตาร์ทครั้งถัดไป
+
+Le app del Negozio sono aggiornate
+แอปจากร้านค้าเป็นเวอร์ชันล่าสุดแล้ว
+
+1 app da aggiornare
+มี 1 แอปที่ต้องอัปเดต
+
+{} app da aggiornare
+มี {} แอปที่ต้องอัปเดต
+
+Copia in uso
+สำเนาที่ใช้อยู่
+
+Quella che parte adesso
+ชุดที่กำลังเริ่มตอนนี้
+
+L'altra copia
+สำเนาอีกชุด
+
+Per tornare indietro: Info sistema › Aggiornamenti
+หากต้องการย้อนกลับ: เกี่ยวกับคอมพิวเตอร์เครื่องนี้ › การอัปเดต
+
+Firefox si installa dal Negozio
+ติดตั้ง Firefox จากร้านค้า
+
+Si aprono con un doppio clic in File
+เปิดด้วยการดับเบิลคลิกในแอปไฟล์
+
+Le lettere e i simboli dei tasti
+ตัวอักษรและสัญลักษณ์บนแป้น
+
+Presa dalla rete
+จากเครือข่าย
+
+Dalla rete, appena c'è la connessione
+จากเครือข่าย ทันทีที่มีการเชื่อมต่อ
+
+Dall'orologio del computer
+จากนาฬิกาของคอมพิวเตอร์
+
+Ora automatica
+ตั้งเวลาอัตโนมัติ
+
+Con l'ora legale dove c'è
+ใช้เวลาออมแสงในที่ที่มี
+
+Orologio del computer in UTC
+นาฬิกาคอมพิวเตอร์เป็น UTC
+
+Lascialo spento se sul computer c'è anche Windows
+ปิดไว้ถ้าคอมพิวเตอร์เครื่องนี้มี Windows ด้วย
+
+Chiesta per sbloccare il computer
+ขอเมื่อปลดล็อกคอมพิวเตอร์
+
+Nessuna: il computer si sblocca senza
+ไม่มี: คอมพิวเตอร์ปลดล็อกได้โดยไม่ต้องใช้
+
+Blocca dopo
+ล็อกหลังจาก
+
+Senza usare il computer
+ไม่มีการใช้คอมพิวเตอร์
+
+Compare qui quando justOS ne trova uno.
+จะปรากฏที่นี่เมื่อ justOS พบ
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+ภายในไม่กี่วินาที: แป้นพิมพ์ เมาส์ และอุปกรณ์ใกล้เคียงอื่น
+
+Cerca dispositivi
+ค้นหาอุปกรณ์
+
+non associato
+ยังไม่ได้จับคู่
+
+Nessuna app ha ancora chiesto qualcosa.
+ยังไม่มีแอปใดขอสิ่งใด
+
+Quando un'app lo chiederà, la troverai qui.
+เมื่อแอปขอ คุณจะพบได้ที่นี่
+
+Tutti i permessi
+สิทธิ์ทั้งหมด
+
+Nessuna app l'ha chiesto
+ไม่มีแอปใดขอ
+
+{} app, non ancora chiesto
+{} แอป ยังไม่ได้ถาม
+
+Scuro
+มืด
+
+Chiaro
+สว่าง
+
+Automatico
+อัตโนมัติ
+
+Sempre visibile
+แสดงตลอด
+
+Si nasconde
+ซ่อน
+
+Spenta
+ปิด
+
+Prova
+ทดสอบ
+
+Chiedi di nuovo
+ถามอีกครั้ง
+
+Indietro
+กลับ
+
+Apri il Negozio
+เปิดร้านค้า
+
+Scambia
+สลับ
+
+Disconnetti
+ตัดการเชื่อมต่อ
+
+Connetti
+เชื่อมต่อ
+
+Risultati per “{}”
+ผลลัพธ์สำหรับ “{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+แอปที่ขอ{}ได้ ปิด: ปฏิเสธโดยไม่ถามอีก
+
+Imposta
+ตั้ง
+
+Nuova password
+รหัสผ่านใหม่
+
+Togli
+ลบ
+
+Usa
+ใช้
+
+Password della rete
+รหัสผ่านเครือข่าย
+
+Principale
+หลัก
+
+Non si può cambiare ora
+ตอนนี้เปลี่ยนไม่ได้
+
+Password tolta
+ลบรหัสผ่านแล้ว
+
+Password impostata
+ตั้งรหัสผ่านแล้ว
+
+Nome salvato
+บันทึกชื่อแล้ว
+
+Al prossimo avvio
+เมื่อเริ่มครั้งถัดไป
+
+Monitor principale cambiato
+เปลี่ยนจอหลักแล้ว
+
+Monitor scambiati
+สลับจอแล้ว
+
+Monitor affiancati
+จอวางเคียงกัน
+
+Monitor duplicati
+จอแบบมิเรอร์
+
+Risoluzione non disponibile
+ไม่มีความละเอียดนี้
+
+Dimensione non disponibile
+ไม่มีขนาดนี้
+
+Di nuovo dal router
+กลับไปใช้จากเราเตอร์
+
+Fuso orario cambiato
+เปลี่ยนเขตเวลาแล้ว
+
+Tastiera cambiata
+เปลี่ยนแป้นพิมพ์แล้ว
+
+Bluetooth spento
+ปิดบลูทูธแล้ว
+
+Bluetooth acceso
+เปิดบลูทูธแล้ว
+
+Nessun dispositivo trovato
+ไม่พบอุปกรณ์
+
+Trovato un dispositivo
+พบอุปกรณ์แล้ว
+
+Associato e collegato
+จับคู่และเชื่อมต่อแล้ว
+
+Collegato
+เชื่อมต่อแล้ว
+
+Scollegato
+ตัดการเชื่อมต่อแล้ว
+
+Dimenticato: per usarlo di nuovo va associato
+ลืมแล้ว: จับคู่อีกครั้งเพื่อใช้งาน
+
+Sezione precedente
+ส่วนก่อนหน้า
+
+Sezione successiva
+ส่วนถัดไป
+
+Risoluzione dello schermo
+ความละเอียดหน้าจอ
+
+Blocco automatico
+ล็อกอัตโนมัติ
+
+Processi e uso del processore
+โปรเซสและการใช้โปรเซสเซอร์
+
+App e aggiornamenti
+แอปและการอัปเดต
+
+File eliminati
+ไฟล์ที่ลบแล้ว
+
+Calcolo
+การคำนวณ
+
+Invio per copiarlo
+กด Enter เพื่อคัดลอก
+
+App di justOS
+แอปของ justOS
+
+Inizio
+หน้าแรก
+
+Contenuto
+เนื้อหา
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+ไม่อนุญาตให้ใช้ไมโครโฟน: เปลี่ยนได้ที่ การตั้งค่า › ความเป็นส่วนตัว
+
+Nessun microfono collegato: si registra silenzio
+ไม่ได้เชื่อมต่อไมโครโฟน: กำลังบันทึกความเงียบ
+
+Non si sente: {}
+เล่นไม่ได้: {}
+
+Impossibile leggere la registrazione
+อ่านการบันทึกเสียงไม่ได้
+
+Registrazioni
+การบันทึกเสียง
+
+Nessuna registrazione
+ไม่มีการบันทึกเสียง
+
+Premi il tasto rosso per cominciare.
+กดปุ่มสีแดงเพื่อเริ่ม
+
+Usare il microfono?
+ใช้ไมโครโฟนหรือไม่
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+เครื่องบันทึกเสียงจะบันทึกจากไมโครโฟนเฉพาะขณะที่คุณกดปุ่ม
+
+Interrompi
+หยุด
+
+Registra
+บันทึก
+
+Senza il microfono non si registra
+บันทึกไม่ได้หากไม่มีไมโครโฟน
+
+Programmati
+ตั้งเวลาไว้
+
+Contrassegnati
+ติดธง
+
+Completati
+เสร็จแล้ว
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+ลองใช้แอปของ justOS\nเลือกวอลเปเปอร์ในการตั้งค่า\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+ลองใช้แอปของ justOS\nเลือกวอลเปเปอร์ในการตั้งค่า\n[x] เริ่ม justOS\n
+
+Le mie liste
+รายการของฉัน
+
+Nome della lista
+ชื่อรายการ
+
+Nuova lista
+รายการใหม่
+
+Niente da fare
+ไม่มีสิ่งต้องทำ
+
+1 da fare
+ต้องทำ 1 รายการ
+
+{} da fare
+ต้องทำ {} รายการ
+
+Nuovo promemoria (Invio per aggiungerlo)
+เตือนความจำใหม่ (กด Enter เพื่อเพิ่ม)
+
+Nessuno completato
+ยังไม่มีที่เสร็จ
+
+Quello che spunti finisce qui.
+สิ่งที่คุณทำเครื่องหมายแล้วจะอยู่ที่นี่
+
+Niente per oggi
+วันนี้ไม่มีอะไร
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+การเตือนที่ครบกำหนดวันนี้ (หรือก่อนหน้า) จะอยู่ที่นี่
+
+Niente in programma
+ไม่มีรายการที่ตั้งเวลา
+
+Dai un giorno a un promemoria: compare qui.
+กำหนดวันให้การเตือน: จะปรากฏที่นี่
+
+Nessun contrassegno
+ไม่มีรายการติดธง
+
+Contrassegna un promemoria con F.
+กด F เพื่อติดธงการเตือน
+
+Niente da fare. Ottimo!
+ไม่มีสิ่งต้องทำ ยอดเยี่ยม!
+
+Scrivi sopra per aggiungere un promemoria.
+พิมพ์ด้านบนเพื่อเพิ่มการเตือน
+
+Nuovo promemoria
+การเตือนใหม่
+
+Contrassegna
+ติดธง
+
+Scadenza
+กำหนด
+
+Tra una settimana
+ในอีกหนึ่งสัปดาห์
+
+Scopri
+ค้นพบ
+
+Installate
+ติดตั้งแล้ว
+
+Tutte
+ทั้งหมด
+
+Risultati
+ผลลัพธ์
+
+In evidenza
+แนะนำ
+
+Tutte le app
+แอปทั้งหมด
+
+Nessuna app installata dal Negozio
+ไม่มีแอปที่ติดตั้งจากร้านค้า
+
+Nessuna app
+ไม่มีแอป
+
+Cerca «{}» su GitHub
+ค้นหา “{}” บน GitHub
+
+Aggiorno il catalogo…
+กำลังอัปเดตแคตตาล็อก…
+
+Ottieni
+รับ
+
+La trovi tra le applicazioni.
+คุณจะพบได้ในรายการแอปพลิเคชัน
+
+Si usa nel Terminale.
+ใช้ในเทอร์มินัล
+
+Installazione non riuscita: {}
+การติดตั้งล้มเหลว: {}
+
+Serve una connessione a internet.
+ต้องเชื่อมต่ออินเทอร์เน็ต
+
+Controlla ora
+ตรวจสอบตอนนี้
+
+Aggiorna tutte
+อัปเดตทั้งหมด
+
+Aggiorna le app automaticamente
+อัปเดตแอปอัตโนมัติ
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+ทุกหกชั่วโมง แอปที่เปิดอยู่จะอัปเดตเมื่อคุณปิด
+
+Le tue app sono aggiornate
+แอปของคุณเป็นเวอร์ชันล่าสุดแล้ว
+
+Chiede anche: {}
+ขอเพิ่มเติม: {}
+
+Si installa quando chiudi l'app
+ติดตั้งเมื่อคุณปิดแอป
+
+Scaricato
+ดาวน์โหลดแล้ว
+
+Aggiornata
+อัปเดตแล้ว
+
+Puoi installarla di nuovo quando vuoi.
+คุณติดตั้งใหม่ได้ทุกเมื่อ
+
+Non si è potuta rimuovere: {}
+ลบไม่ได้: {}
+
+Cerco su GitHub…
+กำลังค้นหาบน GitHub…
+
+GitHub non risponde
+GitHub ไม่ตอบสนอง
+
+«{}» su GitHub
+“{}” บน GitHub
+
+Nessun progetto trovato
+ไม่พบโปรเจกต์
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+รีลีสนี้ไม่มีเวอร์ชันสำหรับ justOS (Linux แบบสแตติก, Windows x64 หรือ Android)
+
+app per justOS
+แอปสำหรับ justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+justOS ไม่ได้ตรวจสอบแอปจาก GitHub: ติดตั้งเฉพาะโปรเจกต์ที่คุณเชื่อถือ
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+วางลิงก์ของโปรเจกต์: justOS จะหาเวอร์ชันที่เหมาะสมและถามว่าจะติดตั้งหรือไม่
+
+Incolla un link con Ctrl+V
+วางลิงก์ด้วย Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+ไฟล์รีลีสต้องมีโปรแกรม Linux (แบบสแตติก), โปรแกรม Windows x64 หรือแอป Android
+
+Questo non sembra un link di GitHub
+นี่ดูไม่เหมือนลิงก์ GitHub
+
+Un link è fatto così: github.com/autore/progetto
+ลิงก์มีรูปแบบดังนี้: github.com/ผู้สร้าง/โปรเจกต์
+
+Cerco una versione di {} per justOS…
+กำลังหาเวอร์ชันของ {} สำหรับ justOS…
+
+{} non ha ancora pubblicato release.
+{} ยังไม่ได้เผยแพร่รีลีสใด
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+ไม่มีรีลีสใดของ {} (ล่าสุดคือ {}) ที่มีโปรแกรมสำหรับ Linux แบบสแตติก, Windows x64 หรือ Android
+
+Nessuna versione per justOS
+ไม่มีเวอร์ชันสำหรับ justOS
+
+Nessuna descrizione
+ไม่มีคำอธิบาย
+
+{} · app per justOS
+{} · แอปสำหรับ justOS
+
+È installata.
+ติดตั้งแล้ว
+
+La sto installando…
+กำลังติดตั้ง…
+
+Altri file di questa versione
+ไฟล์อื่นของเวอร์ชันนี้
+
+Rimuovi
+ลบ
+
+{} · {} di {}
+{} · {} จาก {}
+
+Ultima
+ล่าสุด
+
+Provenienza
+ที่มา
+
+Fonte
+แหล่งที่มา
+
+Licenza
+สัญญาอนุญาต
+
+Novità
+มีอะไรใหม่
+
+Descrizione
+คำอธิบาย
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nสิทธิ์: แอปอาจขอ{} คุณตัดสินใจในครั้งแรก และเปลี่ยนได้ในการตั้งค่า ที่ความเป็นส่วนตัวของแอป
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nมีเวอร์ชัน {} ให้ใช้ (คุณมี {})
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nใช้ในเทอร์มินัลด้วยคำสั่ง “{}”
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nนี่เป็นโปรแกรม Windows: justOS เริ่มด้วย winrun ซึ่งรู้จักฟังก์ชันของ Windows บางส่วน
+
+Controlla gli aggiornamenti
+ตรวจหาการอัปเดต
+
+Categorie
+หมวดหมู่
+
+Cerca app
+ค้นหาแอป
+
+il catalogo non è disponibile ({})
+แคตตาล็อกใช้งานไม่ได้ ({})
+
+il catalogo è danneggiato
+แคตตาล็อกเสียหาย
+
+il catalogo è vuoto
+แคตตาล็อกว่างเปล่า
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub ขอให้รอสักครู่ก่อนค้นหาอีกครั้ง
+
+GitHub ha mandato una risposta illeggibile
+GitHub ส่งคำตอบที่อ่านไม่ได้
+
+la firma dell'indice è illeggibile
+อ่านลายเซ็นของดัชนีไม่ได้
+
+la firma dell'indice non è valida
+ลายเซ็นของดัชนีไม่ถูกต้อง
+
+l'indice è illeggibile
+อ่านดัชนีไม่ได้
+
+l'indice ({}) è più vecchio di uno già visto ({})
+ดัชนี ({}) เก่ากว่าดัชนีที่เคยเห็นแล้ว ({})
+
+il file scaricato non corrisponde all'indice
+ไฟล์ที่ดาวน์โหลดไม่ตรงกับดัชนี
+
+l'aggiornamento non è scaricato
+ยังไม่ได้ดาวน์โหลดการอัปเดต
+
+sto già controllando
+กำลังตรวจสอบอยู่แล้ว
+
+È disponibile una nuova versione di {}.
+มี {} เวอร์ชันใหม่ให้ใช้
+
+{} app hanno una nuova versione.
+มี {} แอปที่มีเวอร์ชันใหม่
+
+Aggiornamenti disponibili
+มีการอัปเดต
+
+{} Apri il Negozio.
+{} เปิดร้านค้า
+
+nessun aggiornamento per questa app
+ไม่มีการอัปเดตสำหรับแอปนี้
+
+{} è aggiornata
+{} อัปเดตแล้ว
+
+Ora c'è la versione {}.
+ตอนนี้ติดตั้งเวอร์ชัน {} แล้ว
+
+Aggiornamento non riuscito
+อัปเดตไม่สำเร็จ
+
+solo il sistema può farlo
+เฉพาะระบบเท่านั้นที่ทำได้
+
+scaricato, aspetta il tuo consenso
+ดาวน์โหลดแล้ว รอการยินยอมจากคุณ
+
+scaricato, si installa alla chiusura
+ดาวน์โหลดแล้ว จะติดตั้งเมื่อปิด
+
+non riuscito: {}
+ล้มเหลว: {}
+
+Altro
+อื่น ๆ
+
+Copiato
+คัดลอกแล้ว
+
+Schermo copiato
+คัดลอกหน้าจอแล้ว
+
+Cerca un comando
+ค้นหาคำสั่ง
+
+Nessun comando trovato
+ไม่พบคำสั่ง
+
+Pulisci
+ล้าง
+
+Copia tutto
+คัดลอกทั้งหมด
+
+Pulisci lo schermo
+ล้างหน้าจอ
+
+Interrompi il comando
+ขัดจังหวะคำสั่ง
+
+Non si può aprire: {}
+เปิดไม่ได้: {}
+
+File troppo grande (limite: 4 MiB)
+ไฟล์ใหญ่เกินไป (จำกัด: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+ไม่ใช่ไฟล์ข้อความ (UTF-8 ไม่ถูกต้องหรือมีไบต์ NUL)
+
+Niente da sostituire
+ไม่มีอะไรให้แทนที่
+
+Testo più grande
+ข้อความใหญ่ขึ้น
+
+Testo più piccolo
+ข้อความเล็กลง
+
+Carattere monospaziato
+ฟอนต์ความกว้างคงที่
+
+Numeri di riga
+เลขบรรทัด
+
+Recenti
+ล่าสุด
+
+I file che apri o salvi compaiono qui.
+ไฟล์ที่คุณเปิดหรือบันทึกจะปรากฏที่นี่
+
+Apri un file…
+เปิดไฟล์…
+
+Non ancora salvato
+ยังไม่ได้บันทึก
+
+Vai alla riga (1–{})
+ไปยังบรรทัด (1–{})
+
+Trova
+ค้นหา
+
+Sostituisci con
+แทนที่ด้วย
+
+Sostituisci
+แทนที่
+
+Modificato
+แก้ไขแล้ว
+
+Salvato
+บันทึกแล้ว
+
+Trova successivo
+ค้นหาถัดไป
+
+Vai alla riga…
+ไปยังบรรทัด…
+
+Ingrandisci il testo
+ขยายข้อความ
+
+Riduci il testo
+ย่อข้อความ
+
+Dimensione normale
+ขนาดจริง
+
+Il file non c'è più
+ไม่มีไฟล์นี้แล้ว
+
+Il testo è stato salvato in Documenti come «{}».
+บันทึกข้อความไว้ในเอกสารในชื่อ “{}” แล้ว
+
+ · {} di {}
+ · {} จาก {}
+
+Adatta
+พอดี
+
+Il file è rovinato o in un formato che justOS non legge.
+ไฟล์เสียหายหรืออยู่ในรูปแบบที่ justOS อ่านไม่ได้
+
+Dimensioni
+มิติ
+
+Sullo schermo
+บนหน้าจอ
+
+girata di {}°
+หมุน {}°
+
+Peso
+ขนาดไฟล์
+
+Adatta alla finestra
+พอดีหน้าต่าง
+
+Dimensioni reali
+ขนาดจริง
+
+Ingrandisci
+ขยาย
+
+Riduci
+ย่อ
+
+Ruota a destra
+หมุนขวา
+
+Ruota a sinistra
+หมุนซ้าย
+
+Immagine precedente
+ภาพก่อนหน้า
+
+Immagine successiva
+ภาพถัดไป
+
+Tasto Just, o Just+Spazio per cercare e aprire
+ปุ่ม Just หรือ Just+Space เพื่อค้นหาและเปิด
+
+Barra delle applicazioni
+แถบงาน
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock ด้านล่าง: แอปที่เปิดอยู่และแอปที่คุณเก็บไว้
+
+Esplora file (Win+E)
+File Explorer (Win+E)
+
+File, con Just+E
+แอปไฟล์ ด้วย Just+E
+
+Pannello di controllo
+แผงควบคุม
+
+Impostazioni, con Just+,
+การตั้งค่า ด้วย Just+,
+
+Gestione attività, con gli stessi tasti
+ตัวจัดการงาน ด้วยปุ่มเดียวกัน
+
+Uguali: la finestra dopo, chiudi la finestra
+เหมือนกัน: หน้าต่างถัดไป ปิดหน้าต่าง
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D แสดงเดสก์ท็อป, Just+L ล็อก
+
+Visualizzazione attività (Win+Tab)
+มุมมองงาน (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: หน้าต่างและเดสก์ท็อป
+
+Strumento di cattura (Win+Maiusc+S)
+Snipping Tool (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc สำหรับทั้งหน้าจอ
+
+Si aprono con un doppio clic (Wine è già dentro)
+เปิดด้วยการดับเบิลคลิก (มี Wine ในตัว)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+อ่านและเขียน NTFS, FAT32 และ exFAT ได้
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+การตั้งค่า › การช่วยการเข้าถึง: แว่นขยาย คอนทราสต์ แป้นพิมพ์บนหน้าจอ
+
+Arrivi da Windows?
+มาจาก Windows ใช่ไหม
+
+Ecco dove trovi quello che usavi.
+สิ่งที่คุณเคยใช้อยู่ตรงนี้
+
+Ho capito
+เข้าใจแล้ว
+
+non parte: {}
+ไม่เริ่มทำงาน: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot จบด้วย {}, prefix สมบูรณ์: {}
+
+meno di un minuto
+ไม่ถึงนาที
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+ใช้กล้อง
+
+Microfono
+ไมโครโฟน
+
+usare il microfono
+ใช้ไมโครโฟน
+
+Posizione
+ตำแหน่งที่ตั้ง
+
+conoscere la tua posizione
+ทราบตำแหน่งที่ตั้งของคุณ
+
+usare la rete
+ใช้เครือข่าย
+
+usare il Bluetooth
+ใช้บลูทูธ
+
+Cartella {}
+โฟลเดอร์ {}
+
+accedere al disco {}:
+เข้าถึงดิสก์ {}:
+
+accedere alla cartella {}
+เข้าถึงโฟลเดอร์ {}
+
+Consentire a {} di {}?
+อนุญาตให้ {} {}หรือไม่
+
+Potrà scattare foto e registrare video.
+แอปจะถ่ายรูปและบันทึกวิดีโอได้
+
+Potrà registrare l'audio.
+แอปจะบันทึกเสียงได้
+
+Potrà sapere dove si trova il computer.
+แอปจะทราบได้ว่าคอมพิวเตอร์อยู่ที่ใด
+
+Potrà collegarsi a Internet.
+แอปจะเชื่อมต่ออินเทอร์เน็ตได้
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+แอปจะค้นหา จับคู่ และเชื่อมต่ออุปกรณ์บลูทูธได้
+
+Potrà mostrarti avvisi sulla scrivania.
+แอปจะแสดงการแจ้งเตือนบนเดสก์ท็อปได้
+
+Potrà leggere e cambiare i file che ci sono.
+แอปจะอ่านและเปลี่ยนไฟล์ที่อยู่ที่นั่นได้
+
+Ho capito, cancella questo disco
+เข้าใจแล้ว ลบข้อมูลในดิสก์นี้
+
+la chiavetta
+แฟลชไดรฟ์ USB
+
+dal CD
+จากซีดี
+
+il CD
+ซีดี
+
+dalla scheda di memoria
+จากการ์ดหน่วยความจำ
+
+la scheda
+การ์ด
+
+da un disco esterno
+จากดิสก์ภายนอก
+
+il disco esterno
+ดิสก์ภายนอก
+
+dal disco esterno
+จากดิสก์ภายนอก
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+ติดตั้ง Firefox แล้ว: หาได้ด้วย Ctrl+Space เช่นเดียวกับแอป ไฟล์ หรือการตั้งค่าทุกอย่าง
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space ค้นหาแอป ไฟล์ และการตั้งค่า และคำนวณเลขได้ด้วย
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+แอป Windows และ Linux เปิดด้วยการดับเบิลคลิก: ติดตั้ง Wine ไว้แล้ว
+
+I programmi per Linux si aprono con un doppio clic.
+โปรแกรม Linux เปิดด้วยการดับเบิลคลิก
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+การอัปเดต justOS จะเขียนลงช่องที่สองของระบบ: หากเวอร์ชันใหม่เริ่มไม่ได้ คอมพิวเตอร์จะกลับไปเวอร์ชันก่อนหน้าเอง
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+ร้านค้ามีเกมอย่าง 2048 และ Sudoku และเครื่องมืออย่าง BusyBox และ Lua
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+เลือกธีมสว่างหรือมืดได้ในการตั้งค่า
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 แสดงหน้าต่างและเดสก์ท็อปเสมือนทั้งหมด
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L ล็อกหน้าจอ; PrtSc บันทึกภาพหน้าจอไว้ในรูปภาพ
+
+Manca meno di un minuto
+เหลือไม่ถึงนาที
+
+Manca circa un minuto
+เหลือประมาณหนึ่งนาที
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+ดิสก์ “{}” เปลี่ยนแปลงไป: ตรวจสอบแล้วเลือกอีกครั้ง
+
+Il disco «{}» non c'è più.
+ไม่มีดิสก์ “{}” แล้ว
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+ดิสก์ “{}” เปลี่ยนแปลงหรือไม่มีแล้ว: ตรวจสอบและเลือกใหม่
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+ตอนนี้ justOS กำลังทำงาน{} ติดตั้งลงดิสก์ของคอมพิวเตอร์เครื่องนี้: จะเริ่มจากดิสก์นั้น เร็วกว่า และไม่ต้องใช้{}อีก
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+ใช้เวลาไม่กี่นาที จากนั้นนำ{}ออกแล้วรีสตาร์ท
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+ต้องมีดิสก์อย่างน้อย {} จะถามก่อนลบข้อมูล
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+หากเลือกลองใช้เฉย ๆ จะไม่แตะต้องดิสก์ใดเลย
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+จากซีดีจะติดตั้งระบบของซีดี โดยไม่มี Firefox และ Wine
+
+Scegli il disco
+เลือกดิสก์
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+บนดิสก์ที่มีพื้นที่ว่าง คุณติดตั้งไว้ข้างสิ่งที่มีอยู่ได้
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+ทุกอย่างในดิสก์ที่เลือกจะถูกลบ
+
+Non trovo dischi su cui installare justOS
+ไม่พบดิสก์ที่จะติดตั้ง justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+ดิสก์ที่ justOS กำลังทำงานอยู่ ({}) ไม่แสดงที่นี่ เชื่อมต่อดิสก์อื่น: จะปรากฏขึ้นเอง
+
+{} dischi: scorri per vederli tutti
+{} ดิสก์: เลื่อนเพื่อดูทั้งหมด
+
+Come installare justOS?
+จะติดตั้ง justOS อย่างไร
+
+Sul disco «{}» · {} · {}
+บนดิสก์ “{}” · {} · {}
+
+Accanto a quello che c'è
+ติดตั้งข้างสิ่งที่มีอยู่
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+ไม่ลบอะไร: justOS จะอยู่ในพื้นที่ว่าง {} ของดิสก์ ตอนเปิดเครื่องคุณเลือกได้ว่าจะเริ่มระบบใด
+
+Su tutto il disco
+ใช้ทั้งดิสก์
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+ดิสก์ {}: ทุกอย่างจะถูกลบ และจะมีแต่ justOS
+
+Consigliato
+แนะนำ
+
+Cancellare questo disco?
+ลบข้อมูลในดิสก์นี้หรือไม่
+
+Questo disco {}.
+ดิสก์นี้{}
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS จะอยู่ในพื้นที่ว่าง {} ของดิสก์ ในพาร์ติชันของตัวเอง: สิ่งที่มีอยู่จะไม่ถูกแตะต้อง เมื่อรีสตาร์ท justOS จะเปิดขึ้น หลังจากนั้นคอมพิวเตอร์จะเริ่มตามปกติ และเลือก justOS จากเมนูบูต (F12, F11 หรือ Esc ทันทีหลังเปิดเครื่อง)
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+หากดำเนินการต่อ ทุกอย่างในดิสก์นี้จะถูกลบถาวร: ไฟล์ รูปภาพ โปรแกรม และระบบปฏิบัติการอื่น กู้คืนไม่ได้
+
+su «{}» · {}
+บน “{}” · {}
+
+Passo {} di {}
+ขั้นตอนที่ {} จาก {}
+
+Lo sapevi?
+รู้หรือไม่
+
+Non spegnere il computer e non togliere {}.
+อย่าปิดคอมพิวเตอร์และอย่านำ{}ออก
+
+justOS è installato
+ติดตั้ง justOS แล้ว
+
+il disco
+ดิสก์
+
+Togli {} e riavvia: si aprirà justOS.
+นำ{}ออกแล้วรีสตาร์ท: justOS จะเปิดขึ้น
+
+Togli {} e riavvia: il computer partirà da {}.
+นำ{}ออกแล้วรีสตาร์ท: คอมพิวเตอร์จะเริ่มจาก {}
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+หลังจากนั้นคอมพิวเตอร์จะเริ่มตามปกติ: หากต้องการเริ่ม justOS ให้เลือกในเมนูบูต ซึ่งมักเปิดด้วยการกด F12, F11 หรือ Esc ทันทีหลังเปิดเครื่อง
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+หาก {} เริ่มอีกครั้งหรือไม่พบ justOS ให้เลือก {} ในเมนูบูตของคอมพิวเตอร์: มักเปิดด้วยการกด F12, F11 หรือ Esc ทันทีหลังเปิดเครื่อง
+
+L'installazione non è riuscita
+การติดตั้งล้มเหลว
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+สิ่งที่อยู่ในดิสก์ไม่ถูกแตะต้อง คุณลองใหม่ได้
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+ดิสก์ {} ถูกเขียนไปบางส่วน: ข้อมูลเดิมหายไปแล้ว และสภาพตอนนี้จะเริ่มไม่ได้ คุณลองใหม่ได้
+
+Sul disco non è stato scritto niente: è com'era prima.
+ยังไม่มีการเขียนลงดิสก์: เป็นเหมือนเดิม
+
+Cancella e installa
+ลบและติดตั้ง
+
+Avanti
+ถัดไป
+
+Prova senza installare
+ลองใช้โดยไม่ติดตั้ง
+
+Continua a provare
+ลองใช้ต่อ
+
+Preparo il disco
+กำลังเตรียมดิสก์
+
+Copio il sistema
+กำลังคัดลอกระบบ
+
+Copio le applicazioni
+กำลังคัดลอกแอปพลิเคชัน
+
+Verifico la copia
+กำลังตรวจสอบสำเนา
+
+Ultimi ritocchi
+ปรับแต่งขั้นสุดท้าย
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: อ่านเซกเตอร์ {} ไม่ได้ (ข้อผิดพลาด {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: เขียนเซกเตอร์ {} ไม่ได้ (ข้อผิดพลาด {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: ดิสก์ไม่ยืนยันการเขียน (ข้อผิดพลาด {})
+
+è vuoto
+ว่างเปล่า
+
+contiene dati che justOS non riconosce
+มีข้อมูลที่ justOS ไม่รู้จัก
+
+Windows (cifrato con BitLocker)
+Windows (เข้ารหัสด้วย BitLocker)
+
+dati di justOS («{}»)
+ข้อมูลของ justOS (“{}”)
+
+dati che justOS non riconosce
+ข้อมูลที่ justOS ไม่รู้จัก
+
+contiene solo una partizione di avvio
+มีเพียงพาร์ติชันบูต
+
+protetto da scrittura
+ป้องกันการเขียน
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+เซกเตอร์ {} ไบต์: ตอนนี้ justOS ติดตั้งได้เฉพาะดิสก์ที่มีเซกเตอร์ 512 ไบต์
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS จะใช้ 2.2 TB แรกจากดิสก์ {}
+
+Disco senza nome
+ดิสก์ไม่มีชื่อ
+
+l'immagine del sistema non ha un'intestazione valida
+อิมเมจของระบบไม่มีส่วนหัวที่ถูกต้อง
+
+l'immagine del sistema è danneggiata
+อิมเมจของระบบเสียหาย
+
+manca {}, che serve all'avvio sicuro
+ไม่มี {} ซึ่ง Secure Boot ต้องใช้
+
+i caricatori del disco di avvio non sono validi
+ตัวโหลดของดิสก์บูตไม่ถูกต้อง
+
+il disco di avvio non ha il caricatore BIOS di justOS
+ดิสก์บูตไม่มีตัวโหลด BIOS ของ justOS
+
+la partizione di avvio finisce prima
+พาร์ติชันบูตสิ้นสุดก่อนเวลา
+
+manca {}/{}: questa copia di justOS non sa installarsi
+ไม่มี {}/{}: justOS สำเนานี้ติดตั้งตัวเองไม่ได้
+
+{}: i caricatori non sono validi
+{}: ตัวโหลดไม่ถูกต้อง
+
+il caricatore UEFI non è valido
+ตัวโหลด UEFI ไม่ถูกต้อง
+
+un'installazione è già in corso
+มีการติดตั้งกำลังทำงานอยู่แล้ว
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} ไม่ใช่ดิสก์ที่ติดตั้ง justOS ได้ (ดิสก์ของระบบที่กำลังทำงานจะไม่ถูกใช้)
+
+{} non si può usare: {}
+ใช้ {} ไม่ได้: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: ดิสก์เล็กเกินไป: ต้องการอย่างน้อย {}
+
+la partizione di avvio non ha posto
+พาร์ติชันบูตไม่มีที่ว่าง
+
+non riesco a staccare il volume {}: dal disco: {}
+ถอดวอลุ่ม {}: ออกจากดิสก์ไม่ได้: {}
+
+inizio del disco
+จุดเริ่มต้นของดิสก์
+
+il disco è troppo piccolo
+ดิสก์เล็กเกินไป
+
+partizione di avvio
+พาร์ติชันบูต
+
+controllo della partizione di avvio
+กำลังตรวจสอบพาร์ติชันบูต
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+ตัวโหลด BIOS ที่อ่านกลับมาไม่ตรงกัน: ดิสก์มีปัญหา
+
+volume di sistema
+วอลุ่มระบบ
+
+il volume scritto non si rilegge
+อ่านวอลุ่มที่เขียนกลับมาไม่ได้
+
+{}: riletto non è una cartella
+{}: อ่านกลับแล้วไม่ใช่โฟลเดอร์
+
+{}: il collegamento riletto non corrisponde
+{}: ลิงก์ที่อ่านกลับมาไม่ตรงกัน
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: ไฟล์ที่อ่านกลับจากดิสก์ไม่ตรงกัน: ดิสก์มีปัญหา
+
+controllo del volume
+กำลังตรวจสอบวอลุ่ม
+
+il controllo del volume scritto ha trovato {} problemi
+ตรวจสอบวอลุ่มที่เขียนแล้วพบปัญหา {} รายการ
+
+non riesco ad avviare l'installazione
+เริ่มการติดตั้งไม่ได้
+
+il disco di avvio non ha la partizione EFI
+ดิสก์บูตไม่มีพาร์ติชัน EFI
+
+la partizione EFI esce dal disco
+พาร์ติชัน EFI ยื่นเกินขอบดิสก์
+
+nella partizione EFI manca {}
+ไม่มี {} ในพาร์ติชัน EFI
+
+{} non è valido
+{} ไม่ถูกต้อง
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+ตารางพาร์ติชัน (GPT) ของดิสก์ไม่สมบูรณ์: จะไม่แตะต้อง
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+สำเนาสำรอง GPT ไม่ตรงกัน: ซ่อมด้วย Windows (หรือโปรแกรมแบ่งพาร์ติชัน) ก่อน
+
+la GPT riletta non corrisponde: il disco ha problemi
+GPT ที่อ่านกลับมาไม่ตรงกัน: ดิสก์มีปัญหา
+
+il disco è protetto da scrittura
+ดิสก์ถูกป้องกันการเขียน
+
+il disco ha settori da {} byte
+ดิสก์มีเซกเตอร์ขนาด {} ไบต์
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+ดิสก์ไม่มีพาร์ติชัน EFI: สิ่งที่อยู่บนดิสก์ไม่ได้เริ่มในโหมด UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+ไม่มีพื้นที่ว่างบนดิสก์: ย่อพาร์ติชันเพื่อให้มีพื้นที่ (ใน Windows: การจัดการดิสก์ “Shrink Volume”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+พื้นที่ว่างบนดิสก์คือ {} ต้องการอย่างน้อย {}: ย่อพาร์ติชันเพื่อให้มีพื้นที่ (ใน Windows: การจัดการดิสก์ “Shrink Volume”)
+
+{} non è un disco su cui installare justOS
+{} ไม่ใช่ดิสก์ที่ติดตั้ง justOS ได้
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+รหัสยืนยันของ {} ไม่ใช่ {}: ดิสก์เปลี่ยนไปหรือรหัสไม่ถูกต้อง
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS เริ่มในโหมด BIOS: รีสตาร์ทแล้วเลือกรายการ UEFI ของแฟลชไดรฟ์ USB
+
+la partizione EFI è sparita
+พาร์ติชัน EFI หายไป
+
+la partizione EFI supera il limite LBA a 32 bit
+พาร์ติชัน EFI อยู่เกินขีดจำกัด LBA 32 บิต
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: พาร์ติชัน EFI มีที่ว่าง {} ต้องการประมาณ {}
+
+la GPT del disco non ha più posti per una partizione
+GPT ของดิสก์ไม่มีที่สำหรับพาร์ติชันเพิ่ม
+
+lo spazio libero esce dal disco
+พื้นที่ว่างยื่นเกินขอบดิสก์
+
+controllo della partizione EFI
+กำลังตรวจสอบพาร์ติชัน EFI
+
+{} non si ritrova nella partizione EFI
+ไม่พบ {} ในพาร์ติชัน EFI อีก
+
+{}: la dimensione riletta non corrisponde
+{}: ขนาดที่อ่านกลับมาไม่ตรงกัน
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+ตัวโหลด UEFI ที่อ่านกลับมาไม่ตรงกัน: ดิสก์มีปัญหา
+
+{} riletto non corrisponde: il disco ha problemi
+{} ที่อ่านกลับมาไม่ตรงกัน: ดิสก์มีปัญหา
+
+i caricatori BIOS riletti non corrispondono
+ตัวโหลด BIOS ที่อ่านกลับมาไม่ตรงกัน
+
+BOOT.CTL riletto non corrisponde
+BOOT.CTL ที่อ่านกลับมาไม่ตรงกัน
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+ช่องระบบที่อ่านกลับมาไม่ตรงกัน: ดิสก์มีปัญหา
+
+tabella delle partizioni
+ตารางพาร์ติชัน
+
+l'MBR riletto non corrisponde: il disco ha problemi
+MBR ที่อ่านกลับมาไม่ตรงกัน: ดิสก์มีปัญหา
+
+voce di avvio
+รายการบูต
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+ติดตั้ง justOS แล้ว แต่เฟิร์มแวร์ไม่ยอมรับรายการบูต ({}): เริ่มจากเมนูบูตของคอมพิวเตอร์โดยเลือกไฟล์ {}
+
+il disco «{}» è stato scollegato durante l'installazione
+ดิสก์ “{}” ถูกตัดการเชื่อมต่อระหว่างการติดตั้ง
+
+{}: non è un nome 8.3
+{}: ไม่ใช่ชื่อแบบ 8.3
+
+la partizione di avvio è piena
+พาร์ติชันบูตเต็ม
+
+una partizione di avvio di {} MiB non può essere FAT16
+พาร์ติชันบูตขนาด {} MiB เป็น FAT16 ไม่ได้
+
+troppi file nella partizione di avvio
+ไฟล์ในพาร์ติชันบูตมากเกินไป
+
+la partizione di avvio non è FAT
+พาร์ติชันบูตไม่ใช่ FAT
+
+la partizione di avvio non è FAT16
+พาร์ติชันบูตไม่ใช่ FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT ของพาร์ติชันบูตวนลูป
+
+la FAT della partizione di avvio è danneggiata
+FAT ของพาร์ติชันบูตเสียหาย
+
+un file della partizione di avvio ha meno dati della sua dimensione
+ไฟล์ในพาร์ติชันบูตมีข้อมูลน้อยกว่าขนาดของมัน
+
+{} non c'è nella partizione di avvio
+ไม่มี {} ในพาร์ติชันบูต
+
+{} è una cartella
+{} เป็นโฟลเดอร์
+
+{}: non è un nome breve FAT
+{}: ไม่ใช่ชื่อสั้นของ FAT
+
+la partizione EFI non è FAT32
+พาร์ติชัน EFI ไม่ใช่ FAT32
+
+la partizione EFI ha settori da {} byte
+พาร์ติชัน EFI มีเซกเตอร์ขนาด {} ไบต์
+
+la partizione EFI ha un settore di avvio non valido
+พาร์ติชัน EFI มีบูตเซกเตอร์ที่ไม่ถูกต้อง
+
+la partizione EFI ha una catena di cluster che gira in tondo
+พาร์ติชัน EFI มีสายคลัสเตอร์ที่วนลูป
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+พาร์ติชัน EFI มีพื้นที่ว่างต่อเนื่องไม่พอ
+
+{} c'è già nella partizione EFI, ma non è una cartella
+มี {} ในพาร์ติชัน EFI อยู่แล้ว แต่ไม่ใช่โฟลเดอร์
+
+{} c'è già nella partizione EFI
+มี {} ในพาร์ติชัน EFI อยู่แล้ว
+
+la partizione EFI ha cartelle troppo annidate
+พาร์ติชัน EFI มีโฟลเดอร์ซ้อนกันลึกเกินไป
+
+{}: errore del disco ({})
+{}: ดิสก์ผิดพลาด ({})
+
+non c'è il volume di sistema
+ไม่มีวอลุ่มระบบ
+
+il disco di sistema non c'è
+ไม่มีดิสก์ระบบ
+
+il disco di sistema non ha settori da 512 byte
+ดิสก์ระบบไม่มีเซกเตอร์ 512 ไบต์
+
+il disco di sistema non ha gli slot di justOS
+ดิสก์ระบบไม่มีช่องของ justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL เสียหาย
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL ไม่ตรงกับดิสก์
+
+questo sistema non è partito da uno slot
+ระบบนี้ไม่ได้เริ่มจากช่องระบบ
+
+lo slot in uso non ha un'intestazione valida
+ช่องที่ใช้อยู่ไม่มีส่วนหัวที่ถูกต้อง
+
+lo slot in uso è più grande del suo spazio
+ช่องที่ใช้อยู่ใหญ่กว่าพื้นที่ของมัน
+
+lo slot in uso è danneggiato sul disco
+ช่องที่ใช้อยู่เสียหายบนดิสก์
+
+sto già cambiando gli slot di sistema
+กำลังเปลี่ยนช่องระบบอยู่แล้ว
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+ระบบนี้ไม่ได้เริ่มจากช่องระบบ (เป็นซีดี หรือดิสก์ที่ไม่มีช่อง)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+เวอร์ชันนี้ยังอยู่ระหว่างทดลอง: ลองใหม่ในอีกไม่กี่วินาที
+
+non è un'immagine di sistema di justOS
+ไม่ใช่อิมเมจระบบของ justOS
+
+l'immagine di sistema è troncata
+อิมเมจระบบถูกตัดขาด
+
+l'immagine di sistema è danneggiata
+อิมเมจระบบเสียหาย
+
+l'immagine ({}) non entra nello slot ({})
+อิมเมจ ({}) ใส่ในช่อง ({}) ไม่พอ
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+ช่องที่อ่านกลับจากดิสก์ไม่ตรงกัน: ดิสก์มีปัญหา
+
+l'intestazione dello slot non si rilegge
+อ่านส่วนหัวของช่องกลับมาไม่ได้
+
+non c'è nessun cambio in attesa
+ไม่มีการเปลี่ยนแปลงที่รออยู่
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+เวอร์ชันนี้ยังอยู่ระหว่างทดลอง: หากใช้งานไม่ได้ justOS จะกลับไปเอง
+
+nell'altro slot non c'è una versione che ha funzionato
+ช่องอีกช่องไม่มีเวอร์ชันที่เคยทำงานได้
+
+La nuova versione non è partita: justOS è tornato alla {}.
+เวอร์ชันใหม่เริ่มไม่ได้: justOS กลับไปใช้ {}
+
+Scegli la tastiera
+เลือกแป้นพิมพ์ของคุณ
+
+Potrai cambiarla dopo nelle Impostazioni.
+เปลี่ยนภายหลังได้ในการตั้งค่า
+
+justOS cerca da solo la rete.
+justOS ค้นหาเครือข่ายเอง
+
+Il tuo account
+บัญชีของคุณ
+
+Il nome compare sulla scrivania. La password è facoltativa.
+ชื่อจะปรากฏบนเดสก์ท็อป รหัสผ่านไม่บังคับ
+
+Così il computer si chiama in casa e in rete.
+ชื่อของคอมพิวเตอร์ที่บ้านและในเครือข่าย
+
+Controlla che l'orologio sia giusto.
+ตรวจว่านาฬิกาถูกต้อง
+
+Privacy e aggiornamenti
+ความเป็นส่วนตัวและการอัปเดต
+
+Decidi che cosa può fare da solo.
+กำหนดว่าระบบทำอะไรเองได้บ้าง
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+ธีม ขนาด แถบ และวอลเปเปอร์: เปลี่ยนภายหลังได้
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+จับคู่โทรศัพท์: ไฟล์ การแจ้งเตือน และสายเรียกเข้าบนคอมพิวเตอร์
+
+Scegli i profili
+เลือกโปรไฟล์
+
+Anche più d'uno: i programmi si installano da soli.
+เลือกได้มากกว่าหนึ่ง: โปรแกรมจะติดตั้งเอง
+
+Aggiornamenti automatici
+อัปเดตอัตโนมัติ
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+แอปอัปเดตเองโดยไม่ถามคุณทุกครั้ง
+
+Un breve suono quando appare la scrivania.
+เสียงสั้น ๆ เมื่อเดสก์ท็อปปรากฏ
+
+Widget sulla scrivania
+วิดเจ็ตบนเดสก์ท็อป
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+คำทักทาย ปฏิทิน และระบบ จัดเรียงได้จากเมนูบนเดสก์ท็อป
+
+Password debole: più lunga è meglio
+รหัสผ่านอ่อน: ยาวกว่านี้จะดีกว่า
+
+Password discreta
+รหัสผ่านพอใช้
+
+Password buona
+รหัสผ่านดี
+
+Nessuna risposta: il cavo è collegato?
+ไม่มีการตอบกลับ: เสียบสายแล้วหรือยัง
+
+Cerco la rete…
+กำลังค้นหาเครือข่าย…
+
+Iniziamo
+มาเริ่มกันเลย
+
+Inizia
+เริ่ม
+
+Continua senza rete
+ดำเนินการต่อโดยไม่มีเครือข่าย
+
+Salta
+ข้าม
+
+Prepariamo il computer in pochi passi.
+มาตั้งค่าคอมพิวเตอร์ในไม่กี่ขั้นตอน
+
+Ci vuole meno di un minuto.
+ใช้เวลาไม่ถึงนาที
+
+Layout italiano
+ผังแป้นพิมพ์อิตาลี
+
+Prova a scrivere qui
+ลองพิมพ์ที่นี่
+
+Scrivi qualcosa
+พิมพ์อะไรสักอย่าง
+
+Ripeti la password
+พิมพ์รหัสผ่านอีกครั้ง
+
+Senza password: chiunque può aprire il computer.
+หากไม่มีรหัสผ่าน: ใครก็เปิดคอมพิวเตอร์ได้
+
+Le password non coincidono.
+รหัสผ่านไม่ตรงกัน
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+ตัวอักษรไม่มีเครื่องหมายเน้นเสียง ตัวเลข และยัติภังค์ เราเตอร์ คอมพิวเตอร์อื่น และโปรแกรม Linux จะเห็นชื่อนี้
+
+Anno
+ปี
+
+Ore
+ชั่วโมง
+
+Minuti
+นาที
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+ตรวจเวลา: หากไม่ถูกต้อง แก้ด้วย + และ - เปลี่ยนเขตเวลาได้ในการตั้งค่า
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+แอปจากร้านค้าเห็นเฉพาะโฟลเดอร์ของตัวเอง: จะขออนุญาตเมื่อต้องการมากกว่านั้น (การตั้งค่า ความเป็นส่วนตัว)
+
+Tutto pronto, {}!
+พร้อมแล้ว {}!
+
+Dispositivo
+อุปกรณ์
+
+Impostata
+ตั้งแล้ว
+
+Nessuna rete
+ไม่มีเครือข่าย
+
+Telefono
+โทรศัพท์
+
+Non abbinato
+ยังไม่ได้จับคู่
+
+Profili
+โปรไฟล์
+
+Normali
+ปกติ
+
+Resta in basso; le finestre si fermano sopra di lei.
+อยู่ด้านล่างเสมอ หน้าต่างจะหยุดเหนือแถบ
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+หลบเมื่ออยู่ใต้หน้าต่าง: กลับมาเมื่อเลื่อนตัวชี้ลงล่างสุด
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+โทรศัพท์จะค้นหาคอมพิวเตอร์ในเครือข่ายบ้าน: เสียบสายแล้วกลับมาที่นี่
+
+Scrivi questo codice su «{}»
+ป้อนรหัสนี้บน “{}”
+
+Così il telefono sa che è proprio questo computer.
+เพื่อให้โทรศัพท์รู้ว่าเป็นคอมพิวเตอร์เครื่องนี้จริง
+
+File, notifiche e chiamate del telefono arrivano qui.
+ไฟล์ การแจ้งเตือน และสายของโทรศัพท์จะมาที่นี่
+
+Apri JustOS Link sul telefono
+เปิด JustOS Link บนโทรศัพท์
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+แตะ “{}” ในรายการคอมพิวเตอร์: รหัสจะปรากฏที่นี่
+
+Puoi farlo anche dopo, dalle Impostazioni.
+ทำภายหลังจากการตั้งค่าได้
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+ไม่พบโปรไฟล์บนดิสก์: มีเพียงระบบพื้นฐาน
+
+Sempre incluso
+รวมอยู่เสมอ
+
+Niente da scaricare: è già tutto sul computer.
+ไม่ต้องดาวน์โหลด: ทุกอย่างมีอยู่ในคอมพิวเตอร์แล้ว
+
+1 programma si installerà da solo, in sottofondo.
+โปรแกรม 1 รายการจะติดตั้งเองในเบื้องหลัง
+
+{} programmi si installeranno da soli, in sottofondo.
+โปรแกรม {} รายการจะติดตั้งเองในเบื้องหลัง
+
+{} Appena c'è la rete.
+{} ทันทีที่มีเครือข่าย
+
+Manca il driver, oppure il computer non ne ha una.
+ไม่มีไดรเวอร์ หรือคอมพิวเตอร์ไม่มีอุปกรณ์นี้
+
+Nessuna connessione
+ไม่มีการเชื่อมต่อ
+
+Internet funziona
+อินเทอร์เน็ตใช้งานได้
+
+Rete locale soltanto
+เครือข่ายท้องถิ่นเท่านั้น
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+เสียบสายเครือข่าย หรือเลือกเครือข่าย Wi-Fi ในการตั้งค่า
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+ดำเนินการต่อโดยไม่มีเครือข่ายก็ได้: เชื่อมต่อภายหลัง
+
+Configurazione
+การตั้งค่า
+
+Benvenuto
+ยินดีต้อนรับ
+
+Account
+บัญชี
+
+Profilo
+โปรไฟล์
+
+Scrivi il tuo nome.
+ป้อนชื่อของคุณ
+
+Le due password non sono uguali.
+รหัสผ่านทั้งสองไม่เหมือนกัน
+
+Dai un nome al computer.
+ตั้งชื่อให้คอมพิวเตอร์
+
+Profili pronti
+โปรไฟล์พร้อมแล้ว
+
+Un programma non si è installato
+มีโปรแกรมหนึ่งติดตั้งไม่สำเร็จ
+
+{} programmi non si sono installati
+มี {} โปรแกรมติดตั้งไม่สำเร็จ
+
+Installo {} di {}
+กำลังติดตั้ง {} จาก {}
+
+In attesa: {} di {}
+กำลังรอ: {} จาก {}
+
+manca il segno =
+ไม่มีเครื่องหมาย =
+
+order non è un numero
+order ไม่ใช่ตัวเลข
+
+nome di pacchetto non valido: {}
+ชื่อแพ็กเกจไม่ถูกต้อง: {}
+
+id {} già usato
+id {} ถูกใช้แล้ว
+
+serve un solo profilo con required=yes
+ต้องมีโปรไฟล์ที่ required=yes หนึ่งรายการพอดี
+
+Ricerca della rete…
+กำลังค้นหาเครือข่าย…
+
+Verifica della password…
+กำลังตรวจสอบรหัสผ่าน…
+
+nome di rete non valido
+ชื่อเครือข่ายไม่ถูกต้อง
+
+rete non trovata
+ไม่พบเครือข่าย
+
+serve la password
+ต้องใช้รหัสผ่าน
+
+tipo di rete non supportato
+ไม่รองรับเครือข่ายชนิดนี้
+
+rifiutato dal router (stato {})
+เราเตอร์ปฏิเสธ (สถานะ {})
+
+la scheda Wi-Fi si è fermata
+การ์ด Wi-Fi หยุดทำงาน
+
+Wi-Fi spento dal tasto del computer
+ปิด Wi-Fi ด้วยปุ่มของคอมพิวเตอร์
+
+il router non risponde
+เราเตอร์ไม่ตอบสนอง
+
+disconnesso dal router (motivo {})
+เราเตอร์ตัดการเชื่อมต่อ (เหตุผล {})
+
+il certificato del server non è quello atteso
+ใบรับรองของเซิร์ฟเวอร์ไม่ตรงกับที่คาดไว้
+
+il server di autenticazione non risponde come dovrebbe
+เซิร์ฟเวอร์ยืนยันตัวตนไม่ตอบสนองตามที่ควร
+
+un altro dispositivo audio è già collegato
+มีอุปกรณ์เสียงอื่นเชื่อมต่ออยู่แล้ว
+
+il dispositivo non riceve audio (A2DP)
+อุปกรณ์ไม่รับเสียง (A2DP)
+
+il dispositivo non apre lo stream audio
+อุปกรณ์ไม่เปิดสตรีมเสียง
+
+il dispositivo non elenca i suoi stream (codice {})
+อุปกรณ์ไม่แสดงรายการสตรีม (รหัส {})
+
+il dispositivo non apre lo stream (codice {})
+อุปกรณ์ไม่เปิดสตรีม (รหัส {})
+
+il controller non si collega (codice {})
+คอนโทรลเลอร์ไม่เชื่อมต่อ (รหัส {})
+
+il dispositivo non risponde: è acceso e vicino?
+อุปกรณ์ไม่ตอบสนอง: เปิดอยู่และอยู่ใกล้หรือไม่
+
+collegamento non riuscito (codice {})
+เชื่อมต่อล้มเหลว (รหัส {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+คีย์ถูกปฏิเสธ: ต้องจับคู่อุปกรณ์ใหม่
+
+associazione non riuscita (codice {})
+จับคู่ล้มเหลว (รหัส {})
+
+il dispositivo si è scollegato
+อุปกรณ์ตัดการเชื่อมต่อ
+
+cifratura non riuscita
+การเข้ารหัสล้มเหลว
+
+il dispositivo non ha il servizio HID
+อุปกรณ์ไม่มีบริการ HID
+
+manca la mappa dei report HID
+ไม่มีแผนผังรายงาน HID
+
+mappa dei report illeggibile (codice {})
+อ่านแผนผังรายงานไม่ได้ (รหัส {})
+
+il dispositivo non manda input
+อุปกรณ์ไม่ส่งข้อมูลนำเข้า
+
+il dispositivo non apre il canale
+อุปกรณ์ไม่เปิดช่องสัญญาณ
+
+il dispositivo rifiuta il canale
+อุปกรณ์ปฏิเสธช่องสัญญาณ
+
+il dispositivo non configura il canale
+อุปกรณ์ไม่กำหนดค่าช่องสัญญาณ
+
+configurazione del canale rifiutata
+การกำหนดค่าช่องสัญญาณถูกปฏิเสธ
+
+il controller non accetta la ricerca
+คอนโทรลเลอร์ไม่ยอมรับการค้นหา
+
+Bluetooth è occupato con un'altra operazione
+บลูทูธกำลังทำงานอื่นอยู่
+
+Bluetooth è spento
+บลูทูธปิดอยู่
+
+indirizzo non valido
+ที่อยู่ไม่ถูกต้อง
+
+dispositivo non trovato: cercalo prima
+ไม่พบอุปกรณ์: ค้นหาก่อน
+
+dispositivo non associato
+อุปกรณ์ยังไม่ได้จับคู่
+
+il dispositivo non risponde
+อุปกรณ์ไม่ตอบสนอง
+
+il dispositivo non vuole associarsi
+อุปกรณ์ไม่ต้องการจับคู่
+
+conferma non valida
+การยืนยันไม่ถูกต้อง
+
+il dispositivo non regge la sicurezza richiesta
+อุปกรณ์ไม่รองรับความปลอดภัยที่กำหนด
+
+il dispositivo ha già troppe associazioni
+อุปกรณ์จับคู่ไว้มากเกินไปแล้ว
+
+i numeri non coincidono
+ตัวเลขไม่ตรงกัน
+
+la crittografia non funziona su questo sistema
+การเข้ารหัสลับใช้งานไม่ได้บนระบบนี้
+
+chiave pubblica non valida
+กุญแจสาธารณะไม่ถูกต้อง
+
+verifica della chiave non riuscita
+ตรวจสอบกุญแจไม่สำเร็จ
+
+il dispositivo non dà una chiave
+อุปกรณ์ไม่ให้กุญแจ
+
+cifratura non riuscita (codice {})
+การเข้ารหัสล้มเหลว (รหัส {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+ไม่มีกุญแจ: ต้องจับคู่อุปกรณ์ใหม่
+
+Password
+รหัสผ่าน
+
+Router
+เราเตอร์
+
+Monitor
+จอภาพ
+
+Privacy
+ความเป็นส่วนตัว
+
+Emoji
+อีโมจิ
+
+Bus
+Bus
+
+Audio
+เสียง
+
+Thread
+เธรด
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+แป้นพิมพ์ลัด
+
+Mac
+Mac
+
+richiesta sconosciuta
+คำขอที่ไม่รู้จัก
+
+scarico {}%
+กำลังดาวน์โหลด {}%
+
+{}: solo indirizzi http e https
+{}: ใช้ได้เฉพาะที่อยู่ http และ https
+
+archivio sconosciuto
+ไฟล์เก็บถาวรที่ไม่รู้จัก
+
+nessuno stream SBC libero sul dispositivo
+ไม่มีสตรีม SBC ว่างบนอุปกรณ์
+
+configurazione audio rifiutata (codice {})
+การกำหนดค่าเสียงถูกปฏิเสธ (รหัส {})
+
+collegamento audio perso
+การเชื่อมต่อเสียงขาดหาย
+
+Cuffie Bluetooth
+หูฟังบลูทูธ
+
+autenticazione rifiutata (codice {})
+การยืนยันตัวตนถูกปฏิเสธ (รหัส {})
+
+tempo scaduto
+หมดเวลา
+
+cifratura rifiutata (codice {})
+การเข้ารหัสถูกปฏิเสธ (รหัส {})
+
+collegamento perso
+การเชื่อมต่อขาดหาย
+
+tastiera e mouse
+แป้นพิมพ์และเมาส์
+
+cuffie o cassa
+หูฟังหรือลำโพง
+
+nessun adattatore Bluetooth
+ไม่มีอะแดปเตอร์บลูทูธ
+
+risposta inattesa ({})
+คำตอบที่ไม่คาดคิด ({})
+
+codice sbagliato
+รหัสไม่ถูกต้อง
+
+associazione rifiutata (codice {})
+การจับคู่ถูกปฏิเสธ (รหัส {})
+
+chiave troppo corta
+กุญแจสั้นเกินไป
+
+associazione annullata
+ยกเลิกการจับคู่แล้ว
+
+cifratura: tempo scaduto
+การเข้ารหัส: หมดเวลา
+
+nessun telefono connesso
+ไม่มีโทรศัพท์เชื่อมต่อ
+
+{} inviato
+ส่ง {} แล้ว
+
+{} ({} libera)
+{} (ว่าง {})
+
+Batteria {}%{}
+แบตเตอรี่ {}%{}
+
+, collegata
+เสียบปลั๊กอยู่
+
+Attivo (UEFI Secure Boot)
+เปิด (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nอุปกรณ์: {}\n
+
+senza driver
+ไม่มีไดรเวอร์
+
+Versione {}
+เวอร์ชัน {}
+
+Dispositivo: {}
+อุปกรณ์: {}
+
+ · sola lettura
+ · อ่านอย่างเดียว
+
+{} dispositivi, 1 senza driver
+{} อุปกรณ์ 1 รายการไม่มีไดรเวอร์
+
+{} dispositivi, {} senza driver
+{} อุปกรณ์ {} รายการไม่มีไดรเวอร์
+
+Nessun driver: {}
+ไม่มีไดรเวอร์: {}
+
+Driver: {}
+ไดรเวอร์: {}
+
+Controllo…
+กำลังตรวจสอบ…
+
+Installa {}
+ติดตั้ง {}
+
+Scarico… {}%
+กำลังดาวน์โหลด… {}%
+
+Installo… {}%
+กำลังติดตั้ง… {}%
+
+justOS {}, funzionante
+justOS {} ทำงานอยู่
+
+Associare {}?
+จับคู่ {} หรือไม่
+
+I calcoli fatti compaiono qui:
+การคำนวณของคุณจะปรากฏที่นี่:
+
+Aggiungi (M+)
+บวก (M+)
+
+Sottrai (M−)
+ลบ (M−)
+
+Richiama (MR)
+เรียกคืน (MR)
+
+Santo Stefano
+วันนักบุญสเทเฟน
+
+{} alle {}
+{} เวลา {}
+
+altri {}
+อีก {}
+
+stessa ora
+เวลาเดียวกัน
+
+tra {} min
+ในอีก {} นาที
+
+tra {} h
+ในอีก {} ชม.
+
+tra {} h {} min
+ในอีก {} ชม. {} นาที
+
+Qui · {}
+ที่นี่ · {}
+
+Posticipa ({} min)
+เลื่อนปลุก ({} นาที)
+
+Fermo · {} giri
+หยุดแล้ว · {} รอบ
+
+I giri compaiono qui (L o Invio mentre corre).
+รอบจะปรากฏที่นี่ (กด L หรือ Enter ขณะจับเวลา)
+
+Giro {}
+รอบที่ {}
+
+Suona alle {}:{}
+ดังเวลา {}:{}
+
+Scegli quanto e premi Avvia
+เลือกระยะเวลาแล้วกดเริ่ม
+
+Altro: 7:30, 90 o 1:15:00
+อื่น ๆ: 7:30, 90 หรือ 1:15:00
+
+nessuna rete
+ไม่มีเครือข่าย
+
+ · batteria {}%{}
+ · แบตเตอรี่ {}%{}
+
+{} (aggiornato)
+{} (อัปเดตแล้ว)
+
+Configuro…
+กำลังกำหนดค่า…
+
+Leggo i pacchetti…
+กำลังอ่านแพ็กเกจ…
+
+altri pacchetti
+แพ็กเกจอื่น
+
+Memoria insufficiente.
+หน่วยความจำไม่พอ
+
+Preparo…
+กำลังเตรียม…
+
+Installare «{}»?
+ติดตั้ง “{}” หรือไม่
+
+Versione {} · occupa {}
+เวอร์ชัน {} · ใช้พื้นที่ {}
+
+Rimovibile (USB)
+ถอดได้ (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · พาร์ติชัน: {}
+
+{}: espulso, puoi scollegarlo
+{}: นำออกแล้ว ถอดได้เลย
+
+Documento PDF
+เอกสาร PDF
+
+Programma Windows
+โปรแกรม Windows
+
+Pacchetto Debian
+แพ็กเกจ Debian
+
+Invio apre · Spazio chiude
+Enter เปิด · Space ปิด
+
+Cerco…
+กำลังค้นหา…
+
+{} trovati…
+พบ {}…
+
+1 risultato
+1 ผลลัพธ์
+
+{} risultati
+{} ผลลัพธ์
+
+1 elemento
+1 รายการ
+
+{} elementi
+{} รายการ
+
+Installazione finita.
+ติดตั้งเสร็จแล้ว
+
+{} app · {} programmi
+{} แอป · {} โปรแกรม
+
+{} app aperte · {} programmi · {} thread
+{} แอปที่เปิดอยู่ · {} โปรแกรม · {} เธรด
+
+1 disco
+1 ดิสก์
+
+{} dischi
+{} ดิสก์
+
+Terminare «{}»?
+จบ “{}” หรือไม่
+
+1 minuto
+1 นาที
+
+{} ore e {} minuti
+{} ชั่วโมง {} นาที
+
+{} minuti
+{} นาที
+
+Nessun brano contiene «{}».
+ไม่มีเพลงใดมี “{}”
+
+Ultimi 7 giorni
+7 วันที่ผ่านมา
+
+Ultimi 30 giorni
+30 วันที่ผ่านมา
+
+Nessuna nota contiene «{}».
+ไม่มีโน้ตใดมี “{}”
+
+Salvataggio…
+กำลังบันทึก…
+
+Eliminare «{}»?
+ลบ “{}” หรือไม่
+
+Salvato: {}
+บันทึกแล้ว: {}
+
+ — modificato
+ — แก้ไขแล้ว
+
+{} × {} pixel
+{} × {} พิกเซล
+
+Aggiunta alle Preferite
+เพิ่มในรายการโปรดแล้ว
+
+Tolta dalle Preferite
+นำออกจากรายการโปรดแล้ว
+
+1 foto
+1 รูป
+
+{} foto
+{} รูป
+
+Immagine {}
+รูปภาพ {}
+
+Indirizzo IP
+ที่อยู่ IP
+
+Rete e Wi-Fi
+เครือข่ายและ Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+ไม่พบอะแดปเตอร์ Wi-Fi
+
+Connessa · {}
+เชื่อมต่อแล้ว · {}
+
+{} · conosciuta
+{} · รู้จักแล้ว
+
+Nessuna scheda audio trovata.
+ไม่พบการ์ดเสียง
+
+Scarico justOS {}
+กำลังดาวน์โหลด justOS {}
+
+Installo justOS {}
+กำลังติดตั้ง justOS {}
+
+Nessun adattatore Bluetooth trovato.
+ไม่พบอะแดปเตอร์บลูทูธ
+
+Nessun dispositivo.
+ไม่มีอุปกรณ์
+
+Quelli associati e quelli trovati compaiono qui.
+อุปกรณ์ที่จับคู่แล้วและที่ค้นพบจะปรากฏที่นี่
+
+Nessuna app l'ha chiesto.
+ไม่มีแอปใดขอ
+
+Monitor {}
+จอภาพ {}
+
+Spengo…
+กำลังปิด…
+
+Accendo…
+กำลังเปิด…
+
+Trovati {} dispositivi
+พบอุปกรณ์ {} รายการ
+
+Associo…
+กำลังจับคู่…
+
+Collego…
+กำลังเชื่อมต่อ…
+
+Scollego…
+กำลังตัดการเชื่อมต่อ…
+
+Dimentico…
+กำลังลืม…
+
+Nessuna impostazione trovata.
+ไม่พบการตั้งค่า
+
+1 completato
+เสร็จแล้ว 1 รายการ
+
+{} completati
+เสร็จแล้ว {} รายการ
+
+Tra 7 giorni
+ในอีก 7 วัน
+
+Processore, memoria, versione
+โปรเซสเซอร์ หน่วยความจำ เวอร์ชัน
+
+oggi alle {}:{}
+วันนี้เวลา {}:{}
+
+{}/{} alle {}:{}
+{}/{} เวลา {}:{}
+
+{} installata
+ติดตั้ง {} แล้ว
+
+Ultimo controllo: {}
+ตรวจสอบครั้งล่าสุด: {}
+
+Versione {} (prima {})
+เวอร์ชัน {} (ก่อนหน้า {})
+
+Scarico…
+กำลังดาวน์โหลด…
+
+{} rimossa
+ลบ {} แล้ว
+
+Ultima versione {}
+เวอร์ชันล่าสุด {}
+
+Vuoi installarla?
+ต้องการติดตั้งหรือไม่
+
+justOS e justScript
+justOS และ justScript
+
+Scrivi qui…
+พิมพ์ที่นี่…
+
+Senza titolo.txt
+ไม่มีชื่อ.txt
+
+1 sostituzione
+แทนที่ 1 รายการ
+
+{} sostituzioni
+แทนที่ {} รายการ
+
+{} trovati
+พบ {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+บรรทัด {}, คอลัมน์ {} · {} {} · {} {} · {} {}
+
+Trova…
+ค้นหา…
+
+Sostituisci…
+แทนที่…
+
+{} — modificato
+{} — แก้ไขแล้ว
+
+Immagine PNG
+รูปภาพ PNG
+
+Immagine JPEG
+รูปภาพ JPEG
+
+Immagine GIF
+รูปภาพ GIF
+
+Immagine QOI
+รูปภาพ QOI
+
+{} × {} pixel · 
+{} × {} พิกเซล · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+ตัวจัดการงาน (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+ประวัติคลิปบอร์ด (Win+V)
+
+Programmi .exe
+โปรแกรม .exe
+
+Dischi NTFS e chiavette
+ดิสก์ NTFS และแฟลชไดรฟ์ USB
+
+sito web
+เว็บไซต์
+
+memoria insufficiente
+หน่วยความจำไม่พอ
+
+circa 1 minuto
+ประมาณ 1 นาที
+
+circa {} minuti
+ประมาณ {} นาที
+
+1 elemento eliminato.
+ลบแล้ว 1 รายการ
+
+{} elementi eliminati.
+ลบแล้ว {} รายการ
+
+Modifica i widget…
+แก้ไขวิดเจ็ต…
+
+Just+Sinistra, Destra
+Just+ซ้าย, ขวา
+
+Ingrandisci, ripristina
+ขยายใหญ่สุด คืนขนาด
+
+Negozio…
+ร้านค้า…
+
+Desktop e finestre (F3)
+เดสก์ท็อปและหน้าต่าง (F3)
+
+Riavvia…
+เริ่มระบบใหม่…
+
+Spegni…
+ปิดเครื่อง…
+
+{} righe
+{} บรรทัด
+
+Invio incolla · Canc toglie
+Enter วาง · Del ลบ
+
+{} copiato negli appunti.
+คัดลอก {} ไปยังคลิปบอร์ดแล้ว
+
+1 app
+1 แอป
+
+{} app
+{} แอป
+
+1 notifica · {}
+1 การแจ้งเตือน · {}
+
+{} notifiche · {}
+{} การแจ้งเตือน · {}
+
+PIN errato
+PIN ไม่ถูกต้อง
+
+1 notifica
+1 การแจ้งเตือน
+
+{} notifiche
+{} การแจ้งเตือน
+
+I miei dispositivi
+อุปกรณ์ของฉัน
+
+Nessun adattatore Wi-Fi
+ไม่มีอะแดปเตอร์ Wi-Fi
+
+Nessun adattatore Bluetooth
+ไม่มีอะแดปเตอร์บลูทูธ
+
+Aggiorno i programmi Windows
+กำลังอัปเดตโปรแกรม Windows
+
+Preparo i programmi Windows
+กำลังเตรียมโปรแกรม Windows
+
+«{}» e altri {}
+“{}” และอีก {}
+
+Puoi riprovare ({})
+คุณลองใหม่ได้ ({})
+
+Annullo…
+กำลังยกเลิก…
+
+Ultimi ritocchi…
+ปรับแต่งขั้นสุดท้าย…
+
+{} rimasti
+เหลือ {}
+
+Verso {}
+ไปยัง {}
+
+Sveglia · {}
+นาฬิกาปลุก · {}
+
+Posticipa (9 min)
+เลื่อนปลุก (9 นาที)
+
+Chiavetta · {}
+แฟลชไดรฟ์ USB · {}
+
+1 aggiornamento
+1 การอัปเดต
+
+{} aggiornamenti
+{} การอัปเดต
+
+Liberi {}
+ว่าง {}
+
+{} espulsa
+นำ {} ออกแล้ว
+
+Ora puoi scollegarla.
+ถอดได้แล้ว
+
+Rete {}
+เครือข่าย {}
+
+{} liberi
+ว่าง {}
+
+Altre {}
+อีก {}
+
+I prossimi eventi
+กิจกรรมที่จะมาถึง
+
+dalla chiavetta USB
+จากแฟลชไดรฟ์ USB
+
+dalla chiavetta
+จากแฟลชไดรฟ์ USB
+
+dalla scheda
+จากการ์ด
+
+nessuna partizione
+ไม่มีพาร์ติชัน
+
+1 partizione
+1 พาร์ติชัน
+
+{} partizioni
+{} พาร์ติชัน
+
+Mancano circa {} minuti
+เหลือประมาณ {} นาที
+
+scheda SD
+การ์ด SD
+
+Installa justOS sul computer
+ติดตั้ง justOS ลงคอมพิวเตอร์
+
+{} · {} · {} liberi
+{} · {} · ว่าง {}
+
+Installare accanto?
+ติดตั้งเคียงข้างหรือไม่
+
+Installo justOS
+กำลังติดตั้ง justOS
+
+Installa justOS
+ติดตั้ง justOS
+
+Rete cablata {}
+เครือข่ายแบบสาย {}
+
+Rete cablata · {}
+เครือข่ายแบบสาย · {}
+
+Connesso · indirizzo {} (DHCP)
+เชื่อมต่อแล้ว · ที่อยู่ {} (DHCP)
+
+Lingua: Italiano
+ภาษา: อิตาลี
+
+Password (facoltativa)
+รหัสผ่าน (ไม่บังคับ)
+
+Sfondo · {}
+วอลเปเปอร์ · {}
+
+Controllo Internet…
+กำลังตรวจสอบอินเทอร์เน็ต…
+
+partizione EFI
+พาร์ติชัน EFI
+
+{}: percorso vuoto
+{}: พาธว่าง
+
+swap Linux
+Linux swap
+
+dati ({} «{}»)
+ข้อมูล ({} “{}”)
+
+dati ({})
+ข้อมูล ({})
+
+contiene {}
+มี {}
+
+contiene {} e {}
+มี {} และ {}
+
+troppo piccolo: servono almeno {}
+เล็กเกินไป: ต้องการอย่างน้อย {}
+
+caricatore BIOS
+ตัวโหลด BIOS
+
+Connessione…
+กำลังเชื่อมต่อ…
+
+atteso {}
+คาดว่าเป็น {}
+
+inviarti notifiche
+ส่งการแจ้งเตือนถึงคุณ
+
+Disco {}:
+ดิสก์ {}:
+
+GitHub ha risposto {}
+GitHub ตอบ {}
+
+riga {}: {}
+บรรทัด {}: {}
+
+{} senza valore
+{} ไม่มีค่า
+
+{} ripetuto
+{} ซ้ำ
+
+order ripetuto
+order ซ้ำ
+
+required ripetuto
+required ซ้ำ
+
+funzione sconosciuta: {}
+ฟังก์ชันที่ไม่รู้จัก: {}
+
+chiave sconosciuta: {}
+คีย์ที่ไม่รู้จัก: {}
+
+manca {}
+ไม่มี {}
+
+password errata
+รหัสผ่านไม่ถูกต้อง
+
+segnale perso
+สัญญาณหาย
+
+Lingua
+ภาษา
+
+Menu, finestre e app di justOS
+เมนู หน้าต่าง และแอปของ justOS
+
+Lingua cambiata
+เปลี่ยนภาษาแล้ว
+
+\nDischi:\n
+\nดิสก์:\n
+
+\nDispositivi:\n
+\nอุปกรณ์:\n
+
+Chiedo a GitHub l'ultima versione.
+กำลังขอเวอร์ชันล่าสุดจาก GitHub
+
+Torna a Privacy
+กลับไปที่ความเป็นส่วนตัว
+
+Programmi Linux e Windows dai progetti open source
+โปรแกรม Linux และ Windows จากโปรเจกต์โอเพนซอร์ส
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} ไบต์
+
+required vale yes o no
+required ต้องเป็น yes หรือ no
+
+Salvata in Immagini › Rullino
+บันทึกไว้ใน รูปภาพ › ม้วนฟิล์ม
+
+In corso · {} giri
+กำลังจับเวลา · {} รอบ
+
+ in carica
+ กำลังชาร์จ
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+ใส่รูปภาพ (PNG, JPEG, GIF, QOI) ลงในรูปภาพ เดสก์ท็อป หรือดาวน์โหลด
+
+In rete: {}
+บนเครือข่าย: {}
+
+Salvata in Musica › Registrazioni
+บันทึกไว้ใน เพลง › การบันทึกเสียง
+
+Installazione in corso…
+กำลังติดตั้ง…
+
+Riavvia in Windows
+รีสตาร์ทเข้า Windows
+
+1 in pausa
+หยุดชั่วคราว 1 รายการ
+
+In pausa · {}
+หยุดชั่วคราว · {}
+
+in carica
+กำลังชาร์จ
+
+Benvenuto in justOS
+ยินดีต้อนรับสู่ justOS
+
+Nome in rete: {}
+ชื่อในเครือข่าย: {}
+
+connessa
+เชื่อมต่อแล้ว
+
+assente
+ไม่มี
+
+Layout tedesco
+ผังแป้นพิมพ์เยอรมัน
+
+Condividi
+แชร์
+
+In attesa…
+กำลังรอ…
+
+Da accettare
+รอการตอบรับ
+
+Invio…
+กำลังส่ง…
+
+Inviato
+ส่งแล้ว
+
+Ricevuto
+ได้รับแล้ว
+
+Rifiutato
+ถูกปฏิเสธ
+
+Nessuna rete: collegati a una rete per condividere
+ไม่มีเครือข่าย: เชื่อมต่อเครือข่ายเพื่อแชร์
+
+Visibile come
+มองเห็นในชื่อ
+
+Nascosto: gli altri non vedono questo computer
+ซ่อนอยู่: ผู้อื่นมองไม่เห็นคอมพิวเตอร์เครื่องนี้
+
+Scegli un file, poi un dispositivo. O il contrario.
+เลือกไฟล์แล้วเลือกอุปกรณ์ หรือสลับลำดับกันก็ได้
+
+Scegli file
+เลือกไฟล์
+
+{} file pronti da inviare
+{} ไฟล์พร้อมส่ง
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+กำลังหาอุปกรณ์ใกล้เคียง… เปิด JustShare บนโทรศัพท์หรือคอมพิวเตอร์ justOS เครื่องอื่นในเครือข่ายเดียวกัน
+
+Computer
+คอมพิวเตอร์
+
+Testo
+ข้อความ
+
+Codice {} {}
+รหัส {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare สำหรับ Android และเบราว์เซอร์: share.justapps.it
+
+vuole condividere un testo
+ต้องการแชร์ข้อความ
+
+vuole condividere un file
+ต้องการแชร์ไฟล์
+
+vuole condividere {} file
+ต้องการแชร์ {} ไฟล์
+
+e altri {}
+และอีก {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+ยอมรับเฉพาะเมื่ออุปกรณ์อีกเครื่องแสดงรหัสเดียวกัน ไฟล์จะไปที่ดาวน์โหลด
+
+Rifiuta
+ปฏิเสธ
+
+Accetta
+ยอมรับ
+
+VICINI
+ใกล้เคียง
+
+TRASFERIMENTI
+การถ่ายโอน
+
+{} vuole inviarti {}
+{} ต้องการส่ง {} ให้คุณ
+
+{} da {} è in Scaricati
+{} จาก {} อยู่ในดาวน์โหลด
+
+{} file da {} sono in Scaricati
+{} ไฟล์จาก {} อยู่ในดาวน์โหลด
+
+Testo da {} copiato negli appunti
+คัดลอกข้อความจาก {} ไปยังคลิปบอร์ดแล้ว
+
+annullato
+ยกเลิกแล้ว
+
+interrotto
+ถูกขัดจังหวะ
+
+non raggiungibile
+ติดต่อไม่ได้
+
+Cambia
+เปลี่ยน
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+หากต้องการ Firefox คืน: deb get firefox-esr ในเทอร์มินัล
+
+Ricevuto {} in Scaricati
+ได้รับ {} ในดาวน์โหลด
+
+Layout persiano
+ผังแป้นพิมพ์เปอร์เซีย
+
+Tastiera persiana
+แป้นพิมพ์เปอร์เซีย
+
+Tastiera inglese
+แป้นพิมพ์อังกฤษ
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+คุณกำลังพิมพ์อักษรละติน: Alt+Shift กลับไปภาษาเปอร์เซีย
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+คุณกำลังพิมพ์ภาษาเปอร์เซีย: Alt+Shift เปลี่ยนเป็นอักษรละติน
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+ดิสก์มีพาร์ติชันแบบเก่า (MBR) ไม่ใช่ GPT
+
+altri dati
+ข้อมูลอื่น
+
+Accanto a quello che c'è: non si può
+ติดตั้งข้างสิ่งที่มีอยู่: ทำไม่ได้
+
+Resta com'è: {}
+คงไว้ตามเดิม: {}
+
+justOS prende {} di spazio libero
+justOS ใช้พื้นที่ว่าง {}
+
+Linux (cifrato con LUKS)
+Linux (เข้ารหัสด้วย LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD หรือ Linux (ZFS)
+
+Converti
+แปลง
+
+Azioni
+การดำเนินการ
+
+Dimezza
+ลดครึ่ง
+
+Specchia
+กลับด้านกระจก
+
+Bianco e nero
+ขาวดำ
+
+Quadrata
+สี่เหลี่ยมจัตุรัส
+
+Estrai
+แตกไฟล์
+
+Comprimi
+บีบอัด
+
+Copia percorso
+คัดลอกพาธ
+
+compressa
+บีบอัดแล้ว
+
+ruotata
+หมุนแล้ว
+
+specchiata
+กลับด้านแล้ว
+
+quadrata
+จัตุรัส
+
+bianco e nero
+ขาวดำ
+
+dimezzata
+ลดครึ่งแล้ว
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+แตะ Shift เพื่อแปลง, Ctrl สำหรับเครื่องมือ, Alt สำหรับการดำเนินการ
+
+Niente per questi file
+ไม่มีอะไรทำกับไฟล์เหล่านี้
+
+Percorso copiato
+คัดลอกพาธแล้ว
+
+Non c'è abbastanza memoria.
+หน่วยความจำไม่พอ
+
+il file non c'è più
+ไม่มีไฟล์นี้แล้ว
+
+{} è nel cestino.
+{} อยู่ในถังขยะ
+
+{} elementi sono nel cestino.
+{} รายการอยู่ในถังขยะ
+
+{} ha una copia accanto.
+{} มีสำเนาอยู่ข้าง ๆ
+
+{} copie accanto agli originali.
+มีสำเนา {} รายการอยู่ข้างต้นฉบับ
+
+Fatto: {}
+เสร็จ: {}
+
+Fatti {} file.
+สร้างแล้ว {} ไฟล์
+
+l'audio non si legge
+อ่านเสียงไม่ได้
+
+è troppo lungo per la memoria libera
+ยาวเกินไปสำหรับหน่วยความจำที่ว่าง
+
+il volume è già al massimo
+เสียงดังสุดแล้ว
+
+non c'è testo da leggere
+ไม่มีข้อความให้อ่าน
+
+è già compatta così
+เล็กที่สุดแล้ว
+
+la foto è troppo grande
+รูปภาพใหญ่เกินไป
+
+la foto non si legge, o è troppo grande
+อ่านรูปภาพไม่ได้ หรือใหญ่เกินไป
+
+è troppo grande per la memoria libera
+ใหญ่เกินไปสำหรับหน่วยความจำที่ว่าง
+
+ci sono troppe cartelle una dentro l'altra
+มีโฟลเดอร์ซ้อนกันมากเกินไป
+
+non è un archivio che si legge, o è troppo grande
+ไม่ใช่ไฟล์เก็บถาวรที่อ่านได้ หรือใหญ่เกินไป
+
+Volume al massimo
+เสียงดังสุด
+
+Crea una copia
+ทำสำเนา
+
+ora
+ตอนนี้
+
+Troppe schede aperte
+เปิดแท็บมากเกินไป
+
+Un programma è in corso: chiudi ancora per fermarlo
+มีโปรแกรมกำลังทำงาน: กดปิดอีกครั้งเพื่อหยุด
+
+Nuovo file
+ไฟล์ใหม่
+
+Serve un browser: Point è nel Negozio.
+ต้องใช้เบราว์เซอร์: Point อยู่ในร้านค้า
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+วางลิงก์แม่เหล็ก หรือค้นหาภาพยนตร์ เพลง และหนังสือที่ใช้ได้ฟรี
+
+La ricerca non risponde.
+การค้นหาไม่ตอบสนอง
+
+La ricerca risponde con l'errore {}.
+การค้นหาตอบด้วยข้อผิดพลาด {}
+
+La ricerca non risponde: {}
+การค้นหาไม่ตอบสนอง: {}
+
+Cerco chi ce l'ha… · {} connessi
+กำลังหาผู้ที่มีไฟล์… · เชื่อมต่อ {}
+
+Controllo i file · {}
+กำลังตรวจสอบไฟล์ · {}
+
+ · {} min
+ · {} นาที
+
+ · {} ore
+ · {} ชั่วโมง
+
+Finito · {}
+เสร็จแล้ว · {}
+
+Nessun download
+ไม่มีการดาวน์โหลด
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+วางลิงก์แม่เหล็กหรือเปิดไฟล์ .torrent: ไฟล์จะไปที่ดาวน์โหลด
+
+Libro
+หนังสือ
+
+Programma
+โปรแกรม
+
+Scarica
+ดาวน์โหลด
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+การค้นหาจะดูใน Internet Archive ซึ่งเป็นคลังผลงานเสรี
+
+Apri Scaricati
+เปิดดาวน์โหลด
+
+Torna ai download
+กลับไปที่การดาวน์โหลด
+
+Dall'Internet Archive: materiale libero, per nome.
+จาก Internet Archive: ผลงานเสรีตามชื่อ
+
+Scarica solo ciò che hai il diritto di avere.
+ดาวน์โหลดเฉพาะสิ่งที่คุณมีสิทธิ์ครอบครอง
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point คือเบราว์เซอร์ของ justOS: เบาและไม่มีโฆษณา Firefox อยู่ในร้านค้า
+
+Il browser completo, per i siti che chiedono JavaScript.
+เบราว์เซอร์เต็มรูปแบบ สำหรับเว็บไซต์ที่ต้องใช้ JavaScript
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR เปิดได้ทุกเว็บไซต์: วิดีโอ อีเมล ธนาคาร หนักกว่า Point ซึ่งเป็นเบราว์เซอร์ของ justOS: ใช้กับเว็บที่ Point แสดงไม่ได้ หากต้องการเปิดลิงก์ด้วย Firefox: การตั้งค่า › แอปเริ่มต้น
+
+Apre i programmi per Windows (.exe e .msi).
+เปิดโปรแกรม Windows (.exe และ .msi)
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+ด้วย Wine ดับเบิลคลิกไฟล์ .exe หรือ .msi จะเปิดโปรแกรมหรือตัวติดตั้ง นี่คือ Wine ของ Debian สำหรับโปรแกรม 64 บิตเท่านั้น: โปรแกรมใหญ่บางตัวเริ่มไม่ได้ และเกม 3 มิติจะช้า
+
+Un disegno al volo, o due frecce su una schermata.
+วาดภาพเร็ว ๆ หรือใส่ลูกศรสองอันบนภาพหน้าจอ
+
+Sfoglia, ordina e ritocca le foto.
+เรียกดู จัดระเบียบ และแต่งรูปภาพ
+
+Sviluppa le foto RAW, come Lightroom.
+ล้างรูป RAW เหมือน Lightroom
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable จัดหมวดหมู่และล้างรูป RAW โดยไม่แตะต้นฉบับ ต้องใช้คอมพิวเตอร์ที่มีหน่วยความจำอย่างน้อย 4 GB
+
+Lo sviluppo dei RAW, nei dettagli.
+การล้าง RAW แบบละเอียด
+
+Sceglie un colore e ne dà il codice.
+เลือกสีและรับรหัสสี
+
+Guarda, confronta e gestisce i caratteri.
+ดู เปรียบเทียบ และจัดการฟอนต์
+
+Scrive documenti, leggerissimo.
+เขียนเอกสาร เบามาก
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord เขียนจดหมายและเอกสาร และเปิดไฟล์ .doc และ .odt บนคอมพิวเตอร์ที่ LibreOffice หนักเกินไป
+
+La contabilità di casa o di una piccola impresa.
+บัญชีของบ้านหรือธุรกิจขนาดเล็ก
+
+Le spese di casa, con grafici chiari.
+ค่าใช้จ่ายในบ้าน พร้อมแผนภูมิที่ชัดเจน
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank บันทึกรายรับรายจ่ายและแสดงว่าเงินไปที่ไหน นำเข้าไฟล์จากธนาคารได้ (QIF, OFX, CSV)
+
+Appunti collegati tra loro, come un wiki.
+โน้ตที่เชื่อมโยงกันแบบวิกิ
+
+Unisce, divide e riordina i PDF.
+รวม แยก และจัดลำดับ PDF ใหม่
+
+L'albero genealogico di famiglia.
+ผังครอบครัว
+
+La posta elettronica, veloce e leggera.
+อีเมลที่เร็วและเบา
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail อ่านกล่องจดหมาย IMAP และ POP และเปิดได้ทันที แม้บนคอมพิวเตอร์เก่า
+
+Le notizie dei siti che segui (RSS).
+ข่าวจากเว็บไซต์ที่คุณติดตาม (RSS)
+
+Sistema titoli e copertine della musica.
+แก้ชื่อเพลงและปกเพลง
+
+Converte la musica in un altro formato.
+แปลงเพลงเป็นรูปแบบอื่น
+
+Confronta file e cartelle, fianco a fianco.
+เปรียบเทียบไฟล์และโฟลเดอร์แบบเคียงกัน
+
+Guarda e cambia i byte di un file.
+ดูและแก้ไขไบต์ของไฟล์
+
+La storia di un progetto Git, a colori.
+ประวัติของโปรเจกต์ Git แบบมีสี
+
+Apre e modifica i database SQLite.
+เปิดและแก้ไขฐานข้อมูล SQLite
+
+Il sudoku, da facile a molto difficile.
+ซูโดกุ ตั้งแต่ง่ายจนถึงยากมาก
+
+Il campo minato.
+สนามระเบิด
+
+Il solitario con le tessere del mahjong.
+โซลิแทร์ด้วยตัวไพ่นกกระจอก
+
+Gli scacchi, contro il computer o un amico.
+หมากรุก เล่นกับคอมพิวเตอร์หรือเพื่อน
+
+I blocchi che cadono.
+บล็อกที่ร่วงลงมา
+
+Il serpente che mangia e cresce.
+งูที่กินแล้วยาวขึ้น
+
+Forza quattro.
+เรียงสี่
+
+Il Reversi (Othello).
+รีเวอร์ซี (Othello)
+
+Sposta i blocchi e libera quello giusto.
+เลื่อนบล็อกเพื่อปล่อยบล็อกที่ใช่
+
+Svuota la tavola a gruppi di colore.
+เคลียร์กระดานเป็นกลุ่มตามสี
+
+Le versioni del tuo codice.
+เวอร์ชันของโค้ดคุณ
+
+Il linguaggio Python 3.
+ภาษา Python 3
+
+JavaScript fuori dal browser, con npm.
+JavaScript นอกเบราว์เซอร์ พร้อม npm
+
+I compilatori C e C++.
+คอมไพเลอร์ C และ C++
+
+Il linguaggio Go.
+ภาษา Go
+
+Il linguaggio Rust, lo stesso di justOS.
+ภาษา Rust ภาษาเดียวกับ justOS
+
+Il linguaggio Ruby.
+ภาษา Ruby
+
+Il linguaggio PHP, con un piccolo server.
+ภาษา PHP พร้อมเซิร์ฟเวอร์ขนาดเล็ก
+
+Un database in un solo file.
+ฐานข้อมูลในไฟล์เดียว
+
+L'editor Vim, rifatto.
+โปรแกรมแก้ไข Vim ที่สร้างใหม่
+
+Processi e memoria, nel Terminale.
+โปรเซสและหน่วยความจำในเทอร์มินัล
+
+Più terminali in uno.
+หลายเทอร์มินัลในหนึ่งเดียว
+
+Due cartelle affiancate, nel Terminale.
+สองโฟลเดอร์เคียงกันในเทอร์มินัล
+
+Apre e crea archivi 7z, zip e molti altri.
+เปิดและสร้าง 7z, zip และไฟล์เก็บถาวรอื่นอีกมาก
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+ในเทอร์มินัล: 7z x archive.7z เปิดไฟล์, 7z a new.7z folder สร้างไฟล์
+
+Copia solo ciò che è cambiato.
+คัดลอกเฉพาะสิ่งที่เปลี่ยนแปลง
+
+PDF dal Terminale: unire, dividere, togliere la password.
+จัดการ PDF จากเทอร์มินัล: รวม แยก ลบรหัสผ่าน
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+ตัวอย่าง: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+อ่านข้อความในรูปภาพ (OCR)
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+ตัวอย่าง: tesseract photo.png text -l ita เขียนสิ่งที่รูปบอกลงใน text.txt
+
+I dati nascosti nelle foto.
+ข้อมูลที่ซ่อนอยู่ในรูปภาพ
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg บอกกล้อง วันที่ และสถานที่; exiftool -all= photo.jpg ลบข้อมูลเหล่านั้น
+
+Scarica video e audio da molti siti.
+ดาวน์โหลดวิดีโอและเสียงจากหลายเว็บไซต์
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+ตัวอย่าง: yt-dlp address ดาวน์โหลดเฉพาะสิ่งที่คุณมีสิทธิ์ครอบครอง
+
+Cosa c'è sulla tua rete.
+มีอะไรอยู่ในเครือข่ายของคุณ
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap แสดงคอมพิวเตอร์และพอร์ตที่เปิดอยู่ ใช้เฉพาะกับเครือข่ายของคุณเองหรือเมื่อได้รับอนุญาต
+
+Entra in un altro computer (SSH).
+เข้าสู่คอมพิวเตอร์เครื่องอื่น (SSH)
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer เปิดเทอร์มินัลบนคอมพิวเตอร์เครื่องอื่น; scp คัดลอกไฟล์ไปที่นั่น
+
+Il tuo computer in una schermata.
+คอมพิวเตอร์ของคุณในหน้าจอเดียว
+
+La pioggia di Matrix nel Terminale.
+ฝนแบบ Matrix ในเทอร์มินัล
+
+Il browser di justOS: leggero e senza pubblicità.
+เบราว์เซอร์ของ justOS: เบาและไม่มีโฆษณา
+
+Crea
+สร้าง
+
+Metti
+เพิ่ม
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+ลากวิดเจ็ตเพื่อย้ายบนเดสก์ท็อป ที่นี่คุณสร้างของตัวเอง: ข้อความ การนับถอยหลัง ไฟล์ เวลา
+
+Calendario, sistema, note e i tuoi
+ปฏิทิน ระบบ โน้ต และของคุณ
+
+Nuovo widget
+วิดเจ็ตใหม่
+
+Cosa mostra
+สิ่งที่แสดง
+
+Il testo in grande
+ข้อความตัวใหญ่
+
+Il giorno: 30/6/2027
+วันที่: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+ไฟล์: /home/Documenti/lista.txt
+
+Simbolo
+สัญลักษณ์
+
+Un clic apre
+คลิกแล้วเปิด
+
+Un'app, un indirizzo o un file. Vuoto: niente
+แอป ที่อยู่ หรือไฟล์ เว้นว่าง: ไม่มี
+
+Il widget non si può scrivere sul disco
+เขียนวิดเจ็ตลงดิสก์ไม่ได้
+
+Vacanze
+วันหยุด
+
+calendario
+ปฏิทิน
+
+Data
+วันที่
+
+Conto alla rovescia
+นับถอยหลัง
+
+File di testo
+ไฟล์ข้อความ
+
+Scrivi il testo da mostrare
+เขียนข้อความที่จะแสดง
+
+Scrivi una data, per esempio 30/6/2027
+เขียนวันที่ เช่น 30/6/2027
+
+Questo file non c'è
+ไม่มีไฟล์นี้
+
+giorno che manca
+วันที่เหลือ
+
+giorni che mancano
+วันที่เหลือ
+
+giorno passato
+วันที่แล้ว
+
+giorni passati
+วันที่แล้ว
+
+di memoria in uso
+ของหน่วยความจำที่ใช้อยู่
+
+liberi
+ว่าง
+
+Creato da te
+คุณสร้าง
+
+Non c'è un'app che si chiama {}
+ไม่มีแอปชื่อ {}
+
+dice a un SSD quali blocchi sono liberi
+บอก SSD ว่าบล็อกใดว่าง
+
+Fa parte di justOS: non si può eliminare.
+เป็นส่วนหนึ่งของ justOS: ลบไม่ได้
+
+«{}» è aperta: chiudila e riprova.
+“{}” เปิดอยู่: ปิดแล้วลองอีกครั้ง
+
+Non disinstallata: {}
+ถอนการติดตั้งไม่ได้: {}
+
+Disinstallata, con {} di dati.
+ถอนการติดตั้งแล้ว พร้อมข้อมูล {}
+
+Disinstallata.
+ถอนการติดตั้งแล้ว
+
+Si apre il suo programma di disinstallazione.
+กำลังเปิดตัวถอนการติดตั้งของแอป
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+ลบทางลัดแล้ว: ไฟล์ยังอยู่ในไดรฟ์ C: ของ Wine
+
+Elimina app
+ลบแอป
+
+Spostare «{}» nel Cestino?
+ย้าย “{}” ไปถังขยะหรือไม่
+
+Spostare {} app nel Cestino?
+ย้าย {} แอปไปถังขยะหรือไม่
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+จะถอนการติดตั้งเมื่อคุณล้างถังขยะ ก่อนหน้านั้นยังกู้คืนได้
+
+Elimina anche i suoi dati
+ลบข้อมูลของแอปด้วย
+
+Impostazioni, salvataggi e cache
+การตั้งค่า ไฟล์บันทึก และแคช
+
+Nessun dato trovato
+ไม่พบข้อมูล
+
+Impostazioni, salvataggi e cache: {}
+การตั้งค่า ไฟล์บันทึก และแคช: {}
+
+Questa app non è più installata.
+ไม่ได้ติดตั้งแอปนี้แล้ว
+
+Conferma nella finestra che si è aperta.
+ยืนยันในหน้าต่างที่เปิดขึ้น
+
+Rimetti a posto
+วางกลับที่เดิม
+
+Scarica con BitTorrent: link magnet e file .torrent.
+ดาวน์โหลดด้วย BitTorrent: ลิงก์แม่เหล็กและไฟล์ .torrent
+
+Per aprirlo, installa Torrent dal Negozio.
+ติดตั้ง Torrent จากร้านค้าเพื่อเปิดสิ่งนี้
+
+I siti vedono questo PC come
+เว็บไซต์เห็นพีซีเครื่องนี้เป็น
+
+Dal prossimo avvio del browser
+ตั้งแต่เปิดเบราว์เซอร์ครั้งถัดไป
+
+Cerca o indirizzo
+ค้นหาหรือที่อยู่
+
+Ricarica
+โหลดใหม่
+
+Segnalibro
+บุ๊กมาร์ก
+
+Segnalibri
+บุ๊กมาร์ก
+
+Apri con un altro browser
+เปิดในเบราว์เซอร์อื่น
+
+Schede
+แท็บ
+
+Chiudi scheda
+ปิดแท็บ
+
+Elementi bloccati: {}
+บล็อกแล้ว: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+เว็บแบบเบา: โฆษณาถูกบล็อกก่อนโหลด
+
+Nessun segnalibro
+ยังไม่มีบุ๊กมาร์ก
+
+Apri una pagina e premi la stella.
+เปิดหน้าแล้วกดรูปดาว
+
+Nessuna pagina visitata
+ยังไม่มีหน้าที่เคยเข้าชม
+
+Cancella cronologia
+ล้างประวัติ
+
+Mostra altro
+แสดงเพิ่ม
+
+Mostra tutto
+แสดงทั้งหมด
+
+Esegue gli script delle pagine
+เรียกใช้สคริปต์ของหน้าเว็บ
+
+JavaScript non è disponibile su questo sistema.
+ระบบนี้ไม่มี JavaScript
+
+Estensioni
+ส่วนขยาย
+
+Blocco pubblicità
+ตัวบล็อกโฆษณา
+
+Pubblicità, tracciamento e avvisi sui cookie
+โฆษณา ตัวติดตาม และแบนเนอร์คุกกี้
+
+Aggiungi le tue in {}
+เพิ่มของคุณใน {}
+
+Caricamento…
+กำลังโหลด…
+
+Impossibile aprire la pagina
+เปิดหน้าไม่ได้
+
+È un file, non una pagina.
+นี่คือไฟล์ ไม่ใช่หน้าเว็บ
+
+Salva in Scaricati
+บันทึกลงดาวน์โหลด
+
+Salvato in Scaricati: {}
+บันทึกในดาวน์โหลดแล้ว: {}
+
+Cerca nella pagina
+ค้นหาในหน้า
+
+Solo il testo
+ข้อความเท่านั้น
+
+Tutta la pagina
+แสดงทั้งหน้า
+
+Risultati: {}
+ผลลัพธ์: {}
+
+Niente da leggere
+ไม่มีอะไรให้อ่าน
+
+Questa pagina non ha testo da leggere.
+หน้านี้ไม่มีข้อความที่อ่านได้
+
+Il server ha risposto con l'errore {}.
+เซิร์ฟเวอร์ตอบด้วยข้อผิดพลาด {}
+
+Point non apre i link {}:
+Point ไม่เปิดลิงก์ {}:
+
+Schede in alto
+แท็บด้านบน
+
+Schede di lato
+แท็บด้านข้าง
+
+In una riga sopra la pagina, non nella barra laterale
+เรียงเป็นแถวเหนือหน้า ไม่อยู่ในแถบด้านข้าง
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+คอมพิวเตอร์มองเห็น แต่ไม่ตอบเมื่ออ่าน ลองพอร์ตอื่น
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+คอมพิวเตอร์มองเห็น แต่ไม่มีรูปแบบที่ justOS รู้จัก
+
+Barra laterale
+แถบด้านข้าง
+
+Hello
+สวัสดี
+
+giorno {} di 365
+วันที่ {} จาก 365
+
+Mancano
+เหลืออีก
+
+{} giorni
+{} วัน
+
+Messaggio
+ข้อความ
+
+Riapri la scheda chiusa
+เปิดแท็บที่ปิดไปอีกครั้ง
+
+Salva la pagina
+บันทึกหน้า
+
+Trova nella pagina
+ค้นหาในหน้า
+
+Vista lettura
+มุมมองการอ่าน
+
+Rimpicciolisci
+ย่อ
+
+Pagina iniziale
+หน้าแรก
+
+Impostazioni di Point
+การตั้งค่า Point
+
+Ci sono già 8 schede: chiudine una.
+มี 8 แท็บแล้ว: ปิดสักแท็บ
+
+Aggiunta ai segnalibri
+เพิ่มลงบุ๊กมาร์กแล้ว
+
+Tolta dai segnalibri
+ลบออกจากบุ๊กมาร์กแล้ว
+
+Niente apre questo collegamento.
+ไม่มีสิ่งใดเปิดลิงก์นี้
+
+Sto scaricando…
+กำลังดาวน์โหลด…
+
+Non scaricato: errore {}
+ไม่ได้ดาวน์โหลด: ข้อผิดพลาด {}
+
+Non scaricato: {}
+ไม่ได้ดาวน์โหลด: {}
+
+In Scaricati:
+ในดาวน์โหลด:
+
+Dati dei siti cancellati
+ล้างข้อมูลเว็บไซต์แล้ว
+
+Copia l'indirizzo del collegamento
+คัดลอกที่อยู่ลิงก์
+
+Scarica il collegamento
+ดาวน์โหลดลิงก์
+
+Apri l'immagine
+เปิดรูปภาพ
+
+Salva l'immagine
+บันทึกรูปภาพ
+
+Cerca il testo sul web
+ค้นหาข้อความนี้บนเว็บ
+
+Cerca o scrivi un indirizzo
+ค้นหาหรือป้อนที่อยู่
+
+Point non ha il permesso di usare la rete.
+Point ไม่ได้รับอนุญาตให้ใช้เครือข่าย
+
+Il server non ha risposto in tempo.
+เซิร์ฟเวอร์ไม่ตอบในเวลาที่กำหนด
+
+Il server non si raggiunge.
+ติดต่อเซิร์ฟเวอร์ไม่ได้
+
+Il sito rimanda sempre a un altro indirizzo.
+เว็บไซต์เปลี่ยนเส้นทางไปที่อยู่อื่นไม่หยุด
+
+Riapri le schede dell'ultima volta
+เปิดแท็บของเซสชันก่อนอีกครั้ง
+
+Scrivi un indirizzo o qualcosa da cercare.
+พิมพ์ที่อยู่หรือสิ่งที่ต้องการค้นหา
+
+Nessuna pagina visitata.
+ไม่มีหน้าที่เคยเข้าชม
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+ไม่มีบุ๊กมาร์ก: กดรูปดาวข้างที่อยู่เพื่อเพิ่ม
+
+Pagine
+หน้า
+
+Senza, le pagine sono più leggere ma molte non funzionano
+หากปิด หน้าเว็บจะเบาลงแต่หลายหน้าใช้งานไม่ได้
+
+Blocco della pubblicità
+การบล็อกโฆษณา
+
+Dati
+ข้อมูล
+
+Cancella cookie, dati dei siti e cache
+ล้างคุกกี้ ข้อมูลเว็บไซต์ และแคช
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+การที่ Point ระบุตัวกับเว็บไซต์ (justOS, Windows, Mac, Linux หรือ Android) เลือกได้ในการตั้งค่าระบบ
+
+Pagina non aperta
+ไม่ได้เปิดหน้า
+
+La pagina non si apre
+หน้าเปิดไม่ได้
+
+Lista di filtri
+รายการตัวกรอง
+
+Ad blocker
+ตัวบล็อกโฆษณา
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+หยุดโฆษณา การติดตาม และแบนเนอร์คุกกี้
+
+Point non apre questo tipo di indirizzo.
+Point ไม่เปิดที่อยู่ชนิดนี้
+
+Questo sito non si lascia mostrare dentro un altro.
+เว็บไซต์นี้ไม่อนุญาตให้แสดงภายในเว็บอื่น
+
+Il server ha risposto con l'errore
+เซิร์ฟเวอร์ตอบด้วยข้อผิดพลาด
+
+Non c'è abbastanza memoria per questa pagina.
+หน่วยความจำไม่พอสำหรับหน้านี้
+
+La pagina continua a mandare altrove: fermata.
+หน้าเปลี่ยนเส้นทางไปที่อื่นไม่หยุด: หยุดแล้ว
+
+Il file non si legge.
+อ่านไฟล์ไม่ได้
+
+Il file è troppo grande per questa pagina.
+ไฟล์ใหญ่เกินไปสำหรับหน้านี้
+
+In questa pagina non c'è un testo da leggere.
+หน้านี้ไม่มีข้อความให้อ่าน
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+เบราว์เซอร์ของ justOS: เบา เร็ว และไม่มีโฆษณา
+
+Link è spento
+Link ปิดอยู่
+
+Nessun telefono
+ไม่มีโทรศัพท์
+
+Solo file, non cartelle
+เฉพาะไฟล์ ไม่รวมโฟลเดอร์
+
+Niente da comprimere
+ไม่มีอะไรให้บีบอัด
+
+Niente da comprimere.
+ไม่มีอะไรให้บีบอัด
+
+Estrai testo
+ดึงข้อความ
+
+Nessun testo
+ไม่มีข้อความ
+
+Nessun file da inviare.
+ไม่มีไฟล์ให้ส่ง
+
+Non inviato: {}.
+ไม่ได้ส่ง: {}
+
+Il file va al telefono.
+ไฟล์กำลังส่งไปยังโทรศัพท์
+
+{} file vanno al telefono.
+{} ไฟล์กำลังส่งไปยังโทรศัพท์
+
+Troppi file per un archivio.
+ไฟล์มากเกินไปสำหรับไฟล์เก็บถาวรเดียว
+
+Non si legge {}.
+อ่าน {} ไม่ได้
+
+Troppo grande per un archivio (oltre 512 MB).
+ใหญ่เกินไปสำหรับไฟล์เก็บถาวร (เกิน 512 MB)
+
+Non si scrive l'archivio qui.
+เขียนไฟล์เก็บถาวรที่นี่ไม่ได้
+
+Nessun testo in questi file.
+ไม่มีข้อความในไฟล์เหล่านี้
+
+Troppo grande (oltre 512 MB).
+ใหญ่เกินไป (เกิน 512 MB)
+
+Nessun testo leggibile (forse è una scansione).
+ไม่มีข้อความที่อ่านได้ (อาจเป็นภาพสแกน)
+
+Testo copiato, ma non si salva qui.
+คัดลอกข้อความแล้ว แต่บันทึกที่นี่ไม่ได้
+
+{} parole copiate negli appunti e in {}.
+คัดลอก {} คำไปยังคลิปบอร์ดและ {} แล้ว
+
+{} parole copiate negli appunti.
+คัดลอก {} คำไปยังคลิปบอร์ดแล้ว
+
+il sistema non si mette in pausa
+หยุดพักระบบไม่ได้
+
+il programma non c'è più
+ไม่มีโปรแกรมนี้แล้ว
+
+Scrivi un nome
+ป้อนชื่อ
+
+Al massimo 63 caratteri
+ไม่เกิน 63 อักขระ
+
+Non può iniziare o finire con un trattino
+ขึ้นต้นหรือลงท้ายด้วยยัติภังค์ไม่ได้
+
+Solo lettere senza accenti, cifre e trattini
+ใช้ได้เฉพาะตัวอักษรไม่มีเครื่องหมายเน้นเสียง ตัวเลข และยัติภังค์
+
+dispositivo non trovato
+ไม่พบอุปกรณ์
+
+non si può scrivere in Scaricati
+เขียนลงดาวน์โหลดไม่ได้
+
+disco pieno
+ดิสก์เต็ม
+
+lettura non riuscita
+อ่านไม่สำเร็จ
+
+Sospensione non riuscita
+พักเครื่องไม่ได้
+
+L'app si è chiusa per un errore.
+แอปปิดตัวลงเพราะเกิดข้อผิดพลาด
+
+Non è un file torrent valido.
+ไม่ใช่ไฟล์ torrent ที่ถูกต้อง
+
+Il link magnet non è valido.
+ลิงก์แม่เหล็กไม่ถูกต้อง
+
+Non si scarica: {}
+ดาวน์โหลดไม่ได้: {}
+
+Il server risponde con l'errore {}.
+เซิร์ฟเวอร์ตอบด้วยข้อผิดพลาด {}
+
+Un file scaricato è più corto di prima.
+ไฟล์ที่ดาวน์โหลดสั้นกว่าเดิม
+
+Non si scrive sul disco: {}
+เขียนลงดิสก์ไม่ได้: {}
+
+Questo torrent non si può leggere.
+อ่าน torrent นี้ไม่ได้
+
+Servono {} liberi sul disco, ce ne sono {}.
+ต้องการพื้นที่ว่างบนดิสก์ {} มีอยู่ {}
+
+Il download è finito: è in Scaricati.
+ดาวน์โหลดเสร็จแล้ว: อยู่ในดาวน์โหลด
+
+{} · {} · {} connessi
+{} · {} · เชื่อมต่อ {}
+
+{} · {} · {} connessi{}
+{} · {} · เชื่อมต่อ {}{}
+
+Finito · {} · condivido a {}
+เสร็จแล้ว · {} · กำลังแบ่งปันที่ {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+โปรแกรม torrent ของ justOS ค้นหาผลงานเสรีใน Internet Archive เปิดลิงก์แม่เหล็กและไฟล์ .torrent รวมถึงจากเบราว์เซอร์ และดาวน์โหลดต่อหลังรีสตาร์ท ไฟล์จะไปที่ดาวน์โหลด เป็นส่วนหนึ่งของระบบอยู่แล้ว: การติดตั้งเป็นเพียงการเปิดใช้งานโดยไม่ดาวน์โหลดอะไร ยังไม่เข้ารหัสการรับส่งข้อมูลและยังไม่รับการเชื่อมต่อขาเข้า
+
+Aggiornamento disponibile
+มีการอัปเดต
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} ออกแล้ว: ดูได้ในรีลีสบน GitHub
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} ออกแล้ว: คอมพิวเตอร์เครื่องนี้ไม่ได้เริ่มจากดิสก์ที่มีช่องระบบ จึงต้องติดตั้งเอง
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} พร้อมติดตั้งแล้ว: ดูได้ในเกี่ยวกับคอมพิวเตอร์เครื่องนี้
+
+nessun aggiornamento di sistema
+ไม่มีการอัปเดตระบบ
+
+sto già aggiornando
+กำลังอัปเดตอยู่แล้ว
+
+justOS {} è pronto
+justOS {} พร้อมแล้ว
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+จะเริ่มเมื่อรีสตาร์ทครั้งถัดไป: รีสตาร์ทเมื่อใดก็ได้
+
+Aggiornamento di sistema non riuscito
+อัปเดตระบบไม่สำเร็จ
+
+Campo minato
+เกมเก็บกู้ระเบิด
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+ตัวเลขบอกจำนวนระเบิดที่ติดกับช่องนั้น คลิกเพื่อเปิด คลิกขวา (หรือ F) เพื่อปักธง มีสามระดับ: ง่าย ปานกลาง และยาก การเดินครั้งแรกจะไม่โดนระเบิดเสมอ
+
+Partita
+เกม
+
+Livello
+ระดับ
+
+Nuova partita
+เกมใหม่
+
+Metti o togli la bandierina
+ปักหรือเอาธงออก
+
+Facile
+ง่าย
+
+Difficile
+ยาก
+
+Hai vinto!
+คุณชนะแล้ว!
+
+Boom!
+ตูม!
+
+In {} secondi
+ใน {} วินาที
+
+Mancavano {} celle
+เหลืออีก {} ช่อง
+
+Clic per un'altra partita
+คลิกเพื่อเล่นอีกครั้ง
+
+Disegno
+ภาพวาด
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+ดินสอ พู่กัน และยางลบสามขนาด เส้น สี่เหลี่ยมและวงกลม ถังสีสำหรับเติมพื้นที่ และจานสีสิบสี่สี เลิกทำขั้นตอนล่าสุดได้ และบันทึกภาพลงโฟลเดอร์รูปภาพ ซึ่งแอปรูปภาพเปิดได้
+
+Cerchio
+วงกลม
+
+Riempi
+เติม
+
+ in Immagini
+ ในรูปภาพ
+
+Salvato come «{}»
+บันทึกในชื่อ “{}” แล้ว
+
+Salvato{} come «{}»
+บันทึก{}ในชื่อ “{}” แล้ว
+
+Aperto «{}»
+เปิด “{}” แล้ว
+
+Non è un'immagine QOI
+ไม่ใช่รูปภาพ QOI
+
+Disegno apre le immagini QOI
+แอปภาพวาดเปิดรูป QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+เลื่อนแผ่นทั้งหมดด้วยปุ่มลูกศร: เมื่อแผ่นสองแผ่นที่มีเลขเดียวกันชนกัน จะรวมเป็นแผ่นที่มีค่าสองเท่า ทุกการเดินจะมีแผ่นใหม่ คุณจะไปถึง 2048 ได้ไหม คะแนนสูงสุดจะถูกบันทึก
+
+PUNTI
+คะแนน
+
+RECORD
+สูงสุด
+
+Unisci le tessere fino a 2048
+รวมแผ่นจนได้ 2048
+
+Continua per un punteggio più alto
+เล่นต่อเพื่อคะแนนที่สูงขึ้น
+
+Premi un tasto freccia
+กดปุ่มลูกศร
+
+Fine partita
+จบเกม
+
+{} punti
+{} คะแนน
+
+Invio per ricominciare
+กด Enter เพื่อเริ่มใหม่
+
+Serpente
+งู
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+เกมงูคลาสสิก: บังคับด้วยปุ่มลูกศร ปุ่ม Space หยุดชั่วคราว ยิ่งกินแอปเปิลมาก งูยิ่งยาวและเร็วขึ้น
+
+Pronto?
+พร้อมไหม
+
+Premi una freccia per partire
+กดปุ่มลูกศรเพื่อเริ่ม
+
+Spazio per riprendere
+กด Space เพื่อเล่นต่อ
+
+{} mele
+{} แอปเปิล
+
+Invio o clic per ricominciare
+กด Enter หรือคลิกเพื่อเริ่มใหม่
+
+Sudoku
+ซูโดกุ
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+ทุกเกมเป็นเกมใหม่และมีคำตอบเดียว มีความยากสามระดับ ดินสอสำหรับจดตัวเลข ข้อผิดพลาดแสดงเป็นสีแดง และมีตัวจับเวลา
+
+TEMPO
+เวลา
+
+Errori: {}
+ผิด: {}
+
+Matita: sì
+ดินสอ: เปิด
+
+Matita: no
+ดินสอ: ปิด
+
+Risolto!
+แก้ได้แล้ว!
+
+In {}:{} con {} errori
+ใช้เวลา {}:{} ผิด {} ครั้ง
+
+Clic per una nuova partita
+คลิกเพื่อเริ่มเกมใหม่
+
+Tris
+โอเอ็กซ์
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+เรียง X สามตัวก่อนที่ justOS จะเรียง O สามตัว ระดับง่ายคอมพิวเตอร์จะพลาดบ้าง ระดับยากจะไม่แพ้เลย
+
+Pareggio
+เสมอ
+
+Vince justOS
+justOS ชนะ
+
+Tocca a te (X)
+ตาคุณ (X)
+
+justOS ci pensa…
+justOS กำลังคิด…
+
+vuota
+ว่าง
+
+gestito
+จัดการแล้ว
+
+alle
+เวลา
+
+ieri
+เมื่อวาน
+
+oggi
+วันนี้
+
+collegato
+เชื่อมต่อแล้ว
+
+associato
+จับคู่แล้ว
+
+tastiera
+แป้นพิมพ์
+
+mouse
+เมาส์
+
+dispositivo
+อุปกรณ์
+
+cuffie
+หูฟัง
+
+Mouse
+เมาส์
+
+Tastiera e mouse
+แป้นพิมพ์และเมาส์
+
+Cuffie o cassa
+หูฟังหรือลำโพง
+
+aperta
+เปิดอยู่
+
+disponibile
+พร้อมใช้
+
+installato
+ติดตั้งแล้ว
+
+scaricato
+ดาวน์โหลดแล้ว
+
+scarico
+กำลังดาวน์โหลด
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+แอปเปิล {}   ·   สูงสุด {}
+
+TEMPO DEL GIRO
+เวลาต่อรอบ
+
+TOTALE
+รวม
+
+Ho guardato in {} cartelle.
+ดูแล้ว {} โฟลเดอร์
+
+PIN
+PIN
+
+{} in pausa
+{} หยุดพักอยู่
+
+memoria
+หน่วยความจำ
+
+batteria
+แบตเตอรี่
+
+Abbinato a «{}»
+จับคู่กับ “{}” แล้ว
+
+romperebbe
+จะทำให้เสียหาย
+
+disco
+ดิสก์
+
+altro
+อื่น ๆ
+
+formattazione
+การฟอร์แมต
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+ระบบสะอาด: Point, แอปไฟล์ และการจัดการดิสก์ กำลังจะมา: แผนผังพื้นที่ดิสก์ เวอร์ชันก่อนหน้าของไฟล์ และการถอนการติดตั้งแบบหมดจด
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords สำหรับเล่นดนตรี (คอร์ด จูนเนอร์ เมโทรนอม และโหมดเวที) Audacity สำหรับบันทึกและตัดต่อเสียง MuseScore สำหรับเขียนโน้ตเพลง
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, โปรแกรมดูเอกสาร, Xournal++ สำหรับจดบันทึกด้วยลายมือ และ Tesseract สำหรับข้อความในรูปภาพ กำลังจะมา: โหมดโฟกัสพร้อมตัวจับเวลา Pomodoro เดสก์ท็อปที่บันทึกเป็นเซสชัน และคำอธิบายประกอบบนภาพหน้าจอ
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+ไปข้างหน้า
+
+India
+อินเดีย
+
+Mine {}
+ระเบิด {}
+
+Salvato in Immagini come «{}»
+บันทึกในรูปภาพในชื่อ “{}” แล้ว
+
+Tu {}  ·  Pari {}  ·  justOS {}
+คุณ {}  ·  เสมอ {}  ·  justOS {}
+
+mai
+ไม่เคย
+
+consentita
+อนุญาตแล้ว
+
+consentite
+อนุญาตแล้ว
+
+negata
+ถูกปฏิเสธ
+
+negate
+ถูกปฏิเสธ
+
+telefono
+โทรศัพท์
+
+altri
+เพิ่มเติม
+
+{} · {} core
+{} · {} คอร์
+
+{} × {} · {} monitor
+{} × {} · {} จอภาพ
+
+{} min
+{} นาที
+
+{} min {} s
+{} นาที {} วินาที
+
+Aggiungo…
+กำลังเพิ่ม…
+
+In Immagini: {}
+ในรูปภาพ: {}
+
+In Immagini › Ritagli
+ในรูปภาพ › ภาพตัด
+
+l'id va scritto in minuscolo, senza spazi
+id ต้องเป็นตัวพิมพ์เล็ก ไม่มีช่องว่าง
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+เปิด JustOS Connect บนโทรศัพท์ที่ใช้ Wi-Fi เครือข่ายเดียวกัน แล้วแตะคอมพิวเตอร์เครื่องนี้
+
+Accendi Connect per collegare un telefono.
+เปิด Connect เพื่อเชื่อมโทรศัพท์
+
+L'app per Android: justos.dev/connect
+แอปสำหรับ Android: justos.dev/connect
+
+Bem-vindo.txt
+Welcome.txt
+
+Nessuna rete trovata.
+ไม่พบเครือข่าย
+
+chiavetta USB
+แฟลชไดรฟ์ USB
+
+scheda di memoria
+การ์ดหน่วยความจำ
+
+un disco esterno
+ดิสก์ภายนอก
+
+{}/Disegno {}.qoi
+{}/ภาพวาด {}.qoi
+
+Disegno.qoi
+ภาพวาด.qoi
+
+{} app consentita
+อนุญาต {} แอป
+
+{} app consentite
+อนุญาต {} แอป
+
+{} negata
+ปฏิเสธ {}
+
+{} negate
+ปฏิเสธ {}
+
+{} app consentita, {} negata
+อนุญาต {} แอป ปฏิเสธ {}
+
+{} app consentita, {} negate
+อนุญาต {} แอป ปฏิเสธ {}
+
+{} app consentite, {} negata
+อนุญาต {} แอป ปฏิเสธ {}
+
+{} app consentite, {} negate
+อนุญาต {} แอป ปฏิเสธ {}
+
+Visualizzatore di documenti
+โปรแกรมดูเอกสาร
+
+Solitario
+โซลิแทร์
+
+App Android
+แอป Android
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} ติดตั้งได้จากที่นี่ จากรีลีสบน GitHub
+
+Scarico {} di {}…
+กำลังดาวน์โหลด {} จาก {}…
+
+Aspetto l'altra installazione…
+กำลังรอการติดตั้งอื่น…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} ติดตั้งได้จากที่นี่ จากรีลีสบน GitHub
+
+Chiavetta: formato non letto
+แฟลชไดรฟ์ USB: รูปแบบที่ไม่รู้จัก
+
+La chiavetta non risponde
+แฟลชไดรฟ์ USB ไม่ตอบสนอง
+
+Il computer non è collegato a internet.
+คอมพิวเตอร์ไม่ได้เชื่อมต่ออินเทอร์เน็ต
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+เครือข่ายไม่ตอบเมื่อค้นหาที่อยู่ (DNS)
+
+Non esiste un sito con questo indirizzo.
+ไม่มีเว็บไซต์ที่ที่อยู่นี้
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+การเชื่อมต่อที่ปลอดภัยล้มเหลว ตรวจวันที่และเวลาด้วย
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} ออกแล้ว: ติดตั้งได้จากเกี่ยวกับระบบนี้
+
+{}: in uso dal sistema
+{}: ระบบใช้งานอยู่
+
+Conferma MBR
+ยืนยัน MBR
+
+Conferma
+ยืนยัน
+
+Formatta
+ฟอร์แมต
+
+Inizializza MBR
+เริ่มต้น MBR
+
+Verifica
+ตรวจสอบ
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+คำเตือน: ข้อมูลทั้งหมดในดิสก์นี้จะถูกลบ (ตาราง MBR + JustFS)
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+คำเตือน: ข้อมูลทั้งหมดในดิสก์นี้จะถูกลบ (วอลุ่ม JustFS ใหม่)
+
+Impossibile smontare: {}
+เลิกเมานต์ไม่ได้: {}
+
+{}: MBR creata e formattata ({}:)
+{}: สร้าง MBR และฟอร์แมตแล้ว ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: สร้าง MBR แล้ว แต่ฟอร์แมตล้มเหลว ({})
+
+{}: tabella MBR creata
+{}: สร้างตาราง MBR แล้ว
+
+{}: disco azzerato e montato come {}:
+{}: ล้างดิสก์และเมานต์เป็น {}: แล้ว
+
+{}: formattazione fallita ({})
+{}: ฟอร์แมตล้มเหลว ({})
+
+{}: nessun problema trovato
+{}: ไม่พบปัญหา
+
+{}: {} problemi trovati
+{}: พบปัญหา {} รายการ
+
+{}: verifica non riuscita ({})
+{}: ตรวจสอบไม่สำเร็จ ({})
+
+{}: ottimizzati {}
+{}: trim แล้ว {}
+
+{}: TRIM non supportato
+{}: ไม่รองรับ TRIM
+
+{}: TRIM non riuscito ({})
+{}: TRIM ล้มเหลว ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+ดิสก์ที่เลือกเปลี่ยนไป: ยกเลิกการทำงานแล้ว
+
+Intro di avvio
+อินโทรตอนบูต
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+หน้าจอเริ่มต้นของ justOS (โลโก้: sys:/system/boot/logo.qoi)
+
+Classico
+คลาสสิก
+
+Minimale
+มินิมอล
+
+Logo
+โลโก้
+
+1 min
+1 นาที
+
+3 min
+3 นาที
+
+10 min
+10 นาที
+
+30 min
+30 นาที
+
+1 ora
+1 ชั่วโมง
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+ปิดจอและพักเครื่องเมื่อไม่มีการใช้งาน โดยตั้งเวลาแยกสำหรับใช้แบตเตอรี่และเสียบปลั๊ก
+
+Alimentatore collegato
+ต่ออะแดปเตอร์ไฟอยู่
+
+A batteria
+ใช้แบตเตอรี่
+
+Rete elettrica
+ไฟบ้าน
+
+Stato attuale del computer
+สถานะพลังงานปัจจุบัน
+
+In scarica
+กำลังคายประจุ
+
+Carica
+ชาร์จเต็มแล้ว
+
+Batteria interna
+แบตเตอรี่ภายใน
+
+Salute batteria
+สุขภาพแบตเตอรี่
+
+Capacità massima rispetto al nuovo
+ความจุสูงสุดเทียบกับตอนใหม่
+
+Spegni schermo (batteria)
+ปิดจอ (แบตเตอรี่)
+
+Senza attività a batteria
+เมื่อไม่ใช้งานขณะใช้แบตเตอรี่
+
+Sospendi (batteria)
+พักเครื่อง (แบตเตอรี่)
+
+Mette il computer in sospensione
+ให้คอมพิวเตอร์พักเครื่อง
+
+Spegni schermo (corrente)
+ปิดจอ (ไฟบ้าน)
+
+Senza attività collegato alla rete
+เมื่อไม่ใช้งานขณะเสียบปลั๊ก
+
+Sospendi (corrente)
+พักเครื่อง (ไฟบ้าน)
+
+Ripristina le impostazioni
+รีเซ็ตการตั้งค่า
+
+Inizializza justOS
+ล้าง justOS
+
+Cancella e riavvia
+ลบและรีสตาร์ท
+
+Inizializza
+ล้าง
+
+File, app e reti restano
+ไฟล์ แอป และเครือข่ายยังอยู่
+
+Cancella file, app installate, reti e impostazioni
+ลบไฟล์ แอปที่ติดตั้ง เครือข่าย และการตั้งค่า
+
+Non si può annullare: premi ancora
+ย้อนกลับไม่ได้: กดอีกครั้ง
+
+Premi ancora per confermare
+กดอีกครั้งเพื่อยืนยัน
+
+Aggiornamento sulla chiavetta
+อัปเดตบนแฟลชไดรฟ์
+
+Torna a {}
+กลับไปที่ {}
+
+Batteria {}%
+แบตเตอรี่ {}%
+
+justOS {} è cambiato
+justOS {} เปลี่ยนแปลงแล้ว
+
+questo computer non è partito da un disco con le due copie del sistema
+คอมพิวเตอร์เครื่องนี้ไม่ได้เริ่มจากดิสก์ที่มีสำเนาระบบสองชุด
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+เมื่อเปิด Secure Boot เวอร์ชันนี้ติดตั้งจากแฟลชไดรฟ์ USB
+
+la release {} non ha i file per aggiornare da qui
+รีลีส {} ไม่มีไฟล์สำหรับอัปเดตจากที่นี่
+
+{}: il download non è riuscito ({})
+{}: ดาวน์โหลดล้มเหลว ({})
+
+{} non corrisponde alla somma della release
+{} ไม่ตรงกับผลรวมตรวจสอบของรีลีส
+
+l'archivio dei file è danneggiato
+ไฟล์เก็บถาวรเสียหาย
+
+non riesco a salvare {}: {}
+บันทึก {} ไม่ได้: {}

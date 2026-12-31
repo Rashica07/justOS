@@ -8,3 +8,9 @@ authors.workspace = true
 
 [lints]
 workspace = true
+
+[build-dependencies]
+justzip = { path = "../justzip" }
+
+[dependencies]
+justzip = { path = "../justzip" }

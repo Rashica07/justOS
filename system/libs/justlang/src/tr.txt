@@ -1,0 +1,8109 @@
+# tr: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Bu bilgisayarın hesabı
+
+Utente
+Kullanıcı
+
+Togli dalla scrivania
+Masaüstünden kaldır
+
+Aggiungi alla scrivania
+Masaüstüne ekle
+
+Impostazioni di sistema…
+Sistem Ayarları…
+
+Schermata
+Ekran görüntüsü
+
+Blocca schermo
+Ekranı Kilitle
+
+Sospendi
+Uyku
+
+Rilascia qui
+Buraya bırakın
+
+Con JustOS Link
+JustOS Link ile
+
+Zip accanto al file
+Dosyanın yanına zip
+
+Negli appunti
+Panoya
+
+Cerca negli appunti
+Panoda ara
+
+Quello che copi resta qui, anche dal telefono con Link.
+Kopyaladıklarınız burada kalır, Link ile telefonunuzdan bile.
+
+Prova con altre parole.
+Başka sözcükler deneyin.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter yapıştırır · Del kaldırır · Link ile eşitlenir
+
+Sulla scrivania
+Masaüstünde
+
+Suggerite
+Önerilen
+
+Nessun risultato per “{}”
+“{}” için sonuç yok
+
+Notifiche
+Bildirimler
+
+Notifica silenziata
+Bildirim sessize alındı
+
+premi un tasto per sbloccare
+kilidi açmak için bir tuşa basın
+
+premi un tasto per entrare
+oturum açmak için bir tuşa basın
+
+Bentornato
+Tekrar hoş geldiniz
+
+Password errata
+Yanlış parola
+
+Scrivi la password
+Parolanızı girin
+
+Non connesso
+Bağlı değil
+
+Nessun adattatore
+Bağdaştırıcı yok
+
+Disattivato
+Kapalı
+
+Attivo
+Açık
+
+Non disturbare
+Rahatsız Etmeyin
+
+Nessuna musica
+Müzik yok
+
+Apri Musica
+Müzik'i Aç
+
+Riavvia
+Yeniden Başlat
+
+Spegni
+Kapat
+
+In carica
+Şarj oluyor
+
+Carica bassa
+Pil zayıf
+
+Batteria
+Pil
+
+Alimentazione
+Güç
+
+Corrente
+Fişe takılı
+
+Nessuna batteria
+Pil yok
+
+Programmi aperti · metti in pausa quelli che non usi
+Açık programlar · kullanmadıklarınızı duraklatın
+
+Nessun programma in esecuzione
+Çalışan program yok
+
+Le app di sistema non si mettono in pausa.
+Sistem uygulamaları duraklatılamaz.
+
+Gestione attività…
+Görev Yöneticisi…
+
+Nessuna notifica
+Bildirim yok
+
+Le notifiche che arrivano restano qui.
+Aldığınız bildirimler burada kalır.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (daha fazlası için kaydırın)
+
+Reti disponibili
+Kullanılabilir ağlar
+
+Nessuna rete trovata
+Ağ bulunamadı
+
+Il Bluetooth è disattivato
+Bluetooth kapalı
+
+Nessun dispositivo
+Aygıt yok
+
+Impostazioni Wi-Fi…
+Wi-Fi Ayarları…
+
+Impostazioni Bluetooth…
+Bluetooth Ayarları…
+
+Spegnere il computer?
+Bilgisayar kapatılsın mı?
+
+Le app aperte verranno chiuse.
+Açık uygulamalar kapatılacak.
+
+Windows non è pronto
+Windows hazır değil
+
+{} si apre da solo
+{} kendiliğinden açılacak
+
+Calcolo il tempo che manca…
+Kalan süre hesaplanıyor…
+
+Riprova
+Yeniden Dene
+
+Da {}
+Gönderen: {}
+
+Installata
+Yüklü
+
+Download in corso
+İndiriliyor
+
+Solo questa volta
+Yalnızca bu sefer
+
+Ancora
+Yine
+
+Trascina per scegliere un'area · Esc per uscire
+Alan seçmek için sürükleyin · Çıkmak için Esc
+
+Fai clic su una finestra · Esc per uscire
+Bir pencereye tıklayın · Çıkmak için Esc
+
+Fai clic per catturare lo schermo · Esc per uscire
+Ekranı yakalamak için tıklayın · Çıkmak için Esc
+
+Ritaglio salvato
+Kırpma kaydedildi
+
+Ritaglio non salvato
+Kırpma kaydedilmedi
+
+Batteria al {}%
+Pil %{}
+
+Collega l'alimentatore
+Şarj aletini takın
+
+Pronti da installare
+Yüklenmeye hazır
+
+Disco quasi pieno
+Disk neredeyse dolu
+
+Connesso
+Bağlandı
+
+Aggiungi widget
+Araç Ekle
+
+Fine
+Bitti
+
+Widget
+Araçlar
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Masaüstünde yer kalmadı: bir aracı kaldırın veya küçültün.
+
+Non si può espellere: qualcosa la sta usando.
+Çıkarılamıyor: bir şey onu kullanıyor.
+
+Buongiorno
+Günaydın
+
+Buon pomeriggio
+İyi günler
+
+Buonasera
+İyi akşamlar
+
+Buonanotte
+İyi geceler
+
+Prossimi eventi
+Yaklaşan etkinlikler
+
+Nessun evento questa settimana
+Bu hafta etkinlik yok
+
+Memoria {} su {}
+Bellek {} / {}
+
+Acceso da {} h {} min
+{} sa {} dk'dır açık
+
+Con la batteria
+Pille çalışıyor
+
+Collegata all'alimentatore
+Fişe takılı
+
+Quasi scarica
+Neredeyse boş
+
+Carica sufficiente
+Şarj yeterli
+
+Alimentazione di rete
+Şebeke gücü
+
+Spazio
+Depolama
+
+Niente in riproduzione
+Hiçbir şey çalmıyor
+
+Aggiungi un widget
+Araç ekle
+
+Clic per aggiungerlo
+Eklemek için tıklayın
+
+Sulla scrivania ci sono già tutti.
+Hepsi zaten masaüstünde.
+
+Applicazioni
+Uygulamalar
+
+Non installato: {}
+Yüklü değil: {}
+
+Nessuna app può aprire questo tipo di file.
+Bu dosya türünü açabilecek uygulama yok.
+
+Non si è potuto avviare: {}
+Başlatılamadı: {}
+
+«{}» si è chiuso per un errore.
+“{}” bir hata nedeniyle kapandı.
+
+Non si è avviato.
+Başlamadı.
+
+non trovo la voce di avvio di Windows
+Windows önyükleme girdisi bulunamıyor
+
+Non riesco a riavviare in Windows
+Windows'a yeniden başlatılamıyor
+
+Schermata salvata
+Ekran görüntüsü kaydedildi
+
+Schermata non salvata
+Ekran görüntüsü kaydedilmedi
+
+Svuota cestino
+Çöpü Boşalt
+
+Mostra
+Göster
+
+Nuova finestra
+Yeni Pencere
+
+Rimuovi dal dock
+Dock'tan Kaldır
+
+Mantieni nel dock
+Dock'ta Tut
+
+Impostazioni del dock…
+Dock Ayarları…
+
+Il Cestino è già vuoto.
+Çöp Kutusu zaten boş.
+
+Cestino svuotato
+Çöp boşaltıldı
+
+Cestino non svuotato
+Çöp boşaltılamadı
+
+Esci da schermo intero
+Tam Ekrandan Çık
+
+Schermo intero
+Tam Ekran
+
+Riduci nel dock\tJust+M
+Dock'a Küçült\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Klavye Kısayolları\tJust+K
+
+Chiudi la finestra\tJust+W
+Pencereyi Kapat\tJust+W
+
+Chiudi l'app\tJust+Q
+Uygulamadan Çık\tJust+Q
+
+Non apre {}.
+{} açılamıyor.
+
+Nessuna finestra su questo desktop
+Bu masaüstünde pencere yok
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Seçmek için pencereye tıklayın · taşımak için masaüstüne sürükleyin · Çıkmak için Esc
+
+Nascondi i widget
+Araçları Gizle
+
+Mostra i widget
+Araçları Göster
+
+Cambia sfondo
+Duvar Kağıdını Değiştir
+
+Impostazioni Schermo…
+Ekran Ayarları…
+
+Info su justOS
+justOS Hakkında
+
+Apri «Da Windows a justOS» con Just+Spazio
+“Windows'tan justOS'a” rehberini Just+Boşluk ile açın
+
+Finestra
+Pencere
+
+Chiudi l'app
+Uygulamadan Çık
+
+Riduci nel dock
+Dock'a Küçült
+
+Affianca
+Döşe
+
+Just+Su, Giù
+Just+Yukarı, Aşağı
+
+Il primo menu
+İlk menü
+
+Cerca e apri
+Ara ve aç
+
+Desktop e finestre
+Masaüstleri ve pencereler
+
+Finestra successiva
+Sonraki pencere
+
+Queste scorciatoie
+Bu kısayollar
+
+Blocca
+Kilitle
+
+Mostra la scrivania
+Masaüstünü göster
+
+Emoji e simboli
+Emoji ve simgeler
+
+Cronologia degli appunti
+Pano geçmişi
+
+Istantanea dello schermo
+Ekran görüntüsü
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Görmek için Just'ı basılı tutun
+
+Saluto
+Selamlama
+
+Eventi
+Etkinlikler
+
+Il saluto e la data
+Selamlama ve tarih
+
+Oggi, o tutto il mese
+Bugün veya tüm ay
+
+Memoria, rete e da quanto è acceso
+Bellek, ağ ve çalışma süresi
+
+Il brano che suona, con i comandi
+Çalan şarkı, denetimlerle
+
+L'ultima nota
+Son not
+
+Le cose da fare
+Yapılacaklarınız
+
+La carica della batteria
+Pil şarjı
+
+Lo spazio libero dei dischi
+Disklerinizdeki boş alan
+
+Le app di una cartella del launchpad
+Bir launchpad klasörünün uygulamaları
+
+Piccolo
+Küçük
+
+Medio
+Orta
+
+Grande
+Büyük
+
+justOS si è dovuto fermare
+justOS durmak zorunda kaldı
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Sistemin kendi başına düzeltemeyeceği bir sorun oluştu.
+
+Spegni e riaccendi il computer.
+Bilgisayarı kapatıp yeniden açın.
+
+Tramonto
+Gün batımı
+
+Notte
+Gece
+
+giù
+aşağı
+
+paggiù
+pgdn
+
+Su
+Yukarı
+
+Giù
+Aşağı
+
+Sinistra
+Sol
+
+Destra
+Sağ
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} bir klasör değil
+
+{}: non si può spostare un volume
+{}: bir birim taşınamaz
+
+{} non c'è più
+{} artık yok
+
+{} non può andare dentro sé stessa
+{} kendi içine konamaz
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Notlar
+
+Promemoria
+Anımsatıcılar
+
+Foto
+Fotoğraflar
+
+Negozio
+Mağaza
+
+Impostazioni
+Ayarlar
+
+Gestione attività
+Görev Yöneticisi
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Ekran Klavyesi
+
+Lente d'ingrandimento
+Büyüteç
+
+Strumento di cattura
+Ekran Alıntısı Aracı
+
+Registratore di suoni
+Ses Kaydedici
+
+Da Windows a justOS
+Windows'tan justOS'a
+
+Produttività
+Üretkenlik
+
+Multimedia
+Multimedya
+
+Giochi
+Oyunlar
+
+Sviluppatori
+Geliştiriciler
+
+Ufficio
+Ofis
+
+Creatività
+Yaratıcılık
+
+Internet
+İnternet
+
+Strumenti
+Araçlar
+
+Altre
+Diğer
+
+Le app per macOS non funzionano su justOS.
+macOS uygulamaları justOS'ta çalışmaz.
+
+Si sta avviando: la finestra arriva tra poco.
+Başlatılıyor: pencere birazdan görünecek.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox zaten açık: adresi oradan açın veya kapatıp yeniden deneyin.
+
+Serve Firefox per aprire le pagine web.
+Web sayfalarını açmak için Firefox gerekir.
+
+Si avvia con Wine…
+Wine ile başlatılıyor…
+
+Wine non è riuscito ad avviarlo.
+Wine başlatamadı.
+
+Un'altra installazione è ancora in corso.
+Başka bir yükleme hâlâ sürüyor.
+
+L'installazione non è riuscita (codice {}).
+Yükleme başarısız oldu (kod {}).
+
+L'installazione non è partita.
+Yükleme başlamadı.
+
+Installo «{}»…
+“{}” yükleniyor…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Bu Windows dosyasını açmak için Wine gerekir; bu sistemde yok.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Bu tür AppImage (ilk, artık eskimiş sürüm) justOS'ta açılmaz.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Bir AppImage açmak için önce onu Ana klasördeki bir klasöre kopyalayın.
+
+Si estrae, ci vuole un po'…
+Ayıklanıyor, biraz sürer…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Bu AppImage başlamadı: justOS, FUSE gerektirmeyen Wayland programları ister.
+
+Questo file .desktop non dice quale programma avviare.
+Bu .desktop dosyası hangi programın başlatılacağını belirtmiyor.
+
+Il programma «{}» non è in questo sistema.
+“{}” programı bu sistemde yok.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox zaten açık: sayfayı oradan açın (Ctrl+O) veya kapatıp yeniden deneyin.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp yamaları justOS'ta çalışmaz: güncellenecek programın yükleyicisi gerekir.
+
+I pacchetti .msix non funzionano su justOS.
+.msix paketleri justOS'ta çalışmaz.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+{} cihazından pano alındı
+
+Link aperto da {}
+{} cihazından bağlantı açıldı
+
+vuole collegarsi a questo computer
+bu bilgisayara bağlanmak istiyor
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Bu kodu telefona yazın. Siz değilseniz reddedin.
+
+Scrivi lettere, tesi e documenti Word.
+Mektup, tez ve Word belgeleri yazın.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice kelime işlemcisi: Microsoft Word (.docx, .doc) ve OpenDocument dosyalarını stiller, tablolar, resimler ve PDF ile açar ve kaydeder. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Ritocca foto e disegna, come Photoshop.
+Photoshop gibi fotoğraf rötuşlayın ve çizin.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 fotoğraf ve resim düzenler: katmanlar, maskeler, filtreler, fırçalar, metin; Photoshop dosyalarını (.psd) açar. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektör grafikleri: logolar, simgeler, illüstrasyonlar.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape, Illustrator gibi vektör grafik çizer; SVG, PDF ve PNG kaydeder. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Modellazione, animazione e rendering in 3D.
+3B modelleme, animasyon ve render.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS; düğümler, simülasyonlar ve video düzenlemeyle 3B modeller, yontar, canlandırır ve render eder (EEVEE ve Cycles). blender.org'un resmi sürümüdür, SHA-256 toplamıyla doğrulanır; işlemciyle çizer (Mesa llvmpipe), yani ekran kartı olmadan da çalışır. EEVEE en az 4 GB bellek ister.
+
+Apre le app Android (.apk) con un doppio clic.
+Android uygulamalarını (.apk) çift tıklamayla açar.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Android Translation Layer'ı yükler: GTK 4 üzerinde yeniden yazılmış çatıyla Android çalışma ortamı (ART); böylece her Android uygulaması diğerleri gibi bir justOS penceresinde açılır. Yüklendikten sonra .apk dosyasına çift tıklamak onu açar. Alpine Linux paketlerinden gelir, imzaları denetlenir. Birçok uygulama henüz bulunmayan Android bölümlerini kullanır: bunlar bir iletiyle kapanır.
+
+Cerca gli accordi, trasponili e suona.
+Akorları bulun, ton değiştirin ve çalın.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustApps'in müzisyenler için justOS uygulaması: şarkının akorlarını Ultimate Guitar ve Accordi e Spartiti'de bulur, sözlerin üzerinde gösterir, ton değiştirir (tonalite ve capo), C D E veya Do Re Mi olarak yazar ve şarkıları bir kitaplıkta tutar. justScript ile yazıldı: Mağaza onu deposunun justos/ klasöründen indirir.
+
+Le clip migliori di una live, dalla chat.
+Sohbetine göre bir yayının en iyi klipleri.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Bir Twitch videosunun bağlantısını yapıştırın: JustClip sohbeti okur, coştuğu anları (kahkaha, heyecan, emoji, büyük harf) bulur ve Mağaza'nın yüklediği FFmpeg ile yatay veya dikey klipler yapar. justScript ile yazıldı: Mağaza onu deposunun justos/ klasöründen indirir.
+
+Converti video, audio, immagini e documenti.
+Video, ses, resim ve belge dönüştürün.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Bir dosya ve istediğiniz biçimi seçin: JustConvert ses ve video için FFmpeg, resim için ImageMagick, belgeler için Pandoc ve LibreOffice kullanır; JSON ve CSV'yi kendisi dönüştürür. Eksik programları söyler, Mağaza da yükler. justScript ile yazıldı: Mağaza onu deposunun justos/ klasöründen indirir.
+
+Un assistente AI che lavora nei tuoi progetti.
+Projelerinizde çalışan bir yapay zekâ yardımcısı.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustCode'dan projenin dosyalarını okumasını, yazmasını veya düzeltmesini isteyin: tercih ettiğiniz modeli (Gemini, Groq, OpenRouter, OpenAI veya uyumlu bir sunucu) sizin anahtarınızla kullanır ve her değişiklik ile komut önce onayınızdan geçer. justScript ile yazıldı: Mağaza onu deposunun justos/ klasöründen indirir.
+
+La posta elettronica, con calendario e rubrica.
+Takvim ve kişilerle e-posta.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird her hesabın (Gmail, Outlook, kendinizinki) postasını okur ve yazar; filtreler, takvim ve kişiler içerir. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Legge PDF e documenti da stampare.
+PDF ve yazdırılabilir belgeleri okur.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince; PDF, PostScript, DjVu ve çizgi romanları (.cbz) arama, yer imi ve notlarla açar. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Hafif hesap tablosu; Excel dosyalarını açar.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric hızlı bir hesap tablosudur: formüller, grafikler; Excel dosyalarını (.xlsx, .xls) açar ve kaydeder. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Appunti a mano e firme sui PDF.
+El yazısı notlar ve PDF üzerine imzalar.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ serbest el notları alır ve PDF'lerin üzerine yazar veya imza atar. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Un editor di testo semplice e veloce.
+Basit, hızlı bir metin düzenleyici.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad metin dosyalarını sekmeler, arama ve kod renklendirmeyle açar ve düzenler. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Un ambiente per scrivere codice, leggero.
+Kod yazmak için hafif bir ortam.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany onlarca dilde renklendirme, tamamlama ve derlemeyle kod yazar. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Trasferisce file con FTP e SFTP.
+FTP ve SFTP ile dosya aktarır.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla bilgisayarı bir FTP, FTPS veya SFTP sunucusuna bağlar ve iki yönde dosya kopyalar. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Controlla da qui un altro computer.
+Buradan başka bir bilgisayarı yönetin.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina başka bir bilgisayarın masaüstünü RDP (Windows), VNC veya SSH ile açar. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Guarda le foto, veloce.
+Fotoğraflara hızlıca bakın.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto bir klasördeki resimleri sırayla, tam ekran veya küçük resim olarak gösterir. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Oltre ottanta solitari con le carte.
+Seksenden fazla iskambil falı oyunu.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider ve seksen tek kişilik kart oyunu daha. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Cerca testo in migliaia di file, velocissimo.
+Binlerce dosyada çok hızlı metin arar.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep bir klasördeki her dosyada, .gitignore'a uyarak düzenli ifade arar. Örnek: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Dosya ve klasörleri adla bulur.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+find yerine basit, hızlı bir seçenek. Örnek: fd .txt
+
+Mostra i file con i colori della sintassi.
+Dosyaları sözdizimi renkleriyle gösterir.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+cat gibi, ama sözdizimi vurgulama ve satır numaralarıyla. Örnek: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Renkli bir onaltılık görüntüleyici.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Bir dosyanın ikili içeriğini bayt türüne göre renklendirerek onaltılık gösterir.
+
+Trova e sostituisci, facile.
+Kolayca bul ve değiştir.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Dosyalardaki metni basit bir sözdizimiyle değiştirir. Örnek: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Etkileşimli bulanık arama.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Yazdıkça metin listelerini süzer. Örnek: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+JSON için İsviçre çakısı.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Komut satırından JSON verisini okur, süzer ve dönüştürür.
+
+jq per YAML, JSON e XML.
+YAML, JSON ve XML için jq.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+YAML, JSON, XML ve TOML dosyalarını okur ve düzenler.
+
+Richieste web dal terminale.
+Terminalden web istekleri.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Kullanışlı bir HTTP istemcisi: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Terminalde Markdown okuyun.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Markdown dosyalarını başlık, liste ve renklerle gösterir. Örnek: glow README.md
+
+Quanto spazio occupano le cartelle.
+Klasörler ne kadar yer kaplıyor.
+
+Un du più chiaro, con barre: dust sys:/home
+Çubuklu, daha anlaşılır bir du: dust sys:/home
+
+Conta le righe di codice.
+Kod satırlarını sayar.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Bir projenin dillere göre istatistikleri: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Modern bir dosya listesi.
+
+Come ls, con colori, icone e albero: eza --tree
+ls gibi, renkler, simgeler ve ağaç görünümüyle: eza --tree
+
+Differenze tra file, leggibili.
+Dosyalar arasında okunaklı farklar.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+İki dosya arasındaki farkları renk ve vurgulamayla gösterir.
+
+Esempi pratici dei comandi.
+Pratik komut örnekleri.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr sayfaları: yüzlerce komut için kısa örnekler. Örnek: tldr tar
+
+Un editor di testo nel terminale.
+Terminalde metin düzenleyici.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Fare desteği ve tanıdık kısayollarla (Ctrl+S, Ctrl+Q) modern bir düzenleyici.
+
+Gestore di file nel terminale.
+Terminalde dosya yöneticisi.
+
+Sfoglia le cartelle con la tastiera.
+Klasörlere klavyeyle göz atın.
+
+La versione Windows di jq.
+jq'nun Windows sürümü.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Windows için derlenmiş aynı jq: justOS onu winrun ile çalıştırır.
+
+ripgrep compilato per Windows.
+Windows için derlenmiş ripgrep.
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep'in Windows (MinGW) sürümü.
+
+Registra e modifica l'audio, traccia per traccia.
+Sesi iz iz kaydedin ve düzenleyin.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity mikrofondan veya ses kartından kayıt yapar, izleri keser, birleştirir ve karıştırır, gürültü giderir, hız ve perde değiştirir; WAV, MP3, OGG ve FLAC kaydeder. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Scrivi spartiti e ascoltali.
+Nota yazın ve dinleyin.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore her çalgı için partisyon yazar: notalar, akorlar, sözler, gitar tabı; kendi sesleriyle çalar, yazdırır ve PDF, MusicXML ve MIDI olarak dışa aktarır. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Converte e taglia audio e video.
+Ses ve video dönüştürür ve keser.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg hemen her ses ve video biçimini (MP4, MKV, WebM, MP3, WAV…) dönüştürür, keser, boyutlandırır ve akış videolarını indirir. Penceresi yoktur: uygulamalar (JustClip ve JustConvert gibi) ve Terminal kullanır. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Converte e ridimensiona le immagini.
+Resimleri dönüştürür ve boyutlandırır.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick resimleri PNG, JPEG, WebP, GIF, TIFF ve diğer biçimler arasında dönüştürür, boyutlandırır, döndürür ve sıkıştırır. Penceresi yoktur: uygulamalar (JustClip ve JustConvert gibi) ve Terminal kullanır. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Converte i documenti tra Markdown, Word e HTML.
+Belgeleri Markdown, Word ve HTML arasında dönüştürür.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc belgeleri Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX ve birçok biçim arasında dönüştürür. Penceresi yoktur: uygulamalar (JustClip ve JustConvert gibi) ve Terminal kullanır. Debian 13 arşivinden, Debian imzalı: Mağaza gereken paketleri de indirip dpkg ile yükler.
+
+Scopri tutte le caselle senza far saltare una mina.
+Mayına basmadan tüm kareleri açın.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Fareyle çizin ve boyayın: fırçalar, şekiller, renkler ve boya kovası.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Ünlü sayı bulmacası: 2048'e kadar eş karoları birleştirin.
+
+Mangia le mele e cresci, senza morderti la coda.
+Kuyruğunuzu ısırmadan elmaları yiyin ve büyüyün.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Her satır, sütun ve kutuda 1'den 9'a sayılar.
+
+Il gioco del tris contro il computer.
+Bilgisayara karşı XOX.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} size {} göndermek istedi, ama yeterli alan yok
+
+Registrazione
+Kayıt
+
+Invia al telefono
+Telefona gönder
+
+Invio a {}
+{} cihazına gönderiliyor
+
+Roma
+Roma
+
+Londra
+Londra
+
+Lisbona
+Lizbon
+
+Parigi
+Paris
+
+Berlino
+Berlin
+
+Zurigo
+Zürih
+
+Atene
+Atina
+
+Bucarest
+Bükreş
+
+Mosca
+Moskova
+
+Il Cairo
+Kahire
+
+Pechino
+Pekin
+
+San Paolo
+São Paulo
+
+parola
+sözcük
+
+parole
+sözcük
+
+carattere
+karakter
+
+caratteri
+karakter
+
+riga
+satır
+
+righe
+satır
+
+processore
+işlemci
+
+processori
+işlemci
+
+volta
+eşleşme
+
+volte
+eşleşme
+
+brano
+şarkı
+
+brani
+şarkı
+
+Invia a {}
+Gönder: {}
+
+Invia appunti
+Panoyu gönder
+
+Appunti inviati al telefono
+Pano telefona gönderildi
+
+gli appunti sono vuoti
+pano boş
+
+testo troppo lungo
+metin çok uzun
+
+CONNESSI
+BAĞLI
+
+ABBINATI
+EŞLEŞTİRİLMİŞ
+
+batteria {}% in carica
+pil %{} şarj oluyor
+
+batteria {}%
+pil %{}
+
+guarda lo schermo
+ekranı izliyor
+
+elenca i comandi, o ne spiega uno
+komutları listeler veya birini açıklar
+
+elenca i file di una cartella (anche: dir)
+bir klasörün dosyalarını listeler (ayrıca: dir)
+
+cambia la cartella corrente
+geçerli klasörü değiştirir
+
+mostra un file di testo (anche: type)
+bir metin dosyasını gösterir (ayrıca: type)
+
+mostra i byte di un file in esadecimale
+bir dosyanın baytlarını onaltılık gösterir
+
+riscrive un file con un testo
+dosyanın üzerine metin yazar
+
+aggiunge una riga di testo a un file
+dosyaya bir satır metin ekler
+
+crea una cartella (anche quelle intermedie)
+klasör oluşturur (ara klasörlerle birlikte)
+
+elimina un file o una cartella (anche: del)
+dosya veya klasör siler (ayrıca: del)
+
+rinomina o sposta dentro lo stesso volume
+aynı birim içinde yeniden adlandırır veya taşır
+
+copia un file
+dosya kopyalar
+
+elenca i volumi montati
+bağlı birimleri listeler
+
+elenca dischi e partizioni
+diskleri ve bölümleri listeler
+
+crea un volume JustFS su un disco
+bir diskte JustFS birimi oluşturur
+
+cerca errori in un volume
+bir birimde hata arar
+
+smonta un volume (prima di togliere il disco)
+birimi ayırır (diski çıkarmadan önce)
+
+elenca i dispositivi e i loro driver
+aygıtları ve sürücülerini listeler
+
+gestisce i driver
+sürücüleri yönetir
+
+mostra o cambia il layout della tastiera
+klavye düzenini gösterir veya değiştirir
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: bağdaştırıcı, aygıtlar, eşleştirme
+
+quanta memoria è in uso
+ne kadar bellek kullanılıyor
+
+programmi e thread in esecuzione
+çalışan programlar ve iş parçacıkları
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+bir Linux programının bekleyen sinyalleri ve iş parçacığı maskeleri (pid yoksa: bekleyen sinyali olan programlar)
+
+termina un programma
+bir programı sonlandırır
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+Ctrl+Z ile askıya alınan veya bg ile sürdürülen programlar
+
+riprende in primo piano un programma sospeso
+askıdaki programı ön planda sürdürür
+
+fa ripartire un programma sospeso senza aspettarlo
+askıdaki programı beklemeden sürdürür
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+her işlemcinin ne çalıştırdığı ve programların yol açtığı TLB temizlemeleri
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+çekirdeğin kilit beklediği ve muteks'leri en uzun tuttuğu yerler
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+bir Linux programının iş parçacığının yeri (kitaplık+ofset), örneklenir; busy: en meşgul dört tane
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+birkaç saniyede (2): her işlemcinin boşta kalma süresi, en meşgul iş parçacıkları, Linux programlarının sistem çağrıları
+
+le porte di messaggi con un nome, e di chi sono
+adlı ileti bağlantı noktaları ve sahipleri
+
+cosa possono usare le app fuori dalla loro sandbox
+uygulamaların korumalı alan dışında neleri kullanabileceği
+
+gli aggiornamenti delle app installate
+yüklü uygulamaların güncellemeleri
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS güncellemeleri: iki sistem yuvası
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI donanım yazılımının önyükleme girdileri; next: bir sonraki açılışta, bir kez kullanılacak olan
+
+installa justOS su un disco di questo computer, cancellandolo
+justOS'u bu bilgisayardaki bir diske, diski silerek yükler
+
+prova a spostare e copiare file come quando li trascini
+dosyaları sürükler gibi taşımayı ve kopyalamayı dener
+
+avvia un programma (basta anche: <programma>)
+bir program başlatır (yalnızca <program> da olur)
+
+le linee di interrupt e gli interrupt a messaggio
+kesme hatları ve ileti sinyalli kesmeler
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+ağ arabirimleri ve adresler; elle veya DHCP'den adres
+
+manda richieste ICMP echo
+ICMP yankı istekleri gönderir
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi ağları: tara, bağlan, unut
+
+cerca l'indirizzo di un nome di host
+bir ana makine adının adresini arar
+
+scarica dal web (http e https)
+web'den indirir (http ve https)
+
+la somma SHA-256 di un file
+bir dosyanın SHA-256 toplamı
+
+informazioni su questo computer
+bu bilgisayar hakkında bilgiler
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+pil, sıcaklıklar ve donanım yazılımı (ACPI); sim: arayüzü denemek için sahte pil
+
+data e ora
+tarih ve saat
+
+il fuso orario e l'ora dalla rete
+saat dilimi ve ağdan saat
+
+da quanto tempo il computer è acceso
+bilgisayarın ne kadar süredir açık olduğu
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+sistem günlüğü, son oturumun veya çökmenin de; save USB belleklere yazar
+
+mostra sullo schermo i messaggi di debug
+hata ayıklama iletilerini ekranda gösterir
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+Linux programlarının sistem çağrılarını günlüğe yazar: yalnızca başarısızlar, bazıları veya bir iş parçacığınınkiler
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+bundan sonra başlatılan Linux programlarının ortamı
+
+scrive un testo
+bir metin yazdırır
+
+mostra una notifica sulla scrivania
+masaüstünde bildirim gösterir
+
+rallenta le animazioni della barra (per filmarle)
+çubuk animasyonlarını yavaşlatır (filme almak için)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+masaüstünde sahte bir USB bellek (ekran görüntüleri için)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+dokunmatik yüzeyde üç parmak gibi, dx ve dy µm kaydırılır (sağ ve aşağı pozitif); end parmakları kaldırır
+
+mostra il testo degli appunti, o ci mette quello dato
+panodaki metni gösterir veya verileni panoya koyar
+
+pulisce lo schermo (anche: cls)
+ekranı temizler (ayrıca: cls)
+
+riavvia il computer (anche: reboot)
+bilgisayarı yeniden başlatır (ayrıca: reboot)
+
+spegne il computer (anche: off)
+bilgisayarı kapatır (ayrıca: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+belleğe güç vererek askıya alır (ayrıca: sleep): RAM'e (S3) veya güç açıkken (s2idle); bir tuşla, güç düğmesiyle veya verilen saniye sonunda uyanır
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+Mağaza'dan program yükler (ayrıca: pkg); .deb dosyası dpkg'ye gider
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian paketleri: bir .deb dosyasını gerekenleriyle Debian arşivinden (apt gibi) veya adıyla bir paketi yükler; .deb'e çift tıklamak pencereyle aynısını yapar
+
+rimuove un programma installato dal Negozio
+Mağaza'dan yüklenen bir programı kaldırır
+
+riproduce un file audio
+bir ses dosyası çalar
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+bir nota çalar (değer verilmezse: 500 ms 440 Hz)
+
+mostra o cambia il volume
+ses düzeyini gösterir veya değiştirir
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+ses çıkışları (hoparlörler, Bluetooth kulaklıklar): listeler veya sistemin nereden çalacağını seçer
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: yakındaki aygıtlar, onlara dosya ve metin, geleni kabul etme veya reddetme
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: bağlı ve eşleştirilmiş telefonlar, eşleştirme kodu, telefona dosya gönderme ve çaldırma
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+bilgisayarın adı: gösterir, değiştirir veya onu gönderen DHCP paketini denetler
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+arayüz dilinin kataloğunda eksik olan çizilmiş metinler (çeviri testi için)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+ilk açılış kurulumu: ne kadar ilerledi veya sormadan bitmiş sayar (otomatik testler için)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profiller (Base, Studio, Dev Kit): hangileri var, hangileri seçili, programların yüklenmesi ne durumda; birini ekler veya başarısız olanları yeniden dener
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+ekran çözünürlüklerini listeler, birine geçer, arayüz boyutunu veya monitör dizilimini değiştirir
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+arayüzün son saniyede kaç kare çizdiği; veya saniyedeki en yüksek değeri ayarlar
+
+<disco> <etichetta>
+<disk> <etiket>
+
+<file> <testo>
+<dosya> <metin>
+
+<host> [numero]
+<ana makine> [sayı]
+
+<nome>
+<ad>
+
+<percorso>
+<yol>
+
+<programma> [argomenti]
+<program> [bağımsız değişkenler]
+
+<testo>
+<metin>
+
+<tid>|busy [campioni]
+<tid>|busy [örnek]
+
+<titolo> <testo> [icona]
+<başlık> <metin> [simge]
+
+[-r] <percorso>
+[-r] <yol>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[AD=değer | AD=]
+
+[add <profilo> | retry]
+[add <profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <uygulama> <izin> | who <program> | prompt <ad> <izin>]
+
+[comando]
+[komut]
+
+[idle | ram] [secondi] | check
+[idle | ram] [saniye] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disk> [--yes-erase <kod>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <dosya.deb> | get [-y] <ad> | update | remove <ad>]
+
+[list | set <zona> | sync | test]
+[list | set <dilim> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <adres>/<önek> <yönlendirici> [dns] | auto | test]
+
+[next <voce>]
+[next <girdi>]
+
+[nome | check]
+[ad | check]
+
+[nome]
+[ad]
+
+[numero]
+[sayı]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <dosya> | ring | forget <telefon>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <aygıt> <dosya> | text <aygıt> <metin> | accept | decline]
+
+[percorso]
+[yol]
+
+[righe]
+[satır]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <ağ> [parola] | disconnect | forget <ağ> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <aygıt>|on|off]
+
+[secondi]
+[saniye]
+
+[testo]
+[metin]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [yol] | eval <yol> [n...] | sim <yüzde> [charging] | off]
+
+slow <volte> | normal
+slow <kat> | normal
+
+usb <nome> | usb off
+usb <ad> | usb off
+
+Menu Start
+Başlat Menüsü
+
+troppi file
+çok fazla dosya
+
+troppi processi
+çok fazla işlem
+
+{} ({} file)
+{} ({} dosya)
+
+{} file
+{} dosya
+
+nessuna risposta
+yanıt yok
+
+file cambiato
+dosya değişti
+
+niente da inviare
+gönderilecek bir şey yok
+
+non ricevuto
+alınamadı
+
+risposta strana
+beklenmeyen yanıt
+
+spazio esaurito
+yer kalmadı
+
+Scaricati pieno
+İndirilenler dolu
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, derleyiciler (C, C++, Rust, Go, Java, Python, JavaScript ve daha fazlası: compila <dosya> derler ve çalıştırır) ve terminal araçları (ripgrep, fd, delta, jq). Yakında: açılır terminal, arayüz denetçisi, Dosyalar klasörlerinde Git durumu ve Ayarlar'da SSH anahtarları.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS logosu ve sistem bilgileri (ayrıca: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+donanım yazılımı izin veriyorsa klavye arka ışığı
+
+[livello | on | off | up | down]
+[düzey | on | off | up | down]
+
+Widget di {}
+{} aracı
+
+Il widget di un'app
+Bir uygulamanın aracı
+
+L'app non lo mostra più
+Uygulama artık onu göstermiyor
+
+Pacchetti Debian: {}.
+Debian paketleri: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian paketleri: {} ve {} tane daha.
+
+Pacchetti aggiornati
+Paketler güncellendi
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <dosya.deb> | get [-y] <ad> | update | upgrade [-y] | remove <ad>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Yeni sürümü olan Debian paketleri: {}. Terminalde: deb upgrade.
+
+Cavo scollegato
+Kablo takılı değil
+
+[previous | crash] [righe] | save
+[previous | crash] [satır] | save
+
+justOS si era bloccato
+justOS çökmüştü
+
+justOS non è stato spento
+justOS düzgün kapatılmadı
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Önceki oturumun günlüğü sys:/system/log/crash.log dosyasında
+
+Non è un file audio che si può ascoltare
+Çalınabilir bir ses dosyası değil
+
+Questo tipo di file audio non è supportato
+Bu tür ses dosyası desteklenmiyor
+
+Il file audio è rovinato
+Ses dosyası bozuk
+
+programmi Linux sul disco di installazione: {}
+Kurulum diskindeki Linux programları: {}
+
+i programmi Linux non sono aperti
+Linux programları açık değil
+
+programmi Linux: {}: {}
+Linux programları: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Ana monitörün: diğerleri kendininkini kullanır
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{} baytlık sektörler: justOS 512 veya 4096 baytlık sektörlü disklere kurulur
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096 baytlık sektörler: bilgisayar bunu yalnızca UEFI modunda başlatabilir ve justOS şimdi BIOS'tan başlatıldı
+
+justOS userà i primi {} dei {} del disco
+justOS diskteki {2} alanın ilk {1} kadarını kullanacak
+
+Panoramica
+Genel Bakış
+
+Memoria
+Bellek
+
+Archiviazione
+Depolama
+
+Dispositivi
+Aygıtlar
+
+Aggiornamenti
+Güncellemeler
+
+Sistema
+Sistem
+
+Processore
+İşlemci
+
+Schermo
+Ekran
+
+Grafica
+Grafik
+
+Framebuffer del firmware
+Donanım yazılımı çerçeve arabelleği
+
+Nessuno
+Yok
+
+Energia
+Güç
+
+Avvio sicuro
+Güvenli Önyükleme
+
+Spento
+Kapalı
+
+Acceso da
+Açık kalma süresi
+
+  {}: {} liberi su {} ({})\n
+  {1}: {3} alanın {2} kadarı boş ({4})\n
+
+Copiate
+Kopyalandı
+
+Copia le informazioni
+Bilgileri Kopyala
+
+Scritto da zero, in Rust · © just
+Sıfırdan Rust ile yazıldı · © just
+
+{} in tutto
+toplam {}
+
+In uso
+Kullanımda
+
+Quello che il sistema e le app tengono.
+Sistemin ve uygulamaların tuttuğu.
+
+Cache dei dischi
+Disk önbelleği
+
+File letti di recente: si libera da sola quando serve.
+Son okunan dosyalar: gerektiğinde kendiliğinden boşalır.
+
+Libera
+Boş
+
+Pronta per le app.
+Uygulamalar için hazır.
+
+{} volumi · {} liberi su {}
+{1} birim · {3} alanın {2} kadarı boş
+
+{} liberi su {}{}
+{2} alanın {1} kadarı boş{3}
+
+In memoria: si svuota allo spegnimento
+Bellekte: kapatınca boşalır
+
+{} dispositivi, tutti con un driver
+{} aygıt, hepsinin sürücüsü var
+
+Tutti
+Tümü
+
+Senza driver
+Sürücüsüz
+
+Tutti hanno un driver
+Hepsinin sürücüsü var
+
+Ogni dispositivo di questo computer funziona con justOS.
+Bu bilgisayardaki her aygıt justOS ile çalışıyor.
+
+Classe
+Sınıf
+
+Revisione
+Düzeltme
+
+Nessun driver per questo dispositivo.
+Bu aygıt için sürücü yok.
+
+gestito dal sistema
+sistem yönetiyor
+
+Non ancora controllato
+Henüz denetlenmedi
+
+Cerca se c'è una versione nuova di justOS.
+justOS'un yeni sürümünü denetleyin.
+
+justOS è aggiornato
+justOS güncel
+
+La {} è l'ultima versione.
+{} en son sürüm.
+
+C'è una versione nuova
+Yeni bir sürüm var
+
+justOS {} è pronto da installare.
+justOS {} yüklenmeye hazır.
+
+justOS {} è nelle release su GitHub.
+justOS {}, GitHub'daki sürümlerde.
+
+Scarico
+İndiriliyor
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} (%{})
+
+Installo
+Yükleniyor
+
+Scrivo justOS {} accanto a questo sistema… {}%
+justOS {} bu sistemin yanına yazılıyor… %{}
+
+Pronto al riavvio
+Yeniden başlatmaya hazır
+
+justOS {} parte al prossimo riavvio.
+justOS {} sonraki yeniden başlatmada açılır.
+
+Non riuscito
+Başarısız
+
+Riavvia ora
+Şimdi Yeniden Başlat
+
+Cerca aggiornamenti
+Güncellemeleri Denetle
+
+Annulla
+İptal
+
+Passa a
+Şuna geç
+
+Torna a
+Şuna dön
+
+Le due copie di justOS
+justOS'un iki kopyası
+
+ (in prova: se non parte, si torna indietro)
+ (deneme: açılmazsa geri dönülür)
+
+L'altra
+Diğeri
+
+Al riavvio
+Yeniden başlatınca
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Güncelleme diğer kopyaya yazılır: kullanılan olduğu gibi kalır.
+
+Modifica
+Düzen
+
+Vista
+Görünüm
+
+Info sistema
+Bu Bilgisayar Hakkında
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Yalnızca aygıt aynı kodu gösteriyorsa eşleştirin.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Kodu aygıta yazıp orada Enter'a basın. Bu pencere kendiliğinden kapanır.
+
+Scrivi il codice che mostra il dispositivo.
+Aygıtın gösterdiği kodu girin.
+
+Associa
+Eşleştir
+
+Errore
+Hata
+
+Troppo grande
+Çok büyük
+
+Non si divide per zero
+Sıfıra bölünemez
+
+Solo interi da 0 a 40
+Yalnızca 0 ile 40 arası tam sayılar
+
+Base
+Temel
+
+Scientifica
+Bilimsel
+
+Cronologia
+Geçmiş
+
+un clic riprende il risultato.
+sonucu yeniden kullanmak için tıklayın.
+
+Cancella la cronologia
+Geçmişi Temizle
+
+Calcolatrice
+Hesap Makinesi
+
+Copia il risultato
+Sonucu Kopyala
+
+Incolla
+Yapıştır
+
+Cancella
+Temizle
+
+Lunedì
+Pazartesi
+
+Martedì
+Salı
+
+Mercoledì
+Çarşamba
+
+Giovedì
+Perşembe
+
+Venerdì
+Cuma
+
+Sabato
+Cumartesi
+
+Domenica
+Pazar
+
+Blu
+Mavi
+
+Verde
+Yeşil
+
+Arancio
+Turuncu
+
+Viola
+Mor
+
+Rosso
+Kırmızı
+
+Giallo
+Sarı
+
+Tutto il giorno
+Tüm gün
+
+Capodanno
+Yılbaşı
+
+Epifania
+Epifani
+
+Festa della Liberazione
+Kurtuluş Günü
+
+Festa del Lavoro
+Emek ve Dayanışma Günü
+
+Festa della Repubblica
+Cumhuriyet Bayramı
+
+Ferragosto
+Meryem Ana'nın Göğe Kabulü
+
+Ognissanti
+Azizler Günü
+
+Immacolata
+Lekesiz Gebelik Bayramı
+
+Natale
+Noel
+
+Pasqua
+Paskalya
+
+Lunedì dell'Angelo
+Paskalya Pazartesisi
+
+Oggi
+Bugün
+
+Domani
+Yarın
+
+Scrivi un titolo
+Bir başlık girin
+
+L'ora d'inizio non va (es. 9:30)
+Başlangıç saati geçersiz (ör. 9:30)
+
+Nessun evento
+Etkinlik yok
+
+Invio per aggiungerne uno
+Eklemek için Enter
+
+Nuovo evento
+Yeni Etkinlik
+
+Mese
+Ay
+
+Settimana
+Hafta
+
+Modifica evento
+Etkinliği Düzenle
+
+Titolo
+Başlık
+
+Giorno
+Gün
+
+A un'ora
+Belirli saatte
+
+Dura tutto il giorno, senza un orario.
+Tüm gün sürer, saati yoktur.
+
+Dalle
+Başlangıç
+
+Colore
+Renk
+
+Elimina
+Sil
+
+Salva
+Kaydet
+
+Evento
+Etkinlik
+
+Vai a oggi
+Bugüne Git
+
+Calendario
+Takvim
+
+Fotocamera
+Kamera
+
+Non salvata: {}
+Kaydedilmedi: {}
+
+Usare la fotocamera?
+Kamera kullanılsın mı?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Kamera onu yalnızca penceresi açıkken kullanır.
+
+Consenti
+İzin Ver
+
+Non consentire
+İzin Verme
+
+La fotocamera non è consentita
+Kameraya izin verilmiyor
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Bunu Ayarlar › Gizlilik › Kamera bölümünden değiştirebilirsiniz.
+
+Nessuna fotocamera trovata
+Kamera bulunamadı
+
+La fotocamera si sta avviando…
+Kamera başlatılıyor…
+
+Collega una webcam USB: si accende da sola.
+Bir USB web kamerası takın: kendiliğinden açılır.
+
+Sono le {}.
+Saat {}.
+
+Sveglia
+Alarm
+
+Ora del mondo
+Dünya Saati
+
+Sveglie
+Alarmlar
+
+Cronometro
+Kronometre
+
+Timer
+Zamanlayıcı
+
+lunedì
+Pazartesi
+
+martedì
+Salı
+
+mercoledì
+Çarşamba
+
+giovedì
+Perşembe
+
+venerdì
+Cuma
+
+sabato
+Cumartesi
+
+domenica
+Pazar
+
+Una volta
+Bir kez
+
+Ogni giorno
+Her gün
+
+Giorni feriali
+Hafta içi
+
+Fine settimana
+Hafta sonu
+
+tra meno di un minuto
+bir dakikadan az sonra
+
+Il tempo è scaduto.
+Süre doldu.
+
+Nessuna città
+Şehir yok
+
+1 città
+1 şehir
+
+{} città
+{} şehir
+
+Aggiungi una città con il tasto + (o Ctrl+N).
++ düğmesiyle (veya Ctrl+N) bir şehir ekleyin.
+
+Ieri
+Dün
+
+Aggiungi una città
+Şehir Ekle
+
+Cerca una città
+Şehir ara
+
+Nessuna città trovata
+Şehir bulunamadı
+
+La prossima suona alle {}, {}
+Sonraki alarm: {}, {}
+
+Nessuna sveglia
+Alarm yok
+
+Nessuna sveglia attiva
+Açık alarm yok
+
+Aggiungine una con il tasto + (o Ctrl+N).
++ düğmesiyle (veya Ctrl+N) bir tane ekleyin.
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Alarmlar Saat açıkken (küçültülmüş olsa da) çalar.
+
+Modifica sveglia
+Alarmı Düzenle
+
+Nuova sveglia
+Yeni Alarm
+
+Ora non valida
+Geçersiz saat
+
+Ora
+Saat
+
+Nome
+Ad
+
+Ripeti
+Yinele
+
+Ferma
+Durdur
+
+In corso
+Çalışıyor
+
+Premi Spazio per partire
+Başlatmak için Boşluk tuşuna basın
+
+Fermo
+Durduruldu
+
+Giro
+Tur
+
+Azzera
+Sıfırla
+
+Stop
+Durdur
+
+Avvia
+Başlat
+
+Tempo del giro
+Tur süresi
+
+Totale
+Toplam
+
+Il tempo è scaduto
+Süre doldu
+
+In pausa
+Duraklatıldı
+
+Pausa
+Duraklat
+
+Riprendi
+Sürdür
+
+Non valido: prova 7:30 o 90
+Geçersiz: 7:30 veya 90 deneyin
+
+File
+Dosya
+
+Aggiungi una città o una sveglia
+Şehir veya Alarm Ekle
+
+Orologio
+Saat
+
+Spento: i telefoni non trovano questo computer
+Kapalı: telefonlar bu bilgisayarı bulamaz
+
+Codice per abbinare {}
+{} eşleştirme kodu
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Telefonunuzda, aynı Wi-Fi ağındayken JustOS Link'i açın ve bu bilgisayara dokunun.
+
+Accendi Link per collegare un telefono.
+Telefon bağlamak için Link'i açın.
+
+ · guarda lo schermo
+ · ekrana bakın
+
+Invia file
+Dosya Gönder
+
+Squilla
+Çaldır
+
+{} {} · {} di {}
+{} {} · {} / {}
+
+Invio
+Gönderiliyor
+
+Ricezione
+Alınıyor
+
+Dimentica
+Unut
+
+L'app per Android: justos.dev/link
+Android uygulaması: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Tarayıcıda: http://{}:{} · uygulama: justos.dev/link
+
+telefono non connesso
+telefon bağlı değil
+
+percorso non valido
+geçersiz yol
+
+file non trovato
+dosya bulunamadı
+
+{} è connesso
+{} bağlandı
+
+Codice per {}: {}
+{} için kod: {}
+
+{} non inviato
+{} gönderilemedi
+
+{} non trovato
+{} bulunamadı
+
+ci mette troppo
+çok uzun sürüyor
+
+non riesco a preparare la cartella di lavoro
+çalışma klasörü hazırlanamıyor
+
+dpkg non c'è in questo sistema
+dpkg bu sistemde yok
+
+dpkg non parte: {}
+dpkg başlamıyor: {}
+
+{}: non è una cartella dello store
+{}: bir mağaza klasörü değil
+
+non riesco a estrarre l'archivio: {}
+arşiv ayıklanamıyor: {}
+
+non riesco a togliere {}: {}
+{} kaldırılamıyor: {}
+
+Non riesco a leggere il pacchetto: {}.
+Paket okunamıyor: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Dosya geçerli bir Debian paketi değil veya bozuk.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Bu paket 32 bit (i386) programlar için: justOS yalnızca amd64 veya “all” paketlerini yükler.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Bu paket başka bir işlemci türü için ({}): justOS yalnızca amd64 veya “all” paketlerini yükler.
+
+nome di pacchetto non valido
+geçersiz paket adı
+
+«{}» fa parte del sistema: non si toglie
+“{}” sistemin parçası: kaldırılamaz
+
+«{}» non è installato
+“{}” yüklü değil
+
+un'altra installazione è in corso
+başka bir yükleme sürüyor
+
+dpkg è finito con {}: {}
+dpkg {} ile bitti: {}
+
+Si scarica dall'archivio di Debian: {}
+Debian arşivinden indirilen: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+1 paket daha gerekiyor, indirilecek: {}
+
+Servono anche {} pacchetti, {} da scaricare
+{} paket daha gerekiyor, indirilecek: {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Canlı CD'de yeterli alan yok (yaklaşık {} boş alan gerekli): program eklemek için justOS'u bir diske yükleyin.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Yeterli alan yok: yaklaşık {} boş alan gerekli.
+
+«{}» è già installato, nella versione più recente ({})
+“{}” zaten yüklü, en son sürümde ({})
+
+non riesco a creare la cartella dei pacchetti
+paket klasörü oluşturulamıyor
+
+Scarico {} ({} di {})…
+{} indiriliyor ({} / {})…
+
+Non riesco ad avviare l'installazione: {}.
+Yükleme başlatılamıyor: {}.
+
+Copio i file…
+Dosyalar kopyalanıyor…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Başka bir yükleme sürüyor: bitmesini bekleyin.
+
+Lo scaricamento non è riuscito: {}.
+İndirme başarısız oldu: {}.
+
+«{}» non risulta installato dopo dpkg.
+“{}” dpkg'den sonra yüklü görünmüyor.
+
+Fatto
+Tamamlandı
+
+non trovo il file
+dosya bulunamıyor
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+paket sisteme kopyalanamıyor (yer mi kalmadı?)
+
+Scarico l'indice di {}: {} di {}
+{} dizini indiriliyor: {} / {}
+
+Leggo l'indice dei pacchetti…
+Paket dizini okunuyor…
+
+un altro pacchetto
+başka bir paket
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Bu paketin bir dosyası ({}) zaten “{}” paketine ait: üzerine yazmayacağım.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Yüklenemiyor: bu sisteme uymayan {} öğelerine bağlı.
+
+Non va d'accordo con «{}», che è già installato.
+Zaten yüklü olan “{}” ile çakışıyor.
+
+Lo spazio è finito durante l'installazione.
+Yükleme sırasında yer kalmadı.
+
+Il pacchetto è per un altro tipo di processore.
+Paket başka bir işlemci türü için.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Yüklemenin bir adımı (paketin bir betiği) başarısız oldu.
+
+L'installazione non è riuscita.
+Yükleme başarısız oldu.
+
+«{}» è installato
+“{}” yüklendi
+
+Lo trovi nel launcher.
+Onu başlatıcıda bulabilirsiniz.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Penceresi yok: Terminal'den “{}” komutuyla kullanın.
+
+Non ha una finestra né un comando da avviare.
+Penceresi ve başlatılacak komutu yok.
+
+«{}» è installato: lo trovi nel launcher.
+“{}” yüklendi: onu başlatıcıda bulabilirsiniz.
+
+«{}» è installato. {}
+“{}” yüklendi. {}
+
+Reinstalla
+Yeniden Yükle
+
+Aggiorna
+Güncelle
+
+Installa
+Yükle
+
+Chiudi
+Kapat
+
+Apri
+Aç
+
+È già installato, nella stessa versione.
+Aynı sürüm zaten yüklü.
+
+Ora c'è la versione {}: verrà sostituita.
+Şu an {} sürümü yüklü: değiştirilecek.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Debian arşivinden: imzalı dizin, denetlenmiş dosyalar.
+
+Installazione di «{}»
+“{}” yükleniyor
+
+Installazione
+Yükleme
+
+Leggo il pacchetto…
+Paket okunuyor…
+
+Cerco quello che gli serve…
+Gerekenler aranıyor…
+
+«{}» non si installa
+“{}” yüklenemiyor
+
+Non posso aprire il pacchetto
+Paket açılamıyor
+
+Un momento.
+Bir dakika.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Gereken bazı paketler eksik: Debian arşivinde aranıyor.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{} dizininde kendi anahtarından geçerli imza yok: kullanılmıyor
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{} dizininde geçerli Debian imzası yok: kullanılmıyor
+
+l'indice di {} non è firmato: non lo uso
+{} dizini imzalı değil: kullanılmıyor
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{} dizininin süresi dolmuş (veya saat ileride)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{} paket dizini imzalı olanla uyuşmuyor
+
+l'indice di {} è danneggiato
+{} dizini bozuk
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debian arşiv anahtarları eksik (debian-archive-keyring): indirilenler denetlenemiyor
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” için “{}” gerekiyor; o ne sistemde ne de Debian arşivinde var.
+
+, che è installato
+, yüklü olan
+
+non va d'accordo con
+şununla çakışıyor:
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: ona yer açmak için paket kaldırmayacağım.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+“{}” paketinin daha yeni bir sürümü gerekirdi, ama “{}” yüklü olanı ({}) istiyor.
+
+«{}» è per un altro tipo di processore ({}).
+“{}” başka bir işlemci türü için ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” sanal bir paket: birkaç paket onu sağlar, birini seçin
+
+«{}» non c'è nell'archivio di Debian
+“{}” Debian arşivinde yok
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+dizin “{}” için SHA-256 toplamı vermiyor: indirilmiyor
+
+«{}» scaricato non corrisponde all'indice firmato
+indirilen “{}” imzalı dizinle uyuşmuyor
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+indirilen paketler kaydedilemiyor (yer mi kalmadı?)
+
+Immagini
+Resimler
+
+Anteprima
+Önizleme
+
+Pagine web
+Web sayfaları
+
+Editor di testo
+Metin Düzenleyici
+
+Apri con Anteprima
+Önizleme ile aç
+
+Apri con Paint
+Paint ile aç
+
+Apri con Editor di testo
+Metin Düzenleyici ile aç
+
+Virtuale
+Sanal
+
+Nessuna
+Yok
+
+Gestione disco
+Disk Yönetimi
+
+Dischi
+Diskler
+
+Nessun disco
+Disk yok
+
+{} · {} · liberi {} su {}
+{1} · {2} · {4} alanın {3} kadarı boş
+
+Espelli
+Çıkar
+
+Sconosciuta
+Bilinmiyor
+
+{} · non montata
+{} · bağlı değil
+
+{}: non espulso ({})
+{}: çıkarılamadı ({})
+
+Faccine
+İfadeler
+
+Persone
+İnsanlar
+
+Cuori
+Kalpler
+
+Natura
+Doğa
+
+Cibo
+Yiyecek
+
+Attività
+Etkinlikler
+
+Viaggi
+Seyahat
+
+Oggetti
+Nesneler
+
+Simboli
+Simgeler
+
+Le emoji che scegli compaiono qui
+Seçtiğiniz emojiler burada görünür
+
+Niente negli appunti
+Panoda bir şey yok
+
+Quello che copi resta qui finché non spegni
+Kopyaladıklarınız bilgisayarı kapatana dek burada kalır
+
+Emoji e appunti
+Emoji ve Pano
+
+Appunti
+Pano
+
+Cancella tutto
+Tümünü Temizle
+
+Home
+Ana Klasör
+
+Scrivania
+Masaüstü
+
+Documenti
+Belgeler
+
+Scaricati
+İndirilenler
+
+Musica
+Müzik
+
+Video
+Videolar
+
+Cestino
+Çöp Kutusu
+
+Immagine
+Görüntü
+
+Documento di testo
+Metin belgesi
+
+Archivio
+Arşiv
+
+Codice sorgente
+Kaynak kodu
+
+Applicazione
+Uygulama
+
+Cartella
+Klasör
+
+Non si può spostare nel Cestino: {}
+Çöpe taşınamıyor: {}
+
+Non si può eliminare: {}
+Silinemiyor: {}
+
+Nuova cartella
+Yeni Klasör
+
+Nuova cartella {}
+Yeni Klasör {}
+
+Non si può creare: {}
+Oluşturulamıyor: {}
+
+Il file è vuoto
+Dosya boş
+
+Ovunque
+Her yerde
+
+Nessun risultato
+Sonuç yok
+
+Cerca nei file
+Dosya Ara
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Ada göre; yalnızca baş harflerle veya yazım hatasıyla bile. Tırnak içinde tam sözcükler. Metin dosyaları içeriğine göre de.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Hiçbir diskte bu adda veya bunu içeren bir şey yok.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+“{}” içinde bu adda veya bunu içeren bir şey yok. Her yerde aramayı deneyin.
+
+Progetti
+Projeler
+
+Nuova scheda
+Yeni Sekme
+
+Chiudi la scheda
+Sekmeyi Kapat
+
+Rinomina
+Yeniden Adlandır
+
+Sposta nel cestino
+Çöpe Taşı
+
+Seleziona tutto
+Tümünü Seç
+
+Cerca
+Ara
+
+Vai
+Git
+
+Cartella superiore
+Üst Klasör
+
+Scheda successiva
+Sonraki Sekme
+
+Risorse
+Yerler
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Sildikleriniz, Çöpü boşaltana kadar burada kalır.
+
+Il cestino è vuoto
+Çöp boş
+
+Trascina qui i file da copiare.
+Kopyalamak için dosyaları buraya sürükleyin.
+
+La cartella è vuota
+Klasör boş
+
+Elimina definitivamente
+Kalıcı Olarak Sil
+
+Sposta nel Cestino
+Çöpe Taşı
+
+Apri in una nuova scheda
+Yeni Sekmede Aç
+
+Mostra nella cartella
+Klasörde Göster
+
+Svuota il Cestino
+Çöpü Boşalt
+
+Tutti i tipi
+Tüm türler
+
+Cartelle
+Klasörler
+
+Archivi
+Arşivler
+
+Codice
+Kod
+
+Processi
+İşlemler
+
+Rete
+Ağ
+
+Disco
+Disk
+
+App
+Uygulamalar
+
+Programmi
+Programlar
+
+Termina
+Sonlandır
+
+ (nel dock)
+ (Dock'ta)
+
+Niente si chiama «{}».
+“{}” adında bir şey yok.
+
+Nessun processo
+İşlem yok
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Bellek {} / {} · Ağ {}/sn · Disk {}/sn · {} sa {} dk açık
+
+Utilizzo
+Kullanım
+
+Del sistema
+Sistem
+
+Cambi di contesto
+Bağlam değişimleri
+
+Dei programmi
+Programlar
+
+Di justOS
+justOS
+
+Ne usa di più
+En çok kullanan
+
+Nessuna scheda di rete
+Ağ bağdaştırıcısı yok
+
+1 scheda di rete
+1 ağ bağdaştırıcısı
+
+{} schede di rete
+{} ağ bağdaştırıcısı
+
+Ricevuti
+Alınan
+
+Inviati
+Gönderilen
+
+Stato
+Durum
+
+Connessa
+Bağlı
+
+Non connessa
+Bağlı değil
+
+Indirizzo fisico
+Fiziksel adres
+
+Letti
+Okunan
+
+Scritti
+Yazılan
+
+Lettura
+Okuma
+
+Scrittura
+Yazma
+
+Cache
+Önbellek
+
+Spazio in tutto
+Toplam alan
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Program hemen kapanır: kaydedilmemiş her şey kaybolur.
+
+Processo
+İşlem
+
+Passa all'app
+Uygulamaya Geç
+
+Chiudi la finestra
+Pencereyi Kapat
+
+Termina il programma
+Programı Sonlandır
+
+Nascondi i thread
+İş Parçacıklarını Gizle
+
+Mostra i thread
+İş Parçacıklarını Göster
+
+La mia musica
+Müziğim
+
+Suoni di justOS
+justOS Sesleri
+
+Tutti i brani
+Tüm Şarkılar
+
+Preferiti
+Favoriler
+
+Nessuna scheda audio: collegane una per ascoltare
+Ses kartı yok: dinlemek için bir tane bağlayın
+
+Libreria
+Kitaplık
+
+In riproduzione
+Şimdi Çalıyor
+
+Riproduci
+Oynat
+
+Casuale
+Karıştır
+
+Cerca un brano
+Şarkı ara
+
+Nessun brano
+Şarkı yok
+
+Nessun preferito
+Favori yok
+
+Premi il cuore accanto a un brano (o L).
+Şarkının yanındaki kalbe (veya L) basın.
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+MP3, FLAC veya WAV dosyalarınızı Müzik klasörüne koyun.
+
+Scegli un brano
+Bir şarkı seçin
+
+Controlli
+Denetimler
+
+Riproduci o metti in pausa
+Oynat veya Duraklat
+
+Brano successivo
+Sonraki Şarkı
+
+Brano precedente
+Önceki Şarkı
+
+Avanti di 10 secondi
+10 Saniye İleri
+
+Indietro di 10 secondi
+10 Saniye Geri
+
+Alza il volume
+Sesi Aç
+
+Abbassa il volume
+Sesi Kıs
+
+Brano
+Şarkı
+
+Aggiungi ai preferiti
+Favorilere Ekle
+
+Nuova nota
+Yeni Not
+
+Nessun altro testo
+Başka metin yok
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Notlar'a hoş geldiniz\n\nFikirlerinizi buraya yazın: ilk satır başlık olur ve her şey kendiliğinden kaydedilir.\n\nBazı kısayollar:\n• Ctrl+N yeni not\n• Ctrl+F tüm notlarda ara\n• Ctrl+L madde işaretli liste yapar\n• Ctrl+P notu üste sabitler\n
+
+Scrivi una nota…
+Bir not yazın…
+
+Fissate
+Sabitlenenler
+
+Prima
+Daha eski
+
+Nota
+Not
+
+Cerca nelle note
+Notlarda Ara
+
+Nessuna nota
+Not yok
+
+Premi Nuova nota per cominciare.
+Başlamak için Yeni Not'a basın.
+
+Nessuna nota aperta
+Açık not yok
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Soldan birini seçin veya yazmaya başlayın: not kendiliğinden oluşur.
+
+Nota fissata
+Sabitlenmiş not
+
+Ultima modifica
+Son düzenleme
+
+Salvata
+Kaydedildi
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Not Çöpe gider: oradan hâlâ geri yüklenebilir.
+
+Fissa in alto
+Üste Sabitle
+
+Elimina la nota
+Notu Sil
+
+Taglia
+Kes
+
+Copia
+Kopyala
+
+Elenco puntato
+Madde İşaretli Liste
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Kurşun kalem
+
+Pennello
+Fırça
+
+Evidenziatore
+Fosforlu kalem
+
+Gomma
+Silgi
+
+Riempimento
+Doldur
+
+Linea
+Çizgi
+
+Rettangolo
+Dikdörtgen
+
+Ellisse
+Elips
+
+Contagocce
+Damlalık
+
+Impossibile aprire l'immagine
+Görüntü açılamıyor
+
+Non salvato: {}
+Kaydedilmedi: {}
+
+Senza titolo
+Adsız
+
+Nuovo
+Yeni
+
+Apri…
+Aç…
+
+Salva con nome…
+Farklı Kaydet…
+
+Tutte le foto
+Tüm Fotoğraflar
+
+Preferite
+Favoriler
+
+Le mie immagini
+Resimlerim
+
+Sfondi
+Duvar Kağıtları
+
+È lo sfondo ora
+Artık duvar kağıdı bu
+
+Sfondo
+Duvar Kağıdı
+
+Piccole
+Küçük
+
+Medie
+Orta
+
+Grandi
+Büyük
+
+Nessuna preferita
+Favori yok
+
+Apri una foto e premi il cuore (o F).
+Bir fotoğraf açıp kalbe (veya F) basın.
+
+Nessuno sfondo
+Duvar kağıdı yok
+
+Gli sfondi di sistema non ci sono.
+Sistem duvar kağıtları eksik.
+
+Nessuna foto
+Fotoğraf yok
+
+{} di {}
+{} / {}
+
+Immagine non leggibile
+Okunamayan görüntü
+
+Il file è rovinato o è troppo grande.
+Dosya bozuk veya çok büyük.
+
+Tipo
+Tür
+
+Pixel
+Piksel
+
+Dimensione
+Boyut
+
+Modificata
+Değiştirilme
+
+Dove
+Konum
+
+Dettagli
+Ayrıntılar
+
+Miniature più grandi
+Daha Büyük Küçük Resimler
+
+Miniature più piccole
+Daha Küçük Küçük Resimler
+
+Aggiungi alle preferite
+Favorilere Ekle
+
+Informazioni
+Bilgi
+
+Chiudi la foto
+Fotoğrafı Kapat
+
+Salva come
+Farklı Kaydet
+
+Nome del file
+Dosya adı
+
+Nessun file
+Dosya yok
+
+{}: salva
+{}: kaydet
+
+{}: apri
+{}: aç
+
+Mai
+Asla
+
+Auto
+Otomatik
+
+Automatica
+Otomatik
+
+Non riuscito: {}
+Başarısız: {}
+
+Il tuo nome
+Adınız
+
+Nome del dispositivo
+Aygıt adı
+
+Configurazione iniziale
+İlk kurulum
+
+Risoluzione
+Çözünürlük
+
+Fuso orario
+Saat dilimi
+
+Indirizzo automatico
+Otomatik adres
+
+Disposizione
+Yerleşim
+
+Duplica
+Yansıt
+
+Dimensione interfaccia
+Arayüz boyutu
+
+Disposizione dei tasti
+Klavye düzeni
+
+Generale
+Genel
+
+Aspetto
+Görünüm
+
+Suono
+Ses
+
+Tastiera
+Klavye
+
+Data e ora
+Tarih ve Saat
+
+Blocco e password
+Kilit ve Parola
+
+Accessibilità
+Erişilebilirlik
+
+App predefinite
+Varsayılan Uygulamalar
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Kablosuz klavye ve fareler. Aygıtı eşleştirme moduna aldıktan sonra (genellikle bir düğmeyi basılı tutarak) arayın.
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Siz izin verene kadar uygulamaların izni yoktur: ilk gerektiğinde size sorarlar. Kararınızı burada değiştirebilirsiniz.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Ağ varken saat, yaz saati değişse bile kendiliğinden doğru kalır.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Ekranı daha iyi görmek ve justOS'u fiziksel klavye olmadan kullanmak için.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Güncelleme justOS'un diğer kopyasına yazılır: yeniden başlatana kadar kullanılan olduğu gibi kalır; yenisi açılmazsa kendiliğinden geri dönülür.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Her dosya türünü çift tıklamayla açan uygulama. Yalnızca bir kez için: Dosyalar'da sağ tık › Birlikte Aç.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Katıldığınız ağların parolaları bu bilgisayarda, uygulamaların erişemeyeceği yerde kalır. Bağlantı yokken justOS bilinen en güçlü ağa kendiliğinden bağlanır.
+
+Collega
+Bağlan
+
+Scollega
+Bağlantıyı Kes
+
+Neutro
+Nötr
+
+Turchese
+Turkuaz
+
+Arancione
+Turuncu
+
+Rosa
+Pembe
+
+Consentito
+İzin verildi
+
+Negato una volta: lo chiederà ancora una volta
+Bir kez reddedildi: bir kez daha soracak
+
+Negato
+Reddedildi
+
+Non ancora chiesto: lo chiederà quando serve
+Henüz sorulmadı: gerektiğinde soracak
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Bu bilgisayarda varsa, justOS'ta henüz sürücüsü yok.
+
+{} a {} · in attesa di un indirizzo
+{} → {} · adres bekleniyor
+
+Ricerca delle reti…
+Ağlar aranıyor…
+
+Rete conosciuta
+Bilinen ağ
+
+Dal router: {}/{}
+Yönlendiriciden: {}/{}
+
+Lo chiede al router appena c'è la rete
+Ağ olur olmaz yönlendiriciye sorar
+
+Scritto a mano qui sotto
+Aşağıya elle girildi
+
+Con il prefisso: 192.168.1.50/24
+Önek ile: 192.168.1.50/24
+
+Il router della rete
+Ağın yönlendiricisi
+
+Vuoto: il router
+Boş: yönlendirici
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Geçersiz adres: örneğin 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Girilen adresle uyuşmuyor
+
+Indirizzo salvato
+Adres kaydedildi
+
+Come ti saluta justOS
+justOS sizi nasıl selamlasın
+
+La rifai al prossimo avvio
+Sonraki açılışta yeniden çalıştır
+
+Versione
+Sürüm
+
+Tema
+Tema
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Pencereler, Dock ve çubuk. Otomatik: 07.00 - 19.00 arası açık tema
+
+Colore d'accento
+Vurgu rengi
+
+Pulsanti, interruttori e ciò che è selezionato
+Düğmeler, anahtarlar ve seçili öğeler
+
+Barra
+Çubuk
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Gizlenir: pencerenin altından çekilir; işaretçi alta gelince döner
+
+Dietro le finestre e nella schermata di blocco
+Pencerelerin arkasında ve kilit ekranında
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Donanım yazılımı belirler: hiçbir video sürücüsü değiştiremez.
+
+Testo e finestre più grandi
+Daha büyük metin ve pencereler
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+%125 için en az 1000 × 750 ekran gerekir
+
+Fluidità
+Akıcılık
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Saniyedeki en yüksek kare (Otomatik: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Hepsi aynı masaüstünü gösterir
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Ana monitör yapmak için dokunun: saat ve Dock orada durur
+
+Il monitor a sinistra passa a destra
+Soldaki monitör sağa geçer
+
+Tutti i monitor mostrano la stessa cosa
+Tüm monitörler aynı şeyi gösterir
+
+Volume
+Ses Düzeyi
+
+Suono di prova
+Ses denemesi
+
+Un breve tono al volume scelto
+Seçilen düzeyde kısa bir ton
+
+Suono all'avvio
+Açılış sesi
+
+Quando compare la scrivania
+Masaüstü göründüğünde
+
+Scheda audio
+Ses kartı
+
+Volume e suoni compaiono quando ce n'è una.
+Ses kartı varsa ses düzeyi ve sesler görünür.
+
+Questa foto non si può modificare
+Bu fotoğraf düzenlenemez
+
+Gli sfondi di sistema non si eliminano
+Sistem duvar kağıtları silinemez
+
+Nel Cestino
+Çöpe taşındı
+
+Copia salvata
+Kopya kaydedildi
+
+Libero
+Serbest
+
+Luce
+Işık
+
+Contrasto
+Karşıtlık
+
+Calore
+Sıcaklık
+
+Salva una copia
+Kopyasını Kaydet
+
+manca la memoria
+yeterli bellek yok
+
+Manca la memoria
+Yeterli bellek yok
+
+Ruota e specchia
+Döndür ve çevir
+
+Ritaglia
+Kırp
+
+Ripristina
+Sıfırla
+
+la foto non si legge
+fotoğraf okunamıyor
+
+la foto è cambiata nel frattempo
+fotoğraf bu arada değişti
+
+modificata
+düzenlendi
+
+Riduci movimento
+Hareketi azalt
+
+Finestre e barra cambiano subito, senza animazioni
+Pencereler ve çubuk animasyonsuz, anında değişir
+
+Contrasto elevato
+Yüksek karşıtlık
+
+Finestre opache, testo e bordi più netti
+Opak pencereler, daha net metin ve kenarlar
+
+Segue il puntatore. Anche con Just + e Just -
+İşaretçiyi izler. Just + ve Just - ile de
+
+Scrivi con il mouse o con il tocco
+Fareyle veya dokunarak yazın
+
+Cerca se c'è una versione nuova di justOS
+justOS'un yeni sürümünü denetle
+
+Chiedo l'ultima versione
+En son sürüm soruluyor
+
+La {} è l'ultima versione
+{} en son sürüm
+
+justOS {} è pronto da installare
+justOS {} yüklenmeye hazır
+
+justOS {} è nelle release su GitHub
+justOS {}, GitHub'daki sürümlerde
+
+{}%, accanto a questo sistema
+%{}, bu sistemin yanında
+
+justOS {} parte al prossimo riavvio
+justOS {} sonraki yeniden başlatmada açılır
+
+Le app del Negozio sono aggiornate
+Mağaza uygulamaları güncel
+
+1 app da aggiornare
+Güncellenecek 1 uygulama
+
+{} app da aggiornare
+Güncellenecek {} uygulama
+
+Copia in uso
+Kullanılan kopya
+
+Quella che parte adesso
+Şimdi açılan
+
+L'altra copia
+Diğer kopya
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Geri dönmek için: Bu Bilgisayar Hakkında › Güncellemeler
+
+Firefox si installa dal Negozio
+Firefox Mağaza'dan yüklenir
+
+Si aprono con un doppio clic in File
+Dosyalar'da çift tıklamayla açılır
+
+Le lettere e i simboli dei tasti
+Tuşlardaki harf ve simgeler
+
+Presa dalla rete
+Ağdan alındı
+
+Dalla rete, appena c'è la connessione
+Ağdan, bağlantı olur olmaz
+
+Dall'orologio del computer
+Bilgisayarın saatinden
+
+Ora automatica
+Saati otomatik ayarla
+
+Con l'ora legale dove c'è
+Uygulanan yerlerde yaz saatiyle
+
+Orologio del computer in UTC
+Bilgisayar saati UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Bu bilgisayarda Windows da varsa kapalı bırakın
+
+Chiesta per sbloccare il computer
+Bilgisayarın kilidini açarken sorulur
+
+Nessuna: il computer si sblocca senza
+Yok: bilgisayar parolasız açılır
+
+Blocca dopo
+Kilitleme süresi
+
+Senza usare il computer
+Bilgisayar kullanılmadığında
+
+Compare qui quando justOS ne trova uno.
+justOS bir tane bulunca burada görünür.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Birkaç saniye: klavyeler, fareler ve yakındaki diğer aygıtlar
+
+Cerca dispositivi
+Aygıt Ara
+
+non associato
+eşleştirilmedi
+
+Nessuna app ha ancora chiesto qualcosa.
+Henüz hiçbir uygulama bir şey istemedi.
+
+Quando un'app lo chiederà, la troverai qui.
+Bir uygulama isteyince burada bulursunuz.
+
+Tutti i permessi
+Tüm izinler
+
+Nessuna app l'ha chiesto
+Hiçbir uygulama istemedi
+
+{} app, non ancora chiesto
+{} uygulama, henüz sorulmadı
+
+Scuro
+Koyu
+
+Chiaro
+Açık
+
+Automatico
+Otomatik
+
+Sempre visibile
+Her zaman görünür
+
+Si nasconde
+Gizlenir
+
+Spenta
+Kapalı
+
+Prova
+Dene
+
+Chiedi di nuovo
+Yeniden Sor
+
+Indietro
+Geri
+
+Apri il Negozio
+Mağaza'yı Aç
+
+Scambia
+Değiştir
+
+Disconnetti
+Bağlantıyı Kes
+
+Connetti
+Bağlan
+
+Risultati per “{}”
+“{}” için sonuçlar
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Şunu isteyebilen uygulamalar: {}. Kapalı: başka soru sorulmadan reddedilir.
+
+Imposta
+Ayarla
+
+Nuova password
+Yeni parola
+
+Togli
+Kaldır
+
+Usa
+Kullan
+
+Password della rete
+Ağ parolası
+
+Principale
+Ana
+
+Non si può cambiare ora
+Şu an değiştirilemez
+
+Password tolta
+Parola kaldırıldı
+
+Password impostata
+Parola ayarlandı
+
+Nome salvato
+Ad kaydedildi
+
+Al prossimo avvio
+Sonraki açılışta
+
+Monitor principale cambiato
+Ana monitör değiştirildi
+
+Monitor scambiati
+Monitörlerin yeri değiştirildi
+
+Monitor affiancati
+Monitörler yan yana
+
+Monitor duplicati
+Monitörler yansıtılıyor
+
+Risoluzione non disponibile
+Çözünürlük kullanılamıyor
+
+Dimensione non disponibile
+Boyut kullanılamıyor
+
+Di nuovo dal router
+Yeniden yönlendiriciden
+
+Fuso orario cambiato
+Saat dilimi değiştirildi
+
+Tastiera cambiata
+Klavye değiştirildi
+
+Bluetooth spento
+Bluetooth kapalı
+
+Bluetooth acceso
+Bluetooth açık
+
+Nessun dispositivo trovato
+Aygıt bulunamadı
+
+Trovato un dispositivo
+Bir aygıt bulundu
+
+Associato e collegato
+Eşleştirildi ve bağlandı
+
+Collegato
+Bağlandı
+
+Scollegato
+Bağlantı kesildi
+
+Dimenticato: per usarlo di nuovo va associato
+Unutuldu: kullanmak için yeniden eşleştirin
+
+Sezione precedente
+Önceki Bölüm
+
+Sezione successiva
+Sonraki Bölüm
+
+Risoluzione dello schermo
+Ekran çözünürlüğü
+
+Blocco automatico
+Otomatik kilit
+
+Processi e uso del processore
+İşlemler ve işlemci kullanımı
+
+App e aggiornamenti
+Uygulamalar ve güncellemeler
+
+File eliminati
+Silinen dosyalar
+
+Calcolo
+Hesaplama
+
+Invio per copiarlo
+Kopyalamak için Enter
+
+App di justOS
+justOS uygulamaları
+
+Inizio
+Ana Sayfa
+
+Contenuto
+İçerik
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofona izin verilmiyor: Ayarlar › Gizlilik bölümünden değiştirin
+
+Nessun microfono collegato: si registra silenzio
+Mikrofon bağlı değil: sessizlik kaydediliyor
+
+Non si sente: {}
+Çalınamıyor: {}
+
+Impossibile leggere la registrazione
+Kayıt okunamıyor
+
+Registrazioni
+Kayıtlar
+
+Nessuna registrazione
+Kayıt yok
+
+Premi il tasto rosso per cominciare.
+Başlamak için kırmızı düğmeye basın.
+
+Usare il microfono?
+Mikrofon kullanılsın mı?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Ses Kaydedici mikrofondan yalnızca düğmeye bastığınız sürece kayıt yapar.
+
+Interrompi
+Durdur
+
+Registra
+Kaydet
+
+Senza il microfono non si registra
+Mikrofon olmadan kayıt yapılamaz
+
+Programmati
+Zamanlanmış
+
+Contrassegnati
+Bayraklı
+
+Completati
+Tamamlanan
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+justOS uygulamalarını deneyin\nAyarlar'dan bir duvar kağıdı seçin\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+justOS uygulamalarını deneyin\nAyarlar'dan bir duvar kağıdı seçin\n[x] justOS'u başlatın\n
+
+Le mie liste
+Listelerim
+
+Nome della lista
+Liste adı
+
+Nuova lista
+Yeni Liste
+
+Niente da fare
+Yapılacak bir şey yok
+
+1 da fare
+1 yapılacak
+
+{} da fare
+{} yapılacak
+
+Nuovo promemoria (Invio per aggiungerlo)
+Yeni anımsatıcı (eklemek için Enter)
+
+Nessuno completato
+Tamamlanan yok
+
+Quello che spunti finisce qui.
+İşaretledikleriniz buraya gelir.
+
+Niente per oggi
+Bugün için bir şey yok
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Bugün (veya daha önce) zamanı gelen anımsatıcılar burada.
+
+Niente in programma
+Zamanlanmış bir şey yok
+
+Dai un giorno a un promemoria: compare qui.
+Bir anımsatıcıya gün verin: burada görünür.
+
+Nessun contrassegno
+Bayraklı bir şey yok
+
+Contrassegna un promemoria con F.
+F ile bir anımsatıcıya bayrak ekleyin.
+
+Niente da fare. Ottimo!
+Yapılacak bir şey yok. Harika!
+
+Scrivi sopra per aggiungere un promemoria.
+Anımsatıcı eklemek için yukarıya yazın.
+
+Nuovo promemoria
+Yeni Anımsatıcı
+
+Contrassegna
+Bayrak Ekle
+
+Scadenza
+Zamanı
+
+Tra una settimana
+Bir hafta içinde
+
+Scopri
+Keşfet
+
+Installate
+Yüklü
+
+Tutte
+Tümü
+
+Risultati
+Sonuçlar
+
+In evidenza
+Öne Çıkanlar
+
+Tutte le app
+Tüm Uygulamalar
+
+Nessuna app installata dal Negozio
+Mağaza'dan yüklenmiş uygulama yok
+
+Nessuna app
+Uygulama yok
+
+Cerca «{}» su GitHub
+GitHub'da “{}” ara
+
+Aggiorno il catalogo…
+Katalog güncelleniyor…
+
+Ottieni
+Al
+
+La trovi tra le applicazioni.
+Uygulamalar arasında bulacaksınız.
+
+Si usa nel Terminale.
+Terminal'de kullanılır.
+
+Installazione non riuscita: {}
+Yükleme başarısız: {}
+
+Serve una connessione a internet.
+İnternet bağlantısı gerekiyor.
+
+Controlla ora
+Şimdi Denetle
+
+Aggiorna tutte
+Tümünü Güncelle
+
+Aggiorna le app automaticamente
+Uygulamaları otomatik güncelle
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Altı saatte bir; açık uygulama kapattığınızda güncellenir
+
+Le tue app sono aggiornate
+Uygulamalarınız güncel
+
+Chiede anche: {}
+Şunu da istiyor: {}
+
+Si installa quando chiudi l'app
+Uygulamayı kapattığınızda yüklenir
+
+Scaricato
+İndirildi
+
+Aggiornata
+Güncellendi
+
+Puoi installarla di nuovo quando vuoi.
+İstediğiniz zaman yeniden yükleyebilirsiniz.
+
+Non si è potuta rimuovere: {}
+Kaldırılamadı: {}
+
+Cerco su GitHub…
+GitHub'da aranıyor…
+
+GitHub non risponde
+GitHub yanıt vermiyor
+
+«{}» su GitHub
+GitHub'da “{}”
+
+Nessun progetto trovato
+Proje bulunamadı
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Bu sürümde justOS için sürüm yok (statik Linux, Windows x64 veya Android).
+
+app per justOS
+justOS uygulaması
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+GitHub uygulamaları justOS tarafından doğrulanmaz: yalnızca güvendiğiniz projeleri yükleyin.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Bir projenin bağlantısını yapıştırın: justOS doğru sürümü bulup yüklemek isteyip istemediğinizi sorar.
+
+Incolla un link con Ctrl+V
+Ctrl+V ile bağlantı yapıştırın
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Yayın dosyaları (statik) Linux programları, Windows x64 programları veya Android uygulamaları içermeli.
+
+Questo non sembra un link di GitHub
+Bu bir GitHub bağlantısına benzemiyor
+
+Un link è fatto così: github.com/autore/progetto
+Bağlantı şöyle görünür: github.com/yazar/proje
+
+Cerco una versione di {} per justOS…
+{} için justOS sürümü aranıyor…
+
+{} non ha ancora pubblicato release.
+{} henüz hiç sürüm yayımlamadı.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+{} projesinin hiçbir sürümünde (en sonu {}) statik Linux, Windows x64 veya Android programı yok.
+
+Nessuna versione per justOS
+justOS için sürüm yok
+
+Nessuna descrizione
+Açıklama yok
+
+{} · app per justOS
+{} · justOS uygulaması
+
+È installata.
+Yüklü.
+
+La sto installando…
+Yükleniyor…
+
+Altri file di questa versione
+Bu sürümün diğer dosyaları
+
+Rimuovi
+Kaldır
+
+{} · {} di {}
+{} · {} / {}
+
+Ultima
+En son
+
+Provenienza
+Kaynak yeri
+
+Fonte
+Kaynak
+
+Licenza
+Lisans
+
+Novità
+Yenilikler
+
+Descrizione
+Açıklama
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nİzinler: şunu isteyebilir: {}. İlk seferde siz karar verirsiniz; Ayarlar'da Uygulama Gizliliği bölümünden değiştirebilirsiniz.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\n{} sürümü mevcut (sizde {} var).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nTerminal'de “{}” komutuyla kullanılır.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nBu bir Windows programı: justOS onu Windows işlevlerinin bir kısmını bilen winrun ile başlatır.
+
+Controlla gli aggiornamenti
+Güncellemeleri Denetle
+
+Categorie
+Kategoriler
+
+Cerca app
+Uygulama Ara
+
+il catalogo non è disponibile ({})
+katalog kullanılamıyor ({})
+
+il catalogo è danneggiato
+katalog bozuk
+
+il catalogo è vuoto
+katalog boş
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub yeniden aramadan önce biraz beklemenizi istiyor
+
+GitHub ha mandato una risposta illeggibile
+GitHub okunamayan bir yanıt gönderdi
+
+la firma dell'indice è illeggibile
+dizin imzası okunamıyor
+
+la firma dell'indice non è valida
+dizin imzası geçerli değil
+
+l'indice è illeggibile
+dizin okunamıyor
+
+l'indice ({}) è più vecchio di uno già visto ({})
+dizin ({}) daha önce görülenden ({}) eski
+
+il file scaricato non corrisponde all'indice
+indirilen dosya dizinle uyuşmuyor
+
+l'aggiornamento non è scaricato
+güncelleme indirilmedi
+
+sto già controllando
+zaten denetleniyor
+
+È disponibile una nuova versione di {}.
+{} için yeni bir sürüm var.
+
+{} app hanno una nuova versione.
+{} uygulamanın yeni sürümü var.
+
+Aggiornamenti disponibili
+Güncellemeler var
+
+{} Apri il Negozio.
+{} Mağaza'yı açın.
+
+nessun aggiornamento per questa app
+bu uygulama için güncelleme yok
+
+{} è aggiornata
+{} güncellendi
+
+Ora c'è la versione {}.
+Şimdi {} sürümü yüklü.
+
+Aggiornamento non riuscito
+Güncelleme başarısız
+
+solo il sistema può farlo
+bunu yalnızca sistem yapabilir
+
+scaricato, aspetta il tuo consenso
+indirildi, onayınızı bekliyor
+
+scaricato, si installa alla chiusura
+indirildi, kapatınca yüklenir
+
+non riuscito: {}
+başarısız: {}
+
+Altro
+Diğer
+
+Copiato
+Kopyalandı
+
+Schermo copiato
+Ekran kopyalandı
+
+Cerca un comando
+Komut ara
+
+Nessun comando trovato
+Komut bulunamadı
+
+Pulisci
+Temizle
+
+Copia tutto
+Tümünü Kopyala
+
+Pulisci lo schermo
+Ekranı Temizle
+
+Interrompi il comando
+Komutu Kes
+
+Non si può aprire: {}
+Açılamıyor: {}
+
+File troppo grande (limite: 4 MiB)
+Dosya çok büyük (sınır: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Metin dosyası değil (geçersiz UTF-8 veya NUL baytları)
+
+Niente da sostituire
+Değiştirilecek bir şey yok
+
+Testo più grande
+Daha Büyük Metin
+
+Testo più piccolo
+Daha Küçük Metin
+
+Carattere monospaziato
+Eşit Aralıklı Yazı Tipi
+
+Numeri di riga
+Satır Numaraları
+
+Recenti
+Son Kullanılanlar
+
+I file che apri o salvi compaiono qui.
+Açtığınız veya kaydettiğiniz dosyalar burada görünür.
+
+Apri un file…
+Dosya Aç…
+
+Non ancora salvato
+Henüz kaydedilmedi
+
+Vai alla riga (1–{})
+Satıra git (1–{})
+
+Trova
+Bul
+
+Sostituisci con
+Şununla değiştir
+
+Sostituisci
+Değiştir
+
+Modificato
+Düzenlendi
+
+Salvato
+Kaydedildi
+
+Trova successivo
+Sonrakini Bul
+
+Vai alla riga…
+Satıra Git…
+
+Ingrandisci il testo
+Yakınlaştır
+
+Riduci il testo
+Uzaklaştır
+
+Dimensione normale
+Gerçek Boyut
+
+Il file non c'è più
+Dosya artık yok
+
+Il testo è stato salvato in Documenti come «{}».
+Metin Belgeler klasörüne “{}” adıyla kaydedildi.
+
+ · {} di {}
+ · {} / {}
+
+Adatta
+Sığdır
+
+Il file è rovinato o in un formato che justOS non legge.
+Dosya bozuk veya justOS'un okuyamadığı bir biçimde.
+
+Dimensioni
+Boyutlar
+
+Sullo schermo
+Ekranda
+
+girata di {}°
+{}° döndürüldü
+
+Peso
+Dosya boyutu
+
+Adatta alla finestra
+Pencereye Sığdır
+
+Dimensioni reali
+Gerçek Boyut
+
+Ingrandisci
+Yakınlaştır
+
+Riduci
+Uzaklaştır
+
+Ruota a destra
+Sağa Döndür
+
+Ruota a sinistra
+Sola Döndür
+
+Immagine precedente
+Önceki Görüntü
+
+Immagine successiva
+Sonraki Görüntü
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just tuşu veya aramak ve açmak için Just+Boşluk
+
+Barra delle applicazioni
+Görev çubuğu
+
+Il dock in basso: le app aperte e quelle che tieni
+Alttaki Dock: açık uygulamalar ve tuttuklarınız
+
+Esplora file (Win+E)
+Dosya Gezgini (Win+E)
+
+File, con Just+E
+Dosyalar, Just+E ile
+
+Pannello di controllo
+Denetim Masası
+
+Impostazioni, con Just+,
+Ayarlar, Just+, ile
+
+Gestione attività, con gli stessi tasti
+Görev Yöneticisi, aynı tuşlarla
+
+Uguali: la finestra dopo, chiudi la finestra
+Aynı: sonraki pencere, pencereyi kapat
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D masaüstünü gösterir, Just+L kilitler
+
+Visualizzazione attività (Win+Tab)
+Görev Görünümü (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: pencereler ve masaüstleri
+
+Strumento di cattura (Win+Maiusc+S)
+Ekran Alıntısı Aracı (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; tüm ekran için PrtSc
+
+Si aprono con un doppio clic (Wine è già dentro)
+Çift tıklamayla açılır (Wine hazır gelir)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 ve exFAT okunur ve yazılır
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Ayarlar › Erişilebilirlik: büyüteç, karşıtlık, ekran klavyesi
+
+Arrivi da Windows?
+Windows'tan mı geliyorsunuz?
+
+Ecco dove trovi quello che usavi.
+Kullandıklarınızı nerede bulacağınız burada.
+
+Ho capito
+Anladım
+
+non parte: {}
+başlamıyor: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot {} ile bitti, önek tamam: {}
+
+meno di un minuto
+bir dakikadan az
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+kamerayı kullanma
+
+Microfono
+Mikrofon
+
+usare il microfono
+mikrofonu kullanma
+
+Posizione
+Konum
+
+conoscere la tua posizione
+konumunuzu öğrenme
+
+usare la rete
+ağı kullanma
+
+usare il Bluetooth
+Bluetooth kullanma
+
+Cartella {}
+{} Klasörü
+
+accedere al disco {}:
+{}: diskine erişme
+
+accedere alla cartella {}
+{} klasörüne erişme
+
+Consentire a {} di {}?
+{} için şu izin verilsin mi: {}?
+
+Potrà scattare foto e registrare video.
+Fotoğraf çekebilecek ve video kaydedebilecek.
+
+Potrà registrare l'audio.
+Ses kaydedebilecek.
+
+Potrà sapere dove si trova il computer.
+Bilgisayarın nerede olduğunu öğrenebilecek.
+
+Potrà collegarsi a Internet.
+İnternete bağlanabilecek.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Bluetooth aygıtlarını arayıp eşleştirebilecek ve bağlanabilecek.
+
+Potrà mostrarti avvisi sulla scrivania.
+Size masaüstünde uyarı gösterebilecek.
+
+Potrà leggere e cambiare i file che ci sono.
+Oradaki dosyaları okuyup değiştirebilecek.
+
+Ho capito, cancella questo disco
+Anladım, bu diski sil
+
+la chiavetta
+USB belleği
+
+dal CD
+CD'den
+
+il CD
+CD'yi
+
+dalla scheda di memoria
+bellek kartından
+
+la scheda
+kartı
+
+da un disco esterno
+harici bir diskten
+
+il disco esterno
+harici diski
+
+dal disco esterno
+harici diskten
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox zaten yüklü: her uygulama, dosya veya ayar gibi onu Ctrl+Boşluk ile bulun.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Boşluk uygulama, dosya ve ayar arar, hesap da yapar.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows ve Linux uygulamaları çift tıklamayla açılır: Wine zaten yüklü.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux programları çift tıklamayla açılır.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS güncellemeleri sistemin ikinci yuvasına gider: yeni sürüm açılmazsa bilgisayar kendiliğinden öncekine döner.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Mağaza'da 2048 ve Sudoku gibi oyunlar, BusyBox ve Lua gibi araçlar var.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Açık veya koyu temayı Ayarlar'dan seçin.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 tüm pencereleri ve sanal masaüstlerini gösterir.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L ekranı kilitler; PrtSc ekran görüntüsünü Resimler'e kaydeder.
+
+Manca meno di un minuto
+Bir dakikadan az kaldı
+
+Manca circa un minuto
+Yaklaşık bir dakika kaldı
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+“{}” diski değişti: denetleyip yeniden seçin.
+
+Il disco «{}» non c'è più.
+“{}” diski artık yok.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+“{}” diski değişti veya artık yok: denetleyip yeniden seçin.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS şu an {} çalışıyor. Onu bu bilgisayardaki bir diske yükleyin: oradan daha hızlı açılır ve {} bir daha takmanız gerekmez.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Birkaç dakika sürer, sonra {} çıkarıp yeniden başlatırsınız.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+En az {} büyüklüğünde bir disk gerekiyor. Silmeden önce soracağım.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Yalnızca denemeyi seçerseniz hiçbir diske dokunulmaz.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CD'den, CD'deki sistem Firefox ve Wine olmadan yüklenir.
+
+Scegli il disco
+Diski seçin
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Boş alanı olan disklerde mevcut içeriğin yanına yükleyebilirsiniz.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Seçtiğiniz diskteki her şey silinecek.
+
+Non trovo dischi su cui installare justOS
+justOS'un yükleneceği bir disk bulunamıyor
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+justOS'un çalıştığı disk ({}) burada gösterilmez. Başka bir disk bağlayın: kendiliğinden görünür.
+
+{} dischi: scorri per vederli tutti
+{} disk: hepsini görmek için kaydırın
+
+Come installare justOS?
+justOS nasıl yüklensin?
+
+Sul disco «{}» · {} · {}
+“{}” diskinde · {} · {}
+
+Accanto a quello che c'è
+Mevcut içeriğin yanına
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Hiçbir şey silinmez: justOS diskteki {} boş alana kurulur. Açılışta hangi sistemin başlayacağını seçersiniz.
+
+Su tutto il disco
+Tüm diske
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+{} diski: her şey silinecek ve yalnızca justOS kalacak.
+
+Consigliato
+Önerilen
+
+Cancellare questo disco?
+Bu disk silinsin mi?
+
+Questo disco {}.
+Bu disk {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS diskteki {} boş alana, kendi bölümüne kurulur: mevcut içeriğe dokunulmaz. Yeniden başlatınca justOS açılır; sonrasında bilgisayar her zamanki gibi açılır ve justOS önyükleme menüsünden seçilir (açılıştan hemen sonra F12, F11 veya Esc).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Devam ederseniz bu diskteki her şey kalıcı olarak silinir: dosyalar, fotoğraflar, programlar ve diğer işletim sistemleri. Geri getirilemez.
+
+su «{}» · {}
+“{}” üzerinde · {}
+
+Passo {} di {}
+Adım {} / {}
+
+Lo sapevi?
+Biliyor muydunuz?
+
+Non spegnere il computer e non togliere {}.
+Bilgisayarı kapatmayın ve {} çıkarmayın.
+
+justOS è installato
+justOS yüklendi
+
+il disco
+diski
+
+Togli {} e riavvia: si aprirà justOS.
+{} çıkarıp yeniden başlatın: justOS açılacak.
+
+Togli {} e riavvia: il computer partirà da {}.
+{} çıkarıp yeniden başlatın: bilgisayar şuradan açılacak: {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Sonrasında bilgisayar her zamanki gibi açılır: justOS'u başlatmak için açılıştan hemen sonra F12, F11 veya Esc ile açılan önyükleme menüsünden seçin.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Yine aynı ortam açılırsa ({}) veya justOS bulunamazsa, bilgisayarın önyükleme menüsünde şunu seçin: {}. Menü genellikle açılıştan hemen sonra F12, F11 veya Esc ile açılır.
+
+L'installazione non è riuscita
+Yükleme başarısız oldu
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Diskteki içeriğe dokunulmadı. Yeniden deneyebilirsiniz.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+{} diski kısmen yazıldı: içindekiler gitti ve bu haliyle açılmaz. Yeniden deneyebilirsiniz.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Diske hiçbir şey yazılmadı: önceki gibi.
+
+Cancella e installa
+Sil ve Yükle
+
+Avanti
+İleri
+
+Prova senza installare
+Yüklemeden Dene
+
+Continua a provare
+Denemeye Devam Et
+
+Preparo il disco
+Disk hazırlanıyor
+
+Copio il sistema
+Sistem kopyalanıyor
+
+Copio le applicazioni
+Uygulamalar kopyalanıyor
+
+Verifico la copia
+Kopya doğrulanıyor
+
+Ultimi ritocchi
+Son rötuşlar
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: {} numaralı sektör okunamıyor (hata {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: {} numaralı sektör yazılamıyor (hata {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: disk yazmayı onaylamıyor (hata {})
+
+è vuoto
+boş
+
+contiene dati che justOS non riconosce
+justOS'un tanımadığı veriler içeriyor
+
+Windows (cifrato con BitLocker)
+Windows (BitLocker ile şifreli)
+
+dati di justOS («{}»)
+justOS verisi (“{}”)
+
+dati che justOS non riconosce
+justOS'un tanımadığı veri
+
+contiene solo una partizione di avvio
+yalnızca bir önyükleme bölümü içeriyor
+
+protetto da scrittura
+yazmaya karşı korumalı
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{} baytlık sektörler: justOS şimdilik yalnızca 512 baytlık sektörlü disklere kurulur
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS diskteki {} alanın ilk 2,2 TB'ını kullanacak
+
+Disco senza nome
+Adsız disk
+
+l'immagine del sistema non ha un'intestazione valida
+sistem görüntüsünün geçerli başlığı yok
+
+l'immagine del sistema è danneggiata
+sistem görüntüsü bozuk
+
+manca {}, che serve all'avvio sicuro
+Güvenli Önyükleme için gereken {} eksik
+
+i caricatori del disco di avvio non sono validi
+önyükleme diskinin yükleyicileri geçersiz
+
+il disco di avvio non ha il caricatore BIOS di justOS
+önyükleme diskinde justOS BIOS yükleyicisi yok
+
+la partizione di avvio finisce prima
+önyükleme bölümü erken bitiyor
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} eksik: justOS'un bu kopyası kendini yükleyemez
+
+{}: i caricatori non sono validi
+{}: yükleyiciler geçersiz
+
+il caricatore UEFI non è valido
+UEFI yükleyicisi geçersiz
+
+un'installazione è già in corso
+bir yükleme zaten sürüyor
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{}, justOS yüklenebilecek bir disk değil (çalışan sistemin diski asla olamaz)
+
+{} non si può usare: {}
+{} kullanılamıyor: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: disk çok küçük: en az {} gerekiyor
+
+la partizione di avvio non ha posto
+önyükleme bölümünde yer yok
+
+non riesco a staccare il volume {}: dal disco: {}
+{} birimi ayrılamıyor: diskten: {}
+
+inizio del disco
+diskin başı
+
+il disco è troppo piccolo
+disk çok küçük
+
+partizione di avvio
+önyükleme bölümü
+
+controllo della partizione di avvio
+önyükleme bölümü denetleniyor
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+geri okunan BIOS yükleyicisi uyuşmuyor: diskte sorun var
+
+volume di sistema
+sistem birimi
+
+il volume scritto non si rilegge
+yazılan birim geri okunamıyor
+
+{}: riletto non è una cartella
+{}: geri okununca klasör değil
+
+{}: il collegamento riletto non corrisponde
+{}: geri okunan bağlantı uyuşmuyor
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: diskten geri okunan dosya uyuşmuyor: diskte sorun var
+
+controllo del volume
+birim denetleniyor
+
+il controllo del volume scritto ha trovato {} problemi
+yazılan birimin denetimi {} sorun buldu
+
+non riesco ad avviare l'installazione
+yükleme başlatılamıyor
+
+il disco di avvio non ha la partizione EFI
+önyükleme diskinde EFI bölümü yok
+
+la partizione EFI esce dal disco
+EFI bölümü diskin dışına taşıyor
+
+nella partizione EFI manca {}
+EFI bölümünde {} eksik
+
+{} non è valido
+{} geçerli değil
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+diskin bölüm tablosu (GPT) sağlam değil: dokunmayacağım
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT yedek kopyası uyuşmuyor: önce Windows (veya bir bölümleme programı) ile onarın
+
+la GPT riletta non corrisponde: il disco ha problemi
+geri okunan GPT uyuşmuyor: diskte sorun var
+
+il disco è protetto da scrittura
+disk yazmaya karşı korumalı
+
+il disco ha settori da {} byte
+diskte {} baytlık sektörler var
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+diskte EFI bölümü yok: üzerindeki sistem UEFI modunda açılmaz
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+diskte boş alan yok: bir bölümü küçülterek yer açın (Windows'ta: Disk Yönetimi, “Birimi Küçült”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+diskteki boş alan {}, en az {} gerekiyor: bir bölümü küçülterek yer açın (Windows'ta: Disk Yönetimi, “Birimi Küçült”)
+
+{} non è un disco su cui installare justOS
+{}, justOS yüklenebilecek bir disk değil
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+{} için onay kodu {} değil: disk değişti veya kod yanlış
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS BIOS modunda açıldı: yeniden başlatıp USB belleğin UEFI girdisini seçin
+
+la partizione EFI è sparita
+EFI bölümü kayboldu
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI bölümü 32 bitlik LBA sınırını aşıyor
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI bölümünde {} boş, yaklaşık {} gerekiyor
+
+la GPT del disco non ha più posti per una partizione
+diskin GPT'sinde yeni bölüm için yer yok
+
+lo spazio libero esce dal disco
+boş alan diskin dışına taşıyor
+
+controllo della partizione EFI
+EFI bölümü denetleniyor
+
+{} non si ritrova nella partizione EFI
+{} EFI bölümünde yeniden bulunamıyor
+
+{}: la dimensione riletta non corrisponde
+{}: geri okunan boyut uyuşmuyor
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+geri okunan UEFI yükleyicisi uyuşmuyor: diskte sorun var
+
+{} riletto non corrisponde: il disco ha problemi
+geri okunan {} uyuşmuyor: diskte sorun var
+
+i caricatori BIOS riletti non corrispondono
+geri okunan BIOS yükleyicileri uyuşmuyor
+
+BOOT.CTL riletto non corrisponde
+geri okunan BOOT.CTL uyuşmuyor
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+geri okunan bir sistem yuvası uyuşmuyor: diskte sorun var
+
+tabella delle partizioni
+bölüm tablosu
+
+l'MBR riletto non corrisponde: il disco ha problemi
+geri okunan MBR uyuşmuyor: diskte sorun var
+
+voce di avvio
+önyükleme girdisi
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS yüklendi ama donanım yazılımı önyükleme girdisini kabul etmedi ({}): bilgisayarın önyükleme menüsünden şu dosyayı seçerek başlatın: {}
+
+il disco «{}» è stato scollegato durante l'installazione
+“{}” diskinin bağlantısı yükleme sırasında kesildi
+
+{}: non è un nome 8.3
+{}: 8.3 biçiminde bir ad değil
+
+la partizione di avvio è piena
+önyükleme bölümü dolu
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB'lik bir önyükleme bölümü FAT16 olamaz
+
+troppi file nella partizione di avvio
+önyükleme bölümünde çok fazla dosya var
+
+la partizione di avvio non è FAT
+önyükleme bölümü FAT değil
+
+la partizione di avvio non è FAT16
+önyükleme bölümü FAT16 değil
+
+la FAT della partizione di avvio gira in tondo
+önyükleme bölümünün FAT'i döngüye giriyor
+
+la FAT della partizione di avvio è danneggiata
+önyükleme bölümünün FAT'i bozuk
+
+un file della partizione di avvio ha meno dati della sua dimensione
+önyükleme bölümündeki bir dosyada boyutundan az veri var
+
+{} non c'è nella partizione di avvio
+{} önyükleme bölümünde yok
+
+{} è una cartella
+{} bir klasör
+
+{}: non è un nome breve FAT
+{}: FAT kısa adı değil
+
+la partizione EFI non è FAT32
+EFI bölümü FAT32 değil
+
+la partizione EFI ha settori da {} byte
+EFI bölümünde {} baytlık sektörler var
+
+la partizione EFI ha un settore di avvio non valido
+EFI bölümünün önyükleme sektörü geçersiz
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI bölümünde döngüye giren bir küme zinciri var
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI bölümünde yeterli bitişik boş alan yok
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} EFI bölümünde zaten var ama klasör değil
+
+{} c'è già nella partizione EFI
+{} EFI bölümünde zaten var
+
+la partizione EFI ha cartelle troppo annidate
+EFI bölümünde çok derin iç içe klasörler var
+
+{}: errore del disco ({})
+{}: disk hatası ({})
+
+non c'è il volume di sistema
+sistem birimi yok
+
+il disco di sistema non c'è
+sistem diski yok
+
+il disco di sistema non ha settori da 512 byte
+sistem diskinde 512 baytlık sektörler yok
+
+il disco di sistema non ha gli slot di justOS
+sistem diskinde justOS yuvaları yok
+
+BOOT.CTL è danneggiato
+BOOT.CTL bozuk
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL diskle uyuşmuyor
+
+questo sistema non è partito da uno slot
+bu sistem bir yuvadan açılmadı
+
+lo slot in uso non ha un'intestazione valida
+kullanılan yuvanın geçerli başlığı yok
+
+lo slot in uso è più grande del suo spazio
+kullanılan yuva kendi alanından büyük
+
+lo slot in uso è danneggiato sul disco
+kullanılan yuva diskte bozuk
+
+sto già cambiando gli slot di sistema
+sistem yuvaları zaten değiştiriliyor
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+bu sistem bir yuvadan açılmadı (bir CD veya yuvasız bir disk)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+bu sürüm hâlâ deneme aşamasında: birkaç saniye sonra yeniden deneyin
+
+non è un'immagine di sistema di justOS
+bir justOS sistem görüntüsü değil
+
+l'immagine di sistema è troncata
+sistem görüntüsü kesik
+
+l'immagine di sistema è danneggiata
+sistem görüntüsü bozuk
+
+l'immagine ({}) non entra nello slot ({})
+görüntü ({}) yuvaya ({}) sığmıyor
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+diskten geri okunan yuva uyuşmuyor: diskte sorun var
+
+l'intestazione dello slot non si rilegge
+yuva başlığı geri okunamıyor
+
+non c'è nessun cambio in attesa
+bekleyen bir değişiklik yok
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+bu sürüm hâlâ deneme aşamasında: çalışmazsa justOS kendiliğinden geri döner
+
+nell'altro slot non c'è una versione che ha funzionato
+diğer yuvada çalışmış bir sürüm yok
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Yeni sürüm açılmadı: justOS {} sürümüne geri döndü.
+
+Scegli la tastiera
+Klavyenizi seçin
+
+Potrai cambiarla dopo nelle Impostazioni.
+Daha sonra Ayarlar'dan değiştirebilirsiniz.
+
+justOS cerca da solo la rete.
+justOS ağı kendisi arar.
+
+Il tuo account
+Hesabınız
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Ad masaüstünde görünür. Parola isteğe bağlıdır.
+
+Così il computer si chiama in casa e in rete.
+Bilgisayarın evde ve ağda görünen adı.
+
+Controlla che l'orologio sia giusto.
+Saatin doğru olduğunu denetleyin.
+
+Privacy e aggiornamenti
+Gizlilik ve güncellemeler
+
+Decidi che cosa può fare da solo.
+Kendi başına neler yapabileceğine karar verin.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Tema, boyut, çubuk ve duvar kağıdı: sonradan da değiştirebilirsiniz.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Telefonunuzu eşleştirin: dosyalar, bildirimler ve aramalar bilgisayarda.
+
+Scegli i profili
+Profilleri seçin
+
+Anche più d'uno: i programmi si installano da soli.
+Birden fazla seçebilirsiniz: programlar kendiliğinden yüklenir.
+
+Aggiornamenti automatici
+Otomatik güncellemeler
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Uygulamalar her seferinde sormadan kendiliğinden güncellenir.
+
+Un breve suono quando appare la scrivania.
+Masaüstü göründüğünde kısa bir ses.
+
+Widget sulla scrivania
+Masaüstü araçları
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Selamlama, takvim ve sistem; masaüstü menüsünden düzenleyin.
+
+Password debole: più lunga è meglio
+Zayıf parola: daha uzunu daha iyi
+
+Password discreta
+Orta güçte parola
+
+Password buona
+Güçlü parola
+
+Nessuna risposta: il cavo è collegato?
+Yanıt yok: kablo takılı mı?
+
+Cerco la rete…
+Ağ aranıyor…
+
+Iniziamo
+Haydi Başlayalım
+
+Inizia
+Başla
+
+Continua senza rete
+Ağsız Devam Et
+
+Salta
+Atla
+
+Prepariamo il computer in pochi passi.
+Bilgisayarı birkaç adımda ayarlayalım.
+
+Ci vuole meno di un minuto.
+Bir dakikadan az sürer.
+
+Layout italiano
+İtalyanca düzen
+
+Prova a scrivere qui
+Buraya yazmayı deneyin
+
+Scrivi qualcosa
+Bir şeyler yazın
+
+Ripeti la password
+Parolayı yineleyin
+
+Senza password: chiunque può aprire il computer.
+Parolasız: bilgisayarı herkes açabilir.
+
+Le password non coincidono.
+Parolalar eşleşmiyor.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Aksansız harfler, rakamlar ve tire. Yönlendirici, diğer bilgisayarlar ve Linux programları görür.
+
+Anno
+Yıl
+
+Ore
+Saat
+
+Minuti
+Dakika
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Saati denetleyin: yanlışsa + ve - ile düzeltin. Saat dilimini Ayarlar'dan değiştirebilirsiniz.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Mağaza uygulamaları yalnızca kendi klasörünü görür: daha fazlası gerekirse izin ister (Ayarlar, Gizlilik).
+
+Tutto pronto, {}!
+Her şey hazır, {}!
+
+Dispositivo
+Aygıt
+
+Impostata
+Ayarlandı
+
+Nessuna rete
+Ağ yok
+
+Telefono
+Telefon
+
+Non abbinato
+Eşleştirilmedi
+
+Profili
+Profiller
+
+Normali
+Normal
+
+Resta in basso; le finestre si fermano sopra di lei.
+Altta kalır; pencereler üstünde durur.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Pencerenin altından çekilir: işaretçi alta gelince döner.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Telefon bilgisayarı ev ağında arar: kabloyu takıp buraya dönün.
+
+Scrivi questo codice su «{}»
+Bu kodu “{}” cihazında girin
+
+Così il telefono sa che è proprio questo computer.
+Böylece telefon bunun gerçekten bu bilgisayar olduğunu anlar.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Telefonun dosyaları, bildirimleri ve aramaları buraya gelir.
+
+Apri JustOS Link sul telefono
+Telefonunuzda JustOS Link'i açın
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Bilgisayar listesinde “{}” öğesine dokunun: burada bir kod görünür.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Bunu daha sonra Ayarlar'dan da yapabilirsiniz.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Profiller diskte bulunamıyor: yalnızca temel sistem var.
+
+Sempre incluso
+Her zaman dahil
+
+Niente da scaricare: è già tutto sul computer.
+İndirilecek bir şey yok: her şey zaten bilgisayarda.
+
+1 programma si installerà da solo, in sottofondo.
+1 program arka planda kendiliğinden yüklenecek.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} program arka planda kendiliğinden yüklenecek.
+
+{} Appena c'è la rete.
+{} Ağ olur olmaz.
+
+Manca il driver, oppure il computer non ne ha una.
+Sürücü eksik veya bilgisayarda yok.
+
+Nessuna connessione
+Bağlantı yok
+
+Internet funziona
+İnternet çalışıyor
+
+Rete locale soltanto
+Yalnızca yerel ağ
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Bir ağ kablosu takın veya Ayarlar'dan bir Wi-Fi ağı seçin.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Ağ olmadan da devam edebilirsiniz: sonra bağlanırsınız.
+
+Configurazione
+Kurulum
+
+Benvenuto
+Hoş Geldiniz
+
+Account
+Hesap
+
+Profilo
+Profil
+
+Scrivi il tuo nome.
+Adınızı girin.
+
+Le due password non sono uguali.
+İki parola aynı değil.
+
+Dai un nome al computer.
+Bilgisayara bir ad verin.
+
+Profili pronti
+Profiller hazır
+
+Un programma non si è installato
+Bir program yüklenemedi
+
+{} programmi non si sono installati
+{} program yüklenemedi
+
+Installo {} di {}
+Yükleniyor: {} / {}
+
+In attesa: {} di {}
+Bekliyor: {} / {}
+
+manca il segno =
+= işareti eksik
+
+order non è un numero
+order bir sayı değil
+
+nome di pacchetto non valido: {}
+geçersiz paket adı: {}
+
+id {} già usato
+{} kimliği zaten kullanılıyor
+
+serve un solo profilo con required=yes
+required=yes olan tam olarak bir profil gerekir
+
+Ricerca della rete…
+Ağ aranıyor…
+
+Verifica della password…
+Parola denetleniyor…
+
+nome di rete non valido
+geçersiz ağ adı
+
+rete non trovata
+ağ bulunamadı
+
+serve la password
+parola gerekiyor
+
+tipo di rete non supportato
+ağ türü desteklenmiyor
+
+rifiutato dal router (stato {})
+yönlendirici reddetti (durum {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi kartı çalışmayı bıraktı
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi bilgisayarın tuşuyla kapatıldı
+
+il router non risponde
+yönlendirici yanıt vermiyor
+
+disconnesso dal router (motivo {})
+yönlendirici bağlantıyı kesti (neden {})
+
+il certificato del server non è quello atteso
+sunucu sertifikası beklenen değil
+
+il server di autenticazione non risponde come dovrebbe
+kimlik doğrulama sunucusu gerektiği gibi yanıt vermiyor
+
+un altro dispositivo audio è già collegato
+başka bir ses aygıtı zaten bağlı
+
+il dispositivo non riceve audio (A2DP)
+aygıt ses almıyor (A2DP)
+
+il dispositivo non apre lo stream audio
+aygıt ses akışını açmıyor
+
+il dispositivo non elenca i suoi stream (codice {})
+aygıt akışlarını listelemiyor (kod {})
+
+il dispositivo non apre lo stream (codice {})
+aygıt akışı açmıyor (kod {})
+
+il controller non si collega (codice {})
+denetleyici bağlanmıyor (kod {})
+
+il dispositivo non risponde: è acceso e vicino?
+aygıt yanıt vermiyor: açık ve yakında mı?
+
+collegamento non riuscito (codice {})
+bağlantı başarısız (kod {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+anahtar reddedildi: aygıt yeniden eşleştirilmeli
+
+associazione non riuscita (codice {})
+eşleştirme başarısız (kod {})
+
+il dispositivo si è scollegato
+aygıtın bağlantısı kesildi
+
+cifratura non riuscita
+şifreleme başarısız
+
+il dispositivo non ha il servizio HID
+aygıtta HID hizmeti yok
+
+manca la mappa dei report HID
+HID rapor haritası eksik
+
+mappa dei report illeggibile (codice {})
+rapor haritası okunamıyor (kod {})
+
+il dispositivo non manda input
+aygıt girdi göndermiyor
+
+il dispositivo non apre il canale
+aygıt kanalı açmıyor
+
+il dispositivo rifiuta il canale
+aygıt kanalı reddediyor
+
+il dispositivo non configura il canale
+aygıt kanalı yapılandırmıyor
+
+configurazione del canale rifiutata
+kanal yapılandırması reddedildi
+
+il controller non accetta la ricerca
+denetleyici aramayı kabul etmiyor
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth başka bir işlemle meşgul
+
+Bluetooth è spento
+Bluetooth kapalı
+
+indirizzo non valido
+geçersiz adres
+
+dispositivo non trovato: cercalo prima
+aygıt bulunamadı: önce arayın
+
+dispositivo non associato
+aygıt eşleştirilmemiş
+
+il dispositivo non risponde
+aygıt yanıt vermiyor
+
+il dispositivo non vuole associarsi
+aygıt eşleşmek istemiyor
+
+conferma non valida
+geçersiz onay
+
+il dispositivo non regge la sicurezza richiesta
+aygıt gereken güvenliği desteklemiyor
+
+il dispositivo ha già troppe associazioni
+aygıtta zaten çok fazla eşleştirme var
+
+i numeri non coincidono
+sayılar eşleşmiyor
+
+la crittografia non funziona su questo sistema
+bu sistemde şifreleme çalışmıyor
+
+chiave pubblica non valida
+geçersiz açık anahtar
+
+verifica della chiave non riuscita
+anahtar doğrulaması başarısız
+
+il dispositivo non dà una chiave
+aygıt anahtar vermiyor
+
+cifratura non riuscita (codice {})
+şifreleme başarısız (kod {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+anahtar yok: aygıt yeniden eşleştirilmeli
+
+Password
+Parola
+
+Router
+Yönlendirici
+
+Monitor
+Monitör
+
+Privacy
+Gizlilik
+
+Emoji
+Emoji
+
+Bus
+Veri Yolu
+
+Audio
+Ses
+
+Thread
+İş parçacıkları
+
+Shell
+Kabuk
+
+Link
+Link
+
+Scorciatoie da tastiera
+Klavye Kısayolları
+
+Mac
+Mac
+
+richiesta sconosciuta
+bilinmeyen istek
+
+scarico {}%
+%{} indiriliyor
+
+{}: solo indirizzi http e https
+{}: yalnızca http ve https adresleri
+
+archivio sconosciuto
+bilinmeyen arşiv
+
+nessuno stream SBC libero sul dispositivo
+aygıtta boş SBC akışı yok
+
+configurazione audio rifiutata (codice {})
+ses yapılandırması reddedildi (kod {})
+
+collegamento audio perso
+ses bağlantısı koptu
+
+Cuffie Bluetooth
+Bluetooth Kulaklık
+
+autenticazione rifiutata (codice {})
+kimlik doğrulama reddedildi (kod {})
+
+tempo scaduto
+zaman aşımı
+
+cifratura rifiutata (codice {})
+şifreleme reddedildi (kod {})
+
+collegamento perso
+bağlantı koptu
+
+tastiera e mouse
+klavye ve fare
+
+cuffie o cassa
+kulaklık veya hoparlör
+
+nessun adattatore Bluetooth
+Bluetooth bağdaştırıcısı yok
+
+risposta inattesa ({})
+beklenmeyen yanıt ({})
+
+codice sbagliato
+yanlış kod
+
+associazione rifiutata (codice {})
+eşleştirme reddedildi (kod {})
+
+chiave troppo corta
+anahtar çok kısa
+
+associazione annullata
+eşleştirme iptal edildi
+
+cifratura: tempo scaduto
+şifreleme: zaman aşımı
+
+nessun telefono connesso
+bağlı telefon yok
+
+{} inviato
+{} gönderildi
+
+{} ({} libera)
+{} ({} boş)
+
+Batteria {}%{}
+Pil %{}{}
+
+, collegata
+, fişe takılı
+
+Attivo (UEFI Secure Boot)
+Açık (UEFI Güvenli Önyükleme)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nAygıt: {}\n
+
+senza driver
+sürücüsüz
+
+Versione {}
+Sürüm {}
+
+Dispositivo: {}
+Aygıt: {}
+
+ · sola lettura
+ · salt okunur
+
+{} dispositivi, 1 senza driver
+{} aygıt, 1 tanesi sürücüsüz
+
+{} dispositivi, {} senza driver
+{} aygıt, {} tanesi sürücüsüz
+
+Nessun driver: {}
+Sürücü yok: {}
+
+Driver: {}
+Sürücü: {}
+
+Controllo…
+Denetleniyor…
+
+Installa {}
+{} yükle
+
+Scarico… {}%
+İndiriliyor… %{}
+
+Installo… {}%
+Yükleniyor… %{}
+
+justOS {}, funzionante
+justOS {}, çalışıyor
+
+Associare {}?
+{} eşleştirilsin mi?
+
+I calcoli fatti compaiono qui:
+Hesaplamalarınız burada görünür:
+
+Aggiungi (M+)
+Ekle (M+)
+
+Sottrai (M−)
+Çıkar (M−)
+
+Richiama (MR)
+Geri Çağır (MR)
+
+Santo Stefano
+Aziz Stefan Günü
+
+{} alle {}
+{} saat {}
+
+altri {}
+{} tane daha
+
+stessa ora
+aynı saat
+
+tra {} min
+{} dk sonra
+
+tra {} h
+{} sa sonra
+
+tra {} h {} min
+{} sa {} dk sonra
+
+Qui · {}
+Burada · {}
+
+Posticipa ({} min)
+Ertele ({} dk)
+
+Fermo · {} giri
+Durdu · {} tur
+
+I giri compaiono qui (L o Invio mentre corre).
+Turlar burada görünür (çalışırken L veya Enter).
+
+Giro {}
+Tur {}
+
+Suona alle {}:{}
+Çalacağı saat: {}:{}
+
+Scegli quanto e premi Avvia
+Süreyi seçip Başlat'a basın
+
+Altro: 7:30, 90 o 1:15:00
+Diğer: 7:30, 90 veya 1:15:00
+
+nessuna rete
+ağ yok
+
+ · batteria {}%{}
+ · pil %{}{}
+
+{} (aggiornato)
+{} (güncellendi)
+
+Configuro…
+Yapılandırılıyor…
+
+Leggo i pacchetti…
+Paketler okunuyor…
+
+altri pacchetti
+diğer paketler
+
+Memoria insufficiente.
+Yeterli bellek yok.
+
+Preparo…
+Hazırlanıyor…
+
+Installare «{}»?
+“{}” yüklensin mi?
+
+Versione {} · occupa {}
+Sürüm {} · kapladığı alan {}
+
+Rimovibile (USB)
+Çıkarılabilir (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · bölümler: {}
+
+{}: espulso, puoi scollegarlo
+{}: çıkarıldı, fişini çekebilirsiniz
+
+Documento PDF
+PDF belgesi
+
+Programma Windows
+Windows programı
+
+Pacchetto Debian
+Debian paketi
+
+Invio apre · Spazio chiude
+Enter açar · Boşluk kapatır
+
+Cerco…
+Aranıyor…
+
+{} trovati…
+{} bulundu…
+
+1 risultato
+1 sonuç
+
+{} risultati
+{} sonuç
+
+1 elemento
+1 öğe
+
+{} elementi
+{} öğe
+
+Installazione finita.
+Yükleme tamamlandı.
+
+{} app · {} programmi
+{} uygulama · {} program
+
+{} app aperte · {} programmi · {} thread
+{} açık uygulama · {} program · {} iş parçacığı
+
+1 disco
+1 disk
+
+{} dischi
+{} disk
+
+Terminare «{}»?
+“{}” sonlandırılsın mı?
+
+1 minuto
+1 dakika
+
+{} ore e {} minuti
+{} saat {} dakika
+
+{} minuti
+{} dakika
+
+Nessun brano contiene «{}».
+“{}” içeren şarkı yok.
+
+Ultimi 7 giorni
+Son 7 gün
+
+Ultimi 30 giorni
+Son 30 gün
+
+Nessuna nota contiene «{}».
+“{}” içeren not yok.
+
+Salvataggio…
+Kaydediliyor…
+
+Eliminare «{}»?
+“{}” silinsin mi?
+
+Salvato: {}
+Kaydedildi: {}
+
+ — modificato
+ — düzenlendi
+
+{} × {} pixel
+{} × {} piksel
+
+Aggiunta alle Preferite
+Favorilere eklendi
+
+Tolta dalle Preferite
+Favorilerden kaldırıldı
+
+1 foto
+1 fotoğraf
+
+{} foto
+{} fotoğraf
+
+Immagine {}
+Görüntü {}
+
+Indirizzo IP
+IP adresi
+
+Rete e Wi-Fi
+Ağ ve Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Wi-Fi bağdaştırıcısı bulunamadı.
+
+Connessa · {}
+Bağlı · {}
+
+{} · conosciuta
+{} · bilinen
+
+Nessuna scheda audio trovata.
+Ses kartı bulunamadı.
+
+Scarico justOS {}
+justOS {} indiriliyor
+
+Installo justOS {}
+justOS {} yükleniyor
+
+Nessun adattatore Bluetooth trovato.
+Bluetooth bağdaştırıcısı bulunamadı.
+
+Nessun dispositivo.
+Aygıt yok.
+
+Quelli associati e quelli trovati compaiono qui.
+Eşleştirilen ve bulunan aygıtlar burada görünür.
+
+Nessuna app l'ha chiesto.
+Hiçbir uygulama istemedi.
+
+Monitor {}
+Monitör {}
+
+Spengo…
+Kapatılıyor…
+
+Accendo…
+Açılıyor…
+
+Trovati {} dispositivi
+{} aygıt bulundu
+
+Associo…
+Eşleştiriliyor…
+
+Collego…
+Bağlanıyor…
+
+Scollego…
+Bağlantı kesiliyor…
+
+Dimentico…
+Unutuluyor…
+
+Nessuna impostazione trovata.
+Ayar bulunamadı.
+
+1 completato
+1 tamamlanan
+
+{} completati
+{} tamamlanan
+
+Tra 7 giorni
+7 gün içinde
+
+Processore, memoria, versione
+İşlemci, bellek, sürüm
+
+oggi alle {}:{}
+bugün {}:{}
+
+{}/{} alle {}:{}
+{}/{} {}:{}
+
+{} installata
+{} yüklendi
+
+Ultimo controllo: {}
+Son denetim: {}
+
+Versione {} (prima {})
+Sürüm {} (önceki {})
+
+Scarico…
+İndiriliyor…
+
+{} rimossa
+{} kaldırıldı
+
+Ultima versione {}
+En son sürüm {}
+
+Vuoi installarla?
+Yüklemek istiyor musunuz?
+
+justOS e justScript
+justOS ve justScript
+
+Scrivi qui…
+Buraya yazın…
+
+Senza titolo.txt
+Adsız.txt
+
+1 sostituzione
+1 değiştirme
+
+{} sostituzioni
+{} değiştirme
+
+{} trovati
+{} bulundu
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Satır {}, sütun {} · {} {} · {} {} · {} {}
+
+Trova…
+Bul…
+
+Sostituisci…
+Değiştir…
+
+{} — modificato
+{} — düzenlendi
+
+Immagine PNG
+PNG görüntüsü
+
+Immagine JPEG
+JPEG görüntüsü
+
+Immagine GIF
+GIF görüntüsü
+
+Immagine QOI
+QOI görüntüsü
+
+{} × {} pixel · 
+{} × {} piksel · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Görev Yöneticisi (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Pano geçmişi (Win+V)
+
+Programmi .exe
+.exe programları
+
+Dischi NTFS e chiavette
+NTFS diskler ve USB bellekler
+
+sito web
+web sitesi
+
+memoria insufficiente
+yeterli bellek yok
+
+circa 1 minuto
+yaklaşık 1 dakika
+
+circa {} minuti
+yaklaşık {} dakika
+
+1 elemento eliminato.
+1 öğe silindi.
+
+{} elementi eliminati.
+{} öğe silindi.
+
+Modifica i widget…
+Araçları Düzenle…
+
+Just+Sinistra, Destra
+Just+Sol, Sağ
+
+Ingrandisci, ripristina
+Ekranı kapla, geri yükle
+
+Negozio…
+Mağaza…
+
+Desktop e finestre (F3)
+Masaüstleri ve Pencereler (F3)
+
+Riavvia…
+Yeniden Başlat…
+
+Spegni…
+Kapat…
+
+{} righe
+{} satır
+
+Invio incolla · Canc toglie
+Enter yapıştırır · Del kaldırır
+
+{} copiato negli appunti.
+{} panoya kopyalandı.
+
+1 app
+1 uygulama
+
+{} app
+{} uygulama
+
+1 notifica · {}
+1 bildirim · {}
+
+{} notifiche · {}
+{} bildirim · {}
+
+PIN errato
+Yanlış PIN
+
+1 notifica
+1 bildirim
+
+{} notifiche
+{} bildirim
+
+I miei dispositivi
+Aygıtlarım
+
+Nessun adattatore Wi-Fi
+Wi-Fi bağdaştırıcısı yok
+
+Nessun adattatore Bluetooth
+Bluetooth bağdaştırıcısı yok
+
+Aggiorno i programmi Windows
+Windows programları güncelleniyor
+
+Preparo i programmi Windows
+Windows programları hazırlanıyor
+
+«{}» e altri {}
+“{}” ve {} tane daha
+
+Puoi riprovare ({})
+Yeniden deneyebilirsiniz ({})
+
+Annullo…
+İptal ediliyor…
+
+Ultimi ritocchi…
+Son rötuşlar…
+
+{} rimasti
+{} kaldı
+
+Verso {}
+Alıcı: {}
+
+Sveglia · {}
+Alarm · {}
+
+Posticipa (9 min)
+Ertele (9 dk)
+
+Chiavetta · {}
+USB bellek · {}
+
+1 aggiornamento
+1 güncelleme
+
+{} aggiornamenti
+{} güncelleme
+
+Liberi {}
+{} boş
+
+{} espulsa
+{} çıkarıldı
+
+Ora puoi scollegarla.
+Artık fişini çekebilirsiniz.
+
+Rete {}
+Ağ {}
+
+{} liberi
+{} boş
+
+Altre {}
+{} tane daha
+
+I prossimi eventi
+Yaklaşan etkinlikler
+
+dalla chiavetta USB
+USB bellekten
+
+dalla chiavetta
+USB bellekten
+
+dalla scheda
+karttan
+
+nessuna partizione
+bölüm yok
+
+1 partizione
+1 bölüm
+
+{} partizioni
+{} bölüm
+
+Mancano circa {} minuti
+Yaklaşık {} dakika kaldı
+
+scheda SD
+SD kart
+
+Installa justOS sul computer
+justOS'u bilgisayara yükle
+
+{} · {} · {} liberi
+{} · {} · {} boş
+
+Installare accanto?
+Yanına yüklensin mi?
+
+Installo justOS
+justOS yükleniyor
+
+Installa justOS
+justOS'u Yükle
+
+Rete cablata {}
+Kablolu ağ {}
+
+Rete cablata · {}
+Kablolu ağ · {}
+
+Connesso · indirizzo {} (DHCP)
+Bağlı · adres {} (DHCP)
+
+Lingua: Italiano
+Dil: İtalyanca
+
+Password (facoltativa)
+Parola (isteğe bağlı)
+
+Sfondo · {}
+Duvar kağıdı · {}
+
+Controllo Internet…
+İnternet denetleniyor…
+
+partizione EFI
+EFI bölümü
+
+{}: percorso vuoto
+{}: boş yol
+
+swap Linux
+Linux takas alanı
+
+dati ({} «{}»)
+veri ({} “{}”)
+
+dati ({})
+veri ({})
+
+contiene {}
+{} içeriyor
+
+contiene {} e {}
+{} ve {} içeriyor
+
+troppo piccolo: servono almeno {}
+çok küçük: en az {} gerekiyor
+
+caricatore BIOS
+BIOS yükleyicisi
+
+Connessione…
+Bağlanıyor…
+
+atteso {}
+beklenen: {}
+
+inviarti notifiche
+size bildirim gönderme
+
+Disco {}:
+{}: diski
+
+GitHub ha risposto {}
+GitHub {} yanıtını verdi
+
+riga {}: {}
+satır {}: {}
+
+{} senza valore
+{} için değer yok
+
+{} ripetuto
+{} yinelenmiş
+
+order ripetuto
+order yinelenmiş
+
+required ripetuto
+required yinelenmiş
+
+funzione sconosciuta: {}
+bilinmeyen işlev: {}
+
+chiave sconosciuta: {}
+bilinmeyen anahtar: {}
+
+manca {}
+{} eksik
+
+password errata
+yanlış parola
+
+segnale perso
+sinyal kayboldu
+
+Lingua
+Dil
+
+Menu, finestre e app di justOS
+justOS menüleri, pencereleri ve uygulamaları
+
+Lingua cambiata
+Dil değiştirildi
+
+\nDischi:\n
+\nDiskler:\n
+
+\nDispositivi:\n
+\nAygıtlar:\n
+
+Chiedo a GitHub l'ultima versione.
+GitHub'a en son sürüm soruluyor.
+
+Torna a Privacy
+Gizlilik'e Dön
+
+Programmi Linux e Windows dai progetti open source
+Açık kaynak projelerden Linux ve Windows programları
+
+Just+Spazio
+Just+Boşluk
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} bayt
+
+required vale yes o no
+required yes veya no olmalı
+
+Salvata in Immagini › Rullino
+Resimler › Film Rulosu'na kaydedildi
+
+In corso · {} giri
+Çalışıyor · {} tur
+
+ in carica
+ şarj oluyor
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Resimler, Masaüstü veya İndirilenler'e görüntü (PNG, JPEG, GIF, QOI) koyun.
+
+In rete: {}
+Ağda: {}
+
+Salvata in Musica › Registrazioni
+Müzik › Kayıtlar'a kaydedildi
+
+Installazione in corso…
+Yükleniyor…
+
+Riavvia in Windows
+Windows'a Yeniden Başlat
+
+1 in pausa
+1 duraklatıldı
+
+In pausa · {}
+Duraklatıldı · {}
+
+in carica
+şarj oluyor
+
+Benvenuto in justOS
+justOS'a hoş geldiniz
+
+Nome in rete: {}
+Ağ adı: {}
+
+connessa
+bağlı
+
+assente
+yok
+
+Layout tedesco
+Almanca düzen
+
+Condividi
+Paylaş
+
+In attesa…
+Bekleniyor…
+
+Da accettare
+Kabul edilecek
+
+Invio…
+Gönderiliyor…
+
+Inviato
+Gönderildi
+
+Ricevuto
+Alındı
+
+Rifiutato
+Reddedildi
+
+Nessuna rete: collegati a una rete per condividere
+Ağ yok: paylaşmak için bir ağa bağlanın
+
+Visibile come
+Görünen ad
+
+Nascosto: gli altri non vedono questo computer
+Gizli: diğerleri bu bilgisayarı göremez
+
+Scegli un file, poi un dispositivo. O il contrario.
+Bir dosya, sonra bir aygıt seçin. Veya tersi.
+
+Scegli file
+Dosya Seç
+
+{} file pronti da inviare
+{} dosya göndermeye hazır
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Yakındaki aygıtlar aranıyor… Telefonunuzda veya aynı ağdaki justOS'lu başka bir bilgisayarda JustShare'i açın.
+
+Computer
+Bilgisayar
+
+Testo
+Metin
+
+Codice {} {}
+Kod {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+Android ve tarayıcı için JustShare: share.justapps.it
+
+vuole condividere un testo
+bir metin paylaşmak istiyor
+
+vuole condividere un file
+bir dosya paylaşmak istiyor
+
+vuole condividere {} file
+{} dosya paylaşmak istiyor
+
+e altri {}
+ve {} tane daha
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Yalnızca diğer aygıt aynı kodu gösteriyorsa kabul edin. Dosyalar İndirilenler'e gider.
+
+Rifiuta
+Reddet
+
+Accetta
+Kabul Et
+
+VICINI
+YAKINDA
+
+TRASFERIMENTI
+AKTARIMLAR
+
+{} vuole inviarti {}
+{} size {} göndermek istiyor
+
+{} da {} è in Scaricati
+{2} tarafından gönderilen {1} İndirilenler'de
+
+{} file da {} sono in Scaricati
+{2} tarafından gönderilen {1} dosya İndirilenler'de
+
+Testo da {} copiato negli appunti
+{} tarafından gönderilen metin panoya kopyalandı
+
+annullato
+iptal edildi
+
+interrotto
+kesildi
+
+non raggiungibile
+ulaşılamıyor
+
+Cambia
+Değiştir
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefox'u geri almak için: Terminal'de deb get firefox-esr
+
+Ricevuto {} in Scaricati
+İndirilenler'e {} alındı
+
+Layout persiano
+Farsça düzen
+
+Tastiera persiana
+Farsça klavye
+
+Tastiera inglese
+İngilizce klavye
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Latin harfleri yazıyorsunuz: Alt+Shift Farsça'ya döndürür
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Farsça yazıyorsunuz: Alt+Shift Latin harflerine geçirir
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+diskte GPT değil, eski tip bölümler (MBR) var
+
+altri dati
+diğer veriler
+
+Accanto a quello che c'è: non si può
+Mevcut içeriğin yanına: mümkün değil
+
+Resta com'è: {}
+Olduğu gibi kalır: {}
+
+justOS prende {} di spazio libero
+justOS {} boş alan kullanır
+
+Linux (cifrato con LUKS)
+Linux (LUKS ile şifreli)
+
+FreeBSD o Linux (ZFS)
+FreeBSD veya Linux (ZFS)
+
+Converti
+Dönüştür
+
+Azioni
+İşlemler
+
+Dimezza
+Yarıya İndir
+
+Specchia
+Aynala
+
+Bianco e nero
+Siyah beyaz
+
+Quadrata
+Kare
+
+Estrai
+Ayıkla
+
+Comprimi
+Sıkıştır
+
+Copia percorso
+Yolu Kopyala
+
+compressa
+sıkıştırılmış
+
+ruotata
+döndürülmüş
+
+specchiata
+aynalanmış
+
+quadrata
+kare
+
+bianco e nero
+siyah beyaz
+
+dimezzata
+yarıya indirilmiş
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Dönüştürmek için Shift, araçlar için Ctrl, işlemler için Alt tuşuna dokunun
+
+Niente per questi file
+Bu dosyalar için bir şey yok
+
+Percorso copiato
+Yol kopyalandı
+
+Non c'è abbastanza memoria.
+Yeterli bellek yok.
+
+il file non c'è più
+dosya artık yok
+
+{} è nel cestino.
+{} Çöp Kutusu'nda.
+
+{} elementi sono nel cestino.
+{} öğe Çöp Kutusu'nda.
+
+{} ha una copia accanto.
+{} dosyasının yanında bir kopyası var.
+
+{} copie accanto agli originali.
+Asıllarının yanında {} kopya.
+
+Fatto: {}
+Tamam: {}
+
+Fatti {} file.
+{} dosya oluşturuldu.
+
+l'audio non si legge
+ses okunamıyor
+
+è troppo lungo per la memoria libera
+boş belleğe göre çok uzun
+
+il volume è già al massimo
+ses zaten en yüksek düzeyde
+
+non c'è testo da leggere
+okunacak metin yok
+
+è già compatta così
+zaten olabildiğince küçük
+
+la foto è troppo grande
+fotoğraf çok büyük
+
+la foto non si legge, o è troppo grande
+fotoğraf okunamıyor veya çok büyük
+
+è troppo grande per la memoria libera
+boş belleğe göre çok büyük
+
+ci sono troppe cartelle una dentro l'altra
+iç içe çok fazla klasör var
+
+non è un archivio che si legge, o è troppo grande
+okunabilir bir arşiv değil veya çok büyük
+
+Volume al massimo
+En yüksek ses
+
+Crea una copia
+Kopyasını Oluştur
+
+ora
+şimdi
+
+Troppe schede aperte
+Çok fazla sekme açık
+
+Un programma è in corso: chiudi ancora per fermarlo
+Bir program çalışıyor: durdurmak için yeniden kapatın
+
+Nuovo file
+Yeni Dosya
+
+Serve un browser: Point è nel Negozio.
+Bir tarayıcı gerekiyor: Point Mağaza'da.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Magnet bağlantısı yapıştırın veya ücretsiz film, müzik ve kitap arayın
+
+La ricerca non risponde.
+Arama yanıt vermiyor.
+
+La ricerca risponde con l'errore {}.
+Arama {} hatasıyla yanıt veriyor.
+
+La ricerca non risponde: {}
+Arama yanıt vermiyor: {}
+
+Cerco chi ce l'ha… · {} connessi
+Kimde olduğu aranıyor… · {} bağlı
+
+Controllo i file · {}
+Dosyalar denetleniyor · {}
+
+ · {} min
+ · {} dk
+
+ · {} ore
+ · {} saat
+
+Finito · {}
+Tamamlandı · {}
+
+Nessun download
+İndirme yok
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Magnet bağlantısı yapıştırın veya bir .torrent dosyası açın: dosyalar İndirilenler'e gider.
+
+Libro
+Kitap
+
+Programma
+Program
+
+Scarica
+İndir
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Arama, ücretsiz eserlerin kitaplığı Internet Archive'da yapılır.
+
+Apri Scaricati
+İndirilenler'i Aç
+
+Torna ai download
+İndirmelere dön
+
+Dall'Internet Archive: materiale libero, per nome.
+Internet Archive'dan: ücretsiz eserler, ada göre.
+
+Scarica solo ciò che hai il diritto di avere.
+Yalnızca edinmeye hakkınız olanı indirin.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point, justOS'un tarayıcısı: hafif ve reklamsız. Firefox Mağaza'da.
+
+Il browser completo, per i siti che chiedono JavaScript.
+JavaScript gerektiren siteler için tam tarayıcı.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR her siteyi açar: video, e-posta, bankacılık. justOS'un tarayıcısı Point'ten daha ağırdır: Point'in gösteremediği sitelerde kullanın. Bağlantıları Firefox ile de açmak için: Ayarlar › Varsayılan uygulamalar.
+
+Apre i programmi per Windows (.exe e .msi).
+Windows programlarını (.exe ve .msi) açar.
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Wine ile .exe veya .msi dosyasına çift tıklamak programı veya kurulumunu açar. Bu Debian'ın Wine'ıdır, yalnızca 64 bit programlar için: bazı büyük programlar açılmaz, 3B oyunlar yavaştır.
+
+Un disegno al volo, o due frecce su una schermata.
+Hızlı bir çizim veya ekran görüntüsüne iki ok.
+
+Sfoglia, ordina e ritocca le foto.
+Fotoğraflara göz atın, sıralayın ve rötuşlayın.
+
+Sviluppa le foto RAW, come Lightroom.
+Lightroom gibi RAW fotoğraf geliştirin.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable RAW fotoğrafları asıllarına dokunmadan düzenler ve geliştirir. En az 4 GB bellekli bir bilgisayar ister.
+
+Lo sviluppo dei RAW, nei dettagli.
+En ince ayrıntısına kadar RAW geliştirme.
+
+Sceglie un colore e ne dà il codice.
+Bir renk seçin, kodunu alın.
+
+Guarda, confronta e gestisce i caratteri.
+Yazı tiplerine bakın, karşılaştırın ve yönetin.
+
+Scrive documenti, leggerissimo.
+Çok hafif belge yazımı.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord, LibreOffice'in ağır geldiği bilgisayarlarda mektup ve belge yazar, .doc ve .odt dosyalarını açar.
+
+La contabilità di casa o di una piccola impresa.
+Ev veya küçük işletme muhasebesi.
+
+Le spese di casa, con grafici chiari.
+Ev harcamaları, anlaşılır grafiklerle.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank gelir ve giderleri kaydeder, paranın nereye gittiğini gösterir. Banka dosyalarını (QIF, OFX, CSV) içe aktarır.
+
+Appunti collegati tra loro, come un wiki.
+Wiki gibi birbirine bağlı notlar.
+
+Unisce, divide e riordina i PDF.
+PDF'leri birleştirin, bölün ve yeniden sıralayın.
+
+L'albero genealogico di famiglia.
+Aile ağacı.
+
+La posta elettronica, veloce e leggera.
+Hızlı ve hafif e-posta.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail IMAP ve POP posta kutularını okur, eski bilgisayarlarda bile anında açılır.
+
+Le notizie dei siti che segui (RSS).
+Takip ettiğiniz sitelerden haberler (RSS).
+
+Sistema titoli e copertine della musica.
+Müziğin başlık ve kapaklarını düzeltin.
+
+Converte la musica in un altro formato.
+Müziği başka biçime dönüştürün.
+
+Confronta file e cartelle, fianco a fianco.
+Dosya ve klasörleri yan yana karşılaştırın.
+
+Guarda e cambia i byte di un file.
+Bir dosyanın baytlarına bakın ve değiştirin.
+
+La storia di un progetto Git, a colori.
+Bir Git projesinin geçmişi, renkli.
+
+Apre e modifica i database SQLite.
+SQLite veritabanlarını açın ve düzenleyin.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, kolaydan çok zora.
+
+Il campo minato.
+Mayın tarlası.
+
+Il solitario con le tessere del mahjong.
+Mahjong taşlarıyla tek kişilik oyun.
+
+Gli scacchi, contro il computer o un amico.
+Bilgisayara veya arkadaşınıza karşı satranç.
+
+I blocchi che cadono.
+Düşen bloklar.
+
+Il serpente che mangia e cresce.
+Yiyip büyüyen yılan.
+
+Forza quattro.
+Dörtte bir sıra.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Blokları kaydırıp doğru olanı kurtarın.
+
+Svuota la tavola a gruppi di colore.
+Tahtayı renk gruplarıyla temizleyin.
+
+Le versioni del tuo codice.
+Kodunuzun sürümleri.
+
+Il linguaggio Python 3.
+Python 3 dili.
+
+JavaScript fuori dal browser, con npm.
+Tarayıcı dışında JavaScript, npm ile.
+
+I compilatori C e C++.
+C ve C++ derleyicileri.
+
+Il linguaggio Go.
+Go dili.
+
+Il linguaggio Rust, lo stesso di justOS.
+Rust dili, justOS ile aynı.
+
+Il linguaggio Ruby.
+Ruby dili.
+
+Il linguaggio PHP, con un piccolo server.
+Küçük bir sunucusuyla PHP dili.
+
+Un database in un solo file.
+Tek dosyada veritabanı.
+
+L'editor Vim, rifatto.
+Yeniden yapılmış Vim düzenleyicisi.
+
+Processi e memoria, nel Terminale.
+Terminal'de işlemler ve bellek.
+
+Più terminali in uno.
+Tek terminalde birden fazla terminal.
+
+Due cartelle affiancate, nel Terminale.
+Terminal'de yan yana iki klasör.
+
+Apre e crea archivi 7z, zip e molti altri.
+7z, zip ve birçok arşivi açın ve oluşturun.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Terminal'de: 7z x archive.7z açar, 7z a new.7z folder oluşturur.
+
+Copia solo ciò che è cambiato.
+Yalnızca değişenleri kopyalayın.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+Terminal'den PDF: birleştirme, bölme, parola kaldırma.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Örnek: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Görüntülerdeki metni okur (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Örnek: tesseract photo.png text -l ita, fotoğraftaki yazıyı text.txt dosyasına yazar.
+
+I dati nascosti nelle foto.
+Fotoğraflardaki gizli veriler.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg kamerayı, tarihi ve yeri söyler; exiftool -all= photo.jpg bunları siler.
+
+Scarica video e audio da molti siti.
+Birçok siteden video ve ses indirin.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Örnek: yt-dlp address. Yalnızca edinmeye hakkınız olanı indirin.
+
+Cosa c'è sulla tua rete.
+Ağınızda neler var.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap bilgisayarları ve açık bağlantı noktalarını listeler. Yalnızca kendi ağlarınızda veya izinle kullanın.
+
+Entra in un altro computer (SSH).
+Başka bir bilgisayara girin (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer başka bilgisayarda terminal açar; scp oraya dosya kopyalar.
+
+Il tuo computer in una schermata.
+Bilgisayarınız tek ekranda.
+
+La pioggia di Matrix nel Terminale.
+Terminal'de Matrix yağmuru.
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS'un tarayıcısı: hafif ve reklamsız.
+
+Crea
+Oluştur
+
+Metti
+Ekle
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Masaüstünde taşımak için aracı sürükleyin. Burada kendinizinkini yapın: metin, geri sayım, dosya, saat.
+
+Calendario, sistema, note e i tuoi
+Takvim, sistem, notlar ve sizinkiler
+
+Nuovo widget
+Yeni araç
+
+Cosa mostra
+Ne göstersin
+
+Il testo in grande
+Büyük metin
+
+Il giorno: 30/6/2027
+Gün: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Dosya: /home/Documenti/lista.txt
+
+Simbolo
+Simge
+
+Un clic apre
+Tıklayınca açılır
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Uygulama, adres veya dosya. Boş: hiçbir şey
+
+Il widget non si può scrivere sul disco
+Araç diske yazılamıyor
+
+Vacanze
+Tatiller
+
+calendario
+takvim
+
+Data
+Tarih
+
+Conto alla rovescia
+Geri sayım
+
+File di testo
+Metin dosyası
+
+Scrivi il testo da mostrare
+Gösterilecek metni yazın
+
+Scrivi una data, per esempio 30/6/2027
+Bir tarih yazın, örneğin 30/6/2027
+
+Questo file non c'è
+Bu dosya yok
+
+giorno che manca
+gün kaldı
+
+giorni che mancano
+gün kaldı
+
+giorno passato
+gün önce
+
+giorni passati
+gün önce
+
+di memoria in uso
+bellek kullanımda
+
+liberi
+boş
+
+Creato da te
+Sizin yaptığınız
+
+Non c'è un'app che si chiama {}
+{} adında bir uygulama yok
+
+dice a un SSD quali blocchi sono liberi
+SSD'ye hangi blokların boş olduğunu bildirir
+
+Fa parte di justOS: non si può eliminare.
+justOS'un parçası: kaldırılamaz.
+
+«{}» è aperta: chiudila e riprova.
+“{}” açık: kapatıp yeniden deneyin.
+
+Non disinstallata: {}
+Kaldırılamadı: {}
+
+Disinstallata, con {} di dati.
+{} veriyle birlikte kaldırıldı.
+
+Disinstallata.
+Kaldırıldı.
+
+Si apre il suo programma di disinstallazione.
+Kendi kaldırma programı açılıyor.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Kısayol kaldırıldı: dosyaları hâlâ Wine'ın C: sürücüsünde.
+
+Elimina app
+Uygulamayı Sil
+
+Spostare «{}» nel Cestino?
+“{}” Çöpe taşınsın mı?
+
+Spostare {} app nel Cestino?
+{} uygulama Çöpe taşınsın mı?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Çöpü boşalttığınızda kaldırılır. O zamana kadar geri yükleyebilirsiniz.
+
+Elimina anche i suoi dati
+Verilerini de sil
+
+Impostazioni, salvataggi e cache
+Ayarlar, kayıtlar ve önbellekler
+
+Nessun dato trovato
+Veri bulunamadı
+
+Impostazioni, salvataggi e cache: {}
+Ayarlar, kayıtlar ve önbellekler: {}
+
+Questa app non è più installata.
+Bu uygulama artık yüklü değil.
+
+Conferma nella finestra che si è aperta.
+Açılan pencerede onaylayın.
+
+Rimetti a posto
+Geri Koy
+
+Scarica con BitTorrent: link magnet e file .torrent.
+BitTorrent ile indirir: magnet bağlantıları ve .torrent dosyaları.
+
+Per aprirlo, installa Torrent dal Negozio.
+Bunu açmak için Mağaza'dan Torrent'i yükleyin.
+
+I siti vedono questo PC come
+Web siteleri bu bilgisayarı şöyle görür
+
+Dal prossimo avvio del browser
+Tarayıcının sonraki açılışında
+
+Cerca o indirizzo
+Ara veya adres girin
+
+Ricarica
+Yeniden Yükle
+
+Segnalibro
+Yer imi
+
+Segnalibri
+Yer İmleri
+
+Apri con un altro browser
+Başka tarayıcıda aç
+
+Schede
+Sekmeler
+
+Chiudi scheda
+Sekmeyi Kapat
+
+Elementi bloccati: {}
+Engellenen öğe: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Hafif web: reklamlar yüklenmeden engellenir.
+
+Nessun segnalibro
+Henüz yer imi yok
+
+Apri una pagina e premi la stella.
+Bir sayfa açıp yıldıza basın.
+
+Nessuna pagina visitata
+Henüz ziyaret edilen sayfa yok
+
+Cancella cronologia
+Geçmişi Temizle
+
+Mostra altro
+Daha fazla göster
+
+Mostra tutto
+Tümünü göster
+
+Esegue gli script delle pagine
+Sayfaların betiklerini çalıştırır
+
+JavaScript non è disponibile su questo sistema.
+Bu sistemde JavaScript yok.
+
+Estensioni
+Uzantılar
+
+Blocco pubblicità
+Reklam engelleyici
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reklamlar, izleyiciler ve çerez bildirimleri
+
+Aggiungi le tue in {}
+Kendinizinkileri şuraya ekleyin: {}
+
+Caricamento…
+Yükleniyor…
+
+Impossibile aprire la pagina
+Sayfa açılamadı
+
+È un file, non una pagina.
+Bu bir sayfa değil, dosya.
+
+Salva in Scaricati
+İndirilenler'e Kaydet
+
+Salvato in Scaricati: {}
+İndirilenler'e kaydedildi: {}
+
+Cerca nella pagina
+Sayfada bul
+
+Solo il testo
+Yalnızca metin
+
+Tutta la pagina
+Tam sayfayı göster
+
+Risultati: {}
+Sonuç: {}
+
+Niente da leggere
+Okunacak bir şey yok
+
+Questa pagina non ha testo da leggere.
+Bu sayfada okunabilir metin yok.
+
+Il server ha risposto con l'errore {}.
+Sunucu {} hatasıyla yanıt verdi.
+
+Point non apre i link {}:
+Point {}: bağlantılarını açmaz
+
+Schede in alto
+Sekmeler üstte
+
+Schede di lato
+Sekmeler yanda
+
+In una riga sopra la pagina, non nella barra laterale
+Kenar çubuğunda değil, sayfanın üstünde sıra halinde
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Bilgisayar onu görüyor ama okurken yanıt vermiyor. Başka bir bağlantı noktası deneyin.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Bilgisayar onu görüyor ama justOS'un tanıdığı bir biçim içermiyor.
+
+Barra laterale
+Kenar Çubuğu
+
+Hello
+Merhaba
+
+giorno {} di 365
+365 günün {}. günü
+
+Mancano
+Kalan
+
+{} giorni
+{} gün
+
+Messaggio
+İleti
+
+Riapri la scheda chiusa
+Kapatılan Sekmeyi Yeniden Aç
+
+Salva la pagina
+Sayfayı Kaydet
+
+Trova nella pagina
+Sayfada Bul
+
+Vista lettura
+Okuma Görünümü
+
+Rimpicciolisci
+Uzaklaştır
+
+Pagina iniziale
+Ana Sayfa
+
+Impostazioni di Point
+Point Ayarları
+
+Ci sono già 8 schede: chiudine una.
+Zaten 8 sekme var: birini kapatın.
+
+Aggiunta ai segnalibri
+Yer imlerine eklendi
+
+Tolta dai segnalibri
+Yer imlerinden kaldırıldı
+
+Niente apre questo collegamento.
+Bu bağlantıyı açacak bir şey yok.
+
+Sto scaricando…
+İndiriliyor…
+
+Non scaricato: errore {}
+İndirilemedi: hata {}
+
+Non scaricato: {}
+İndirilemedi: {}
+
+In Scaricati:
+İndirilenler'de:
+
+Dati dei siti cancellati
+Site verileri temizlendi
+
+Copia l'indirizzo del collegamento
+Bağlantı Adresini Kopyala
+
+Scarica il collegamento
+Bağlantıyı İndir
+
+Apri l'immagine
+Resmi Aç
+
+Salva l'immagine
+Resmi Kaydet
+
+Cerca il testo sul web
+Metni Web'de Ara
+
+Cerca o scrivi un indirizzo
+Arayın veya adres girin
+
+Point non ha il permesso di usare la rete.
+Point'in ağı kullanmasına izin verilmiyor.
+
+Il server non ha risposto in tempo.
+Sunucu zamanında yanıt vermedi.
+
+Il server non si raggiunge.
+Sunucuya ulaşılamıyor.
+
+Il sito rimanda sempre a un altro indirizzo.
+Site sürekli başka bir adrese yönlendiriyor.
+
+Riapri le schede dell'ultima volta
+Son oturumun sekmelerini yeniden aç
+
+Scrivi un indirizzo o qualcosa da cercare.
+Bir adres veya aranacak bir şey yazın.
+
+Nessuna pagina visitata.
+Ziyaret edilen sayfa yok.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Yer imi yok: adresin yanındaki yıldız ekler.
+
+Pagine
+Sayfalar
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Kapalıyken sayfalar daha hafiftir ama çoğu çalışmaz
+
+Blocco della pubblicità
+Reklam engelleme
+
+Dati
+Veriler
+
+Cancella cookie, dati dei siti e cache
+Çerezleri, site verilerini ve önbelleği temizle
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Point'in web sitelerine kendini nasıl tanıttığı (justOS, Windows, Mac, Linux veya Android) sistem Ayarlar'ından seçilir.
+
+Pagina non aperta
+Sayfa açılmadı
+
+La pagina non si apre
+Sayfa açılmıyor
+
+Lista di filtri
+Filtre listesi
+
+Ad blocker
+Reklam engelleyici
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Reklamları, izlemeyi ve çerez bildirimlerini durdurur
+
+Point non apre questo tipo di indirizzo.
+Point bu tür adresleri açmaz.
+
+Questo sito non si lascia mostrare dentro un altro.
+Bu site başka bir sitenin içinde gösterilmeye izin vermiyor.
+
+Il server ha risposto con l'errore
+Sunucu hatayla yanıt verdi:
+
+Non c'è abbastanza memoria per questa pagina.
+Bu sayfa için yeterli bellek yok.
+
+La pagina continua a mandare altrove: fermata.
+Sayfa sürekli başka yere yönlendiriyor: durduruldu.
+
+Il file non si legge.
+Dosya okunamıyor.
+
+Il file è troppo grande per questa pagina.
+Dosya bu sayfa için çok büyük.
+
+In questa pagina non c'è un testo da leggere.
+Bu sayfada okunacak metin yok.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS'un tarayıcısı: hafif, hızlı ve reklamsız.
+
+Link è spento
+Link kapalı
+
+Nessun telefono
+Telefon yok
+
+Solo file, non cartelle
+Yalnızca dosyalar, klasörler olmaz
+
+Niente da comprimere
+Sıkıştırılacak bir şey yok
+
+Niente da comprimere.
+Sıkıştırılacak bir şey yok.
+
+Estrai testo
+Metni Ayıkla
+
+Nessun testo
+Metin yok
+
+Nessun file da inviare.
+Gönderilecek dosya yok.
+
+Non inviato: {}.
+Gönderilemedi: {}.
+
+Il file va al telefono.
+Dosya telefona gönderiliyor.
+
+{} file vanno al telefono.
+{} dosya telefona gönderiliyor.
+
+Troppi file per un archivio.
+Tek arşiv için çok fazla dosya.
+
+Non si legge {}.
+{} okunamıyor.
+
+Troppo grande per un archivio (oltre 512 MB).
+Arşiv için çok büyük (512 MB üzeri).
+
+Non si scrive l'archivio qui.
+Arşiv buraya yazılamıyor.
+
+Nessun testo in questi file.
+Bu dosyalarda metin yok.
+
+Troppo grande (oltre 512 MB).
+Çok büyük (512 MB üzeri).
+
+Nessun testo leggibile (forse è una scansione).
+Okunabilir metin yok (belki taranmış).
+
+Testo copiato, ma non si salva qui.
+Metin kopyalandı ama buraya kaydedilemiyor.
+
+{} parole copiate negli appunti e in {}.
+{} sözcük panoya ve {} konumuna kopyalandı.
+
+{} parole copiate negli appunti.
+{} sözcük panoya kopyalandı.
+
+il sistema non si mette in pausa
+sistem duraklatılamaz
+
+il programma non c'è più
+program artık yok
+
+Scrivi un nome
+Bir ad girin
+
+Al massimo 63 caratteri
+En fazla 63 karakter
+
+Non può iniziare o finire con un trattino
+Tire ile başlayamaz veya bitemez
+
+Solo lettere senza accenti, cifre e trattini
+Yalnızca aksansız harfler, rakamlar ve tire
+
+dispositivo non trovato
+aygıt bulunamadı
+
+non si può scrivere in Scaricati
+İndirilenler'e yazılamıyor
+
+disco pieno
+disk dolu
+
+lettura non riuscita
+okuma başarısız
+
+Sospensione non riuscita
+Uykuya geçilemedi
+
+L'app si è chiusa per un errore.
+Uygulama bir hata nedeniyle kapandı.
+
+Non è un file torrent valido.
+Geçerli bir torrent dosyası değil.
+
+Il link magnet non è valido.
+Magnet bağlantısı geçerli değil.
+
+Non si scarica: {}
+İndirilemiyor: {}
+
+Il server risponde con l'errore {}.
+Sunucu {} hatasıyla yanıt veriyor.
+
+Un file scaricato è più corto di prima.
+İndirilen bir dosya öncekinden kısa.
+
+Non si scrive sul disco: {}
+Diske yazılamıyor: {}
+
+Questo torrent non si può leggere.
+Bu torrent okunamıyor.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Diskte {} boş alan gerekiyor, {} var.
+
+Il download è finito: è in Scaricati.
+İndirme tamamlandı: İndirilenler'de.
+
+{} · {} · {} connessi
+{} · {} · {} bağlı
+
+{} · {} · {} connessi{}
+{} · {} · {} bağlı{}
+
+Finito · {} · condivido a {}
+Tamamlandı · {} · {} hızla paylaşılıyor
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS'un torrent istemcisi. Internet Archive'ın ücretsiz eserlerinde arama yapar, magnet bağlantıları ve .torrent dosyalarını tarayıcıdan da açar, yeniden başlatmadan sonra indirmelere devam eder. Dosyalar İndirilenler'e gider. Zaten sistemin parçası: yüklemek hiçbir şey indirmeden onu açar. Henüz trafiği şifrelemez ve gelen bağlantı kabul etmez.
+
+Aggiornamento disponibile
+Güncelleme var
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} çıktı: GitHub'daki sürümlerde bulabilirsiniz.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} çıktı: bu bilgisayar yuvalı bir diskten açılmadığı için elle yükleyin.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} yüklenmeye hazır: Bu Bilgisayar Hakkında bölümünde.
+
+nessun aggiornamento di sistema
+sistem güncellemesi yok
+
+sto già aggiornando
+zaten güncelleniyor
+
+justOS {} è pronto
+justOS {} hazır
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Sonraki yeniden başlatmada açılır: istediğiniz zaman yeniden başlatın.
+
+Aggiornamento di sistema non riuscito
+Sistem güncellemesi başarısız
+
+Campo minato
+Mayın Tarlası
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Sayı, kareye kaç mayının değdiğini söyler. Açmak için tıklayın, bayrak koymak için sağ tıklayın (veya F). Üç düzey: Kolay, Orta ve Zor. İlk hamle asla mayın olmaz.
+
+Partita
+Oyun
+
+Livello
+Düzey
+
+Nuova partita
+Yeni Oyun
+
+Metti o togli la bandierina
+Bayrak Koy veya Kaldır
+
+Facile
+Kolay
+
+Difficile
+Zor
+
+Hai vinto!
+Kazandınız!
+
+Boom!
+Bum!
+
+In {} secondi
+{} saniyede
+
+Mancavano {} celle
+{} kare kalmıştı
+
+Clic per un'altra partita
+Yeniden oynamak için tıklayın
+
+Disegno
+Çizim
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Üç boyutta kurşun kalem, fırça ve silgi, çizgiler, dikdörtgenler ve daireler, alanları dolduran boya kovası ve on dört renkli palet. Son adımları geri alın ve çizimleri Resimler klasörüne kaydedin; Fotoğraflar uygulaması oradan açar.
+
+Cerchio
+Daire
+
+Riempi
+Doldur
+
+ in Immagini
+ Resimler'e
+
+Salvato come «{}»
+“{}” adıyla kaydedildi
+
+Salvato{} come «{}»
+“{2}” adıyla{1} kaydedildi
+
+Aperto «{}»
+“{}” açıldı
+
+Non è un'immagine QOI
+QOI görüntüsü değil
+
+Disegno apre le immagini QOI
+Çizim, QOI görüntülerini açar
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Tüm karoları ok tuşlarıyla kaydırın: aynı sayılı iki karo değince iki katı değerli tek karo olur. Her hamle yeni bir karo getirir. 2048'e ulaşabilir misiniz? En iyi puanınız kaydedilir.
+
+PUNTI
+PUAN
+
+RECORD
+REKOR
+
+Unisci le tessere fino a 2048
+Karoları 2048'e kadar birleştirin
+
+Continua per un punteggio più alto
+Daha yüksek puan için devam edin
+
+Premi un tasto freccia
+Bir ok tuşuna basın
+
+Fine partita
+Oyun Bitti
+
+{} punti
+{} puan
+
+Invio per ricominciare
+Yeniden başlamak için Enter
+
+Serpente
+Yılan
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Klasik yılan oyunu: ok tuşlarıyla yönlendirin, boşluk tuşu duraklatır. Ne kadar çok elma yerseniz yılan o kadar uzar ve hızlanır.
+
+Pronto?
+Hazır mısınız?
+
+Premi una freccia per partire
+Başlamak için bir ok tuşuna basın
+
+Spazio per riprendere
+Sürdürmek için Boşluk
+
+{} mele
+{} elma
+
+Invio o clic per ricominciare
+Yeniden başlamak için Enter veya tıklayın
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Her oyun yenidir ve tek çözümü vardır. Üç zorluk düzeyi, not için kalem, kırmızıyla işaretlenen hatalar ve süre sayacı.
+
+TEMPO
+SÜRE
+
+Errori: {}
+Hata: {}
+
+Matita: sì
+Kalem: açık
+
+Matita: no
+Kalem: kapalı
+
+Risolto!
+Çözüldü!
+
+In {}:{} con {} errori
+{}:{} sürede, {} hatayla
+
+Clic per una nuova partita
+Yeni oyun için tıklayın
+
+Tris
+XOX
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+justOS üç O'yu sıralamadan siz üç X sıralayın. Kolayda bilgisayar ara sıra hata yapar; zorda asla yenilmez.
+
+Pareggio
+Berabere
+
+Vince justOS
+justOS kazandı
+
+Tocca a te (X)
+Sıra sizde (X)
+
+justOS ci pensa…
+justOS düşünüyor…
+
+vuota
+boş
+
+gestito
+yönetiliyor
+
+alle
+saat
+
+ieri
+dün
+
+oggi
+bugün
+
+collegato
+bağlı
+
+associato
+eşleştirilmiş
+
+tastiera
+klavye
+
+mouse
+fare
+
+dispositivo
+aygıt
+
+cuffie
+kulaklık
+
+Mouse
+Fare
+
+Tastiera e mouse
+Klavye ve fare
+
+Cuffie o cassa
+Kulaklık veya hoparlör
+
+aperta
+açık
+
+disponibile
+kullanılabilir
+
+installato
+yüklü
+
+scaricato
+indirildi
+
+scarico
+indiriliyor
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Elma {}   ·   Rekor {}
+
+TEMPO DEL GIRO
+TUR SÜRESİ
+
+TOTALE
+TOPLAM
+
+Ho guardato in {} cartelle.
+{} klasöre bakıldı.
+
+PIN
+PIN
+
+{} in pausa
+{} duraklatıldı
+
+memoria
+bellek
+
+batteria
+pil
+
+Abbinato a «{}»
+“{}” ile eşleştirildi
+
+romperebbe
+bozardı
+
+disco
+disk
+
+altro
+diğer
+
+formattazione
+biçimlendirme
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Temiz sistem: Point, Dosyalar ve Disk Yönetimi. Yakında: disk alanı haritası, dosyaların önceki sürümleri ve eksiksiz kaldırma.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+Çalmak için JustChords (akor, akort aleti, metronom ve sahne modu), ses kaydı ve düzenleme için Audacity, nota yazmak için MuseScore.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, Belge Görüntüleyici, el yazısı notlar için Xournal++ ve görüntülerdeki metin için Tesseract. Yakında: Pomodoro sayaçlı Odak modu, oturum olarak kaydedilen masaüstleri ve ekran görüntülerine açıklama.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+İleri
+
+India
+Hindistan
+
+Mine {}
+Mayın {}
+
+Salvato in Immagini come «{}»
+Resimler'e “{}” olarak kaydedildi
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Siz {}  ·  Berabere {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Sistemle birlikte Rust ile yazılmış kendi motoru var: modern stiller, resimler, formlar ve sayfaların betikleri, web uygulamaları dahil. Sekmeler, yer imleri, geçmiş, sayfada arama, okuma görünümü, yakınlaştırma ve indirmeler var; reklamlar ve çerez bildirimleri yüklenmeden engellenir. Videolar sayfada oynamaz: bir tıklama onları indirir.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+asla
+
+consentita
+izin verildi
+
+consentite
+izin verildi
+
+negata
+reddedildi
+
+negate
+reddedildi
+
+telefono
+telefon
+
+altri
+diğer
+
+{} · {} core
+{} · {} çekirdek
+
+{} × {} · {} monitor
+{} × {} · {} monitör
+
+{} min
+{} dk
+
+{} min {} s
+{} dk {} sn
+
+Aggiungo…
+Ekleniyor…
+
+In Immagini: {}
+Resimler'de: {}
+
+In Immagini › Ritagli
+Resimler › Kırpmalar'da
+
+l'id va scritto in minuscolo, senza spazi
+kimlik küçük harfle ve boşluksuz yazılmalı
+
+Alpe di Siusi
+Seiser Alm
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Telefonunuzda, aynı Wi-Fi ağındayken JustOS Connect'i açın ve bu bilgisayara dokunun.
+
+Accendi Connect per collegare un telefono.
+Telefon bağlamak için Connect'i açın.
+
+L'app per Android: justos.dev/connect
+Android uygulaması: justos.dev/connect
+
+Bem-vindo.txt
+Hoş geldiniz.txt
+
+Nessuna rete trovata.
+Ağ bulunamadı.
+
+chiavetta USB
+USB bellek
+
+scheda di memoria
+bellek kartı
+
+un disco esterno
+harici bir disk
+
+{}/Disegno {}.qoi
+{}/Çizim {}.qoi
+
+Disegno.qoi
+Çizim.qoi
+
+{} app consentita
+{} uygulamaya izin verildi
+
+{} app consentite
+{} uygulamaya izin verildi
+
+{} negata
+{} reddedildi
+
+{} negate
+{} reddedildi
+
+{} app consentita, {} negata
+{} uygulamaya izin verildi, {} reddedildi
+
+{} app consentita, {} negate
+{} uygulamaya izin verildi, {} reddedildi
+
+{} app consentite, {} negata
+{} uygulamaya izin verildi, {} reddedildi
+
+{} app consentite, {} negate
+{} uygulamaya izin verildi, {} reddedildi
+
+Visualizzatore di documenti
+Belge görüntüleyici
+
+Solitario
+İskambil falı
+
+App Android
+Android uygulamaları
+
+@Shift+
+Shift+
+
+@Space
+Boşluk
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Yukarı
+
+@Down
+Aşağı
+
+@Left
+Sol
+
+@Right
+Sağ
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Gönderiliyor
+
+@Receiving
+Alınıyor
+
+@Sent
+Gönderildi
+
+@Latest
+En son
+
+@to
+→
+
+@app allowed
+uygulamaya izin verildi
+
+@apps allowed
+uygulamaya izin verildi
+
+@denied
+reddedildi
+
+@First
+İlk
+
+@Last
+Son
+
+@of
+/
+
+@at
+saat
+
+@lunedì
+Pazartesi
+
+@martedì
+Salı
+
+@mercoledì
+Çarşamba
+
+@giovedì
+Perşembe
+
+@venerdì
+Cuma
+
+@sabato
+Cumartesi
+
+@domenica
+Pazar
+
+@letter0
+Pt
+
+@letter1
+Sa
+
+@letter2
+Ça
+
+@letter3
+Pe
+
+@letter4
+Cu
+
+@letter5
+Ct
+
+@letter6
+Pz
+
+@gennaio
+Ocak
+
+@febbraio
+Şubat
+
+@marzo
+Mart
+
+@aprile
+Nisan
+
+@maggio
+Mayıs
+
+@giugno
+Haziran
+
+@luglio
+Temmuz
+
+@agosto
+Ağustos
+
+@settembre
+Eylül
+
+@ottobre
+Ekim
+
+@novembre
+Kasım
+
+@dicembre
+Aralık
+
+@app File
+Dosyalar
+
+@reminders
+justOS uygulamalarını deneyin\nAyarlar'dan bir duvar kağıdı seçin\n[x] justOS'u başlatın\n
+
+@notes welcome
+Notlar'a hoş geldiniz\n\nFikirlerinizi buraya yazın: ilk satır başlık olur ve her şey kendiliğinden kaydedilir.\n\nBirkaç kısayol:\n• Ctrl+N yeni not\n• Ctrl+F tüm notlarda ara\n• Ctrl+L madde işaretli liste\n• Ctrl+P notu üste sabitle\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} buradan, GitHub'daki sürümlerden yüklenir.
+
+Scarico {} di {}…
+İndiriliyor: {} / {}…
+
+Aspetto l'altra installazione…
+Diğer yükleme bekleniyor…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} buradan, GitHub'daki sürümlerden yüklenir
+
+Chiavetta: formato non letto
+USB bellek: bilinmeyen biçim
+
+La chiavetta non risponde
+USB bellek yanıt vermiyor
+
+Il computer non è collegato a internet.
+Bilgisayar internete bağlı değil.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Adres aranırken ağ yanıt vermiyor (DNS).
+
+Non esiste un sito con questo indirizzo.
+Bu adreste bir site yok.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Güvenli bağlantı kurulamadı. Tarih ve saati de denetleyin.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} çıktı: Bu Bilgisayar Hakkında bölümünden yükleyin.
+
+{}: in uso dal sistema
+{}: sistem tarafından kullanılıyor
+
+Conferma MBR
+MBR'yi Onayla
+
+Conferma
+Onayla
+
+Formatta
+Biçimlendir
+
+Inizializza MBR
+MBR'yi Başlat
+
+Verifica
+Doğrula
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Uyarı: bu diskteki tüm veriler silinecek (MBR tablosu + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Uyarı: bu diskteki tüm veriler silinecek (yeni JustFS birimi).
+
+Impossibile smontare: {}
+Ayırılamadı: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR oluşturuldu ve biçimlendirildi ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR oluşturuldu, biçimlendirme başarısız ({})
+
+{}: tabella MBR creata
+{}: MBR tablosu oluşturuldu
+
+{}: disco azzerato e montato come {}:
+{}: disk silindi ve {}: olarak bağlandı
+
+{}: formattazione fallita ({})
+{}: biçimlendirme başarısız ({})
+
+{}: nessun problema trovato
+{}: sorun bulunamadı
+
+{}: {} problemi trovati
+{}: {} sorun bulundu
+
+{}: verifica non riuscita ({})
+{}: denetim başarısız ({})
+
+{}: ottimizzati {}
+{}: {} iyileştirildi
+
+{}: TRIM non supportato
+{}: TRIM desteklenmiyor
+
+{}: TRIM non riuscito ({})
+{}: TRIM başarısız ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Seçili disk değişti: işlem iptal edildi.
+
+Intro di avvio
+Açılış introsu
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS açılış ekranı (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasik
+
+Minimale
+Sade
+
+Logo
+Logo
+
+1 min
+1 dk
+
+3 min
+3 dk
+
+10 min
+10 dk
+
+30 min
+30 dk
+
+1 ora
+1 saat
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Hareketsizlikten sonra ekranı kapatır ve bilgisayarı uyutur; pilde ve prizde ayrı süreler.
+
+Alimentatore collegato
+Şarj aleti bağlı
+
+A batteria
+Pilde
+
+Rete elettrica
+Şebeke elektriği
+
+Stato attuale del computer
+Geçerli güç durumu
+
+In scarica
+Boşalıyor
+
+Carica
+Dolu
+
+Batteria interna
+Dahili pil
+
+Salute batteria
+Pil sağlığı
+
+Capacità massima rispetto al nuovo
+Yeniye göre en yüksek kapasite
+
+Spegni schermo (batteria)
+Ekranı kapat (pil)
+
+Senza attività a batteria
+Pilde hareketsizken
+
+Sospendi (batteria)
+Uyku (pil)
+
+Mette il computer in sospensione
+Bilgisayarı uyku moduna alır
+
+Spegni schermo (corrente)
+Ekranı kapat (priz)
+
+Senza attività collegato alla rete
+Prizde hareketsizken
+
+Sospendi (corrente)
+Uyku (priz)
+
+Ripristina le impostazioni
+Ayarları sıfırla
+
+Inizializza justOS
+justOS'u Sil
+
+Cancella e riavvia
+Sil ve yeniden başlat
+
+Inizializza
+Sil
+
+File, app e reti restano
+Dosyalar, uygulamalar ve ağlar kalır
+
+Cancella file, app installate, reti e impostazioni
+Dosyaları, yüklü uygulamaları, ağları ve ayarları siler
+
+Non si può annullare: premi ancora
+Bu geri alınamaz: yeniden basın
+
+Premi ancora per confermare
+Onaylamak için yeniden basın
+
+Aggiornamento sulla chiavetta
+USB bellekte güncelleme
+
+Torna a {}
+{} sürümüne dön
+
+Batteria {}%
+Pil %{}
+
+justOS {} è cambiato
+justOS {} değişti
+
+questo computer non è partito da un disco con le due copie del sistema
+bu bilgisayar sistemin iki kopyasını içeren bir diskten başlamadı
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+Güvenli Önyükleme açıkken bu sürüm USB bellekten yüklenir
+
+la release {} non ha i file per aggiornare da qui
+{} sürümünde buradan güncellemek için dosya yok
+
+{}: il download non è riuscito ({})
+{}: indirme başarısız ({})
+
+{} non corrisponde alla somma della release
+{} sürümün sağlama toplamıyla eşleşmiyor
+
+l'archivio dei file è danneggiato
+dosya arşivi bozuk
+
+non riesco a salvare {}: {}
+{} kaydedilemiyor: {}

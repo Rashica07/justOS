@@ -428,6 +428,17 @@ come `persian.bin` solo quando un testo ne ha bisogno (`justgfx::extra`). Un
 accento scritto dopo la sua lettera, come nei nomi dei file fatti su un Mac,
 si disegna sopra quella lettera.
 
+Cinese, giapponese, coreano, ebraico, thai, hindi e bengalese stanno in
+`sys:/system/gui/asia.bin` (`tools/assets/gen_asia.py`). Di cinese,
+giapponese e coreano ci sono solo i caratteri dei cataloghi (più i kana):
+un nome di file con altri caratteri mostra «?». Thai, hindi e bengalese
+hanno bisogno di comporre le sillabe, che justOS non sa fare: i cataloghi
+si scrivono in `tools/lang/complex/` e lo script compone ogni sillaba in un
+glifo (codici privati da U+100000), scrivendo i file di
+`system/libs/justlang/src`. Dopo aver cambiato uno di quei cataloghi, o uno
+in cinese, giapponese, coreano o ebraico, va rieseguito. Il testo scritto da
+chi usa il computer in thai, hindi o bengalese non si compone.
+
 ### Le funzioni dei colori
 
 I colori si leggono con le funzioni di `ui`: `ui::text()`, `text_dim()`,
@@ -955,14 +966,16 @@ nella barra è sbiadito e *Impostazioni → Suono* dice che manca la scheda.
 
 ## Le lingue
 
-L'interfaccia è scritta in italiano nei sorgenti e si mostra in inglese,
-italiano o tedesco: Impostazioni › Generale › Lingua, o il primo passo
-della configurazione iniziale (inglese di partenza), e cambia subito in
-ogni finestra. I testi si traducono dove si disegnano e si misurano: il
-font atlas di `justgfx` (e le maiuscole di `justkit` e di `gui/ui.rs`)
-chiama `justlang::tr`, che cerca il testo nel catalogo della lingua
-(`system/libs/justlang/src/en.txt`, `de.txt`). Così nessuna delle migliaia
-di chiamate ai testi va toccata.
+L'interfaccia è scritta in italiano nei sorgenti e si mostra in 40 lingue:
+Impostazioni › Generale › Lingua, o il primo passo della configurazione
+iniziale (inglese di partenza), e cambia subito in ogni finestra. In tutti e
+due i posti si cerca la lingua per il suo nome, per quello inglese o
+italiano, o per il codice. I testi si traducono dove si disegnano e si
+misurano: il font atlas di `justgfx` (e le maiuscole di `justkit` e di
+`gui/ui.rs`) chiama `justlang::tr`, che cerca il testo nel catalogo della
+lingua (`system/libs/justlang/src/<codice>.txt`, compresso nel kernel da
+`build.rs`). Così nessuna delle migliaia di chiamate ai testi va toccata.
+Le traduzioni sono fatte con l'AI e non sono state rilette da madrelingua.
 
 - Un catalogo è a coppie: il testo italiano su una riga, la traduzione
   sotto, una riga vuota tra le coppie. `{}` è una parte che cambia

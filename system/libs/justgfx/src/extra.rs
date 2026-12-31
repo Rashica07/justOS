@@ -8,6 +8,11 @@ use core::sync::atomic::{AtomicPtr, AtomicU8, Ordering};
 /// Latin letters with any accent, Greek, Cyrillic and common signs.
 pub static WORLD: Extra = Extra::new();
 
+/// Chinese, Japanese, Korean, Hebrew, and the syllables of Thai, Hindi and
+/// Bengali that the catalogs write as private code points
+/// (tools/assets/gen_asia.py).
+pub static ASIA: Extra = Extra::new();
+
 /// One such atlas: the faces of the system's, in the same order.
 pub struct Extra {
     atlas: AtomicPtr<Fonts>,
@@ -75,6 +80,23 @@ impl Default for Extra {
 #[inline]
 pub(crate) fn world(c: char) -> bool {
     matches!(c, '\u{A1}'..='\u{52F}' | '\u{1E00}'..='\u{1EFF}' | '\u{2010}'..='\u{27BF}')
+}
+
+/// May `c` be in [`ASIA`]'s atlas?
+#[inline]
+pub(crate) fn asia(c: char) -> bool {
+    matches!(c, '\u{590}'..='\u{5FF}' | '\u{2E80}'..='\u{9FFF}' | '\u{AC00}'..='\u{D7A3}' | '\u{F900}'..='\u{FAFF}' | '\u{FF00}'..='\u{FFEF}' | '\u{100000}'..='\u{10FFFD}')
+}
+
+/// The atlas that has the letters the system's lacks, for `c`.
+pub(crate) fn of(c: char) -> Option<&'static Extra> {
+    if world(c) {
+        Some(&WORLD)
+    } else if asia(c) {
+        Some(&ASIA)
+    } else {
+        None
+    }
 }
 
 /// An accent written after its letter, as macOS writes them in file names:

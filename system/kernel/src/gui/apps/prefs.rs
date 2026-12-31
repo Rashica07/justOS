@@ -458,6 +458,8 @@ enum Ctl {
     Perm(usize, usize),
     /// A permission: the apps that asked for it, on a page of their own.
     PermView(String),
+    /// The row that opens the languages' page.
+    LangOpen,
     /// Back from that page to all of Privacy.
     Back,
     /// A search result: the section it is in, and the row's label.
@@ -538,6 +540,8 @@ const SAVE_BUTTONS: [&str; 2] = ["Salva", "Annulla"];
 /// The symbols a widget of the user's can have (names of lucide.dev).
 const W_ICONS: [&str; 10] = ["star", "heart", "clock", "calendar", "flag", "gift", "plane", "book-open", "file-text", "house"];
 const W_ICON: i32 = 32;
+/// The height of the search field over the languages.
+const LANG_SEARCH_H: i32 = 36;
 
 fn w_icon_rects(r: Rect) -> Vec<Rect> {
     (0..W_ICONS.len() as i32).map(|i| Rect::new(r.x + i * (W_ICON + 2), r.y, W_ICON, W_ICON)).collect()
@@ -548,7 +552,7 @@ const L_W_ARG: &str = "Contenuto";
 impl Ctl {
     /// Laid out under its label, the whole width of the card.
     fn block(&self) -> bool {
-        matches!(self, Ctl::Wallpapers | Ctl::Modes | Ctl::Monitors | Ctl::Zones | Ctl::WLive)
+        matches!(self, Ctl::Wallpapers | Ctl::Modes | Ctl::Monitors | Ctl::Zones | Ctl::Language | Ctl::WLive)
     }
 }
 
@@ -625,6 +629,9 @@ pub struct Prefs {
     /// What is typed in the search field, and whether keys go there.
     query: String,
     searching: bool,
+    /// What is typed to find a language, and whether keys go there.
+    lang_query: String,
+    editing_lang: bool,
     /// The search result the keyboard is on.
     pick: usize,
     name: String,
@@ -656,6 +663,8 @@ pub struct Prefs {
     /// shown (None: all of Privacy).
     privacy: Vec<AppPerms>,
     privacy_view: Option<String>,
+    /// Generale shows the languages' page.
+    lang_view: bool,
     scroll: i32,
     max_scroll: i32,
     /// The content pane's height at the last drawing.
@@ -866,6 +875,8 @@ impl Prefs {
             section: take_requested().unwrap_or(Section::General),
             query: String::new(),
             searching: false,
+            lang_query: String::new(),
+            editing_lang: false,
             pick: 0,
             name: settings::get().name,
             editing: false,
@@ -883,6 +894,7 @@ impl Prefs {
             sliding: false,
             privacy: privacy_apps(),
             privacy_view: None,
+            lang_view: false,
             scroll: 0,
             max_scroll: 0,
             view_h: 0,
@@ -948,13 +960,13 @@ impl Prefs {
             let idle = crate::dev::network_without_driver();
             let desc = match idle.first() {
                 Some(d) => format!("La scheda di rete {:04x}:{:04x} non ha un driver che la fa funzionare.", d.info.vendor, d.info.device),
-                None => String::from("Il computer non ne ha una, o justOS non la vede."),
+                None => String::from("Se il computer ne ha una, justOS non ha ancora il suo driver."),
             };
-            return vec![card(vec![row("Nessuna scheda Wi-Fi in funzione.", &desc, Ctl::Text)])];
+            return vec![card(vec![row("Nessuna scheda Wi-Fi trovata.", &desc, Ctl::Text)])];
         };
         let addr = crate::net::config(st.iface).filter(|c| c.1).map(|c| format!("{}", c.0.ip));
         let state = match (st.state, addr) {
-            (justwifi::sta::State::Connected, Some(a)) => format!("{} a {} · {a}", st.text(), st.ssid),
+            (justwifi::sta::State::Connected, Some(a)) => format!("{} {} {} · {a}", justlang::tr(&st.text()), justlang::pick("a", "to", "mit", "a"), st.ssid),
             (justwifi::sta::State::Connected, None) => format!("{} a {} · in attesa di un indirizzo", st.text(), st.ssid),
             _ if st.scanning => String::from("Ricerca delle reti…"),
             _ => st.text(),
@@ -1132,7 +1144,7 @@ impl Prefs {
         match s {
             Section::General => vec![
                 card(vec![
-                    row(L_LANG, "Menu, finestre e app di justOS", Ctl::Language),
+                    row(L_LANG, "Menu, finestre e app di justOS", Ctl::LangOpen),
                     row(L_NAME, "Come ti saluta justOS", Ctl::Name),
                     row(L_DEVICE, &format!("In rete: {}", crate::host::hostname()), Ctl::Device),
                 ]),
@@ -1359,7 +1371,7 @@ impl Prefs {
         let Some((name, addr, on)) = crate::bt::adapter() else {
             return vec![card(vec![row(
                 "Nessun adattatore Bluetooth trovato.",
-                "Compare qui quando ce n'è uno: per ora i Realtek USB (come l'RTL8852BE) e gli adattatori USB standard.",
+                "Compare qui quando justOS ne trova uno.",
                 Ctl::Text,
             )])];
         };
@@ -1383,7 +1395,7 @@ impl Prefs {
                 (false, _) => "non associato",
             };
             let radio = if d.le { "Bluetooth LE" } else { "Bluetooth" };
-            let mut sub = format!("{} · {radio} · {state}", capital(d.kind.name()));
+            let mut sub = format!("{} · {radio} · {}", justlang::tr(&capital(d.kind.name())), justlang::tr(state));
             if let Some(pct) = d.battery {
                 sub.push_str(&format!(" · {pct}%"));
             }
@@ -1453,10 +1465,20 @@ impl Prefs {
         let denied = answers.iter().filter(|a| matches!(a, Some(Answer::Deny | Answer::DeniedOnce))).count();
         let mut parts = Vec::new();
         if allowed > 0 {
-            parts.push(format!("{allowed} app {}", if allowed == 1 { "consentita" } else { "consentite" }));
+            let what = if allowed == 1 {
+                justlang::pick("app consentita", "app allowed", "App erlaubt", "app permitido")
+            } else {
+                justlang::pick("app consentite", "apps allowed", "Apps erlaubt", "apps permitidos")
+            };
+            parts.push(format!("{allowed} {what}"));
         }
         if denied > 0 {
-            parts.push(format!("{denied} {}", if denied == 1 { "negata" } else { "negate" }));
+            let what = if denied == 1 {
+                justlang::pick("negata", "denied", "verweigert", "negado")
+            } else {
+                justlang::pick("negate", "denied", "verweigert", "negados")
+            };
+            parts.push(format!("{denied} {what}"));
         }
         if parts.is_empty() {
             return format!("{} app, non ancora chiesto", answers.len());
@@ -1469,14 +1491,16 @@ impl Prefs {
     /// setting: it is found only by its section's name.
     fn results(&self) -> Vec<Card> {
         let q = fold(self.query.trim());
+        // By the Italian text of the sources or what is drawn for it.
+        let has = |text: &str| fold(text).contains(q.as_str()) || fold(&justlang::tr(text)).contains(q.as_str());
         let mut out = Vec::new();
         for s in SECTIONS {
-            let all = fold(s.name()).contains(q.as_str());
+            let all = has(s.name());
             let rows: Vec<Row> = self
                 .cards(s)
                 .into_iter()
                 .flat_map(|c| c.rows)
-                .filter(|r| !r.label.is_empty() && (all || (r.ctl != Ctl::Text && fold(&r.label).contains(q.as_str()))))
+                .filter(|r| !r.label.is_empty() && (all || (r.ctl != Ctl::Text && has(&r.label))))
                 .map(|r| row(&r.label, &r.desc, Ctl::Go(s, r.label.clone())))
                 .collect();
             if !rows.is_empty() {
@@ -1519,8 +1543,6 @@ impl Prefs {
                 (v.iter().map(|&c| size_label(c)).collect(), v.iter().position(|&c| c == s.scale).unwrap_or(0))
             }
             Ctl::Layout => (LAYOUTS.iter().map(|(_, l)| *l).collect(), LAYOUTS.iter().position(|(k, _)| *k == s.layout).unwrap_or(0)),
-            // Each language by its own name.
-            Ctl::Language => (justlang::Lang::ALL.iter().map(|l| l.name()).collect(), justlang::Lang::ALL.iter().position(|l| *l == s.language).unwrap_or(0)),
             Ctl::LockAfter => {
                 (LOCK_AFTER.iter().map(|(_, l)| *l).collect(), LOCK_AFTER.iter().position(|(m, _)| *m == s.lock_after).unwrap_or(2))
             }
@@ -1589,6 +1611,7 @@ impl Prefs {
             Ctl::Forget(_) => (button_w("Chiedi di nuovo"), BUTTON_H),
             Ctl::Back => (button_w("Indietro"), BUTTON_H),
             Ctl::PermView(_) => (CHEVRON, CHEVRON),
+            Ctl::LangOpen => (text::width(Font::Body, settings::get().language.name()) + 12 + CHEVRON, CHEVRON.max(bh)),
             Ctl::Chime | Ctl::Contrast | Ctl::LessMotion | Ctl::Perm(..) | Ctl::Mirror | Ctl::AutoTime | Ctl::RtcUtc | Ctl::IpAuto => {
                 (tw, th)
             }
@@ -1608,7 +1631,7 @@ impl Prefs {
             }
             Ctl::Volume => (inner.min(300), 26),
             Ctl::Accent => (ACCENTS.len() as i32 * (DOT + DOT_GAP) - DOT_GAP, DOT + 8),
-            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
             Ctl::Go(..) => (CHEVRON, CHEVRON),
             Ctl::WifiState => {
                 let connected = self.wifi.as_ref().is_some_and(|s| s.state != justwifi::sta::State::Idle);
@@ -1627,6 +1650,12 @@ impl Prefs {
                 let (cols, _) = mode_grid(inner);
                 let rows = (self.modes.len() as i32 + cols - 1) / cols;
                 (inner, rows * BUTTON_H + (rows - 1).max(0) * 8)
+            }
+            Ctl::Language => {
+                let (cols, _) = zone_grid(inner);
+                // The search field, then those it leaves.
+                let rows = (justlang::Lang::search(&self.lang_query).len() as i32 + cols - 1) / cols;
+                (inner, LANG_SEARCH_H + 8 + (rows * BUTTON_H + (rows - 1) * 8).max(BUTTON_H))
             }
             Ctl::Zones => {
                 let (cols, _) = zone_grid(inner);
@@ -1676,7 +1705,11 @@ impl Prefs {
         let top = main.y - self.scroll;
         let searching = !self.query.trim().is_empty();
         let view = self.privacy_view.as_deref().filter(|_| self.section == Section::Privacy && !searching);
-        let (title, cards) = if searching {
+        let languages = self.lang_view && self.section == Section::General && !searching;
+        let (title, cards) = if languages {
+            let back = card(vec![row("Generale", "", Ctl::Back)]);
+            (String::from(L_LANG), vec![back, card(vec![row("", "", Ctl::Language)])])
+        } else if searching {
             (format!("Risultati per “{}”", self.query.trim()), self.results())
         } else if let Some(perm) = view {
             (crate::sandbox::title(perm), self.cards(self.section))
@@ -1692,7 +1725,7 @@ impl Prefs {
                 let s = format!("Le app che possono chiedere di {}. Spento: negato, senza più domande.", crate::sandbox::describe(perm));
                 text::wrap(Font::Body, &s, w - 8)
             }
-            (None, s) if !searching && !s.is_empty() => text::wrap(Font::Body, s, w - 8),
+            (None, s) if !searching && !languages && !s.is_empty() => text::wrap(Font::Body, s, w - 8),
             _ => Vec::new(),
         };
         let intro_y = y - 4;
@@ -1735,7 +1768,7 @@ impl Prefs {
             Ctl::Setup | Ctl::Reset(_) | Ctl::Test | Ctl::Output(..) | Ctl::Forget(_) | Ctl::Chime | Ctl::Perm(..) | Ctl::Back => vec![r],
             Ctl::Contrast | Ctl::LessMotion | Ctl::Osk | Ctl::SysUpdate | Ctl::AppUpdates => vec![r],
             // The whole row opens the permission's page.
-            Ctl::PermView(_) => vec![p.r],
+            Ctl::PermView(_) | Ctl::LangOpen => vec![p.r],
             Ctl::Swap | Ctl::Mirror | Ctl::BtPower | Ctl::BtScan | Ctl::AutoTime | Ctl::RtcUtc | Ctl::IpAuto => vec![r],
             Ctl::BtDevice(_, paired, connected) => bt_button_rects(r, bt_buttons(*paired, *connected)),
             // Mirrored, no monitor is the primary: nothing to click.
@@ -1743,7 +1776,7 @@ impl Prefs {
             Ctl::Monitors => monitor_tiles(r).iter().map(|t| t.1).collect(),
             Ctl::Volume => vec![volume_bar(r).grow(8)],
             Ctl::Accent => (0..ACCENTS.len() as i32).map(|i| Rect::new(r.x + i * (DOT + DOT_GAP), r.y + (r.h - DOT) / 2, DOT, DOT)).collect(),
-            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
             Ctl::Wallpapers => {
                 let (sh, _) = text::metrics(Font::Small);
                 let (cols, tw, th) = thumb_grid(r.w);
@@ -1756,6 +1789,13 @@ impl Prefs {
                 (0..self.modes.len() as i32)
                     .map(|i| Rect::new(r.x + (i % cols) * (bw + 8), r.y + (i / cols) * (BUTTON_H + 8), bw, BUTTON_H))
                     .collect()
+            }
+            Ctl::Language => {
+                let (cols, bw) = zone_grid(r.w);
+                let top = r.y + LANG_SEARCH_H + 8;
+                let found = justlang::Lang::search(&self.lang_query).len() as i32;
+                let tiles = (0..found).map(|i| Rect::new(r.x + (i % cols) * (bw + 8), top + (i / cols) * (BUTTON_H + 8), bw, BUTTON_H));
+                core::iter::once(Rect::new(r.x, r.y, r.w.min(340), LANG_SEARCH_H)).chain(tiles).collect()
             }
             Ctl::Zones => {
                 let (cols, bw) = zone_grid(r.w);
@@ -1880,6 +1920,14 @@ impl Prefs {
         true
     }
 
+    /// Every window is drawn again in the new language.
+    fn choose_language(&mut self, lang: justlang::Lang) -> Action {
+        settings::update(|s| s.language = lang);
+        self.lang_query.clear();
+        self.note = (L_LANG, "Lingua cambiata");
+        Action::Wallpaper
+    }
+
     /// Invio or Spazio on the focused control: what a click on it does.
     fn press_focus(&mut self) -> Action {
         let Some((i, k)) = self.focus else {
@@ -1962,6 +2010,15 @@ impl Prefs {
             Ctl::Info(s) => {
                 let s = text::fit(Font::Body, s, r.w + 2);
                 text::draw_right(c, Font::Body, r.right(), r.y, &s, ui::text_dim());
+            }
+            Ctl::LangOpen => {
+                // The language now, by its own name, and the chevron.
+                let _raw = justlang::Raw::begin();
+                let on = hot(0);
+                let y = r.y + (r.h - CHEVRON) / 2;
+                text::draw(c, Font::Body, r.x, r.y + (r.h - text::metrics(Font::Body).0) / 2, settings::get().language.name(), ui::text_dim());
+                let dx = if on { 2 } else { 0 };
+                ui::kit().icon(c, "chevron-right", CHEVRON, r.right() - CHEVRON + dx, y, if on { ui::text() } else { ui::text_faint() });
             }
             Ctl::PermView(_) | Ctl::Go(..) => {
                 // just UI's chevron at the end of a row that opens something.
@@ -2098,7 +2155,7 @@ impl Prefs {
                 ui::kit().icon(c, icon, 18, r.x, r.y + (r.h - 18) / 2, ui::text_dim());
                 ui::slider(c, volume_bar(r), v * 10);
             }
-            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => {
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => {
                 let (labels, sel) = Self::choices(&p.row.ctl);
                 ui::segmented(c, r, &labels, sel);
             }
@@ -2151,6 +2208,24 @@ impl Prefs {
                 ui::button(c, b, "Salva", true, hot(1));
             }
             Ctl::RtcUtc => ui::toggle(c, r, settings::get().rtc_utc),
+            Ctl::Language => {
+                let current = settings::get().language;
+                let parts = self.parts(p);
+                let found = justlang::Lang::search(&self.lang_query);
+                {
+                    // What is typed is shown as typed.
+                    let _raw = (!self.lang_query.is_empty()).then(justlang::Raw::begin);
+                    ui::search_field(c, parts[0], &self.lang_query, "Cerca", self.editing_lang);
+                }
+                if found.is_empty() {
+                    text::draw(c, Font::Body, r.x, parts[0].bottom() + 16, "Nessun risultato", ui::text_dim());
+                }
+                for (k, (b, lang)) in parts.iter().skip(1).zip(found).enumerate() {
+                    // Each by its own name, whatever the language now.
+                    let _raw = justlang::Raw::begin();
+                    ui::button(c, *b, lang.name(), lang == current, hot(k + 1));
+                }
+            }
             Ctl::Zones => {
                 let current = settings::get().timezone;
                 for (k, b) in self.parts(p).iter().enumerate() {
@@ -2238,12 +2313,15 @@ impl Prefs {
         self.section = s;
         self.query.clear();
         self.searching = false;
+        self.lang_query.clear();
+        self.editing_lang = false;
         self.pick = 0;
         self.scroll = 0;
         self.hot = None;
         self.focus = None;
         self.draft = None;
         self.editing_w = None;
+        self.lang_view = false;
         if s == Section::Privacy {
             self.privacy = privacy_apps();
             self.privacy_view = None;
@@ -2513,9 +2591,12 @@ impl Prefs {
             }
             // Every window is drawn again in the new language.
             Ctl::Language => {
-                settings::update(|s| s.language = justlang::Lang::ALL[k.min(justlang::Lang::ALL.len() - 1)]);
-                self.note = (L_LANG, "Lingua cambiata");
-                return Action::Wallpaper;
+                if k == 0 {
+                    self.editing_lang = true;
+                    return Action::Redraw;
+                }
+                let Some(&lang) = justlang::Lang::search(&self.lang_query).get(k - 1) else { return Action::None };
+                return self.choose_language(lang);
             }
             Ctl::Layout => {
                 settings::update(|s| s.layout = LAYOUTS[k].0);
@@ -2554,12 +2635,21 @@ impl Prefs {
                 }
                 self.privacy = privacy_apps();
             }
+            Ctl::LangOpen => {
+                self.lang_view = true;
+                self.scroll = 0;
+                self.focus = None;
+                self.page_at = crate::gui::anim_ms();
+                return Action::Redraw;
+            }
             Ctl::PermView(perm) => {
                 self.privacy_view = Some(perm.clone());
                 self.scroll = 0;
                 self.hot = None;
             }
             Ctl::Back => {
+                self.lang_view = false;
+                self.lang_query.clear();
                 self.privacy_view = None;
                 self.scroll = 0;
                 self.hot = None;
@@ -2750,7 +2840,7 @@ impl App for Prefs {
             // A list row: white 3.5 % with a thin line; lit after a search
             // led to it, lighter under the pointer when it opens something.
             let lit = if searching { i == self.pick } else { self.flash.as_ref().is_some_and(|(l, _)| *l == p.row.label) };
-            let opens = matches!(p.row.ctl, Ctl::Go(..) | Ctl::PermView(_));
+            let opens = matches!(p.row.ctl, Ctl::Go(..) | Ctl::PermView(_) | Ctl::LangOpen);
             let hover = opens && (self.hot == Some(Target::Result(i)) || self.hot == Some(Target::Ctl(i, 0)));
             k.row_box(c, p.r, p.radii, hover, lit);
             c.sheen_round(p.r, p.radii[0].min(p.radii[1]), 1, ui::fg(0x0F));
@@ -2794,6 +2884,7 @@ impl App for Prefs {
         self.editing_ip = None;
         self.editing_w = None;
         self.searching = false;
+        self.editing_lang = false;
         match target {
             None => Action::Redraw,
             Some(Target::Search) => {
@@ -2850,8 +2941,10 @@ impl App for Prefs {
                     | Ctl::Swap
                     | Ctl::Monitors
                     | Ctl::Back
-                    | Ctl::PermView(_) => true,
+                    | Ctl::PermView(_)
+                    | Ctl::LangOpen => true,
                     Ctl::BtScan | Ctl::BtDevice(..) => true,
+                    Ctl::Language => k > 0,
                     _ => false,
                 },
                 Target::Search => false,
@@ -3015,6 +3108,25 @@ impl App for Prefs {
             }
             return Action::Redraw;
         }
+        if self.editing_lang && !ev.ctrl && ev.key != Key::Tab {
+            match ev.key {
+                // Enter takes the first found.
+                Key::Enter => {
+                    if let Some(&lang) = justlang::Lang::search(&self.lang_query).first().filter(|_| !self.lang_query.is_empty()) {
+                        self.editing_lang = false;
+                        return self.choose_language(lang);
+                    }
+                }
+                Key::Escape => {
+                    self.lang_query.clear();
+                    self.editing_lang = false;
+                }
+                _ => {
+                    ui::edit_text(&mut self.lang_query, &ev, 24);
+                }
+            }
+            return Action::Redraw;
+        }
         let searching = !self.query.trim().is_empty();
         // Ctrl+F searches; Ctrl+↑↓ change the section whatever is chosen.
         if ev.ctrl {
@@ -3068,6 +3180,11 @@ impl App for Prefs {
             }
         }
         match ev.key {
+            Key::Escape if self.lang_view && self.query.is_empty() && !self.searching => {
+                self.lang_view = false;
+                self.lang_query.clear();
+                self.scroll = 0;
+            }
             Key::Escape if self.searching || !self.query.is_empty() => {
                 self.query.clear();
                 self.searching = false;

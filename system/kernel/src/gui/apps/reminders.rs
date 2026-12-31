@@ -125,6 +125,7 @@ fn first_items() -> &'static str {
         justlang::Lang::En => "Try the apps of justOS\nPick a wallpaper in Settings\n[x] Start justOS\n",
         justlang::Lang::De => "Probiere die Apps von justOS aus\nWähle ein Hintergrundbild in den Einstellungen\n[x] justOS starten\n",
         justlang::Lang::Pt => "Experimente os apps do justOS\nEscolha um papel de parede nas Configurações\n[x] Iniciar o justOS\n",
+        _ => justlang::composed("reminders").unwrap_or("Try the apps of justOS\nPick a wallpaper in Settings\n[x] Start justOS\n"),
     }
 }
 

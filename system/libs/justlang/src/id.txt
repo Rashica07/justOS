@@ -1,0 +1,8109 @@
+# id: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Akun komputer ini
+
+Utente
+Pengguna
+
+Togli dalla scrivania
+Hapus dari desktop
+
+Aggiungi alla scrivania
+Tambahkan ke desktop
+
+Impostazioni di sistema…
+Pengaturan Sistem…
+
+Schermata
+Tangkapan layar
+
+Blocca schermo
+Kunci Layar
+
+Sospendi
+Tidur
+
+Rilascia qui
+Lepaskan di sini
+
+Con JustOS Link
+Dengan JustOS Link
+
+Zip accanto al file
+Zip di samping file
+
+Negli appunti
+Ke papan klip
+
+Cerca negli appunti
+Cari di papan klip
+
+Quello che copi resta qui, anche dal telefono con Link.
+Yang Anda salin tersimpan di sini, juga dari ponsel dengan Link.
+
+Prova con altre parole.
+Coba kata lain.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter tempel · Del hapus · sinkron dengan Link
+
+Sulla scrivania
+Di desktop
+
+Suggerite
+Disarankan
+
+Nessun risultato per “{}”
+Tidak ada hasil untuk “{}”
+
+Notifiche
+Notifikasi
+
+Notifica silenziata
+Notifikasi dibisukan
+
+premi un tasto per sbloccare
+tekan tombol untuk membuka kunci
+
+premi un tasto per entrare
+tekan tombol untuk masuk
+
+Bentornato
+Selamat datang kembali
+
+Password errata
+Kata sandi salah
+
+Scrivi la password
+Masukkan kata sandi
+
+Non connesso
+Tidak terhubung
+
+Nessun adattatore
+Tidak ada adaptor
+
+Disattivato
+Mati
+
+Attivo
+Nyala
+
+Non disturbare
+Jangan Ganggu
+
+Nessuna musica
+Tidak ada musik
+
+Apri Musica
+Buka Musik
+
+Riavvia
+Mulai Ulang
+
+Spegni
+Matikan
+
+In carica
+Mengisi daya
+
+Carica bassa
+Baterai lemah
+
+Batteria
+Baterai
+
+Alimentazione
+Daya
+
+Corrente
+Tercolok
+
+Nessuna batteria
+Tidak ada baterai
+
+Programmi aperti · metti in pausa quelli che non usi
+Program terbuka · jeda yang tidak dipakai
+
+Nessun programma in esecuzione
+Tidak ada program berjalan
+
+Le app di sistema non si mettono in pausa.
+Aplikasi sistem tidak bisa dijeda.
+
+Gestione attività…
+Pengelola Tugas…
+
+Nessuna notifica
+Tidak ada notifikasi
+
+Le notifiche che arrivano restano qui.
+Notifikasi yang masuk tetap di sini.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (gulir untuk lainnya)
+
+Reti disponibili
+Jaringan tersedia
+
+Nessuna rete trovata
+Jaringan tidak ditemukan
+
+Il Bluetooth è disattivato
+Bluetooth mati
+
+Nessun dispositivo
+Tidak ada perangkat
+
+Impostazioni Wi-Fi…
+Pengaturan Wi-Fi…
+
+Impostazioni Bluetooth…
+Pengaturan Bluetooth…
+
+Spegnere il computer?
+Matikan komputer?
+
+Le app aperte verranno chiuse.
+Aplikasi yang terbuka akan ditutup.
+
+Windows non è pronto
+Windows belum siap
+
+{} si apre da solo
+{} akan terbuka sendiri
+
+Calcolo il tempo che manca…
+Memperkirakan sisa waktu…
+
+Riprova
+Coba Lagi
+
+Da {}
+Dari {}
+
+Installata
+Terpasang
+
+Download in corso
+Mengunduh
+
+Solo questa volta
+Kali ini saja
+
+Ancora
+Lagi
+
+Trascina per scegliere un'area · Esc per uscire
+Seret untuk memilih area · Esc keluar
+
+Fai clic su una finestra · Esc per uscire
+Klik jendela · Esc keluar
+
+Fai clic per catturare lo schermo · Esc per uscire
+Klik untuk menangkap layar · Esc keluar
+
+Ritaglio salvato
+Potongan disimpan
+
+Ritaglio non salvato
+Potongan tidak disimpan
+
+Batteria al {}%
+Baterai {}%
+
+Collega l'alimentatore
+Colokkan pengisi daya
+
+Pronti da installare
+Siap dipasang
+
+Disco quasi pieno
+Disk hampir penuh
+
+Connesso
+Terhubung
+
+Aggiungi widget
+Tambah Widget
+
+Fine
+Selesai
+
+Widget
+Widget
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Desktop sudah penuh: hapus widget atau perkecil.
+
+Non si può espellere: qualcosa la sta usando.
+Tidak bisa dikeluarkan: sedang dipakai.
+
+Buongiorno
+Selamat pagi
+
+Buon pomeriggio
+Selamat siang
+
+Buonasera
+Selamat sore
+
+Buonanotte
+Selamat malam
+
+Prossimi eventi
+Acara mendatang
+
+Nessun evento questa settimana
+Tidak ada acara minggu ini
+
+Memoria {} su {}
+Memori {} dari {}
+
+Acceso da {} h {} min
+Aktif selama {} j {} mnt
+
+Con la batteria
+Memakai baterai
+
+Collegata all'alimentatore
+Tercolok
+
+Quasi scarica
+Hampir habis
+
+Carica sufficiente
+Daya cukup
+
+Alimentazione di rete
+Daya listrik
+
+Spazio
+Penyimpanan
+
+Niente in riproduzione
+Tidak ada yang diputar
+
+Aggiungi un widget
+Tambah widget
+
+Clic per aggiungerlo
+Klik untuk menambahkan
+
+Sulla scrivania ci sono già tutti.
+Semuanya sudah ada di desktop.
+
+Applicazioni
+Aplikasi
+
+Non installato: {}
+Tidak terpasang: {}
+
+Nessuna app può aprire questo tipo di file.
+Tidak ada aplikasi yang bisa membuka jenis file ini.
+
+Non si è potuto avviare: {}
+Tidak bisa memulai: {}
+
+«{}» si è chiuso per un errore.
+“{}” keluar karena kesalahan.
+
+Non si è avviato.
+Tidak bisa dijalankan.
+
+non trovo la voce di avvio di Windows
+entri boot Windows tidak ditemukan
+
+Non riesco a riavviare in Windows
+Tidak bisa mulai ulang ke Windows
+
+Schermata salvata
+Tangkapan layar disimpan
+
+Schermata non salvata
+Tangkapan layar tidak disimpan
+
+Svuota cestino
+Kosongkan Sampah
+
+Mostra
+Tampilkan
+
+Nuova finestra
+Jendela Baru
+
+Rimuovi dal dock
+Hapus dari Dock
+
+Mantieni nel dock
+Pertahankan di Dock
+
+Impostazioni del dock…
+Pengaturan Dock…
+
+Il Cestino è già vuoto.
+Sampah sudah kosong.
+
+Cestino svuotato
+Sampah dikosongkan
+
+Cestino non svuotato
+Sampah tidak dikosongkan
+
+Esci da schermo intero
+Keluar Layar Penuh
+
+Schermo intero
+Layar Penuh
+
+Riduci nel dock\tJust+M
+Ciutkan ke Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Pintasan Keyboard\tJust+K
+
+Chiudi la finestra\tJust+W
+Tutup Jendela\tJust+W
+
+Chiudi l'app\tJust+Q
+Keluar Aplikasi\tJust+Q
+
+Non apre {}.
+Tidak bisa membuka {}.
+
+Nessuna finestra su questo desktop
+Tidak ada jendela di desktop ini
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Klik jendela untuk memilih · seret ke desktop untuk memindahkan · Esc keluar
+
+Nascondi i widget
+Sembunyikan Widget
+
+Mostra i widget
+Tampilkan Widget
+
+Cambia sfondo
+Ganti Wallpaper
+
+Impostazioni Schermo…
+Pengaturan Tampilan…
+
+Info su justOS
+Tentang justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Buka “Dari Windows ke justOS” dengan Just+Space
+
+Finestra
+Jendela
+
+Chiudi l'app
+Keluar Aplikasi
+
+Riduci nel dock
+Ciutkan ke Dock
+
+Affianca
+Ubin
+
+Just+Su, Giù
+Just+Atas, Bawah
+
+Il primo menu
+Menu pertama
+
+Cerca e apri
+Cari dan buka
+
+Desktop e finestre
+Desktop dan jendela
+
+Finestra successiva
+Jendela berikutnya
+
+Queste scorciatoie
+Pintasan ini
+
+Blocca
+Kunci
+
+Mostra la scrivania
+Tampilkan desktop
+
+Emoji e simboli
+Emoji dan simbol
+
+Cronologia degli appunti
+Riwayat papan klip
+
+Istantanea dello schermo
+Tangkapan layar
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Tahan Just untuk melihatnya
+
+Saluto
+Salam
+
+Eventi
+Acara
+
+Il saluto e la data
+Salam dan tanggal
+
+Oggi, o tutto il mese
+Hari ini, atau sebulan penuh
+
+Memoria, rete e da quanto è acceso
+Memori, jaringan, dan waktu aktif
+
+Il brano che suona, con i comandi
+Lagu yang diputar, dengan kontrol
+
+L'ultima nota
+Catatan terbaru
+
+Le cose da fare
+Tugas Anda
+
+La carica della batteria
+Daya baterai
+
+Lo spazio libero dei dischi
+Ruang kosong di disk
+
+Le app di una cartella del launchpad
+Aplikasi dalam folder launchpad
+
+Piccolo
+Kecil
+
+Medio
+Sedang
+
+Grande
+Besar
+
+justOS si è dovuto fermare
+justOS harus berhenti
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Terjadi masalah yang tidak bisa diperbaiki sendiri oleh sistem.
+
+Spegni e riaccendi il computer.
+Matikan lalu nyalakan lagi komputer.
+
+Tramonto
+Matahari terbenam
+
+Notte
+Malam
+
+giù
+bawah
+
+paggiù
+pgdn
+
+Su
+Atas
+
+Giù
+Bawah
+
+Sinistra
+Kiri
+
+Destra
+Kanan
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} bukan folder
+
+{}: non si può spostare un volume
+{}: volume tidak bisa dipindahkan
+
+{} non c'è più
+{} sudah tidak ada
+
+{} non può andare dentro sé stessa
+{} tidak bisa masuk ke dirinya sendiri
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Catatan
+
+Promemoria
+Pengingat
+
+Foto
+Foto
+
+Negozio
+Store
+
+Impostazioni
+Pengaturan
+
+Gestione attività
+Pengelola Tugas
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Keyboard di Layar
+
+Lente d'ingrandimento
+Kaca Pembesar
+
+Strumento di cattura
+Alat Potong
+
+Registratore di suoni
+Perekam Suara
+
+Da Windows a justOS
+Dari Windows ke justOS
+
+Produttività
+Produktivitas
+
+Multimedia
+Multimedia
+
+Giochi
+Permainan
+
+Sviluppatori
+Pengembang
+
+Ufficio
+Perkantoran
+
+Creatività
+Kreativitas
+
+Internet
+Internet
+
+Strumenti
+Alat
+
+Altre
+Lainnya
+
+Le app per macOS non funzionano su justOS.
+Aplikasi macOS tidak berjalan di justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Memulai: jendela akan segera muncul.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox sudah terbuka: buka alamatnya dari sana, atau tutup lalu coba lagi.
+
+Serve Firefox per aprire le pagine web.
+Firefox diperlukan untuk membuka halaman web.
+
+Si avvia con Wine…
+Memulai dengan Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine tidak bisa menjalankannya.
+
+Un'altra installazione è ancora in corso.
+Instalasi lain masih berjalan.
+
+L'installazione non è riuscita (codice {}).
+Instalasi gagal (kode {}).
+
+L'installazione non è partita.
+Instalasi tidak dimulai.
+
+Installo «{}»…
+Memasang “{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Membuka file Windows ini perlu Wine, yang tidak ada di sistem ini.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Jenis AppImage ini (yang pertama, kini usang) tidak bisa dibuka di justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Untuk membuka AppImage, salin dulu ke folder di Home.
+
+Si estrae, ci vuole un po'…
+Mengekstrak, perlu waktu…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+AppImage ini tidak berjalan: justOS perlu program Wayland, tanpa FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+File .desktop ini tidak menyebut program yang harus dijalankan.
+
+Il programma «{}» non è in questo sistema.
+Program “{}” tidak ada di sistem ini.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox sudah terbuka: buka halaman dari sana (Ctrl+O), atau tutup lalu coba lagi.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Patch .msp tidak berjalan di justOS: Anda perlu program yang akan diperbarui, beserta penginstalnya.
+
+I pacchetti .msix non funzionano su justOS.
+Paket .msix tidak berjalan di justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Papan klip diterima dari {}
+
+Link aperto da {}
+Tautan dibuka dari {}
+
+vuole collegarsi a questo computer
+ingin terhubung ke komputer ini
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Ketik kode ini di ponsel. Jika bukan Anda, tolak.
+
+Scrivi lettere, tesi e documenti Word.
+Tulis surat, skripsi, dan dokumen Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pengolah kata LibreOffice: membuka dan menyimpan file Microsoft Word (.docx, .doc) dan OpenDocument, dengan gaya, tabel, gambar, dan PDF. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Sunting foto dan menggambar, seperti Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 menyunting foto dan gambar: lapisan, mask, filter, kuas, teks; membuka file Photoshop (.psd). Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Grafik vektor: logo, ikon, ilustrasi.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape menggambar grafik vektor dan menyimpan SVG, PDF, dan PNG, seperti Illustrator. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Modellazione, animazione e rendering in 3D.
+Pemodelan, animasi, dan rendering 3D.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS memodelkan, memahat, menganimasikan, dan merender 3D (EEVEE dan Cycles), dengan node, simulasi, dan penyuntingan video. Ini build resmi dari blender.org, diperiksa dengan jumlah SHA-256-nya; menggambar dengan prosesor (Mesa llvmpipe), jadi berjalan juga tanpa kartu grafis. EEVEE perlu memori minimal 4 GB.
+
+Apre le app Android (.apk) con un doppio clic.
+Membuka aplikasi Android (.apk) dengan klik ganda.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Memasang Android Translation Layer: runtime Android (ART) dengan framework yang ditulis ulang di atas GTK 4, sehingga setiap aplikasi Android terbuka di jendela justOS seperti yang lain. Setelah terpasang, klik ganda pada file .apk akan membukanya. Berasal dari paket Alpine Linux, diperiksa dengan tanda tangannya. Banyak aplikasi memakai bagian Android yang belum ada: aplikasi itu akan tertutup dengan pesan.
+
+Cerca gli accordi, trasponili e suona.
+Cari akor, transposisi, dan mainkan.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Aplikasi JustApps untuk musisi, untuk justOS: mencari akor lagu di Ultimate Guitar dan Accordi e Spartiti, menampilkannya di atas lirik, mentransposisinya (nada dasar dan capo), menulisnya sebagai C D E atau Do Re Mi, dan menyimpan lagu di pustaka. Ditulis dalam justScript: Store mengunduhnya dari folder justos/ di repositorinya.
+
+Le clip migliori di una live, dalla chat.
+Klip terbaik sebuah siaran, dari obrolannya.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Tempel tautan video Twitch: JustClip membaca obrolan, menemukan momen yang heboh (tawa, hype, emoji, huruf kapital), lalu membuat klip horizontal atau vertikal dengan FFmpeg, yang dipasang oleh Store. Ditulis dalam justScript: Store mengunduhnya dari folder justos/ di repositorinya.
+
+Converti video, audio, immagini e documenti.
+Konversi video, audio, gambar, dan dokumen.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Pilih file dan format yang diinginkan: JustConvert memakai FFmpeg untuk audio dan video, ImageMagick untuk gambar, Pandoc dan LibreOffice untuk dokumen, serta mengonversi JSON dan CSV sendiri. Ia memberi tahu program mana yang belum ada dan Store memasangnya. Ditulis dalam justScript: Store mengunduhnya dari folder justos/ di repositorinya.
+
+Un assistente AI che lavora nei tuoi progetti.
+Asisten AI yang bekerja di proyek Anda.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Minta JustCode membaca, menulis, atau memperbaiki file proyek: ia memakai model pilihan Anda (Gemini, Groq, OpenRouter, OpenAI, atau server yang kompatibel) dengan kunci Anda, dan setiap perubahan serta perintah harus Anda setujui dulu. Ditulis dalam justScript: Store mengunduhnya dari folder justos/ di repositorinya.
+
+La posta elettronica, con calendario e rubrica.
+Email, dengan kalender dan kontak.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird membaca dan menulis email akun apa pun (Gmail, Outlook, milik sendiri), dengan filter, kalender, dan kontak. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Legge PDF e documenti da stampare.
+Membaca PDF dan dokumen siap cetak.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince membuka PDF, PostScript, DjVu, dan komik (.cbz), dengan pencarian, markah, dan anotasi. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Spreadsheet ringan; membuka file Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric adalah spreadsheet yang cepat: rumus, grafik; membuka dan menyimpan file Excel (.xlsx, .xls). Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Appunti a mano e firme sui PDF.
+Catatan tulisan tangan dan tanda tangan di PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ membuat catatan tulisan bebas serta menulis atau menandatangani di atas PDF. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Un editor di testo semplice e veloce.
+Editor teks sederhana dan cepat.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad membuka dan menyunting file teks, dengan tab, pencarian, dan warna untuk kode. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Lingkungan ringan untuk menulis kode.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany menulis kode dalam puluhan bahasa, dengan warna, pelengkapan, dan build. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Trasferisce file con FTP e SFTP.
+Mentransfer file lewat FTP dan SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla menghubungkan komputer ke server FTP, FTPS, atau SFTP dan menyalin file dua arah. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Controlla da qui un altro computer.
+Kendalikan komputer lain dari sini.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina membuka desktop komputer lain lewat RDP (Windows), VNC, atau SSH. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Guarda le foto, veloce.
+Lihat foto, dengan cepat.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto menampilkan gambar dalam folder satu per satu, layar penuh atau sebagai gambar mini. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Oltre ottanta solitari con le carte.
+Lebih dari delapan puluh permainan solitaire kartu.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider, dan delapan puluh permainan solitaire lainnya. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Mencari teks di ribuan file, sangat cepat.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep mencari ekspresi reguler di setiap file dalam folder, dengan mematuhi .gitignore. Contoh: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Mencari file dan folder menurut nama.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Alternatif find yang sederhana dan cepat. Contoh: fd .txt
+
+Mostra i file con i colori della sintassi.
+Menampilkan file dengan warna sintaks.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Seperti cat, tetapi dengan penyorotan sintaks dan nomor baris. Contoh: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Penampil heksadesimal berwarna.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Menampilkan isi biner file dalam heksadesimal, diwarnai menurut jenis byte.
+
+Trova e sostituisci, facile.
+Cari dan ganti, dengan mudah.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Mengganti teks dalam file dengan sintaks sederhana. Contoh: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Pencari fuzzy interaktif.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Menyaring daftar teks saat Anda mengetik. Contoh: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Pisau serbaguna untuk JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Membaca, menyaring, dan mengubah data JSON dari baris perintah.
+
+jq per YAML, JSON e XML.
+jq untuk YAML, JSON, dan XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Membaca dan menyunting file YAML, JSON, XML, dan TOML.
+
+Richieste web dal terminale.
+Permintaan web dari terminal.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Klien HTTP yang ramah: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Baca Markdown di terminal.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Menampilkan file Markdown dengan judul, daftar, dan warna. Contoh: glow README.md
+
+Quanto spazio occupano le cartelle.
+Seberapa besar ruang yang dipakai folder.
+
+Un du più chiaro, con barre: dust sys:/home
+du yang lebih jelas, dengan batang: dust sys:/home
+
+Conta le righe di codice.
+Menghitung baris kode.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Statistik proyek menurut bahasa: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Daftar file yang modern.
+
+Come ls, con colori, icone e albero: eza --tree
+Seperti ls, dengan warna, ikon, dan pohon: eza --tree
+
+Differenze tra file, leggibili.
+Perbedaan antar file yang mudah dibaca.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Menampilkan perbedaan dua file dengan warna dan sorotan.
+
+Esempi pratici dei comandi.
+Contoh praktis perintah.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Halaman tldr: contoh singkat untuk ratusan perintah. Contoh: tldr tar
+
+Un editor di testo nel terminale.
+Editor teks di terminal.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Editor modern dengan dukungan mouse dan pintasan yang familier (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Pengelola file di terminal.
+
+Sfoglia le cartelle con la tastiera.
+Jelajahi folder dengan keyboard.
+
+La versione Windows di jq.
+Versi Windows dari jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+jq yang sama, dibuat untuk Windows: justOS menjalankannya dengan winrun.
+
+ripgrep compilato per Windows.
+ripgrep yang dikompilasi untuk Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Versi Windows (MinGW) dari ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Rekam dan sunting audio, trek demi trek.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity merekam dari mikrofon atau kartu suara, memotong, menggabung, dan mencampur trek, menghilangkan derau, mengubah kecepatan dan nada, serta menyimpan WAV, MP3, OGG, dan FLAC. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Scrivi spartiti e ascoltali.
+Tulis partitur dan dengarkan.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore menulis partitur untuk instrumen apa pun: not, akor, lirik, tablatur gitar; memainkannya dengan suaranya sendiri, mencetaknya, dan mengekspor PDF, MusicXML, dan MIDI. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Converte e taglia audio e video.
+Mengonversi dan memotong audio dan video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg mengonversi hampir semua format audio dan video (MP4, MKV, WebM, MP3, WAV…), memotong, mengubah ukuran, dan mengunduh video streaming. Tidak punya jendela: aplikasi (seperti JustClip dan JustConvert) dan Terminal memakainya. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Converte e ridimensiona le immagini.
+Mengonversi dan mengubah ukuran gambar.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick mengonversi gambar antara PNG, JPEG, WebP, GIF, TIFF, dan format lain, mengubah ukuran, memutar, dan memampatkannya. Tidak punya jendela: aplikasi (seperti JustClip dan JustConvert) dan Terminal memakainya. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Mengonversi dokumen antara Markdown, Word, dan HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc mengubah dokumen antara Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX, dan banyak format lain. Tidak punya jendela: aplikasi (seperti JustClip dan JustConvert) dan Terminal memakainya. Dari arsip Debian 13, ditandatangani Debian: Store juga mengunduh paket yang diperlukan dan memasangnya dengan dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Buka semua kotak tanpa memicu ranjau.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Gambar dan lukis dengan mouse: kuas, bentuk, warna, dan ember cat.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Teka-teki angka terkenal: gabungkan ubin yang sama sampai 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Makan apel dan tumbuh, tanpa menggigit ekor sendiri.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Setiap baris, kolom, dan kotak berisi angka 1 sampai 9.
+
+Il gioco del tris contro il computer.
+Permainan tic-tac-toe melawan komputer.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} ingin mengirimi Anda {}, tetapi ruang tidak cukup
+
+Registrazione
+Merekam
+
+Invia al telefono
+Kirim ke ponsel
+
+Invio a {}
+Mengirim ke {}
+
+Roma
+Roma
+
+Londra
+London
+
+Lisbona
+Lisbon
+
+Parigi
+Paris
+
+Berlino
+Berlin
+
+Zurigo
+Zurich
+
+Atene
+Athena
+
+Bucarest
+Bukares
+
+Mosca
+Moskwa
+
+Il Cairo
+Kairo
+
+Pechino
+Beijing
+
+San Paolo
+São Paulo
+
+parola
+kata
+
+parole
+kata
+
+carattere
+karakter
+
+caratteri
+karakter
+
+riga
+baris
+
+righe
+baris
+
+processore
+prosesor
+
+processori
+prosesor
+
+volta
+kecocokan
+
+volte
+kecocokan
+
+brano
+lagu
+
+brani
+lagu
+
+Invia a {}
+Kirim ke {}
+
+Invia appunti
+Kirim papan klip
+
+Appunti inviati al telefono
+Papan klip dikirim ke ponsel
+
+gli appunti sono vuoti
+papan klip kosong
+
+testo troppo lungo
+teks terlalu panjang
+
+CONNESSI
+TERHUBUNG
+
+ABBINATI
+DIPASANGKAN
+
+batteria {}% in carica
+baterai {}% mengisi daya
+
+batteria {}%
+baterai {}%
+
+guarda lo schermo
+melihat layar
+
+elenca i comandi, o ne spiega uno
+mencantumkan perintah, atau menjelaskan satu
+
+elenca i file di una cartella (anche: dir)
+mencantumkan file dalam folder (juga: dir)
+
+cambia la cartella corrente
+mengganti folder saat ini
+
+mostra un file di testo (anche: type)
+menampilkan file teks (juga: type)
+
+mostra i byte di un file in esadecimale
+menampilkan byte file dalam heksadesimal
+
+riscrive un file con un testo
+menimpa file dengan teks
+
+aggiunge una riga di testo a un file
+menambahkan baris teks ke file
+
+crea una cartella (anche quelle intermedie)
+membuat folder (beserta folder di antaranya)
+
+elimina un file o una cartella (anche: del)
+menghapus file atau folder (juga: del)
+
+rinomina o sposta dentro lo stesso volume
+mengganti nama atau memindahkan dalam volume yang sama
+
+copia un file
+menyalin file
+
+elenca i volumi montati
+mencantumkan volume yang terpasang
+
+elenca dischi e partizioni
+mencantumkan disk dan partisi
+
+crea un volume JustFS su un disco
+membuat volume JustFS di disk
+
+cerca errori in un volume
+mencari kesalahan pada volume
+
+smonta un volume (prima di togliere il disco)
+melepas volume (sebelum mengeluarkan disk)
+
+elenca i dispositivi e i loro driver
+mencantumkan perangkat dan drivernya
+
+gestisce i driver
+mengelola driver
+
+mostra o cambia il layout della tastiera
+menampilkan atau mengubah tata letak keyboard
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adaptor, perangkat, pemasangan
+
+quanta memoria è in uso
+berapa memori yang dipakai
+
+programmi e thread in esecuzione
+program dan thread yang berjalan
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+sinyal tertunda dan mask thread program Linux (tanpa pid: program dengan sinyal tertunda)
+
+termina un programma
+mengakhiri program
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+program yang ditangguhkan dengan Ctrl+Z atau dilanjutkan dengan bg
+
+riprende in primo piano un programma sospeso
+melanjutkan program yang ditangguhkan di latar depan
+
+fa ripartire un programma sospeso senza aspettarlo
+melanjutkan program yang ditangguhkan tanpa menunggunya
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+apa yang dijalankan tiap prosesor, dan flush TLB akibat program
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+tempat kernel menunggu kunci, dan tempat mutex ditahan paling lama
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+posisi thread program Linux (pustaka+offset), disampel; busy: empat tersibuk
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+selama beberapa detik (2): lama tiap prosesor menganggur, thread tersibuk, panggilan sistem program Linux
+
+le porte di messaggi con un nome, e di chi sono
+port pesan bernama, dan pemiliknya
+
+cosa possono usare le app fuori dalla loro sandbox
+apa yang boleh dipakai aplikasi di luar sandbox
+
+gli aggiornamenti delle app installate
+pembaruan aplikasi terpasang
+
+gli aggiornamenti di justOS: i due slot di sistema
+pembaruan justOS: dua slot sistem
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+entri boot firmware UEFI; next: untuk mulai berikutnya, sekali saja
+
+installa justOS su un disco di questo computer, cancellandolo
+memasang justOS di disk komputer ini, dengan menghapus isinya
+
+prova a spostare e copiare file come quando li trascini
+mencoba memindahkan dan menyalin file seperti saat diseret
+
+avvia un programma (basta anche: <programma>)
+menjalankan program (cukup <program> juga bisa)
+
+le linee di interrupt e gli interrupt a messaggio
+jalur interupsi dan interupsi bersinyal pesan
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+antarmuka jaringan dan alamat; alamat manual atau dari DHCP
+
+manda richieste ICMP echo
+mengirim permintaan echo ICMP
+
+reti Wi-Fi: cerca, connetti, dimentica
+jaringan Wi-Fi: pindai, hubungkan, lupakan
+
+cerca l'indirizzo di un nome di host
+mencari alamat nama host
+
+scarica dal web (http e https)
+mengunduh dari web (http dan https)
+
+la somma SHA-256 di un file
+jumlah SHA-256 sebuah file
+
+informazioni su questo computer
+informasi tentang komputer ini
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+baterai, suhu, dan firmware (ACPI); sim: baterai tiruan untuk menguji antarmuka
+
+data e ora
+tanggal dan waktu
+
+il fuso orario e l'ora dalla rete
+zona waktu dan waktu dari jaringan
+
+da quanto tempo il computer è acceso
+sudah berapa lama komputer menyala
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+log sistem, juga sesi terakhir atau saat crash; save menulisnya ke stik USB
+
+mostra sullo schermo i messaggi di debug
+menampilkan pesan debug di layar
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+menulis panggilan sistem program Linux ke log: hanya yang gagal, sebagian, atau satu thread
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+environment program Linux yang dijalankan mulai sekarang
+
+scrive un testo
+mencetak teks
+
+mostra una notifica sulla scrivania
+menampilkan notifikasi di desktop
+
+rallenta le animazioni della barra (per filmarle)
+memperlambat animasi bar (untuk merekamnya)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+stik USB tiruan di desktop (untuk tangkapan layar)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+seperti tiga jari di touchpad, digeser dx dan dy µm (kanan dan bawah positif); end mengangkatnya
+
+mostra il testo degli appunti, o ci mette quello dato
+menampilkan teks papan klip, atau mengisinya dengan yang diberikan
+
+pulisce lo schermo (anche: cls)
+membersihkan layar (juga: cls)
+
+riavvia il computer (anche: reboot)
+memulai ulang komputer (juga: reboot)
+
+spegne il computer (anche: off)
+mematikan komputer (juga: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+menangguhkan, memori tetap berdaya (juga: sleep): ke RAM (S3) atau daya menyala (s2idle); bangun dengan tombol, tombol daya, atau setelah detik yang diberikan
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+memasang program dari Store (juga: pkg); .deb diteruskan ke dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+paket Debian: memasang .deb beserta kebutuhannya dari arsip Debian (seperti apt), atau paket menurut nama; klik ganda .deb sama saja, dengan jendela
+
+rimuove un programma installato dal Negozio
+menghapus program yang dipasang dari Store
+
+riproduce un file audio
+memutar file audio
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+memainkan nada (tanpa nilai: 440 Hz selama 500 ms)
+
+mostra o cambia il volume
+menampilkan atau mengubah volume
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+keluaran audio (speaker, headphone Bluetooth): mencantumkan atau memilih tempat sistem memutar
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: perangkat terdekat, mengirim file dan teks, menerima atau menolak yang masuk
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: ponsel terhubung dan dipasangkan, kode untuk memasangkan, file dan dering ke ponsel
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+nama komputer: tampilkan, ubah, atau periksa paket DHCP yang mengirimnya
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+teks tergambar yang tidak ada di katalog bahasa antarmuka (untuk uji terjemahan)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+penyiapan pertama: sampai di mana, atau tandai selesai tanpa bertanya (untuk uji otomatis)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profil (Base, Studio, Dev Kit): yang ada dan dipilih, kemajuan pemasangan programnya; tambah satu atau ulangi program yang gagal
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+mencantumkan resolusi layar, menggantinya, mengubah ukuran antarmuka atau susunan monitor
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+jumlah frame antarmuka pada detik terakhir; atau atur maksimum per detik
+
+<disco> <etichetta>
+<disk> <label>
+
+<file> <testo>
+<file> <teks>
+
+<host> [numero]
+<host> [jumlah]
+
+<nome>
+<nama>
+
+<percorso>
+<jalur>
+
+<programma> [argomenti]
+<program> [argumen]
+
+<testo>
+<teks>
+
+<tid>|busy [campioni]
+<tid>|busy [sampel]
+
+<titolo> <testo> [icona]
+<judul> <teks> [ikon]
+
+[-r] <percorso>
+[-r] <jalur>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAMA=nilai | NAMA=]
+
+[add <profilo> | retry]
+[add <profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[perintah]
+
+[idle | ram] [secondi] | check
+[idle | ram] [detik] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disk> [--yes-erase <kode>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zona> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <entri>]
+
+[nome | check]
+[nama | check]
+
+[nome]
+[nama]
+
+[numero]
+[nomor]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[jalur]
+
+[righe]
+[baris]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[detik]
+
+[testo]
+[teks]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <kali> | normal
+
+usb <nome> | usb off
+usb <nama> | usb off
+
+Menu Start
+Menu Start
+
+troppi file
+terlalu banyak file
+
+troppi processi
+terlalu banyak proses
+
+{} ({} file)
+{} ({} file)
+
+{} file
+{} file
+
+nessuna risposta
+tidak ada jawaban
+
+file cambiato
+file berubah
+
+niente da inviare
+tidak ada yang dikirim
+
+non ricevuto
+tidak diterima
+
+risposta strana
+jawaban tak terduga
+
+spazio esaurito
+ruang habis
+
+Scaricati pieno
+Unduhan penuh
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kompiler (C, C++, Rust, Go, Java, Python, JavaScript, dan lainnya: compila <file> membangun dan menjalankannya) dan alat terminal (ripgrep, fd, delta, jq). Segera: terminal dropdown, inspektur antarmuka, status Git di folder File, dan kunci SSH di Pengaturan.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+logo justOS dan informasi sistem (juga: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+lampu latar keyboard, jika firmware mengizinkan diatur
+
+[livello | on | off | up | down]
+[level | on | off | up | down]
+
+Widget di {}
+Widget {}
+
+Il widget di un'app
+Widget aplikasi
+
+L'app non lo mostra più
+Aplikasi tidak menampilkannya lagi
+
+Pacchetti Debian: {}.
+Paket Debian: {}.
+
+Pacchetti Debian: {} e altri {}.
+Paket Debian: {} dan {} lainnya.
+
+Pacchetti aggiornati
+Paket diperbarui
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Paket Debian dengan versi baru: {}. Di terminal: deb upgrade.
+
+Cavo scollegato
+Kabel dicabut
+
+[previous | crash] [righe] | save
+[previous | crash] [baris] | save
+
+justOS si era bloccato
+justOS tadi mengalami crash
+
+justOS non è stato spento
+justOS tidak dimatikan dengan benar
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Log sesi sebelumnya ada di sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Bukan file suara yang bisa diputar
+
+Questo tipo di file audio non è supportato
+Jenis file suara ini tidak didukung
+
+Il file audio è rovinato
+File suara rusak
+
+programmi Linux sul disco di installazione: {}
+program Linux di disk instalasi: {}
+
+i programmi Linux non sono aperti
+program Linux belum dibuka
+
+programmi Linux: {}: {}
+program Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Dari monitor utama: yang lain memakai miliknya sendiri
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sektor {} byte: justOS hanya bisa di disk bersektor 512 atau 4096 byte
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sektor 4096 byte: komputer hanya bisa memulainya dalam mode UEFI, sedangkan justOS kini dimulai dari BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS akan memakai {} pertama dari {} disk
+
+Panoramica
+Ikhtisar
+
+Memoria
+Memori
+
+Archiviazione
+Penyimpanan
+
+Dispositivi
+Perangkat
+
+Aggiornamenti
+Pembaruan
+
+Sistema
+Sistem
+
+Processore
+Prosesor
+
+Schermo
+Layar
+
+Grafica
+Grafis
+
+Framebuffer del firmware
+Framebuffer firmware
+
+Nessuno
+Tidak ada
+
+Energia
+Daya
+
+Avvio sicuro
+Secure Boot
+
+Spento
+Mati
+
+Acceso da
+Aktif selama
+
+  {}: {} liberi su {} ({})\n
+  {}: {} kosong dari {} ({})\n
+
+Copiate
+Disalin
+
+Copia le informazioni
+Salin Informasi
+
+Scritto da zero, in Rust · © just
+Ditulis dari nol, dengan Rust · © just
+
+{} in tutto
+total {}
+
+In uso
+Terpakai
+
+Quello che il sistema e le app tengono.
+Yang dipegang sistem dan aplikasi.
+
+Cache dei dischi
+Cache disk
+
+File letti di recente: si libera da sola quando serve.
+File yang baru dibaca: dibebaskan sendiri bila perlu.
+
+Libera
+Bebas
+
+Pronta per le app.
+Siap untuk aplikasi.
+
+{} volumi · {} liberi su {}
+{} volume · {} kosong dari {}
+
+{} liberi su {}{}
+{} kosong dari {}{}
+
+In memoria: si svuota allo spegnimento
+Di memori: dikosongkan saat dimatikan
+
+{} dispositivi, tutti con un driver
+{} perangkat, semua punya driver
+
+Tutti
+Semua
+
+Senza driver
+Tanpa driver
+
+Tutti hanno un driver
+Semua punya driver
+
+Ogni dispositivo di questo computer funziona con justOS.
+Setiap perangkat di komputer ini berfungsi dengan justOS.
+
+Classe
+Kelas
+
+Revisione
+Revisi
+
+Nessun driver per questo dispositivo.
+Tidak ada driver untuk perangkat ini.
+
+gestito dal sistema
+dikelola sistem
+
+Non ancora controllato
+Belum diperiksa
+
+Cerca se c'è una versione nuova di justOS.
+Periksa versi baru justOS.
+
+justOS è aggiornato
+justOS sudah terbaru
+
+La {} è l'ultima versione.
+Versi {} adalah yang terbaru.
+
+C'è una versione nuova
+Versi baru tersedia
+
+justOS {} è pronto da installare.
+justOS {} siap dipasang.
+
+justOS {} è nelle release su GitHub.
+justOS {} ada di rilis GitHub.
+
+Scarico
+Mengunduh
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} dari {} ({}%)
+
+Installo
+Memasang
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Menulis justOS {} di samping sistem ini… {}%
+
+Pronto al riavvio
+Siap dimulai ulang
+
+justOS {} parte al prossimo riavvio.
+justOS {} akan berjalan saat mulai ulang berikutnya.
+
+Non riuscito
+Gagal
+
+Riavvia ora
+Mulai Ulang Sekarang
+
+Cerca aggiornamenti
+Periksa Pembaruan
+
+Annulla
+Batal
+
+Passa a
+Beralih ke
+
+Torna a
+Kembali ke
+
+Le due copie di justOS
+Dua salinan justOS
+
+ (in prova: se non parte, si torna indietro)
+ (uji coba: jika tidak berjalan, akan kembali)
+
+L'altra
+Yang lain
+
+Al riavvio
+Saat mulai ulang
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Pembaruan ditulis ke salinan lain: yang sedang dipakai tetap utuh.
+
+Modifica
+Edit
+
+Vista
+Tampilan
+
+Info sistema
+Tentang Komputer Ini
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Pasangkan hanya jika perangkat menampilkan kode yang sama.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Ketik kode di perangkat, lalu tekan Enter di sana. Jendela ini tertutup sendiri.
+
+Scrivi il codice che mostra il dispositivo.
+Masukkan kode yang ditampilkan perangkat.
+
+Associa
+Pasangkan
+
+Errore
+Kesalahan
+
+Troppo grande
+Terlalu besar
+
+Non si divide per zero
+Tidak bisa dibagi nol
+
+Solo interi da 0 a 40
+Hanya bilangan bulat 0 sampai 40
+
+Base
+Dasar
+
+Scientifica
+Ilmiah
+
+Cronologia
+Riwayat
+
+un clic riprende il risultato.
+klik untuk memakai hasilnya lagi.
+
+Cancella la cronologia
+Hapus Riwayat
+
+Calcolatrice
+Kalkulator
+
+Copia il risultato
+Salin Hasil
+
+Incolla
+Tempel
+
+Cancella
+Bersihkan
+
+Lunedì
+Senin
+
+Martedì
+Selasa
+
+Mercoledì
+Rabu
+
+Giovedì
+Kamis
+
+Venerdì
+Jumat
+
+Sabato
+Sabtu
+
+Domenica
+Minggu
+
+Blu
+Biru
+
+Verde
+Hijau
+
+Arancio
+Jingga
+
+Viola
+Ungu
+
+Rosso
+Merah
+
+Giallo
+Kuning
+
+Tutto il giorno
+Sepanjang hari
+
+Capodanno
+Tahun Baru
+
+Epifania
+Epifani
+
+Festa della Liberazione
+Hari Pembebasan
+
+Festa del Lavoro
+Hari Buruh
+
+Festa della Repubblica
+Hari Republik
+
+Ferragosto
+Hari Kenaikan Maria
+
+Ognissanti
+Hari Semua Orang Kudus
+
+Immacolata
+Maria Dikandung Tanpa Noda
+
+Natale
+Natal
+
+Pasqua
+Paskah
+
+Lunedì dell'Angelo
+Senin Paskah
+
+Oggi
+Hari Ini
+
+Domani
+Besok
+
+Scrivi un titolo
+Masukkan judul
+
+L'ora d'inizio non va (es. 9:30)
+Waktu mulai tidak valid (mis. 9:30)
+
+Nessun evento
+Tidak ada acara
+
+Invio per aggiungerne uno
+Enter untuk menambah
+
+Nuovo evento
+Acara Baru
+
+Mese
+Bulan
+
+Settimana
+Minggu
+
+Modifica evento
+Edit Acara
+
+Titolo
+Judul
+
+Giorno
+Hari
+
+A un'ora
+Pada jam
+
+Dura tutto il giorno, senza un orario.
+Berlangsung sepanjang hari, tanpa jam.
+
+Dalle
+Dari
+
+Colore
+Warna
+
+Elimina
+Hapus
+
+Salva
+Simpan
+
+Evento
+Acara
+
+Vai a oggi
+Ke Hari Ini
+
+Calendario
+Kalender
+
+Fotocamera
+Kamera
+
+Non salvata: {}
+Tidak disimpan: {}
+
+Usare la fotocamera?
+Gunakan kamera?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Kamera memakainya hanya selama jendelanya terbuka.
+
+Consenti
+Izinkan
+
+Non consentire
+Jangan Izinkan
+
+La fotocamera non è consentita
+Kamera tidak diizinkan
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Anda bisa mengubahnya di Pengaturan › Privasi › Kamera.
+
+Nessuna fotocamera trovata
+Kamera tidak ditemukan
+
+La fotocamera si sta avviando…
+Kamera sedang dimulai…
+
+Collega una webcam USB: si accende da sola.
+Sambungkan webcam USB: menyala sendiri.
+
+Sono le {}.
+Sekarang pukul {}.
+
+Sveglia
+Alarm
+
+Ora del mondo
+Jam Dunia
+
+Sveglie
+Alarm
+
+Cronometro
+Stopwatch
+
+Timer
+Timer
+
+lunedì
+Senin
+
+martedì
+Selasa
+
+mercoledì
+Rabu
+
+giovedì
+Kamis
+
+venerdì
+Jumat
+
+sabato
+Sabtu
+
+domenica
+Minggu
+
+Una volta
+Sekali
+
+Ogni giorno
+Setiap hari
+
+Giorni feriali
+Hari kerja
+
+Fine settimana
+Akhir pekan
+
+tra meno di un minuto
+kurang dari semenit lagi
+
+Il tempo è scaduto.
+Waktu habis.
+
+Nessuna città
+Tidak ada kota
+
+1 città
+1 kota
+
+{} città
+{} kota
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Tambah kota dengan tombol + (atau Ctrl+N).
+
+Ieri
+Kemarin
+
+Aggiungi una città
+Tambah Kota
+
+Cerca una città
+Cari kota
+
+Nessuna città trovata
+Kota tidak ditemukan
+
+La prossima suona alle {}, {}
+Alarm berikutnya berbunyi pukul {}, {}
+
+Nessuna sveglia
+Tidak ada alarm
+
+Nessuna sveglia attiva
+Tidak ada alarm aktif
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Tambahkan dengan tombol + (atau Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Alarm berbunyi selama Jam terbuka, meski diciutkan.
+
+Modifica sveglia
+Edit Alarm
+
+Nuova sveglia
+Alarm Baru
+
+Ora non valida
+Waktu tidak valid
+
+Ora
+Waktu
+
+Nome
+Nama
+
+Ripeti
+Ulangi
+
+Ferma
+Hentikan
+
+In corso
+Berjalan
+
+Premi Spazio per partire
+Tekan Spasi untuk mulai
+
+Fermo
+Berhenti
+
+Giro
+Putaran
+
+Azzera
+Atur Ulang
+
+Stop
+Stop
+
+Avvia
+Mulai
+
+Tempo del giro
+Waktu putaran
+
+Totale
+Total
+
+Il tempo è scaduto
+Waktu habis
+
+In pausa
+Dijeda
+
+Pausa
+Jeda
+
+Riprendi
+Lanjutkan
+
+Non valido: prova 7:30 o 90
+Tidak valid: coba 7:30 atau 90
+
+File
+File
+
+Aggiungi una città o una sveglia
+Tambah Kota atau Alarm
+
+Orologio
+Jam
+
+Spento: i telefoni non trovano questo computer
+Mati: ponsel tidak bisa menemukan komputer ini
+
+Codice per abbinare {}
+Kode untuk memasangkan {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Buka JustOS Link di ponsel, di jaringan Wi-Fi yang sama, lalu ketuk komputer ini.
+
+Accendi Link per collegare un telefono.
+Nyalakan Link untuk menautkan ponsel.
+
+ · guarda lo schermo
+ · lihat layar
+
+Invia file
+Kirim File
+
+Squilla
+Deringkan
+
+{} {} · {} di {}
+{} {} · {} dari {}
+
+Invio
+Mengirim
+
+Ricezione
+Menerima
+
+Dimentica
+Lupakan
+
+L'app per Android: justos.dev/link
+Aplikasi Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Di browser: http://{}:{} · aplikasi: justos.dev/link
+
+telefono non connesso
+ponsel tidak terhubung
+
+percorso non valido
+jalur tidak valid
+
+file non trovato
+file tidak ditemukan
+
+{} è connesso
+{} terhubung
+
+Codice per {}: {}
+Kode untuk {}: {}
+
+{} non inviato
+{} tidak terkirim
+
+{} non trovato
+{} tidak ditemukan
+
+ci mette troppo
+terlalu lama
+
+non riesco a preparare la cartella di lavoro
+tidak bisa menyiapkan folder kerja
+
+dpkg non c'è in questo sistema
+dpkg tidak ada di sistem ini
+
+dpkg non parte: {}
+dpkg tidak berjalan: {}
+
+{}: non è una cartella dello store
+{}: bukan folder store
+
+non riesco a estrarre l'archivio: {}
+tidak bisa mengekstrak arsip: {}
+
+non riesco a togliere {}: {}
+tidak bisa menghapus {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Tidak bisa membaca paket: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+File bukan paket Debian yang valid, atau rusak.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Paket ini untuk program 32-bit (i386): justOS hanya memasang paket amd64 atau “all”.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Paket ini untuk jenis prosesor lain ({}): justOS hanya memasang paket amd64 atau “all”.
+
+nome di pacchetto non valido
+nama paket tidak valid
+
+«{}» fa parte del sistema: non si toglie
+“{}” bagian dari sistem: tidak bisa dihapus
+
+«{}» non è installato
+“{}” tidak terpasang
+
+un'altra installazione è in corso
+instalasi lain sedang berjalan
+
+dpkg è finito con {}: {}
+dpkg selesai dengan {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Diunduh dari arsip Debian: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Juga perlu 1 paket, {} untuk diunduh
+
+Servono anche {} pacchetti, {} da scaricare
+Juga perlu {} paket, {} untuk diunduh
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+CD live tidak cukup ruang (perlu sekitar {} kosong): pasang justOS di disk untuk menambah program.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Ruang tidak cukup: perlu sekitar {} kosong.
+
+«{}» è già installato, nella versione più recente ({})
+“{}” sudah terpasang, versi terbaru ({})
+
+non riesco a creare la cartella dei pacchetti
+tidak bisa membuat folder paket
+
+Scarico {} ({} di {})…
+Mengunduh {} ({} dari {})…
+
+Non riesco ad avviare l'installazione: {}.
+Tidak bisa memulai instalasi: {}.
+
+Copio i file…
+Menyalin file…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Instalasi lain sedang berjalan: tunggu sampai selesai.
+
+Lo scaricamento non è riuscito: {}.
+Unduhan gagal: {}.
+
+«{}» non risulta installato dopo dpkg.
+“{}” tidak tercatat terpasang setelah dpkg.
+
+Fatto
+Selesai
+
+non trovo il file
+file tidak ditemukan
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+tidak bisa menyalin paket ke sistem (ruang habis?)
+
+Scarico l'indice di {}: {} di {}
+Mengunduh indeks {}: {} dari {}
+
+Leggo l'indice dei pacchetti…
+Membaca indeks paket…
+
+un altro pacchetto
+paket lain
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+File dari paket ini ({}) sudah milik “{}”: tidak akan ditimpa.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Tidak bisa dipasang: bergantung pada {}, yang tidak cocok untuk sistem ini.
+
+Non va d'accordo con «{}», che è già installato.
+Bentrok dengan “{}”, yang sudah terpasang.
+
+Lo spazio è finito durante l'installazione.
+Ruang habis saat instalasi.
+
+Il pacchetto è per un altro tipo di processore.
+Paket ini untuk jenis prosesor lain.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Satu langkah instalasi (skrip paket) gagal.
+
+L'installazione non è riuscita.
+Instalasi gagal.
+
+«{}» è installato
+“{}” terpasang
+
+Lo trovi nel launcher.
+Ada di launcher.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Tidak punya jendela: pakai dari Terminal dengan perintah “{}”.
+
+Non ha una finestra né un comando da avviare.
+Tidak punya jendela dan tidak ada perintah untuk dijalankan.
+
+«{}» è installato: lo trovi nel launcher.
+“{}” terpasang: ada di launcher.
+
+«{}» è installato. {}
+“{}” terpasang. {}
+
+Reinstalla
+Pasang Ulang
+
+Aggiorna
+Perbarui
+
+Installa
+Pasang
+
+Chiudi
+Tutup
+
+Apri
+Buka
+
+È già installato, nella stessa versione.
+Sudah terpasang, versi yang sama.
+
+Ora c'è la versione {}: verrà sostituita.
+Versi {} sedang terpasang: akan diganti.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Dari arsip Debian: indeks bertanda tangan, file terverifikasi.
+
+Installazione di «{}»
+Memasang “{}”
+
+Installazione
+Instalasi
+
+Leggo il pacchetto…
+Membaca paket…
+
+Cerco quello che gli serve…
+Mencari yang diperlukan…
+
+«{}» non si installa
+“{}” tidak bisa dipasang
+
+Non posso aprire il pacchetto
+Tidak bisa membuka paket
+
+Un momento.
+Sebentar.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Beberapa paket yang diperlukan belum ada: mencarinya di arsip Debian.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+indeks {} tidak punya tanda tangan valid dari kuncinya: tidak dipakai
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+indeks {} tidak punya tanda tangan Debian yang valid: tidak dipakai
+
+l'indice di {} non è firmato: non lo uso
+indeks {} tidak ditandatangani: tidak dipakai
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+indeks {} sudah kedaluwarsa (atau jam terlalu maju)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+indeks paket {} tidak cocok dengan yang ditandatangani
+
+l'indice di {} è danneggiato
+indeks {} rusak
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+kunci arsip Debian tidak ada (debian-archive-keyring): unduhan tidak bisa diperiksa
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” perlu “{}”, yang tidak ada di sistem maupun di arsip Debian.
+
+, che è installato
+, yang terpasang
+
+non va d'accordo con
+bentrok dengan
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: paket tidak akan dihapus untuk memberinya tempat.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Perlu versi “{}” yang lebih baru, tetapi “{}” memerlukan yang terpasang ({}).
+
+«{}» è per un altro tipo di processore ({}).
+“{}” untuk jenis prosesor lain ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” adalah paket virtual: beberapa paket menyediakannya, pilih satu
+
+«{}» non c'è nell'archivio di Debian
+“{}” tidak ada di arsip Debian
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+indeks tidak memberi jumlah SHA-256 untuk “{}”: tidak diunduh
+
+«{}» scaricato non corrisponde all'indice firmato
+“{}” yang diunduh tidak cocok dengan indeks bertanda tangan
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+tidak bisa menyimpan paket unduhan (ruang habis?)
+
+Immagini
+Gambar
+
+Anteprima
+Pratinjau
+
+Pagine web
+Halaman web
+
+Editor di testo
+Editor Teks
+
+Apri con Anteprima
+Buka dengan Pratinjau
+
+Apri con Paint
+Buka dengan Paint
+
+Apri con Editor di testo
+Buka dengan Editor Teks
+
+Virtuale
+Virtual
+
+Nessuna
+Tidak ada
+
+Gestione disco
+Manajemen Disk
+
+Dischi
+Disk
+
+Nessun disco
+Tidak ada disk
+
+{} · {} · liberi {} su {}
+{} · {} · {} kosong dari {}
+
+Espelli
+Keluarkan
+
+Sconosciuta
+Tidak dikenal
+
+{} · non montata
+{} · tidak dipasang
+
+{}: non espulso ({})
+{}: tidak dikeluarkan ({})
+
+Faccine
+Smiley
+
+Persone
+Orang
+
+Cuori
+Hati
+
+Natura
+Alam
+
+Cibo
+Makanan
+
+Attività
+Aktivitas
+
+Viaggi
+Perjalanan
+
+Oggetti
+Benda
+
+Simboli
+Simbol
+
+Le emoji che scegli compaiono qui
+Emoji yang Anda pilih muncul di sini
+
+Niente negli appunti
+Papan klip kosong
+
+Quello che copi resta qui finché non spegni
+Yang Anda salin tersimpan di sini sampai komputer dimatikan
+
+Emoji e appunti
+Emoji dan Papan Klip
+
+Appunti
+Papan Klip
+
+Cancella tutto
+Hapus Semua
+
+Home
+Home
+
+Scrivania
+Desktop
+
+Documenti
+Dokumen
+
+Scaricati
+Unduhan
+
+Musica
+Musik
+
+Video
+Video
+
+Cestino
+Sampah
+
+Immagine
+Gambar
+
+Documento di testo
+Dokumen teks
+
+Archivio
+Arsip
+
+Codice sorgente
+Kode sumber
+
+Applicazione
+Aplikasi
+
+Cartella
+Folder
+
+Non si può spostare nel Cestino: {}
+Tidak bisa dipindahkan ke Sampah: {}
+
+Non si può eliminare: {}
+Tidak bisa dihapus: {}
+
+Nuova cartella
+Folder Baru
+
+Nuova cartella {}
+Folder Baru {}
+
+Non si può creare: {}
+Tidak bisa dibuat: {}
+
+Il file è vuoto
+File kosong
+
+Ovunque
+Di mana saja
+
+Nessun risultato
+Tidak ada hasil
+
+Cerca nei file
+Cari File
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Menurut nama, cukup inisial atau dengan salah ketik. Dalam tanda kutip, kata persis. File teks juga menurut isinya.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Tidak ada yang bernama atau berisi itu, di disk mana pun.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Tidak ada di “{}” yang bernama atau berisi itu. Coba cari Di mana saja.
+
+Progetti
+Proyek
+
+Nuova scheda
+Tab Baru
+
+Chiudi la scheda
+Tutup Tab
+
+Rinomina
+Ganti Nama
+
+Sposta nel cestino
+Pindahkan ke Sampah
+
+Seleziona tutto
+Pilih Semua
+
+Cerca
+Cari
+
+Vai
+Buka
+
+Cartella superiore
+Folder Induk
+
+Scheda successiva
+Tab Berikutnya
+
+Risorse
+Lokasi
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Yang Anda hapus tersimpan di sini sampai Sampah dikosongkan.
+
+Il cestino è vuoto
+Sampah kosong
+
+Trascina qui i file da copiare.
+Seret file ke sini untuk menyalinnya.
+
+La cartella è vuota
+Folder kosong
+
+Elimina definitivamente
+Hapus Permanen
+
+Sposta nel Cestino
+Pindahkan ke Sampah
+
+Apri in una nuova scheda
+Buka di Tab Baru
+
+Mostra nella cartella
+Tampilkan di Folder
+
+Svuota il Cestino
+Kosongkan Sampah
+
+Tutti i tipi
+Semua jenis
+
+Cartelle
+Folder
+
+Archivi
+Arsip
+
+Codice
+Kode
+
+Processi
+Proses
+
+Rete
+Jaringan
+
+Disco
+Disk
+
+App
+Aplikasi
+
+Programmi
+Program
+
+Termina
+Akhiri
+
+ (nel dock)
+ (di dock)
+
+Niente si chiama «{}».
+Tidak ada yang bernama “{}”.
+
+Nessun processo
+Tidak ada proses
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Memori {} dari {} · Jaringan {}/dtk · Disk {}/dtk · aktif {} j {} mnt
+
+Utilizzo
+Penggunaan
+
+Del sistema
+Sistem
+
+Cambi di contesto
+Peralihan konteks
+
+Dei programmi
+Program
+
+Di justOS
+justOS
+
+Ne usa di più
+Pemakai terbanyak
+
+Nessuna scheda di rete
+Tidak ada adaptor jaringan
+
+1 scheda di rete
+1 adaptor jaringan
+
+{} schede di rete
+{} adaptor jaringan
+
+Ricevuti
+Diterima
+
+Inviati
+Dikirim
+
+Stato
+Status
+
+Connessa
+Terhubung
+
+Non connessa
+Tidak terhubung
+
+Indirizzo fisico
+Alamat fisik
+
+Letti
+Dibaca
+
+Scritti
+Ditulis
+
+Lettura
+Membaca
+
+Scrittura
+Menulis
+
+Cache
+Cache
+
+Spazio in tutto
+Total ruang
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Program langsung ditutup: yang belum disimpan akan hilang.
+
+Processo
+Proses
+
+Passa all'app
+Beralih ke Aplikasi
+
+Chiudi la finestra
+Tutup Jendela
+
+Termina il programma
+Akhiri Program
+
+Nascondi i thread
+Sembunyikan Thread
+
+Mostra i thread
+Tampilkan Thread
+
+La mia musica
+Musik Saya
+
+Suoni di justOS
+Suara justOS
+
+Tutti i brani
+Semua Lagu
+
+Preferiti
+Favorit
+
+Nessuna scheda audio: collegane una per ascoltare
+Tidak ada kartu suara: sambungkan untuk mendengarkan
+
+Libreria
+Pustaka
+
+In riproduzione
+Sedang Diputar
+
+Riproduci
+Putar
+
+Casuale
+Acak
+
+Cerca un brano
+Cari lagu
+
+Nessun brano
+Tidak ada lagu
+
+Nessun preferito
+Tidak ada favorit
+
+Premi il cuore accanto a un brano (o L).
+Tekan hati di samping lagu (atau L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Taruh file MP3, FLAC, atau WAV di folder Musik.
+
+Scegli un brano
+Pilih lagu
+
+Controlli
+Kontrol
+
+Riproduci o metti in pausa
+Putar atau Jeda
+
+Brano successivo
+Lagu Berikutnya
+
+Brano precedente
+Lagu Sebelumnya
+
+Avanti di 10 secondi
+Maju 10 Detik
+
+Indietro di 10 secondi
+Mundur 10 Detik
+
+Alza il volume
+Volume Naik
+
+Abbassa il volume
+Volume Turun
+
+Brano
+Lagu
+
+Aggiungi ai preferiti
+Tambahkan ke Favorit
+
+Nuova nota
+Catatan Baru
+
+Nessun altro testo
+Tidak ada teks lain
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Selamat datang di Catatan\n\nTulis ide Anda di sini: baris pertama menjadi judul dan semuanya tersimpan sendiri.\n\nBeberapa pintasan:\n• Ctrl+N catatan baru\n• Ctrl+F cari semua catatan\n• Ctrl+L membuat daftar berpoin\n• Ctrl+P menyematkan catatan di atas\n
+
+Scrivi una nota…
+Tulis catatan…
+
+Fissate
+Disematkan
+
+Prima
+Sebelumnya
+
+Nota
+Catatan
+
+Cerca nelle note
+Cari Catatan
+
+Nessuna nota
+Tidak ada catatan
+
+Premi Nuova nota per cominciare.
+Tekan Catatan Baru untuk mulai.
+
+Nessuna nota aperta
+Tidak ada catatan terbuka
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Pilih satu di kiri, atau langsung ketik: catatan dibuat sendiri.
+
+Nota fissata
+Catatan disematkan
+
+Ultima modifica
+Terakhir diedit
+
+Salvata
+Tersimpan
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Catatan masuk ke Sampah: masih bisa dipulihkan dari sana.
+
+Fissa in alto
+Sematkan di Atas
+
+Elimina la nota
+Hapus Catatan
+
+Taglia
+Potong
+
+Copia
+Salin
+
+Elenco puntato
+Daftar Berpoin
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Pensil
+
+Pennello
+Kuas
+
+Evidenziatore
+Stabilo
+
+Gomma
+Penghapus
+
+Riempimento
+Isi
+
+Linea
+Garis
+
+Rettangolo
+Persegi Panjang
+
+Ellisse
+Elips
+
+Contagocce
+Pipet Warna
+
+Impossibile aprire l'immagine
+Tidak bisa membuka gambar
+
+Non salvato: {}
+Tidak disimpan: {}
+
+Senza titolo
+Tanpa judul
+
+Nuovo
+Baru
+
+Apri…
+Buka…
+
+Salva con nome…
+Simpan Sebagai…
+
+Tutte le foto
+Semua Foto
+
+Preferite
+Favorit
+
+Le mie immagini
+Gambar Saya
+
+Sfondi
+Wallpaper
+
+È lo sfondo ora
+Sekarang jadi wallpaper
+
+Sfondo
+Wallpaper
+
+Piccole
+Kecil
+
+Medie
+Sedang
+
+Grandi
+Besar
+
+Nessuna preferita
+Tidak ada favorit
+
+Apri una foto e premi il cuore (o F).
+Buka foto lalu tekan hati (atau F).
+
+Nessuno sfondo
+Tidak ada wallpaper
+
+Gli sfondi di sistema non ci sono.
+Wallpaper sistem tidak ada.
+
+Nessuna foto
+Tidak ada foto
+
+{} di {}
+{} dari {}
+
+Immagine non leggibile
+Gambar tidak terbaca
+
+Il file è rovinato o è troppo grande.
+File rusak atau terlalu besar.
+
+Tipo
+Jenis
+
+Pixel
+Piksel
+
+Dimensione
+Ukuran
+
+Modificata
+Diubah
+
+Dove
+Lokasi
+
+Dettagli
+Detail
+
+Miniature più grandi
+Perbesar Gambar Mini
+
+Miniature più piccole
+Perkecil Gambar Mini
+
+Aggiungi alle preferite
+Tambahkan ke Favorit
+
+Informazioni
+Info
+
+Chiudi la foto
+Tutup Foto
+
+Salva come
+Simpan Sebagai
+
+Nome del file
+Nama file
+
+Nessun file
+Tidak ada file
+
+{}: salva
+{}: simpan
+
+{}: apri
+{}: buka
+
+Mai
+Tidak pernah
+
+Auto
+Otomatis
+
+Automatica
+Otomatis
+
+Non riuscito: {}
+Gagal: {}
+
+Il tuo nome
+Nama Anda
+
+Nome del dispositivo
+Nama perangkat
+
+Configurazione iniziale
+Penyiapan awal
+
+Risoluzione
+Resolusi
+
+Fuso orario
+Zona waktu
+
+Indirizzo automatico
+Alamat otomatis
+
+Disposizione
+Susunan
+
+Duplica
+Cerminkan
+
+Dimensione interfaccia
+Ukuran antarmuka
+
+Disposizione dei tasti
+Tata letak keyboard
+
+Generale
+Umum
+
+Aspetto
+Penampilan
+
+Suono
+Suara
+
+Tastiera
+Keyboard
+
+Data e ora
+Tanggal & Waktu
+
+Blocco e password
+Kunci & Kata Sandi
+
+Accessibilità
+Aksesibilitas
+
+App predefinite
+Aplikasi Default
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Keyboard dan mouse nirkabel. Cari perangkat setelah mengaktifkan mode pemasangannya (biasanya dengan menahan sebuah tombol).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Aplikasi tidak punya izin sampai Anda mengizinkan: saat pertama perlu, aplikasi akan bertanya. Di sini Anda bisa berubah pikiran.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Waktu tetap tepat sendiri saat ada jaringan, termasuk saat waktu musim panas berganti.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Untuk melihat layar lebih jelas dan memakai justOS tanpa keyboard fisik.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Pembaruan ditulis ke salinan justOS lain: yang sedang dipakai tetap utuh sampai mulai ulang, dan jika yang baru tidak berjalan, akan kembali sendiri.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Aplikasi yang membuka tiap jenis file dengan klik ganda. Untuk sekali saja: di File, klik kanan › Buka Dengan.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Kata sandi jaringan yang Anda masuki tersimpan di komputer ini, tak terjangkau aplikasi. Tanpa koneksi, justOS sendiri tersambung ke jaringan dikenal yang terkuat.
+
+Collega
+Hubungkan
+
+Scollega
+Putuskan
+
+Neutro
+Netral
+
+Turchese
+Turkois
+
+Arancione
+Oranye
+
+Rosa
+Merah Muda
+
+Consentito
+Diizinkan
+
+Negato una volta: lo chiederà ancora una volta
+Ditolak sekali: akan bertanya sekali lagi
+
+Negato
+Ditolak
+
+Non ancora chiesto: lo chiederà quando serve
+Belum ditanyakan: akan bertanya bila perlu
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Jika komputer ini punya, justOS belum punya drivernya.
+
+{} a {} · in attesa di un indirizzo
+{} ke {} · menunggu alamat
+
+Ricerca delle reti…
+Mencari jaringan…
+
+Rete conosciuta
+Jaringan dikenal
+
+Dal router: {}/{}
+Dari router: {}/{}
+
+Lo chiede al router appena c'è la rete
+Ditanyakan ke router begitu ada jaringan
+
+Scritto a mano qui sotto
+Diisi manual di bawah
+
+Con il prefisso: 192.168.1.50/24
+Dengan awalan: 192.168.1.50/24
+
+Il router della rete
+Router jaringan
+
+Vuoto: il router
+Kosong: router
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Alamat tidak valid: misalnya 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Tidak cocok dengan alamat yang diisi
+
+Indirizzo salvato
+Alamat disimpan
+
+Come ti saluta justOS
+Cara justOS menyapa Anda
+
+La rifai al prossimo avvio
+Jalankan lagi saat mulai berikutnya
+
+Versione
+Versi
+
+Tema
+Tema
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Jendela, dock, dan bar. Otomatis: terang dari pukul 07.00 sampai 19.00
+
+Colore d'accento
+Warna aksen
+
+Pulsanti, interruttori e ciò che è selezionato
+Tombol, sakelar, dan yang dipilih
+
+Barra
+Bar
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Sembunyi: menyingkir di bawah jendela; muncul lagi saat penunjuk di bawah
+
+Dietro le finestre e nella schermata di blocco
+Di belakang jendela dan di layar kunci
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Dipilih oleh firmware: tidak ada driver video yang bisa mengubahnya.
+
+Testo e finestre più grandi
+Teks dan jendela lebih besar
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% perlu layar minimal 1000 × 750
+
+Fluidità
+Kehalusan
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Frame per detik maksimum (Otomatis: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Semua menampilkan desktop yang sama
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Ketuk monitor untuk menjadikannya utama: jam dan dock ada di sana
+
+Il monitor a sinistra passa a destra
+Monitor kiri pindah ke kanan
+
+Tutti i monitor mostrano la stessa cosa
+Semua monitor menampilkan hal yang sama
+
+Volume
+Volume
+
+Suono di prova
+Uji suara
+
+Un breve tono al volume scelto
+Nada pendek pada volume pilihan
+
+Suono all'avvio
+Suara saat mulai
+
+Quando compare la scrivania
+Saat desktop muncul
+
+Scheda audio
+Kartu suara
+
+Volume e suoni compaiono quando ce n'è una.
+Volume dan suara muncul jika ada.
+
+Questa foto non si può modificare
+Foto ini tidak bisa diedit
+
+Gli sfondi di sistema non si eliminano
+Wallpaper sistem tidak bisa dihapus
+
+Nel Cestino
+Dipindahkan ke Sampah
+
+Copia salvata
+Salinan disimpan
+
+Libero
+Bebas
+
+Luce
+Cahaya
+
+Contrasto
+Kontras
+
+Calore
+Kehangatan
+
+Salva una copia
+Simpan Salinan
+
+manca la memoria
+memori tidak cukup
+
+Manca la memoria
+Memori tidak cukup
+
+Ruota e specchia
+Putar dan balik
+
+Ritaglia
+Pangkas
+
+Ripristina
+Atur Ulang
+
+la foto non si legge
+foto tidak bisa dibaca
+
+la foto è cambiata nel frattempo
+foto sudah berubah sementara itu
+
+modificata
+diedit
+
+Riduci movimento
+Kurangi gerakan
+
+Finestre e barra cambiano subito, senza animazioni
+Jendela dan bar langsung berubah, tanpa animasi
+
+Contrasto elevato
+Kontras tinggi
+
+Finestre opache, testo e bordi più netti
+Jendela buram, teks dan tepi lebih tajam
+
+Segue il puntatore. Anche con Just + e Just -
+Mengikuti penunjuk. Juga dengan Just + dan Just -
+
+Scrivi con il mouse o con il tocco
+Mengetik dengan mouse atau sentuhan
+
+Cerca se c'è una versione nuova di justOS
+Periksa versi baru justOS
+
+Chiedo l'ultima versione
+Meminta versi terbaru
+
+La {} è l'ultima versione
+Versi {} adalah yang terbaru
+
+justOS {} è pronto da installare
+justOS {} siap dipasang
+
+justOS {} è nelle release su GitHub
+justOS {} ada di rilis GitHub
+
+{}%, accanto a questo sistema
+{}%, di samping sistem ini
+
+justOS {} parte al prossimo riavvio
+justOS {} berjalan saat mulai ulang berikutnya
+
+Le app del Negozio sono aggiornate
+Aplikasi Store sudah terbaru
+
+1 app da aggiornare
+1 aplikasi perlu diperbarui
+
+{} app da aggiornare
+{} aplikasi perlu diperbarui
+
+Copia in uso
+Salinan yang dipakai
+
+Quella che parte adesso
+Yang berjalan sekarang
+
+L'altra copia
+Salinan lain
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Untuk kembali: Tentang Komputer Ini › Pembaruan
+
+Firefox si installa dal Negozio
+Firefox dipasang dari Store
+
+Si aprono con un doppio clic in File
+Dibuka dengan klik ganda di File
+
+Le lettere e i simboli dei tasti
+Huruf dan simbol pada tombol
+
+Presa dalla rete
+Dari jaringan
+
+Dalla rete, appena c'è la connessione
+Dari jaringan, begitu ada koneksi
+
+Dall'orologio del computer
+Dari jam komputer
+
+Ora automatica
+Atur waktu otomatis
+
+Con l'ora legale dove c'è
+Dengan waktu musim panas jika berlaku
+
+Orologio del computer in UTC
+Jam komputer dalam UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Biarkan mati jika komputer ini juga punya Windows
+
+Chiesta per sbloccare il computer
+Diminta untuk membuka kunci komputer
+
+Nessuna: il computer si sblocca senza
+Tidak ada: komputer terbuka tanpanya
+
+Blocca dopo
+Kunci setelah
+
+Senza usare il computer
+Tanpa memakai komputer
+
+Compare qui quando justOS ne trova uno.
+Muncul di sini saat justOS menemukannya.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Selama beberapa detik: keyboard, mouse, dan perangkat terdekat lain
+
+Cerca dispositivi
+Cari Perangkat
+
+non associato
+belum dipasangkan
+
+Nessuna app ha ancora chiesto qualcosa.
+Belum ada aplikasi yang meminta apa pun.
+
+Quando un'app lo chiederà, la troverai qui.
+Saat aplikasi memintanya, akan muncul di sini.
+
+Tutti i permessi
+Semua izin
+
+Nessuna app l'ha chiesto
+Belum ada aplikasi yang memintanya
+
+{} app, non ancora chiesto
+{} aplikasi, belum ditanyakan
+
+Scuro
+Gelap
+
+Chiaro
+Terang
+
+Automatico
+Otomatis
+
+Sempre visibile
+Selalu terlihat
+
+Si nasconde
+Sembunyi
+
+Spenta
+Mati
+
+Prova
+Uji
+
+Chiedi di nuovo
+Tanya Lagi
+
+Indietro
+Kembali
+
+Apri il Negozio
+Buka Store
+
+Scambia
+Tukar
+
+Disconnetti
+Putuskan
+
+Connetti
+Hubungkan
+
+Risultati per “{}”
+Hasil untuk “{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Aplikasi yang boleh meminta untuk {}. Mati: ditolak, tanpa bertanya lagi.
+
+Imposta
+Atur
+
+Nuova password
+Kata sandi baru
+
+Togli
+Hapus
+
+Usa
+Gunakan
+
+Password della rete
+Kata sandi jaringan
+
+Principale
+Utama
+
+Non si può cambiare ora
+Tidak bisa diubah sekarang
+
+Password tolta
+Kata sandi dihapus
+
+Password impostata
+Kata sandi diatur
+
+Nome salvato
+Nama disimpan
+
+Al prossimo avvio
+Saat mulai berikutnya
+
+Monitor principale cambiato
+Monitor utama diubah
+
+Monitor scambiati
+Monitor ditukar
+
+Monitor affiancati
+Monitor berdampingan
+
+Monitor duplicati
+Monitor dicerminkan
+
+Risoluzione non disponibile
+Resolusi tidak tersedia
+
+Dimensione non disponibile
+Ukuran tidak tersedia
+
+Di nuovo dal router
+Kembali dari router
+
+Fuso orario cambiato
+Zona waktu diubah
+
+Tastiera cambiata
+Keyboard diubah
+
+Bluetooth spento
+Bluetooth mati
+
+Bluetooth acceso
+Bluetooth nyala
+
+Nessun dispositivo trovato
+Perangkat tidak ditemukan
+
+Trovato un dispositivo
+Perangkat ditemukan
+
+Associato e collegato
+Dipasangkan dan terhubung
+
+Collegato
+Terhubung
+
+Scollegato
+Terputus
+
+Dimenticato: per usarlo di nuovo va associato
+Dilupakan: pasangkan lagi untuk memakainya
+
+Sezione precedente
+Bagian Sebelumnya
+
+Sezione successiva
+Bagian Berikutnya
+
+Risoluzione dello schermo
+Resolusi layar
+
+Blocco automatico
+Kunci otomatis
+
+Processi e uso del processore
+Proses dan penggunaan prosesor
+
+App e aggiornamenti
+Aplikasi dan pembaruan
+
+File eliminati
+File yang dihapus
+
+Calcolo
+Perhitungan
+
+Invio per copiarlo
+Enter untuk menyalin
+
+App di justOS
+Aplikasi justOS
+
+Inizio
+Beranda
+
+Contenuto
+Konten
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofon tidak diizinkan: ubah di Pengaturan › Privasi
+
+Nessun microfono collegato: si registra silenzio
+Tidak ada mikrofon tersambung: merekam keheningan
+
+Non si sente: {}
+Tidak bisa memutar: {}
+
+Impossibile leggere la registrazione
+Tidak bisa membaca rekaman
+
+Registrazioni
+Rekaman
+
+Nessuna registrazione
+Tidak ada rekaman
+
+Premi il tasto rosso per cominciare.
+Tekan tombol merah untuk mulai.
+
+Usare il microfono?
+Gunakan mikrofon?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Perekam Suara merekam dari mikrofon hanya saat tombol ditekan.
+
+Interrompi
+Berhenti
+
+Registra
+Rekam
+
+Senza il microfono non si registra
+Tidak bisa merekam tanpa mikrofon
+
+Programmati
+Terjadwal
+
+Contrassegnati
+Ditandai
+
+Completati
+Selesai
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Coba aplikasi justOS\nPilih wallpaper di Pengaturan\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Coba aplikasi justOS\nPilih wallpaper di Pengaturan\n[x] Mulai justOS\n
+
+Le mie liste
+Daftar Saya
+
+Nome della lista
+Nama daftar
+
+Nuova lista
+Daftar Baru
+
+Niente da fare
+Tidak ada tugas
+
+1 da fare
+1 tugas
+
+{} da fare
+{} tugas
+
+Nuovo promemoria (Invio per aggiungerlo)
+Pengingat baru (Enter untuk menambah)
+
+Nessuno completato
+Belum ada yang selesai
+
+Quello che spunti finisce qui.
+Yang Anda centang masuk ke sini.
+
+Niente per oggi
+Tidak ada untuk hari ini
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Pengingat untuk hari ini (atau sebelumnya) ada di sini.
+
+Niente in programma
+Tidak ada yang terjadwal
+
+Dai un giorno a un promemoria: compare qui.
+Beri pengingat tanggal: akan muncul di sini.
+
+Nessun contrassegno
+Tidak ada yang ditandai
+
+Contrassegna un promemoria con F.
+Tandai pengingat dengan F.
+
+Niente da fare. Ottimo!
+Tidak ada tugas. Hebat!
+
+Scrivi sopra per aggiungere un promemoria.
+Ketik di atas untuk menambah pengingat.
+
+Nuovo promemoria
+Pengingat Baru
+
+Contrassegna
+Tandai
+
+Scadenza
+Tenggat
+
+Tra una settimana
+Seminggu lagi
+
+Scopri
+Jelajahi
+
+Installate
+Terpasang
+
+Tutte
+Semua
+
+Risultati
+Hasil
+
+In evidenza
+Unggulan
+
+Tutte le app
+Semua Aplikasi
+
+Nessuna app installata dal Negozio
+Belum ada aplikasi dari Store
+
+Nessuna app
+Tidak ada aplikasi
+
+Cerca «{}» su GitHub
+Cari “{}” di GitHub
+
+Aggiorno il catalogo…
+Memperbarui katalog…
+
+Ottieni
+Dapatkan
+
+La trovi tra le applicazioni.
+Ada di daftar aplikasi.
+
+Si usa nel Terminale.
+Dipakai di Terminal.
+
+Installazione non riuscita: {}
+Instalasi gagal: {}
+
+Serve una connessione a internet.
+Perlu koneksi internet.
+
+Controlla ora
+Periksa Sekarang
+
+Aggiorna tutte
+Perbarui Semua
+
+Aggiorna le app automaticamente
+Perbarui aplikasi otomatis
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Tiap enam jam; aplikasi yang terbuka diperbarui saat ditutup
+
+Le tue app sono aggiornate
+Aplikasi Anda sudah terbaru
+
+Chiede anche: {}
+Juga meminta: {}
+
+Si installa quando chiudi l'app
+Dipasang saat aplikasi ditutup
+
+Scaricato
+Diunduh
+
+Aggiornata
+Diperbarui
+
+Puoi installarla di nuovo quando vuoi.
+Anda bisa memasangnya lagi kapan saja.
+
+Non si è potuta rimuovere: {}
+Tidak bisa dihapus: {}
+
+Cerco su GitHub…
+Mencari di GitHub…
+
+GitHub non risponde
+GitHub tidak merespons
+
+«{}» su GitHub
+“{}” di GitHub
+
+Nessun progetto trovato
+Proyek tidak ditemukan
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Tidak ada versi untuk justOS (Linux statis, Windows x64, atau Android) di rilis ini.
+
+app per justOS
+aplikasi untuk justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Aplikasi GitHub tidak diverifikasi justOS: pasang hanya proyek yang Anda percayai.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Tempel tautan proyek: justOS mencari versi yang cocok dan bertanya apakah akan memasangnya.
+
+Incolla un link con Ctrl+V
+Tempel tautan dengan Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+File rilis harus menyertakan program Linux (statis), program Windows x64, atau aplikasi Android.
+
+Questo non sembra un link di GitHub
+Ini sepertinya bukan tautan GitHub
+
+Un link è fatto così: github.com/autore/progetto
+Tautan berbentuk seperti ini: github.com/penulis/proyek
+
+Cerco una versione di {} per justOS…
+Mencari versi {} untuk justOS…
+
+{} non ha ancora pubblicato release.
+{} belum menerbitkan rilis.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Tidak ada rilis {} (terbaru {}) yang berisi program untuk Linux statis, Windows x64, atau Android.
+
+Nessuna versione per justOS
+Tidak ada versi untuk justOS
+
+Nessuna descrizione
+Tanpa deskripsi
+
+{} · app per justOS
+{} · aplikasi untuk justOS
+
+È installata.
+Sudah terpasang.
+
+La sto installando…
+Sedang memasang…
+
+Altri file di questa versione
+File lain dari versi ini
+
+Rimuovi
+Hapus
+
+{} · {} di {}
+{} · {} dari {}
+
+Ultima
+Terbaru
+
+Provenienza
+Asal
+
+Fonte
+Sumber
+
+Licenza
+Lisensi
+
+Novità
+Yang Baru
+
+Descrizione
+Deskripsi
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nIzin: dapat meminta untuk {}. Anda yang memutuskan saat pertama kali, dan bisa diubah di Pengaturan, di bagian Privasi Aplikasi.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nVersi {} tersedia (Anda punya {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nDipakai di Terminal dengan perintah “{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nIni program Windows: justOS menjalankannya dengan winrun, yang mengenal sebagian fungsi Windows.
+
+Controlla gli aggiornamenti
+Periksa Pembaruan
+
+Categorie
+Kategori
+
+Cerca app
+Cari Aplikasi
+
+il catalogo non è disponibile ({})
+katalog tidak tersedia ({})
+
+il catalogo è danneggiato
+katalog rusak
+
+il catalogo è vuoto
+katalog kosong
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub meminta menunggu sebentar sebelum mencari lagi
+
+GitHub ha mandato una risposta illeggibile
+GitHub mengirim jawaban yang tidak terbaca
+
+la firma dell'indice è illeggibile
+tanda tangan indeks tidak terbaca
+
+la firma dell'indice non è valida
+tanda tangan indeks tidak valid
+
+l'indice è illeggibile
+indeks tidak terbaca
+
+l'indice ({}) è più vecchio di uno già visto ({})
+indeks ({}) lebih lama daripada yang sudah pernah dilihat ({})
+
+il file scaricato non corrisponde all'indice
+file yang diunduh tidak cocok dengan indeks
+
+l'aggiornamento non è scaricato
+pembaruan belum diunduh
+
+sto già controllando
+sedang memeriksa
+
+È disponibile una nuova versione di {}.
+Versi baru {} tersedia.
+
+{} app hanno una nuova versione.
+{} aplikasi punya versi baru.
+
+Aggiornamenti disponibili
+Pembaruan tersedia
+
+{} Apri il Negozio.
+{} Buka Store.
+
+nessun aggiornamento per questa app
+tidak ada pembaruan untuk aplikasi ini
+
+{} è aggiornata
+{} diperbarui
+
+Ora c'è la versione {}.
+Versi {} kini terpasang.
+
+Aggiornamento non riuscito
+Pembaruan gagal
+
+solo il sistema può farlo
+hanya sistem yang bisa melakukannya
+
+scaricato, aspetta il tuo consenso
+diunduh, menunggu persetujuan Anda
+
+scaricato, si installa alla chiusura
+diunduh, dipasang saat ditutup
+
+non riuscito: {}
+gagal: {}
+
+Altro
+Lainnya
+
+Copiato
+Disalin
+
+Schermo copiato
+Layar disalin
+
+Cerca un comando
+Cari perintah
+
+Nessun comando trovato
+Perintah tidak ditemukan
+
+Pulisci
+Bersihkan
+
+Copia tutto
+Salin Semua
+
+Pulisci lo schermo
+Bersihkan Layar
+
+Interrompi il comando
+Hentikan Perintah
+
+Non si può aprire: {}
+Tidak bisa dibuka: {}
+
+File troppo grande (limite: 4 MiB)
+File terlalu besar (batas: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Bukan file teks (UTF-8 tidak valid atau byte NUL)
+
+Niente da sostituire
+Tidak ada yang diganti
+
+Testo più grande
+Perbesar Teks
+
+Testo più piccolo
+Perkecil Teks
+
+Carattere monospaziato
+Font Monospace
+
+Numeri di riga
+Nomor Baris
+
+Recenti
+Terbaru
+
+I file che apri o salvi compaiono qui.
+File yang Anda buka atau simpan muncul di sini.
+
+Apri un file…
+Buka File…
+
+Non ancora salvato
+Belum disimpan
+
+Vai alla riga (1–{})
+Ke baris (1–{})
+
+Trova
+Cari
+
+Sostituisci con
+Ganti dengan
+
+Sostituisci
+Ganti
+
+Modificato
+Diubah
+
+Salvato
+Disimpan
+
+Trova successivo
+Cari Berikutnya
+
+Vai alla riga…
+Ke Baris…
+
+Ingrandisci il testo
+Perbesar
+
+Riduci il testo
+Perkecil
+
+Dimensione normale
+Ukuran Asli
+
+Il file non c'è più
+File sudah tidak ada
+
+Il testo è stato salvato in Documenti come «{}».
+Teks disimpan di Dokumen sebagai “{}”.
+
+ · {} di {}
+ · {} dari {}
+
+Adatta
+Paskan
+
+Il file è rovinato o in un formato che justOS non legge.
+File rusak atau berformat yang tidak bisa dibaca justOS.
+
+Dimensioni
+Dimensi
+
+Sullo schermo
+Di layar
+
+girata di {}°
+diputar {}°
+
+Peso
+Ukuran file
+
+Adatta alla finestra
+Paskan ke Jendela
+
+Dimensioni reali
+Ukuran Sebenarnya
+
+Ingrandisci
+Perbesar
+
+Riduci
+Perkecil
+
+Ruota a destra
+Putar ke Kanan
+
+Ruota a sinistra
+Putar ke Kiri
+
+Immagine precedente
+Gambar Sebelumnya
+
+Immagine successiva
+Gambar Berikutnya
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Tombol Just, atau Just+Spasi untuk mencari dan membuka
+
+Barra delle applicazioni
+Taskbar
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock di bawah: aplikasi terbuka dan yang Anda simpan
+
+Esplora file (Win+E)
+File Explorer (Win+E)
+
+File, con Just+E
+File, dengan Just+E
+
+Pannello di controllo
+Panel Kontrol
+
+Impostazioni, con Just+,
+Pengaturan, dengan Just+,
+
+Gestione attività, con gli stessi tasti
+Pengelola Tugas, dengan tombol yang sama
+
+Uguali: la finestra dopo, chiudi la finestra
+Sama: jendela berikutnya, tutup jendela
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D menampilkan desktop, Just+L mengunci
+
+Visualizzazione attività (Win+Tab)
+Tampilan Tugas (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: jendela dan desktop
+
+Strumento di cattura (Win+Maiusc+S)
+Alat Potong (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc untuk seluruh layar
+
+Si aprono con un doppio clic (Wine è già dentro)
+Dibuka dengan klik ganda (Wine sudah tertanam)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32, dan exFAT bisa dibaca dan ditulis
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Pengaturan › Aksesibilitas: kaca pembesar, kontras, keyboard di layar
+
+Arrivi da Windows?
+Pindah dari Windows?
+
+Ecco dove trovi quello che usavi.
+Di sinilah letak yang biasa Anda pakai.
+
+Ho capito
+Mengerti
+
+non parte: {}
+tidak berjalan: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot selesai dengan {}, prefix lengkap: {}
+
+meno di un minuto
+kurang dari semenit
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+menggunakan kamera
+
+Microfono
+Mikrofon
+
+usare il microfono
+menggunakan mikrofon
+
+Posizione
+Lokasi
+
+conoscere la tua posizione
+mengetahui lokasi Anda
+
+usare la rete
+menggunakan jaringan
+
+usare il Bluetooth
+menggunakan Bluetooth
+
+Cartella {}
+Folder {}
+
+accedere al disco {}:
+mengakses disk {}:
+
+accedere alla cartella {}
+mengakses folder {}
+
+Consentire a {} di {}?
+Izinkan {} untuk {}?
+
+Potrà scattare foto e registrare video.
+Aplikasi ini akan bisa mengambil foto dan merekam video.
+
+Potrà registrare l'audio.
+Aplikasi ini akan bisa merekam audio.
+
+Potrà sapere dove si trova il computer.
+Aplikasi ini akan bisa mengetahui lokasi komputer.
+
+Potrà collegarsi a Internet.
+Aplikasi ini akan bisa terhubung ke Internet.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Aplikasi ini akan bisa mencari, memasangkan, dan menghubungkan perangkat Bluetooth.
+
+Potrà mostrarti avvisi sulla scrivania.
+Aplikasi ini akan bisa menampilkan pemberitahuan di desktop.
+
+Potrà leggere e cambiare i file che ci sono.
+Aplikasi ini akan bisa membaca dan mengubah file di sana.
+
+Ho capito, cancella questo disco
+Saya mengerti, hapus disk ini
+
+la chiavetta
+stik USB
+
+dal CD
+dari CD
+
+il CD
+CD
+
+dalla scheda di memoria
+dari kartu memori
+
+la scheda
+kartu
+
+da un disco esterno
+dari disk eksternal
+
+il disco esterno
+disk eksternal
+
+dal disco esterno
+dari disk eksternal
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox sudah terpasang: cari dengan Ctrl+Space, seperti semua aplikasi, file, atau pengaturan.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space mencari aplikasi, file, dan pengaturan, serta bisa berhitung.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Aplikasi Windows dan Linux terbuka dengan klik ganda: Wine sudah terpasang.
+
+I programmi per Linux si aprono con un doppio clic.
+Program Linux terbuka dengan klik ganda.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+Pembaruan justOS masuk ke slot kedua sistem: jika versi baru tidak berjalan, komputer kembali sendiri ke versi sebelumnya.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Store punya permainan seperti 2048 dan Sudoku, serta alat seperti BusyBox dan Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Pilih tema terang atau gelap di Pengaturan.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 menampilkan semua jendela dan desktop virtual.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L mengunci layar; PrtSc menyimpan tangkapan layar di Gambar.
+
+Manca meno di un minuto
+Sisa kurang dari semenit
+
+Manca circa un minuto
+Sisa sekitar semenit
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Disk “{}” berubah: periksa dan pilih lagi.
+
+Il disco «{}» non c'è più.
+Disk “{}” sudah tidak ada.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Disk “{}” berubah atau tidak ada: periksa dan pilih lagi.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS kini berjalan {}. Pasang di disk komputer ini: justOS akan mulai dari sana, lebih cepat, dan {} tidak diperlukan lagi.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Perlu beberapa menit, lalu lepaskan {} dan mulai ulang.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Perlu disk minimal {}. Akan ditanya dulu sebelum dihapus.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Jika hanya mencoba, tidak ada disk yang disentuh.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Dari CD, yang dipasang adalah sistem CD, tanpa Firefox dan Wine.
+
+Scegli il disco
+Pilih disk
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Pada disk yang punya ruang kosong, justOS bisa dipasang di samping isinya.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Semua isi disk yang dipilih akan dihapus.
+
+Non trovo dischi su cui installare justOS
+Tidak ada disk untuk memasang justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Disk tempat justOS berjalan ({}) tidak ditampilkan di sini. Sambungkan disk lain: akan muncul sendiri.
+
+{} dischi: scorri per vederli tutti
+{} disk: gulir untuk melihat semua
+
+Come installare justOS?
+Bagaimana memasang justOS?
+
+Sul disco «{}» · {} · {}
+Di disk “{}” · {} · {}
+
+Accanto a quello che c'è
+Di samping yang sudah ada
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Tidak ada yang dihapus: justOS masuk ke {} ruang kosong di disk. Saat dinyalakan, Anda memilih sistem yang dijalankan.
+
+Su tutto il disco
+Di seluruh disk
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Disk {}: semua akan dihapus dan hanya justOS yang ada di sana.
+
+Consigliato
+Disarankan
+
+Cancellare questo disco?
+Hapus disk ini?
+
+Questo disco {}.
+Disk ini {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS masuk ke {} ruang kosong di disk, di partisinya sendiri: yang sudah ada tidak disentuh. Saat mulai ulang justOS terbuka; setelahnya komputer menyala seperti biasa, dan justOS dipilih dari menu boot (F12, F11, atau Esc tepat setelah dinyalakan).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Jika dilanjutkan, semua isi disk ini akan terhapus selamanya: file, foto, program, dan sistem operasi lain. Tidak bisa dipulihkan.
+
+su «{}» · {}
+di “{}” · {}
+
+Passo {} di {}
+Langkah {} dari {}
+
+Lo sapevi?
+Tahukah Anda?
+
+Non spegnere il computer e non togliere {}.
+Jangan matikan komputer dan jangan lepaskan {}.
+
+justOS è installato
+justOS sudah terpasang
+
+il disco
+disk
+
+Togli {} e riavvia: si aprirà justOS.
+Lepaskan {} dan mulai ulang: justOS akan terbuka.
+
+Togli {} e riavvia: il computer partirà da {}.
+Lepaskan {} dan mulai ulang: komputer akan menyala dari {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Setelah itu komputer menyala seperti biasa: untuk menjalankan justOS pilih di menu boot, yang biasanya dibuka dengan menekan F12, F11, atau Esc tepat setelah dinyalakan.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Jika {} menyala lagi atau justOS tidak ditemukan, pilih {} di menu boot komputer: biasanya dibuka dengan menekan F12, F11, atau Esc tepat setelah dinyalakan.
+
+L'installazione non è riuscita
+Instalasi gagal
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Isi disk tidak disentuh. Anda bisa mencoba lagi.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Disk {} sudah ditulis sebagian: isinya hilang dan dalam keadaan ini tidak bisa boot. Anda bisa mencoba lagi.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Tidak ada yang ditulis ke disk: keadaannya seperti semula.
+
+Cancella e installa
+Hapus dan Pasang
+
+Avanti
+Lanjut
+
+Prova senza installare
+Coba Tanpa Memasang
+
+Continua a provare
+Terus Mencoba
+
+Preparo il disco
+Menyiapkan disk
+
+Copio il sistema
+Menyalin sistem
+
+Copio le applicazioni
+Menyalin aplikasi
+
+Verifico la copia
+Memverifikasi salinan
+
+Ultimi ritocchi
+Sentuhan akhir
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: tidak bisa membaca sektor {} (kesalahan {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: tidak bisa menulis sektor {} (kesalahan {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: disk tidak mengonfirmasi penulisan (kesalahan {})
+
+è vuoto
+kosong
+
+contiene dati che justOS non riconosce
+berisi data yang tidak dikenali justOS
+
+Windows (cifrato con BitLocker)
+Windows (dienkripsi dengan BitLocker)
+
+dati di justOS («{}»)
+data justOS (“{}”)
+
+dati che justOS non riconosce
+data yang tidak dikenali justOS
+
+contiene solo una partizione di avvio
+hanya berisi partisi boot
+
+protetto da scrittura
+diproteksi dari penulisan
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+sektor {} byte: untuk saat ini justOS hanya bisa di disk bersektor 512 byte
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS akan memakai 2,2 TB pertama dari {} disk
+
+Disco senza nome
+Disk tanpa nama
+
+l'immagine del sistema non ha un'intestazione valida
+citra sistem tidak punya header yang valid
+
+l'immagine del sistema è danneggiata
+citra sistem rusak
+
+manca {}, che serve all'avvio sicuro
+{} tidak ada, padahal diperlukan Secure Boot
+
+i caricatori del disco di avvio non sono validi
+loader disk boot tidak valid
+
+il disco di avvio non ha il caricatore BIOS di justOS
+disk boot tidak punya loader BIOS justOS
+
+la partizione di avvio finisce prima
+partisi boot berakhir terlalu awal
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} tidak ada: salinan justOS ini tidak bisa memasang dirinya sendiri
+
+{}: i caricatori non sono validi
+{}: loader tidak valid
+
+il caricatore UEFI non è valido
+loader UEFI tidak valid
+
+un'installazione è già in corso
+instalasi sedang berjalan
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} bukan disk untuk memasang justOS (disk sistem yang sedang berjalan tidak pernah bisa)
+
+{} non si può usare: {}
+{} tidak bisa dipakai: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: disk terlalu kecil: perlu minimal {}
+
+la partizione di avvio non ha posto
+partisi boot tidak punya ruang
+
+non riesco a staccare il volume {}: dal disco: {}
+tidak bisa melepas volume {}: dari disk: {}
+
+inizio del disco
+awal disk
+
+il disco è troppo piccolo
+disk terlalu kecil
+
+partizione di avvio
+partisi boot
+
+controllo della partizione di avvio
+memeriksa partisi boot
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+loader BIOS yang dibaca ulang tidak cocok: disk bermasalah
+
+volume di sistema
+volume sistem
+
+il volume scritto non si rilegge
+volume yang ditulis tidak bisa dibaca ulang
+
+{}: riletto non è una cartella
+{}: saat dibaca ulang, bukan folder
+
+{}: il collegamento riletto non corrisponde
+{}: tautan yang dibaca ulang tidak cocok
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: file yang dibaca ulang dari disk tidak cocok: disk bermasalah
+
+controllo del volume
+memeriksa volume
+
+il controllo del volume scritto ha trovato {} problemi
+pemeriksaan volume yang ditulis menemukan {} masalah
+
+non riesco ad avviare l'installazione
+tidak bisa memulai instalasi
+
+il disco di avvio non ha la partizione EFI
+disk boot tidak punya partisi EFI
+
+la partizione EFI esce dal disco
+partisi EFI melewati batas disk
+
+nella partizione EFI manca {}
+{} tidak ada di partisi EFI
+
+{} non è valido
+{} tidak valid
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+tabel partisi (GPT) disk tidak utuh: tidak akan disentuh
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+salinan cadangan GPT tidak cocok: perbaiki dulu dengan Windows (atau program partisi)
+
+la GPT riletta non corrisponde: il disco ha problemi
+GPT yang dibaca ulang tidak cocok: disk bermasalah
+
+il disco è protetto da scrittura
+disk diproteksi dari penulisan
+
+il disco ha settori da {} byte
+disk bersektor {} byte
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+disk tidak punya partisi EFI: isinya tidak boot dalam mode UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+tidak ada ruang kosong di disk: buat dengan memperkecil partisi (di Windows: Manajemen Disk, “Kecilkan Volume”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+ruang kosong di disk {}, perlu minimal {}: tambah dengan memperkecil partisi (di Windows: Manajemen Disk, “Kecilkan Volume”)
+
+{} non è un disco su cui installare justOS
+{} bukan disk untuk memasang justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+kode konfirmasi untuk {} bukan {}: disk berubah atau kodenya salah
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS dimulai dalam mode BIOS: mulai ulang dan pilih entri UEFI stik USB
+
+la partizione EFI è sparita
+partisi EFI hilang
+
+la partizione EFI supera il limite LBA a 32 bit
+partisi EFI melewati batas LBA 32-bit
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: partisi EFI punya {} kosong, perlu sekitar {}
+
+la GPT del disco non ha più posti per una partizione
+GPT disk tidak punya ruang lagi untuk partisi
+
+lo spazio libero esce dal disco
+ruang kosong melewati batas disk
+
+controllo della partizione EFI
+memeriksa partisi EFI
+
+{} non si ritrova nella partizione EFI
+{} tidak ditemukan lagi di partisi EFI
+
+{}: la dimensione riletta non corrisponde
+{}: ukuran yang dibaca ulang tidak cocok
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+loader UEFI yang dibaca ulang tidak cocok: disk bermasalah
+
+{} riletto non corrisponde: il disco ha problemi
+{} yang dibaca ulang tidak cocok: disk bermasalah
+
+i caricatori BIOS riletti non corrispondono
+loader BIOS yang dibaca ulang tidak cocok
+
+BOOT.CTL riletto non corrisponde
+BOOT.CTL yang dibaca ulang tidak cocok
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+slot sistem yang dibaca ulang tidak cocok: disk bermasalah
+
+tabella delle partizioni
+tabel partisi
+
+l'MBR riletto non corrisponde: il disco ha problemi
+MBR yang dibaca ulang tidak cocok: disk bermasalah
+
+voce di avvio
+entri boot
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS terpasang, tetapi firmware tidak menerima entri boot ({}): jalankan dari menu boot komputer dengan memilih file {}
+
+il disco «{}» è stato scollegato durante l'installazione
+disk “{}” terputus saat instalasi
+
+{}: non è un nome 8.3
+{}: bukan nama 8.3
+
+la partizione di avvio è piena
+partisi boot penuh
+
+una partizione di avvio di {} MiB non può essere FAT16
+partisi boot {} MiB tidak bisa FAT16
+
+troppi file nella partizione di avvio
+terlalu banyak file di partisi boot
+
+la partizione di avvio non è FAT
+partisi boot bukan FAT
+
+la partizione di avvio non è FAT16
+partisi boot bukan FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT partisi boot berputar
+
+la FAT della partizione di avvio è danneggiata
+FAT partisi boot rusak
+
+un file della partizione di avvio ha meno dati della sua dimensione
+sebuah file di partisi boot datanya lebih sedikit dari ukurannya
+
+{} non c'è nella partizione di avvio
+{} tidak ada di partisi boot
+
+{} è una cartella
+{} adalah folder
+
+{}: non è un nome breve FAT
+{}: bukan nama pendek FAT
+
+la partizione EFI non è FAT32
+partisi EFI bukan FAT32
+
+la partizione EFI ha settori da {} byte
+partisi EFI bersektor {} byte
+
+la partizione EFI ha un settore di avvio non valido
+partisi EFI punya sektor boot tidak valid
+
+la partizione EFI ha una catena di cluster che gira in tondo
+partisi EFI punya rantai klaster yang berputar
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+partisi EFI tidak punya cukup ruang kosong berurutan
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} sudah ada di partisi EFI, tetapi bukan folder
+
+{} c'è già nella partizione EFI
+{} sudah ada di partisi EFI
+
+la partizione EFI ha cartelle troppo annidate
+partisi EFI punya folder yang terlalu dalam
+
+{}: errore del disco ({})
+{}: kesalahan disk ({})
+
+non c'è il volume di sistema
+tidak ada volume sistem
+
+il disco di sistema non c'è
+disk sistem tidak ada
+
+il disco di sistema non ha settori da 512 byte
+disk sistem tidak bersektor 512 byte
+
+il disco di sistema non ha gli slot di justOS
+disk sistem tidak punya slot justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL rusak
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL tidak cocok dengan disk
+
+questo sistema non è partito da uno slot
+sistem ini tidak dimulai dari slot
+
+lo slot in uso non ha un'intestazione valida
+slot yang dipakai tidak punya header valid
+
+lo slot in uso è più grande del suo spazio
+slot yang dipakai lebih besar dari ruangnya
+
+lo slot in uso è danneggiato sul disco
+slot yang dipakai rusak di disk
+
+sto già cambiando gli slot di sistema
+slot sistem sedang diubah
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+sistem ini tidak dimulai dari slot (CD, atau disk tanpa slot)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+versi ini masih uji coba: coba lagi dalam beberapa detik
+
+non è un'immagine di sistema di justOS
+bukan citra sistem justOS
+
+l'immagine di sistema è troncata
+citra sistem terpotong
+
+l'immagine di sistema è danneggiata
+citra sistem rusak
+
+l'immagine ({}) non entra nello slot ({})
+citra ({}) tidak muat di slot ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+slot yang dibaca ulang dari disk tidak cocok: disk bermasalah
+
+l'intestazione dello slot non si rilegge
+header slot tidak bisa dibaca ulang
+
+non c'è nessun cambio in attesa
+tidak ada perubahan yang tertunda
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+versi ini masih uji coba: jika tidak berfungsi, justOS kembali sendiri
+
+nell'altro slot non c'è una versione che ha funzionato
+slot lain tidak punya versi yang pernah berjalan
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Versi baru tidak berjalan: justOS kembali ke {}.
+
+Scegli la tastiera
+Pilih keyboard
+
+Potrai cambiarla dopo nelle Impostazioni.
+Anda bisa mengubahnya nanti di Pengaturan.
+
+justOS cerca da solo la rete.
+justOS mencari jaringan sendiri.
+
+Il tuo account
+Akun Anda
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Nama muncul di desktop. Kata sandi opsional.
+
+Così il computer si chiama in casa e in rete.
+Nama komputer di rumah dan di jaringan.
+
+Controlla che l'orologio sia giusto.
+Periksa apakah jam sudah benar.
+
+Privacy e aggiornamenti
+Privasi dan pembaruan
+
+Decidi che cosa può fare da solo.
+Tentukan apa yang boleh dilakukan sendiri.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Tema, ukuran, bar, dan wallpaper: bisa diubah nanti juga.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Pasangkan ponsel: file, notifikasi, dan panggilan di komputer.
+
+Scegli i profili
+Pilih profil
+
+Anche più d'uno: i programmi si installano da soli.
+Boleh lebih dari satu: programnya terpasang sendiri.
+
+Aggiornamenti automatici
+Pembaruan otomatis
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Aplikasi diperbarui sendiri, tanpa bertanya setiap kali.
+
+Un breve suono quando appare la scrivania.
+Suara singkat saat desktop muncul.
+
+Widget sulla scrivania
+Widget desktop
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Salam, kalender, dan sistem; atur dari menu desktop.
+
+Password debole: più lunga è meglio
+Kata sandi lemah: lebih panjang lebih baik
+
+Password discreta
+Kata sandi cukup
+
+Password buona
+Kata sandi bagus
+
+Nessuna risposta: il cavo è collegato?
+Tidak ada jawaban: apakah kabel tercolok?
+
+Cerco la rete…
+Mencari jaringan…
+
+Iniziamo
+Mari Mulai
+
+Inizia
+Mulai
+
+Continua senza rete
+Lanjut Tanpa Jaringan
+
+Salta
+Lewati
+
+Prepariamo il computer in pochi passi.
+Mari siapkan komputer dalam beberapa langkah.
+
+Ci vuole meno di un minuto.
+Perlu kurang dari semenit.
+
+Layout italiano
+Tata letak Italia
+
+Prova a scrivere qui
+Coba ketik di sini
+
+Scrivi qualcosa
+Ketik sesuatu
+
+Ripeti la password
+Ulangi kata sandi
+
+Senza password: chiunque può aprire il computer.
+Tanpa kata sandi: siapa pun bisa membuka komputer.
+
+Le password non coincidono.
+Kata sandi tidak sama.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Huruf tanpa aksen, angka, dan tanda hubung. Router, komputer lain, dan program Linux melihatnya.
+
+Anno
+Tahun
+
+Ore
+Jam
+
+Minuti
+Menit
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Periksa waktu: jika salah, perbaiki dengan + dan -. Zona waktu bisa diubah di Pengaturan.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Aplikasi Store hanya melihat foldernya sendiri: minta izin bila perlu lebih (Pengaturan, Privasi).
+
+Tutto pronto, {}!
+Semua siap, {}!
+
+Dispositivo
+Perangkat
+
+Impostata
+Diatur
+
+Nessuna rete
+Tidak ada jaringan
+
+Telefono
+Ponsel
+
+Non abbinato
+Belum dipasangkan
+
+Profili
+Profil
+
+Normali
+Normal
+
+Resta in basso; le finestre si fermano sopra di lei.
+Tetap di bawah; jendela berhenti di atasnya.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Menyingkir di bawah jendela: muncul lagi saat penunjuk di bawah.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Ponsel mencari komputer di jaringan rumah: colokkan kabel, lalu kembali ke sini.
+
+Scrivi questo codice su «{}»
+Masukkan kode ini di “{}”
+
+Così il telefono sa che è proprio questo computer.
+Agar ponsel tahu ini benar komputer ini.
+
+File, notifiche e chiamate del telefono arrivano qui.
+File, notifikasi, dan panggilan ponsel tiba di sini.
+
+Apri JustOS Link sul telefono
+Buka JustOS Link di ponsel
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Ketuk “{}” di daftar komputer: kode akan muncul di sini.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Bisa juga nanti, dari Pengaturan.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Profil tidak ditemukan di disk: hanya ada sistem dasar.
+
+Sempre incluso
+Selalu disertakan
+
+Niente da scaricare: è già tutto sul computer.
+Tidak ada yang diunduh: semuanya sudah ada di komputer.
+
+1 programma si installerà da solo, in sottofondo.
+1 program akan terpasang sendiri, di latar belakang.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} program akan terpasang sendiri, di latar belakang.
+
+{} Appena c'è la rete.
+{} Begitu ada jaringan.
+
+Manca il driver, oppure il computer non ne ha una.
+Drivernya tidak ada, atau komputer tidak punya perangkatnya.
+
+Nessuna connessione
+Tidak ada koneksi
+
+Internet funziona
+Internet berfungsi
+
+Rete locale soltanto
+Hanya jaringan lokal
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Colokkan kabel jaringan, atau pilih jaringan Wi-Fi di Pengaturan.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Bisa lanjut tanpa jaringan: hubungkan nanti.
+
+Configurazione
+Penyiapan
+
+Benvenuto
+Selamat Datang
+
+Account
+Akun
+
+Profilo
+Profil
+
+Scrivi il tuo nome.
+Masukkan nama Anda.
+
+Le due password non sono uguali.
+Kedua kata sandi tidak sama.
+
+Dai un nome al computer.
+Beri nama komputer.
+
+Profili pronti
+Profil siap
+
+Un programma non si è installato
+Satu program tidak terpasang
+
+{} programmi non si sono installati
+{} program tidak terpasang
+
+Installo {} di {}
+Memasang {} dari {}
+
+In attesa: {} di {}
+Menunggu: {} dari {}
+
+manca il segno =
+tanda = tidak ada
+
+order non è un numero
+order bukan angka
+
+nome di pacchetto non valido: {}
+nama paket tidak valid: {}
+
+id {} già usato
+id {} sudah dipakai
+
+serve un solo profilo con required=yes
+harus tepat satu profil dengan required=yes
+
+Ricerca della rete…
+Mencari jaringan…
+
+Verifica della password…
+Memeriksa kata sandi…
+
+nome di rete non valido
+nama jaringan tidak valid
+
+rete non trovata
+jaringan tidak ditemukan
+
+serve la password
+perlu kata sandi
+
+tipo di rete non supportato
+jenis jaringan tidak didukung
+
+rifiutato dal router (stato {})
+ditolak router (status {})
+
+la scheda Wi-Fi si è fermata
+kartu Wi-Fi berhenti berfungsi
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi dimatikan dengan tombol komputer
+
+il router non risponde
+router tidak merespons
+
+disconnesso dal router (motivo {})
+diputus oleh router (alasan {})
+
+il certificato del server non è quello atteso
+sertifikat server tidak sesuai harapan
+
+il server di autenticazione non risponde come dovrebbe
+server autentikasi tidak merespons dengan benar
+
+un altro dispositivo audio è già collegato
+perangkat audio lain sudah terhubung
+
+il dispositivo non riceve audio (A2DP)
+perangkat tidak menerima audio (A2DP)
+
+il dispositivo non apre lo stream audio
+perangkat tidak membuka aliran audio
+
+il dispositivo non elenca i suoi stream (codice {})
+perangkat tidak mencantumkan alirannya (kode {})
+
+il dispositivo non apre lo stream (codice {})
+perangkat tidak membuka aliran (kode {})
+
+il controller non si collega (codice {})
+pengontrol tidak terhubung (kode {})
+
+il dispositivo non risponde: è acceso e vicino?
+perangkat tidak merespons: apakah nyala dan dekat?
+
+collegamento non riuscito (codice {})
+koneksi gagal (kode {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+kunci ditolak: perangkat harus dipasangkan lagi
+
+associazione non riuscita (codice {})
+pemasangan gagal (kode {})
+
+il dispositivo si è scollegato
+perangkat terputus
+
+cifratura non riuscita
+enkripsi gagal
+
+il dispositivo non ha il servizio HID
+perangkat tidak punya layanan HID
+
+manca la mappa dei report HID
+peta report HID tidak ada
+
+mappa dei report illeggibile (codice {})
+peta report tidak terbaca (kode {})
+
+il dispositivo non manda input
+perangkat tidak mengirim input
+
+il dispositivo non apre il canale
+perangkat tidak membuka kanal
+
+il dispositivo rifiuta il canale
+perangkat menolak kanal
+
+il dispositivo non configura il canale
+perangkat tidak mengonfigurasi kanal
+
+configurazione del canale rifiutata
+konfigurasi kanal ditolak
+
+il controller non accetta la ricerca
+pengontrol tidak menerima pencarian
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth sibuk dengan operasi lain
+
+Bluetooth è spento
+Bluetooth mati
+
+indirizzo non valido
+alamat tidak valid
+
+dispositivo non trovato: cercalo prima
+perangkat tidak ditemukan: cari dulu
+
+dispositivo non associato
+perangkat belum dipasangkan
+
+il dispositivo non risponde
+perangkat tidak merespons
+
+il dispositivo non vuole associarsi
+perangkat tidak mau dipasangkan
+
+conferma non valida
+konfirmasi tidak valid
+
+il dispositivo non regge la sicurezza richiesta
+perangkat tidak mendukung keamanan yang diperlukan
+
+il dispositivo ha già troppe associazioni
+perangkat sudah punya terlalu banyak pemasangan
+
+i numeri non coincidono
+angkanya tidak cocok
+
+la crittografia non funziona su questo sistema
+kriptografi tidak berfungsi di sistem ini
+
+chiave pubblica non valida
+kunci publik tidak valid
+
+verifica della chiave non riuscita
+verifikasi kunci gagal
+
+il dispositivo non dà una chiave
+perangkat tidak memberi kunci
+
+cifratura non riuscita (codice {})
+enkripsi gagal (kode {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+tidak ada kunci: perangkat harus dipasangkan lagi
+
+Password
+Kata sandi
+
+Router
+Router
+
+Monitor
+Monitor
+
+Privacy
+Privasi
+
+Emoji
+Emoji
+
+Bus
+Bus
+
+Audio
+Audio
+
+Thread
+Thread
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Pintasan Keyboard
+
+Mac
+Mac
+
+richiesta sconosciuta
+permintaan tak dikenal
+
+scarico {}%
+mengunduh {}%
+
+{}: solo indirizzi http e https
+{}: hanya alamat http dan https
+
+archivio sconosciuto
+arsip tak dikenal
+
+nessuno stream SBC libero sul dispositivo
+tidak ada aliran SBC bebas di perangkat
+
+configurazione audio rifiutata (codice {})
+konfigurasi audio ditolak (kode {})
+
+collegamento audio perso
+koneksi audio terputus
+
+Cuffie Bluetooth
+Headphone Bluetooth
+
+autenticazione rifiutata (codice {})
+autentikasi ditolak (kode {})
+
+tempo scaduto
+waktu habis
+
+cifratura rifiutata (codice {})
+enkripsi ditolak (kode {})
+
+collegamento perso
+koneksi terputus
+
+tastiera e mouse
+keyboard dan mouse
+
+cuffie o cassa
+headphone atau speaker
+
+nessun adattatore Bluetooth
+tidak ada adaptor Bluetooth
+
+risposta inattesa ({})
+jawaban tak terduga ({})
+
+codice sbagliato
+kode salah
+
+associazione rifiutata (codice {})
+pemasangan ditolak (kode {})
+
+chiave troppo corta
+kunci terlalu pendek
+
+associazione annullata
+pemasangan dibatalkan
+
+cifratura: tempo scaduto
+enkripsi: waktu habis
+
+nessun telefono connesso
+tidak ada ponsel terhubung
+
+{} inviato
+{} terkirim
+
+{} ({} libera)
+{} ({} kosong)
+
+Batteria {}%{}
+Baterai {}%{}
+
+, collegata
+, tercolok
+
+Attivo (UEFI Secure Boot)
+Aktif (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nPerangkat: {}\n
+
+senza driver
+tanpa driver
+
+Versione {}
+Versi {}
+
+Dispositivo: {}
+Perangkat: {}
+
+ · sola lettura
+ · hanya baca
+
+{} dispositivi, 1 senza driver
+{} perangkat, 1 tanpa driver
+
+{} dispositivi, {} senza driver
+{} perangkat, {} tanpa driver
+
+Nessun driver: {}
+Tidak ada driver: {}
+
+Driver: {}
+Driver: {}
+
+Controllo…
+Memeriksa…
+
+Installa {}
+Pasang {}
+
+Scarico… {}%
+Mengunduh… {}%
+
+Installo… {}%
+Memasang… {}%
+
+justOS {}, funzionante
+justOS {}, berfungsi
+
+Associare {}?
+Pasangkan {}?
+
+I calcoli fatti compaiono qui:
+Perhitungan Anda muncul di sini:
+
+Aggiungi (M+)
+Tambah (M+)
+
+Sottrai (M−)
+Kurangi (M−)
+
+Richiama (MR)
+Panggil (MR)
+
+Santo Stefano
+Hari Santo Stefanus
+
+{} alle {}
+{} pukul {}
+
+altri {}
+{} lagi
+
+stessa ora
+jam yang sama
+
+tra {} min
+{} mnt lagi
+
+tra {} h
+{} j lagi
+
+tra {} h {} min
+{} j {} mnt lagi
+
+Qui · {}
+Di sini · {}
+
+Posticipa ({} min)
+Tunda ({} mnt)
+
+Fermo · {} giri
+Berhenti · {} putaran
+
+I giri compaiono qui (L o Invio mentre corre).
+Putaran muncul di sini (L atau Enter saat berjalan).
+
+Giro {}
+Putaran {}
+
+Suona alle {}:{}
+Berbunyi pukul {}:{}
+
+Scegli quanto e premi Avvia
+Pilih durasi lalu tekan Mulai
+
+Altro: 7:30, 90 o 1:15:00
+Lain: 7:30, 90, atau 1:15:00
+
+nessuna rete
+tidak ada jaringan
+
+ · batteria {}%{}
+ · baterai {}%{}
+
+{} (aggiornato)
+{} (diperbarui)
+
+Configuro…
+Mengonfigurasi…
+
+Leggo i pacchetti…
+Membaca paket…
+
+altri pacchetti
+paket lain
+
+Memoria insufficiente.
+Memori tidak cukup.
+
+Preparo…
+Menyiapkan…
+
+Installare «{}»?
+Pasang “{}”?
+
+Versione {} · occupa {}
+Versi {} · perlu {}
+
+Rimovibile (USB)
+Lepas-pasang (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partisi: {}
+
+{}: espulso, puoi scollegarlo
+{}: dikeluarkan, bisa dicabut
+
+Documento PDF
+Dokumen PDF
+
+Programma Windows
+Program Windows
+
+Pacchetto Debian
+Paket Debian
+
+Invio apre · Spazio chiude
+Enter membuka · Spasi menutup
+
+Cerco…
+Mencari…
+
+{} trovati…
+{} ditemukan…
+
+1 risultato
+1 hasil
+
+{} risultati
+{} hasil
+
+1 elemento
+1 item
+
+{} elementi
+{} item
+
+Installazione finita.
+Instalasi selesai.
+
+{} app · {} programmi
+{} aplikasi · {} program
+
+{} app aperte · {} programmi · {} thread
+{} aplikasi terbuka · {} program · {} thread
+
+1 disco
+1 disk
+
+{} dischi
+{} disk
+
+Terminare «{}»?
+Akhiri “{}”?
+
+1 minuto
+1 menit
+
+{} ore e {} minuti
+{} jam {} menit
+
+{} minuti
+{} menit
+
+Nessun brano contiene «{}».
+Tidak ada lagu yang memuat “{}”.
+
+Ultimi 7 giorni
+7 hari terakhir
+
+Ultimi 30 giorni
+30 hari terakhir
+
+Nessuna nota contiene «{}».
+Tidak ada catatan yang memuat “{}”.
+
+Salvataggio…
+Menyimpan…
+
+Eliminare «{}»?
+Hapus “{}”?
+
+Salvato: {}
+Disimpan: {}
+
+ — modificato
+ — diedit
+
+{} × {} pixel
+{} × {} piksel
+
+Aggiunta alle Preferite
+Ditambahkan ke Favorit
+
+Tolta dalle Preferite
+Dihapus dari Favorit
+
+1 foto
+1 foto
+
+{} foto
+{} foto
+
+Immagine {}
+Gambar {}
+
+Indirizzo IP
+Alamat IP
+
+Rete e Wi-Fi
+Jaringan & Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Adaptor Wi-Fi tidak ditemukan.
+
+Connessa · {}
+Terhubung · {}
+
+{} · conosciuta
+{} · dikenal
+
+Nessuna scheda audio trovata.
+Kartu suara tidak ditemukan.
+
+Scarico justOS {}
+Mengunduh justOS {}
+
+Installo justOS {}
+Memasang justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Adaptor Bluetooth tidak ditemukan.
+
+Nessun dispositivo.
+Tidak ada perangkat.
+
+Quelli associati e quelli trovati compaiono qui.
+Perangkat yang dipasangkan dan ditemukan muncul di sini.
+
+Nessuna app l'ha chiesto.
+Belum ada aplikasi yang memintanya.
+
+Monitor {}
+Monitor {}
+
+Spengo…
+Mematikan…
+
+Accendo…
+Menyalakan…
+
+Trovati {} dispositivi
+{} perangkat ditemukan
+
+Associo…
+Memasangkan…
+
+Collego…
+Menghubungkan…
+
+Scollego…
+Memutuskan…
+
+Dimentico…
+Melupakan…
+
+Nessuna impostazione trovata.
+Pengaturan tidak ditemukan.
+
+1 completato
+1 selesai
+
+{} completati
+{} selesai
+
+Tra 7 giorni
+Dalam 7 hari
+
+Processore, memoria, versione
+Prosesor, memori, versi
+
+oggi alle {}:{}
+hari ini pukul {}:{}
+
+{}/{} alle {}:{}
+{}/{} pukul {}:{}
+
+{} installata
+{} terpasang
+
+Ultimo controllo: {}
+Terakhir diperiksa: {}
+
+Versione {} (prima {})
+Versi {} (sebelumnya {})
+
+Scarico…
+Mengunduh…
+
+{} rimossa
+{} dihapus
+
+Ultima versione {}
+Versi terbaru {}
+
+Vuoi installarla?
+Ingin memasangnya?
+
+justOS e justScript
+justOS dan justScript
+
+Scrivi qui…
+Ketik di sini…
+
+Senza titolo.txt
+Tanpa judul.txt
+
+1 sostituzione
+1 penggantian
+
+{} sostituzioni
+{} penggantian
+
+{} trovati
+{} ditemukan
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Baris {}, kolom {} · {} {} · {} {} · {} {}
+
+Trova…
+Cari…
+
+Sostituisci…
+Ganti…
+
+{} — modificato
+{} — diedit
+
+Immagine PNG
+Gambar PNG
+
+Immagine JPEG
+Gambar JPEG
+
+Immagine GIF
+Gambar GIF
+
+Immagine QOI
+Gambar QOI
+
+{} × {} pixel · 
+{} × {} piksel · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Pengelola Tugas (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Riwayat papan klip (Win+V)
+
+Programmi .exe
+Program .exe
+
+Dischi NTFS e chiavette
+Disk NTFS dan stik USB
+
+sito web
+situs web
+
+memoria insufficiente
+memori tidak cukup
+
+circa 1 minuto
+sekitar 1 menit
+
+circa {} minuti
+sekitar {} menit
+
+1 elemento eliminato.
+1 item dihapus.
+
+{} elementi eliminati.
+{} item dihapus.
+
+Modifica i widget…
+Edit Widget…
+
+Just+Sinistra, Destra
+Just+Kiri, Kanan
+
+Ingrandisci, ripristina
+Maksimalkan, pulihkan
+
+Negozio…
+Store…
+
+Desktop e finestre (F3)
+Desktop dan Jendela (F3)
+
+Riavvia…
+Mulai Ulang…
+
+Spegni…
+Matikan…
+
+{} righe
+{} baris
+
+Invio incolla · Canc toglie
+Enter tempel · Del hapus
+
+{} copiato negli appunti.
+{} disalin ke papan klip.
+
+1 app
+1 aplikasi
+
+{} app
+{} aplikasi
+
+1 notifica · {}
+1 notifikasi · {}
+
+{} notifiche · {}
+{} notifikasi · {}
+
+PIN errato
+PIN salah
+
+1 notifica
+1 notifikasi
+
+{} notifiche
+{} notifikasi
+
+I miei dispositivi
+Perangkat saya
+
+Nessun adattatore Wi-Fi
+Tidak ada adaptor Wi-Fi
+
+Nessun adattatore Bluetooth
+Tidak ada adaptor Bluetooth
+
+Aggiorno i programmi Windows
+Memperbarui program Windows
+
+Preparo i programmi Windows
+Menyiapkan program Windows
+
+«{}» e altri {}
+“{}” dan {} lainnya
+
+Puoi riprovare ({})
+Anda bisa mencoba lagi ({})
+
+Annullo…
+Membatalkan…
+
+Ultimi ritocchi…
+Sentuhan akhir…
+
+{} rimasti
+sisa {}
+
+Verso {}
+Ke {}
+
+Sveglia · {}
+Alarm · {}
+
+Posticipa (9 min)
+Tunda (9 mnt)
+
+Chiavetta · {}
+Stik USB · {}
+
+1 aggiornamento
+1 pembaruan
+
+{} aggiornamenti
+{} pembaruan
+
+Liberi {}
+{} kosong
+
+{} espulsa
+{} dikeluarkan
+
+Ora puoi scollegarla.
+Sekarang bisa dicabut.
+
+Rete {}
+Jaringan {}
+
+{} liberi
+{} kosong
+
+Altre {}
+{} lagi
+
+I prossimi eventi
+Acara mendatang
+
+dalla chiavetta USB
+dari stik USB
+
+dalla chiavetta
+dari stik USB
+
+dalla scheda
+dari kartu
+
+nessuna partizione
+tidak ada partisi
+
+1 partizione
+1 partisi
+
+{} partizioni
+{} partisi
+
+Mancano circa {} minuti
+Sisa sekitar {} menit
+
+scheda SD
+kartu SD
+
+Installa justOS sul computer
+Pasang justOS di komputer
+
+{} · {} · {} liberi
+{} · {} · {} kosong
+
+Installare accanto?
+Pasang berdampingan?
+
+Installo justOS
+Memasang justOS
+
+Installa justOS
+Pasang justOS
+
+Rete cablata {}
+Jaringan kabel {}
+
+Rete cablata · {}
+Jaringan kabel · {}
+
+Connesso · indirizzo {} (DHCP)
+Terhubung · alamat {} (DHCP)
+
+Lingua: Italiano
+Bahasa: Italia
+
+Password (facoltativa)
+Kata sandi (opsional)
+
+Sfondo · {}
+Wallpaper · {}
+
+Controllo Internet…
+Memeriksa Internet…
+
+partizione EFI
+partisi EFI
+
+{}: percorso vuoto
+{}: jalur kosong
+
+swap Linux
+swap Linux
+
+dati ({} «{}»)
+data ({} “{}”)
+
+dati ({})
+data ({})
+
+contiene {}
+berisi {}
+
+contiene {} e {}
+berisi {} dan {}
+
+troppo piccolo: servono almeno {}
+terlalu kecil: perlu minimal {}
+
+caricatore BIOS
+loader BIOS
+
+Connessione…
+Menghubungkan…
+
+atteso {}
+diharapkan {}
+
+inviarti notifiche
+mengirimi Anda notifikasi
+
+Disco {}:
+Disk {}:
+
+GitHub ha risposto {}
+GitHub menjawab {}
+
+riga {}: {}
+baris {}: {}
+
+{} senza valore
+{} tanpa nilai
+
+{} ripetuto
+{} berulang
+
+order ripetuto
+order berulang
+
+required ripetuto
+required berulang
+
+funzione sconosciuta: {}
+fungsi tak dikenal: {}
+
+chiave sconosciuta: {}
+kunci tak dikenal: {}
+
+manca {}
+{} tidak ada
+
+password errata
+kata sandi salah
+
+segnale perso
+sinyal hilang
+
+Lingua
+Bahasa
+
+Menu, finestre e app di justOS
+Menu, jendela, dan aplikasi justOS
+
+Lingua cambiata
+Bahasa diubah
+
+\nDischi:\n
+\nDisk:\n
+
+\nDispositivi:\n
+\nPerangkat:\n
+
+Chiedo a GitHub l'ultima versione.
+Meminta versi terbaru ke GitHub.
+
+Torna a Privacy
+Kembali ke Privasi
+
+Programmi Linux e Windows dai progetti open source
+Program Linux dan Windows dari proyek sumber terbuka
+
+Just+Spazio
+Just+Spasi
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} byte
+
+required vale yes o no
+required harus yes atau no
+
+Salvata in Immagini › Rullino
+Disimpan di Gambar › Rol Kamera
+
+In corso · {} giri
+Berjalan · {} putaran
+
+ in carica
+ mengisi daya
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Taruh gambar (PNG, JPEG, GIF, QOI) di Gambar, Desktop, atau Unduhan.
+
+In rete: {}
+Di jaringan: {}
+
+Salvata in Musica › Registrazioni
+Disimpan di Musik › Rekaman
+
+Installazione in corso…
+Memasang…
+
+Riavvia in Windows
+Mulai Ulang ke Windows
+
+1 in pausa
+1 dijeda
+
+In pausa · {}
+Dijeda · {}
+
+in carica
+mengisi daya
+
+Benvenuto in justOS
+Selamat datang di justOS
+
+Nome in rete: {}
+Nama jaringan: {}
+
+connessa
+terhubung
+
+assente
+tidak ada
+
+Layout tedesco
+Tata letak Jerman
+
+Condividi
+Bagikan
+
+In attesa…
+Menunggu…
+
+Da accettare
+Perlu diterima
+
+Invio…
+Mengirim…
+
+Inviato
+Terkirim
+
+Ricevuto
+Diterima
+
+Rifiutato
+Ditolak
+
+Nessuna rete: collegati a una rete per condividere
+Tidak ada jaringan: hubungkan ke jaringan untuk berbagi
+
+Visibile come
+Terlihat sebagai
+
+Nascosto: gli altri non vedono questo computer
+Tersembunyi: orang lain tidak melihat komputer ini
+
+Scegli un file, poi un dispositivo. O il contrario.
+Pilih file, lalu perangkat. Atau sebaliknya.
+
+Scegli file
+Pilih File
+
+{} file pronti da inviare
+{} file siap dikirim
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Mencari perangkat terdekat… Buka JustShare di ponsel atau komputer lain ber-justOS, di jaringan yang sama.
+
+Computer
+Komputer
+
+Testo
+Teks
+
+Codice {} {}
+Kode {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare untuk Android dan browser: share.justapps.it
+
+vuole condividere un testo
+ingin membagikan teks
+
+vuole condividere un file
+ingin membagikan file
+
+vuole condividere {} file
+ingin membagikan {} file
+
+e altri {}
+dan {} lainnya
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Terima hanya jika perangkat lain menampilkan kode yang sama. File masuk ke Unduhan.
+
+Rifiuta
+Tolak
+
+Accetta
+Terima
+
+VICINI
+TERDEKAT
+
+TRASFERIMENTI
+TRANSFER
+
+{} vuole inviarti {}
+{} ingin mengirimi Anda {}
+
+{} da {} è in Scaricati
+{} dari {} ada di Unduhan
+
+{} file da {} sono in Scaricati
+{} file dari {} ada di Unduhan
+
+Testo da {} copiato negli appunti
+Teks dari {} disalin ke papan klip
+
+annullato
+dibatalkan
+
+interrotto
+terputus
+
+non raggiungibile
+tidak terjangkau
+
+Cambia
+Ubah
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Untuk mendapatkan Firefox lagi: deb get firefox-esr di Terminal
+
+Ricevuto {} in Scaricati
+{} diterima di Unduhan
+
+Layout persiano
+Tata letak Persia
+
+Tastiera persiana
+Keyboard Persia
+
+Tastiera inglese
+Keyboard Inggris
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Anda mengetik huruf Latin: Alt+Shift kembali ke Persia
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Anda mengetik bahasa Persia: Alt+Shift beralih ke huruf Latin
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+disk berpartisi gaya lama (MBR), bukan GPT
+
+altri dati
+data lain
+
+Accanto a quello che c'è: non si può
+Di samping yang sudah ada: tidak bisa
+
+Resta com'è: {}
+Tetap seperti semula: {}
+
+justOS prende {} di spazio libero
+justOS memakai {} ruang kosong
+
+Linux (cifrato con LUKS)
+Linux (dienkripsi dengan LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD atau Linux (ZFS)
+
+Converti
+Konversi
+
+Azioni
+Tindakan
+
+Dimezza
+Bagi Dua
+
+Specchia
+Cerminkan
+
+Bianco e nero
+Hitam putih
+
+Quadrata
+Persegi
+
+Estrai
+Ekstrak
+
+Comprimi
+Kompres
+
+Copia percorso
+Salin Jalur
+
+compressa
+dikompres
+
+ruotata
+diputar
+
+specchiata
+dicerminkan
+
+quadrata
+persegi
+
+bianco e nero
+hitam putih
+
+dimezzata
+dibagi dua
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Ketuk Shift untuk konversi, Ctrl untuk alat, Alt untuk tindakan
+
+Niente per questi file
+Tidak ada untuk file ini
+
+Percorso copiato
+Jalur disalin
+
+Non c'è abbastanza memoria.
+Memori tidak cukup.
+
+il file non c'è più
+file sudah tidak ada
+
+{} è nel cestino.
+{} ada di Sampah.
+
+{} elementi sono nel cestino.
+{} item ada di Sampah.
+
+{} ha una copia accanto.
+{} punya salinan di sebelahnya.
+
+{} copie accanto agli originali.
+{} salinan di samping aslinya.
+
+Fatto: {}
+Selesai: {}
+
+Fatti {} file.
+{} file dibuat.
+
+l'audio non si legge
+suara tidak bisa dibaca
+
+è troppo lungo per la memoria libera
+terlalu panjang untuk memori yang kosong
+
+il volume è già al massimo
+volumenya sudah maksimum
+
+non c'è testo da leggere
+tidak ada teks untuk dibaca
+
+è già compatta così
+sudah sekecil mungkin
+
+la foto è troppo grande
+foto terlalu besar
+
+la foto non si legge, o è troppo grande
+foto tidak bisa dibaca, atau terlalu besar
+
+è troppo grande per la memoria libera
+terlalu besar untuk memori yang kosong
+
+ci sono troppe cartelle una dentro l'altra
+terlalu banyak folder bersarang
+
+non è un archivio che si legge, o è troppo grande
+bukan arsip yang bisa dibaca, atau terlalu besar
+
+Volume al massimo
+Volume penuh
+
+Crea una copia
+Buat Salinan
+
+ora
+sekarang
+
+Troppe schede aperte
+Terlalu banyak tab terbuka
+
+Un programma è in corso: chiudi ancora per fermarlo
+Program sedang berjalan: tutup lagi untuk menghentikannya
+
+Nuovo file
+File Baru
+
+Serve un browser: Point è nel Negozio.
+Perlu browser: Point ada di Store.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Tempel tautan magnet, atau cari film, musik, dan buku gratis
+
+La ricerca non risponde.
+Pencarian tidak menjawab.
+
+La ricerca risponde con l'errore {}.
+Pencarian menjawab dengan kesalahan {}.
+
+La ricerca non risponde: {}
+Pencarian tidak menjawab: {}
+
+Cerco chi ce l'ha… · {} connessi
+Mencari yang memilikinya… · {} terhubung
+
+Controllo i file · {}
+Memeriksa file · {}
+
+ · {} min
+ · {} mnt
+
+ · {} ore
+ · {} jam
+
+Finito · {}
+Selesai · {}
+
+Nessun download
+Tidak ada unduhan
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Tempel tautan magnet atau buka file .torrent: file masuk ke Unduhan.
+
+Libro
+Buku
+
+Programma
+Program
+
+Scarica
+Unduh
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Pencarian melihat di Internet Archive, perpustakaan karya bebas.
+
+Apri Scaricati
+Buka Unduhan
+
+Torna ai download
+Kembali ke unduhan
+
+Dall'Internet Archive: materiale libero, per nome.
+Dari Internet Archive: karya bebas, menurut nama.
+
+Scarica solo ciò che hai il diritto di avere.
+Unduh hanya yang berhak Anda miliki.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point adalah browser justOS: ringan dan tanpa iklan. Firefox ada di Store.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Browser lengkap, untuk situs yang perlu JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR membuka situs apa pun: video, email, bank. Lebih berat daripada Point, browser justOS: pakai untuk situs yang tidak bisa ditampilkan Point. Agar tautan juga dibuka dengan Firefox: Pengaturan › Aplikasi Default.
+
+Apre i programmi per Windows (.exe e .msi).
+Membuka program Windows (.exe dan .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Dengan Wine, klik ganda file .exe atau .msi membuka program atau penginstalnya. Ini Wine dari Debian, hanya untuk program 64-bit: beberapa program besar tidak berjalan, dan game 3D lambat.
+
+Un disegno al volo, o due frecce su una schermata.
+Gambar cepat, atau dua panah pada tangkapan layar.
+
+Sfoglia, ordina e ritocca le foto.
+Jelajahi, urutkan, dan perbaiki foto.
+
+Sviluppa le foto RAW, come Lightroom.
+Olah foto RAW, seperti Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable mengatalogkan dan mengolah foto RAW tanpa mengubah aslinya. Perlu komputer dengan memori minimal 4 GB.
+
+Lo sviluppo dei RAW, nei dettagli.
+Pengolahan RAW, hingga detailnya.
+
+Sceglie un colore e ne dà il codice.
+Ambil warna dan dapatkan kodenya.
+
+Guarda, confronta e gestisce i caratteri.
+Lihat, bandingkan, dan kelola font.
+
+Scrive documenti, leggerissimo.
+Tulis dokumen, sangat ringan.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord menulis surat dan dokumen serta membuka file .doc dan .odt, di komputer yang terlalu berat untuk LibreOffice.
+
+La contabilità di casa o di una piccola impresa.
+Pembukuan rumah tangga atau usaha kecil.
+
+Le spese di casa, con grafici chiari.
+Pengeluaran rumah, dengan grafik yang jelas.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank mencatat pemasukan dan pengeluaran serta menunjukkan ke mana uang pergi. Mengimpor file bank (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Catatan yang saling tertaut, seperti wiki.
+
+Unisce, divide e riordina i PDF.
+Gabung, pisah, dan susun ulang PDF.
+
+L'albero genealogico di famiglia.
+Pohon keluarga.
+
+La posta elettronica, veloce e leggera.
+Email, cepat dan ringan.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail membaca kotak surat IMAP dan POP serta terbuka sekejap, bahkan di komputer lama.
+
+Le notizie dei siti che segui (RSS).
+Berita dari situs yang Anda ikuti (RSS).
+
+Sistema titoli e copertine della musica.
+Rapikan judul dan sampul musik.
+
+Converte la musica in un altro formato.
+Konversi musik ke format lain.
+
+Confronta file e cartelle, fianco a fianco.
+Bandingkan file dan folder, berdampingan.
+
+Guarda e cambia i byte di un file.
+Lihat dan ubah byte sebuah file.
+
+La storia di un progetto Git, a colori.
+Riwayat proyek Git, berwarna.
+
+Apre e modifica i database SQLite.
+Buka dan sunting database SQLite.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, dari mudah sampai sangat sulit.
+
+Il campo minato.
+Ladang ranjau.
+
+Il solitario con le tessere del mahjong.
+Solitaire dengan ubin mahjong.
+
+Gli scacchi, contro il computer o un amico.
+Catur, melawan komputer atau teman.
+
+I blocchi che cadono.
+Balok yang jatuh.
+
+Il serpente che mangia e cresce.
+Ular yang makan dan tumbuh.
+
+Forza quattro.
+Empat sejajar.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Geser balok dan bebaskan yang tepat.
+
+Svuota la tavola a gruppi di colore.
+Bersihkan papan menurut kelompok warna.
+
+Le versioni del tuo codice.
+Versi-versi kode Anda.
+
+Il linguaggio Python 3.
+Bahasa Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript di luar browser, dengan npm.
+
+I compilatori C e C++.
+Kompiler C dan C++.
+
+Il linguaggio Go.
+Bahasa Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Bahasa Rust, sama dengan yang dipakai justOS.
+
+Il linguaggio Ruby.
+Bahasa Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Bahasa PHP, dengan server kecil.
+
+Un database in un solo file.
+Database dalam satu file.
+
+L'editor Vim, rifatto.
+Editor Vim, dibuat ulang.
+
+Processi e memoria, nel Terminale.
+Proses dan memori, di Terminal.
+
+Più terminali in uno.
+Beberapa terminal dalam satu.
+
+Due cartelle affiancate, nel Terminale.
+Dua folder berdampingan, di Terminal.
+
+Apre e crea archivi 7z, zip e molti altri.
+Buka dan buat 7z, zip, dan banyak arsip lain.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Di Terminal: 7z x archive.7z membukanya, 7z a new.7z folder membuatnya.
+
+Copia solo ciò che è cambiato.
+Salin hanya yang berubah.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF dari Terminal: gabung, pisah, hapus kata sandi.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Contoh: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Baca teks dalam gambar (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Contoh: tesseract photo.png text -l ita menulis isi foto ke text.txt.
+
+I dati nascosti nelle foto.
+Data tersembunyi di foto.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg menampilkan kamera, tanggal, dan tempat; exiftool -all= photo.jpg menghapusnya.
+
+Scarica video e audio da molti siti.
+Unduh video dan audio dari banyak situs.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Contoh: yt-dlp alamat. Unduh hanya yang berhak Anda miliki.
+
+Cosa c'è sulla tua rete.
+Apa yang ada di jaringan Anda.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap mencantumkan komputer dan port terbuka. Pakai hanya di jaringan sendiri atau dengan izin.
+
+Entra in un altro computer (SSH).
+Masuk ke komputer lain (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh nama@komputer membuka terminal di komputer lain; scp menyalin file ke sana.
+
+Il tuo computer in una schermata.
+Komputer Anda dalam satu layar.
+
+La pioggia di Matrix nel Terminale.
+Hujan Matrix di Terminal.
+
+Il browser di justOS: leggero e senza pubblicità.
+Browser justOS: ringan dan tanpa iklan.
+
+Crea
+Buat
+
+Metti
+Tambah
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Seret widget untuk memindahkannya di desktop. Di sini Anda membuat sendiri: teks, hitung mundur, file, waktu.
+
+Calendario, sistema, note e i tuoi
+Kalender, sistem, catatan, dan milik Anda
+
+Nuovo widget
+Widget baru
+
+Cosa mostra
+Yang ditampilkan
+
+Il testo in grande
+Teks besar
+
+Il giorno: 30/6/2027
+Hari: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+File: /home/Documenti/lista.txt
+
+Simbolo
+Simbol
+
+Un clic apre
+Klik membuka
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Aplikasi, alamat, atau file. Kosong: tidak ada
+
+Il widget non si può scrivere sul disco
+Widget tidak bisa ditulis ke disk
+
+Vacanze
+Hari libur
+
+calendario
+kalender
+
+Data
+Tanggal
+
+Conto alla rovescia
+Hitung Mundur
+
+File di testo
+File teks
+
+Scrivi il testo da mostrare
+Tulis teks yang ditampilkan
+
+Scrivi una data, per esempio 30/6/2027
+Tulis tanggal, misalnya 30/6/2027
+
+Questo file non c'è
+File ini tidak ada
+
+giorno che manca
+hari lagi
+
+giorni che mancano
+hari lagi
+
+giorno passato
+hari lalu
+
+giorni passati
+hari lalu
+
+di memoria in uso
+memori terpakai
+
+liberi
+kosong
+
+Creato da te
+Buatan Anda
+
+Non c'è un'app che si chiama {}
+Tidak ada aplikasi bernama {}
+
+dice a un SSD quali blocchi sono liberi
+memberi tahu SSD blok mana yang kosong
+
+Fa parte di justOS: non si può eliminare.
+Bagian dari justOS: tidak bisa dihapus.
+
+«{}» è aperta: chiudila e riprova.
+“{}” sedang terbuka: tutup lalu coba lagi.
+
+Non disinstallata: {}
+Tidak dicopot: {}
+
+Disinstallata, con {} di dati.
+Dicopot, beserta {} data.
+
+Disinstallata.
+Dicopot.
+
+Si apre il suo programma di disinstallazione.
+Program pencopotnya sendiri sedang dibuka.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Pintasan dihapus: filenya masih ada di drive C: Wine.
+
+Elimina app
+Hapus Aplikasi
+
+Spostare «{}» nel Cestino?
+Pindahkan “{}” ke Sampah?
+
+Spostare {} app nel Cestino?
+Pindahkan {} aplikasi ke Sampah?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Dicopot saat Sampah dikosongkan. Sebelum itu masih bisa dipulihkan.
+
+Elimina anche i suoi dati
+Hapus juga datanya
+
+Impostazioni, salvataggi e cache
+Pengaturan, simpanan, dan cache
+
+Nessun dato trovato
+Tidak ada data
+
+Impostazioni, salvataggi e cache: {}
+Pengaturan, simpanan, dan cache: {}
+
+Questa app non è più installata.
+Aplikasi ini sudah tidak terpasang.
+
+Conferma nella finestra che si è aperta.
+Konfirmasi di jendela yang terbuka.
+
+Rimetti a posto
+Kembalikan
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Mengunduh dengan BitTorrent: tautan magnet dan file .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+Pasang Torrent dari Store untuk membukanya.
+
+I siti vedono questo PC come
+Situs web melihat PC ini sebagai
+
+Dal prossimo avvio del browser
+Berlaku saat browser dimulai berikutnya
+
+Cerca o indirizzo
+Cari atau alamat
+
+Ricarica
+Muat Ulang
+
+Segnalibro
+Markah
+
+Segnalibri
+Markah
+
+Apri con un altro browser
+Buka dengan browser lain
+
+Schede
+Tab
+
+Chiudi scheda
+Tutup Tab
+
+Elementi bloccati: {}
+Item diblokir: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Web yang ringan: iklan diblokir sebelum dimuat.
+
+Nessun segnalibro
+Belum ada markah
+
+Apri una pagina e premi la stella.
+Buka halaman lalu tekan bintang.
+
+Nessuna pagina visitata
+Belum ada halaman dikunjungi
+
+Cancella cronologia
+Hapus Riwayat
+
+Mostra altro
+Tampilkan lainnya
+
+Mostra tutto
+Tampilkan semua
+
+Esegue gli script delle pagine
+Menjalankan skrip halaman
+
+JavaScript non è disponibile su questo sistema.
+JavaScript tidak tersedia di sistem ini.
+
+Estensioni
+Ekstensi
+
+Blocco pubblicità
+Pemblokir iklan
+
+Pubblicità, tracciamento e avvisi sui cookie
+Iklan, pelacak, dan spanduk cookie
+
+Aggiungi le tue in {}
+Tambahkan milik Anda di {}
+
+Caricamento…
+Memuat…
+
+Impossibile aprire la pagina
+Halaman tidak bisa dibuka
+
+È un file, non una pagina.
+Ini file, bukan halaman.
+
+Salva in Scaricati
+Simpan ke Unduhan
+
+Salvato in Scaricati: {}
+Disimpan di Unduhan: {}
+
+Cerca nella pagina
+Cari di halaman
+
+Solo il testo
+Hanya teks
+
+Tutta la pagina
+Tampilkan halaman penuh
+
+Risultati: {}
+Hasil: {}
+
+Niente da leggere
+Tidak ada yang dibaca
+
+Questa pagina non ha testo da leggere.
+Halaman ini tidak punya teks yang bisa dibaca.
+
+Il server ha risposto con l'errore {}.
+Server menjawab dengan kesalahan {}.
+
+Point non apre i link {}:
+Point tidak membuka tautan {}:
+
+Schede in alto
+Tab di atas
+
+Schede di lato
+Tab di samping
+
+In una riga sopra la pagina, non nella barra laterale
+Berderet di atas halaman, bukan di bilah samping
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Komputer mendeteksinya, tetapi tidak menjawab saat dibaca. Coba port lain.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Komputer mendeteksinya, tetapi tidak berisi format yang dikenal justOS.
+
+Barra laterale
+Bilah samping
+
+Hello
+Halo
+
+giorno {} di 365
+hari ke-{} dari 365
+
+Mancano
+Tersisa
+
+{} giorni
+{} hari
+
+Messaggio
+Pesan
+
+Riapri la scheda chiusa
+Buka Lagi Tab yang Ditutup
+
+Salva la pagina
+Simpan Halaman
+
+Trova nella pagina
+Cari di Halaman
+
+Vista lettura
+Mode Baca
+
+Rimpicciolisci
+Perkecil
+
+Pagina iniziale
+Beranda
+
+Impostazioni di Point
+Pengaturan Point
+
+Ci sono già 8 schede: chiudine una.
+Sudah ada 8 tab: tutup satu.
+
+Aggiunta ai segnalibri
+Ditambahkan ke markah
+
+Tolta dai segnalibri
+Dihapus dari markah
+
+Niente apre questo collegamento.
+Tidak ada yang membuka tautan ini.
+
+Sto scaricando…
+Mengunduh…
+
+Non scaricato: errore {}
+Tidak diunduh: kesalahan {}
+
+Non scaricato: {}
+Tidak diunduh: {}
+
+In Scaricati:
+Di Unduhan:
+
+Dati dei siti cancellati
+Data situs dihapus
+
+Copia l'indirizzo del collegamento
+Salin Alamat Tautan
+
+Scarica il collegamento
+Unduh Tautan
+
+Apri l'immagine
+Buka Gambar
+
+Salva l'immagine
+Simpan Gambar
+
+Cerca il testo sul web
+Cari Teks di Web
+
+Cerca o scrivi un indirizzo
+Cari atau ketik alamat
+
+Point non ha il permesso di usare la rete.
+Point tidak diizinkan memakai jaringan.
+
+Il server non ha risposto in tempo.
+Server tidak menjawab tepat waktu.
+
+Il server non si raggiunge.
+Server tidak bisa dijangkau.
+
+Il sito rimanda sempre a un altro indirizzo.
+Situs terus mengalihkan ke alamat lain.
+
+Riapri le schede dell'ultima volta
+Buka lagi tab sesi terakhir
+
+Scrivi un indirizzo o qualcosa da cercare.
+Ketik alamat atau sesuatu untuk dicari.
+
+Nessuna pagina visitata.
+Belum ada halaman dikunjungi.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Belum ada markah: bintang di sebelah alamat menambahkannya.
+
+Pagine
+Halaman
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Tanpanya halaman lebih ringan, tetapi banyak yang tidak berfungsi
+
+Blocco della pubblicità
+Pemblokiran iklan
+
+Dati
+Data
+
+Cancella cookie, dati dei siti e cache
+Hapus cookie, data situs, dan cache
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Cara Point memperkenalkan diri ke situs web (justOS, Windows, Mac, Linux, atau Android) dipilih di Pengaturan sistem.
+
+Pagina non aperta
+Halaman tidak dibuka
+
+La pagina non si apre
+Halaman tidak bisa dibuka
+
+Lista di filtri
+Daftar filter
+
+Ad blocker
+Pemblokir iklan
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Menghentikan iklan, pelacakan, dan spanduk cookie
+
+Point non apre questo tipo di indirizzo.
+Point tidak membuka jenis alamat ini.
+
+Questo sito non si lascia mostrare dentro un altro.
+Situs ini tidak mengizinkan ditampilkan di dalam situs lain.
+
+Il server ha risposto con l'errore
+Server menjawab dengan kesalahan
+
+Non c'è abbastanza memoria per questa pagina.
+Memori tidak cukup untuk halaman ini.
+
+La pagina continua a mandare altrove: fermata.
+Halaman terus mengalihkan: dihentikan.
+
+Il file non si legge.
+File tidak bisa dibaca.
+
+Il file è troppo grande per questa pagina.
+File terlalu besar untuk halaman ini.
+
+In questa pagina non c'è un testo da leggere.
+Tidak ada teks yang bisa dibaca di halaman ini.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Browser justOS: ringan, cepat, dan tanpa iklan.
+
+Link è spento
+Link mati
+
+Nessun telefono
+Tidak ada ponsel
+
+Solo file, non cartelle
+Hanya file, bukan folder
+
+Niente da comprimere
+Tidak ada yang dikompres
+
+Niente da comprimere.
+Tidak ada yang dikompres.
+
+Estrai testo
+Ekstrak Teks
+
+Nessun testo
+Tidak ada teks
+
+Nessun file da inviare.
+Tidak ada file untuk dikirim.
+
+Non inviato: {}.
+Tidak terkirim: {}.
+
+Il file va al telefono.
+File sedang dikirim ke ponsel.
+
+{} file vanno al telefono.
+{} file sedang dikirim ke ponsel.
+
+Troppi file per un archivio.
+Terlalu banyak file untuk satu arsip.
+
+Non si legge {}.
+Tidak bisa membaca {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Terlalu besar untuk arsip (di atas 512 MB).
+
+Non si scrive l'archivio qui.
+Tidak bisa menulis arsip di sini.
+
+Nessun testo in questi file.
+Tidak ada teks di file ini.
+
+Troppo grande (oltre 512 MB).
+Terlalu besar (di atas 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Tidak ada teks terbaca (mungkin hasil pindaian).
+
+Testo copiato, ma non si salva qui.
+Teks disalin, tetapi tidak bisa disimpan di sini.
+
+{} parole copiate negli appunti e in {}.
+{} kata disalin ke papan klip dan ke {}.
+
+{} parole copiate negli appunti.
+{} kata disalin ke papan klip.
+
+il sistema non si mette in pausa
+sistem tidak bisa dijeda
+
+il programma non c'è più
+program sudah tidak ada
+
+Scrivi un nome
+Masukkan nama
+
+Al massimo 63 caratteri
+Maksimal 63 karakter
+
+Non può iniziare o finire con un trattino
+Tidak boleh diawali atau diakhiri tanda hubung
+
+Solo lettere senza accenti, cifre e trattini
+Hanya huruf tanpa aksen, angka, dan tanda hubung
+
+dispositivo non trovato
+perangkat tidak ditemukan
+
+non si può scrivere in Scaricati
+tidak bisa menulis ke Unduhan
+
+disco pieno
+disk penuh
+
+lettura non riuscita
+gagal membaca
+
+Sospensione non riuscita
+Tidak bisa tidur
+
+L'app si è chiusa per un errore.
+Aplikasi keluar karena kesalahan.
+
+Non è un file torrent valido.
+Bukan file torrent yang valid.
+
+Il link magnet non è valido.
+Tautan magnet tidak valid.
+
+Non si scarica: {}
+Tidak bisa mengunduh: {}
+
+Il server risponde con l'errore {}.
+Server menjawab dengan kesalahan {}.
+
+Un file scaricato è più corto di prima.
+File yang diunduh lebih pendek dari sebelumnya.
+
+Non si scrive sul disco: {}
+Tidak bisa menulis ke disk: {}
+
+Questo torrent non si può leggere.
+Torrent ini tidak bisa dibaca.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Perlu {} kosong di disk, tersedia {}.
+
+Il download è finito: è in Scaricati.
+Unduhan selesai: ada di Unduhan.
+
+{} · {} · {} connessi
+{} · {} · {} terhubung
+
+{} · {} · {} connessi{}
+{} · {} · {} terhubung{}
+
+Finito · {} · condivido a {}
+Selesai · {} · berbagi {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Klien torrent justOS. Mencari karya bebas di Internet Archive, membuka tautan magnet dan file .torrent, juga dari browser, serta melanjutkan unduhan setelah mulai ulang. File masuk ke Unduhan. Sudah bagian dari sistem: memasangnya hanya mengaktifkan, tanpa mengunduh apa pun. Belum mengenkripsi lalu lintas dan belum menerima koneksi masuk.
+
+Aggiornamento disponibile
+Pembaruan tersedia
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} sudah keluar: ada di rilis GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} sudah keluar: komputer ini tidak dimulai dari disk dengan slot, jadi pasang secara manual.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} siap dipasang: lihat di Tentang Komputer Ini.
+
+nessun aggiornamento di sistema
+tidak ada pembaruan sistem
+
+sto già aggiornando
+sedang memperbarui
+
+justOS {} è pronto
+justOS {} sudah siap
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Berjalan saat mulai ulang berikutnya: mulai ulang kapan saja.
+
+Aggiornamento di sistema non riuscito
+Pembaruan sistem gagal
+
+Campo minato
+Minesweeper
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Angka menunjukkan jumlah ranjau yang menyentuh kotak. Klik untuk membuka, klik kanan (atau F) untuk menaruh bendera. Tiga level: Mudah, Sedang, dan Sulit. Langkah pertama tidak pernah ranjau.
+
+Partita
+Permainan
+
+Livello
+Level
+
+Nuova partita
+Permainan Baru
+
+Metti o togli la bandierina
+Taruh atau Cabut Bendera
+
+Facile
+Mudah
+
+Difficile
+Sulit
+
+Hai vinto!
+Anda menang!
+
+Boom!
+Duar!
+
+In {} secondi
+Dalam {} detik
+
+Mancavano {} celle
+Masih tersisa {} kotak
+
+Clic per un'altra partita
+Klik untuk main lagi
+
+Disegno
+Gambar
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Pensil, kuas, dan penghapus dalam tiga ukuran, garis, persegi panjang dan lingkaran, ember cat untuk mengisi area, serta palet empat belas warna. Urungkan langkah terakhir dan simpan gambar di folder Gambar, tempat aplikasi Foto membukanya.
+
+Cerchio
+Lingkaran
+
+Riempi
+Isi
+
+ in Immagini
+ di Gambar
+
+Salvato come «{}»
+Disimpan sebagai “{}”
+
+Salvato{} come «{}»
+Disimpan{} sebagai “{}”
+
+Aperto «{}»
+“{}” dibuka
+
+Non è un'immagine QOI
+Bukan gambar QOI
+
+Disegno apre le immagini QOI
+Gambar membuka gambar QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Geser semua ubin dengan tombol panah: saat dua ubin berangka sama bersentuhan, keduanya menjadi satu bernilai dua kali lipat. Setiap langkah memunculkan ubin baru. Bisakah Anda mencapai 2048? Skor terbaik disimpan.
+
+PUNTI
+SKOR
+
+RECORD
+TERBAIK
+
+Unisci le tessere fino a 2048
+Gabungkan ubin sampai 2048
+
+Continua per un punteggio più alto
+Lanjutkan untuk skor lebih tinggi
+
+Premi un tasto freccia
+Tekan tombol panah
+
+Fine partita
+Permainan Usai
+
+{} punti
+{} poin
+
+Invio per ricominciare
+Enter untuk mulai lagi
+
+Serpente
+Ular
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Permainan ular klasik: kendalikan dengan tombol panah, spasi untuk jeda. Makin banyak apel dimakan, ular makin panjang dan cepat.
+
+Pronto?
+Siap?
+
+Premi una freccia per partire
+Tekan tombol panah untuk mulai
+
+Spazio per riprendere
+Spasi untuk lanjut
+
+{} mele
+{} apel
+
+Invio o clic per ricominciare
+Enter atau klik untuk mulai lagi
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Setiap permainan baru dan hanya punya satu solusi. Tiga tingkat kesulitan, pensil untuk catatan, kesalahan ditandai merah, dan penghitung waktu.
+
+TEMPO
+WAKTU
+
+Errori: {}
+Kesalahan: {}
+
+Matita: sì
+Pensil: ya
+
+Matita: no
+Pensil: tidak
+
+Risolto!
+Terpecahkan!
+
+In {}:{} con {} errori
+Dalam {}:{} dengan {} kesalahan
+
+Clic per una nuova partita
+Klik untuk permainan baru
+
+Tris
+Tic-Tac-Toe
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Sejajarkan tiga X sebelum justOS menyejajarkan tiga O. Di level Mudah komputer sesekali salah; di level Sulit tidak pernah kalah.
+
+Pareggio
+Seri
+
+Vince justOS
+justOS menang
+
+Tocca a te (X)
+Giliran Anda (X)
+
+justOS ci pensa…
+justOS sedang berpikir…
+
+vuota
+kosong
+
+gestito
+dikelola
+
+alle
+pukul
+
+ieri
+kemarin
+
+oggi
+hari ini
+
+collegato
+terhubung
+
+associato
+dipasangkan
+
+tastiera
+keyboard
+
+mouse
+mouse
+
+dispositivo
+perangkat
+
+cuffie
+headphone
+
+Mouse
+Mouse
+
+Tastiera e mouse
+Keyboard dan mouse
+
+Cuffie o cassa
+Headphone atau speaker
+
+aperta
+terbuka
+
+disponibile
+tersedia
+
+installato
+terpasang
+
+scaricato
+diunduh
+
+scarico
+mengunduh
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Apel {}   ·   Terbaik {}
+
+TEMPO DEL GIRO
+WAKTU PUTARAN
+
+TOTALE
+TOTAL
+
+Ho guardato in {} cartelle.
+Sudah melihat {} folder.
+
+PIN
+PIN
+
+{} in pausa
+{} dijeda
+
+memoria
+memori
+
+batteria
+baterai
+
+Abbinato a «{}»
+Dipasangkan dengan “{}”
+
+romperebbe
+akan merusak
+
+disco
+disk
+
+altro
+lainnya
+
+formattazione
+pemformatan
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Sistem bersih: Point, File, dan Manajemen Disk. Segera: peta ruang disk, versi sebelumnya dari file, dan pencopotan menyeluruh.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords untuk bermain (akor, tuner, metronom, dan mode panggung), Audacity untuk merekam dan menyunting audio, MuseScore untuk menulis partitur.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, Penampil Dokumen, Xournal++ untuk catatan tulisan tangan, dan Tesseract untuk teks dalam gambar. Segera: mode Fokus dengan timer Pomodoro, desktop yang disimpan sebagai sesi, dan anotasi pada tangkapan layar.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Maju
+
+India
+India
+
+Mine {}
+Ranjau {}
+
+Salvato in Immagini come «{}»
+Disimpan di Gambar sebagai “{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Anda {}  ·  Seri {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Punya mesin sendiri, ditulis dalam Rust bersama sistem: gaya modern, gambar, formulir, dan skrip halaman, termasuk aplikasi web. Dengan tab, markah, riwayat, pencarian di halaman, mode baca, zoom, dan unduhan; iklan dan pemberitahuan cookie diblokir sebelum dimuat. Video tidak diputar di halaman: satu klik mengunduhnya.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+tidak pernah
+
+consentita
+diizinkan
+
+consentite
+diizinkan
+
+negata
+ditolak
+
+negate
+ditolak
+
+telefono
+ponsel
+
+altri
+lainnya
+
+{} · {} core
+{} · {} inti
+
+{} × {} · {} monitor
+{} × {} · {} monitor
+
+{} min
+{} mnt
+
+{} min {} s
+{} mnt {} dtk
+
+Aggiungo…
+Menambahkan…
+
+In Immagini: {}
+Di Gambar: {}
+
+In Immagini › Ritagli
+Di Gambar › Potongan
+
+l'id va scritto in minuscolo, senza spazi
+ID harus huruf kecil, tanpa spasi
+
+Alpe di Siusi
+Seiser Alm
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Buka JustOS Connect di ponsel, di jaringan Wi-Fi yang sama, lalu ketuk komputer ini.
+
+Accendi Connect per collegare un telefono.
+Nyalakan Connect untuk menghubungkan ponsel.
+
+L'app per Android: justos.dev/connect
+Aplikasi Android: justos.dev/connect
+
+Bem-vindo.txt
+Selamat datang.txt
+
+Nessuna rete trovata.
+Tidak ada jaringan ditemukan.
+
+chiavetta USB
+stik USB
+
+scheda di memoria
+kartu memori
+
+un disco esterno
+disk eksternal
+
+{}/Disegno {}.qoi
+{}/Gambar {}.qoi
+
+Disegno.qoi
+Gambar.qoi
+
+{} app consentita
+{} aplikasi diizinkan
+
+{} app consentite
+{} aplikasi diizinkan
+
+{} negata
+{} ditolak
+
+{} negate
+{} ditolak
+
+{} app consentita, {} negata
+{} aplikasi diizinkan, {} ditolak
+
+{} app consentita, {} negate
+{} aplikasi diizinkan, {} ditolak
+
+{} app consentite, {} negata
+{} aplikasi diizinkan, {} ditolak
+
+{} app consentite, {} negate
+{} aplikasi diizinkan, {} ditolak
+
+Visualizzatore di documenti
+Penampil Dokumen
+
+Solitario
+Solitaire
+
+App Android
+Aplikasi Android
+
+@Shift+
+Shift+
+
+@Space
+Spasi
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Atas
+
+@Down
+Bawah
+
+@Left
+Kiri
+
+@Right
+Kanan
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Mengirim
+
+@Receiving
+Menerima
+
+@Sent
+Terkirim
+
+@Latest
+Terbaru
+
+@to
+ke
+
+@app allowed
+aplikasi diizinkan
+
+@apps allowed
+aplikasi diizinkan
+
+@denied
+ditolak
+
+@First
+Pertama
+
+@Last
+Terakhir
+
+@of
+dari
+
+@at
+pukul
+
+@lunedì
+Senin
+
+@martedì
+Selasa
+
+@mercoledì
+Rabu
+
+@giovedì
+Kamis
+
+@venerdì
+Jumat
+
+@sabato
+Sabtu
+
+@domenica
+Minggu
+
+@letter0
+Sn
+
+@letter1
+Sl
+
+@letter2
+Rb
+
+@letter3
+Km
+
+@letter4
+Jm
+
+@letter5
+Sb
+
+@letter6
+Mg
+
+@gennaio
+Januari
+
+@febbraio
+Februari
+
+@marzo
+Maret
+
+@aprile
+April
+
+@maggio
+Mei
+
+@giugno
+Juni
+
+@luglio
+Juli
+
+@agosto
+Agustus
+
+@settembre
+September
+
+@ottobre
+Oktober
+
+@novembre
+November
+
+@dicembre
+Desember
+
+@app File
+File
+
+@reminders
+Coba aplikasi justOS\nPilih wallpaper di Pengaturan\n[x] Mulai justOS\n
+
+@notes welcome
+Selamat datang di Catatan\n\nTulis ide Anda di sini: baris pertama menjadi judul dan semuanya tersimpan sendiri.\n\nBeberapa pintasan:\n• Ctrl+N catatan baru\n• Ctrl+F cari semua catatan\n• Ctrl+L daftar berpoin\n• Ctrl+P sematkan catatan di atas\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} dipasang dari sini, dari rilis di GitHub.
+
+Scarico {} di {}…
+Mengunduh {} dari {}…
+
+Aspetto l'altra installazione…
+Menunggu pemasangan lain…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} dipasang dari sini, dari rilis di GitHub
+
+Chiavetta: formato non letto
+Stik USB: format tidak dikenal
+
+La chiavetta non risponde
+Stik USB tidak merespons
+
+Il computer non è collegato a internet.
+Komputer tidak terhubung ke internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Jaringan tidak merespons saat mencari alamat (DNS).
+
+Non esiste un sito con questo indirizzo.
+Tidak ada situs di alamat ini.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Sambungan aman gagal. Periksa juga tanggal dan waktu.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} sudah terbit: pasang dari Tentang Komputer Ini.
+
+{}: in uso dal sistema
+{}: sedang dipakai sistem
+
+Conferma MBR
+Konfirmasi MBR
+
+Conferma
+Konfirmasi
+
+Formatta
+Format
+
+Inizializza MBR
+Inisialisasi MBR
+
+Verifica
+Periksa
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Peringatan: semua data di disk ini akan dihapus (tabel MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Peringatan: semua data di disk ini akan dihapus (volume JustFS baru).
+
+Impossibile smontare: {}
+Tidak bisa melepas: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR dibuat dan diformat ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR dibuat, pemformatan gagal ({})
+
+{}: tabella MBR creata
+{}: tabel MBR dibuat
+
+{}: disco azzerato e montato come {}:
+{}: disk dihapus dan dipasang sebagai {}:
+
+{}: formattazione fallita ({})
+{}: pemformatan gagal ({})
+
+{}: nessun problema trovato
+{}: tidak ada masalah
+
+{}: {} problemi trovati
+{}: {} masalah ditemukan
+
+{}: verifica non riuscita ({})
+{}: pemeriksaan gagal ({})
+
+{}: ottimizzati {}
+{}: {} di-trim
+
+{}: TRIM non supportato
+{}: TRIM tidak didukung
+
+{}: TRIM non riuscito ({})
+{}: TRIM gagal ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Disk yang dipilih berubah: operasi dibatalkan.
+
+Intro di avvio
+Intro saat mulai
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Layar pembuka justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasik
+
+Minimale
+Minimal
+
+Logo
+Logo
+
+1 min
+1 mnt
+
+3 min
+3 mnt
+
+10 min
+10 mnt
+
+30 min
+30 mnt
+
+1 ora
+1 jam
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Mematikan layar dan menidurkan komputer saat tidak ada aktivitas, dengan waktu terpisah untuk baterai dan adaptor daya.
+
+Alimentatore collegato
+Adaptor daya terhubung
+
+A batteria
+Memakai baterai
+
+Rete elettrica
+Listrik PLN
+
+Stato attuale del computer
+Status daya saat ini
+
+In scarica
+Sedang terpakai
+
+Carica
+Terisi penuh
+
+Batteria interna
+Baterai internal
+
+Salute batteria
+Kesehatan baterai
+
+Capacità massima rispetto al nuovo
+Kapasitas maksimum dibanding saat baru
+
+Spegni schermo (batteria)
+Matikan layar (baterai)
+
+Senza attività a batteria
+Saat diam dengan baterai
+
+Sospendi (batteria)
+Tidur (baterai)
+
+Mette il computer in sospensione
+Menidurkan komputer
+
+Spegni schermo (corrente)
+Matikan layar (adaptor)
+
+Senza attività collegato alla rete
+Saat diam dengan adaptor daya
+
+Sospendi (corrente)
+Tidur (adaptor)
+
+Ripristina le impostazioni
+Atur ulang pengaturan
+
+Inizializza justOS
+Hapus justOS
+
+Cancella e riavvia
+Hapus dan mulai ulang
+
+Inizializza
+Hapus
+
+File, app e reti restano
+File, aplikasi, dan jaringan tetap ada
+
+Cancella file, app installate, reti e impostazioni
+Menghapus file, aplikasi terpasang, jaringan, dan pengaturan
+
+Non si può annullare: premi ancora
+Tidak bisa diurungkan: tekan lagi
+
+Premi ancora per confermare
+Tekan lagi untuk konfirmasi
+
+Aggiornamento sulla chiavetta
+Pembaruan di stik USB
+
+Torna a {}
+Kembali ke {}
+
+Batteria {}%
+Baterai {}%
+
+justOS {} è cambiato
+justOS {} telah berubah
+
+questo computer non è partito da un disco con le due copie del sistema
+komputer ini tidak mulai dari disk dengan dua salinan sistem
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+dengan Secure Boot aktif, versi ini dipasang dari stik USB
+
+la release {} non ha i file per aggiornare da qui
+rilis {} tidak punya file untuk memperbarui dari sini
+
+{}: il download non è riuscito ({})
+{}: unduhan gagal ({})
+
+{} non corrisponde alla somma della release
+{} tidak cocok dengan checksum rilis
+
+l'archivio dei file è danneggiato
+arsip file rusak
+
+non riesco a salvare {}: {}
+tidak bisa menyimpan {}: {}

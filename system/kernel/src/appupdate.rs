@@ -571,7 +571,7 @@ pub fn check() -> Result<usize, String> {
         install_ready(&src, false);
     } else if !fresh.is_empty() {
         let what = if fresh.len() == 1 { format!("È disponibile una nuova versione di {}.", fresh[0]) } else { format!("{} app hanno una nuova versione.", fresh.len()) };
-        notify("Aggiornamenti disponibili", &format!("{what} Aprile dal Negozio."));
+        notify("Aggiornamenti disponibili", &format!("{what} Apri il Negozio."));
     }
     // Debian's packages, in a thread of their own: the archive's index is
     // big, and dpkg takes its time.

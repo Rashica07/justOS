@@ -293,3 +293,11 @@ LGPL-2.1 o successiva, qui usata con la GPL-3.0) e, per H.264, in OpenH264
 (https://github.com/cisco/openh264, (c) Cisco Systems, licenza BSD a 2
 clausole: `src/h264/openh264-LICENSE.txt`). I nomi degli autori sono in testa
 ai due file.
+
+## Noto Sans CJK, Hebrew, Thai, Devanagari, Bengali
+
+I glifi di `rootfs/system/gui/asia.bin` (da `tools/assets/gen_asia.py`) sono
+rasterizzati da Noto Sans CJK (https://github.com/notofonts/noto-cjk),
+Copyright 2014-2021 Adobe, e da Noto Sans Hebrew, Thai, Devanagari e
+Bengali, Copyright The Noto Project Authors. SIL Open Font License 1.1
+(testo completo nella sezione Allo qui sopra).

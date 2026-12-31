@@ -251,8 +251,9 @@ impl Fonts {
             return Self::find(&f.faces[i], ch).map(|g| (g, letters));
         }
         let face = &self.faces[index];
-        if extra::world(ch) && Self::exact(face, ch).is_none() && !crate::emoji::invisible(ch) && !crate::emoji::has(ch) {
-            let place = extra::WORLD.get().and_then(|f| self.beside(f, index));
+        let other = extra::of(ch).filter(|_| Self::exact(face, ch).is_none() && !crate::emoji::invisible(ch) && !crate::emoji::has(ch));
+        if let Some(other) = other {
+            let place = other.get().and_then(|f| self.beside(f, index));
             if let Some(g) = place.and_then(|(f, i)| Self::exact(&f.faces[i], ch)) {
                 return Some((g, place));
             }
@@ -539,8 +540,8 @@ impl Fonts {
         // A Persian letter by itself: a cell knows nothing of its neighbours.
         let place = if rtl::ours(ch) {
             self.letters(index, true)
-        } else if extra::world(ch) && Self::exact(&self.faces[index], ch).is_none() {
-            extra::WORLD.get().and_then(|f| self.beside(f, index))
+        } else if let Some(other) = extra::of(ch).filter(|_| Self::exact(&self.faces[index], ch).is_none()) {
+            other.get().and_then(|f| self.beside(f, index))
         } else {
             None
         };

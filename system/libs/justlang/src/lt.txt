@@ -1,0 +1,8147 @@
+# lt: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Šio kompiuterio paskyra
+
+Utente
+Naudotojas
+
+Togli dalla scrivania
+Pašalinti iš darbalaukio
+
+Aggiungi alla scrivania
+Pridėti į darbalaukį
+
+Impostazioni di sistema…
+Sistemos nuostatos…
+
+Schermata
+Ekrano nuotrauka
+
+Blocca schermo
+Užrakinti ekraną
+
+Sospendi
+Užmigdyti
+
+Rilascia qui
+Numeskite čia
+
+Con JustOS Link
+Su JustOS Link
+
+Zip accanto al file
+Zip šalia failo
+
+Negli appunti
+Į iškarpinę
+
+Cerca negli appunti
+Ieškoti iškarpinėje
+
+Quello che copi resta qui, anche dal telefono con Link.
+Tai, ką kopijuojate, lieka čia, net ir iš telefono su Link.
+
+Prova con altre parole.
+Pabandykite kitus žodžius.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter įklijuoja · Del pašalina · sinchronizuojama su Link
+
+Sulla scrivania
+Darbalaukyje
+
+Suggerite
+Siūlomos
+
+Nessun risultato per “{}”
+Pagal „{}“ nieko nerasta
+
+Notifiche
+Pranešimai
+
+Notifica silenziata
+Pranešimas nutildytas
+
+premi un tasto per sbloccare
+paspauskite klavišą, kad atrakintumėte
+
+premi un tasto per entrare
+paspauskite klavišą, kad prisijungtumėte
+
+Bentornato
+Sveiki sugrįžę
+
+Password errata
+Neteisingas slaptažodis
+
+Scrivi la password
+Įveskite slaptažodį
+
+Non connesso
+Neprisijungta
+
+Nessun adattatore
+Nėra adapterio
+
+Disattivato
+Išjungta
+
+Attivo
+Įjungta
+
+Non disturbare
+Netrukdyti
+
+Nessuna musica
+Nėra muzikos
+
+Apri Musica
+Atverti Muziką
+
+Riavvia
+Paleisti iš naujo
+
+Spegni
+Išjungti
+
+In carica
+Įkraunama
+
+Carica bassa
+Senka akumuliatorius
+
+Batteria
+Akumuliatorius
+
+Alimentazione
+Maitinimas
+
+Corrente
+Prijungta prie tinklo
+
+Nessuna batteria
+Nėra akumuliatoriaus
+
+Programmi aperti · metti in pausa quelli che non usi
+Veikiančios programos · pristabdykite nenaudojamas
+
+Nessun programma in esecuzione
+Nėra veikiančių programų
+
+Le app di sistema non si mettono in pausa.
+Sistemos programų pristabdyti negalima.
+
+Gestione attività…
+Užduočių tvarkytuvė…
+
+Nessuna notifica
+Pranešimų nėra
+
+Le notifiche che arrivano restano qui.
+Gauti pranešimai lieka čia.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (slinkite, kad matytumėte daugiau)
+
+Reti disponibili
+Pasiekiami tinklai
+
+Nessuna rete trovata
+Tinklų nerasta
+
+Il Bluetooth è disattivato
+„Bluetooth“ išjungta
+
+Nessun dispositivo
+Įrenginių nėra
+
+Impostazioni Wi-Fi…
+Wi-Fi nuostatos…
+
+Impostazioni Bluetooth…
+„Bluetooth“ nuostatos…
+
+Spegnere il computer?
+Išjungti kompiuterį?
+
+Le app aperte verranno chiuse.
+Atvertos programos bus užvertos.
+
+Windows non è pronto
+Windows neparengta
+
+{} si apre da solo
+{} atsivers savaime
+
+Calcolo il tempo che manca…
+Skaičiuojamas likęs laikas…
+
+Riprova
+Bandyti dar kartą
+
+Da {}
+Iš {}
+
+Installata
+Įdiegta
+
+Download in corso
+Atsiunčiama
+
+Solo questa volta
+Tik šį kartą
+
+Ancora
+Dar kartą
+
+Trascina per scegliere un'area · Esc per uscire
+Vilkite, kad pažymėtumėte sritį · Esc – išeiti
+
+Fai clic su una finestra · Esc per uscire
+Spustelėkite langą · Esc – išeiti
+
+Fai clic per catturare lo schermo · Esc per uscire
+Spustelėkite, kad nufotografuotumėte ekraną · Esc – išeiti
+
+Ritaglio salvato
+Iškarpa įrašyta
+
+Ritaglio non salvato
+Iškarpa neįrašyta
+
+Batteria al {}%
+Akumuliatorius: {}%
+
+Collega l'alimentatore
+Prijunkite įkroviklį
+
+Pronti da installare
+Parengta įdiegti
+
+Disco quasi pieno
+Diskas beveik pilnas
+
+Connesso
+Prisijungta
+
+Aggiungi widget
+Pridėti valdiklių
+
+Fine
+Atlikta
+
+Widget
+Valdikliai
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Darbalaukyje nebėra vietos: pašalinkite valdiklį arba jį sumažinkite.
+
+Non si può espellere: qualcosa la sta usando.
+Negalima išstumti: kažkas jį naudoja.
+
+Buongiorno
+Labas rytas
+
+Buon pomeriggio
+Laba diena
+
+Buonasera
+Labas vakaras
+
+Buonanotte
+Labanakt
+
+Prossimi eventi
+Artimiausi įvykiai
+
+Nessun evento questa settimana
+Šią savaitę įvykių nėra
+
+Memoria {} su {}
+Atmintis: {} iš {}
+
+Acceso da {} h {} min
+Veikia {} val. {} min.
+
+Con la batteria
+Naudojamas akumuliatorius
+
+Collegata all'alimentatore
+Prijungta prie maitinimo
+
+Quasi scarica
+Beveik išsekęs
+
+Carica sufficiente
+Įkrovos pakanka
+
+Alimentazione di rete
+Maitinimas iš tinklo
+
+Spazio
+Saugykla
+
+Niente in riproduzione
+Niekas negroja
+
+Aggiungi un widget
+Pridėti valdiklį
+
+Clic per aggiungerlo
+Spustelėkite, kad pridėtumėte
+
+Sulla scrivania ci sono già tutti.
+Visi jau yra darbalaukyje.
+
+Applicazioni
+Programos
+
+Non installato: {}
+Neįdiegta: {}
+
+Nessuna app può aprire questo tipo di file.
+Jokia programa negali atverti šio tipo failo.
+
+Non si è potuto avviare: {}
+Nepavyko paleisti: {}
+
+«{}» si è chiuso per un errore.
+„{}“ užsivėrė dėl klaidos.
+
+Non si è avviato.
+Nepasileido.
+
+non trovo la voce di avvio di Windows
+nerandamas Windows paleidimo įrašas
+
+Non riesco a riavviare in Windows
+Nepavyksta paleisti iš naujo į Windows
+
+Schermata salvata
+Ekrano nuotrauka įrašyta
+
+Schermata non salvata
+Ekrano nuotrauka neįrašyta
+
+Svuota cestino
+Ištuštinti šiukšlinę
+
+Mostra
+Rodyti
+
+Nuova finestra
+Naujas langas
+
+Rimuovi dal dock
+Pašalinti iš doko
+
+Mantieni nel dock
+Palikti doke
+
+Impostazioni del dock…
+Doko nuostatos…
+
+Il Cestino è già vuoto.
+Šiukšlinė jau tuščia.
+
+Cestino svuotato
+Šiukšlinė ištuštinta
+
+Cestino non svuotato
+Šiukšlinė neištuštinta
+
+Esci da schermo intero
+Išeiti iš viso ekrano
+
+Schermo intero
+Visas ekranas
+
+Riduci nel dock\tJust+M
+Sumažinti į doką\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Spartieji klavišai\tJust+K
+
+Chiudi la finestra\tJust+W
+Užverti langą\tJust+W
+
+Chiudi l'app\tJust+Q
+Baigti programą\tJust+Q
+
+Non apre {}.
+Nepavyksta atverti {}.
+
+Nessuna finestra su questo desktop
+Šiame darbalaukyje langų nėra
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Spustelėkite langą, kad jį pasirinktumėte · vilkite į darbalaukį, kad perkeltumėte · Esc – išeiti
+
+Nascondi i widget
+Slėpti valdiklius
+
+Mostra i widget
+Rodyti valdiklius
+
+Cambia sfondo
+Keisti darbalaukio foną
+
+Impostazioni Schermo…
+Vaizduoklio nuostatos…
+
+Info su justOS
+Apie justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Atverkite „Iš Windows į justOS“ su Just+Tarpas
+
+Finestra
+Langas
+
+Chiudi l'app
+Baigti programą
+
+Riduci nel dock
+Sumažinti į doką
+
+Affianca
+Išdėstyti greta
+
+Just+Su, Giù
+Just+Aukštyn, Žemyn
+
+Il primo menu
+Pirmasis meniu
+
+Cerca e apri
+Ieškoti ir atverti
+
+Desktop e finestre
+Darbalaukiai ir langai
+
+Finestra successiva
+Kitas langas
+
+Queste scorciatoie
+Šie spartieji klavišai
+
+Blocca
+Užrakinti
+
+Mostra la scrivania
+Rodyti darbalaukį
+
+Emoji e simboli
+Jaustukai ir simboliai
+
+Cronologia degli appunti
+Iškarpinės istorija
+
+Istantanea dello schermo
+Ekrano nuotrauka
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Laikykite Just, kad juos pamatytumėte
+
+Saluto
+Pasveikinimas
+
+Eventi
+Įvykiai
+
+Il saluto e la data
+Pasveikinimas ir data
+
+Oggi, o tutto il mese
+Šiandien arba visas mėnuo
+
+Memoria, rete e da quanto è acceso
+Atmintis, tinklas ir veikimo laikas
+
+Il brano che suona, con i comandi
+Grojama daina su valdymo mygtukais
+
+L'ultima nota
+Naujausias užrašas
+
+Le cose da fare
+Jūsų užduotys
+
+La carica della batteria
+Akumuliatoriaus įkrova
+
+Lo spazio libero dei dischi
+Laisva vieta diskuose
+
+Le app di una cartella del launchpad
+Paleidimo skydelio aplanko programos
+
+Piccolo
+Mažas
+
+Medio
+Vidutinis
+
+Grande
+Didelis
+
+justOS si è dovuto fermare
+justOS turėjo sustoti
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Įvyko problema, kurios sistema pati negali išspręsti.
+
+Spegni e riaccendi il computer.
+Išjunkite kompiuterį ir vėl įjunkite.
+
+Tramonto
+Saulėlydis
+
+Notte
+Naktis
+
+giù
+žemyn
+
+paggiù
+pgdn
+
+Su
+Aukštyn
+
+Giù
+Žemyn
+
+Sinistra
+Kairėn
+
+Destra
+Dešinėn
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} nėra aplankas
+
+{}: non si può spostare un volume
+{}: tomo perkelti negalima
+
+{} non c'è più
+{} nebėra
+
+{} non può andare dentro sé stessa
+{} negali būti perkeltas į save patį
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Užrašai
+
+Promemoria
+Priminimai
+
+Foto
+Nuotraukos
+
+Negozio
+Parduotuvė
+
+Impostazioni
+Nuostatos
+
+Gestione attività
+Užduočių tvarkytuvė
+
+Terminale
+Terminalas
+
+Tastiera su schermo
+Ekrano klaviatūra
+
+Lente d'ingrandimento
+Didinamasis stiklas
+
+Strumento di cattura
+Iškarpų įrankis
+
+Registratore di suoni
+Garso įrašytuvas
+
+Da Windows a justOS
+Iš Windows į justOS
+
+Produttività
+Produktyvumas
+
+Multimedia
+Multimedija
+
+Giochi
+Žaidimai
+
+Sviluppatori
+Kūrėjams
+
+Ufficio
+Raštinė
+
+Creatività
+Kūryba
+
+Internet
+Internetas
+
+Strumenti
+Įrankiai
+
+Altre
+Kita
+
+Le app per macOS non funzionano su justOS.
+macOS programos justOS neveikia.
+
+Si sta avviando: la finestra arriva tra poco.
+Paleidžiama: langas netrukus pasirodys.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox jau atverta: atverkite adresą joje arba ją užverkite ir bandykite dar kartą.
+
+Serve Firefox per aprire le pagine web.
+Tinklalapiams atverti reikia Firefox.
+
+Si avvia con Wine…
+Paleidžiama su Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine nepavyko to paleisti.
+
+Un'altra installazione è ancora in corso.
+Dar vykdomas kitas diegimas.
+
+L'installazione non è riuscita (codice {}).
+Įdiegti nepavyko (kodas {}).
+
+L'installazione non è partita.
+Diegimas neprasidėjo.
+
+Installo «{}»…
+Diegiama „{}“…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Šiam Windows failui atverti reikia Wine, kurios šioje sistemoje nėra.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Šios rūšies AppImage (pirmoji, jau pasenusi) justOS neatsiveria.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Norėdami atverti AppImage, pirmiausia nukopijuokite jį į aplanką, esantį Home.
+
+Si estrae, ci vuole un po'…
+Išskleidžiama, tai šiek tiek užtruks…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Šis AppImage nepasileido: justOS reikia Wayland programų be FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Šiame .desktop faile nenurodyta, kurią programą paleisti.
+
+Il programma «{}» non è in questo sistema.
+Programos „{}“ šioje sistemoje nėra.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox jau atverta: atverkite puslapį joje (Ctrl+O) arba ją užverkite ir bandykite dar kartą.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp pataisos justOS neveikia: reikia atnaujintinos programos su jos diegimo programa.
+
+I pacchetti .msix non funzionano su justOS.
+.msix paketai justOS neveikia.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Iš {} gauta iškarpinė
+
+Link aperto da {}
+Iš {} atverta nuoroda
+
+vuole collegarsi a questo computer
+nori prisijungti prie šio kompiuterio
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Įveskite šį kodą telefone. Jei tai buvote ne jūs, atmeskite.
+
+Scrivi lettere, tesi e documenti Word.
+Rašykite laiškus, baigiamuosius darbus ir Word dokumentus.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice tekstų rengyklė: atveria ir įrašo Microsoft Word (.docx, .doc) ir OpenDocument failus su stiliais, lentelėmis, paveikslais ir PDF. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Retušuokite nuotraukas ir pieškite, kaip Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 taiso nuotraukas ir paveikslus: sluoksniai, kaukės, filtrai, teptukai, tekstas; atveria Photoshop failus (.psd). Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektorinė grafika: logotipai, piktogramos, iliustracijos.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape piešia vektorinę grafiką ir įrašo SVG, PDF bei PNG, kaip Illustrator. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D modeliavimas, animacija ir atvaizdavimas.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modeliuoja, lipdo, animuoja ir atvaizduoja 3D (EEVEE ir Cycles), turi mazgus, simuliacijas ir vaizdo montavimą. Tai oficialus leidinys iš blender.org, patikrintas pagal SHA-256 sumą; piešia procesoriumi (Mesa llvmpipe), todėl veikia ir be vaizdo plokštės. EEVEE reikia bent 4 GB atminties.
+
+Apre le app Android (.apk) con un doppio clic.
+Atveria Android programas (.apk) dukart spustelėjus.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Įdiegia Android Translation Layer: Android vykdymo aplinką (ART) su karkasu, perrašytu ant GTK 4, todėl kiekviena Android programa atsiveria justOS lange kaip ir kitos. Įdiegus, .apk failas atveriamas dukart spustelėjus. Gaunama iš Alpine Linux paketų, patikrintų pagal parašus. Daug programų naudoja Android dalis, kurių dar nėra: tokios užsiveria su pranešimu.
+
+Cerca gli accordi, trasponili e suona.
+Raskite akordus, transponuokite juos ir grokite.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustApps programa muzikantams, skirta justOS: randa dainos akordus Ultimate Guitar ir Accordi e Spartiti, rodo juos virš žodžių, transponuoja (tonacija ir capo), užrašo kaip C D E arba Do Re Mi ir saugo dainas bibliotekoje. Parašyta justScript: Parduotuvė ją atsiunčia iš savo saugyklos aplanko justos/.
+
+Le clip migliori di una live, dalla chat.
+Geriausi transliacijos klipai pagal jos pokalbį.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Įklijuokite Twitch vaizdo įrašo nuorodą: JustClip perskaito pokalbį, randa akimirkas, kai jis užverda (juokas, ažiotažas, jaustukai, didžiosios raidės), ir su FFmpeg, kurį įdiegia Parduotuvė, sukuria horizontalius arba vertikalius jų klipus. Parašyta justScript: Parduotuvė ją atsiunčia iš savo saugyklos aplanko justos/.
+
+Converti video, audio, immagini e documenti.
+Konvertuokite vaizdo, garso, paveikslų ir dokumentų failus.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Pasirinkite failą ir norimą formatą: JustConvert garsui ir vaizdui naudoja FFmpeg, paveikslams – ImageMagick, dokumentams – Pandoc ir LibreOffice, o JSON ir CSV konvertuoja pati. Ji pasako, kurių programų trūksta, o Parduotuvė jas įdiegia. Parašyta justScript: Parduotuvė ją atsiunčia iš savo saugyklos aplanko justos/.
+
+Un assistente AI che lavora nei tuoi progetti.
+DI asistentas, dirbantis jūsų projektuose.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Paprašykite JustCode perskaityti, parašyti ar pataisyti projekto failus: ji naudoja jūsų pasirinktą modelį (Gemini, Groq, OpenRouter, OpenAI ar suderinamą serverį) su jūsų raktu, o kiekvieną pakeitimą ir komandą pirmiausia patvirtinate jūs. Parašyta justScript: Parduotuvė ją atsiunčia iš savo saugyklos aplanko justos/.
+
+La posta elettronica, con calendario e rubrica.
+El. paštas su kalendoriumi ir adresatais.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird skaito ir rašo bet kurios paskyros (Gmail, Outlook, savos) laiškus, turi filtrus, kalendorių ir adresatus. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Legge PDF e documenti da stampare.
+Skaito PDF ir spausdintinus dokumentus.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince atveria PDF, PostScript, DjVu ir komiksus (.cbz), turi paiešką, žymeles ir anotacijas. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Lengvos skaičiuoklės; atveria Excel failus.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric yra greita skaičiuoklė: formulės, diagramos; atveria ir įrašo Excel failus (.xlsx, .xls). Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Appunti a mano e firme sui PDF.
+Ranka rašyti užrašai ir parašai ant PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ leidžia rašyti ranka ir pasirašyti ar rašyti ant PDF. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Un editor di testo semplice e veloce.
+Paprasta ir greita tekstų rengyklė.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad atveria ir taiso tekstinius failus, turi korteles, paiešką ir kodo spalvinimą. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Lengva aplinka kodui rašyti.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany leidžia rašyti kodą dešimtimis kalbų su spalvinimu, užbaigimu ir kompiliavimu. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Trasferisce file con FTP e SFTP.
+Perduoda failus per FTP ir SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla prijungia kompiuterį prie FTP, FTPS ar SFTP serverio ir kopijuoja failus abiem kryptimis. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Controlla da qui un altro computer.
+Valdykite kitą kompiuterį iš čia.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina atveria kito kompiuterio darbalaukį per RDP (Windows), VNC ar SSH. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Guarda le foto, veloce.
+Greitai peržiūrėkite nuotraukas.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto rodo aplanko paveikslus vieną po kito, visame ekrane arba miniatiūromis. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Oltre ottanta solitari con le carte.
+Daugiau nei aštuoniasdešimt kortų pasjansų.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider ir dar aštuoniasdešimt pasjansų. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Labai greitai ieško teksto tūkstančiuose failų.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep ieško reguliariojo reiškinio kiekviename aplanko faile, paisydamas .gitignore. Pavyzdys: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Randa failus ir aplankus pagal pavadinimą.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Paprasta ir greita find alternatyva. Pavyzdys: fd .txt
+
+Mostra i file con i colori della sintassi.
+Rodo failus su sintaksės spalvomis.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Kaip cat, tik su sintaksės paryškinimu ir eilučių numeriais. Pavyzdys: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Spalvota šešioliktainė peržiūra.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Rodo dvejetainį failo turinį šešioliktainiu formatu, spalvinant pagal baito rūšį.
+
+Trova e sostituisci, facile.
+Paprastas radimas ir keitimas.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Keičia tekstą failuose paprasta sintakse. Pavyzdys: sd senas naujas file.txt
+
+Ricerca approssimata interattiva.
+Interaktyvi apytikslė paieška.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Rašant filtruoja teksto sąrašus. Pavyzdys: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Šveicariškas JSON peiliukas.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Skaito, filtruoja ir pertvarko JSON duomenis iš komandų eilutės.
+
+jq per YAML, JSON e XML.
+jq, skirtas YAML, JSON ir XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Skaito ir taiso YAML, JSON, XML ir TOML failus.
+
+Richieste web dal terminale.
+Žiniatinklio užklausos iš terminalo.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Draugiškas HTTP klientas: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Skaitykite Markdown terminale.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Rodo Markdown failus su antraštėmis, sąrašais ir spalvomis. Pavyzdys: glow README.md
+
+Quanto spazio occupano le cartelle.
+Kiek vietos užima aplankai.
+
+Un du più chiaro, con barre: dust sys:/home
+Aiškesnis du su juostomis: dust sys:/home
+
+Conta le righe di codice.
+Skaičiuoja kodo eilutes.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Projekto statistika pagal kalbas: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Šiuolaikiškas failų sąrašas.
+
+Come ls, con colori, icone e albero: eza --tree
+Kaip ls, tik su spalvomis, piktogramomis ir medžiu: eza --tree
+
+Differenze tra file, leggibili.
+Skaitomi failų skirtumai.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Rodo dviejų failų skirtumus su spalvomis ir paryškinimu.
+
+Esempi pratici dei comandi.
+Praktiniai komandų pavyzdžiai.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr puslapiai: trumpi šimtų komandų pavyzdžiai. Pavyzdys: tldr tar
+
+Un editor di testo nel terminale.
+Tekstų rengyklė terminale.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Šiuolaikiška rengyklė su pelės palaikymu ir įprastais klavišų deriniais (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Failų tvarkytuvė terminale.
+
+Sfoglia le cartelle con la tastiera.
+Naršykite aplankus klaviatūra.
+
+La versione Windows di jq.
+jq versija, skirta Windows.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Tas pats jq, sukompiliuotas Windows: justOS jį paleidžia su winrun.
+
+ripgrep compilato per Windows.
+ripgrep, sukompiliuotas Windows.
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep versija, skirta Windows (MinGW).
+
+Registra e modifica l'audio, traccia per traccia.
+Įrašykite ir redaguokite garsą takelis po takelio.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity įrašo iš mikrofono ar garso plokštės, karpo, jungia ir maišo takelius, šalina triukšmą, keičia greitį ir toną bei įrašo WAV, MP3, OGG ir FLAC. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Scrivi spartiti e ascoltali.
+Rašykite natas ir jų klausykitės.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore rašo partitūras bet kuriam instrumentui: natos, akordai, žodžiai, gitaros tabulatūra; groja jas savo garsais, spausdina ir eksportuoja PDF, MusicXML bei MIDI. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Converte e taglia audio e video.
+Konvertuoja ir karpo garsą bei vaizdą.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg konvertuoja beveik bet kokio formato garsą ir vaizdą (MP4, MKV, WebM, MP3, WAV…), karpo, keičia dydį ir atsiunčia transliuojamus vaizdo įrašus. Ji neturi lango: ją naudoja programos (pvz., JustClip ir JustConvert) ir Terminalas. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Converte e ridimensiona le immagini.
+Konvertuoja paveikslus ir keičia jų dydį.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick konvertuoja paveikslus tarp PNG, JPEG, WebP, GIF, TIFF ir kitų formatų, keičia jų dydį, pasuka ir suglaudina. Ji neturi lango: ją naudoja programos (pvz., JustClip ir JustConvert) ir Terminalas. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Konvertuoja dokumentus tarp Markdown, Word ir HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc konvertuoja dokumentus tarp Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX ir daugelio kitų formatų. Ji neturi lango: ją naudoja programos (pvz., JustClip ir JustConvert) ir Terminalas. Iš Debian 13 archyvo, pasirašyta Debian: Parduotuvė taip pat atsiunčia reikalingus paketus ir įdiegia juos su dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Atidenkite visus langelius neužkliudydami minos.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Pieškite ir tapykite pele: teptukai, figūros, spalvos ir dažų kibiras.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Garsusis skaičių galvosūkis: junkite vienodas plyteles iki 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Valgykite obuolius ir aukite neįsikąsdami sau į uodegą.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Kiekvienoje eilutėje, stulpelyje ir langelyje – skaičiai nuo 1 iki 9.
+
+Il gioco del tris contro il computer.
+Kryžiukai-nuliukai prieš kompiuterį.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} norėjo atsiųsti jums {}, bet nepakanka vietos
+
+Registrazione
+Įrašoma
+
+Invia al telefono
+Siųsti į telefoną
+
+Invio a {}
+Siunčiama į {}
+
+Roma
+Roma
+
+Londra
+Londonas
+
+Lisbona
+Lisabona
+
+Parigi
+Paryžius
+
+Berlino
+Berlynas
+
+Zurigo
+Ciurichas
+
+Atene
+Atėnai
+
+Bucarest
+Bukareštas
+
+Mosca
+Maskva
+
+Il Cairo
+Kairas
+
+Pechino
+Pekinas
+
+San Paolo
+San Paulas
+
+parola
+žodis
+
+parole
+žodžiai
+
+carattere
+simbolis
+
+caratteri
+simboliai
+
+riga
+eilutė
+
+righe
+eilutės
+
+processore
+procesorius
+
+processori
+procesoriai
+
+volta
+atitikmuo
+
+volte
+atitikmenys
+
+brano
+daina
+
+brani
+dainos
+
+Invia a {}
+Siųsti į {}
+
+Invia appunti
+Siųsti iškarpinę
+
+Appunti inviati al telefono
+Iškarpinė nusiųsta į telefoną
+
+gli appunti sono vuoti
+iškarpinė tuščia
+
+testo troppo lungo
+tekstas per ilgas
+
+CONNESSI
+PRIJUNGTA
+
+ABBINATI
+SUPORUOTA
+
+batteria {}% in carica
+akumuliatorius {}%, įkraunamas
+
+batteria {}%
+akumuliatorius {}%
+
+guarda lo schermo
+stebi ekraną
+
+elenca i comandi, o ne spiega uno
+išvardija komandas arba vieną paaiškina
+
+elenca i file di una cartella (anche: dir)
+išvardija aplanko failus (taip pat: dir)
+
+cambia la cartella corrente
+pakeičia dabartinį aplanką
+
+mostra un file di testo (anche: type)
+parodo tekstinį failą (taip pat: type)
+
+mostra i byte di un file in esadecimale
+parodo failo baitus šešioliktainiu formatu
+
+riscrive un file con un testo
+perrašo failą tekstu
+
+aggiunge una riga di testo a un file
+prideda teksto eilutę į failą
+
+crea una cartella (anche quelle intermedie)
+sukuria aplanką (ir tarpinius)
+
+elimina un file o una cartella (anche: del)
+ištrina failą ar aplanką (taip pat: del)
+
+rinomina o sposta dentro lo stesso volume
+pervadina arba perkelia tame pačiame tome
+
+copia un file
+kopijuoja failą
+
+elenca i volumi montati
+išvardija prijungtus tomus
+
+elenca dischi e partizioni
+išvardija diskus ir skaidinius
+
+crea un volume JustFS su un disco
+sukuria diske JustFS tomą
+
+cerca errori in un volume
+ieško klaidų tome
+
+smonta un volume (prima di togliere il disco)
+atjungia tomą (prieš išimant diską)
+
+elenca i dispositivi e i loro driver
+išvardija įrenginius ir jų tvarkykles
+
+gestisce i driver
+tvarko tvarkykles
+
+mostra o cambia il layout della tastiera
+parodo arba pakeičia klaviatūros išdėstymą
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adapteris, įrenginiai, porų sudarymas
+
+quanta memoria è in uso
+kiek atminties naudojama
+
+programmi e thread in esecuzione
+veikiančios programos ir gijos
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+laukiantys signalai ir Linux programos gijų kaukės (be pid: programos su laukiančiais signalais)
+
+termina un programma
+baigia programą
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+programos, pristabdytos su Ctrl+Z arba tęsiamos su bg
+
+riprende in primo piano un programma sospeso
+tęsia pristabdytą programą pirmame plane
+
+fa ripartire un programma sospeso senza aspettarlo
+tęsia pristabdytą programą jos nelaukiant
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+ką vykdo kiekvienas procesorius ir programų sukeliami TLB išvalymai
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+kur branduolys laukė užraktų ir kur ilgiausiai laikė savo muteksus
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+kur yra Linux programos gija (biblioteka+poslinkis), imant mėginius; busy: keturios labiausiai užimtos
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+per kelias sekundes (2): kiek laiko kiekvienas procesorius nedirbo, labiausiai užimtos gijos, Linux programų sisteminiai iškvietimai
+
+le porte di messaggi con un nome, e di chi sono
+pavadinti pranešimų prievadai ir kam jie priklauso
+
+cosa possono usare le app fuori dalla loro sandbox
+ką programos gali naudoti už savo smėliadėžės ribų
+
+gli aggiornamenti delle app installate
+įdiegtų programų naujinimai
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS naujinimai: du sistemos lizdai
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI aparatinės programinės įrangos paleidimo įrašai; next: įrašas kitam paleidimui, vieną kartą
+
+installa justOS su un disco di questo computer, cancellandolo
+įdiegia justOS šio kompiuterio diske, jį ištrindama
+
+prova a spostare e copiare file come quando li trascini
+išbando failų perkėlimą ir kopijavimą, kaip juos velkant
+
+avvia un programma (basta anche: <programma>)
+paleidžia programą (tinka ir tiesiog <programa>)
+
+le linee di interrupt e gli interrupt a messaggio
+pertraukčių linijos ir pranešimais signalizuojamos pertrauktys
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+tinklo sąsajos ir adresai; adresas rankiniu būdu arba iš DHCP
+
+manda richieste ICMP echo
+siunčia ICMP echo užklausas
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi tinklai: ieškoti, prisijungti, pamiršti
+
+cerca l'indirizzo di un nome di host
+suranda serverio vardo adresą
+
+scarica dal web (http e https)
+atsiunčia iš žiniatinklio (http ir https)
+
+la somma SHA-256 di un file
+failo SHA-256 suma
+
+informazioni su questo computer
+informacija apie šį kompiuterį
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+akumuliatorius, temperatūros ir aparatinė programinė įranga (ACPI); sim: netikras akumuliatorius sąsajai išbandyti
+
+data e ora
+data ir laikas
+
+il fuso orario e l'ora dalla rete
+laiko juosta ir laikas iš tinklo
+
+da quanto tempo il computer è acceso
+kiek laiko kompiuteris įjungtas
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+sistemos žurnalas, taip pat paskutinio seanso ar strigties; save įrašo jį į USB atmintines
+
+mostra sullo schermo i messaggi di debug
+rodo ekrane derinimo pranešimus
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+rašo Linux programų sisteminius iškvietimus į žurnalą: tik nepavykusius, tik kai kuriuos, tik vienos gijos
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+nuo šiol paleidžiamų Linux programų aplinka
+
+scrive un testo
+išspausdina tekstą
+
+mostra una notifica sulla scrivania
+parodo pranešimą darbalaukyje
+
+rallenta le animazioni della barra (per filmarle)
+sulėtina juostos animacijas (kad būtų galima jas nufilmuoti)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+netikra USB atmintinė darbalaukyje (ekrano nuotraukoms)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+kaip trys pirštai jutikliniame kilimėlyje, pajudinti per dx ir dy µm (į dešinę ir žemyn teigiama); end juos pakelia
+
+mostra il testo degli appunti, o ci mette quello dato
+parodo iškarpinės tekstą arba įdeda ten nurodytą
+
+pulisce lo schermo (anche: cls)
+išvalo ekraną (taip pat: cls)
+
+riavvia il computer (anche: reboot)
+paleidžia kompiuterį iš naujo (taip pat: reboot)
+
+spegne il computer (anche: off)
+išjungia kompiuterį (taip pat: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+užmigdo, palikdama maitinamą atmintį (taip pat: sleep): į RAM (S3) arba neišjungiant maitinimo (s2idle); pažadina klavišas, maitinimo mygtukas arba praėjęs nurodytas sekundžių skaičius
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+įdiegia programą iš Parduotuvės (taip pat: pkg); .deb perduodamas dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian paketai: įdiegia .deb su tuo, ko jam reikia iš Debian archyvo (kaip apt), arba paketą pagal pavadinimą; dukart spustelėjus .deb daroma tas pats, su langu
+
+rimuove un programma installato dal Negozio
+pašalina iš Parduotuvės įdiegtą programą
+
+riproduce un file audio
+atkuria garso failą
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+sugroja natą (be reikšmių: 440 Hz, 500 ms)
+
+mostra o cambia il volume
+parodo arba pakeičia garsumą
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+garso išvestys (garsiakalbiai, Bluetooth ausinės): jas išvardija arba parenka, kur sistema groja
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: netoliese esantys įrenginiai, failai ir tekstai jiems, priima arba atmeta tai, kas atvyksta
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: prijungti ir suporuoti telefonai, kodas naujam suporuoti, failai ir skambinimas telefonui
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+kompiuterio vardas: parodo jį, pakeičia arba patikrina jį siunčiantį DHCP paketą
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+nupiešti tekstai, kurių trūksta sąsajos kalbos kataloge (vertimo testui)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+pirmojo paleidimo sąranka: kiek ji pažengusi, arba pažymi atlikta neklausdama (automatiniams testams)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profiliai (Base, Studio, Dev Kit): kokie yra ir kokie pasirinkti, kiek pažengęs jų programų diegimas; prideda vieną arba pakartoja nepavykusias programas
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+išvardija ekrano skyras, perjungia į vieną, keičia sąsajos dydį arba vaizduoklių išdėstymą
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+kiek kadrų sąsaja nupiešė per paskutinę sekundę; arba nustato didžiausią skaičių per sekundę
+
+<disco> <etichetta>
+<diskas> <etiketė>
+
+<file> <testo>
+<failas> <tekstas>
+
+<host> [numero]
+<serveris> [skaičius]
+
+<nome>
+<pavadinimas>
+
+<percorso>
+<kelias>
+
+<programma> [argomenti]
+<programa> [argumentai]
+
+<testo>
+<tekstas>
+
+<tid>|busy [campioni]
+<tid>|busy [mėginiai]
+
+<titolo> <testo> [icona]
+<antraštė> <tekstas> [piktograma]
+
+[-r] <percorso>
+[-r] <kelias>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[PAVADINIMAS=reikšmė | PAVADINIMAS=]
+
+[add <profilo> | retry]
+[add <profilis> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[komanda]
+
+[idle | ram] [secondi] | check
+[idle | ram] [sekundės] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <diskas> [--yes-erase <kodas>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zona> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <įrašas>]
+
+[nome | check]
+[pavadinimas | check]
+
+[nome]
+[pavadinimas]
+
+[numero]
+[skaičius]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[kelias]
+
+[righe]
+[eilutės]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[sekundės]
+
+[testo]
+[tekstas]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <kartai> | normal
+
+usb <nome> | usb off
+usb <pavadinimas> | usb off
+
+Menu Start
+Pradžios meniu
+
+troppi file
+per daug failų
+
+troppi processi
+per daug procesų
+
+{} ({} file)
+{} (failų: {})
+
+{} file
+Failų: {}
+
+nessuna risposta
+nėra atsakymo
+
+file cambiato
+failas pakeistas
+
+niente da inviare
+nėra ką siųsti
+
+non ricevuto
+negauta
+
+risposta strana
+netikėtas atsakymas
+
+spazio esaurito
+nebėra vietos
+
+Scaricati pieno
+Atsiuntimai pilni
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kompiliatoriai (C, C++, Rust, Go, Java, Python, JavaScript ir kiti: compila <file> sukompiliuoja ir paleidžia) ir terminalo įrankiai (ripgrep, fd, delta, jq). Netrukus: išskleidžiamas terminalas, sąsajos inspektorius, Git būsena aplankuose programoje Failai ir SSH raktai Nuostatose.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS logotipas ir sistemos informacija (taip pat: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+klaviatūros foninis apšvietimas, jei aparatinė programinė įranga leidžia jį nustatyti
+
+[livello | on | off | up | down]
+[lygis | on | off | up | down]
+
+Widget di {}
+{} valdiklis
+
+Il widget di un'app
+Programos valdiklis
+
+L'app non lo mostra più
+Programa jo neberodo
+
+Pacchetti Debian: {}.
+Debian paketai: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian paketai: {} ir dar {}.
+
+Pacchetti aggiornati
+Paketai atnaujinti
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian paketai su nauja versija: {}. Terminale: deb upgrade.
+
+Cavo scollegato
+Kabelis atjungtas
+
+[previous | crash] [righe] | save
+[previous | crash] [eilutės] | save
+
+justOS si era bloccato
+justOS buvo užstrigusi
+
+justOS non è stato spento
+justOS nebuvo išjungta
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Praėjusio karto žurnalas yra sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Tai nėra atkuriamas garso failas
+
+Questo tipo di file audio non è supportato
+Šios rūšies garso failas nepalaikomas
+
+Il file audio è rovinato
+Garso failas sugadintas
+
+programmi Linux sul disco di installazione: {}
+Linux programos diegimo diske: {}
+
+i programmi Linux non sono aperti
+Linux programos neatvertos
+
+programmi Linux: {}: {}
+Linux programos: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Pagrindinio vaizduoklio: kiti naudoja savo
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{} baitų sektoriai: justOS diegiama į diskus su 512 arba 4096 baitų sektoriais
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096 baitų sektoriai: kompiuteris gali ją paleisti tik UEFI režimu, o justOS dabar paleista iš BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS naudos pirmuosius {} iš {} disko vietos
+
+Panoramica
+Apžvalga
+
+Memoria
+Atmintis
+
+Archiviazione
+Saugykla
+
+Dispositivi
+Įrenginiai
+
+Aggiornamenti
+Naujinimai
+
+Sistema
+Sistema
+
+Processore
+Procesorius
+
+Schermo
+Vaizduoklis
+
+Grafica
+Grafika
+
+Framebuffer del firmware
+Aparatinės įrangos kadrų buferis
+
+Nessuno
+Nėra
+
+Energia
+Energija
+
+Avvio sicuro
+Saugus paleidimas
+
+Spento
+Išjungta
+
+Acceso da
+Veikia jau
+
+  {}: {} liberi su {} ({})\n
+  {}: laisva {} iš {} ({})\n
+
+Copiate
+Nukopijuota
+
+Copia le informazioni
+Kopijuoti informaciją
+
+Scritto da zero, in Rust · © just
+Parašyta nuo nulio, su Rust · © just
+
+{} in tutto
+Iš viso: {}
+
+In uso
+Naudojama
+
+Quello che il sistema e le app tengono.
+Tai, ką laiko sistema ir programos.
+
+Cache dei dischi
+Disko podėlis
+
+File letti di recente: si libera da sola quando serve.
+Neseniai skaityti failai: prireikus atlaisvinama savaime.
+
+Libera
+Laisva
+
+Pronta per le app.
+Parengta programoms.
+
+{} volumi · {} liberi su {}
+Tomų: {} · laisva {} iš {}
+
+{} liberi su {}{}
+laisva {} iš {}{}
+
+In memoria: si svuota allo spegnimento
+Atmintyje: išsivalo išjungiant
+
+{} dispositivi, tutti con un driver
+Įrenginių: {}, visi su tvarkykle
+
+Tutti
+Visi
+
+Senza driver
+Be tvarkyklės
+
+Tutti hanno un driver
+Visi turi tvarkyklę
+
+Ogni dispositivo di questo computer funziona con justOS.
+Kiekvienas šio kompiuterio įrenginys veikia su justOS.
+
+Classe
+Klasė
+
+Revisione
+Redakcija
+
+Nessun driver per questo dispositivo.
+Šiam įrenginiui nėra tvarkyklės.
+
+gestito dal sistema
+tvarko sistema
+
+Non ancora controllato
+Dar netikrinta
+
+Cerca se c'è una versione nuova di justOS.
+Patikrinkite, ar yra nauja justOS versija.
+
+justOS è aggiornato
+justOS atnaujinta
+
+La {} è l'ultima versione.
+Versija {} yra naujausia.
+
+C'è una versione nuova
+Yra nauja versija
+
+justOS {} è pronto da installare.
+justOS {} parengta įdiegti.
+
+justOS {} è nelle release su GitHub.
+justOS {} yra GitHub leidiniuose.
+
+Scarico
+Atsiunčiama
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} iš {} ({}%)
+
+Installo
+Diegiama
+
+Scrivo justOS {} accanto a questo sistema… {}%
+justOS {} rašoma šalia šios sistemos… {}%
+
+Pronto al riavvio
+Parengta paleisti iš naujo
+
+justOS {} parte al prossimo riavvio.
+justOS {} pasileis po kito paleidimo iš naujo.
+
+Non riuscito
+Nepavyko
+
+Riavvia ora
+Paleisti iš naujo dabar
+
+Cerca aggiornamenti
+Tikrinti, ar yra naujinimų
+
+Annulla
+Atšaukti
+
+Passa a
+Perjungti į
+
+Torna a
+Grįžti į
+
+Le due copie di justOS
+Dvi justOS kopijos
+
+ (in prova: se non parte, si torna indietro)
+ (bandoma: jei nepasileis, bus grįžta)
+
+L'altra
+Kita
+
+Al riavvio
+Paleidus iš naujo
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Naujinimas rašomas į kitą kopiją: naudojama lieka tokia, kokia yra.
+
+Modifica
+Taisa
+
+Vista
+Rodymas
+
+Info sistema
+Apie šį kompiuterį
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Susiekite tik tada, jei įrenginys rodo tą patį kodą.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Įveskite kodą įrenginyje ir ten paspauskite Enter. Šis langas užsivers savaime.
+
+Scrivi il codice che mostra il dispositivo.
+Įveskite įrenginio rodomą kodą.
+
+Associa
+Susieti
+
+Errore
+Klaida
+
+Troppo grande
+Per didelis
+
+Non si divide per zero
+Dalyba iš nulio negalima
+
+Solo interi da 0 a 40
+Tik sveikieji skaičiai nuo 0 iki 40
+
+Base
+Paprastas
+
+Scientifica
+Mokslinis
+
+Cronologia
+Istorija
+
+un clic riprende il risultato.
+spustelėkite, kad panaudotumėte rezultatą.
+
+Cancella la cronologia
+Išvalyti istoriją
+
+Calcolatrice
+Skaičiuotuvas
+
+Copia il risultato
+Kopijuoti rezultatą
+
+Incolla
+Įdėti
+
+Cancella
+Išvalyti
+
+Lunedì
+Pirmadienis
+
+Martedì
+Antradienis
+
+Mercoledì
+Trečiadienis
+
+Giovedì
+Ketvirtadienis
+
+Venerdì
+Penktadienis
+
+Sabato
+Šeštadienis
+
+Domenica
+Sekmadienis
+
+Blu
+Mėlyna
+
+Verde
+Žalia
+
+Arancio
+Oranžinė
+
+Viola
+Violetinė
+
+Rosso
+Raudona
+
+Giallo
+Geltona
+
+Tutto il giorno
+Visa diena
+
+Capodanno
+Naujieji metai
+
+Epifania
+Trys karaliai
+
+Festa della Liberazione
+Išlaisvinimo diena
+
+Festa del Lavoro
+Darbo diena
+
+Festa della Repubblica
+Respublikos diena
+
+Ferragosto
+Žolinė
+
+Ognissanti
+Visų šventųjų diena
+
+Immacolata
+Nekaltasis Prasidėjimas
+
+Natale
+Kalėdos
+
+Pasqua
+Velykos
+
+Lunedì dell'Angelo
+Antroji Velykų diena
+
+Oggi
+Šiandien
+
+Domani
+Rytoj
+
+Scrivi un titolo
+Įveskite pavadinimą
+
+L'ora d'inizio non va (es. 9:30)
+Neteisingas pradžios laikas (pvz., 9:30)
+
+Nessun evento
+Įvykių nėra
+
+Invio per aggiungerne uno
+Enter – pridėti
+
+Nuovo evento
+Naujas įvykis
+
+Mese
+Mėnuo
+
+Settimana
+Savaitė
+
+Modifica evento
+Taisyti įvykį
+
+Titolo
+Pavadinimas
+
+Giorno
+Diena
+
+A un'ora
+Nurodytu laiku
+
+Dura tutto il giorno, senza un orario.
+Trunka visą dieną, be laiko.
+
+Dalle
+Nuo
+
+Colore
+Spalva
+
+Elimina
+Ištrinti
+
+Salva
+Įrašyti
+
+Evento
+Įvykis
+
+Vai a oggi
+Eiti į šiandieną
+
+Calendario
+Kalendorius
+
+Fotocamera
+Kamera
+
+Non salvata: {}
+Neįrašyta: {}
+
+Usare la fotocamera?
+Naudoti kamerą?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Kamera ją naudoja tik tol, kol atvertas jos langas.
+
+Consenti
+Leisti
+
+Non consentire
+Neleisti
+
+La fotocamera non è consentita
+Kamera neleidžiama
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Tai galite pakeisti: Nuostatos › Privatumas › Kamera.
+
+Nessuna fotocamera trovata
+Kameros nerasta
+
+La fotocamera si sta avviando…
+Kamera paleidžiama…
+
+Collega una webcam USB: si accende da sola.
+Prijunkite USB kamerą: ji įsijungs savaime.
+
+Sono le {}.
+Dabar {}.
+
+Sveglia
+Žadintuvas
+
+Ora del mondo
+Pasaulio laikrodis
+
+Sveglie
+Žadintuvai
+
+Cronometro
+Chronometras
+
+Timer
+Laikmatis
+
+lunedì
+pirmadienis
+
+martedì
+antradienis
+
+mercoledì
+trečiadienis
+
+giovedì
+ketvirtadienis
+
+venerdì
+penktadienis
+
+sabato
+šeštadienis
+
+domenica
+sekmadienis
+
+Una volta
+Vieną kartą
+
+Ogni giorno
+Kasdien
+
+Giorni feriali
+Darbo dienomis
+
+Fine settimana
+Savaitgaliais
+
+tra meno di un minuto
+greičiau nei po minutės
+
+Il tempo è scaduto.
+Laikas baigėsi.
+
+Nessuna città
+Miestų nėra
+
+1 città
+1 miestas
+
+{} città
+Miestų: {}
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Pridėkite miestą mygtuku + (arba Ctrl+N).
+
+Ieri
+Vakar
+
+Aggiungi una città
+Pridėti miestą
+
+Cerca una città
+Ieškoti miesto
+
+Nessuna città trovata
+Miestų nerasta
+
+La prossima suona alle {}, {}
+Kitas suskambės {}, {}
+
+Nessuna sveglia
+Žadintuvų nėra
+
+Nessuna sveglia attiva
+Įjungtų žadintuvų nėra
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Pridėkite mygtuku + (arba Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Žadintuvai skamba, kol atvertas Laikrodis, net ir sumažintas.
+
+Modifica sveglia
+Taisyti žadintuvą
+
+Nuova sveglia
+Naujas žadintuvas
+
+Ora non valida
+Netinkamas laikas
+
+Ora
+Laikas
+
+Nome
+Pavadinimas
+
+Ripeti
+Kartoti
+
+Ferma
+Stabdyti
+
+In corso
+Veikia
+
+Premi Spazio per partire
+Paspauskite Tarpą, kad pradėtumėte
+
+Fermo
+Sustabdyta
+
+Giro
+Ratas
+
+Azzera
+Atstatyti
+
+Stop
+Stabdyti
+
+Avvia
+Pradėti
+
+Tempo del giro
+Rato laikas
+
+Totale
+Iš viso
+
+Il tempo è scaduto
+Laikas baigėsi
+
+In pausa
+Pristabdyta
+
+Pausa
+Pristabdyti
+
+Riprendi
+Tęsti
+
+Non valido: prova 7:30 o 90
+Netinka: bandykite 7:30 arba 90
+
+File
+Failas
+
+Aggiungi una città o una sveglia
+Pridėti miestą ar žadintuvą
+
+Orologio
+Laikrodis
+
+Spento: i telefoni non trovano questo computer
+Išjungta: telefonai neranda šio kompiuterio
+
+Codice per abbinare {}
+Kodas {} suporuoti
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Telefone, prijungtame prie to paties Wi-Fi tinklo, atverkite JustOS Link ir bakstelėkite šį kompiuterį.
+
+Accendi Link per collegare un telefono.
+Įjunkite Link, kad susietumėte telefoną.
+
+ · guarda lo schermo
+ · žiūrėkite į ekraną
+
+Invia file
+Siųsti failą
+
+Squilla
+Skambinti
+
+{} {} · {} di {}
+{} {} · {} iš {}
+
+Invio
+Siunčiama
+
+Ricezione
+Gaunama
+
+Dimentica
+Pamiršti
+
+L'app per Android: justos.dev/link
+Android programa: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Naršyklėje: http://{}:{} · programa: justos.dev/link
+
+telefono non connesso
+telefonas neprijungtas
+
+percorso non valido
+netinkamas kelias
+
+file non trovato
+failas nerastas
+
+{} è connesso
+{} prisijungė
+
+Codice per {}: {}
+{} kodas: {}
+
+{} non inviato
+{} neišsiųsta
+
+{} non trovato
+{} nerasta
+
+ci mette troppo
+trunka per ilgai
+
+non riesco a preparare la cartella di lavoro
+nepavyksta paruošti darbinio aplanko
+
+dpkg non c'è in questo sistema
+šioje sistemoje nėra dpkg
+
+dpkg non parte: {}
+dpkg nepasileidžia: {}
+
+{}: non è una cartella dello store
+{}: tai ne parduotuvės aplankas
+
+non riesco a estrarre l'archivio: {}
+nepavyksta išskleisti archyvo: {}
+
+non riesco a togliere {}: {}
+nepavyksta pašalinti {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Nepavyksta perskaityti paketo: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Failas nėra tinkamas Debian paketas arba jis sugadintas.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Šis paketas skirtas 32 bitų programoms (i386): justOS diegia tik amd64 arba „all“ paketus.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Šis paketas skirtas kitos rūšies procesoriui ({}): justOS diegia tik amd64 arba „all“ paketus.
+
+nome di pacchetto non valido
+netinkamas paketo pavadinimas
+
+«{}» fa parte del sistema: non si toglie
+„{}“ yra sistemos dalis: jos pašalinti negalima
+
+«{}» non è installato
+„{}“ neįdiegta
+
+un'altra installazione è in corso
+vykdomas kitas diegimas
+
+dpkg è finito con {}: {}
+dpkg baigė su {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Atsiunčiama iš Debian archyvo: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Dar reikia 1 paketo, atsisiųsti {}
+
+Servono anche {} pacchetti, {} da scaricare
+Dar reikia paketų: {}, atsisiųsti {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Gyvajame CD nepakanka vietos (reikia apie {} laisvos): norėdami pridėti programų, įdiekite justOS diske.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Nepakanka vietos: reikia apie {} laisvos.
+
+«{}» è già installato, nella versione più recente ({})
+„{}“ jau įdiegta, naujausios versijos ({})
+
+non riesco a creare la cartella dei pacchetti
+nepavyksta sukurti paketų aplanko
+
+Scarico {} ({} di {})…
+Atsiunčiama {} ({} iš {})…
+
+Non riesco ad avviare l'installazione: {}.
+Nepavyksta pradėti diegimo: {}.
+
+Copio i file…
+Kopijuojami failai…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Vykdomas kitas diegimas: palaukite, kol jis baigsis.
+
+Lo scaricamento non è riuscito: {}.
+Atsisiųsti nepavyko: {}.
+
+«{}» non risulta installato dopo dpkg.
+Po dpkg „{}“ nerodoma kaip įdiegta.
+
+Fatto
+Atlikta
+
+non trovo il file
+nepavyksta rasti failo
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+nepavyksta nukopijuoti paketo į sistemą (trūksta vietos?)
+
+Scarico l'indice di {}: {} di {}
+Atsiunčiama {} rodyklė: {} iš {}
+
+Leggo l'indice dei pacchetti…
+Skaitoma paketų rodyklė…
+
+un altro pacchetto
+kitas paketas
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Šio paketo failas ({}) jau priklauso „{}“: jo neperrašysiu.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Įdiegti negalima: priklauso nuo {}, kurie netinka šiai sistemai.
+
+Non va d'accordo con «{}», che è già installato.
+Nesuderinama su „{}“, kuri jau įdiegta.
+
+Lo spazio è finito durante l'installazione.
+Diegiant baigėsi vieta.
+
+Il pacchetto è per un altro tipo di processore.
+Paketas skirtas kitos rūšies procesoriui.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Nepavyko vienas diegimo žingsnis (paketo scenarijus).
+
+L'installazione non è riuscita.
+Įdiegti nepavyko.
+
+«{}» è installato
+„{}“ įdiegta
+
+Lo trovi nel launcher.
+Rasite ją paleidimo skydelyje.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Ji neturi lango: naudokite ją Terminale su komanda „{}“.
+
+Non ha una finestra né un comando da avviare.
+Ji neturi nei lango, nei paleidimo komandos.
+
+«{}» è installato: lo trovi nel launcher.
+„{}“ įdiegta: rasite ją paleidimo skydelyje.
+
+«{}» è installato. {}
+„{}“ įdiegta. {}
+
+Reinstalla
+Įdiegti iš naujo
+
+Aggiorna
+Atnaujinti
+
+Installa
+Įdiegti
+
+Chiudi
+Užverti
+
+Apri
+Atverti
+
+È già installato, nella stessa versione.
+Jau įdiegta ta pati versija.
+
+Ora c'è la versione {}: verrà sostituita.
+Dabar įdiegta {} versija: ji bus pakeista.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Iš Debian archyvo: pasirašyta rodyklė, patikrinti failai.
+
+Installazione di «{}»
+Diegiama „{}“
+
+Installazione
+Diegimas
+
+Leggo il pacchetto…
+Skaitomas paketas…
+
+Cerco quello che gli serve…
+Ieškoma, ko jam reikia…
+
+«{}» non si installa
+„{}“ įdiegti negalima
+
+Non posso aprire il pacchetto
+Nepavyksta atverti paketo
+
+Un momento.
+Palaukite.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Trūksta kai kurių reikalingų paketų: jų ieškoma Debian archyve.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{} rodyklė neturi galiojančio parašo jos raktu: nenaudojama
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{} rodyklė neturi galiojančio Debian parašo: nenaudojama
+
+l'indice di {} non è firmato: non lo uso
+{} rodyklė nepasirašyta: nenaudojama
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{} rodyklė nebegalioja (arba laikrodis skuba)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{} paketų rodyklė neatitinka pasirašytosios
+
+l'indice di {} è danneggiato
+{} rodyklė sugadinta
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+trūksta Debian archyvo raktų (debian-archive-keyring): negalima patikrinti atsiunčiamų failų
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+„{}“ reikia „{}“, kurio nėra nei sistemoje, nei Debian archyve.
+
+, che è installato
+, kuris įdiegtas
+
+non va d'accordo con
+nesuderinamas su
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}“ {} „{}“{}: nešalinsiu paketų, kad atsirastų jam vietos.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Reikėtų naujesnės „{}“ versijos, bet „{}“ reikia įdiegtosios ({}).
+
+«{}» è per un altro tipo di processore ({}).
+„{}“ skirtas kitos rūšies procesoriui ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+„{}“ yra virtualus paketas: jį suteikia keli paketai, pasirinkite vieną
+
+«{}» non c'è nell'archivio di Debian
+„{}“ nėra Debian archyve
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+rodyklėje nėra „{}“ SHA-256 sumos: neatsiunčiama
+
+«{}» scaricato non corrisponde all'indice firmato
+atsiųstas „{}“ neatitinka pasirašytos rodyklės
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+nepavyksta įrašyti atsiųstų paketų (trūksta vietos?)
+
+Immagini
+Paveikslai
+
+Anteprima
+Peržiūra
+
+Pagine web
+Tinklalapiai
+
+Editor di testo
+Tekstų rengyklė
+
+Apri con Anteprima
+Atverti su Peržiūra
+
+Apri con Paint
+Atverti su Paint
+
+Apri con Editor di testo
+Atverti su Tekstų rengykle
+
+Virtuale
+Virtualus
+
+Nessuna
+Nėra
+
+Gestione disco
+Diskų tvarkymas
+
+Dischi
+Diskai
+
+Nessun disco
+Diskų nėra
+
+{} · {} · liberi {} su {}
+{} · {} · laisva {} iš {}
+
+Espelli
+Išstumti
+
+Sconosciuta
+Nežinoma
+
+{} · non montata
+{} · neprijungtas
+
+{}: non espulso ({})
+{}: neišstumta ({})
+
+Faccine
+Šypsenėlės
+
+Persone
+Žmonės
+
+Cuori
+Širdys
+
+Natura
+Gamta
+
+Cibo
+Maistas
+
+Attività
+Veikla
+
+Viaggi
+Kelionės
+
+Oggetti
+Daiktai
+
+Simboli
+Simboliai
+
+Le emoji che scegli compaiono qui
+Čia rodomi jūsų pasirinkti jaustukai
+
+Niente negli appunti
+Iškarpinė tuščia
+
+Quello che copi resta qui finché non spegni
+Tai, ką kopijuojate, lieka čia, kol neišjungiate
+
+Emoji e appunti
+Jaustukai ir iškarpinė
+
+Appunti
+Iškarpinė
+
+Cancella tutto
+Išvalyti viską
+
+Home
+Namai
+
+Scrivania
+Darbalaukis
+
+Documenti
+Dokumentai
+
+Scaricati
+Atsiuntimai
+
+Musica
+Muzika
+
+Video
+Vaizdo įrašai
+
+Cestino
+Šiukšlinė
+
+Immagine
+Paveikslas
+
+Documento di testo
+Tekstinis dokumentas
+
+Archivio
+Archyvas
+
+Codice sorgente
+Pirminis kodas
+
+Applicazione
+Programa
+
+Cartella
+Aplankas
+
+Non si può spostare nel Cestino: {}
+Nepavyksta perkelti į šiukšlinę: {}
+
+Non si può eliminare: {}
+Nepavyksta ištrinti: {}
+
+Nuova cartella
+Naujas aplankas
+
+Nuova cartella {}
+Naujas aplankas {}
+
+Non si può creare: {}
+Nepavyksta sukurti: {}
+
+Il file è vuoto
+Failas tuščias
+
+Ovunque
+Visur
+
+Nessun risultato
+Nieko nerasta
+
+Cerca nei file
+Ieškoti failų
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Pagal pavadinimą, net vien pagal pirmąsias raides ar su klaida. Kabutėse – tikslūs žodžiai. Tekstiniai failai – ir pagal turinį.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Niekur, jokiame diske, niekas taip nesivadina ir to nemini.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Aplanke „{}“ niekas taip nesivadina ir to nemini. Pabandykite ieškoti Visur.
+
+Progetti
+Projektai
+
+Nuova scheda
+Nauja kortelė
+
+Chiudi la scheda
+Užverti kortelę
+
+Rinomina
+Pervadinti
+
+Sposta nel cestino
+Perkelti į šiukšlinę
+
+Seleziona tutto
+Pažymėti viską
+
+Cerca
+Ieškoti
+
+Vai
+Eiti
+
+Cartella superiore
+Aukštesnis aplankas
+
+Scheda successiva
+Kita kortelė
+
+Risorse
+Vietos
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Tai, ką ištrinate, lieka čia, kol ištuštinsite šiukšlinę.
+
+Il cestino è vuoto
+Šiukšlinė tuščia
+
+Trascina qui i file da copiare.
+Vilkite failus čia, kad juos nukopijuotumėte.
+
+La cartella è vuota
+Aplankas tuščias
+
+Elimina definitivamente
+Ištrinti negrįžtamai
+
+Sposta nel Cestino
+Perkelti į šiukšlinę
+
+Apri in una nuova scheda
+Atverti naujoje kortelėje
+
+Mostra nella cartella
+Rodyti aplanke
+
+Svuota il Cestino
+Ištuštinti šiukšlinę
+
+Tutti i tipi
+Visi tipai
+
+Cartelle
+Aplankai
+
+Archivi
+Archyvai
+
+Codice
+Kodas
+
+Processi
+Procesai
+
+Rete
+Tinklas
+
+Disco
+Diskas
+
+App
+Programos
+
+Programmi
+Programos
+
+Termina
+Baigti
+
+ (nel dock)
+ (doke)
+
+Niente si chiama «{}».
+Niekas nesivadina „{}“.
+
+Nessun processo
+Procesų nėra
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Atmintis {} iš {} · Tinklas {}/s · Diskas {}/s · veikia {} val. {} min.
+
+Utilizzo
+Naudojimas
+
+Del sistema
+Sistemos
+
+Cambi di contesto
+Konteksto perjungimai
+
+Dei programmi
+Programų
+
+Di justOS
+justOS
+
+Ne usa di più
+Daugiausia naudoja
+
+Nessuna scheda di rete
+Tinklo adapterių nėra
+
+1 scheda di rete
+1 tinklo adapteris
+
+{} schede di rete
+Tinklo adapterių: {}
+
+Ricevuti
+Gauta
+
+Inviati
+Išsiųsta
+
+Stato
+Būsena
+
+Connessa
+Prijungta
+
+Non connessa
+Neprijungta
+
+Indirizzo fisico
+Fizinis adresas
+
+Letti
+Nuskaityta
+
+Scritti
+Įrašyta
+
+Lettura
+Skaitymas
+
+Scrittura
+Rašymas
+
+Cache
+Podėlis
+
+Spazio in tutto
+Visa vieta
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Programa užveriama iškart: viskas, kas neįrašyta, bus prarasta.
+
+Processo
+Procesas
+
+Passa all'app
+Pereiti į programą
+
+Chiudi la finestra
+Užverti langą
+
+Termina il programma
+Nutraukti programą
+
+Nascondi i thread
+Slėpti gijas
+
+Mostra i thread
+Rodyti gijas
+
+La mia musica
+Mano muzika
+
+Suoni di justOS
+justOS garsai
+
+Tutti i brani
+Visos dainos
+
+Preferiti
+Mėgstamos
+
+Nessuna scheda audio: collegane una per ascoltare
+Nėra garso plokštės: prijunkite ją, kad klausytumėtės
+
+Libreria
+Biblioteka
+
+In riproduzione
+Dabar grojama
+
+Riproduci
+Groti
+
+Casuale
+Atsitiktine tvarka
+
+Cerca un brano
+Ieškoti dainos
+
+Nessun brano
+Dainų nėra
+
+Nessun preferito
+Mėgstamų nėra
+
+Premi il cuore accanto a un brano (o L).
+Paspauskite širdelę prie dainos (arba L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Įdėkite MP3, FLAC ar WAV failus į aplanką Muzika.
+
+Scegli un brano
+Pasirinkite dainą
+
+Controlli
+Valdymas
+
+Riproduci o metti in pausa
+Groti arba pristabdyti
+
+Brano successivo
+Kita daina
+
+Brano precedente
+Ankstesnė daina
+
+Avanti di 10 secondi
+10 sekundžių pirmyn
+
+Indietro di 10 secondi
+10 sekundžių atgal
+
+Alza il volume
+Pagarsinti
+
+Abbassa il volume
+Patylinti
+
+Brano
+Daina
+
+Aggiungi ai preferiti
+Pridėti prie mėgstamų
+
+Nuova nota
+Naujas užrašas
+
+Nessun altro testo
+Daugiau teksto nėra
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Sveiki atvykę į Užrašus\n\nČia rašykite savo mintis: pirmoji eilutė tampa antrašte ir viskas įrašoma savaime.\n\nKeli spartieji klavišai:\n• Ctrl+N naujas užrašas\n• Ctrl+F ieškoti visuose užrašuose\n• Ctrl+L sukuria ženklintą sąrašą\n• Ctrl+P prisega užrašą viršuje\n
+
+Scrivi una nota…
+Rašykite užrašą…
+
+Fissate
+Prisegti
+
+Prima
+Anksčiau
+
+Nota
+Užrašas
+
+Cerca nelle note
+Ieškoti užrašų
+
+Nessuna nota
+Užrašų nėra
+
+Premi Nuova nota per cominciare.
+Norėdami pradėti, paspauskite Naujas užrašas.
+
+Nessuna nota aperta
+Neatvertas joks užrašas
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Pasirinkite kairėje arba tiesiog rašykite: užrašas sukuriamas savaime.
+
+Nota fissata
+Prisegtas užrašas
+
+Ultima modifica
+Paskutinį kartą taisyta
+
+Salvata
+Įrašyta
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Užrašas perkeliamas į šiukšlinę: iš ten jį dar galima atkurti.
+
+Fissa in alto
+Prisegti viršuje
+
+Elimina la nota
+Ištrinti užrašą
+
+Taglia
+Iškirpti
+
+Copia
+Kopijuoti
+
+Elenco puntato
+Ženklintas sąrašas
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Pieštukas
+
+Pennello
+Teptukas
+
+Evidenziatore
+Žymeklis
+
+Gomma
+Trintukas
+
+Riempimento
+Užpildymas
+
+Linea
+Linija
+
+Rettangolo
+Stačiakampis
+
+Ellisse
+Elipsė
+
+Contagocce
+Pipetė
+
+Impossibile aprire l'immagine
+Nepavyksta atverti paveikslo
+
+Non salvato: {}
+Neįrašyta: {}
+
+Senza titolo
+Be pavadinimo
+
+Nuovo
+Naujas
+
+Apri…
+Atverti…
+
+Salva con nome…
+Įrašyti kaip…
+
+Tutte le foto
+Visos nuotraukos
+
+Preferite
+Mėgstamos
+
+Le mie immagini
+Mano paveikslai
+
+Sfondi
+Darbalaukio fonai
+
+È lo sfondo ora
+Dabar tai darbalaukio fonas
+
+Sfondo
+Darbalaukio fonas
+
+Piccole
+Mažos
+
+Medie
+Vidutinės
+
+Grandi
+Didelės
+
+Nessuna preferita
+Mėgstamų nėra
+
+Apri una foto e premi il cuore (o F).
+Atverkite nuotrauką ir paspauskite širdelę (arba F).
+
+Nessuno sfondo
+Darbalaukio fonų nėra
+
+Gli sfondi di sistema non ci sono.
+Trūksta sistemos darbalaukio fonų.
+
+Nessuna foto
+Nuotraukų nėra
+
+{} di {}
+{} iš {}
+
+Immagine non leggibile
+Neperskaitomas paveikslas
+
+Il file è rovinato o è troppo grande.
+Failas sugadintas arba per didelis.
+
+Tipo
+Rūšis
+
+Pixel
+Pikseliai
+
+Dimensione
+Dydis
+
+Modificata
+Pakeista
+
+Dove
+Vieta
+
+Dettagli
+Išsamiau
+
+Miniature più grandi
+Didesnės miniatiūros
+
+Miniature più piccole
+Mažesnės miniatiūros
+
+Aggiungi alle preferite
+Pridėti prie mėgstamų
+
+Informazioni
+Informacija
+
+Chiudi la foto
+Užverti nuotrauką
+
+Salva come
+Įrašyti kaip
+
+Nome del file
+Failo vardas
+
+Nessun file
+Failų nėra
+
+{}: salva
+{}: įrašyti
+
+{}: apri
+{}: atverti
+
+Mai
+Niekada
+
+Auto
+Auto
+
+Automatica
+Automatinė
+
+Non riuscito: {}
+Nepavyko: {}
+
+Il tuo nome
+Jūsų vardas
+
+Nome del dispositivo
+Įrenginio pavadinimas
+
+Configurazione iniziale
+Pradinė sąranka
+
+Risoluzione
+Skyra
+
+Fuso orario
+Laiko juosta
+
+Indirizzo automatico
+Automatinis adresas
+
+Disposizione
+Išdėstymas
+
+Duplica
+Dubliuoti
+
+Dimensione interfaccia
+Sąsajos dydis
+
+Disposizione dei tasti
+Klaviatūros išdėstymas
+
+Generale
+Bendra
+
+Aspetto
+Išvaizda
+
+Suono
+Garsas
+
+Tastiera
+Klaviatūra
+
+Data e ora
+Data ir laikas
+
+Blocco e password
+Užraktas ir slaptažodis
+
+Accessibilità
+Pritaikymas neįgaliesiems
+
+App predefinite
+Numatytosios programos
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Belaidės klaviatūros ir pelės. Ieškokite įrenginio įjungę jo susiejimo režimą (paprastai laikant nuspaustą mygtuką).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Programos neturi jokių leidimų, kol jų nesuteikiate: kai pirmą kartą prireikia, jos paklausia. Čia galite persigalvoti.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Kai yra tinklas, laikas pats išlieka tikslus, net keičiantis į vasaros laiką.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Kad geriau matytumėte ekraną ir naudotumėte justOS be fizinės klaviatūros.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Naujinimas rašomas į kitą justOS kopiją: naudojama lieka tokia pati, kol nepaleidžiate iš naujo, o jei naujoji nepasileidžia, grįžtama savaime.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Programa, kuri dukart spustelėjus atveria kiekvieno tipo failą. Tik vieną kartą: programoje Failai spustelėkite dešiniuoju mygtuku › Atverti naudojant.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Tinklų, prie kurių prisijungiate, slaptažodžiai lieka šiame kompiuteryje, kur programos jų nepasiekia. Nesant ryšio justOS pati prisijungia prie stipriausio žinomo tinklo.
+
+Collega
+Prijungti
+
+Scollega
+Atjungti
+
+Neutro
+Neutrali
+
+Turchese
+Turkio
+
+Arancione
+Oranžinė
+
+Rosa
+Rožinė
+
+Consentito
+Leidžiama
+
+Negato una volta: lo chiederà ancora una volta
+Atmesta vieną kartą: paklaus dar kartą
+
+Negato
+Atmesta
+
+Non ancora chiesto: lo chiederà quando serve
+Dar neklausta: paklaus, kai prireiks
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Jei šis kompiuteris jį turi, justOS dar neturi jo tvarkyklės.
+
+{} a {} · in attesa di un indirizzo
+{} – {} · laukiama adreso
+
+Ricerca delle reti…
+Ieškoma tinklų…
+
+Rete conosciuta
+Žinomas tinklas
+
+Dal router: {}/{}
+Iš maršruto parinktuvo: {}/{}
+
+Lo chiede al router appena c'è la rete
+Paklausia maršruto parinktuvo, kai tik atsiranda tinklas
+
+Scritto a mano qui sotto
+Įvesta ranka žemiau
+
+Con il prefisso: 192.168.1.50/24
+Su priešdėliu: 192.168.1.50/24
+
+Il router della rete
+Tinklo maršruto parinktuvas
+
+Vuoto: il router
+Tuščia: maršruto parinktuvas
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Netinkamas adresas: pavyzdžiui, 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Netinka įvestam adresui
+
+Indirizzo salvato
+Adresas įrašytas
+
+Come ti saluta justOS
+Kaip justOS jus pasveikina
+
+La rifai al prossimo avvio
+Vykdyti iš naujo kitą kartą paleidus
+
+Versione
+Versija
+
+Tema
+Tema
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Langai, dokas ir juosta. Automatinė: šviesi nuo 7 iki 19 val.
+
+Colore d'accento
+Akcento spalva
+
+Pulsanti, interruttori e ciò che è selezionato
+Mygtukai, jungikliai ir tai, kas pažymėta
+
+Barra
+Juosta
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Slepiasi: pasitraukia po langu; grįžta, kai žymeklis yra apačioje
+
+Dietro le finestre e nella schermata di blocco
+Už langų ir užrakinimo ekrane
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Parinkta aparatinės programinės įrangos: jokia vaizdo tvarkyklė to nepakeis.
+
+Testo e finestre più grandi
+Didesnis tekstas ir langai
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% reikia bent 1000 × 750 ekrano
+
+Fluidità
+Sklandumas
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Didžiausias kadrų skaičius per sekundę (Automatinis: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Visi rodo tą patį darbalaukį
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Bakstelėkite vaizduoklį, kad jis taptų pagrindiniu: jame yra laikrodis ir dokas
+
+Il monitor a sinistra passa a destra
+Kairysis vaizduoklis perkeliamas į dešinę
+
+Tutti i monitor mostrano la stessa cosa
+Visi vaizduokliai rodo tą patį
+
+Volume
+Garsumas
+
+Suono di prova
+Bandomasis garsas
+
+Un breve tono al volume scelto
+Trumpas signalas pasirinktu garsumu
+
+Suono all'avvio
+Paleidimo garsas
+
+Quando compare la scrivania
+Kai pasirodo darbalaukis
+
+Scheda audio
+Garso plokštė
+
+Volume e suoni compaiono quando ce n'è una.
+Garsumas ir garsai atsiranda, kai ji yra.
+
+Questa foto non si può modificare
+Šios nuotraukos taisyti negalima
+
+Gli sfondi di sistema non si eliminano
+Sistemos darbalaukio fonų ištrinti negalima
+
+Nel Cestino
+Perkelta į šiukšlinę
+
+Copia salvata
+Kopija įrašyta
+
+Libero
+Laisva forma
+
+Luce
+Šviesumas
+
+Contrasto
+Kontrastas
+
+Calore
+Šiluma
+
+Salva una copia
+Įrašyti kopiją
+
+manca la memoria
+nepakanka atminties
+
+Manca la memoria
+Nepakanka atminties
+
+Ruota e specchia
+Pasukti ir apversti
+
+Ritaglia
+Apkirpti
+
+Ripristina
+Atstatyti
+
+la foto non si legge
+nuotraukos perskaityti nepavyksta
+
+la foto è cambiata nel frattempo
+nuotrauka tuo tarpu pasikeitė
+
+modificata
+pataisyta
+
+Riduci movimento
+Sumažinti judesį
+
+Finestre e barra cambiano subito, senza animazioni
+Langai ir juosta keičiasi iškart, be animacijų
+
+Contrasto elevato
+Didelis kontrastas
+
+Finestre opache, testo e bordi più netti
+Nepermatomi langai, ryškesnis tekstas ir kraštinės
+
+Segue il puntatore. Anche con Just + e Just -
+Seka žymeklį. Taip pat su Just + ir Just -
+
+Scrivi con il mouse o con il tocco
+Rašykite pele arba lietimu
+
+Cerca se c'è una versione nuova di justOS
+Patikrinkite, ar yra nauja justOS versija
+
+Chiedo l'ultima versione
+Teiraujamasi naujausios versijos
+
+La {} è l'ultima versione
+Versija {} yra naujausia
+
+justOS {} è pronto da installare
+justOS {} parengta įdiegti
+
+justOS {} è nelle release su GitHub
+justOS {} yra GitHub leidiniuose
+
+{}%, accanto a questo sistema
+{}%, šalia šios sistemos
+
+justOS {} parte al prossimo riavvio
+justOS {} pasileis po kito paleidimo iš naujo
+
+Le app del Negozio sono aggiornate
+Parduotuvės programos atnaujintos
+
+1 app da aggiornare
+Atnaujintina 1 programa
+
+{} app da aggiornare
+Atnaujintinų programų: {}
+
+Copia in uso
+Naudojama kopija
+
+Quella che parte adesso
+Ta, kuri paleidžiama dabar
+
+L'altra copia
+Kita kopija
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Norėdami grįžti: Apie šį kompiuterį › Naujinimai
+
+Firefox si installa dal Negozio
+Firefox diegiama iš Parduotuvės
+
+Si aprono con un doppio clic in File
+Atveriami dukart spustelėjus programoje Failai
+
+Le lettere e i simboli dei tasti
+Klavišų raidės ir simboliai
+
+Presa dalla rete
+Iš tinklo
+
+Dalla rete, appena c'è la connessione
+Iš tinklo, kai tik atsiranda ryšys
+
+Dall'orologio del computer
+Iš kompiuterio laikrodžio
+
+Ora automatica
+Nustatyti laiką automatiškai
+
+Con l'ora legale dove c'è
+Su vasaros laiku ten, kur jis taikomas
+
+Orologio del computer in UTC
+Kompiuterio laikrodis rodo UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Palikite išjungtą, jei šiame kompiuteryje yra ir Windows
+
+Chiesta per sbloccare il computer
+Prašomas kompiuteriui atrakinti
+
+Nessuna: il computer si sblocca senza
+Nėra: kompiuteris atrakinamas be jo
+
+Blocca dopo
+Užrakinti po
+
+Senza usare il computer
+Nenaudojant kompiuterio
+
+Compare qui quando justOS ne trova uno.
+Atsiranda čia, kai justOS jį suranda.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Kelias sekundes: klaviatūros, pelės ir kiti netoliese esantys įrenginiai
+
+Cerca dispositivi
+Ieškoti įrenginių
+
+non associato
+nesusieta
+
+Nessuna app ha ancora chiesto qualcosa.
+Dar jokia programa nieko neprašė.
+
+Quando un'app lo chiederà, la troverai qui.
+Kai programa to paprašys, rasite ją čia.
+
+Tutti i permessi
+Visi leidimai
+
+Nessuna app l'ha chiesto
+Jokia programa to neprašė
+
+{} app, non ancora chiesto
+Programų: {}, dar neklausta
+
+Scuro
+Tamsi
+
+Chiaro
+Šviesi
+
+Automatico
+Automatinė
+
+Sempre visibile
+Visada matoma
+
+Si nasconde
+Slepiasi
+
+Spenta
+Išjungta
+
+Prova
+Išbandyti
+
+Chiedi di nuovo
+Klausti dar kartą
+
+Indietro
+Atgal
+
+Apri il Negozio
+Atverti Parduotuvę
+
+Scambia
+Sukeisti
+
+Disconnetti
+Atsijungti
+
+Connetti
+Prisijungti
+
+Risultati per “{}”
+„{}“ rezultatai
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Programos, galinčios prašyti leidimo {}. Išjungta: atmetama be klausimų.
+
+Imposta
+Nustatyti
+
+Nuova password
+Naujas slaptažodis
+
+Togli
+Pašalinti
+
+Usa
+Naudoti
+
+Password della rete
+Tinklo slaptažodis
+
+Principale
+Pagrindinis
+
+Non si può cambiare ora
+Dabar pakeisti negalima
+
+Password tolta
+Slaptažodis pašalintas
+
+Password impostata
+Slaptažodis nustatytas
+
+Nome salvato
+Vardas įrašytas
+
+Al prossimo avvio
+Kitą kartą paleidus
+
+Monitor principale cambiato
+Pagrindinis vaizduoklis pakeistas
+
+Monitor scambiati
+Vaizduokliai sukeisti
+
+Monitor affiancati
+Vaizduokliai greta
+
+Monitor duplicati
+Vaizduokliai dubliuojami
+
+Risoluzione non disponibile
+Skyra nepasiekiama
+
+Dimensione non disponibile
+Dydis nepasiekiamas
+
+Di nuovo dal router
+Vėl iš maršruto parinktuvo
+
+Fuso orario cambiato
+Laiko juosta pakeista
+
+Tastiera cambiata
+Klaviatūra pakeista
+
+Bluetooth spento
+Bluetooth išjungta
+
+Bluetooth acceso
+Bluetooth įjungta
+
+Nessun dispositivo trovato
+Įrenginių nerasta
+
+Trovato un dispositivo
+Rastas įrenginys
+
+Associato e collegato
+Susieta ir prijungta
+
+Collegato
+Prijungta
+
+Scollegato
+Atjungta
+
+Dimenticato: per usarlo di nuovo va associato
+Pamiršta: norėdami naudoti, susiekite iš naujo
+
+Sezione precedente
+Ankstesnis skyrius
+
+Sezione successiva
+Kitas skyrius
+
+Risoluzione dello schermo
+Ekrano skyra
+
+Blocco automatico
+Automatinis užrakinimas
+
+Processi e uso del processore
+Procesai ir procesoriaus naudojimas
+
+App e aggiornamenti
+Programos ir naujinimai
+
+File eliminati
+Ištrinti failai
+
+Calcolo
+Skaičiavimas
+
+Invio per copiarlo
+Enter – kopijuoti
+
+App di justOS
+justOS programos
+
+Inizio
+Pradžia
+
+Contenuto
+Turinys
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofonas neleidžiamas: pakeiskite tai Nuostatos › Privatumas
+
+Nessun microfono collegato: si registra silenzio
+Neprijungtas mikrofonas: įrašoma tyla
+
+Non si sente: {}
+Nepavyksta atkurti: {}
+
+Impossibile leggere la registrazione
+Nepavyksta perskaityti įrašo
+
+Registrazioni
+Įrašai
+
+Nessuna registrazione
+Įrašų nėra
+
+Premi il tasto rosso per cominciare.
+Norėdami pradėti, paspauskite raudoną mygtuką.
+
+Usare il microfono?
+Naudoti mikrofoną?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Garso įrašytuvas įrašo iš mikrofono tik tol, kol spaudžiate mygtuką.
+
+Interrompi
+Stabdyti
+
+Registra
+Įrašyti
+
+Senza il microfono non si registra
+Be mikrofono įrašyti negalima
+
+Programmati
+Suplanuoti
+
+Contrassegnati
+Pažymėti vėliavėle
+
+Completati
+Atlikti
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Išbandykite justOS programas\nNuostatose pasirinkite darbalaukio foną\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Išbandykite justOS programas\nNuostatose pasirinkite darbalaukio foną\n[x] Paleisti justOS\n
+
+Le mie liste
+Mano sąrašai
+
+Nome della lista
+Sąrašo pavadinimas
+
+Nuova lista
+Naujas sąrašas
+
+Niente da fare
+Nėra ką daryti
+
+1 da fare
+Liko 1 užduotis
+
+{} da fare
+Liko užduočių: {}
+
+Nuovo promemoria (Invio per aggiungerlo)
+Naujas priminimas (Enter – pridėti)
+
+Nessuno completato
+Atliktų nėra
+
+Quello che spunti finisce qui.
+Tai, ką pažymite, atsiduria čia.
+
+Niente per oggi
+Šiandienai nieko
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Čia yra šiandien (ar anksčiau) atliktini priminimai.
+
+Niente in programma
+Nieko nesuplanuota
+
+Dai un giorno a un promemoria: compare qui.
+Priskirkite priminimui dieną: jis pasirodys čia.
+
+Nessun contrassegno
+Pažymėtų nėra
+
+Contrassegna un promemoria con F.
+Pažymėkite priminimą vėliavėle klavišu F.
+
+Niente da fare. Ottimo!
+Nėra ką daryti. Puiku!
+
+Scrivi sopra per aggiungere un promemoria.
+Rašykite viršuje, kad pridėtumėte priminimą.
+
+Nuovo promemoria
+Naujas priminimas
+
+Contrassegna
+Žymėti vėliavėle
+
+Scadenza
+Terminas
+
+Tra una settimana
+Po savaitės
+
+Scopri
+Atrasti
+
+Installate
+Įdiegtos
+
+Tutte
+Visos
+
+Risultati
+Rezultatai
+
+In evidenza
+Rekomenduojamos
+
+Tutte le app
+Visos programos
+
+Nessuna app installata dal Negozio
+Iš Parduotuvės neįdiegta jokių programų
+
+Nessuna app
+Programų nėra
+
+Cerca «{}» su GitHub
+Ieškoti „{}“ GitHub
+
+Aggiorno il catalogo…
+Atnaujinamas katalogas…
+
+Ottieni
+Gauti
+
+La trovi tra le applicazioni.
+Rasite tarp programų.
+
+Si usa nel Terminale.
+Naudojama Terminale.
+
+Installazione non riuscita: {}
+Įdiegti nepavyko: {}
+
+Serve una connessione a internet.
+Reikia interneto ryšio.
+
+Controlla ora
+Tikrinti dabar
+
+Aggiorna tutte
+Atnaujinti visas
+
+Aggiorna le app automaticamente
+Atnaujinti programas automatiškai
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Kas šešias valandas; atverta programa atnaujinama ją užvėrus
+
+Le tue app sono aggiornate
+Jūsų programos atnaujintos
+
+Chiede anche: {}
+Taip pat prašo: {}
+
+Si installa quando chiudi l'app
+Įdiegiama užvėrus programą
+
+Scaricato
+Atsiųsta
+
+Aggiornata
+Atnaujinta
+
+Puoi installarla di nuovo quando vuoi.
+Galite ją įdiegti iš naujo, kada panorėję.
+
+Non si è potuta rimuovere: {}
+Nepavyko pašalinti: {}
+
+Cerco su GitHub…
+Ieškoma GitHub…
+
+GitHub non risponde
+GitHub neatsako
+
+«{}» su GitHub
+„{}“ GitHub
+
+Nessun progetto trovato
+Projektų nerasta
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Šiame leidime nėra justOS skirtos versijos (statinio Linux, Windows x64 ar Android).
+
+app per justOS
+programa, skirta justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+justOS netikrina GitHub programų: diekite tik projektus, kuriais pasitikite.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Įklijuokite projekto nuorodą: justOS suras tinkamą versiją ir paklaus, ar ją įdiegti.
+
+Incolla un link con Ctrl+V
+Įklijuokite nuorodą su Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Leidimo failuose turi būti (statinių) Linux programų, Windows x64 programų arba Android programų.
+
+Questo non sembra un link di GitHub
+Tai nepanašu į GitHub nuorodą
+
+Un link è fatto così: github.com/autore/progetto
+Nuoroda atrodo taip: github.com/autorius/projektas
+
+Cerco una versione di {} per justOS…
+Ieškoma justOS skirta {} versija…
+
+{} non ha ancora pubblicato release.
+{} dar nepaskelbė jokių leidimų.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Nė viename {} leidime (naujausias – {}) nėra programos statiniam Linux, Windows x64 ar Android.
+
+Nessuna versione per justOS
+Nėra justOS skirtos versijos
+
+Nessuna descrizione
+Aprašo nėra
+
+{} · app per justOS
+{} · programa, skirta justOS
+
+È installata.
+Įdiegta.
+
+La sto installando…
+Diegiama…
+
+Altri file di questa versione
+Kiti šios versijos failai
+
+Rimuovi
+Pašalinti
+
+{} · {} di {}
+{} · {} iš {}
+
+Ultima
+Naujausia
+
+Provenienza
+Kilmė
+
+Fonte
+Šaltinis
+
+Licenza
+Licencija
+
+Novità
+Kas naujo
+
+Descrizione
+Aprašas
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nLeidimai: ji gali prašyti leidimo {}. Pirmą kartą nusprendžiate jūs, o pakeisti galite Nuostatose, skyriuje „Programų privatumas“.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nYra versija {} (turite {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nNaudojama Terminale su komanda „{}“.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nTai Windows programa: justOS ją paleidžia su winrun, kuri žino dalį Windows funkcijų.
+
+Controlla gli aggiornamenti
+Tikrinti, ar yra naujinimų
+
+Categorie
+Kategorijos
+
+Cerca app
+Ieškoti programų
+
+il catalogo non è disponibile ({})
+katalogas nepasiekiamas ({})
+
+il catalogo è danneggiato
+katalogas sugadintas
+
+il catalogo è vuoto
+katalogas tuščias
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub prašo šiek tiek palaukti prieš ieškant vėl
+
+GitHub ha mandato una risposta illeggibile
+GitHub atsiuntė neperskaitomą atsakymą
+
+la firma dell'indice è illeggibile
+rodyklės parašas neperskaitomas
+
+la firma dell'indice non è valida
+rodyklės parašas negalioja
+
+l'indice è illeggibile
+rodyklė neperskaitoma
+
+l'indice ({}) è più vecchio di uno già visto ({})
+rodyklė ({}) senesnė už jau matytą ({})
+
+il file scaricato non corrisponde all'indice
+atsiųstas failas neatitinka rodyklės
+
+l'aggiornamento non è scaricato
+naujinimas neatsiųstas
+
+sto già controllando
+jau tikrinama
+
+È disponibile una nuova versione di {}.
+Yra nauja {} versija.
+
+{} app hanno una nuova versione.
+Programų su nauja versija: {}.
+
+Aggiornamenti disponibili
+Yra naujinimų
+
+{} Apri il Negozio.
+{} Atverkite Parduotuvę.
+
+nessun aggiornamento per questa app
+šiai programai naujinimų nėra
+
+{} è aggiornata
+{} atnaujinta
+
+Ora c'è la versione {}.
+Dabar įdiegta {} versija.
+
+Aggiornamento non riuscito
+Atnaujinti nepavyko
+
+solo il sistema può farlo
+tai gali padaryti tik sistema
+
+scaricato, aspetta il tuo consenso
+atsiųsta, laukiama jūsų sutikimo
+
+scaricato, si installa alla chiusura
+atsiųsta, įdiegiama užveriant
+
+non riuscito: {}
+nepavyko: {}
+
+Altro
+Kita
+
+Copiato
+Nukopijuota
+
+Schermo copiato
+Ekranas nukopijuotas
+
+Cerca un comando
+Ieškoti komandos
+
+Nessun comando trovato
+Komandų nerasta
+
+Pulisci
+Išvalyti
+
+Copia tutto
+Kopijuoti viską
+
+Pulisci lo schermo
+Išvalyti ekraną
+
+Interrompi il comando
+Nutraukti komandą
+
+Non si può aprire: {}
+Nepavyksta atverti: {}
+
+File troppo grande (limite: 4 MiB)
+Failas per didelis (riba: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Ne tekstinis failas (netinkama UTF-8 arba NUL baitai)
+
+Niente da sostituire
+Nėra ką pakeisti
+
+Testo più grande
+Didesnis tekstas
+
+Testo più piccolo
+Mažesnis tekstas
+
+Carattere monospaziato
+Lygiaplotis šriftas
+
+Numeri di riga
+Eilučių numeriai
+
+Recenti
+Paskiausi
+
+I file che apri o salvi compaiono qui.
+Čia rodomi atverti ar įrašyti failai.
+
+Apri un file…
+Atverti failą…
+
+Non ancora salvato
+Dar neįrašyta
+
+Vai alla riga (1–{})
+Eiti į eilutę (1–{})
+
+Trova
+Rasti
+
+Sostituisci con
+Pakeisti į
+
+Sostituisci
+Pakeisti
+
+Modificato
+Pakeista
+
+Salvato
+Įrašyta
+
+Trova successivo
+Rasti kitą
+
+Vai alla riga…
+Eiti į eilutę…
+
+Ingrandisci il testo
+Didinti
+
+Riduci il testo
+Mažinti
+
+Dimensione normale
+Tikrasis dydis
+
+Il file non c'è più
+Failo nebėra
+
+Il testo è stato salvato in Documenti come «{}».
+Tekstas įrašytas aplanke Dokumentai kaip „{}“.
+
+ · {} di {}
+ · {} iš {}
+
+Adatta
+Talpinti
+
+Il file è rovinato o in un formato che justOS non legge.
+Failas sugadintas arba yra tokio formato, kurio justOS neperskaito.
+
+Dimensioni
+Matmenys
+
+Sullo schermo
+Ekrane
+
+girata di {}°
+pasukta {}°
+
+Peso
+Failo dydis
+
+Adatta alla finestra
+Talpinti į langą
+
+Dimensioni reali
+Tikrasis dydis
+
+Ingrandisci
+Didinti
+
+Riduci
+Mažinti
+
+Ruota a destra
+Pasukti dešinėn
+
+Ruota a sinistra
+Pasukti kairėn
+
+Immagine precedente
+Ankstesnis paveikslas
+
+Immagine successiva
+Kitas paveikslas
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Klavišas Just arba Just+Tarpas – ieškoti ir atverti
+
+Barra delle applicazioni
+Užduočių juosta
+
+Il dock in basso: le app aperte e quelle che tieni
+Dokas apačioje: atvertos ir laikomos programos
+
+Esplora file (Win+E)
+Failų naršyklė (Win+E)
+
+File, con Just+E
+Failai, su Just+E
+
+Pannello di controllo
+Valdymo skydas
+
+Impostazioni, con Just+,
+Nuostatos, su Just+,
+
+Gestione attività, con gli stessi tasti
+Užduočių tvarkytuvė, tais pačiais klavišais
+
+Uguali: la finestra dopo, chiudi la finestra
+Tas pat: kitas langas, užverti langą
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D parodo darbalaukį, Just+L užrakina
+
+Visualizzazione attività (Win+Tab)
+Užduočių rodinys (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: langai ir darbalaukiai
+
+Strumento di cattura (Win+Maiusc+S)
+Iškarpų įrankis (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc – visas ekranas
+
+Si aprono con un doppio clic (Wine è già dentro)
+Atveriamos dukart spustelėjus (Wine jau įdiegta)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 ir exFAT skaitomos ir rašomos
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Nuostatos › Pritaikymas neįgaliesiems: didinamasis stiklas, kontrastas, ekrano klaviatūra
+
+Arrivi da Windows?
+Ateinate iš Windows?
+
+Ecco dove trovi quello che usavi.
+Štai kur rasti tai, ką naudojote.
+
+Ho capito
+Supratau
+
+non parte: {}
+nepasileidžia: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot baigė su {}, priešdėlis baigtas: {}
+
+meno di un minuto
+mažiau nei minutė
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+naudoti kamerą
+
+Microfono
+Mikrofonas
+
+usare il microfono
+naudoti mikrofoną
+
+Posizione
+Vietovė
+
+conoscere la tua posizione
+sužinoti jūsų vietovę
+
+usare la rete
+naudoti tinklą
+
+usare il Bluetooth
+naudoti Bluetooth
+
+Cartella {}
+Aplankas {}
+
+accedere al disco {}:
+pasiekti diską {}:
+
+accedere alla cartella {}
+pasiekti aplanką {}
+
+Consentire a {} di {}?
+Leisti programai {} {}?
+
+Potrà scattare foto e registrare video.
+Ji galės fotografuoti ir filmuoti.
+
+Potrà registrare l'audio.
+Ji galės įrašinėti garsą.
+
+Potrà sapere dove si trova il computer.
+Ji galės sužinoti, kur yra kompiuteris.
+
+Potrà collegarsi a Internet.
+Ji galės jungtis prie interneto.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Ji galės ieškoti Bluetooth įrenginių, juos susieti ir prijungti.
+
+Potrà mostrarti avvisi sulla scrivania.
+Ji galės rodyti jums įspėjimus darbalaukyje.
+
+Potrà leggere e cambiare i file che ci sono.
+Ji galės skaityti ir keisti ten esančius failus.
+
+Ho capito, cancella questo disco
+Supratau, ištrinti šį diską
+
+la chiavetta
+USB atmintinė
+
+dal CD
+iš CD
+
+il CD
+CD
+
+dalla scheda di memoria
+iš atminties kortelės
+
+la scheda
+atminties kortelė
+
+da un disco esterno
+iš išorinio disko
+
+il disco esterno
+išorinis diskas
+
+dal disco esterno
+iš išorinio disko
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox jau įdiegta: raskite ją su Ctrl+Tarpas, kaip ir bet kurią programą, failą ar nuostatą.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Tarpas ieško programų, failų ir nuostatų, taip pat skaičiuoja.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows ir Linux programos atsiveria dukart spustelėjus: Wine jau įdiegta.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux programos atsiveria dukart spustelėjus.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS naujinimai įrašomi į antrąjį sistemos lizdą: jei nauja versija nepasileidžia, kompiuteris pats grįžta į ankstesnę.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Parduotuvėje yra žaidimų, pvz., 2048 ir Sudoku, ir įrankių, pvz., BusyBox ir Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Nuostatose pasirinkite šviesią arba tamsią temą.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 parodo visus langus ir virtualiuosius darbalaukius.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L užrakina ekraną; PrtSc įrašo ekrano nuotrauką į Paveikslus.
+
+Manca meno di un minuto
+Liko mažiau nei minutė
+
+Manca circa un minuto
+Liko apie minutę
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Diskas „{}“ pasikeitė: patikrinkite jį ir pasirinkite dar kartą.
+
+Il disco «{}» non c'è più.
+Disko „{}“ nebėra.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Diskas „{}“ pasikeitė arba jo nebėra: patikrinkite ir pasirinkite dar kartą.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS dabar veikia {}. Įdiekite ją šio kompiuterio diske: ji pasileis iš jo, greičiau, o laikmenos ({}) nebereikės.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Tai trunka kelias minutes, tada išimate laikmeną ({}) ir paleidžiate iš naujo.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Reikia bent {} disko. Prieš jį ištrindama paklausiu.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Jei pasirinksite tik išbandyti, nė vienas diskas nebus paliestas.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Iš CD įdiegiama CD esanti sistema, be Firefox ir Wine.
+
+Scegli il disco
+Pasirinkite diską
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Diskuose su laisva vieta galima įdiegti šalia to, kas ten yra.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Viskas jūsų pasirinktame diske bus ištrinta.
+
+Non trovo dischi su cui installare justOS
+Nerandama disko, į kurį įdiegti justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Diskas, iš kurio veikia justOS ({}), čia nerodomas. Prijunkite kitą diską: jis atsiras savaime.
+
+{} dischi: scorri per vederli tutti
+Diskų: {} – slinkite, kad matytumėte visus
+
+Come installare justOS?
+Kaip įdiegti justOS?
+
+Sul disco «{}» · {} · {}
+Diske „{}“ · {} · {}
+
+Accanto a quello che c'è
+Šalia to, kas yra
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Niekas neištrinama: justOS įdiegiama į {} laisvos disko vietos. Įjungdami pasirinksite, kurią sistemą paleisti.
+
+Su tutto il disco
+Visame diske
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Diskas {}: viskas bus ištrinta ir jame liks tik justOS.
+
+Consigliato
+Rekomenduojama
+
+Cancellare questo disco?
+Ištrinti šį diską?
+
+Questo disco {}.
+Šis diskas {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS įdiegiama į {} laisvos disko vietos, į atskirą skaidinį: tai, kas ten yra, nepaliečiama. Paleidus iš naujo atsivers justOS; vėliau kompiuteris pasileis kaip visada, o justOS pasirenkama paleidimo meniu (F12, F11 arba Esc iškart įjungus).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Jei tęsite, viskas šiame diske bus ištrinta visam laikui: failai, nuotraukos, programos ir kitos operacinės sistemos. Atkurti bus neįmanoma.
+
+su «{}» · {}
+diske „{}“ · {}
+
+Passo {} di {}
+{} žingsnis iš {}
+
+Lo sapevi?
+Ar žinojote?
+
+Non spegnere il computer e non togliere {}.
+Neišjunkite kompiuterio ir neištraukite laikmenos ({}).
+
+justOS è installato
+justOS įdiegta
+
+il disco
+diskas
+
+Togli {} e riavvia: si aprirà justOS.
+Išimkite laikmeną ({}) ir paleiskite iš naujo: atsivers justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Išimkite laikmeną ({}) ir paleiskite iš naujo: kompiuteris pasileis iš šaltinio „{}“.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Vėliau kompiuteris pasileis kaip visada: norėdami paleisti justOS, pasirinkite ją paleidimo meniu, kuris paprastai atveriamas paspaudus F12, F11 arba Esc iškart įjungus.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Jei vėl pasileidžia laikmena ({}) arba justOS nerandama, kompiuterio paleidimo meniu pasirinkite „{}“: meniu paprastai atveriamas paspaudus F12, F11 arba Esc iškart įjungus.
+
+L'installazione non è riuscita
+Įdiegti nepavyko
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Tai, kas buvo diske, nepaliesta. Galite bandyti dar kartą.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Diskas {} iš dalies perrašytas: tai, kas jame buvo, prarasta, ir toks jis nepasileis. Galite bandyti dar kartą.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Į diską nieko neįrašyta: jis toks pat kaip anksčiau.
+
+Cancella e installa
+Ištrinti ir įdiegti
+
+Avanti
+Toliau
+
+Prova senza installare
+Išbandyti neįdiegiant
+
+Continua a provare
+Toliau bandyti
+
+Preparo il disco
+Ruošiamas diskas
+
+Copio il sistema
+Kopijuojama sistema
+
+Copio le applicazioni
+Kopijuojamos programos
+
+Verifico la copia
+Tikrinama kopija
+
+Ultimi ritocchi
+Paskutiniai darbai
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: nepavyksta perskaityti {} sektoriaus (klaida {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: nepavyksta įrašyti {} sektoriaus (klaida {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: diskas nepatvirtina įrašymo (klaida {})
+
+è vuoto
+yra tuščias
+
+contiene dati che justOS non riconosce
+turi duomenų, kurių justOS neatpažįsta
+
+Windows (cifrato con BitLocker)
+Windows (užšifruota su BitLocker)
+
+dati di justOS («{}»)
+justOS duomenys („{}“)
+
+dati che justOS non riconosce
+justOS neatpažįstami duomenys
+
+contiene solo una partizione di avvio
+turi tik paleidimo skaidinį
+
+protetto da scrittura
+apsaugotas nuo rašymo
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{} baitų sektoriai: kol kas justOS diegiama tik į diskus su 512 baitų sektoriais
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS naudos pirmuosius 2,2 TB iš {} disko vietos
+
+Disco senza nome
+Diskas be pavadinimo
+
+l'immagine del sistema non ha un'intestazione valida
+sistemos atvaizdas neturi tinkamos antraštės
+
+l'immagine del sistema è danneggiata
+sistemos atvaizdas sugadintas
+
+manca {}, che serve all'avvio sicuro
+trūksta {}, kurio reikia saugiam paleidimui
+
+i caricatori del disco di avvio non sono validi
+netinkami paleidimo disko įkelikliai
+
+il disco di avvio non ha il caricatore BIOS di justOS
+paleidimo diske nėra justOS BIOS įkeliklio
+
+la partizione di avvio finisce prima
+paleidimo skaidinys baigiasi per anksti
+
+manca {}/{}: questa copia di justOS non sa installarsi
+trūksta {}/{}: ši justOS kopija negali savęs įdiegti
+
+{}: i caricatori non sono validi
+{}: netinkami įkelikliai
+
+il caricatore UEFI non è valido
+netinkamas UEFI įkeliklis
+
+un'installazione è già in corso
+jau vyksta diegimas
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} nėra diskas, į kurį galima įdiegti justOS (veikiančios sistemos diskas niekada toks nebūna)
+
+{} non si può usare: {}
+{} negalima naudoti: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: diskas per mažas: reikia bent {}
+
+la partizione di avvio non ha posto
+paleidimo skaidinyje nėra vietos
+
+non riesco a staccare il volume {}: dal disco: {}
+nepavyksta atjungti tomo {}: nuo disko: {}
+
+inizio del disco
+disko pradžia
+
+il disco è troppo piccolo
+diskas per mažas
+
+partizione di avvio
+paleidimo skaidinys
+
+controllo della partizione di avvio
+tikrinamas paleidimo skaidinys
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+perskaitytas BIOS įkeliklis nesutampa: diskas turi gedimų
+
+volume di sistema
+sistemos tomas
+
+il volume scritto non si rilegge
+įrašyto tomo nepavyksta perskaityti
+
+{}: riletto non è una cartella
+{}: perskaičius paaiškėjo, kad tai ne aplankas
+
+{}: il collegamento riletto non corrisponde
+{}: perskaityta nuoroda nesutampa
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: iš disko perskaitytas failas nesutampa: diskas turi gedimų
+
+controllo del volume
+tikrinamas tomas
+
+il controllo del volume scritto ha trovato {} problemi
+tikrinant įrašytą tomą rasta problemų: {}
+
+non riesco ad avviare l'installazione
+nepavyksta pradėti diegimo
+
+il disco di avvio non ha la partizione EFI
+paleidimo diske nėra EFI skaidinio
+
+la partizione EFI esce dal disco
+EFI skaidinys išeina už disko ribų
+
+nella partizione EFI manca {}
+EFI skaidinyje trūksta {}
+
+{} non è valido
+{} netinkamas
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+disko skaidinių lentelė (GPT) pažeista: jos neliesiu
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+atsarginė GPT kopija nesutampa: pirmiausia sutaisykite ją su Windows (ar skaidinių programa)
+
+la GPT riletta non corrisponde: il disco ha problemi
+perskaityta GPT nesutampa: diskas turi gedimų
+
+il disco è protetto da scrittura
+diskas apsaugotas nuo rašymo
+
+il disco ha settori da {} byte
+disko sektoriai – {} baitų
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+diske nėra EFI skaidinio: tai, kas jame yra, nepasileidžia UEFI režimu
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+diske nėra laisvos vietos: atlaisvinkite jos sumažindami skaidinį (Windows: Diskų tvarkymas, „Sumažinti tomą“)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+laisva disko vieta – {}, o reikia bent {}: atlaisvinkite jos sumažindami skaidinį (Windows: Diskų tvarkymas, „Sumažinti tomą“)
+
+{} non è un disco su cui installare justOS
+{} nėra diskas, į kurį galima įdiegti justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+{} patvirtinimo kodas nėra {}: diskas pasikeitė arba kodas neteisingas
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS paleista BIOS režimu: paleiskite iš naujo ir pasirinkite USB atmintinės UEFI įrašą
+
+la partizione EFI è sparita
+EFI skaidinys dingo
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI skaidinys išeina už 32 bitų LBA ribos
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI skaidinyje laisva {}, o reikia apie {}
+
+la GPT del disco non ha più posti per una partizione
+disko GPT nebėra vietos skaidiniui
+
+lo spazio libero esce dal disco
+laisva vieta išeina už disko ribų
+
+controllo della partizione EFI
+tikrinamas EFI skaidinys
+
+{} non si ritrova nella partizione EFI
+{} neberandama EFI skaidinyje
+
+{}: la dimensione riletta non corrisponde
+{}: perskaitytas dydis nesutampa
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+perskaitytas UEFI įkeliklis nesutampa: diskas turi gedimų
+
+{} riletto non corrisponde: il disco ha problemi
+perskaitytas {} nesutampa: diskas turi gedimų
+
+i caricatori BIOS riletti non corrispondono
+perskaityti BIOS įkelikliai nesutampa
+
+BOOT.CTL riletto non corrisponde
+perskaitytas BOOT.CTL nesutampa
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+perskaitytas sistemos lizdas nesutampa: diskas turi gedimų
+
+tabella delle partizioni
+skaidinių lentelė
+
+l'MBR riletto non corrisponde: il disco ha problemi
+perskaitytas MBR nesutampa: diskas turi gedimų
+
+voce di avvio
+paleidimo įrašas
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS įdiegta, bet aparatinė programinė įranga nepriėmė paleidimo įrašo ({}): paleiskite ją iš kompiuterio paleidimo meniu pasirinkdami failą {}
+
+il disco «{}» è stato scollegato durante l'installazione
+diskas „{}“ buvo atjungtas diegimo metu
+
+{}: non è un nome 8.3
+{}: ne 8.3 vardas
+
+la partizione di avvio è piena
+paleidimo skaidinys pilnas
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB paleidimo skaidinys negali būti FAT16
+
+troppi file nella partizione di avvio
+paleidimo skaidinyje per daug failų
+
+la partizione di avvio non è FAT
+paleidimo skaidinys nėra FAT
+
+la partizione di avvio non è FAT16
+paleidimo skaidinys nėra FAT16
+
+la FAT della partizione di avvio gira in tondo
+paleidimo skaidinio FAT sukasi ratu
+
+la FAT della partizione di avvio è danneggiata
+paleidimo skaidinio FAT sugadinta
+
+un file della partizione di avvio ha meno dati della sua dimensione
+paleidimo skaidinio faile duomenų mažiau nei jo dydis
+
+{} non c'è nella partizione di avvio
+{} nėra paleidimo skaidinyje
+
+{} è una cartella
+{} yra aplankas
+
+{}: non è un nome breve FAT
+{}: netinkamas trumpasis FAT vardas
+
+la partizione EFI non è FAT32
+EFI skaidinys nėra FAT32
+
+la partizione EFI ha settori da {} byte
+EFI skaidinio sektoriai – {} baitų
+
+la partizione EFI ha un settore di avvio non valido
+EFI skaidinio paleidimo sektorius netinkamas
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI skaidinyje yra ratu einanti klasterių grandinė
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI skaidinyje nepakanka vientisos laisvos vietos
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} jau yra EFI skaidinyje, bet tai ne aplankas
+
+{} c'è già nella partizione EFI
+{} jau yra EFI skaidinyje
+
+la partizione EFI ha cartelle troppo annidate
+EFI skaidinyje aplankai įdėti per giliai
+
+{}: errore del disco ({})
+{}: disko klaida ({})
+
+non c'è il volume di sistema
+nėra sistemos tomo
+
+il disco di sistema non c'è
+trūksta sistemos disko
+
+il disco di sistema non ha settori da 512 byte
+sistemos disko sektoriai nėra 512 baitų
+
+il disco di sistema non ha gli slot di justOS
+sistemos diske nėra justOS lizdų
+
+BOOT.CTL è danneggiato
+BOOT.CTL sugadintas
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL neatitinka disko
+
+questo sistema non è partito da uno slot
+ši sistema paleista ne iš lizdo
+
+lo slot in uso non ha un'intestazione valida
+naudojamas lizdas neturi tinkamos antraštės
+
+lo slot in uso è più grande del suo spazio
+naudojamas lizdas didesnis už jam skirtą vietą
+
+lo slot in uso è danneggiato sul disco
+naudojamas lizdas diske sugadintas
+
+sto già cambiando gli slot di sistema
+sistemos lizdai jau keičiami
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+ši sistema paleista ne iš lizdo (CD arba diskas be lizdų)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+ši versija dar bandoma: pabandykite vėl po kelių sekundžių
+
+non è un'immagine di sistema di justOS
+tai ne justOS sistemos atvaizdas
+
+l'immagine di sistema è troncata
+sistemos atvaizdas nukirstas
+
+l'immagine di sistema è danneggiata
+sistemos atvaizdas sugadintas
+
+l'immagine ({}) non entra nello slot ({})
+atvaizdas ({}) netelpa į lizdą ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+iš disko perskaitytas lizdas nesutampa: diskas turi gedimų
+
+l'intestazione dello slot non si rilegge
+lizdo antraštės nepavyksta perskaityti
+
+non c'è nessun cambio in attesa
+nėra laukiančio pakeitimo
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+ši versija dar bandoma: jei ji neveiks, justOS grįš savaime
+
+nell'altro slot non c'è una versione che ha funzionato
+kitame lizde nėra veikusios versijos
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Nauja versija nepasileido: justOS grįžo į {}.
+
+Scegli la tastiera
+Pasirinkite klaviatūrą
+
+Potrai cambiarla dopo nelle Impostazioni.
+Vėliau galėsite ją pakeisti Nuostatose.
+
+justOS cerca da solo la rete.
+justOS pati ieško tinklo.
+
+Il tuo account
+Jūsų paskyra
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Vardas rodomas darbalaukyje. Slaptažodis neprivalomas.
+
+Così il computer si chiama in casa e in rete.
+Kaip kompiuteris vadinamas namuose ir tinkle.
+
+Controlla che l'orologio sia giusto.
+Patikrinkite, ar laikrodis teisingas.
+
+Privacy e aggiornamenti
+Privatumas ir naujinimai
+
+Decidi che cosa può fare da solo.
+Nuspręskite, ką ji gali daryti pati.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Temą, dydį, juostą ir darbalaukio foną galėsite pakeisti ir vėliau.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Susiekite telefoną: failai, pranešimai ir skambučiai kompiuteryje.
+
+Scegli i profili
+Pasirinkite profilius
+
+Anche più d'uno: i programmi si installano da soli.
+Galima rinktis kelis: programos įsidiegs pačios.
+
+Aggiornamenti automatici
+Automatiniai naujinimai
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Programos atsinaujina pačios, neklausdamos kaskart.
+
+Un breve suono quando appare la scrivania.
+Trumpas garsas, kai pasirodo darbalaukis.
+
+Widget sulla scrivania
+Darbalaukio valdikliai
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Pasveikinimas, kalendorius ir sistema; juos tvarkykite darbalaukio meniu.
+
+Password debole: più lunga è meglio
+Silpnas slaptažodis: ilgesnis yra geresnis
+
+Password discreta
+Vidutiniškas slaptažodis
+
+Password buona
+Geras slaptažodis
+
+Nessuna risposta: il cavo è collegato?
+Nėra atsakymo: ar kabelis įjungtas?
+
+Cerco la rete…
+Ieškoma tinklo…
+
+Iniziamo
+Pradėkime
+
+Inizia
+Pradėti
+
+Continua senza rete
+Tęsti be tinklo
+
+Salta
+Praleisti
+
+Prepariamo il computer in pochi passi.
+Paruoškime kompiuterį keliais žingsniais.
+
+Ci vuole meno di un minuto.
+Tai trunka mažiau nei minutę.
+
+Layout italiano
+Itališkas išdėstymas
+
+Prova a scrivere qui
+Pabandykite rašyti čia
+
+Scrivi qualcosa
+Ką nors parašykite
+
+Ripeti la password
+Pakartokite slaptažodį
+
+Senza password: chiunque può aprire il computer.
+Be slaptažodžio: kompiuterį gali atverti bet kas.
+
+Le password non coincidono.
+Slaptažodžiai nesutampa.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Raidės be diakritinių ženklų, skaitmenys ir brūkšneliai. Jį mato maršruto parinktuvas, kiti kompiuteriai ir Linux programos.
+
+Anno
+Metai
+
+Ore
+Valandos
+
+Minuti
+Minutės
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Patikrinkite laiką: jei neteisingas, pataisykite su + ir -. Laiko juostą galite pakeisti Nuostatose.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Parduotuvės programos mato tik savo aplanką: kai reikia daugiau, jos prašo leidimo (Nuostatos, Privatumas).
+
+Tutto pronto, {}!
+Viskas parengta, {}!
+
+Dispositivo
+Įrenginys
+
+Impostata
+Nustatytas
+
+Nessuna rete
+Nėra tinklo
+
+Telefono
+Telefonas
+
+Non abbinato
+Nesuporuota
+
+Profili
+Profiliai
+
+Normali
+Įprasti
+
+Resta in basso; le finestre si fermano sopra di lei.
+Lieka apačioje; langai baigiasi virš jo.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Pasitraukia po langu: grįžta, kai žymeklis yra apačioje.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Telefonas ieško kompiuterio namų tinkle: įjunkite kabelį ir grįžkite čia.
+
+Scrivi questo codice su «{}»
+Įveskite šį kodą įrenginyje „{}“
+
+Così il telefono sa che è proprio questo computer.
+Kad telefonas žinotų, jog tai tikrai šis kompiuteris.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Čia atkeliauja telefono failai, pranešimai ir skambučiai.
+
+Apri JustOS Link sul telefono
+Telefone atverkite JustOS Link
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Kompiuterių sąraše bakstelėkite „{}“: čia pasirodys kodas.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Tai galite padaryti ir vėliau, Nuostatose.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Diske nerandama profilių: yra tik bazinė sistema.
+
+Sempre incluso
+Visada įtraukta
+
+Niente da scaricare: è già tutto sul computer.
+Nėra ką atsisiųsti: viskas jau yra kompiuteryje.
+
+1 programma si installerà da solo, in sottofondo.
+1 programa įsidiegs pati, fone.
+
+{} programmi si installeranno da soli, in sottofondo.
+Programų, kurios įsidiegs pačios fone: {}.
+
+{} Appena c'è la rete.
+{} Kai tik atsiras tinklas.
+
+Manca il driver, oppure il computer non ne ha una.
+Trūksta tvarkyklės arba kompiuteris šio įrenginio neturi.
+
+Nessuna connessione
+Nėra ryšio
+
+Internet funziona
+Internetas veikia
+
+Rete locale soltanto
+Tik vietinis tinklas
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Įjunkite tinklo kabelį arba Nuostatose pasirinkite Wi-Fi tinklą.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Galite tęsti ir be tinklo: prijungsite vėliau.
+
+Configurazione
+Sąranka
+
+Benvenuto
+Sveiki atvykę
+
+Account
+Paskyra
+
+Profilo
+Profilis
+
+Scrivi il tuo nome.
+Įveskite savo vardą.
+
+Le due password non sono uguali.
+Abu slaptažodžiai nesutampa.
+
+Dai un nome al computer.
+Suteikite kompiuteriui vardą.
+
+Profili pronti
+Profiliai parengti
+
+Un programma non si è installato
+Viena programa neįsidiegė
+
+{} programmi non si sono installati
+Neįsidiegusių programų: {}
+
+Installo {} di {}
+Diegiama {} iš {}
+
+In attesa: {} di {}
+Laukiama: {} iš {}
+
+manca il segno =
+trūksta ženklo =
+
+order non è un numero
+order nėra skaičius
+
+nome di pacchetto non valido: {}
+netinkamas paketo pavadinimas: {}
+
+id {} già usato
+id {} jau naudojamas
+
+serve un solo profilo con required=yes
+reikia lygiai vieno profilio su required=yes
+
+Ricerca della rete…
+Ieškoma tinklo…
+
+Verifica della password…
+Tikrinamas slaptažodis…
+
+nome di rete non valido
+netinkamas tinklo pavadinimas
+
+rete non trovata
+tinklas nerastas
+
+serve la password
+reikia slaptažodžio
+
+tipo di rete non supportato
+tinklo tipas nepalaikomas
+
+rifiutato dal router (stato {})
+maršruto parinktuvas atmetė (būsena {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi plokštė nustojo veikti
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi išjungtas kompiuterio klavišu
+
+il router non risponde
+maršruto parinktuvas neatsako
+
+disconnesso dal router (motivo {})
+atjungė maršruto parinktuvas (priežastis {})
+
+il certificato del server non è quello atteso
+serverio liudijimas ne toks, kokio tikėtasi
+
+il server di autenticazione non risponde come dovrebbe
+tapatybės nustatymo serveris atsako netinkamai
+
+un altro dispositivo audio è già collegato
+jau prijungtas kitas garso įrenginys
+
+il dispositivo non riceve audio (A2DP)
+įrenginys nepriima garso (A2DP)
+
+il dispositivo non apre lo stream audio
+įrenginys neatveria garso srauto
+
+il dispositivo non elenca i suoi stream (codice {})
+įrenginys nepateikia savo srautų (kodas {})
+
+il dispositivo non apre lo stream (codice {})
+įrenginys neatveria srauto (kodas {})
+
+il controller non si collega (codice {})
+valdiklis neprisijungia (kodas {})
+
+il dispositivo non risponde: è acceso e vicino?
+įrenginys neatsako: ar jis įjungtas ir netoliese?
+
+collegamento non riuscito (codice {})
+prisijungti nepavyko (kodas {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+raktas atmestas: įrenginį reikia susieti iš naujo
+
+associazione non riuscita (codice {})
+susieti nepavyko (kodas {})
+
+il dispositivo si è scollegato
+įrenginys atsijungė
+
+cifratura non riuscita
+šifravimas nepavyko
+
+il dispositivo non ha il servizio HID
+įrenginys neturi HID paslaugos
+
+manca la mappa dei report HID
+trūksta HID ataskaitų schemos
+
+mappa dei report illeggibile (codice {})
+neperskaitoma ataskaitų schema (kodas {})
+
+il dispositivo non manda input
+įrenginys nesiunčia įvesties
+
+il dispositivo non apre il canale
+įrenginys neatveria kanalo
+
+il dispositivo rifiuta il canale
+įrenginys atmeta kanalą
+
+il dispositivo non configura il canale
+įrenginys nesukonfigūruoja kanalo
+
+configurazione del canale rifiutata
+kanalo konfigūracija atmesta
+
+il controller non accetta la ricerca
+valdiklis nepriima paieškos
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth užimtas kita operacija
+
+Bluetooth è spento
+Bluetooth išjungta
+
+indirizzo non valido
+netinkamas adresas
+
+dispositivo non trovato: cercalo prima
+įrenginys nerastas: pirma jo paieškokite
+
+dispositivo non associato
+įrenginys nesusietas
+
+il dispositivo non risponde
+įrenginys neatsako
+
+il dispositivo non vuole associarsi
+įrenginys nenori būti susietas
+
+conferma non valida
+netinkamas patvirtinimas
+
+il dispositivo non regge la sicurezza richiesta
+įrenginys nepalaiko reikiamo saugumo
+
+il dispositivo ha già troppe associazioni
+įrenginys jau turi per daug susiejimų
+
+i numeri non coincidono
+skaičiai nesutampa
+
+la crittografia non funziona su questo sistema
+šioje sistemoje neveikia kriptografija
+
+chiave pubblica non valida
+netinkamas viešasis raktas
+
+verifica della chiave non riuscita
+nepavyko patikrinti rakto
+
+il dispositivo non dà una chiave
+įrenginys neduoda rakto
+
+cifratura non riuscita (codice {})
+šifravimas nepavyko (kodas {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+nėra rakto: įrenginį reikia susieti iš naujo
+
+Password
+Slaptažodis
+
+Router
+Maršruto parinktuvas
+
+Monitor
+Vaizduoklis
+
+Privacy
+Privatumas
+
+Emoji
+Jaustukai
+
+Bus
+Magistralė
+
+Audio
+Garsas
+
+Thread
+Gijos
+
+Shell
+Apvalkalas
+
+Link
+Link
+
+Scorciatoie da tastiera
+Spartieji klavišai
+
+Mac
+Mac
+
+richiesta sconosciuta
+nežinoma užklausa
+
+scarico {}%
+atsiunčiama {}%
+
+{}: solo indirizzi http e https
+{}: tik http ir https adresai
+
+archivio sconosciuto
+nežinomas archyvas
+
+nessuno stream SBC libero sul dispositivo
+įrenginyje nėra laisvo SBC srauto
+
+configurazione audio rifiutata (codice {})
+garso konfigūracija atmesta (kodas {})
+
+collegamento audio perso
+nutrūko garso ryšys
+
+Cuffie Bluetooth
+Bluetooth ausinės
+
+autenticazione rifiutata (codice {})
+tapatybės nustatymas atmestas (kodas {})
+
+tempo scaduto
+baigėsi laikas
+
+cifratura rifiutata (codice {})
+šifravimas atmestas (kodas {})
+
+collegamento perso
+ryšys nutrūko
+
+tastiera e mouse
+klaviatūra ir pelė
+
+cuffie o cassa
+ausinės arba garsiakalbis
+
+nessun adattatore Bluetooth
+nėra Bluetooth adapterio
+
+risposta inattesa ({})
+netikėtas atsakymas ({})
+
+codice sbagliato
+neteisingas kodas
+
+associazione rifiutata (codice {})
+susiejimas atmestas (kodas {})
+
+chiave troppo corta
+raktas per trumpas
+
+associazione annullata
+susiejimas atšauktas
+
+cifratura: tempo scaduto
+šifravimas: baigėsi laikas
+
+nessun telefono connesso
+neprijungtas telefonas
+
+{} inviato
+{} išsiųsta
+
+{} ({} libera)
+{} (laisva {})
+
+Batteria {}%{}
+Akumuliatorius {}%{}
+
+, collegata
+, prijungta prie tinklo
+
+Attivo (UEFI Secure Boot)
+Įjungta (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nĮrenginys: {}\n
+
+senza driver
+be tvarkyklės
+
+Versione {}
+Versija {}
+
+Dispositivo: {}
+Įrenginys: {}
+
+ · sola lettura
+ · tik skaitymui
+
+{} dispositivi, 1 senza driver
+Įrenginių: {}, 1 be tvarkyklės
+
+{} dispositivi, {} senza driver
+Įrenginių: {}, be tvarkyklės: {}
+
+Nessun driver: {}
+Nėra tvarkyklės: {}
+
+Driver: {}
+Tvarkyklė: {}
+
+Controllo…
+Tikrinama…
+
+Installa {}
+Įdiegti {}
+
+Scarico… {}%
+Atsiunčiama… {}%
+
+Installo… {}%
+Diegiama… {}%
+
+justOS {}, funzionante
+justOS {}, veikia
+
+Associare {}?
+Susieti {}?
+
+I calcoli fatti compaiono qui:
+Čia rodomi jūsų skaičiavimai:
+
+Aggiungi (M+)
+Pridėti (M+)
+
+Sottrai (M−)
+Atimti (M−)
+
+Richiama (MR)
+Atkurti (MR)
+
+Santo Stefano
+Antroji Kalėdų diena
+
+{} alle {}
+{}, {}
+
+altri {}
+dar {}
+
+stessa ora
+tas pats laikas
+
+tra {} min
+po {} min.
+
+tra {} h
+po {} val.
+
+tra {} h {} min
+po {} val. {} min.
+
+Qui · {}
+Čia · {}
+
+Posticipa ({} min)
+Atidėti ({} min.)
+
+Fermo · {} giri
+Sustabdyta · ratų: {}
+
+I giri compaiono qui (L o Invio mentre corre).
+Ratai rodomi čia (L arba Enter, kol veikia).
+
+Giro {}
+Ratas {}
+
+Suona alle {}:{}
+Skambės {}:{}
+
+Scegli quanto e premi Avvia
+Pasirinkite trukmę ir paspauskite Pradėti
+
+Altro: 7:30, 90 o 1:15:00
+Kita: 7:30, 90 arba 1:15:00
+
+nessuna rete
+nėra tinklo
+
+ · batteria {}%{}
+ · akumuliatorius {}%{}
+
+{} (aggiornato)
+{} (atnaujinta)
+
+Configuro…
+Konfigūruojama…
+
+Leggo i pacchetti…
+Skaitomi paketai…
+
+altri pacchetti
+kiti paketai
+
+Memoria insufficiente.
+Nepakanka atminties.
+
+Preparo…
+Ruošiama…
+
+Installare «{}»?
+Įdiegti „{}“?
+
+Versione {} · occupa {}
+Versija {} · užima {}
+
+Rimovibile (USB)
+Keičiamasis (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · skaidinių: {}
+
+{}: espulso, puoi scollegarlo
+{}: išstumta, galite atjungti
+
+Documento PDF
+PDF dokumentas
+
+Programma Windows
+Windows programa
+
+Pacchetto Debian
+Debian paketas
+
+Invio apre · Spazio chiude
+Enter atveria · Tarpas užveria
+
+Cerco…
+Ieškoma…
+
+{} trovati…
+Rasta: {}…
+
+1 risultato
+1 rezultatas
+
+{} risultati
+Rezultatų: {}
+
+1 elemento
+1 elementas
+
+{} elementi
+Elementų: {}
+
+Installazione finita.
+Įdiegimas baigtas.
+
+{} app · {} programmi
+Programėlių: {} · programų: {}
+
+{} app aperte · {} programmi · {} thread
+Atvertų programų: {} · procesų: {} · gijų: {}
+
+1 disco
+1 diskas
+
+{} dischi
+Diskų: {}
+
+Terminare «{}»?
+Nutraukti „{}“?
+
+1 minuto
+1 minutė
+
+{} ore e {} minuti
+{} val. ir {} min.
+
+{} minuti
+{} min.
+
+Nessun brano contiene «{}».
+Nė vienoje dainoje nėra „{}“.
+
+Ultimi 7 giorni
+Paskutinės 7 dienos
+
+Ultimi 30 giorni
+Paskutinės 30 dienų
+
+Nessuna nota contiene «{}».
+Nė viename užraše nėra „{}“.
+
+Salvataggio…
+Įrašoma…
+
+Eliminare «{}»?
+Ištrinti „{}“?
+
+Salvato: {}
+Įrašyta: {}
+
+ — modificato
+ — pakeista
+
+{} × {} pixel
+{} × {} pikselių
+
+Aggiunta alle Preferite
+Pridėta prie mėgstamų
+
+Tolta dalle Preferite
+Pašalinta iš mėgstamų
+
+1 foto
+1 nuotrauka
+
+{} foto
+Nuotraukų: {}
+
+Immagine {}
+Paveikslas {}
+
+Indirizzo IP
+IP adresas
+
+Rete e Wi-Fi
+Tinklas ir Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Wi-Fi adapteris nerastas.
+
+Connessa · {}
+Prijungta · {}
+
+{} · conosciuta
+{} · žinomas
+
+Nessuna scheda audio trovata.
+Garso plokštė nerasta.
+
+Scarico justOS {}
+Atsiunčiama justOS {}
+
+Installo justOS {}
+Diegiama justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Bluetooth adapteris nerastas.
+
+Nessun dispositivo.
+Įrenginių nėra.
+
+Quelli associati e quelli trovati compaiono qui.
+Čia rodomi susieti ir rasti įrenginiai.
+
+Nessuna app l'ha chiesto.
+Jokia programa to neprašė.
+
+Monitor {}
+Vaizduoklis {}
+
+Spengo…
+Išjungiama…
+
+Accendo…
+Įjungiama…
+
+Trovati {} dispositivi
+Rasta įrenginių: {}
+
+Associo…
+Susiejama…
+
+Collego…
+Prijungiama…
+
+Scollego…
+Atjungiama…
+
+Dimentico…
+Pamirštama…
+
+Nessuna impostazione trovata.
+Nuostatų nerasta.
+
+1 completato
+1 atliktas
+
+{} completati
+Atliktų: {}
+
+Tra 7 giorni
+Po 7 dienų
+
+Processore, memoria, versione
+Procesorius, atmintis, versija
+
+oggi alle {}:{}
+šiandien {}:{}
+
+{}/{} alle {}:{}
+{}/{} {}:{}
+
+{} installata
+{} įdiegta
+
+Ultimo controllo: {}
+Paskutinį kartą tikrinta: {}
+
+Versione {} (prima {})
+Versija {} (anksčiau {})
+
+Scarico…
+Atsiunčiama…
+
+{} rimossa
+{} pašalinta
+
+Ultima versione {}
+Naujausia versija {}
+
+Vuoi installarla?
+Ar norite ją įdiegti?
+
+justOS e justScript
+justOS ir justScript
+
+Scrivi qui…
+Rašykite čia…
+
+Senza titolo.txt
+Be pavadinimo.txt
+
+1 sostituzione
+1 pakeitimas
+
+{} sostituzioni
+Pakeitimų: {}
+
+{} trovati
+Rasta: {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Eilutė {}, stulpelis {} · {} {} · {} {} · {} {}
+
+Trova…
+Rasti…
+
+Sostituisci…
+Pakeisti…
+
+{} — modificato
+{} — pakeista
+
+Immagine PNG
+PNG paveikslas
+
+Immagine JPEG
+JPEG paveikslas
+
+Immagine GIF
+GIF paveikslas
+
+Immagine QOI
+QOI paveikslas
+
+{} × {} pixel · 
+{} × {} pikselių · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Užduočių tvarkytuvė (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Iškarpinės istorija (Win+V)
+
+Programmi .exe
+.exe programos
+
+Dischi NTFS e chiavette
+NTFS diskai ir USB atmintinės
+
+sito web
+svetainė
+
+memoria insufficiente
+nepakanka atminties
+
+circa 1 minuto
+apie 1 minutę
+
+circa {} minuti
+apie {} min.
+
+1 elemento eliminato.
+Ištrintas 1 elementas.
+
+{} elementi eliminati.
+Ištrinta elementų: {}.
+
+Modifica i widget…
+Taisyti valdiklius…
+
+Just+Sinistra, Destra
+Just+Kairėn, Dešinėn
+
+Ingrandisci, ripristina
+Išdidinti, atkurti
+
+Negozio…
+Parduotuvė…
+
+Desktop e finestre (F3)
+Darbalaukiai ir langai (F3)
+
+Riavvia…
+Paleisti iš naujo…
+
+Spegni…
+Išjungti…
+
+{} righe
+Eilučių: {}
+
+Invio incolla · Canc toglie
+Enter įklijuoja · Del pašalina
+
+{} copiato negli appunti.
+{} nukopijuota į iškarpinę.
+
+1 app
+1 programa
+
+{} app
+Programų: {}
+
+1 notifica · {}
+1 pranešimas · {}
+
+{} notifiche · {}
+Pranešimų: {} · {}
+
+PIN errato
+Neteisingas PIN
+
+1 notifica
+1 pranešimas
+
+{} notifiche
+Pranešimų: {}
+
+I miei dispositivi
+Mano įrenginiai
+
+Nessun adattatore Wi-Fi
+Nėra Wi-Fi adapterio
+
+Nessun adattatore Bluetooth
+Nėra Bluetooth adapterio
+
+Aggiorno i programmi Windows
+Atnaujinamos Windows programos
+
+Preparo i programmi Windows
+Ruošiamos Windows programos
+
+«{}» e altri {}
+„{}“ ir dar {}
+
+Puoi riprovare ({})
+Galite bandyti dar kartą ({})
+
+Annullo…
+Atšaukiama…
+
+Ultimi ritocchi…
+Paskutiniai darbai…
+
+{} rimasti
+Liko {}
+
+Verso {}
+Į {}
+
+Sveglia · {}
+Žadintuvas · {}
+
+Posticipa (9 min)
+Atidėti (9 min.)
+
+Chiavetta · {}
+USB atmintinė · {}
+
+1 aggiornamento
+1 naujinimas
+
+{} aggiornamenti
+Naujinimų: {}
+
+Liberi {}
+Laisva {}
+
+{} espulsa
+{} išstumta
+
+Ora puoi scollegarla.
+Dabar galite ją atjungti.
+
+Rete {}
+Tinklas {}
+
+{} liberi
+{} laisva
+
+Altre {}
+Dar {}
+
+I prossimi eventi
+Artimiausi įvykiai
+
+dalla chiavetta USB
+iš USB atmintinės
+
+dalla chiavetta
+iš atmintinės
+
+dalla scheda
+iš kortelės
+
+nessuna partizione
+nėra skaidinių
+
+1 partizione
+1 skaidinys
+
+{} partizioni
+Skaidinių: {}
+
+Mancano circa {} minuti
+Liko apie {} min.
+
+scheda SD
+SD kortelė
+
+Installa justOS sul computer
+Įdiegti justOS kompiuteryje
+
+{} · {} · {} liberi
+{} · {} · laisva {}
+
+Installare accanto?
+Įdiegti šalia?
+
+Installo justOS
+Diegiama justOS
+
+Installa justOS
+Įdiegti justOS
+
+Rete cablata {}
+Laidinis tinklas {}
+
+Rete cablata · {}
+Laidinis tinklas · {}
+
+Connesso · indirizzo {} (DHCP)
+Prisijungta · adresas {} (DHCP)
+
+Lingua: Italiano
+Kalba: italų
+
+Password (facoltativa)
+Slaptažodis (neprivaloma)
+
+Sfondo · {}
+Darbalaukio fonas · {}
+
+Controllo Internet…
+Tikrinamas interneto ryšys…
+
+partizione EFI
+EFI skaidinys
+
+{}: percorso vuoto
+{}: tuščias kelias
+
+swap Linux
+Linux mainų skaidinys
+
+dati ({} «{}»)
+duomenys ({} „{}“)
+
+dati ({})
+duomenys ({})
+
+contiene {}
+turi: {}
+
+contiene {} e {}
+turi: {} ir {}
+
+troppo piccolo: servono almeno {}
+per mažas: reikia bent {}
+
+caricatore BIOS
+BIOS įkeliklis
+
+Connessione…
+Jungiamasi…
+
+atteso {}
+tikėtasi {}
+
+inviarti notifiche
+siųsti jums pranešimus
+
+Disco {}:
+Diskas {}:
+
+GitHub ha risposto {}
+GitHub atsakė {}
+
+riga {}: {}
+{} eilutė: {}
+
+{} senza valore
+{} be reikšmės
+
+{} ripetuto
+{} pasikartoja
+
+order ripetuto
+order pasikartoja
+
+required ripetuto
+required pasikartoja
+
+funzione sconosciuta: {}
+nežinoma funkcija: {}
+
+chiave sconosciuta: {}
+nežinomas raktas: {}
+
+manca {}
+trūksta {}
+
+password errata
+neteisingas slaptažodis
+
+segnale perso
+signalas prarastas
+
+Lingua
+Kalba
+
+Menu, finestre e app di justOS
+justOS meniu, langai ir programos
+
+Lingua cambiata
+Kalba pakeista
+
+\nDischi:\n
+\nDiskai:\n
+
+\nDispositivi:\n
+\nĮrenginiai:\n
+
+Chiedo a GitHub l'ultima versione.
+Teiraujamasi GitHub naujausios versijos.
+
+Torna a Privacy
+Atgal į Privatumą
+
+Programmi Linux e Windows dai progetti open source
+Linux ir Windows programos iš atvirojo kodo projektų
+
+Just+Spazio
+Just+Tarpas
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} baitų
+
+required vale yes o no
+required turi būti yes arba no
+
+Salvata in Immagini › Rullino
+Įrašyta: Paveikslai › Camera Roll
+
+In corso · {} giri
+Veikia · ratų: {}
+
+ in carica
+ įkraunama
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Įdėkite paveikslų (PNG, JPEG, GIF, QOI) į Paveikslus, Darbalaukį arba Atsiuntimus.
+
+In rete: {}
+Tinkle: {}
+
+Salvata in Musica › Registrazioni
+Įrašyta: Muzika › Įrašai
+
+Installazione in corso…
+Diegiama…
+
+Riavvia in Windows
+Paleisti iš naujo į Windows
+
+1 in pausa
+1 pristabdyta
+
+In pausa · {}
+Pristabdyta · {}
+
+in carica
+įkraunama
+
+Benvenuto in justOS
+Sveiki atvykę į justOS
+
+Nome in rete: {}
+Vardas tinkle: {}
+
+connessa
+prijungta
+
+assente
+nėra
+
+Layout tedesco
+Vokiškas išdėstymas
+
+Condividi
+Bendrinti
+
+In attesa…
+Laukiama…
+
+Da accettare
+Laukia priėmimo
+
+Invio…
+Siunčiama…
+
+Inviato
+Išsiųsta
+
+Ricevuto
+Gauta
+
+Rifiutato
+Atmesta
+
+Nessuna rete: collegati a una rete per condividere
+Nėra tinklo: prisijunkite prie tinklo, kad bendrintumėte
+
+Visibile come
+Matomas kaip
+
+Nascosto: gli altri non vedono questo computer
+Paslėptas: kiti šio kompiuterio nemato
+
+Scegli un file, poi un dispositivo. O il contrario.
+Pasirinkite failą, tada įrenginį. Arba atvirkščiai.
+
+Scegli file
+Pasirinkti failą
+
+{} file pronti da inviare
+Parengta siųsti failų: {}
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Ieškoma įrenginių netoliese… Atverkite JustShare telefone arba kitame kompiuteryje su justOS tame pačiame tinkle.
+
+Computer
+Kompiuteris
+
+Testo
+Tekstas
+
+Codice {} {}
+Kodas {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare, skirta Android ir naršyklei: share.justapps.it
+
+vuole condividere un testo
+nori bendrinti tekstą
+
+vuole condividere un file
+nori bendrinti failą
+
+vuole condividere {} file
+nori bendrinti failų: {}
+
+e altri {}
+ir dar {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Priimkite tik tada, jei kitas įrenginys rodo tą patį kodą. Failai patenka į Atsiuntimus.
+
+Rifiuta
+Atmesti
+
+Accetta
+Priimti
+
+VICINI
+NETOLIESE
+
+TRASFERIMENTI
+PERDAVIMAI
+
+{} vuole inviarti {}
+{} nori jums atsiųsti {}
+
+{} da {} è in Scaricati
+{} iš {} yra Atsiuntimuose
+
+{} file da {} sono in Scaricati
+Failai ({}) iš {} yra Atsiuntimuose
+
+Testo da {} copiato negli appunti
+Tekstas iš {} nukopijuotas į iškarpinę
+
+annullato
+atšaukta
+
+interrotto
+nutraukta
+
+non raggiungibile
+nepasiekiama
+
+Cambia
+Keisti
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Norėdami susigrąžinti Firefox: Terminale įveskite deb get firefox-esr
+
+Ricevuto {} in Scaricati
+{} gauta į Atsiuntimus
+
+Layout persiano
+Persiškas išdėstymas
+
+Tastiera persiana
+Persų klaviatūra
+
+Tastiera inglese
+Anglų klaviatūra
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Rašote lotyniškomis raidėmis: Alt+Shift grąžina persų
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Rašote persiškai: Alt+Shift perjungia į lotyniškas raides
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+diske yra senojo tipo skaidiniai (MBR), ne GPT
+
+altri dati
+kiti duomenys
+
+Accanto a quello che c'è: non si può
+Šalia to, kas yra: negalima
+
+Resta com'è: {}
+Lieka kaip yra: {}
+
+justOS prende {} di spazio libero
+justOS paima {} laisvos vietos
+
+Linux (cifrato con LUKS)
+Linux (užšifruota su LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD arba Linux (ZFS)
+
+Converti
+Konvertuoti
+
+Azioni
+Veiksmai
+
+Dimezza
+Sumažinti perpus
+
+Specchia
+Apversti veidrodiškai
+
+Bianco e nero
+Nespalvota
+
+Quadrata
+Kvadratinė
+
+Estrai
+Išskleisti
+
+Comprimi
+Suglaudinti
+
+Copia percorso
+Kopijuoti kelią
+
+compressa
+suglaudinta
+
+ruotata
+pasukta
+
+specchiata
+apversta
+
+quadrata
+kvadratinė
+
+bianco e nero
+nespalvota
+
+dimezzata
+sumažinta perpus
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Bakstelėkite Shift – konvertuoti, Ctrl – įrankiai, Alt – veiksmai
+
+Niente per questi file
+Šiems failams nieko nėra
+
+Percorso copiato
+Kelias nukopijuotas
+
+Non c'è abbastanza memoria.
+Nepakanka atminties.
+
+il file non c'è più
+failo nebėra
+
+{} è nel cestino.
+{} yra šiukšlinėje.
+
+{} elementi sono nel cestino.
+Šiukšlinėje elementų: {}.
+
+{} ha una copia accanto.
+Šalia yra {} kopija.
+
+{} copie accanto agli originali.
+Šalia originalų sukurta kopijų: {}.
+
+Fatto: {}
+Atlikta: {}
+
+Fatti {} file.
+Sukurta failų: {}.
+
+l'audio non si legge
+garso perskaityti nepavyksta
+
+è troppo lungo per la memoria libera
+jis per ilgas laisvai atminčiai
+
+il volume è già al massimo
+garsumas jau didžiausias
+
+non c'è testo da leggere
+nėra teksto, kurį būtų galima perskaityti
+
+è già compatta così
+mažiau sumažinti nebegalima
+
+la foto è troppo grande
+nuotrauka per didelė
+
+la foto non si legge, o è troppo grande
+nuotraukos perskaityti nepavyksta arba ji per didelė
+
+è troppo grande per la memoria libera
+jis per didelis laisvai atminčiai
+
+ci sono troppe cartelle una dentro l'altra
+per daug vienas į kitą įdėtų aplankų
+
+non è un archivio che si legge, o è troppo grande
+tai ne perskaitomas archyvas arba jis per didelis
+
+Volume al massimo
+Didžiausias garsumas
+
+Crea una copia
+Sukurti kopiją
+
+ora
+dabar
+
+Troppe schede aperte
+Atverta per daug kortelių
+
+Un programma è in corso: chiudi ancora per fermarlo
+Vykdoma programa: užverkite dar kartą, kad ją sustabdytumėte
+
+Nuovo file
+Naujas failas
+
+Serve un browser: Point è nel Negozio.
+Reikia naršyklės: Point yra Parduotuvėje.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Įklijuokite magnet nuorodą arba ieškokite laisvų filmų, muzikos ir knygų
+
+La ricerca non risponde.
+Paieška neatsako.
+
+La ricerca risponde con l'errore {}.
+Paieška atsako klaida {}.
+
+La ricerca non risponde: {}
+Paieška neatsako: {}
+
+Cerco chi ce l'ha… · {} connessi
+Ieškoma, kas jį turi… · prisijungta: {}
+
+Controllo i file · {}
+Tikrinami failai · {}
+
+ · {} min
+ · {} min.
+
+ · {} ore
+ · {} val.
+
+Finito · {}
+Baigta · {}
+
+Nessun download
+Atsiuntimų nėra
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Įklijuokite magnet nuorodą arba atverkite .torrent failą: failai patenka į Atsiuntimus.
+
+Libro
+Knyga
+
+Programma
+Programa
+
+Scarica
+Atsisiųsti
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Ieškoma Interneto archyve – laisvų kūrinių bibliotekoje.
+
+Apri Scaricati
+Atverti Atsiuntimus
+
+Torna ai download
+Grįžti į atsiuntimus
+
+Dall'Internet Archive: materiale libero, per nome.
+Iš Interneto archyvo: laisvi kūriniai, pagal pavadinimą.
+
+Scarica solo ciò che hai il diritto di avere.
+Atsisiųskite tik tai, ką turite teisę turėti.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point yra justOS naršyklė: lengva ir be reklamų. Firefox rasite Parduotuvėje.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Visavertė naršyklė svetainėms, kurioms reikia JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR atveria bet kurią svetainę: vaizdo įrašus, paštą, banką. Ji sunkesnė už justOS naršyklę Point: naudokite ją svetainėms, kurių Point neparodo. Kad nuorodos atsivertų ir su Firefox: Nuostatos › Numatytosios programos.
+
+Apre i programmi per Windows (.exe e .msi).
+Atveria Windows programas (.exe ir .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Su Wine dukart spustelėjus .exe ar .msi failą atveriama programa arba jos sąranka. Tai Debian Wine, skirta tik 64 bitų programoms: kai kurios didelės programos nepasileidžia, o 3D žaidimai lėti.
+
+Un disegno al volo, o due frecce su una schermata.
+Greitas piešinys arba dvi rodyklės ant ekrano nuotraukos.
+
+Sfoglia, ordina e ritocca le foto.
+Naršykite, rikiuokite ir retušuokite nuotraukas.
+
+Sviluppa le foto RAW, come Lightroom.
+Ryškinkite RAW nuotraukas, kaip su Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable kataloguoja ir ryškina RAW nuotraukas neliesdama originalų. Jai reikia kompiuterio su bent 4 GB atminties.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW ryškinimas iki smulkmenų.
+
+Sceglie un colore e ne dà il codice.
+Pasirinkite spalvą ir gaukite jos kodą.
+
+Guarda, confronta e gestisce i caratteri.
+Peržiūrėkite, lyginkite ir tvarkykite šriftus.
+
+Scrive documenti, leggerissimo.
+Rašykite dokumentus, labai lengva programa.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord rašo laiškus bei dokumentus ir atveria .doc bei .odt failus kompiuteriuose, kuriems LibreOffice per sunki.
+
+La contabilità di casa o di una piccola impresa.
+Namų ar nedidelės įmonės apskaita.
+
+Le spese di casa, con grafici chiari.
+Namų išlaidos su aiškiomis diagramomis.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank registruoja pajamas bei išlaidas ir rodo, kur dingsta pinigai. Importuoja banko failus (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Tarpusavyje susieti užrašai, kaip viki.
+
+Unisce, divide e riordina i PDF.
+Sujunkite, skaidykite ir pertvarkykite PDF.
+
+L'albero genealogico di famiglia.
+Šeimos genealoginis medis.
+
+La posta elettronica, veloce e leggera.
+El. paštas, greitas ir lengvas.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail skaito IMAP ir POP pašto dėžutes ir pasileidžia akimirksniu net senuose kompiuteriuose.
+
+Le notizie dei siti che segui (RSS).
+Naujienos iš jūsų sekamų svetainių (RSS).
+
+Sistema titoli e copertine della musica.
+Sutvarkykite muzikos pavadinimus ir viršelius.
+
+Converte la musica in un altro formato.
+Konvertuokite muziką į kitą formatą.
+
+Confronta file e cartelle, fianco a fianco.
+Lyginkite failus ir aplankus greta.
+
+Guarda e cambia i byte di un file.
+Peržiūrėkite ir keiskite failo baitus.
+
+La storia di un progetto Git, a colori.
+Git projekto istorija spalvotai.
+
+Apre e modifica i database SQLite.
+Atverkite ir redaguokite SQLite duomenų bazes.
+
+Il sudoku, da facile a molto difficile.
+Sudoku – nuo lengvo iki labai sunkaus.
+
+Il campo minato.
+Minų laukas.
+
+Il solitario con le tessere del mahjong.
+Pasjansas su madžongo kauliukais.
+
+Gli scacchi, contro il computer o un amico.
+Šachmatai prieš kompiuterį ar draugą.
+
+I blocchi che cadono.
+Krentantys blokai.
+
+Il serpente che mangia e cresce.
+Gyvatėlė, kuri ėda ir auga.
+
+Forza quattro.
+Keturi iš eilės.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Stumdykite blokus ir išlaisvinkite reikiamą.
+
+Svuota la tavola a gruppi di colore.
+Išvalykite lentą spalvų grupėmis.
+
+Le versioni del tuo codice.
+Jūsų kodo versijos.
+
+Il linguaggio Python 3.
+Python 3 kalba.
+
+JavaScript fuori dal browser, con npm.
+JavaScript už naršyklės ribų, su npm.
+
+I compilatori C e C++.
+C ir C++ kompiliatoriai.
+
+Il linguaggio Go.
+Go kalba.
+
+Il linguaggio Rust, lo stesso di justOS.
+Rust kalba – ta pati, kaip justOS.
+
+Il linguaggio Ruby.
+Ruby kalba.
+
+Il linguaggio PHP, con un piccolo server.
+PHP kalba su mažu serveriu.
+
+Un database in un solo file.
+Duomenų bazė viename faile.
+
+L'editor Vim, rifatto.
+Vim rengyklė, sukurta iš naujo.
+
+Processi e memoria, nel Terminale.
+Procesai ir atmintis Terminale.
+
+Più terminali in uno.
+Keli terminalai viename.
+
+Due cartelle affiancate, nel Terminale.
+Du aplankai greta Terminale.
+
+Apre e crea archivi 7z, zip e molti altri.
+Atveria ir kuria 7z, zip bei daugelį kitų archyvų.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Terminale: 7z x archive.7z atveria, 7z a new.7z folder sukuria.
+
+Copia solo ciò che è cambiato.
+Kopijuokite tik tai, kas pasikeitė.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF iš Terminalo: sujunkite, skaidykite, pašalinkite slaptažodį.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Pavyzdys: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Perskaitykite tekstą paveiksluose (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Pavyzdys: tesseract photo.png text -l ita įrašo tai, kas parašyta nuotraukoje, į text.txt.
+
+I dati nascosti nelle foto.
+Nuotraukose paslėpti duomenys.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg parodo kamerą, datą ir vietą; exiftool -all= photo.jpg juos pašalina.
+
+Scarica video e audio da molti siti.
+Atsisiųskite vaizdo ir garso įrašus iš daugelio svetainių.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Pavyzdys: yt-dlp adresas. Atsisiųskite tik tai, ką turite teisę turėti.
+
+Cosa c'è sulla tua rete.
+Kas yra jūsų tinkle.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap išvardija kompiuterius ir atvirus prievadus. Naudokite tik savo tinkluose arba gavę leidimą.
+
+Entra in un altro computer (SSH).
+Prisijunkite prie kito kompiuterio (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh vardas@kompiuteris atveria kito kompiuterio terminalą; scp kopijuoja ten failus.
+
+Il tuo computer in una schermata.
+Jūsų kompiuteris viename ekrane.
+
+La pioggia di Matrix nel Terminale.
+Matricos lietus Terminale.
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS naršyklė: lengva ir be reklamų.
+
+Crea
+Kurti
+
+Metti
+Pridėti
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Vilkite valdiklį, kad perkeltumėte jį darbalaukyje. Čia susikuriate savus: tekstą, atgalinį skaičiavimą, failą, laiką.
+
+Calendario, sistema, note e i tuoi
+Kalendorius, sistema, užrašai ir jūsų
+
+Nuovo widget
+Naujas valdiklis
+
+Cosa mostra
+Ką jis rodo
+
+Il testo in grande
+Didelis tekstas
+
+Il giorno: 30/6/2027
+Diena: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Failas: /home/Documenti/lista.txt
+
+Simbolo
+Simbolis
+
+Un clic apre
+Spustelėjus atveriama
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Programa, adresas ar failas. Tuščia: nieko
+
+Il widget non si può scrivere sul disco
+Valdiklio nepavyksta įrašyti į diską
+
+Vacanze
+Atostogos
+
+calendario
+kalendorius
+
+Data
+Data
+
+Conto alla rovescia
+Atgalinis skaičiavimas
+
+File di testo
+Tekstinis failas
+
+Scrivi il testo da mostrare
+Įrašykite rodomą tekstą
+
+Scrivi una data, per esempio 30/6/2027
+Įrašykite datą, pavyzdžiui, 30/6/2027
+
+Questo file non c'è
+Šio failo nėra
+
+giorno che manca
+diena liko
+
+giorni che mancano
+dienų liko
+
+giorno passato
+diena praėjo
+
+giorni passati
+dienų praėjo
+
+di memoria in uso
+atminties naudojama
+
+liberi
+laisva
+
+Creato da te
+Jūsų sukurta
+
+Non c'è un'app che si chiama {}
+Nėra programos, pavadintos {}
+
+dice a un SSD quali blocchi sono liberi
+praneša SSD, kurie blokai laisvi
+
+Fa parte di justOS: non si può eliminare.
+Tai justOS dalis: jos pašalinti negalima.
+
+«{}» è aperta: chiudila e riprova.
+„{}“ atverta: užverkite ją ir bandykite dar kartą.
+
+Non disinstallata: {}
+Nepašalinta: {}
+
+Disinstallata, con {} di dati.
+Pašalinta kartu su {} duomenų.
+
+Disinstallata.
+Pašalinta.
+
+Si apre il suo programma di disinstallazione.
+Atveriama jos pačios šalinimo programa.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Nuoroda pašalinta: failai tebėra Wine C: diske.
+
+Elimina app
+Ištrinti programą
+
+Spostare «{}» nel Cestino?
+Perkelti „{}“ į šiukšlinę?
+
+Spostare {} app nel Cestino?
+Perkelti programas ({}) į šiukšlinę?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Ji pašalinama, kai ištuštinate šiukšlinę. Iki tol galite ją atkurti.
+
+Elimina anche i suoi dati
+Ištrinti ir jos duomenis
+
+Impostazioni, salvataggi e cache
+Nuostatos, įrašyti žaidimai ir podėliai
+
+Nessun dato trovato
+Duomenų nerasta
+
+Impostazioni, salvataggi e cache: {}
+Nuostatos, įrašyti žaidimai ir podėliai: {}
+
+Questa app non è più installata.
+Ši programa nebeįdiegta.
+
+Conferma nella finestra che si è aperta.
+Patvirtinkite atsivėrusiame lange.
+
+Rimetti a posto
+Grąžinti
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Atsisiunčia per BitTorrent: magnet nuorodos ir .torrent failai.
+
+Per aprirlo, installa Torrent dal Negozio.
+Norėdami tai atverti, įdiekite Torrent iš Parduotuvės.
+
+I siti vedono questo PC come
+Svetainės šį kompiuterį mato kaip
+
+Dal prossimo avvio del browser
+Nuo kito naršyklės paleidimo
+
+Cerca o indirizzo
+Ieškokite ar įveskite adresą
+
+Ricarica
+Įkelti iš naujo
+
+Segnalibro
+Žymelė
+
+Segnalibri
+Žymelės
+
+Apri con un altro browser
+Atverti kitoje naršyklėje
+
+Schede
+Kortelės
+
+Chiudi scheda
+Užverti kortelę
+
+Elementi bloccati: {}
+Užblokuota elementų: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Lengvas žiniatinklis: reklamos užblokuojamos dar prieš įkeliant.
+
+Nessun segnalibro
+Žymelių dar nėra
+
+Apri una pagina e premi la stella.
+Atverkite puslapį ir paspauskite žvaigždutę.
+
+Nessuna pagina visitata
+Aplankytų puslapių dar nėra
+
+Cancella cronologia
+Išvalyti istoriją
+
+Mostra altro
+Rodyti daugiau
+
+Mostra tutto
+Rodyti viską
+
+Esegue gli script delle pagine
+Vykdo puslapių scenarijus
+
+JavaScript non è disponibile su questo sistema.
+JavaScript šioje sistemoje neprieinama.
+
+Estensioni
+Plėtiniai
+
+Blocco pubblicità
+Reklamų blokavimas
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reklamos, sekikliai ir slapukų juostos
+
+Aggiungi le tue in {}
+Pridėkite savus faile {}
+
+Caricamento…
+Įkeliama…
+
+Impossibile aprire la pagina
+Nepavyko atverti puslapio
+
+È un file, non una pagina.
+Tai failas, o ne puslapis.
+
+Salva in Scaricati
+Įrašyti į Atsiuntimus
+
+Salvato in Scaricati: {}
+Įrašyta į Atsiuntimus: {}
+
+Cerca nella pagina
+Rasti puslapyje
+
+Solo il testo
+Tik tekstas
+
+Tutta la pagina
+Rodyti visą puslapį
+
+Risultati: {}
+Rezultatų: {}
+
+Niente da leggere
+Nėra ką skaityti
+
+Questa pagina non ha testo da leggere.
+Šiame puslapyje nėra skaitomo teksto.
+
+Il server ha risposto con l'errore {}.
+Serveris atsakė klaida {}.
+
+Point non apre i link {}:
+Point neatveria {}: nuorodų
+
+Schede in alto
+Kortelės viršuje
+
+Schede di lato
+Kortelės šone
+
+In una riga sopra la pagina, non nella barra laterale
+Eile virš puslapio, o ne šoninėje juostoje
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Kompiuteris jį mato, bet skaitomas jis neatsako. Pabandykite kitą prievadą.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Kompiuteris jį mato, bet jame nėra justOS atpažįstamo formato.
+
+Barra laterale
+Šoninė juosta
+
+Hello
+Labas
+
+giorno {} di 365
+{} diena iš 365
+
+Mancano
+Liko
+
+{} giorni
+Dienų: {}
+
+Messaggio
+Žinutė
+
+Riapri la scheda chiusa
+Atverti užvertą kortelę
+
+Salva la pagina
+Įrašyti puslapį
+
+Trova nella pagina
+Rasti puslapyje
+
+Vista lettura
+Skaitymo rodinys
+
+Rimpicciolisci
+Mažinti
+
+Pagina iniziale
+Pradžios puslapis
+
+Impostazioni di Point
+Point nuostatos
+
+Ci sono già 8 schede: chiudine una.
+Jau atvertos 8 kortelės: užverkite vieną.
+
+Aggiunta ai segnalibri
+Pridėta prie žymelių
+
+Tolta dai segnalibri
+Pašalinta iš žymelių
+
+Niente apre questo collegamento.
+Niekas negali atverti šios nuorodos.
+
+Sto scaricando…
+Atsiunčiama…
+
+Non scaricato: errore {}
+Neatsiųsta: klaida {}
+
+Non scaricato: {}
+Neatsiųsta: {}
+
+In Scaricati:
+Atsiuntimuose:
+
+Dati dei siti cancellati
+Svetainių duomenys išvalyti
+
+Copia l'indirizzo del collegamento
+Kopijuoti nuorodos adresą
+
+Scarica il collegamento
+Atsisiųsti nuorodą
+
+Apri l'immagine
+Atverti paveikslą
+
+Salva l'immagine
+Įrašyti paveikslą
+
+Cerca il testo sul web
+Ieškoti teksto žiniatinklyje
+
+Cerca o scrivi un indirizzo
+Ieškokite ar įveskite adresą
+
+Point non ha il permesso di usare la rete.
+Point neturi leidimo naudoti tinklą.
+
+Il server non ha risposto in tempo.
+Serveris neatsakė laiku.
+
+Il server non si raggiunge.
+Serveris nepasiekiamas.
+
+Il sito rimanda sempre a un altro indirizzo.
+Svetainė vis nukreipia kitu adresu.
+
+Riapri le schede dell'ultima volta
+Atverti praėjusio seanso korteles
+
+Scrivi un indirizzo o qualcosa da cercare.
+Įveskite adresą arba tai, ko ieškote.
+
+Nessuna pagina visitata.
+Aplankytų puslapių nėra.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Žymelių nėra: pridėti galima žvaigždute šalia adreso.
+
+Pagine
+Puslapiai
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Be jos puslapiai lengvesni, bet daug kurių neveikia
+
+Blocco della pubblicità
+Reklamų blokavimas
+
+Dati
+Duomenys
+
+Cancella cookie, dati dei siti e cache
+Išvalyti slapukus, svetainių duomenis ir podėlį
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Kuo Point prisistato svetainėms (justOS, Windows, Mac, Linux ar Android), pasirenkama sistemos Nuostatose.
+
+Pagina non aperta
+Puslapis neatvertas
+
+La pagina non si apre
+Puslapis neatsiveria
+
+Lista di filtri
+Filtrų sąrašas
+
+Ad blocker
+Reklamų blokavimas
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Stabdo reklamas, sekimą ir slapukų juostas
+
+Point non apre questo tipo di indirizzo.
+Point neatveria tokio tipo adresų.
+
+Questo sito non si lascia mostrare dentro un altro.
+Ši svetainė neleidžia jos rodyti kitoje svetainėje.
+
+Il server ha risposto con l'errore
+Serveris atsakė klaida
+
+Non c'è abbastanza memoria per questa pagina.
+Šiam puslapiui nepakanka atminties.
+
+La pagina continua a mandare altrove: fermata.
+Puslapis vis nukreipia kitur: sustabdyta.
+
+Il file non si legge.
+Failo perskaityti nepavyksta.
+
+Il file è troppo grande per questa pagina.
+Failas per didelis šiam puslapiui.
+
+In questa pagina non c'è un testo da leggere.
+Šiame puslapyje nėra skaitomo teksto.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS naršyklė: lengva, greita ir be reklamų.
+
+Link è spento
+Link išjungta
+
+Nessun telefono
+Nėra telefono
+
+Solo file, non cartelle
+Tik failai, ne aplankai
+
+Niente da comprimere
+Nėra ką suglaudinti
+
+Niente da comprimere.
+Nėra ką suglaudinti.
+
+Estrai testo
+Išgauti tekstą
+
+Nessun testo
+Teksto nėra
+
+Nessun file da inviare.
+Nėra siųstinų failų.
+
+Non inviato: {}.
+Neišsiųsta: {}.
+
+Il file va al telefono.
+Failas siunčiamas į telefoną.
+
+{} file vanno al telefono.
+Į telefoną siunčiama failų: {}.
+
+Troppi file per un archivio.
+Per daug failų vienam archyvui.
+
+Non si legge {}.
+Nepavyksta perskaityti {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Per didelis archyvui (daugiau kaip 512 MB).
+
+Non si scrive l'archivio qui.
+Čia nepavyksta įrašyti archyvo.
+
+Nessun testo in questi file.
+Šiuose failuose teksto nėra.
+
+Troppo grande (oltre 512 MB).
+Per didelis (daugiau kaip 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Skaitomo teksto nėra (gal tai nuskaitytas vaizdas).
+
+Testo copiato, ma non si salva qui.
+Tekstas nukopijuotas, bet čia jo įrašyti negalima.
+
+{} parole copiate negli appunti e in {}.
+Nukopijuota žodžių: {} – į iškarpinę ir {}.
+
+{} parole copiate negli appunti.
+Į iškarpinę nukopijuota žodžių: {}.
+
+il sistema non si mette in pausa
+sistemos pristabdyti negalima
+
+il programma non c'è più
+programos nebėra
+
+Scrivi un nome
+Įveskite vardą
+
+Al massimo 63 caratteri
+Daugiausia 63 simboliai
+
+Non può iniziare o finire con un trattino
+Negali prasidėti ar baigtis brūkšneliu
+
+Solo lettere senza accenti, cifre e trattini
+Tik raidės be diakritinių ženklų, skaitmenys ir brūkšneliai
+
+dispositivo non trovato
+įrenginys nerastas
+
+non si può scrivere in Scaricati
+nepavyksta rašyti į Atsiuntimus
+
+disco pieno
+diskas pilnas
+
+lettura non riuscita
+skaitymas nepavyko
+
+Sospensione non riuscita
+Nepavyko užmigdyti
+
+L'app si è chiusa per un errore.
+Programa užsivėrė dėl klaidos.
+
+Non è un file torrent valido.
+Netinkamas torrent failas.
+
+Il link magnet non è valido.
+Magnet nuoroda netinkama.
+
+Non si scarica: {}
+Nepavyksta atsisiųsti: {}
+
+Il server risponde con l'errore {}.
+Serveris atsako klaida {}.
+
+Un file scaricato è più corto di prima.
+Atsiųstas failas trumpesnis nei anksčiau.
+
+Non si scrive sul disco: {}
+Nepavyksta rašyti į diską: {}
+
+Questo torrent non si può leggere.
+Šio torrent perskaityti nepavyksta.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Diske reikia {} laisvos vietos, yra {}.
+
+Il download è finito: è in Scaricati.
+Atsiuntimas baigtas: jis yra Atsiuntimuose.
+
+{} · {} · {} connessi
+{} · {} · prisijungta: {}
+
+{} · {} · {} connessi{}
+{} · {} · prisijungta: {}{}
+
+Finito · {} · condivido a {}
+Baigta · {} · dalijamasi {} greičiu
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS torrent klientas. Ieško laisvų kūrinių Interneto archyve, atveria magnet nuorodas ir .torrent failus, taip pat iš naršyklės, ir po paleidimo iš naujo tęsia atsiuntimus. Failai patenka į Atsiuntimus. Jis jau yra sistemos dalis: įdiegimas jį įjungia nieko neatsiunčiant. Srauto jis nešifruoja ir kol kas nepriima gaunamų ryšių.
+
+Aggiornamento disponibile
+Yra naujinimas
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Išleista justOS {}: ją rasite GitHub leidiniuose.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Išleista justOS {}: šis kompiuteris paleistas ne iš disko su lizdais, todėl įdiekite ją rankiniu būdu.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} parengta įdiegti: rasite ją skiltyje „Apie šį kompiuterį“.
+
+nessun aggiornamento di sistema
+sistemos naujinimo nėra
+
+sto già aggiornando
+jau atnaujinama
+
+justOS {} è pronto
+justOS {} parengta
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Ji pasileis po kito paleidimo iš naujo: paleiskite, kada panorėję.
+
+Aggiornamento di sistema non riuscito
+Atnaujinti sistemos nepavyko
+
+Campo minato
+Minų ieškotojas
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Skaičius rodo, kiek minų liečia langelį. Spustelėkite, kad atidengtumėte, dešiniuoju mygtuku (arba F) – pastatysite vėliavėlę. Trys lygiai: lengvas, vidutinis ir sunkus. Pirmasis ėjimas niekada nepataiko į miną.
+
+Partita
+Žaidimas
+
+Livello
+Lygis
+
+Nuova partita
+Naujas žaidimas
+
+Metti o togli la bandierina
+Pastatyti ar nuimti vėliavėlę
+
+Facile
+Lengvas
+
+Difficile
+Sunkus
+
+Hai vinto!
+Laimėjote!
+
+Boom!
+Bum!
+
+In {} secondi
+Sekundės: {}
+
+Mancavano {} celle
+Buvo likę langelių: {}
+
+Clic per un'altra partita
+Spustelėkite, kad žaistumėte vėl
+
+Disegno
+Piešimas
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Trijų dydžių pieštukas, teptukas ir trintukas, linijos, stačiakampiai ir apskritimai, dažų kibiras plotams užpildyti ir keturiolikos spalvų paletė. Atšaukite paskutinius veiksmus ir įrašykite piešinius į aplanką Paveikslai, iš kur juos atveria programa Nuotraukos.
+
+Cerchio
+Apskritimas
+
+Riempi
+Užpildyti
+
+ in Immagini
+ aplanke Paveikslai
+
+Salvato come «{}»
+Įrašyta kaip „{}“
+
+Salvato{} come «{}»
+Įrašyta{} kaip „{}“
+
+Aperto «{}»
+Atverta „{}“
+
+Non è un'immagine QOI
+Tai ne QOI paveikslas
+
+Disegno apre le immagini QOI
+Piešimas atveria QOI paveikslus
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Stumkite visas plyteles rodyklių klavišais: susilietus dviem plytelėms su tuo pačiu skaičiumi, jos tampa viena dvigubos vertės. Kiekvienas ėjimas atneša naują plytelę. Ar pasieksite 2048? Geriausias rezultatas įrašomas.
+
+PUNTI
+TAŠKAI
+
+RECORD
+REKORDAS
+
+Unisci le tessere fino a 2048
+Junkite plyteles iki 2048
+
+Continua per un punteggio più alto
+Tęskite, kad surinktumėte daugiau taškų
+
+Premi un tasto freccia
+Paspauskite rodyklės klavišą
+
+Fine partita
+Žaidimas baigtas
+
+{} punti
+Taškai: {}
+
+Invio per ricominciare
+Enter – pradėti iš naujo
+
+Serpente
+Gyvatėlė
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Klasikinis gyvatėlės žaidimas: valdykite rodyklių klavišais, tarpo klavišas pristabdo. Kuo daugiau obuolių suėdate, tuo ilgesnė ir greitesnė gyvatėlė.
+
+Pronto?
+Pasirengę?
+
+Premi una freccia per partire
+Paspauskite rodyklės klavišą, kad pradėtumėte
+
+Spazio per riprendere
+Tarpas – tęsti
+
+{} mele
+Obuoliai: {}
+
+Invio o clic per ricominciare
+Enter arba spustelėjimas – pradėti iš naujo
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Kiekvienas žaidimas naujas ir turi tik vieną sprendimą. Trys sudėtingumo lygiai, pieštukas pastaboms, klaidos žymimos raudonai ir veikia laikmatis.
+
+TEMPO
+LAIKAS
+
+Errori: {}
+Klaidos: {}
+
+Matita: sì
+Pieštukas: įjungtas
+
+Matita: no
+Pieštukas: išjungtas
+
+Risolto!
+Išspręsta!
+
+In {}:{} con {} errori
+Laikas {}:{}, klaidų: {}
+
+Clic per una nuova partita
+Spustelėkite, kad pradėtumėte naują žaidimą
+
+Tris
+Kryžiukai-nuliukai
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Išrikiuokite tris X, kol justOS neišrikiavo trijų O. Lengvame lygyje kompiuteris kartais suklysta; sunkiame niekada nepralaimi.
+
+Pareggio
+Lygiosios
+
+Vince justOS
+Laimi justOS
+
+Tocca a te (X)
+Jūsų ėjimas (X)
+
+justOS ci pensa…
+justOS galvoja…
+
+vuota
+tuščia
+
+gestito
+tvarkoma
+
+alle
+·
+
+ieri
+vakar
+
+oggi
+šiandien
+
+collegato
+prijungta
+
+associato
+suporuota
+
+tastiera
+klaviatūra
+
+mouse
+pelė
+
+dispositivo
+įrenginys
+
+cuffie
+ausinės
+
+Mouse
+Pelė
+
+Tastiera e mouse
+Klaviatūra ir pelė
+
+Cuffie o cassa
+Ausinės arba garsiakalbis
+
+aperta
+atverta
+
+disponibile
+pasiekiama
+
+installato
+įdiegta
+
+scaricato
+atsiųsta
+
+scarico
+atsiunčiama
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Obuoliai {}   ·   Rekordas {}
+
+TEMPO DEL GIRO
+RATO LAIKAS
+
+TOTALE
+IŠ VISO
+
+Ho guardato in {} cartelle.
+Peržiūrėta aplankų: {}.
+
+PIN
+PIN
+
+{} in pausa
+Pristabdyta: {}
+
+memoria
+atmintis
+
+batteria
+akumuliatorius
+
+Abbinato a «{}»
+Suporuota su „{}“
+
+romperebbe
+sugadintų
+
+disco
+diskas
+
+altro
+kita
+
+formattazione
+formatavimas
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Švari sistema: Point, Failai ir Diskų tvarkymas. Netrukus: disko vietos žemėlapis, ankstesnės failų versijos ir visiškas programų pašalinimas.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords grojimui (akordai, derintuvas, metronomas ir scenos režimas), Audacity garsui įrašyti ir redaguoti, MuseScore natoms rašyti.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, dokumentų žiūryklė, Xournal++ ranka rašomiems užrašams ir Tesseract tekstui paveiksluose. Netrukus: susikaupimo režimas su Pomodoro laikmačiu, darbalaukiai, įrašomi kaip seansai, ir anotacijos ekrano nuotraukose.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Pirmyn
+
+India
+Indija
+
+Mine {}
+Minos {}
+
+Salvato in Immagini come «{}»
+Įrašyta į Paveikslus kaip „{}“
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Jūs {}  ·  Lygiosios {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Ji turi savo variklį, kartu su sistema parašytą Rust: šiuolaikiniai stiliai, paveikslai, formos ir puslapių scenarijai, taip pat žiniatinklio programų. Yra kortelės, žymelės, istorija, paieška puslapyje, skaitymo rodinys, mastelis ir atsisiuntimai; reklamos ir slapukų pranešimai užblokuojami dar prieš įkeliant. Vaizdo įrašai puslapyje neatkuriami: spustelėjus jie atsiunčiami.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+niekada
+
+consentita
+leidžiama
+
+consentite
+leidžiamos
+
+negata
+atmesta
+
+negate
+atmestos
+
+telefono
+telefonas
+
+altri
+daugiau
+
+{} · {} core
+{} · branduoliai: {}
+
+{} × {} · {} monitor
+{} × {} · vaizduokliai: {}
+
+{} min
+{} min.
+
+{} min {} s
+{} min. {} s
+
+Aggiungo…
+Pridedama…
+
+In Immagini: {}
+Aplanke Paveikslai: {}
+
+In Immagini › Ritagli
+Aplanke Paveikslai › Snips
+
+l'id va scritto in minuscolo, senza spazi
+id turi būti mažosiomis raidėmis, be tarpų
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Telefone, prijungtame prie to paties Wi-Fi tinklo, atverkite JustOS Connect ir bakstelėkite šį kompiuterį.
+
+Accendi Connect per collegare un telefono.
+Įjunkite Connect, kad susietumėte telefoną.
+
+L'app per Android: justos.dev/connect
+Android programa: justos.dev/connect
+
+Bem-vindo.txt
+Sveiki.txt
+
+Nessuna rete trovata.
+Tinklų nerasta.
+
+chiavetta USB
+USB atmintinė
+
+scheda di memoria
+atminties kortelė
+
+un disco esterno
+išorinis diskas
+
+{}/Disegno {}.qoi
+{}/Piešinys {}.qoi
+
+Disegno.qoi
+Piešinys.qoi
+
+{} app consentita
+Leidžiama programų: {}
+
+{} app consentite
+Leidžiama programų: {}
+
+{} negata
+Atmesta: {}
+
+{} negate
+Atmesta: {}
+
+{} app consentita, {} negata
+Leidžiama programų: {}, atmesta: {}
+
+{} app consentita, {} negate
+Leidžiama programų: {}, atmesta: {}
+
+{} app consentite, {} negata
+Leidžiama programų: {}, atmesta: {}
+
+{} app consentite, {} negate
+Leidžiama programų: {}, atmesta: {}
+
+Visualizzatore di documenti
+Dokumentų žiūryklė
+
+Solitario
+Pasjansas
+
+App Android
+Android programos
+
+@Shift+
+Shift+
+
+@Space
+Tarpas
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Aukštyn
+
+@Down
+Žemyn
+
+@Left
+Kairėn
+
+@Right
+Dešinėn
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Siunčiama
+
+@Receiving
+Gaunama
+
+@Sent
+Išsiųsta
+
+@Latest
+Naujausia
+
+@to
+į
+
+@app allowed
+programa leidžiama
+
+@apps allowed
+programos leidžiamos
+
+@denied
+atmesta
+
+@First
+Pirmas
+
+@Last
+Paskutinis
+
+@of
+iš
+
+@at
+·
+
+@lunedì
+pirmadienis
+
+@martedì
+antradienis
+
+@mercoledì
+trečiadienis
+
+@giovedì
+ketvirtadienis
+
+@venerdì
+penktadienis
+
+@sabato
+šeštadienis
+
+@domenica
+sekmadienis
+
+@letter0
+Pr
+
+@letter1
+An
+
+@letter2
+Tr
+
+@letter3
+Kt
+
+@letter4
+Pn
+
+@letter5
+Št
+
+@letter6
+Sk
+
+@gennaio
+sausio
+
+@febbraio
+vasario
+
+@marzo
+kovo
+
+@aprile
+balandžio
+
+@maggio
+gegužės
+
+@giugno
+birželio
+
+@luglio
+liepos
+
+@agosto
+rugpjūčio
+
+@settembre
+rugsėjo
+
+@ottobre
+spalio
+
+@novembre
+lapkričio
+
+@dicembre
+gruodžio
+
+@app File
+Failai
+
+@reminders
+Išbandykite justOS programas\nNuostatose pasirinkite darbalaukio foną\n[x] Paleisti justOS\n
+
+@notes welcome
+Sveiki atvykę į Užrašus\n\nČia rašykite savo mintis: pirmoji eilutė tampa antrašte ir viskas įrašoma savaime.\n\nKeli spartieji klavišai:\n• Ctrl+N naujas užrašas\n• Ctrl+F ieškoti visuose užrašuose\n• Ctrl+L ženklintas sąrašas\n• Ctrl+P prisegti užrašą viršuje\n
+
+# A month by itself (a calendar's heading), where a date has another form.
+
+@month0
+Sausis
+
+@month1
+Vasaris
+
+@month2
+Kovas
+
+@month3
+Balandis
+
+@month4
+Gegužė
+
+@month5
+Birželis
+
+@month6
+Liepa
+
+@month7
+Rugpjūtis
+
+@month8
+Rugsėjis
+
+@month9
+Spalis
+
+@month10
+Lapkritis
+
+@month11
+Gruodis
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} įdiegiama iš čia, iš GitHub laidų.
+
+Scarico {} di {}…
+Atsiunčiama {} iš {}…
+
+Aspetto l'altra installazione…
+Laukiama kito diegimo…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} įdiegiama iš čia, iš GitHub laidų
+
+Chiavetta: formato non letto
+USB atmintinė: nežinomas formatas
+
+La chiavetta non risponde
+USB atmintinė neatsako
+
+Il computer non è collegato a internet.
+Kompiuteris neprisijungęs prie interneto.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Tinklas neatsako ieškant adreso (DNS).
+
+Non esiste un sito con questo indirizzo.
+Šiuo adresu svetainės nėra.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Saugus ryšys nepavyko. Patikrinkite ir datą bei laiką.
+
+È uscito justOS {}: si installa da Info sistema.
+Išleista justOS {}: įdiekite ją skiltyje „Apie šį kompiuterį“.
+
+{}: in uso dal sistema
+{}: naudoja sistema
+
+Conferma MBR
+Patvirtinti MBR
+
+Conferma
+Patvirtinti
+
+Formatta
+Formatuoti
+
+Inizializza MBR
+Inicijuoti MBR
+
+Verifica
+Tikrinti
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Įspėjimas: visi disko duomenys bus ištrinti (MBR lentelė + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Įspėjimas: visi disko duomenys bus ištrinti (naujas JustFS tomas).
+
+Impossibile smontare: {}
+Nepavyko atjungti: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR sukurtas ir suformatuota ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR sukurtas, formatuoti nepavyko ({})
+
+{}: tabella MBR creata
+{}: sukurta MBR lentelė
+
+{}: disco azzerato e montato come {}:
+{}: diskas išvalytas ir prijungtas kaip {}:
+
+{}: formattazione fallita ({})
+{}: formatuoti nepavyko ({})
+
+{}: nessun problema trovato
+{}: problemų nerasta
+
+{}: {} problemi trovati
+{}: rasta problemų: {}
+
+{}: verifica non riuscita ({})
+{}: patikrinti nepavyko ({})
+
+{}: ottimizzati {}
+{}: atlaisvinta per TRIM: {}
+
+{}: TRIM non supportato
+{}: TRIM nepalaikomas
+
+{}: TRIM non riuscito ({})
+{}: TRIM nepavyko ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Pasirinktas diskas pasikeitė: veiksmas atšauktas.
+
+Intro di avvio
+Paleidimo įžanga
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS paleidimo ekranas (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasikinis
+
+Minimale
+Minimalus
+
+Logo
+Logotipas
+
+1 min
+1 min.
+
+3 min
+3 min.
+
+10 min
+10 min.
+
+30 min
+30 min.
+
+1 ora
+1 val.
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Po neveiklumo išjungia ekraną ir užmigdo kompiuterį, su atskirais laikais naudojant akumuliatorių ir maitinimą iš tinklo.
+
+Alimentatore collegato
+Maitinimo adapteris prijungtas
+
+A batteria
+Naudojamas akumuliatorius
+
+Rete elettrica
+Maitinimas iš tinklo
+
+Stato attuale del computer
+Dabartinė maitinimo būsena
+
+In scarica
+Išsikrauna
+
+Carica
+Įkrautas
+
+Batteria interna
+Vidinis akumuliatorius
+
+Salute batteria
+Akumuliatoriaus būklė
+
+Capacità massima rispetto al nuovo
+Didžiausia talpa, palyginti su nauju
+
+Spegni schermo (batteria)
+Išjungti ekraną (akumuliatorius)
+
+Senza attività a batteria
+Neveiklumas naudojant akumuliatorių
+
+Sospendi (batteria)
+Užmigdyti (akumuliatorius)
+
+Mette il computer in sospensione
+Užmigdo kompiuterį
+
+Spegni schermo (corrente)
+Išjungti ekraną (tinklas)
+
+Senza attività collegato alla rete
+Neveiklumas maitinant iš tinklo
+
+Sospendi (corrente)
+Užmigdyti (tinklas)
+
+Ripristina le impostazioni
+Atstatyti nuostatas
+
+Inizializza justOS
+Ištrinti justOS
+
+Cancella e riavvia
+Ištrinti ir paleisti iš naujo
+
+Inizializza
+Ištrinti
+
+File, app e reti restano
+Failai, programos ir tinklai lieka
+
+Cancella file, app installate, reti e impostazioni
+Ištrina failus, įdiegtas programas, tinklus ir nuostatas
+
+Non si può annullare: premi ancora
+To atšaukti negalima: paspauskite dar kartą
+
+Premi ancora per confermare
+Paspauskite dar kartą, kad patvirtintumėte
+
+Aggiornamento sulla chiavetta
+Naujinimas atmintinėje
+
+Torna a {}
+Grįžti į {}
+
+Batteria {}%
+Akumuliatorius {}%
+
+justOS {} è cambiato
+justOS {} pasikeitė
+
+questo computer non è partito da un disco con le due copie del sistema
+šis kompiuteris nebuvo paleistas iš disko su dviem sistemos kopijomis
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+įjungus saugų paleidimą ši versija diegiama iš USB atmintinės
+
+la release {} non ha i file per aggiornare da qui
+laidoje {} nėra failų naujinimui iš čia
+
+{}: il download non è riuscito ({})
+{}: atsiųsti nepavyko ({})
+
+{} non corrisponde alla somma della release
+{} neatitinka laidos kontrolinės sumos
+
+l'archivio dei file è danneggiato
+failų archyvas sugadintas
+
+non riesco a salvare {}: {}
+nepavyksta įrašyti {}: {}

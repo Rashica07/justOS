@@ -160,6 +160,11 @@ impl Notes {
                         "Bem-vindo.txt",
                         "Bem-vindo ao Notas\n\nEscreva suas ideias aqui: a primeira linha vira o título e tudo se salva sozinho.\n\nAlguns atalhos:\n• Ctrl+N uma nota nova\n• Ctrl+F buscar em todas as notas\n• Ctrl+L uma lista com marcadores\n• Ctrl+P fixar a nota no topo\n",
                     ),
+                    // The others: from their catalog, in a file of the same name as in English.
+                    _ => (
+                        "Welcome.txt",
+                        justlang::composed("notes welcome").unwrap_or("Welcome to Notes\n\nWrite your ideas here: the first line becomes the title and everything saves by itself.\n\nA few shortcuts:\n• Ctrl+N a new note\n• Ctrl+F search all notes\n• Ctrl+L a bulleted list\n• Ctrl+P pin the note to the top\n"),
+                    ),
                 };
                 let _ = fs::write_file(&p.join(name), text.as_bytes());
             }

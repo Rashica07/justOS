@@ -1,0 +1,8147 @@
+# cs: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Účet tohoto počítače
+
+Utente
+Uživatel
+
+Togli dalla scrivania
+Odebrat z plochy
+
+Aggiungi alla scrivania
+Přidat na plochu
+
+Impostazioni di sistema…
+Nastavení systému…
+
+Schermata
+Snímek obrazovky
+
+Blocca schermo
+Zamknout obrazovku
+
+Sospendi
+Uspat
+
+Rilascia qui
+Přetáhněte sem
+
+Con JustOS Link
+Přes JustOS Link
+
+Zip accanto al file
+Zip vedle souboru
+
+Negli appunti
+Do schránky
+
+Cerca negli appunti
+Hledat ve schránce
+
+Quello che copi resta qui, anche dal telefono con Link.
+Vše, co zkopírujete, zůstane tady, i z telefonu přes Link.
+
+Prova con altre parole.
+Zkuste jiná slova.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter vloží · Del odebere · synchronizováno s Link
+
+Sulla scrivania
+Na ploše
+
+Suggerite
+Navrhované
+
+Nessun risultato per “{}”
+Pro „{}“ nic nenalezeno
+
+Notifiche
+Oznámení
+
+Notifica silenziata
+Oznámení ztlumeno
+
+premi un tasto per sbloccare
+stisknutím klávesy odemknete
+
+premi un tasto per entrare
+stisknutím klávesy se přihlásíte
+
+Bentornato
+Vítejte zpět
+
+Password errata
+Nesprávné heslo
+
+Scrivi la password
+Zadejte heslo
+
+Non connesso
+Nepřipojeno
+
+Nessun adattatore
+Žádný adaptér
+
+Disattivato
+Vypnuto
+
+Attivo
+Zapnuto
+
+Non disturbare
+Nerušit
+
+Nessuna musica
+Žádná hudba
+
+Apri Musica
+Otevřít Hudbu
+
+Riavvia
+Restartovat
+
+Spegni
+Vypnout
+
+In carica
+Nabíjí se
+
+Carica bassa
+Slabá baterie
+
+Batteria
+Baterie
+
+Alimentazione
+Napájení
+
+Corrente
+Ze sítě
+
+Nessuna batteria
+Bez baterie
+
+Programmi aperti · metti in pausa quelli che non usi
+Spuštěné programy · nepoužívané pozastavte
+
+Nessun programma in esecuzione
+Neběží žádné programy
+
+Le app di sistema non si mettono in pausa.
+Systémové aplikace nelze pozastavit.
+
+Gestione attività…
+Správce úloh…
+
+Nessuna notifica
+Žádná oznámení
+
+Le notifiche che arrivano restano qui.
+Přijatá oznámení zůstávají tady.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (další kolečkem)
+
+Reti disponibili
+Dostupné sítě
+
+Nessuna rete trovata
+Žádné sítě nenalezeny
+
+Il Bluetooth è disattivato
+Bluetooth je vypnutý
+
+Nessun dispositivo
+Žádná zařízení
+
+Impostazioni Wi-Fi…
+Nastavení Wi-Fi…
+
+Impostazioni Bluetooth…
+Nastavení Bluetooth…
+
+Spegnere il computer?
+Vypnout počítač?
+
+Le app aperte verranno chiuse.
+Otevřené aplikace se zavřou.
+
+Windows non è pronto
+Windows není připraven
+
+{} si apre da solo
+{} se otevře automaticky
+
+Calcolo il tempo che manca…
+Odhaduje se zbývající čas…
+
+Riprova
+Zkusit znovu
+
+Da {}
+Od: {}
+
+Installata
+Nainstalováno
+
+Download in corso
+Stahování
+
+Solo questa volta
+Jen tentokrát
+
+Ancora
+Znovu
+
+Trascina per scegliere un'area · Esc per uscire
+Tažením vyberte oblast · Esc ukončí
+
+Fai clic su una finestra · Esc per uscire
+Klikněte na okno · Esc ukončí
+
+Fai clic per catturare lo schermo · Esc per uscire
+Kliknutím vyfotíte obrazovku · Esc ukončí
+
+Ritaglio salvato
+Výstřižek uložen
+
+Ritaglio non salvato
+Výstřižek se neuložil
+
+Batteria al {}%
+Baterie na {}%
+
+Collega l'alimentatore
+Připojte nabíječku
+
+Pronti da installare
+Připraveno k instalaci
+
+Disco quasi pieno
+Disk je téměř plný
+
+Connesso
+Připojeno
+
+Aggiungi widget
+Přidat widgety
+
+Fine
+Hotovo
+
+Widget
+Widgety
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Na ploše už není místo: odeberte widget nebo ho zmenšete.
+
+Non si può espellere: qualcosa la sta usando.
+Nelze vysunout: něco to používá.
+
+Buongiorno
+Dobré ráno
+
+Buon pomeriggio
+Dobré odpoledne
+
+Buonasera
+Dobrý večer
+
+Buonanotte
+Dobrou noc
+
+Prossimi eventi
+Nadcházející události
+
+Nessun evento questa settimana
+Tento týden žádné události
+
+Memoria {} su {}
+Paměť {} z {}
+
+Acceso da {} h {} min
+Běží {} h {} min
+
+Con la batteria
+Na baterii
+
+Collegata all'alimentatore
+Ze sítě
+
+Quasi scarica
+Téměř vybitá
+
+Carica sufficiente
+Nabití v pořádku
+
+Alimentazione di rete
+Síťové napájení
+
+Spazio
+Úložiště
+
+Niente in riproduzione
+Nic nehraje
+
+Aggiungi un widget
+Přidat widget
+
+Clic per aggiungerlo
+Kliknutím přidáte
+
+Sulla scrivania ci sono già tutti.
+Všechny už jsou na ploše.
+
+Applicazioni
+Aplikace
+
+Non installato: {}
+Nenainstalováno: {}
+
+Nessuna app può aprire questo tipo di file.
+Tento typ souboru žádná aplikace neotevře.
+
+Non si è potuto avviare: {}
+Nepodařilo se spustit: {}
+
+«{}» si è chiuso per un errore.
+Aplikace „{}“ skončila kvůli chybě.
+
+Non si è avviato.
+Nespustilo se.
+
+non trovo la voce di avvio di Windows
+spouštěcí položka Windows nenalezena
+
+Non riesco a riavviare in Windows
+Nelze restartovat do Windows
+
+Schermata salvata
+Snímek obrazovky uložen
+
+Schermata non salvata
+Snímek obrazovky se neuložil
+
+Svuota cestino
+Vysypat koš
+
+Mostra
+Zobrazit
+
+Nuova finestra
+Nové okno
+
+Rimuovi dal dock
+Odebrat z Docku
+
+Mantieni nel dock
+Ponechat v Docku
+
+Impostazioni del dock…
+Nastavení Docku…
+
+Il Cestino è già vuoto.
+Koš už je prázdný.
+
+Cestino svuotato
+Koš vysypán
+
+Cestino non svuotato
+Koš se nevysypal
+
+Esci da schermo intero
+Ukončit celou obrazovku
+
+Schermo intero
+Celá obrazovka
+
+Riduci nel dock\tJust+M
+Minimalizovat do Docku\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Klávesové zkratky\tJust+K
+
+Chiudi la finestra\tJust+W
+Zavřít okno\tJust+W
+
+Chiudi l'app\tJust+Q
+Ukončit aplikaci\tJust+Q
+
+Non apre {}.
+Nelze otevřít {}.
+
+Nessuna finestra su questo desktop
+Na této ploše nejsou žádná okna
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Kliknutím okno vyberete · přetažením na plochu přesunete · Esc ukončí
+
+Nascondi i widget
+Skrýt widgety
+
+Mostra i widget
+Zobrazit widgety
+
+Cambia sfondo
+Změnit tapetu
+
+Impostazioni Schermo…
+Nastavení obrazovky…
+
+Info su justOS
+O systému justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Otevřete „Z Windows na justOS“ pomocí Just+Mezerník
+
+Finestra
+Okno
+
+Chiudi l'app
+Ukončit aplikaci
+
+Riduci nel dock
+Minimalizovat do Docku
+
+Affianca
+Dlaždice
+
+Just+Su, Giù
+Just+Nahoru, Dolů
+
+Il primo menu
+První nabídka
+
+Cerca e apri
+Hledat a otevřít
+
+Desktop e finestre
+Plochy a okna
+
+Finestra successiva
+Další okno
+
+Queste scorciatoie
+Tyto zkratky
+
+Blocca
+Zamknout
+
+Mostra la scrivania
+Zobrazit plochu
+
+Emoji e simboli
+Emoji a symboly
+
+Cronologia degli appunti
+Historie schránky
+
+Istantanea dello schermo
+Snímek obrazovky
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Podržením Just je zobrazíte
+
+Saluto
+Pozdrav
+
+Eventi
+Události
+
+Il saluto e la data
+Pozdrav a datum
+
+Oggi, o tutto il mese
+Dnešek, nebo celý měsíc
+
+Memoria, rete e da quanto è acceso
+Paměť, síť a doba běhu
+
+Il brano che suona, con i comandi
+Přehrávaná skladba s ovládáním
+
+L'ultima nota
+Poslední poznámka
+
+Le cose da fare
+Vaše úkoly
+
+La carica della batteria
+Nabití baterie
+
+Lo spazio libero dei dischi
+Volné místo na discích
+
+Le app di una cartella del launchpad
+Aplikace ze složky launchpadu
+
+Piccolo
+Malý
+
+Medio
+Střední
+
+Grande
+Velký
+
+justOS si è dovuto fermare
+Systém justOS se musel zastavit
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Došlo k problému, který systém nedokáže sám opravit.
+
+Spegni e riaccendi il computer.
+Vypněte počítač a znovu ho zapněte.
+
+Tramonto
+Západ slunce
+
+Notte
+Noc
+
+giù
+dolů
+
+paggiù
+pgdn
+
+Su
+Nahoru
+
+Giù
+Dolů
+
+Sinistra
+Vlevo
+
+Destra
+Vpravo
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} není složka
+
+{}: non si può spostare un volume
+{}: svazek nelze přesunout
+
+{} non c'è più
+{} už neexistuje
+
+{} non può andare dentro sé stessa
+{} nelze přesunout do sebe sama
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Poznámky
+
+Promemoria
+Připomínky
+
+Foto
+Fotky
+
+Negozio
+Obchod
+
+Impostazioni
+Nastavení
+
+Gestione attività
+Správce úloh
+
+Terminale
+Terminál
+
+Tastiera su schermo
+Klávesnice na obrazovce
+
+Lente d'ingrandimento
+Lupa
+
+Strumento di cattura
+Výstřižky
+
+Registratore di suoni
+Záznam zvuku
+
+Da Windows a justOS
+Z Windows na justOS
+
+Produttività
+Produktivita
+
+Multimedia
+Multimédia
+
+Giochi
+Hry
+
+Sviluppatori
+Vývojáři
+
+Ufficio
+Kancelář
+
+Creatività
+Tvorba
+
+Internet
+Internet
+
+Strumenti
+Nástroje
+
+Altre
+Ostatní
+
+Le app per macOS non funzionano su justOS.
+Aplikace pro macOS v justOS nefungují.
+
+Si sta avviando: la finestra arriva tra poco.
+Spouští se: okno se za chvíli objeví.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox už běží: otevřete adresu v něm, nebo ho zavřete a zkuste to znovu.
+
+Serve Firefox per aprire le pagine web.
+K otevírání webových stránek je potřeba Firefox.
+
+Si avvia con Wine…
+Spouští se přes Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine to nedokázal spustit.
+
+Un'altra installazione è ancora in corso.
+Stále probíhá jiná instalace.
+
+L'installazione non è riuscita (codice {}).
+Instalace se nezdařila (kód {}).
+
+L'installazione non è partita.
+Instalace se nespustila.
+
+Installo «{}»…
+Instaluje se „{}“…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+K otevření tohoto souboru Windows je potřeba Wine, který v tomto systému není.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Tento druh AppImage (první, dnes zastaralý) v justOS nelze otevřít.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Chcete-li otevřít AppImage, nejprve ho zkopírujte do složky v Domů.
+
+Si estrae, ci vuole un po'…
+Rozbaluje se, chvíli to potrvá…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Tato AppImage se nespustila: justOS potřebuje programy pro Wayland bez FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Tento soubor .desktop neuvádí, který program spustit.
+
+Il programma «{}» non è in questo sistema.
+Program „{}“ v tomto systému není.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox už běží: otevřete stránku v něm (Ctrl+O), nebo ho zavřete a zkuste to znovu.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Záplaty .msp v justOS nefungují: potřebujete program k aktualizaci s jeho instalátorem.
+
+I pacchetti .msix non funzionano su justOS.
+Balíčky .msix v justOS nefungují.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Schránka přijata od: {}
+
+Link aperto da {}
+Odkaz otevřen od: {}
+
+vuole collegarsi a questo computer
+se chce připojit k tomuto počítači
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Zadejte tento kód na telefonu. Pokud jste to nebyli vy, odmítněte.
+
+Scrivi lettere, tesi e documenti Word.
+Pište dopisy, závěrečné práce a dokumenty Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Textový procesor z LibreOffice: otevírá a ukládá soubory Microsoft Word (.docx, .doc) a OpenDocument, se styly, tabulkami, obrázky a PDF. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Upravujte fotky a kreslete, jako ve Photoshopu.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 upravuje fotky a obrázky: vrstvy, masky, filtry, štětce, text; otevírá soubory Photoshopu (.psd). Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektorová grafika: loga, ikony, ilustrace.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape kreslí vektorovou grafiku a ukládá SVG, PDF a PNG, jako Illustrator. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D modelování, animace a renderování.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modeluje, sochá, animuje a renderuje ve 3D (EEVEE a Cycles), s uzly, simulacemi a střihem videa. Jde o oficiální sestavení z blender.org, ověřené součtem SHA-256; kreslí procesorem (Mesa llvmpipe), takže funguje i bez grafické karty. EEVEE potřebuje alespoň 4 GB paměti.
+
+Apre le app Android (.apk) con un doppio clic.
+Otevírá aplikace pro Android (.apk) dvojklikem.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Nainstaluje Android Translation Layer: běhové prostředí Androidu (ART) s frameworkem přepsaným nad GTK 4, takže se každá aplikace pro Android otevře v okně justOS jako ostatní. Po instalaci ji otevřete dvojklikem na soubor .apk. Pochází z balíčků Alpine Linux, ověřených jejich podpisy. Mnoho aplikací používá části Androidu, které ještě chybí: ty se zavřou se zprávou.
+
+Cerca gli accordi, trasponili e suona.
+Najděte akordy, transponujte je a hrajte.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Aplikace JustApps pro muzikanty, pro justOS: najde akordy písně na Ultimate Guitar a Accordi e Spartiti, zobrazí je nad textem, transponuje je (tónina a kapodastr), zapíše je jako C D E nebo Do Re Mi a uchovává písně v knihovně. Napsáno v justScriptu: Obchod ji stahuje ze složky justos/ jejího repozitáře.
+
+Le clip migliori di una live, dalla chat.
+Nejlepší klipy ze streamu podle chatu.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Vložte odkaz na video z Twitche: JustClip přečte chat, najde chvíle, kdy vybuchne (smích, nadšení, emoji, velká písmena), a udělá z nich vodorovné nebo svislé klipy pomocí FFmpeg, který Obchod nainstaluje. Napsáno v justScriptu: Obchod ji stahuje ze složky justos/ jejího repozitáře.
+
+Converti video, audio, immagini e documenti.
+Převádějte videa, zvuk, obrázky a dokumenty.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Vyberte soubor a požadovaný formát: JustConvert používá FFmpeg na zvuk a video, ImageMagick na obrázky, Pandoc a LibreOffice na dokumenty a sám převádí JSON a CSV. Řekne, které programy chybí, a Obchod je nainstaluje. Napsáno v justScriptu: Obchod ji stahuje ze složky justos/ jejího repozitáře.
+
+Un assistente AI che lavora nei tuoi progetti.
+Asistent s AI, který pracuje ve vašich projektech.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Požádejte JustCode, aby přečetl, napsal nebo opravil soubory projektu: používá model, který si vyberete (Gemini, Groq, OpenRouter, OpenAI nebo kompatibilní server), s vaším klíčem a každou změnu i příkaz vám nejdřív ukáže ke schválení. Napsáno v justScriptu: Obchod ho stahuje ze složky justos/ jeho repozitáře.
+
+La posta elettronica, con calendario e rubrica.
+E-mail s kalendářem a kontakty.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird čte a píše poštu z libovolného účtu (Gmail, Outlook, váš vlastní), s filtry, kalendářem a kontakty. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Legge PDF e documenti da stampare.
+Čte PDF a tisknutelné dokumenty.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince otevírá PDF, PostScript, DjVu a komiksy (.cbz), s hledáním, záložkami a poznámkami. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Lehké tabulky; otevírá soubory Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric je rychlý tabulkový procesor: vzorce, grafy; otevírá a ukládá soubory Excel (.xlsx, .xls). Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Appunti a mano e firme sui PDF.
+Ruční poznámky a podpisy do PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ umí psát poznámky od ruky a psát nebo se podepisovat do PDF. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Un editor di testo semplice e veloce.
+Jednoduchý a rychlý textový editor.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad otevírá a upravuje textové soubory, s kartami, hledáním a zvýrazněním kódu. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Lehké prostředí pro psaní kódu.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany píše kód v desítkách jazyků, s barvami, doplňováním a sestavováním. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Trasferisce file con FTP e SFTP.
+Přenáší soubory přes FTP a SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla připojí počítač k serveru FTP, FTPS nebo SFTP a kopíruje soubory oběma směry. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Controlla da qui un altro computer.
+Ovládejte odsud jiný počítač.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina otevírá plochu jiného počítače přes RDP (Windows), VNC nebo SSH. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Guarda le foto, veloce.
+Rychlé prohlížení fotek.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto zobrazuje obrázky ze složky jeden po druhém, na celou obrazovku nebo jako miniatury. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Oltre ottanta solitari con le carte.
+Přes osmdesát karetních pasiánsů.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider a dalších osmdesát pasiánsů. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Velmi rychle hledá text v tisících souborů.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep hledá regulární výraz ve všech souborech složky a respektuje .gitignore. Příklad: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Hledá soubory a složky podle názvu.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Jednoduchá a rychlá náhrada za find. Příklad: fd .txt
+
+Mostra i file con i colori della sintassi.
+Zobrazuje soubory se zvýrazněním syntaxe.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Jako cat, ale se zvýrazněním syntaxe a čísly řádků. Příklad: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Barevný hexadecimální prohlížeč.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Zobrazí binární obsah souboru šestnáctkově, obarvený podle druhu bajtu.
+
+Trova e sostituisci, facile.
+Snadné hledání a nahrazování.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Nahrazuje text v souborech jednoduchou syntaxí. Příklad: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interaktivní přibližné vyhledávání.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtruje seznamy textu během psaní. Příklad: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Švýcarský nůž pro JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Čte, filtruje a transformuje data JSON z příkazového řádku.
+
+jq per YAML, JSON e XML.
+jq pro YAML, JSON a XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Čte a upravuje soubory YAML, JSON, XML a TOML.
+
+Richieste web dal terminale.
+Webové požadavky z terminálu.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Přívětivý klient HTTP: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Čtěte Markdown v terminálu.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Zobrazuje soubory Markdown s nadpisy, seznamy a barvami. Příklad: glow README.md
+
+Quanto spazio occupano le cartelle.
+Kolik místa zabírají složky.
+
+Un du più chiaro, con barre: dust sys:/home
+Přehlednější du s pruhy: dust sys:/home
+
+Conta le righe di codice.
+Počítá řádky kódu.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Statistiky projektu podle jazyků: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Moderní výpis souborů.
+
+Come ls, con colori, icone e albero: eza --tree
+Jako ls, s barvami, ikonami a stromem: eza --tree
+
+Differenze tra file, leggibili.
+Čitelné rozdíly mezi soubory.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Zobrazuje rozdíly mezi dvěma soubory s barvami a zvýrazněním.
+
+Esempi pratici dei comandi.
+Praktické příklady příkazů.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Stránky tldr: krátké příklady pro stovky příkazů. Příklad: tldr tar
+
+Un editor di testo nel terminale.
+Textový editor v terminálu.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Moderní editor s podporou myši a známými zkratkami (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Správce souborů v terminálu.
+
+Sfoglia le cartelle con la tastiera.
+Procházejte složky klávesnicí.
+
+La versione Windows di jq.
+Verze jq pro Windows.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Stejný jq sestavený pro Windows: justOS ho spouští přes winrun.
+
+ripgrep compilato per Windows.
+ripgrep sestavený pro Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Verze ripgrep pro Windows (MinGW).
+
+Registra e modifica l'audio, traccia per traccia.
+Nahrávejte a upravujte zvuk po stopách.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity nahrává z mikrofonu nebo zvukové karty, stříhá, spojuje a míchá stopy, odstraňuje šum, mění rychlost a výšku tónu a ukládá WAV, MP3, OGG a FLAC. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Scrivi spartiti e ascoltali.
+Pište noty a poslouchejte je.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore píše partitury pro libovolný nástroj: noty, akordy, texty, kytarové tabulatury; přehrává je vlastními zvuky, tiskne a exportuje PDF, MusicXML a MIDI. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Converte e taglia audio e video.
+Převádí a stříhá zvuk a video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg převádí téměř libovolný zvukový a video formát (MP4, MKV, WebM, MP3, WAV…), stříhá, mění velikost a stahuje streamovaná videa. Nemá okno: používají ho aplikace (třeba JustClip a JustConvert) a Terminál. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Converte e ridimensiona le immagini.
+Převádí a mění velikost obrázků.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick převádí obrázky mezi PNG, JPEG, WebP, GIF, TIFF a dalšími formáty, mění jejich velikost, otáčí je a komprimuje. Nemá okno: používají ho aplikace (třeba JustClip a JustConvert) a Terminál. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Převádí dokumenty mezi Markdownem, Wordem a HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc převádí dokumenty mezi Markdownem, Wordem (.docx), OpenDocument, HTML, EPUB, LaTeX a mnoha dalšími formáty. Nemá okno: používají ho aplikace (třeba JustClip a JustConvert) a Terminál. Z archivu Debianu 13, podepsáno Debianem: Obchod stáhne i potřebné balíčky a nainstaluje je pomocí dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Odkryjte všechna políčka a neodpalte minu.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Kreslete a malujte myší: štětce, tvary, barvy a kbelík s barvou.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Slavný číselný hlavolam: spojujte stejné kostky až do 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Jezte jablka a rosťte, ale nekousněte se do ocasu.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Každý řádek, sloupec a čtverec s čísly 1 až 9.
+
+Il gioco del tris contro il computer.
+Piškvorky 3×3 proti počítači.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} vám chtěl poslat {}, ale není dost místa
+
+Registrazione
+Nahrávání
+
+Invia al telefono
+Poslat do telefonu
+
+Invio a {}
+Odesílání: {}
+
+Roma
+Řím
+
+Londra
+Londýn
+
+Lisbona
+Lisabon
+
+Parigi
+Paříž
+
+Berlino
+Berlín
+
+Zurigo
+Curych
+
+Atene
+Atény
+
+Bucarest
+Bukurešť
+
+Mosca
+Moskva
+
+Il Cairo
+Káhira
+
+Pechino
+Peking
+
+San Paolo
+São Paulo
+
+parola
+slovo
+
+parole
+slov
+
+carattere
+znak
+
+caratteri
+znaků
+
+riga
+řádek
+
+righe
+řádků
+
+processore
+procesor
+
+processori
+procesorů
+
+volta
+shoda
+
+volte
+shod
+
+brano
+skladba
+
+brani
+skladeb
+
+Invia a {}
+Poslat: {}
+
+Invia appunti
+Poslat schránku
+
+Appunti inviati al telefono
+Schránka odeslána do telefonu
+
+gli appunti sono vuoti
+schránka je prázdná
+
+testo troppo lungo
+text je příliš dlouhý
+
+CONNESSI
+PŘIPOJENÉ
+
+ABBINATI
+SPÁROVANÉ
+
+batteria {}% in carica
+baterie {}% nabíjí se
+
+batteria {}%
+baterie {}%
+
+guarda lo schermo
+sleduje obrazovku
+
+elenca i comandi, o ne spiega uno
+vypíše příkazy nebo některý vysvětlí
+
+elenca i file di una cartella (anche: dir)
+vypíše soubory ve složce (také: dir)
+
+cambia la cartella corrente
+změní aktuální složku
+
+mostra un file di testo (anche: type)
+zobrazí textový soubor (také: type)
+
+mostra i byte di un file in esadecimale
+zobrazí bajty souboru šestnáctkově
+
+riscrive un file con un testo
+přepíše soubor textem
+
+aggiunge una riga di testo a un file
+přidá do souboru řádek textu
+
+crea una cartella (anche quelle intermedie)
+vytvoří složku (i ty mezi)
+
+elimina un file o una cartella (anche: del)
+smaže soubor nebo složku (také: del)
+
+rinomina o sposta dentro lo stesso volume
+přejmenuje nebo přesune v rámci svazku
+
+copia un file
+zkopíruje soubor
+
+elenca i volumi montati
+vypíše připojené svazky
+
+elenca dischi e partizioni
+vypíše disky a oddíly
+
+crea un volume JustFS su un disco
+vytvoří na disku svazek JustFS
+
+cerca errori in un volume
+hledá chyby na svazku
+
+smonta un volume (prima di togliere il disco)
+odpojí svazek (před vyjmutím disku)
+
+elenca i dispositivi e i loro driver
+vypíše zařízení a jejich ovladače
+
+gestisce i driver
+spravuje ovladače
+
+mostra o cambia il layout della tastiera
+zobrazí nebo změní rozložení klávesnice
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adaptér, zařízení, párování
+
+quanta memoria è in uso
+kolik paměti se používá
+
+programmi e thread in esecuzione
+běžící programy a vlákna
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+čekající signály a masky vláken programu pro Linux (bez pid: programy s čekajícími signály)
+
+termina un programma
+ukončí program
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+programy pozastavené Ctrl+Z nebo pokračující přes bg
+
+riprende in primo piano un programma sospeso
+obnoví pozastavený program na popředí
+
+fa ripartire un programma sospeso senza aspettarlo
+obnoví pozastavený program a nečeká na něj
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+co běží na kterém procesoru a vyprázdnění TLB, která programy způsobují
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+kde jádro čekalo na zámky a kde drželo mutexy nejdéle
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+kde je vlákno programu pro Linux (knihovna+offset), vzorkováno; busy: čtyři nejvytíženější
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+za několik sekund (2): jak dlouho byl každý procesor nečinný, nejvytíženější vlákna a systémová volání programů pro Linux
+
+le porte di messaggi con un nome, e di chi sono
+pojmenované porty zpráv a komu patří
+
+cosa possono usare le app fuori dalla loro sandbox
+co smějí aplikace používat mimo svůj sandbox
+
+gli aggiornamenti delle app installate
+aktualizace nainstalovaných aplikací
+
+gli aggiornamenti di justOS: i due slot di sistema
+aktualizace justOS: dva systémové sloty
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+spouštěcí položky firmwaru UEFI; next: ta pro příští start, jednou
+
+installa justOS su un disco di questo computer, cancellandolo
+nainstaluje justOS na disk tohoto počítače a smaže ho
+
+prova a spostare e copiare file come quando li trascini
+vyzkouší přesouvání a kopírování souborů jako při přetažení
+
+avvia un programma (basta anche: <programma>)
+spustí program (stačí i <program>)
+
+le linee di interrupt e gli interrupt a messaggio
+linky přerušení a přerušení signalizovaná zprávou
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+síťová rozhraní a adresy; adresa ručně nebo z DHCP
+
+manda richieste ICMP echo
+posílá požadavky ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+sítě Wi-Fi: hledat, připojit, zapomenout
+
+cerca l'indirizzo di un nome di host
+vyhledá adresu podle jména hostitele
+
+scarica dal web (http e https)
+stahuje z webu (http a https)
+
+la somma SHA-256 di un file
+kontrolní součet SHA-256 souboru
+
+informazioni su questo computer
+informace o tomto počítači
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+baterie, teploty a firmware (ACPI); sim: falešná baterie na zkoušení rozhraní
+
+data e ora
+datum a čas
+
+il fuso orario e l'ora dalla rete
+časové pásmo a čas ze sítě
+
+da quanto tempo il computer è acceso
+jak dlouho je počítač zapnutý
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+systémový protokol, i z minulé relace nebo pádu; save ho zapíše na USB flash disky
+
+mostra sullo schermo i messaggi di debug
+zobrazuje ladicí zprávy na obrazovce
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+zapisuje do protokolu systémová volání programů pro Linux: jen neúspěšná, jen některá, jen jednoho vlákna
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+prostředí programů pro Linux spuštěných od této chvíle
+
+scrive un testo
+vypíše text
+
+mostra una notifica sulla scrivania
+zobrazí oznámení na ploše
+
+rallenta le animazioni della barra (per filmarle)
+zpomalí animace lišty (pro natáčení)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+falešný USB flash disk na ploše (pro snímky obrazovky)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+jako tři prsty na touchpadu posunuté o dx a dy µm (doprava a dolů kladně); end je zvedne
+
+mostra il testo degli appunti, o ci mette quello dato
+zobrazí text ze schránky, nebo tam vloží zadaný
+
+pulisce lo schermo (anche: cls)
+vymaže obrazovku (také: cls)
+
+riavvia il computer (anche: reboot)
+restartuje počítač (také: reboot)
+
+spegne il computer (anche: off)
+vypne počítač (také: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+uspí a ponechá paměť pod napětím (také: sleep): do RAM (S3) nebo se zapnutým napájením (s2idle); probudí klávesa, vypínač nebo zadaný počet sekund
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+nainstaluje program z Obchodu (také: pkg); .deb jde do dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+balíčky Debianu: nainstaluje .deb i s tím, co potřebuje z archivu Debianu (jako apt), nebo balíček podle názvu; totéž udělá dvojklik na .deb, s oknem
+
+rimuove un programma installato dal Negozio
+odebere program nainstalovaný z Obchodu
+
+riproduce un file audio
+přehraje zvukový soubor
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+zahraje tón (bez hodnot: 440 Hz po 500 ms)
+
+mostra o cambia il volume
+zobrazí nebo změní hlasitost
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+zvukové výstupy (reproduktory, sluchátka Bluetooth): vypíše je nebo vybere, kde systém hraje
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: zařízení poblíž, posílá jim soubory a texty, přijímá nebo odmítá příchozí
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: připojené a spárované telefony, kód ke spárování, soubory a prozvonění telefonu
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+název počítače: zobrazí ho, změní ho nebo zkontroluje paket DHCP, který ho posílá
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+vykreslené texty, které chybí v katalogu jazyka rozhraní (pro test překladu)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+nastavení při prvním spuštění: jak daleko je, nebo ho bez ptaní označí jako hotové (pro automatické testy)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profily (Base, Studio, Dev Kit): které jsou a které jsou vybrány, jak daleko je instalace jejich programů; jeden přidá nebo zopakuje neúspěšné programy
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+vypíše rozlišení obrazovky, přepne na jiné, změní velikost rozhraní nebo uspořádání monitorů
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+kolik snímků rozhraní vykreslilo za poslední sekundu; nebo nastaví maximum za sekundu
+
+<disco> <etichetta>
+<disk> <štítek>
+
+<file> <testo>
+<soubor> <text>
+
+<host> [numero]
+<hostitel> [počet]
+
+<nome>
+<název>
+
+<percorso>
+<cesta>
+
+<programma> [argomenti]
+<program> [argumenty]
+
+<testo>
+<text>
+
+<tid>|busy [campioni]
+<tid>|busy [vzorky]
+
+<titolo> <testo> [icona]
+<titulek> <text> [ikona]
+
+[-r] <percorso>
+[-r] <cesta>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NÁZEV=hodnota | NÁZEV=]
+
+[add <profilo> | retry]
+[add <profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <aplikace> <oprávnění> | who <program> | prompt <název> <oprávnění>]
+
+[comando]
+[příkaz]
+
+[idle | ram] [secondi] | check
+[idle | ram] [sekundy] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disk> [--yes-erase <kód>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <soubor.deb> | get [-y] <název> | update | remove <název>]
+
+[list | set <zona> | sync | test]
+[list | set <pásmo> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <adresa>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <položka>]
+
+[nome | check]
+[název | check]
+
+[nome]
+[název]
+
+[numero]
+[číslo]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <soubor> | ring | forget <telefon>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <zařízení> <soubor> | text <zařízení> <text> | accept | decline]
+
+[percorso]
+[cesta]
+
+[righe]
+[řádky]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <síť> [heslo] | disconnect | forget <síť> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <zařízení>|on|off]
+
+[secondi]
+[sekundy]
+
+[testo]
+[text]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [cesta] | eval <cesta> [n...] | sim <procenta> [charging] | off]
+
+slow <volte> | normal
+slow <kolikrát> | normal
+
+usb <nome> | usb off
+usb <název> | usb off
+
+Menu Start
+Nabídka Start
+
+troppi file
+příliš mnoho souborů
+
+troppi processi
+příliš mnoho procesů
+
+{} ({} file)
+{} ({} souborů)
+
+{} file
+{} souborů
+
+nessuna risposta
+žádná odpověď
+
+file cambiato
+soubor se změnil
+
+niente da inviare
+nic k odeslání
+
+non ricevuto
+nepřijato
+
+risposta strana
+neočekávaná odpověď
+
+spazio esaurito
+došlo místo
+
+Scaricati pieno
+Stažené jsou plné
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kompilátory (C, C++, Rust, Go, Java, Python, JavaScript a další: compila <soubor> ho sestaví a spustí) a nástroje pro terminál (ripgrep, fd, delta, jq). Chystáme: rozbalovací terminál, inspektor rozhraní, stav Gitu u složek v Souborech a klíče SSH v Nastavení.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+logo justOS a informace o systému (také: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+podsvícení klávesnice, pokud ho firmware dovolí nastavit
+
+[livello | on | off | up | down]
+[úroveň | on | off | up | down]
+
+Widget di {}
+Widget aplikace {}
+
+Il widget di un'app
+Widget aplikace
+
+L'app non lo mostra più
+Aplikace ho už nezobrazuje
+
+Pacchetti Debian: {}.
+Balíčky Debianu: {}.
+
+Pacchetti Debian: {} e altri {}.
+Balíčky Debianu: {} a další ({}).
+
+Pacchetti aggiornati
+Balíčky aktualizovány
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <soubor.deb> | get [-y] <název> | update | upgrade [-y] | remove <název>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Balíčky Debianu s novou verzí: {}. V terminálu: deb upgrade.
+
+Cavo scollegato
+Kabel odpojen
+
+[previous | crash] [righe] | save
+[previous | crash] [řádky] | save
+
+justOS si era bloccato
+justOS předtím spadl
+
+justOS non è stato spento
+justOS nebyl řádně vypnut
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Protokol z minula je v sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Toto není přehratelný zvukový soubor
+
+Questo tipo di file audio non è supportato
+Tento druh zvukového souboru není podporován
+
+Il file audio è rovinato
+Zvukový soubor je poškozený
+
+programmi Linux sul disco di installazione: {}
+Programy pro Linux na instalačním disku: {}
+
+i programmi Linux non sono aperti
+programy pro Linux nejsou otevřeny
+
+programmi Linux: {}: {}
+Programy pro Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Hlavního monitoru: ostatní mají vlastní
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sektory o velikosti {} bajtů: justOS lze dát na disky se sektory o 512 nebo 4096 bajtech
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sektory o 4096 bajtech: počítač je umí spustit jen v režimu UEFI, ale justOS teď běží z BIOSu
+
+justOS userà i primi {} dei {} del disco
+justOS použije prvních {} z celkových {} disku
+
+Panoramica
+Přehled
+
+Memoria
+Paměť
+
+Archiviazione
+Úložiště
+
+Dispositivi
+Zařízení
+
+Aggiornamenti
+Aktualizace
+
+Sistema
+Systém
+
+Processore
+Procesor
+
+Schermo
+Obrazovka
+
+Grafica
+Grafika
+
+Framebuffer del firmware
+Framebuffer firmwaru
+
+Nessuno
+Žádné
+
+Energia
+Napájení
+
+Avvio sicuro
+Secure Boot
+
+Spento
+Vypnuto
+
+Acceso da
+Doba běhu
+
+  {}: {} liberi su {} ({})\n
+  {}: {} volných z {} ({})\n
+
+Copiate
+Zkopírováno
+
+Copia le informazioni
+Kopírovat informace
+
+Scritto da zero, in Rust · © just
+Napsáno od nuly v Rustu · © just
+
+{} in tutto
+{} celkem
+
+In uso
+Využito
+
+Quello che il sistema e le app tengono.
+Co zabírá systém a aplikace.
+
+Cache dei dischi
+Disková mezipaměť
+
+File letti di recente: si libera da sola quando serve.
+Nedávno čtené soubory: v případě potřeby se uvolní samy.
+
+Libera
+Volná
+
+Pronta per le app.
+Připravená pro aplikace.
+
+{} volumi · {} liberi su {}
+Svazky: {} · {} volných z {}
+
+{} liberi su {}{}
+{} volných z {}{}
+
+In memoria: si svuota allo spegnimento
+V paměti: při vypnutí se vymaže
+
+{} dispositivi, tutti con un driver
+Zařízení: {}, všechna s ovladačem
+
+Tutti
+Vše
+
+Senza driver
+Bez ovladače
+
+Tutti hanno un driver
+Všechna mají ovladač
+
+Ogni dispositivo di questo computer funziona con justOS.
+Každé zařízení v tomto počítači s justOS funguje.
+
+Classe
+Třída
+
+Revisione
+Revize
+
+Nessun driver per questo dispositivo.
+Pro toto zařízení není ovladač.
+
+gestito dal sistema
+spravuje systém
+
+Non ancora controllato
+Zatím nezkontrolováno
+
+Cerca se c'è una versione nuova di justOS.
+Zkontrolujte, zda je nová verze justOS.
+
+justOS è aggiornato
+justOS je aktuální
+
+La {} è l'ultima versione.
+Verze {} je nejnovější.
+
+C'è una versione nuova
+Je dostupná nová verze
+
+justOS {} è pronto da installare.
+justOS {} je připraven k instalaci.
+
+justOS {} è nelle release su GitHub.
+justOS {} je ve vydáních na GitHubu.
+
+Scarico
+Stahování
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} z {} ({}%)
+
+Installo
+Instalace
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Zapisuje se justOS {} vedle tohoto systému… {}%
+
+Pronto al riavvio
+Připraveno k restartu
+
+justOS {} parte al prossimo riavvio.
+justOS {} se spustí při příštím restartu.
+
+Non riuscito
+Nezdařilo se
+
+Riavvia ora
+Restartovat teď
+
+Cerca aggiornamenti
+Zkontrolovat aktualizace
+
+Annulla
+Zrušit
+
+Passa a
+Přepnout na
+
+Torna a
+Vrátit se na
+
+Le due copie di justOS
+Dvě kopie justOS
+
+ (in prova: se non parte, si torna indietro)
+ (na zkoušku: když se nespustí, vrátí se zpět)
+
+L'altra
+Druhá
+
+Al riavvio
+Při restartu
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Aktualizace se zapisuje do druhé kopie: ta používaná zůstane, jak je.
+
+Modifica
+Upravit
+
+Vista
+Zobrazit
+
+Info sistema
+O tomto počítači
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Párujte jen tehdy, když zařízení ukazuje stejný kód.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Zadejte kód na zařízení a tam stiskněte Enter. Toto okno se zavře samo.
+
+Scrivi il codice che mostra il dispositivo.
+Zadejte kód, který ukazuje zařízení.
+
+Associa
+Spárovat
+
+Errore
+Chyba
+
+Troppo grande
+Příliš velké
+
+Non si divide per zero
+Nelze dělit nulou
+
+Solo interi da 0 a 40
+Jen celá čísla od 0 do 40
+
+Base
+Základní
+
+Scientifica
+Vědecká
+
+Cronologia
+Historie
+
+un clic riprende il risultato.
+kliknutím výsledek použijete znovu.
+
+Cancella la cronologia
+Vymazat historii
+
+Calcolatrice
+Kalkulačka
+
+Copia il risultato
+Kopírovat výsledek
+
+Incolla
+Vložit
+
+Cancella
+Vymazat
+
+Lunedì
+Pondělí
+
+Martedì
+Úterý
+
+Mercoledì
+Středa
+
+Giovedì
+Čtvrtek
+
+Venerdì
+Pátek
+
+Sabato
+Sobota
+
+Domenica
+Neděle
+
+Blu
+Modrá
+
+Verde
+Zelená
+
+Arancio
+Oranžová
+
+Viola
+Fialová
+
+Rosso
+Červená
+
+Giallo
+Žlutá
+
+Tutto il giorno
+Celý den
+
+Capodanno
+Nový rok
+
+Epifania
+Zjevení Páně
+
+Festa della Liberazione
+Den osvobození
+
+Festa del Lavoro
+Svátek práce
+
+Festa della Repubblica
+Den republiky
+
+Ferragosto
+Nanebevzetí Panny Marie
+
+Ognissanti
+Všech svatých
+
+Immacolata
+Neposkvrněné početí
+
+Natale
+Vánoce
+
+Pasqua
+Velikonoce
+
+Lunedì dell'Angelo
+Velikonoční pondělí
+
+Oggi
+Dnes
+
+Domani
+Zítra
+
+Scrivi un titolo
+Zadejte název
+
+L'ora d'inizio non va (es. 9:30)
+Čas začátku není platný (např. 9:30)
+
+Nessun evento
+Žádné události
+
+Invio per aggiungerne uno
+Enterem přidáte
+
+Nuovo evento
+Nová událost
+
+Mese
+Měsíc
+
+Settimana
+Týden
+
+Modifica evento
+Upravit událost
+
+Titolo
+Název
+
+Giorno
+Den
+
+A un'ora
+V určitý čas
+
+Dura tutto il giorno, senza un orario.
+Trvá celý den, bez času.
+
+Dalle
+Od
+
+Colore
+Barva
+
+Elimina
+Smazat
+
+Salva
+Uložit
+
+Evento
+Událost
+
+Vai a oggi
+Přejít na dnešek
+
+Calendario
+Kalendář
+
+Fotocamera
+Fotoaparát
+
+Non salvata: {}
+Neuloženo: {}
+
+Usare la fotocamera?
+Použít kameru?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Fotoaparát ji používá, jen když je jeho okno otevřené.
+
+Consenti
+Povolit
+
+Non consentire
+Nepovolit
+
+La fotocamera non è consentita
+Kamera není povolena
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Můžete to změnit v Nastavení › Soukromí › Kamera.
+
+Nessuna fotocamera trovata
+Nenalezena žádná kamera
+
+La fotocamera si sta avviando…
+Kamera se spouští…
+
+Collega una webcam USB: si accende da sola.
+Připojte USB webkameru: zapne se sama.
+
+Sono le {}.
+Je {}.
+
+Sveglia
+Budík
+
+Ora del mondo
+Světový čas
+
+Sveglie
+Budíky
+
+Cronometro
+Stopky
+
+Timer
+Minutka
+
+lunedì
+pondělí
+
+martedì
+úterý
+
+mercoledì
+středa
+
+giovedì
+čtvrtek
+
+venerdì
+pátek
+
+sabato
+sobota
+
+domenica
+neděle
+
+Una volta
+Jednou
+
+Ogni giorno
+Každý den
+
+Giorni feriali
+Pracovní dny
+
+Fine settimana
+Víkendy
+
+tra meno di un minuto
+za méně než minutu
+
+Il tempo è scaduto.
+Čas vypršel.
+
+Nessuna città
+Žádná města
+
+1 città
+1 město
+
+{} città
+Měst: {}
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Přidejte město tlačítkem + (nebo Ctrl+N).
+
+Ieri
+Včera
+
+Aggiungi una città
+Přidat město
+
+Cerca una città
+Hledat město
+
+Nessuna città trovata
+Nenalezena žádná města
+
+La prossima suona alle {}, {}
+Další zazvoní: {}, {}
+
+Nessuna sveglia
+Žádné budíky
+
+Nessuna sveglia attiva
+Žádné zapnuté budíky
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Přidejte ho tlačítkem + (nebo Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Budíky zvoní, dokud jsou Hodiny otevřené, i minimalizované.
+
+Modifica sveglia
+Upravit budík
+
+Nuova sveglia
+Nový budík
+
+Ora non valida
+Neplatný čas
+
+Ora
+Čas
+
+Nome
+Název
+
+Ripeti
+Opakovat
+
+Ferma
+Zastavit
+
+In corso
+Běží
+
+Premi Spazio per partire
+Mezerníkem spustíte
+
+Fermo
+Zastaveno
+
+Giro
+Kolo
+
+Azzera
+Vynulovat
+
+Stop
+Stop
+
+Avvia
+Spustit
+
+Tempo del giro
+Čas kola
+
+Totale
+Celkem
+
+Il tempo è scaduto
+Čas vypršel
+
+In pausa
+Pozastaveno
+
+Pausa
+Pozastavit
+
+Riprendi
+Pokračovat
+
+Non valido: prova 7:30 o 90
+Neplatné: zkuste 7:30 nebo 90
+
+File
+Soubor
+
+Aggiungi una città o una sveglia
+Přidat město nebo budík
+
+Orologio
+Hodiny
+
+Spento: i telefoni non trovano questo computer
+Vypnuto: telefony tento počítač nenajdou
+
+Codice per abbinare {}
+Kód pro spárování {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Otevřete JustOS Link v telefonu ve stejné síti Wi-Fi a klepněte na tento počítač.
+
+Accendi Link per collegare un telefono.
+Zapněte Link a propojte telefon.
+
+ · guarda lo schermo
+ · podívejte se na obrazovku
+
+Invia file
+Poslat soubor
+
+Squilla
+Prozvonit
+
+{} {} · {} di {}
+{} {} · {} z {}
+
+Invio
+Odesílání
+
+Ricezione
+Příjem
+
+Dimentica
+Zapomenout
+
+L'app per Android: justos.dev/link
+Aplikace pro Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+V prohlížeči: http://{}:{} · aplikace: justos.dev/link
+
+telefono non connesso
+telefon není připojen
+
+percorso non valido
+neplatná cesta
+
+file non trovato
+soubor nenalezen
+
+{} è connesso
+{} je připojen
+
+Codice per {}: {}
+Kód pro {}: {}
+
+{} non inviato
+{} se neodeslal
+
+{} non trovato
+{} nenalezeno
+
+ci mette troppo
+trvá to příliš dlouho
+
+non riesco a preparare la cartella di lavoro
+nelze připravit pracovní složku
+
+dpkg non c'è in questo sistema
+dpkg v tomto systému není
+
+dpkg non parte: {}
+dpkg se nespustí: {}
+
+{}: non è una cartella dello store
+{}: není to složka obchodu
+
+non riesco a estrarre l'archivio: {}
+nelze rozbalit archiv: {}
+
+non riesco a togliere {}: {}
+nelze odebrat {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Balíček nelze přečíst: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Soubor není platný balíček Debianu, nebo je poškozený.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Tento balíček je pro 32bitové programy (i386): justOS instaluje jen balíčky amd64 nebo „all“.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Tento balíček je pro jiný druh procesoru ({}): justOS instaluje jen balíčky amd64 nebo „all“.
+
+nome di pacchetto non valido
+neplatný název balíčku
+
+«{}» fa parte del sistema: non si toglie
+„{}“ je součástí systému: nelze ho odebrat
+
+«{}» non è installato
+„{}“ není nainstalován
+
+un'altra installazione è in corso
+probíhá jiná instalace
+
+dpkg è finito con {}: {}
+dpkg skončil s {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Staženo z archivu Debianu: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Potřebuje také 1 balíček, ke stažení {}
+
+Servono anche {} pacchetti, {} da scaricare
+Potřebuje také další balíčky: {}, ke stažení {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Na živém CD není dost místa (je potřeba asi {} volných): programy přidáte po instalaci justOS na disk.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Málo místa: je potřeba asi {} volných.
+
+«{}» è già installato, nella versione più recente ({})
+„{}“ už je nainstalován v nejnovější verzi ({})
+
+non riesco a creare la cartella dei pacchetti
+nelze vytvořit složku balíčků
+
+Scarico {} ({} di {})…
+Stahuje se {} ({} z {})…
+
+Non riesco ad avviare l'installazione: {}.
+Instalaci nelze spustit: {}.
+
+Copio i file…
+Kopírují se soubory…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Probíhá jiná instalace: počkejte, až skončí.
+
+Lo scaricamento non è riuscito: {}.
+Stažení se nezdařilo: {}.
+
+«{}» non risulta installato dopo dpkg.
+„{}“ se po dpkg nejeví jako nainstalovaný.
+
+Fatto
+Hotovo
+
+non trovo il file
+soubor nelze najít
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+balíček nelze zkopírovat do systému (došlo místo?)
+
+Scarico l'indice di {}: {} di {}
+Stahuje se index {}: {} z {}
+
+Leggo l'indice dei pacchetti…
+Čte se index balíčků…
+
+un altro pacchetto
+jiný balíček
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Soubor tohoto balíčku ({}) už patří balíčku „{}“: nepřepíšu ho.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Nelze nainstalovat: závisí na {}, které se do tohoto systému nehodí.
+
+Non va d'accordo con «{}», che è già installato.
+Koliduje s již nainstalovaným „{}“.
+
+Lo spazio è finito durante l'installazione.
+Během instalace došlo místo.
+
+Il pacchetto è per un altro tipo di processore.
+Balíček je pro jiný druh procesoru.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Krok instalace (skript balíčku) selhal.
+
+L'installazione non è riuscita.
+Instalace se nezdařila.
+
+«{}» è installato
+„{}“ je nainstalován
+
+Lo trovi nel launcher.
+Najdete ho ve spouštěči.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Nemá okno: používejte ho z Terminálu příkazem „{}“.
+
+Non ha una finestra né un comando da avviare.
+Nemá okno ani příkaz ke spuštění.
+
+«{}» è installato: lo trovi nel launcher.
+„{}“ je nainstalován: najdete ho ve spouštěči.
+
+«{}» è installato. {}
+„{}“ je nainstalován. {}
+
+Reinstalla
+Přeinstalovat
+
+Aggiorna
+Aktualizovat
+
+Installa
+Nainstalovat
+
+Chiudi
+Zavřít
+
+Apri
+Otevřít
+
+È già installato, nella stessa versione.
+Už je nainstalován ve stejné verzi.
+
+Ora c'è la versione {}: verrà sostituita.
+Nyní je nainstalována verze {}: bude nahrazena.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Z archivu Debianu: podepsaný index, ověřené soubory.
+
+Installazione di «{}»
+Instalace „{}“
+
+Installazione
+Instalace
+
+Leggo il pacchetto…
+Čte se balíček…
+
+Cerco quello che gli serve…
+Zjišťuje se, co potřebuje…
+
+«{}» non si installa
+„{}“ nelze nainstalovat
+
+Non posso aprire il pacchetto
+Balíček nelze otevřít
+
+Un momento.
+Okamžik.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Chybí některé potřebné balíčky: hledají se v archivu Debianu.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+index {} nemá platný podpis svého klíče: nepoužiji ho
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+index {} nemá platný podpis Debianu: nepoužiji ho
+
+l'indice di {} non è firmato: non lo uso
+index {} není podepsán: nepoužiji ho
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+platnost indexu {} vypršela (nebo se hodiny předcházejí)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+index balíčků {} neodpovídá podepsanému
+
+l'indice di {} è danneggiato
+index {} je poškozený
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+chybí klíče archivu Debianu (debian-archive-keyring): stažené soubory nelze ověřit
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+„{}“ potřebuje „{}“, které není v systému ani v archivu Debianu.
+
+, che è installato
+, který je nainstalován
+
+non va d'accordo con
+koliduje s
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}“ {} „{}“{}: nebudu kvůli němu odebírat balíčky.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Byla by potřeba novější verze „{}“, ale „{}“ vyžaduje tu nainstalovanou ({}).
+
+«{}» è per un altro tipo di processore ({}).
+„{}“ je pro jiný druh procesoru ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+„{}“ je virtuální balíček: poskytuje ho více balíčků, jeden vyberte
+
+«{}» non c'è nell'archivio di Debian
+„{}“ v archivu Debianu není
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+index neuvádí součet SHA-256 pro „{}“: nestahuji ho
+
+«{}» scaricato non corrisponde all'indice firmato
+stažený „{}“ neodpovídá podepsanému indexu
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+stažené balíčky nelze uložit (došlo místo?)
+
+Immagini
+Obrázky
+
+Anteprima
+Náhled
+
+Pagine web
+Webové stránky
+
+Editor di testo
+Textový editor
+
+Apri con Anteprima
+Otevřít v Náhledu
+
+Apri con Paint
+Otevřít v Malování
+
+Apri con Editor di testo
+Otevřít v Textovém editoru
+
+Virtuale
+Virtuální
+
+Nessuna
+Žádná
+
+Gestione disco
+Správa disků
+
+Dischi
+Disky
+
+Nessun disco
+Žádné disky
+
+{} · {} · liberi {} su {}
+{} · {} · {} volných z {}
+
+Espelli
+Vysunout
+
+Sconosciuta
+Neznámý
+
+{} · non montata
+{} · nepřipojený
+
+{}: non espulso ({})
+{}: nevysunuto ({})
+
+Faccine
+Smajlíci
+
+Persone
+Lidé
+
+Cuori
+Srdce
+
+Natura
+Příroda
+
+Cibo
+Jídlo
+
+Attività
+Aktivity
+
+Viaggi
+Cestování
+
+Oggetti
+Předměty
+
+Simboli
+Symboly
+
+Le emoji che scegli compaiono qui
+Vybrané emoji se zobrazí tady
+
+Niente negli appunti
+Ve schránce nic není
+
+Quello che copi resta qui finché non spegni
+Zkopírovaný obsah tu zůstane do vypnutí
+
+Emoji e appunti
+Emoji a schránka
+
+Appunti
+Schránka
+
+Cancella tutto
+Vymazat vše
+
+Home
+Domů
+
+Scrivania
+Plocha
+
+Documenti
+Dokumenty
+
+Scaricati
+Stažené
+
+Musica
+Hudba
+
+Video
+Videa
+
+Cestino
+Koš
+
+Immagine
+Obrázek
+
+Documento di testo
+Textový dokument
+
+Archivio
+Archiv
+
+Codice sorgente
+Zdrojový kód
+
+Applicazione
+Aplikace
+
+Cartella
+Složka
+
+Non si può spostare nel Cestino: {}
+Nelze přesunout do koše: {}
+
+Non si può eliminare: {}
+Nelze smazat: {}
+
+Nuova cartella
+Nová složka
+
+Nuova cartella {}
+Nová složka {}
+
+Non si può creare: {}
+Nelze vytvořit: {}
+
+Il file è vuoto
+Soubor je prázdný
+
+Ovunque
+Všude
+
+Nessun risultato
+Žádné výsledky
+
+Cerca nei file
+Hledat soubory
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Podle názvu, i jen podle počátečních písmen nebo s překlepem. V uvozovkách přesná slova. Textové soubory i podle obsahu.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Na žádném disku se nic takto nejmenuje ani to neobsahuje.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+V „{}“ se nic takto nejmenuje ani to neobsahuje. Zkuste hledat Všude.
+
+Progetti
+Projekty
+
+Nuova scheda
+Nová karta
+
+Chiudi la scheda
+Zavřít kartu
+
+Rinomina
+Přejmenovat
+
+Sposta nel cestino
+Přesunout do koše
+
+Seleziona tutto
+Vybrat vše
+
+Cerca
+Hledat
+
+Vai
+Přejít
+
+Cartella superiore
+Nadřazená složka
+
+Scheda successiva
+Další karta
+
+Risorse
+Místa
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Co smažete, zůstane tady, dokud nevysypete koš.
+
+Il cestino è vuoto
+Koš je prázdný
+
+Trascina qui i file da copiare.
+Soubory ke zkopírování přetáhněte sem.
+
+La cartella è vuota
+Složka je prázdná
+
+Elimina definitivamente
+Trvale smazat
+
+Sposta nel Cestino
+Přesunout do koše
+
+Apri in una nuova scheda
+Otevřít na nové kartě
+
+Mostra nella cartella
+Zobrazit ve složce
+
+Svuota il Cestino
+Vysypat koš
+
+Tutti i tipi
+Všechny typy
+
+Cartelle
+Složky
+
+Archivi
+Archivy
+
+Codice
+Kód
+
+Processi
+Procesy
+
+Rete
+Síť
+
+Disco
+Disk
+
+App
+Aplikace
+
+Programmi
+Programy
+
+Termina
+Ukončit
+
+ (nel dock)
+ (v docku)
+
+Niente si chiama «{}».
+Nic se nejmenuje „{}“.
+
+Nessun processo
+Žádné procesy
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Paměť {} z {} · Síť {}/s · Disk {}/s · běží {} h {} min
+
+Utilizzo
+Využití
+
+Del sistema
+Systém
+
+Cambi di contesto
+Přepnutí kontextu
+
+Dei programmi
+Programy
+
+Di justOS
+justOS
+
+Ne usa di più
+Nejvíce využívá
+
+Nessuna scheda di rete
+Žádné síťové adaptéry
+
+1 scheda di rete
+1 síťový adaptér
+
+{} schede di rete
+Síťové adaptéry: {}
+
+Ricevuti
+Přijato
+
+Inviati
+Odesláno
+
+Stato
+Stav
+
+Connessa
+Připojeno
+
+Non connessa
+Nepřipojeno
+
+Indirizzo fisico
+Fyzická adresa
+
+Letti
+Přečteno
+
+Scritti
+Zapsáno
+
+Lettura
+Čtení
+
+Scrittura
+Zápis
+
+Cache
+Mezipaměť
+
+Spazio in tutto
+Celkové místo
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Program se ihned zavře: neuložené změny se ztratí.
+
+Processo
+Proces
+
+Passa all'app
+Přepnout do aplikace
+
+Chiudi la finestra
+Zavřít okno
+
+Termina il programma
+Ukončit program
+
+Nascondi i thread
+Skrýt vlákna
+
+Mostra i thread
+Zobrazit vlákna
+
+La mia musica
+Moje hudba
+
+Suoni di justOS
+Zvuky justOS
+
+Tutti i brani
+Všechny skladby
+
+Preferiti
+Oblíbené
+
+Nessuna scheda audio: collegane una per ascoltare
+Žádná zvuková karta: připojte nějakou a poslouchejte
+
+Libreria
+Knihovna
+
+In riproduzione
+Právě hraje
+
+Riproduci
+Přehrát
+
+Casuale
+Náhodně
+
+Cerca un brano
+Hledat skladbu
+
+Nessun brano
+Žádné skladby
+
+Nessun preferito
+Žádné oblíbené
+
+Premi il cuore accanto a un brano (o L).
+Stiskněte srdce u skladby (nebo L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Vložte své soubory MP3, FLAC nebo WAV do složky Hudba.
+
+Scegli un brano
+Vyberte skladbu
+
+Controlli
+Ovládání
+
+Riproduci o metti in pausa
+Přehrát nebo pozastavit
+
+Brano successivo
+Další skladba
+
+Brano precedente
+Předchozí skladba
+
+Avanti di 10 secondi
+Vpřed o 10 sekund
+
+Indietro di 10 secondi
+Zpět o 10 sekund
+
+Alza il volume
+Zesílit
+
+Abbassa il volume
+Ztlumit
+
+Brano
+Skladba
+
+Aggiungi ai preferiti
+Přidat do oblíbených
+
+Nuova nota
+Nová poznámka
+
+Nessun altro testo
+Žádný další text
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Vítejte v Poznámkách\n\nPište sem své nápady: první řádek se stane názvem a vše se ukládá samo.\n\nPár zkratek:\n• Ctrl+N nová poznámka\n• Ctrl+F hledání ve všech poznámkách\n• Ctrl+L vytvoří seznam s odrážkami\n• Ctrl+P připne poznámku nahoru\n
+
+Scrivi una nota…
+Napište poznámku…
+
+Fissate
+Připnuté
+
+Prima
+Dříve
+
+Nota
+Poznámka
+
+Cerca nelle note
+Hledat v poznámkách
+
+Nessuna nota
+Žádné poznámky
+
+Premi Nuova nota per cominciare.
+Začněte tlačítkem Nová poznámka.
+
+Nessuna nota aperta
+Není otevřena žádná poznámka
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Vyberte některou vlevo, nebo začněte psát: poznámka se vytvoří sama.
+
+Nota fissata
+Připnutá poznámka
+
+Ultima modifica
+Naposledy upraveno
+
+Salvata
+Uloženo
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Poznámka se přesune do koše: odtud ji lze ještě obnovit.
+
+Fissa in alto
+Připnout nahoru
+
+Elimina la nota
+Smazat poznámku
+
+Taglia
+Vyjmout
+
+Copia
+Kopírovat
+
+Elenco puntato
+Seznam s odrážkami
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Tužka
+
+Pennello
+Štětec
+
+Evidenziatore
+Zvýrazňovač
+
+Gomma
+Guma
+
+Riempimento
+Výplň
+
+Linea
+Čára
+
+Rettangolo
+Obdélník
+
+Ellisse
+Elipsa
+
+Contagocce
+Kapátko
+
+Impossibile aprire l'immagine
+Obrázek nelze otevřít
+
+Non salvato: {}
+Neuloženo: {}
+
+Senza titolo
+Bez názvu
+
+Nuovo
+Nový
+
+Apri…
+Otevřít…
+
+Salva con nome…
+Uložit jako…
+
+Tutte le foto
+Všechny fotky
+
+Preferite
+Oblíbené
+
+Le mie immagini
+Moje obrázky
+
+Sfondi
+Tapety
+
+È lo sfondo ora
+Teď je to tapeta
+
+Sfondo
+Tapeta
+
+Piccole
+Malé
+
+Medie
+Střední
+
+Grandi
+Velké
+
+Nessuna preferita
+Žádné oblíbené
+
+Apri una foto e premi il cuore (o F).
+Otevřete fotku a stiskněte srdce (nebo F).
+
+Nessuno sfondo
+Žádné tapety
+
+Gli sfondi di sistema non ci sono.
+Systémové tapety chybějí.
+
+Nessuna foto
+Žádné fotky
+
+{} di {}
+{} z {}
+
+Immagine non leggibile
+Nečitelný obrázek
+
+Il file è rovinato o è troppo grande.
+Soubor je poškozený nebo příliš velký.
+
+Tipo
+Druh
+
+Pixel
+Pixely
+
+Dimensione
+Velikost
+
+Modificata
+Upraveno
+
+Dove
+Umístění
+
+Dettagli
+Podrobnosti
+
+Miniature più grandi
+Větší miniatury
+
+Miniature più piccole
+Menší miniatury
+
+Aggiungi alle preferite
+Přidat do oblíbených
+
+Informazioni
+Informace
+
+Chiudi la foto
+Zavřít fotku
+
+Salva come
+Uložit jako
+
+Nome del file
+Název souboru
+
+Nessun file
+Žádné soubory
+
+{}: salva
+{}: uložit
+
+{}: apri
+{}: otevřít
+
+Mai
+Nikdy
+
+Auto
+Auto
+
+Automatica
+Automaticky
+
+Non riuscito: {}
+Nezdařilo se: {}
+
+Il tuo nome
+Vaše jméno
+
+Nome del dispositivo
+Název zařízení
+
+Configurazione iniziale
+Počáteční nastavení
+
+Risoluzione
+Rozlišení
+
+Fuso orario
+Časové pásmo
+
+Indirizzo automatico
+Automatická adresa
+
+Disposizione
+Uspořádání
+
+Duplica
+Zrcadlit
+
+Dimensione interfaccia
+Velikost rozhraní
+
+Disposizione dei tasti
+Rozložení klávesnice
+
+Generale
+Obecné
+
+Aspetto
+Vzhled
+
+Suono
+Zvuk
+
+Tastiera
+Klávesnice
+
+Data e ora
+Datum a čas
+
+Blocco e password
+Zámek a heslo
+
+Accessibilità
+Přístupnost
+
+App predefinite
+Výchozí aplikace
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Bezdrátové klávesnice a myši. Zařízení vyhledejte po přepnutí do režimu párování (obvykle podržením tlačítka).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Aplikace nemají žádná oprávnění, dokud je nepovolíte: poprvé se vás zeptají. Tady můžete rozhodnutí změnit.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Když je síť, čas se sám udržuje správně, i při přechodu na letní čas.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Pro lepší čitelnost obrazovky a používání justOS bez fyzické klávesnice.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Aktualizace se zapisuje do druhé kopie justOS: ta používaná zůstane beze změny až do restartu, a když se nová nespustí, vrátí se sama zpět.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Aplikace, která dvojklikem otevře daný typ souboru. Jen jednorázově: v Souborech klikněte pravým › Otevřít v aplikaci.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Hesla sítí, k nimž se připojíte, zůstávají v tomto počítači, kde se k nim aplikace nedostanou. Bez připojení se justOS sám připojí k nejsilnější známé síti.
+
+Collega
+Připojit
+
+Scollega
+Odpojit
+
+Neutro
+Neutrální
+
+Turchese
+Tyrkysová
+
+Arancione
+Oranžová
+
+Rosa
+Růžová
+
+Consentito
+Povoleno
+
+Negato una volta: lo chiederà ancora una volta
+Jednou zamítnuto: zeptá se ještě jednou
+
+Negato
+Zamítnuto
+
+Non ancora chiesto: lo chiederà quando serve
+Zatím neptáno: zeptá se, až bude potřeba
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Pokud tento počítač nějaký má, justOS pro něj zatím nemá ovladač.
+
+{} a {} · in attesa di un indirizzo
+{} až {} · čeká se na adresu
+
+Ricerca delle reti…
+Hledají se sítě…
+
+Rete conosciuta
+Známá síť
+
+Dal router: {}/{}
+Z routeru: {}/{}
+
+Lo chiede al router appena c'è la rete
+Vyžádá si ji od routeru, jakmile bude síť
+
+Scritto a mano qui sotto
+Zadáno ručně níže
+
+Con il prefisso: 192.168.1.50/24
+S prefixem: 192.168.1.50/24
+
+Il router della rete
+Router sítě
+
+Vuoto: il router
+Prázdné: router
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Neplatná adresa: například 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Neodpovídá zadané adrese
+
+Indirizzo salvato
+Adresa uložena
+
+Come ti saluta justOS
+Jak vás justOS zdraví
+
+La rifai al prossimo avvio
+Spustí se znovu při příštím startu
+
+Versione
+Verze
+
+Tema
+Motiv
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Okna, dock a lišta. Automaticky: světlý od 7 do 19 hodin
+
+Colore d'accento
+Barva zvýraznění
+
+Pulsanti, interruttori e ciò che è selezionato
+Tlačítka, přepínače a vybrané položky
+
+Barra
+Lišta
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Skrývá se: uhne pod oknem; vrátí se s ukazatelem dole
+
+Dietro le finestre e nella schermata di blocco
+Za okny a na zamykací obrazovce
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Zvolil firmware: žádný grafický ovladač ji neumí změnit.
+
+Testo e finestre più grandi
+Větší text a okna
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125 % vyžaduje obrazovku alespoň 1000 × 750
+
+Fluidità
+Plynulost
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Maximální počet snímků za sekundu (Automaticky: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Všechny ukazují stejnou plochu
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Klepnutím na monitor ho nastavíte jako hlavní: jsou na něm hodiny a dock
+
+Il monitor a sinistra passa a destra
+Levý monitor se přesune doprava
+
+Tutti i monitor mostrano la stessa cosa
+Všechny monitory ukazují totéž
+
+Volume
+Hlasitost
+
+Suono di prova
+Zkušební zvuk
+
+Un breve tono al volume scelto
+Krátký tón při zvolené hlasitosti
+
+Suono all'avvio
+Zvuk při spuštění
+
+Quando compare la scrivania
+Když se objeví plocha
+
+Scheda audio
+Zvuková karta
+
+Volume e suoni compaiono quando ce n'è una.
+Hlasitost a zvuky se objeví, až nějaká bude.
+
+Questa foto non si può modificare
+Tuto fotku nelze upravit
+
+Gli sfondi di sistema non si eliminano
+Systémové tapety nelze smazat
+
+Nel Cestino
+Přesunuto do koše
+
+Copia salvata
+Kopie uložena
+
+Libero
+Volný
+
+Luce
+Světlo
+
+Contrasto
+Kontrast
+
+Calore
+Teplota
+
+Salva una copia
+Uložit kopii
+
+manca la memoria
+nedostatek paměti
+
+Manca la memoria
+Nedostatek paměti
+
+Ruota e specchia
+Otočit a převrátit
+
+Ritaglia
+Oříznout
+
+Ripristina
+Obnovit
+
+la foto non si legge
+fotku nelze přečíst
+
+la foto è cambiata nel frattempo
+fotka se mezitím změnila
+
+modificata
+upraveno
+
+Riduci movimento
+Omezit pohyb
+
+Finestre e barra cambiano subito, senza animazioni
+Okna a lišta se mění hned, bez animací
+
+Contrasto elevato
+Vysoký kontrast
+
+Finestre opache, testo e bordi più netti
+Neprůhledná okna, ostřejší text a okraje
+
+Segue il puntatore. Anche con Just + e Just -
+Sleduje ukazatel. Také pomocí Just + a Just -
+
+Scrivi con il mouse o con il tocco
+Pište myší nebo dotykem
+
+Cerca se c'è una versione nuova di justOS
+Zkontrolovat novou verzi justOS
+
+Chiedo l'ultima versione
+Zjišťuje se nejnovější verze
+
+La {} è l'ultima versione
+Verze {} je nejnovější
+
+justOS {} è pronto da installare
+justOS {} je připraven k instalaci
+
+justOS {} è nelle release su GitHub
+justOS {} je ve vydáních na GitHubu
+
+{}%, accanto a questo sistema
+{}%, vedle tohoto systému
+
+justOS {} parte al prossimo riavvio
+justOS {} se spustí při příštím restartu
+
+Le app del Negozio sono aggiornate
+Aplikace z Obchodu jsou aktuální
+
+1 app da aggiornare
+1 aplikace k aktualizaci
+
+{} app da aggiornare
+Aplikací k aktualizaci: {}
+
+Copia in uso
+Používaná kopie
+
+Quella che parte adesso
+Ta, která se teď spouští
+
+L'altra copia
+Druhá kopie
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Zpět: O tomto počítači › Aktualizace
+
+Firefox si installa dal Negozio
+Firefox se instaluje z Obchodu
+
+Si aprono con un doppio clic in File
+Otevírají se dvojklikem v Souborech
+
+Le lettere e i simboli dei tasti
+Písmena a symboly na klávesách
+
+Presa dalla rete
+Ze sítě
+
+Dalla rete, appena c'è la connessione
+Ze sítě, jakmile bude připojení
+
+Dall'orologio del computer
+Z hodin počítače
+
+Ora automatica
+Nastavit čas automaticky
+
+Con l'ora legale dove c'è
+S letním časem tam, kde platí
+
+Orologio del computer in UTC
+Hodiny počítače v UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Nechte vypnuté, pokud je v počítači i Windows
+
+Chiesta per sbloccare il computer
+Vyžadováno k odemknutí počítače
+
+Nessuna: il computer si sblocca senza
+Žádné: počítač se odemkne bez hesla
+
+Blocca dopo
+Zamknout po
+
+Senza usare il computer
+Bez používání počítače
+
+Compare qui quando justOS ne trova uno.
+Zobrazí se tady, až ho justOS najde.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Na několik sekund: klávesnice, myši a další zařízení poblíž
+
+Cerca dispositivi
+Hledat zařízení
+
+non associato
+nespárováno
+
+Nessuna app ha ancora chiesto qualcosa.
+Zatím si žádná aplikace o nic neřekla.
+
+Quando un'app lo chiederà, la troverai qui.
+Až si o to aplikace řekne, najdete ji tady.
+
+Tutti i permessi
+Všechna oprávnění
+
+Nessuna app l'ha chiesto
+Žádná aplikace si o to neřekla
+
+{} app, non ancora chiesto
+Aplikací: {}, zatím neptáno
+
+Scuro
+Tmavý
+
+Chiaro
+Světlý
+
+Automatico
+Automaticky
+
+Sempre visibile
+Vždy viditelný
+
+Si nasconde
+Skrývá se
+
+Spenta
+Vypnuto
+
+Prova
+Vyzkoušet
+
+Chiedi di nuovo
+Zeptat se znovu
+
+Indietro
+Zpět
+
+Apri il Negozio
+Otevřít Obchod
+
+Scambia
+Prohodit
+
+Disconnetti
+Odpojit
+
+Connetti
+Připojit
+
+Risultati per “{}”
+Výsledky pro „{}“
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Aplikace, které mohou chtít {}. Vypnuto: zamítnuto bez dalších dotazů.
+
+Imposta
+Nastavit
+
+Nuova password
+Nové heslo
+
+Togli
+Odebrat
+
+Usa
+Použít
+
+Password della rete
+Heslo sítě
+
+Principale
+Hlavní
+
+Non si può cambiare ora
+Teď nelze změnit
+
+Password tolta
+Heslo odebráno
+
+Password impostata
+Heslo nastaveno
+
+Nome salvato
+Název uložen
+
+Al prossimo avvio
+Při příštím startu
+
+Monitor principale cambiato
+Hlavní monitor změněn
+
+Monitor scambiati
+Monitory prohozeny
+
+Monitor affiancati
+Monitory vedle sebe
+
+Monitor duplicati
+Monitory zrcadleny
+
+Risoluzione non disponibile
+Rozlišení není dostupné
+
+Dimensione non disponibile
+Velikost není dostupná
+
+Di nuovo dal router
+Opět z routeru
+
+Fuso orario cambiato
+Časové pásmo změněno
+
+Tastiera cambiata
+Klávesnice změněna
+
+Bluetooth spento
+Bluetooth vypnut
+
+Bluetooth acceso
+Bluetooth zapnut
+
+Nessun dispositivo trovato
+Nenalezena žádná zařízení
+
+Trovato un dispositivo
+Nalezeno zařízení
+
+Associato e collegato
+Spárováno a připojeno
+
+Collegato
+Připojeno
+
+Scollegato
+Odpojeno
+
+Dimenticato: per usarlo di nuovo va associato
+Zapomenuto: pro další použití ho spárujte znovu
+
+Sezione precedente
+Předchozí oddíl
+
+Sezione successiva
+Další oddíl
+
+Risoluzione dello schermo
+Rozlišení obrazovky
+
+Blocco automatico
+Automatické zamykání
+
+Processi e uso del processore
+Procesy a využití procesoru
+
+App e aggiornamenti
+Aplikace a aktualizace
+
+File eliminati
+Smazané soubory
+
+Calcolo
+Výpočet
+
+Invio per copiarlo
+Enterem zkopírujete
+
+App di justOS
+Aplikace justOS
+
+Inizio
+Úvod
+
+Contenuto
+Obsah
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofon není povolen: změňte to v Nastavení › Soukromí
+
+Nessun microfono collegato: si registra silenzio
+Není připojen mikrofon: nahrává se ticho
+
+Non si sente: {}
+Nelze přehrát: {}
+
+Impossibile leggere la registrazione
+Nahrávku nelze přečíst
+
+Registrazioni
+Nahrávky
+
+Nessuna registrazione
+Žádné nahrávky
+
+Premi il tasto rosso per cominciare.
+Začněte červeným tlačítkem.
+
+Usare il microfono?
+Použít mikrofon?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Záznam zvuku nahrává z mikrofonu, jen když stisknete tlačítko.
+
+Interrompi
+Zastavit
+
+Registra
+Nahrát
+
+Senza il microfono non si registra
+Bez mikrofonu nelze nahrávat
+
+Programmati
+Naplánované
+
+Contrassegnati
+Označené
+
+Completati
+Dokončené
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Vyzkoušejte aplikace justOS\nVyberte si tapetu v Nastavení\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Vyzkoušejte aplikace justOS\nVyberte si tapetu v Nastavení\n[x] Spustit justOS\n
+
+Le mie liste
+Moje seznamy
+
+Nome della lista
+Název seznamu
+
+Nuova lista
+Nový seznam
+
+Niente da fare
+Nic k udělání
+
+1 da fare
+1 úkol
+
+{} da fare
+Úkolů: {}
+
+Nuovo promemoria (Invio per aggiungerlo)
+Nová připomínka (Enterem přidáte)
+
+Nessuno completato
+Žádné dokončené
+
+Quello che spunti finisce qui.
+Co si odškrtnete, skončí tady.
+
+Niente per oggi
+Na dnešek nic
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Připomínky splatné dnes (nebo dříve) jsou tady.
+
+Niente in programma
+Nic naplánovaného
+
+Dai un giorno a un promemoria: compare qui.
+Přiřaďte připomínce den: zobrazí se tady.
+
+Nessun contrassegno
+Nic označeného
+
+Contrassegna un promemoria con F.
+Připomínku označíte klávesou F.
+
+Niente da fare. Ottimo!
+Nic k udělání. Skvěle!
+
+Scrivi sopra per aggiungere un promemoria.
+Napište nahoru a přidejte připomínku.
+
+Nuovo promemoria
+Nová připomínka
+
+Contrassegna
+Označit
+
+Scadenza
+Termín
+
+Tra una settimana
+Za týden
+
+Scopri
+Objevovat
+
+Installate
+Nainstalované
+
+Tutte
+Vše
+
+Risultati
+Výsledky
+
+In evidenza
+Doporučené
+
+Tutte le app
+Všechny aplikace
+
+Nessuna app installata dal Negozio
+Žádné aplikace nainstalované z Obchodu
+
+Nessuna app
+Žádné aplikace
+
+Cerca «{}» su GitHub
+Hledat „{}“ na GitHubu
+
+Aggiorno il catalogo…
+Aktualizuje se katalog…
+
+Ottieni
+Získat
+
+La trovi tra le applicazioni.
+Najdete ji mezi aplikacemi.
+
+Si usa nel Terminale.
+Používá se v Terminálu.
+
+Installazione non riuscita: {}
+Instalace se nezdařila: {}
+
+Serve una connessione a internet.
+Je potřeba připojení k internetu.
+
+Controlla ora
+Zkontrolovat teď
+
+Aggiorna tutte
+Aktualizovat vše
+
+Aggiorna le app automaticamente
+Aktualizovat aplikace automaticky
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Každých šest hodin; otevřená aplikace se aktualizuje po zavření
+
+Le tue app sono aggiornate
+Vaše aplikace jsou aktuální
+
+Chiede anche: {}
+Žádá také o: {}
+
+Si installa quando chiudi l'app
+Nainstaluje se po zavření aplikace
+
+Scaricato
+Staženo
+
+Aggiornata
+Aktualizováno
+
+Puoi installarla di nuovo quando vuoi.
+Kdykoli ji můžete nainstalovat znovu.
+
+Non si è potuta rimuovere: {}
+Nelze odebrat: {}
+
+Cerco su GitHub…
+Hledá se na GitHubu…
+
+GitHub non risponde
+GitHub neodpovídá
+
+«{}» su GitHub
+„{}“ na GitHubu
+
+Nessun progetto trovato
+Nenalezeny žádné projekty
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Toto vydání nemá verzi pro justOS (statický Linux, Windows x64 nebo Android).
+
+app per justOS
+aplikace pro justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Aplikace z GitHubu justOS neověřuje: instalujte jen projekty, kterým důvěřujete.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Vložte odkaz na projekt: justOS najde správnou verzi a zeptá se, zda ji nainstalovat.
+
+Incolla un link con Ctrl+V
+Vložte odkaz pomocí Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Soubory vydání musí obsahovat (statické) programy pro Linux, programy pro Windows x64 nebo aplikace pro Android.
+
+Questo non sembra un link di GitHub
+Toto nevypadá jako odkaz na GitHub
+
+Un link è fatto così: github.com/autore/progetto
+Odkaz vypadá takto: github.com/autor/projekt
+
+Cerco una versione di {} per justOS…
+Hledá se verze {} pro justOS…
+
+{} non ha ancora pubblicato release.
+{} zatím nezveřejnil žádné vydání.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Žádné vydání {} (nejnovější je {}) nemá program pro statický Linux, Windows x64 ani Android.
+
+Nessuna versione per justOS
+Žádná verze pro justOS
+
+Nessuna descrizione
+Bez popisu
+
+{} · app per justOS
+{} · aplikace pro justOS
+
+È installata.
+Je nainstalovaná.
+
+La sto installando…
+Instaluje se…
+
+Altri file di questa versione
+Další soubory této verze
+
+Rimuovi
+Odebrat
+
+{} · {} di {}
+{} · {} z {}
+
+Ultima
+Nejnovější
+
+Provenienza
+Původ
+
+Fonte
+Zdroj
+
+Licenza
+Licence
+
+Novità
+Co je nového
+
+Descrizione
+Popis
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nOprávnění: může chtít {}. Poprvé rozhodnete vy a můžete to změnit v Nastavení v části Soukromí aplikací.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nJe dostupná verze {} (máte {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nPoužívá se v Terminálu příkazem „{}“.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nJde o program pro Windows: justOS ho spouští přes winrun, který zná část funkcí Windows.
+
+Controlla gli aggiornamenti
+Zkontrolovat aktualizace
+
+Categorie
+Kategorie
+
+Cerca app
+Hledat aplikace
+
+il catalogo non è disponibile ({})
+katalog není dostupný ({})
+
+il catalogo è danneggiato
+katalog je poškozený
+
+il catalogo è vuoto
+katalog je prázdný
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub žádá chvíli počkat před dalším hledáním
+
+GitHub ha mandato una risposta illeggibile
+GitHub poslal nečitelnou odpověď
+
+la firma dell'indice è illeggibile
+podpis indexu je nečitelný
+
+la firma dell'indice non è valida
+podpis indexu není platný
+
+l'indice è illeggibile
+index je nečitelný
+
+l'indice ({}) è più vecchio di uno già visto ({})
+index ({}) je starší než dříve viděný ({})
+
+il file scaricato non corrisponde all'indice
+stažený soubor neodpovídá indexu
+
+l'aggiornamento non è scaricato
+aktualizace není stažená
+
+sto già controllando
+už se kontroluje
+
+È disponibile una nuova versione di {}.
+Je dostupná nová verze {}.
+
+{} app hanno una nuova versione.
+Aplikací s novou verzí: {}.
+
+Aggiornamenti disponibili
+Dostupné aktualizace
+
+{} Apri il Negozio.
+{} Otevřete Obchod.
+
+nessun aggiornamento per questa app
+pro tuto aplikaci není aktualizace
+
+{} è aggiornata
+{} je aktualizována
+
+Ora c'è la versione {}.
+Nyní je nainstalována verze {}.
+
+Aggiornamento non riuscito
+Aktualizace se nezdařila
+
+solo il sistema può farlo
+to smí jen systém
+
+scaricato, aspetta il tuo consenso
+staženo, čeká na váš souhlas
+
+scaricato, si installa alla chiusura
+staženo, nainstaluje se po zavření
+
+non riuscito: {}
+nezdařilo se: {}
+
+Altro
+Jiné
+
+Copiato
+Zkopírováno
+
+Schermo copiato
+Obrazovka zkopírována
+
+Cerca un comando
+Hledat příkaz
+
+Nessun comando trovato
+Nenalezeny žádné příkazy
+
+Pulisci
+Vymazat
+
+Copia tutto
+Kopírovat vše
+
+Pulisci lo schermo
+Vymazat obrazovku
+
+Interrompi il comando
+Přerušit příkaz
+
+Non si può aprire: {}
+Nelze otevřít: {}
+
+File troppo grande (limite: 4 MiB)
+Soubor je příliš velký (limit: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Není to textový soubor (neplatné UTF-8 nebo bajty NUL)
+
+Niente da sostituire
+Nic k nahrazení
+
+Testo più grande
+Větší text
+
+Testo più piccolo
+Menší text
+
+Carattere monospaziato
+Neproporcionální písmo
+
+Numeri di riga
+Čísla řádků
+
+Recenti
+Nedávné
+
+I file che apri o salvi compaiono qui.
+Zde se zobrazí soubory, které otevřete nebo uložíte.
+
+Apri un file…
+Otevřít soubor…
+
+Non ancora salvato
+Zatím neuloženo
+
+Vai alla riga (1–{})
+Přejít na řádek (1–{})
+
+Trova
+Najít
+
+Sostituisci con
+Nahradit za
+
+Sostituisci
+Nahradit
+
+Modificato
+Upraveno
+
+Salvato
+Uloženo
+
+Trova successivo
+Najít další
+
+Vai alla riga…
+Přejít na řádek…
+
+Ingrandisci il testo
+Zvětšit text
+
+Riduci il testo
+Zmenšit text
+
+Dimensione normale
+Normální velikost
+
+Il file non c'è più
+Soubor už neexistuje
+
+Il testo è stato salvato in Documenti come «{}».
+Text byl uložen v Dokumentech jako „{}“.
+
+ · {} di {}
+ · {} z {}
+
+Adatta
+Přizpůsobit
+
+Il file è rovinato o in un formato che justOS non legge.
+Soubor je poškozený nebo ve formátu, který justOS neumí číst.
+
+Dimensioni
+Rozměry
+
+Sullo schermo
+Na obrazovce
+
+girata di {}°
+otočeno o {}°
+
+Peso
+Velikost souboru
+
+Adatta alla finestra
+Přizpůsobit oknu
+
+Dimensioni reali
+Skutečná velikost
+
+Ingrandisci
+Přiblížit
+
+Riduci
+Oddálit
+
+Ruota a destra
+Otočit doprava
+
+Ruota a sinistra
+Otočit doleva
+
+Immagine precedente
+Předchozí obrázek
+
+Immagine successiva
+Další obrázek
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Klávesa Just, nebo Just+Mezerník pro hledání a otevření
+
+Barra delle applicazioni
+Hlavní panel
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock dole: otevřené aplikace a ty, které si tam necháte
+
+Esplora file (Win+E)
+Průzkumník souborů (Win+E)
+
+File, con Just+E
+Soubory, pomocí Just+E
+
+Pannello di controllo
+Ovládací panely
+
+Impostazioni, con Just+,
+Nastavení, pomocí Just+,
+
+Gestione attività, con gli stessi tasti
+Správce úloh, stejnými klávesami
+
+Uguali: la finestra dopo, chiudi la finestra
+Stejné: další okno, zavřít okno
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D zobrazí plochu, Just+L zamkne
+
+Visualizzazione attività (Win+Tab)
+Zobrazení úloh (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: okna a plochy
+
+Strumento di cattura (Win+Maiusc+S)
+Výstřižky (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc pro celou obrazovku
+
+Si aprono con un doppio clic (Wine è già dentro)
+Otevírají se dvojklikem (Wine je součástí)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 a exFAT lze číst i zapisovat
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Nastavení › Přístupnost: lupa, kontrast, klávesnice na obrazovce
+
+Arrivi da Windows?
+Přicházíte z Windows?
+
+Ecco dove trovi quello che usavi.
+Tady najdete to, na co jste zvyklí.
+
+Ho capito
+Rozumím
+
+non parte: {}
+nespouští se: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot skončil s {}, prefix úplný: {}
+
+meno di un minuto
+méně než minutu
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+použít kameru
+
+Microfono
+Mikrofon
+
+usare il microfono
+použít mikrofon
+
+Posizione
+Poloha
+
+conoscere la tua posizione
+znát vaši polohu
+
+usare la rete
+používat síť
+
+usare il Bluetooth
+používat Bluetooth
+
+Cartella {}
+Složka {}
+
+accedere al disco {}:
+přistupovat k disku {}:
+
+accedere alla cartella {}
+přistupovat ke složce {}
+
+Consentire a {} di {}?
+Povolit aplikaci {} {}?
+
+Potrà scattare foto e registrare video.
+Bude moci fotit a nahrávat video.
+
+Potrà registrare l'audio.
+Bude moci nahrávat zvuk.
+
+Potrà sapere dove si trova il computer.
+Bude moci zjistit, kde počítač je.
+
+Potrà collegarsi a Internet.
+Bude se moci připojit k internetu.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Bude moci vyhledávat, párovat a připojovat zařízení Bluetooth.
+
+Potrà mostrarti avvisi sulla scrivania.
+Bude vám moci zobrazovat upozornění na ploše.
+
+Potrà leggere e cambiare i file che ci sono.
+Bude moci číst a měnit tamní soubory.
+
+Ho capito, cancella questo disco
+Rozumím, smazat tento disk
+
+la chiavetta
+USB flash disk
+
+dal CD
+z CD
+
+il CD
+CD
+
+dalla scheda di memoria
+z paměťové karty
+
+la scheda
+kartu
+
+da un disco esterno
+z externího disku
+
+il disco esterno
+externí disk
+
+dal disco esterno
+z externího disku
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox už je nainstalován: najdete ho přes Ctrl+Mezerník, jako každou aplikaci, soubor nebo nastavení.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Mezerník hledá aplikace, soubory a nastavení a taky počítá.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Aplikace pro Windows a Linux se otevírají dvojklikem: Wine už je nainstalovaný.
+
+I programmi per Linux si aprono con un doppio clic.
+Programy pro Linux se otevírají dvojklikem.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+Aktualizace justOS jdou do druhého slotu systému: když se nová verze nespustí, počítač se sám vrátí k předchozí.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+V Obchodě jsou hry jako 2048 a Sudoku a nástroje jako BusyBox a Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Světlý nebo tmavý motiv vyberete v Nastavení.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 zobrazí všechna okna a virtuální plochy.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L zamkne obrazovku; PrtSc uloží snímek obrazovky do Obrázků.
+
+Manca meno di un minuto
+Zbývá méně než minuta
+
+Manca circa un minuto
+Zbývá asi minuta
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Disk „{}“ se změnil: zkontrolujte ho a vyberte znovu.
+
+Il disco «{}» non c'è più.
+Disk „{}“ už není.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Disk „{}“ se změnil nebo není: zkontrolujte a vyberte znovu.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS teď běží {}. Nainstalujte ho na disk tohoto počítače: bude startovat odtamtud, rychleji, a {} už nebudete potřebovat.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Trvá to pár minut, pak vyjmete {} a restartujete.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Je potřeba disk o velikosti alespoň {}. Před smazáním se zeptám.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Pokud ho chcete jen vyzkoušet, na žádný disk se nesáhne.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Z CD se instaluje systém z CD, bez Firefoxu a Wine.
+
+Scegli il disco
+Vyberte disk
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Na disky s volným místem ho můžete nainstalovat vedle stávajícího obsahu.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Vše na vybraném disku se smaže.
+
+Non trovo dischi su cui installare justOS
+Nenalezen žádný disk pro instalaci justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Disk, ze kterého justOS běží ({}), se tu nezobrazuje. Připojte jiný disk: objeví se sám.
+
+{} dischi: scorri per vederli tutti
+Disků: {}, posunutím je zobrazíte všechny
+
+Come installare justOS?
+Jak justOS nainstalovat?
+
+Sul disco «{}» · {} · {}
+Na disku „{}“ · {} · {}
+
+Accanto a quello che c'è
+Vedle stávajícího obsahu
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Nic se nesmaže: justOS se uloží do {} volného místa na disku. Po zapnutí si vyberete, který systém spustit.
+
+Su tutto il disco
+Na celý disk
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Disk {}: vše se smaže a zůstane na něm jen justOS.
+
+Consigliato
+Doporučeno
+
+Cancellare questo disco?
+Smazat tento disk?
+
+Questo disco {}.
+Tento disk {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS se uloží do {} volného místa na disku do vlastního oddílu: stávající obsah zůstane nedotčen. Po restartu se otevře justOS; potom počítač startuje jako obvykle a justOS vyberete ve spouštěcí nabídce (F12, F11 nebo Esc hned po zapnutí).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Budete-li pokračovat, vše na tomto disku se navždy smaže: soubory, fotky, programy i jiné operační systémy. Nelze to obnovit.
+
+su «{}» · {}
+na „{}“ · {}
+
+Passo {} di {}
+Krok {} z {}
+
+Lo sapevi?
+Věděli jste?
+
+Non spegnere il computer e non togliere {}.
+Nevypínejte počítač a nevyjímejte {}.
+
+justOS è installato
+justOS je nainstalován
+
+il disco
+disk
+
+Togli {} e riavvia: si aprirà justOS.
+Vyjměte {} a restartujte: otevře se justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Vyjměte {} a restartujte: počítač nastartuje z: {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Potom počítač startuje jako obvykle: justOS vyberete ve spouštěcí nabídce, která se obvykle otevírá stisknutím F12, F11 nebo Esc hned po zapnutí.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Pokud se znovu spustí {} nebo se justOS nenajde, vyberte {} ve spouštěcí nabídce počítače: obvykle se otevírá stisknutím F12, F11 nebo Esc hned po zapnutí.
+
+L'installazione non è riuscita
+Instalace se nezdařila
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Na obsah disku se nesáhlo. Můžete to zkusit znovu.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Disk {} byl částečně zapsán: jeho obsah je pryč a v tomto stavu se nespustí. Můžete to zkusit znovu.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Na disk se nic nezapsalo: je v původním stavu.
+
+Cancella e installa
+Smazat a nainstalovat
+
+Avanti
+Další
+
+Prova senza installare
+Vyzkoušet bez instalace
+
+Continua a provare
+Zkoušet dál
+
+Preparo il disco
+Příprava disku
+
+Copio il sistema
+Kopírování systému
+
+Copio le applicazioni
+Kopírování aplikací
+
+Verifico la copia
+Ověřování kopie
+
+Ultimi ritocchi
+Poslední úpravy
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: nelze přečíst sektor {} (chyba {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: nelze zapsat sektor {} (chyba {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: disk nepotvrdil zápis (chyba {})
+
+è vuoto
+je prázdný
+
+contiene dati che justOS non riconosce
+obsahuje data, která justOS nerozpoznává
+
+Windows (cifrato con BitLocker)
+Windows (šifrováno BitLockerem)
+
+dati di justOS («{}»)
+data justOS („{}“)
+
+dati che justOS non riconosce
+data, která justOS nerozpoznává
+
+contiene solo una partizione di avvio
+obsahuje jen spouštěcí oddíl
+
+protetto da scrittura
+chráněný proti zápisu
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+sektory po {} bajtech: justOS lze zatím dát jen na disky se sektory po 512 bajtech
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS použije prvních 2,2 TB z celkových {} disku
+
+Disco senza nome
+Disk bez názvu
+
+l'immagine del sistema non ha un'intestazione valida
+obraz systému nemá platnou hlavičku
+
+l'immagine del sistema è danneggiata
+obraz systému je poškozený
+
+manca {}, che serve all'avvio sicuro
+chybí {}, které potřebuje Secure Boot
+
+i caricatori del disco di avvio non sono validi
+zavaděče spouštěcího disku nejsou platné
+
+il disco di avvio non ha il caricatore BIOS di justOS
+na spouštěcím disku není zavaděč justOS pro BIOS
+
+la partizione di avvio finisce prima
+spouštěcí oddíl končí předčasně
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} chybí: tato kopie justOS se nemůže nainstalovat
+
+{}: i caricatori non sono validi
+{}: zavaděče nejsou platné
+
+il caricatore UEFI non è valido
+zavaděč UEFI není platný
+
+un'installazione è già in corso
+instalace už probíhá
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} není disk, na který lze justOS nainstalovat (disk běžícího systému to nikdy není)
+
+{} non si può usare: {}
+{} nelze použít: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: disk je příliš malý: je potřeba alespoň {}
+
+la partizione di avvio non ha posto
+na spouštěcím oddílu není místo
+
+non riesco a staccare il volume {}: dal disco: {}
+nelze odpojit svazek {}: od disku: {}
+
+inizio del disco
+začátek disku
+
+il disco è troppo piccolo
+disk je příliš malý
+
+partizione di avvio
+spouštěcí oddíl
+
+controllo della partizione di avvio
+kontrola spouštěcího oddílu
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+zpětně načtený zavaděč BIOS neodpovídá: disk má problémy
+
+volume di sistema
+systémový svazek
+
+il volume scritto non si rilegge
+zapsaný svazek nelze zpětně přečíst
+
+{}: riletto non è una cartella
+{}: po zpětném načtení to není složka
+
+{}: il collegamento riletto non corrisponde
+{}: zpětně načtený odkaz neodpovídá
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: soubor zpětně načtený z disku neodpovídá: disk má problémy
+
+controllo del volume
+kontrola svazku
+
+il controllo del volume scritto ha trovato {} problemi
+při kontrole zapsaného svazku nalezeno problémů: {}
+
+non riesco ad avviare l'installazione
+instalaci nelze spustit
+
+il disco di avvio non ha la partizione EFI
+na spouštěcím disku není oddíl EFI
+
+la partizione EFI esce dal disco
+oddíl EFI přesahuje disk
+
+nella partizione EFI manca {}
+na oddílu EFI chybí {}
+
+{} non è valido
+{} není platný
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+tabulka oddílů (GPT) na disku není neporušená: nesáhnu na ni
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+záložní kopie GPT neodpovídá: nejprve ji opravte ve Windows (nebo programem pro dělení disku)
+
+la GPT riletta non corrisponde: il disco ha problemi
+zpětně načtená GPT neodpovídá: disk má problémy
+
+il disco è protetto da scrittura
+disk je chráněný proti zápisu
+
+il disco ha settori da {} byte
+disk má sektory po {} bajtech
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+disk nemá oddíl EFI: co na něm je, se v režimu UEFI nespustí
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+na disku není volné místo: vytvořte ho zmenšením oddílu (ve Windows: Správa disků, „Zmenšit svazek“)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+volné místo na disku je {}, potřeba je alespoň {}: vytvořte ho zmenšením oddílu (ve Windows: Správa disků, „Zmenšit svazek“)
+
+{} non è un disco su cui installare justOS
+{} není disk, na který lze justOS nainstalovat
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+potvrzovací kód pro {} není {}: disk se změnil nebo je kód chybný
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS se spustil v režimu BIOS: restartujte a zvolte položku UEFI pro USB flash disk
+
+la partizione EFI è sparita
+oddíl EFI zmizel
+
+la partizione EFI supera il limite LBA a 32 bit
+oddíl EFI leží za hranicí 32bitového LBA
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: na oddílu EFI je volných {}, potřeba je asi {}
+
+la GPT del disco non ha più posti per una partizione
+v GPT disku už není místo pro další oddíl
+
+lo spazio libero esce dal disco
+volné místo přesahuje disk
+
+controllo della partizione EFI
+kontrola oddílu EFI
+
+{} non si ritrova nella partizione EFI
+{} se na oddílu EFI znovu nenašlo
+
+{}: la dimensione riletta non corrisponde
+{}: zpětně načtená velikost neodpovídá
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+zpětně načtený zavaděč UEFI neodpovídá: disk má problémy
+
+{} riletto non corrisponde: il disco ha problemi
+zpětně načtené {} neodpovídá: disk má problémy
+
+i caricatori BIOS riletti non corrispondono
+zpětně načtené zavaděče BIOS neodpovídají
+
+BOOT.CTL riletto non corrisponde
+zpětně načtený BOOT.CTL neodpovídá
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+zpětně načtený systémový slot neodpovídá: disk má problémy
+
+tabella delle partizioni
+tabulka oddílů
+
+l'MBR riletto non corrisponde: il disco ha problemi
+zpětně načtený MBR neodpovídá: disk má problémy
+
+voce di avvio
+spouštěcí položka
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS je nainstalován, ale firmware nepřijal spouštěcí položku ({}): spusťte ho ze spouštěcí nabídky počítače výběrem souboru {}
+
+il disco «{}» è stato scollegato durante l'installazione
+disk „{}“ byl během instalace odpojen
+
+{}: non è un nome 8.3
+{}: není to název 8.3
+
+la partizione di avvio è piena
+spouštěcí oddíl je plný
+
+una partizione di avvio di {} MiB non può essere FAT16
+spouštěcí oddíl o velikosti {} MiB nemůže být FAT16
+
+troppi file nella partizione di avvio
+příliš mnoho souborů na spouštěcím oddílu
+
+la partizione di avvio non è FAT
+spouštěcí oddíl není FAT
+
+la partizione di avvio non è FAT16
+spouštěcí oddíl není FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT spouštěcího oddílu se zacyklila
+
+la FAT della partizione di avvio è danneggiata
+FAT spouštěcího oddílu je poškozená
+
+un file della partizione di avvio ha meno dati della sua dimensione
+soubor na spouštěcím oddílu má méně dat, než odpovídá jeho velikosti
+
+{} non c'è nella partizione di avvio
+{} na spouštěcím oddílu není
+
+{} è una cartella
+{} je složka
+
+{}: non è un nome breve FAT
+{}: není to krátký název FAT
+
+la partizione EFI non è FAT32
+oddíl EFI není FAT32
+
+la partizione EFI ha settori da {} byte
+oddíl EFI má sektory po {} bajtech
+
+la partizione EFI ha un settore di avvio non valido
+oddíl EFI má neplatný spouštěcí sektor
+
+la partizione EFI ha una catena di cluster che gira in tondo
+oddíl EFI má zacyklený řetězec clusterů
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+na oddílu EFI není dost souvislého volného místa
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} už na oddílu EFI je, ale není to složka
+
+{} c'è già nella partizione EFI
+{} už na oddílu EFI je
+
+la partizione EFI ha cartelle troppo annidate
+oddíl EFI má příliš hluboko vnořené složky
+
+{}: errore del disco ({})
+{}: chyba disku ({})
+
+non c'è il volume di sistema
+chybí systémový svazek
+
+il disco di sistema non c'è
+chybí systémový disk
+
+il disco di sistema non ha settori da 512 byte
+systémový disk nemá sektory po 512 bajtech
+
+il disco di sistema non ha gli slot di justOS
+systémový disk nemá sloty justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL je poškozený
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL neodpovídá disku
+
+questo sistema non è partito da uno slot
+tento systém nebyl spuštěn ze slotu
+
+lo slot in uso non ha un'intestazione valida
+používaný slot nemá platnou hlavičku
+
+lo slot in uso è più grande del suo spazio
+používaný slot je větší než jeho místo
+
+lo slot in uso è danneggiato sul disco
+používaný slot je na disku poškozený
+
+sto già cambiando gli slot di sistema
+systémové sloty se už mění
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+tento systém nebyl spuštěn ze slotu (CD nebo disk bez slotů)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+tato verze se ještě zkouší: zkuste to za pár sekund
+
+non è un'immagine di sistema di justOS
+není to obraz systému justOS
+
+l'immagine di sistema è troncata
+obraz systému je zkrácený
+
+l'immagine di sistema è danneggiata
+obraz systému je poškozený
+
+l'immagine ({}) non entra nello slot ({})
+obraz ({}) se nevejde do slotu ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+slot zpětně načtený z disku neodpovídá: disk má problémy
+
+l'intestazione dello slot non si rilegge
+hlavičku slotu nelze zpětně přečíst
+
+non c'è nessun cambio in attesa
+není žádná čekající změna
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+tato verze se ještě zkouší: pokud nefunguje, justOS se sám vrátí zpět
+
+nell'altro slot non c'è una versione che ha funzionato
+ve druhém slotu není žádná funkční verze
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Nová verze se nespustila: justOS se vrátil na {}.
+
+Scegli la tastiera
+Vyberte klávesnici
+
+Potrai cambiarla dopo nelle Impostazioni.
+Později ji můžete změnit v Nastavení.
+
+justOS cerca da solo la rete.
+justOS si sám hledá síť.
+
+Il tuo account
+Váš účet
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Jméno se zobrazí na ploše. Heslo je volitelné.
+
+Così il computer si chiama in casa e in rete.
+Jak se počítač jmenuje doma i v síti.
+
+Controlla che l'orologio sia giusto.
+Zkontrolujte, že hodiny jdou správně.
+
+Privacy e aggiornamenti
+Soukromí a aktualizace
+
+Decidi che cosa può fare da solo.
+Rozhodněte, co smí dělat sám.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Motiv, velikost, lištu a tapetu můžete změnit i později.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Spárujte telefon: soubory, oznámení a hovory v počítači.
+
+Scegli i profili
+Vyberte profily
+
+Anche più d'uno: i programmi si installano da soli.
+Klidně více: programy se nainstalují samy.
+
+Aggiornamenti automatici
+Automatické aktualizace
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Aplikace se aktualizují samy, bez dotazování pokaždé.
+
+Un breve suono quando appare la scrivania.
+Krátký zvuk, když se objeví plocha.
+
+Widget sulla scrivania
+Widgety na ploše
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Pozdrav, kalendář a systém; uspořádáte je z nabídky plochy.
+
+Password debole: più lunga è meglio
+Slabé heslo: delší je lepší
+
+Password discreta
+Průměrné heslo
+
+Password buona
+Dobré heslo
+
+Nessuna risposta: il cavo è collegato?
+Žádná odpověď: je kabel zapojený?
+
+Cerco la rete…
+Hledá se síť…
+
+Iniziamo
+Pojďme začít
+
+Inizia
+Začít
+
+Continua senza rete
+Pokračovat bez sítě
+
+Salta
+Přeskočit
+
+Prepariamo il computer in pochi passi.
+Nastavíme počítač v několika krocích.
+
+Ci vuole meno di un minuto.
+Zabere to méně než minutu.
+
+Layout italiano
+Italské rozložení
+
+Prova a scrivere qui
+Zkuste sem psát
+
+Scrivi qualcosa
+Něco napište
+
+Ripeti la password
+Zopakujte heslo
+
+Senza password: chiunque può aprire il computer.
+Bez hesla: počítač může otevřít kdokoli.
+
+Le password non coincidono.
+Hesla se neshodují.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Písmena bez diakritiky, číslice a spojovníky. Vidí ho router, ostatní počítače a programy pro Linux.
+
+Anno
+Rok
+
+Ore
+Hodiny
+
+Minuti
+Minuty
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Zkontrolujte čas: pokud je špatně, opravte ho pomocí + a -. Časové pásmo lze změnit v Nastavení.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Aplikace z Obchodu vidí jen svou vlastní složku: když potřebují víc, požádají o svolení (Nastavení, Soukromí).
+
+Tutto pronto, {}!
+Vše připraveno, {}!
+
+Dispositivo
+Zařízení
+
+Impostata
+Nastaveno
+
+Nessuna rete
+Žádná síť
+
+Telefono
+Telefon
+
+Non abbinato
+Nespárováno
+
+Profili
+Profily
+
+Normali
+Normální
+
+Resta in basso; le finestre si fermano sopra di lei.
+Zůstává dole; okna končí nad ním.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Uhne pod oknem: vrátí se s ukazatelem dole.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Telefon hledá počítač v domácí síti: připojte kabel a vraťte se sem.
+
+Scrivi questo codice su «{}»
+Zadejte tento kód na „{}“
+
+Così il telefono sa che è proprio questo computer.
+Aby telefon věděl, že jde opravdu o tento počítač.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Sem přicházejí soubory, oznámení a hovory z telefonu.
+
+Apri JustOS Link sul telefono
+Otevřete JustOS Link v telefonu
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Klepněte na „{}“ v seznamu počítačů: tady se objeví kód.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Můžete to udělat i později v Nastavení.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Profily na disku nenalezeny: je k dispozici jen základní systém.
+
+Sempre incluso
+Vždy součástí
+
+Niente da scaricare: è già tutto sul computer.
+Nic ke stažení: vše už je v počítači.
+
+1 programma si installerà da solo, in sottofondo.
+1 program se nainstaluje sám na pozadí.
+
+{} programmi si installeranno da soli, in sottofondo.
+Programů: {}, nainstalují se samy na pozadí.
+
+{} Appena c'è la rete.
+{} Jakmile bude síť.
+
+Manca il driver, oppure il computer non ne ha una.
+Chybí ovladač, nebo počítač žádný takový nemá.
+
+Nessuna connessione
+Bez připojení
+
+Internet funziona
+Internet funguje
+
+Rete locale soltanto
+Jen místní síť
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Připojte síťový kabel, nebo vyberte síť Wi-Fi v Nastavení.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Můžete pokračovat i bez sítě: připojíte ji později.
+
+Configurazione
+Nastavení
+
+Benvenuto
+Vítejte
+
+Account
+Účet
+
+Profilo
+Profil
+
+Scrivi il tuo nome.
+Zadejte své jméno.
+
+Le due password non sono uguali.
+Obě hesla nejsou stejná.
+
+Dai un nome al computer.
+Pojmenujte počítač.
+
+Profili pronti
+Profily připraveny
+
+Un programma non si è installato
+Jeden program se nenainstaloval
+
+{} programmi non si sono installati
+Nenainstalované programy: {}
+
+Installo {} di {}
+Instaluje se {} z {}
+
+In attesa: {} di {}
+Čeká se: {} z {}
+
+manca il segno =
+chybí znak =
+
+order non è un numero
+order není číslo
+
+nome di pacchetto non valido: {}
+neplatný název balíčku: {}
+
+id {} già usato
+id {} už se používá
+
+serve un solo profilo con required=yes
+je potřeba právě jeden profil s required=yes
+
+Ricerca della rete…
+Hledá se síť…
+
+Verifica della password…
+Ověřuje se heslo…
+
+nome di rete non valido
+neplatný název sítě
+
+rete non trovata
+síť nenalezena
+
+serve la password
+je potřeba heslo
+
+tipo di rete non supportato
+nepodporovaný typ sítě
+
+rifiutato dal router (stato {})
+odmítnuto routerem (stav {})
+
+la scheda Wi-Fi si è fermata
+karta Wi-Fi přestala fungovat
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi vypnuta klávesou počítače
+
+il router non risponde
+router neodpovídá
+
+disconnesso dal router (motivo {})
+odpojeno routerem (důvod {})
+
+il certificato del server non è quello atteso
+certifikát serveru není očekávaný
+
+il server di autenticazione non risponde come dovrebbe
+ověřovací server neodpovídá, jak by měl
+
+un altro dispositivo audio è già collegato
+už je připojeno jiné zvukové zařízení
+
+il dispositivo non riceve audio (A2DP)
+zařízení nepřijímá zvuk (A2DP)
+
+il dispositivo non apre lo stream audio
+zařízení neotevírá zvukový stream
+
+il dispositivo non elenca i suoi stream (codice {})
+zařízení nevypíše své streamy (kód {})
+
+il dispositivo non apre lo stream (codice {})
+zařízení neotevírá stream (kód {})
+
+il controller non si collega (codice {})
+řadič se nepřipojí (kód {})
+
+il dispositivo non risponde: è acceso e vicino?
+zařízení neodpovídá: je zapnuté a poblíž?
+
+collegamento non riuscito (codice {})
+připojení se nezdařilo (kód {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+klíč odmítnut: zařízení je třeba znovu spárovat
+
+associazione non riuscita (codice {})
+párování se nezdařilo (kód {})
+
+il dispositivo si è scollegato
+zařízení se odpojilo
+
+cifratura non riuscita
+šifrování se nezdařilo
+
+il dispositivo non ha il servizio HID
+zařízení nemá službu HID
+
+manca la mappa dei report HID
+chybí mapa reportů HID
+
+mappa dei report illeggibile (codice {})
+nečitelná mapa reportů (kód {})
+
+il dispositivo non manda input
+zařízení neposílá žádný vstup
+
+il dispositivo non apre il canale
+zařízení neotevírá kanál
+
+il dispositivo rifiuta il canale
+zařízení odmítá kanál
+
+il dispositivo non configura il canale
+zařízení nekonfiguruje kanál
+
+configurazione del canale rifiutata
+konfigurace kanálu odmítnuta
+
+il controller non accetta la ricerca
+řadič nepřijímá vyhledávání
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth je zaneprázdněný jinou operací
+
+Bluetooth è spento
+Bluetooth je vypnutý
+
+indirizzo non valido
+neplatná adresa
+
+dispositivo non trovato: cercalo prima
+zařízení nenalezeno: nejprve ho vyhledejte
+
+dispositivo non associato
+zařízení není spárováno
+
+il dispositivo non risponde
+zařízení neodpovídá
+
+il dispositivo non vuole associarsi
+zařízení se nechce spárovat
+
+conferma non valida
+neplatné potvrzení
+
+il dispositivo non regge la sicurezza richiesta
+zařízení nepodporuje požadované zabezpečení
+
+il dispositivo ha già troppe associazioni
+zařízení už má příliš mnoho párování
+
+i numeri non coincidono
+čísla se neshodují
+
+la crittografia non funziona su questo sistema
+kryptografie na tomto systému nefunguje
+
+chiave pubblica non valida
+neplatný veřejný klíč
+
+verifica della chiave non riuscita
+ověření klíče se nezdařilo
+
+il dispositivo non dà una chiave
+zařízení neposkytne klíč
+
+cifratura non riuscita (codice {})
+šifrování se nezdařilo (kód {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+žádný klíč: zařízení je třeba znovu spárovat
+
+Password
+Heslo
+
+Router
+Router
+
+Monitor
+Monitor
+
+Privacy
+Soukromí
+
+Emoji
+Emoji
+
+Bus
+Sběrnice
+
+Audio
+Zvuk
+
+Thread
+Vlákna
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Klávesové zkratky
+
+Mac
+Mac
+
+richiesta sconosciuta
+neznámý požadavek
+
+scarico {}%
+stahování {}%
+
+{}: solo indirizzi http e https
+{}: jen adresy http a https
+
+archivio sconosciuto
+neznámý archiv
+
+nessuno stream SBC libero sul dispositivo
+na zařízení není volný stream SBC
+
+configurazione audio rifiutata (codice {})
+konfigurace zvuku odmítnuta (kód {})
+
+collegamento audio perso
+zvukové spojení ztraceno
+
+Cuffie Bluetooth
+Sluchátka Bluetooth
+
+autenticazione rifiutata (codice {})
+ověření odmítnuto (kód {})
+
+tempo scaduto
+časový limit vypršel
+
+cifratura rifiutata (codice {})
+šifrování odmítnuto (kód {})
+
+collegamento perso
+spojení ztraceno
+
+tastiera e mouse
+klávesnice a myš
+
+cuffie o cassa
+sluchátka nebo reproduktor
+
+nessun adattatore Bluetooth
+žádný adaptér Bluetooth
+
+risposta inattesa ({})
+neočekávaná odpověď ({})
+
+codice sbagliato
+nesprávný kód
+
+associazione rifiutata (codice {})
+párování odmítnuto (kód {})
+
+chiave troppo corta
+klíč je příliš krátký
+
+associazione annullata
+párování zrušeno
+
+cifratura: tempo scaduto
+šifrování: časový limit vypršel
+
+nessun telefono connesso
+není připojen žádný telefon
+
+{} inviato
+{} odesláno
+
+{} ({} libera)
+{} ({} volných)
+
+Batteria {}%{}
+Baterie {}%{}
+
+, collegata
+, ze sítě
+
+Attivo (UEFI Secure Boot)
+Zapnuto (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nZařízení: {}\n
+
+senza driver
+bez ovladače
+
+Versione {}
+Verze {}
+
+Dispositivo: {}
+Zařízení: {}
+
+ · sola lettura
+ · jen pro čtení
+
+{} dispositivi, 1 senza driver
+Zařízení: {}, 1 bez ovladače
+
+{} dispositivi, {} senza driver
+Zařízení: {}, bez ovladače: {}
+
+Nessun driver: {}
+Bez ovladače: {}
+
+Driver: {}
+Ovladač: {}
+
+Controllo…
+Kontroluje se…
+
+Installa {}
+Nainstalovat {}
+
+Scarico… {}%
+Stahování… {}%
+
+Installo… {}%
+Instalace… {}%
+
+justOS {}, funzionante
+justOS {}, funkční
+
+Associare {}?
+Spárovat {}?
+
+I calcoli fatti compaiono qui:
+Zde se zobrazí vaše výpočty:
+
+Aggiungi (M+)
+Přičíst (M+)
+
+Sottrai (M−)
+Odečíst (M−)
+
+Richiama (MR)
+Vyvolat (MR)
+
+Santo Stefano
+Svátek svatého Štěpána
+
+{} alle {}
+{} v {}
+
+altri {}
+dalších: {}
+
+stessa ora
+stejný čas
+
+tra {} min
+za {} min
+
+tra {} h
+za {} h
+
+tra {} h {} min
+za {} h {} min
+
+Qui · {}
+Tady · {}
+
+Posticipa ({} min)
+Odložit ({} min)
+
+Fermo · {} giri
+Zastaveno · kol: {}
+
+I giri compaiono qui (L o Invio mentre corre).
+Zde se zobrazí kola (L nebo Enter za běhu).
+
+Giro {}
+Kolo {}
+
+Suona alle {}:{}
+Zazvoní v {}:{}
+
+Scegli quanto e premi Avvia
+Vyberte délku a stiskněte Spustit
+
+Altro: 7:30, 90 o 1:15:00
+Jiná: 7:30, 90 nebo 1:15:00
+
+nessuna rete
+žádná síť
+
+ · batteria {}%{}
+ · baterie {}%{}
+
+{} (aggiornato)
+{} (aktualizováno)
+
+Configuro…
+Konfigurace…
+
+Leggo i pacchetti…
+Čtou se balíčky…
+
+altri pacchetti
+další balíčky
+
+Memoria insufficiente.
+Nedostatek paměti.
+
+Preparo…
+Příprava…
+
+Installare «{}»?
+Nainstalovat „{}“?
+
+Versione {} · occupa {}
+Verze {} · zabere {}
+
+Rimovibile (USB)
+Vyměnitelné (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · oddíly: {}
+
+{}: espulso, puoi scollegarlo
+{}: vysunuto, můžete odpojit
+
+Documento PDF
+Dokument PDF
+
+Programma Windows
+Program pro Windows
+
+Pacchetto Debian
+Balíček Debianu
+
+Invio apre · Spazio chiude
+Enter otevře · Mezerník zavře
+
+Cerco…
+Hledá se…
+
+{} trovati…
+Nalezeno: {}…
+
+1 risultato
+1 výsledek
+
+{} risultati
+Výsledků: {}
+
+1 elemento
+1 položka
+
+{} elementi
+Položek: {}
+
+Installazione finita.
+Instalace dokončena.
+
+{} app · {} programmi
+Aplikací: {} · programů: {}
+
+{} app aperte · {} programmi · {} thread
+Otevřených aplikací: {} · programů: {} · vláken: {}
+
+1 disco
+1 disk
+
+{} dischi
+Disků: {}
+
+Terminare «{}»?
+Ukončit „{}“?
+
+1 minuto
+1 minuta
+
+{} ore e {} minuti
+{} h a {} min
+
+{} minuti
+{} min
+
+Nessun brano contiene «{}».
+Žádná skladba neobsahuje „{}“.
+
+Ultimi 7 giorni
+Posledních 7 dní
+
+Ultimi 30 giorni
+Posledních 30 dní
+
+Nessuna nota contiene «{}».
+Žádná poznámka neobsahuje „{}“.
+
+Salvataggio…
+Ukládá se…
+
+Eliminare «{}»?
+Smazat „{}“?
+
+Salvato: {}
+Uloženo: {}
+
+ — modificato
+ — upraveno
+
+{} × {} pixel
+{} × {} pixelů
+
+Aggiunta alle Preferite
+Přidáno do oblíbených
+
+Tolta dalle Preferite
+Odebráno z oblíbených
+
+1 foto
+1 fotka
+
+{} foto
+Fotek: {}
+
+Immagine {}
+Obrázek {}
+
+Indirizzo IP
+IP adresa
+
+Rete e Wi-Fi
+Síť a Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Nenalezen žádný adaptér Wi-Fi.
+
+Connessa · {}
+Připojeno · {}
+
+{} · conosciuta
+{} · známá
+
+Nessuna scheda audio trovata.
+Nenalezena žádná zvuková karta.
+
+Scarico justOS {}
+Stahuje se justOS {}
+
+Installo justOS {}
+Instaluje se justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Nenalezen žádný adaptér Bluetooth.
+
+Nessun dispositivo.
+Žádná zařízení.
+
+Quelli associati e quelli trovati compaiono qui.
+Zde se zobrazí spárovaná a nalezená zařízení.
+
+Nessuna app l'ha chiesto.
+Žádná aplikace si o to neřekla.
+
+Monitor {}
+Monitor {}
+
+Spengo…
+Vypínání…
+
+Accendo…
+Zapínání…
+
+Trovati {} dispositivi
+Nalezeno zařízení: {}
+
+Associo…
+Párování…
+
+Collego…
+Připojování…
+
+Scollego…
+Odpojování…
+
+Dimentico…
+Zapomínání…
+
+Nessuna impostazione trovata.
+Nenalezena žádná nastavení.
+
+1 completato
+1 dokončená
+
+{} completati
+Dokončených: {}
+
+Tra 7 giorni
+Za 7 dní
+
+Processore, memoria, versione
+Procesor, paměť, verze
+
+oggi alle {}:{}
+dnes v {}:{}
+
+{}/{} alle {}:{}
+{}/{} v {}:{}
+
+{} installata
+{} nainstalována
+
+Ultimo controllo: {}
+Poslední kontrola: {}
+
+Versione {} (prima {})
+Verze {} (dříve {})
+
+Scarico…
+Stahování…
+
+{} rimossa
+{} odebrána
+
+Ultima versione {}
+Nejnovější verze {}
+
+Vuoi installarla?
+Chcete ji nainstalovat?
+
+justOS e justScript
+justOS a justScript
+
+Scrivi qui…
+Pište sem…
+
+Senza titolo.txt
+Bez názvu.txt
+
+1 sostituzione
+1 nahrazení
+
+{} sostituzioni
+Nahrazení: {}
+
+{} trovati
+Nalezeno: {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Řádek {}, sloupec {} · {} {} · {} {} · {} {}
+
+Trova…
+Najít…
+
+Sostituisci…
+Nahradit…
+
+{} — modificato
+{} — upraveno
+
+Immagine PNG
+Obrázek PNG
+
+Immagine JPEG
+Obrázek JPEG
+
+Immagine GIF
+Obrázek GIF
+
+Immagine QOI
+Obrázek QOI
+
+{} × {} pixel · 
+{} × {} pixelů · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Správce úloh (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Historie schránky (Win+V)
+
+Programmi .exe
+Programy .exe
+
+Dischi NTFS e chiavette
+Disky NTFS a flash disky
+
+sito web
+web
+
+memoria insufficiente
+nedostatek paměti
+
+circa 1 minuto
+asi 1 minuta
+
+circa {} minuti
+asi {} min
+
+1 elemento eliminato.
+Smazána 1 položka.
+
+{} elementi eliminati.
+Smazáno položek: {}.
+
+Modifica i widget…
+Upravit widgety…
+
+Just+Sinistra, Destra
+Just+Vlevo, Vpravo
+
+Ingrandisci, ripristina
+Maximalizovat, obnovit
+
+Negozio…
+Obchod…
+
+Desktop e finestre (F3)
+Plochy a okna (F3)
+
+Riavvia…
+Restartovat…
+
+Spegni…
+Vypnout…
+
+{} righe
+{} řádků
+
+Invio incolla · Canc toglie
+Enter vloží · Del odebere
+
+{} copiato negli appunti.
+Zkopírováno do schránky: {}.
+
+1 app
+1 aplikace
+
+{} app
+Aplikací: {}
+
+1 notifica · {}
+1 oznámení · {}
+
+{} notifiche · {}
+Oznámení: {} · {}
+
+PIN errato
+Nesprávný PIN
+
+1 notifica
+1 oznámení
+
+{} notifiche
+Oznámení: {}
+
+I miei dispositivi
+Moje zařízení
+
+Nessun adattatore Wi-Fi
+Žádný adaptér Wi-Fi
+
+Nessun adattatore Bluetooth
+Žádný adaptér Bluetooth
+
+Aggiorno i programmi Windows
+Aktualizují se programy pro Windows
+
+Preparo i programmi Windows
+Připravují se programy pro Windows
+
+«{}» e altri {}
+„{}“ a další ({})
+
+Puoi riprovare ({})
+Můžete to zkusit znovu ({})
+
+Annullo…
+Ruší se…
+
+Ultimi ritocchi…
+Poslední úpravy…
+
+{} rimasti
+Zbývá {}
+
+Verso {}
+Komu: {}
+
+Sveglia · {}
+Budík · {}
+
+Posticipa (9 min)
+Odložit (9 min)
+
+Chiavetta · {}
+USB flash disk · {}
+
+1 aggiornamento
+1 aktualizace
+
+{} aggiornamenti
+Aktualizací: {}
+
+Liberi {}
+Volných {}
+
+{} espulsa
+{} vysunuto
+
+Ora puoi scollegarla.
+Teď ji můžete odpojit.
+
+Rete {}
+Síť {}
+
+{} liberi
+{} volných
+
+Altre {}
+Dalších: {}
+
+I prossimi eventi
+Nadcházející události
+
+dalla chiavetta USB
+z USB flash disku
+
+dalla chiavetta
+z flash disku
+
+dalla scheda
+z karty
+
+nessuna partizione
+žádné oddíly
+
+1 partizione
+1 oddíl
+
+{} partizioni
+Oddílů: {}
+
+Mancano circa {} minuti
+Zbývá asi {} min
+
+scheda SD
+karta SD
+
+Installa justOS sul computer
+Nainstalovat justOS do počítače
+
+{} · {} · {} liberi
+{} · {} · {} volných
+
+Installare accanto?
+Nainstalovat vedle?
+
+Installo justOS
+Instaluje se justOS
+
+Installa justOS
+Nainstalovat justOS
+
+Rete cablata {}
+Kabelová síť {}
+
+Rete cablata · {}
+Kabelová síť · {}
+
+Connesso · indirizzo {} (DHCP)
+Připojeno · adresa {} (DHCP)
+
+Lingua: Italiano
+Jazyk: italština
+
+Password (facoltativa)
+Heslo (volitelné)
+
+Sfondo · {}
+Tapeta · {}
+
+Controllo Internet…
+Kontroluje se internet…
+
+partizione EFI
+oddíl EFI
+
+{}: percorso vuoto
+{}: prázdná cesta
+
+swap Linux
+Linuxový swap
+
+dati ({} «{}»)
+data ({} „{}“)
+
+dati ({})
+data ({})
+
+contiene {}
+obsahuje {}
+
+contiene {} e {}
+obsahuje {} a {}
+
+troppo piccolo: servono almeno {}
+příliš malý: je potřeba alespoň {}
+
+caricatore BIOS
+zavaděč BIOS
+
+Connessione…
+Připojování…
+
+atteso {}
+očekáváno {}
+
+inviarti notifiche
+posílat vám oznámení
+
+Disco {}:
+Disk {}:
+
+GitHub ha risposto {}
+GitHub odpověděl {}
+
+riga {}: {}
+řádek {}: {}
+
+{} senza valore
+{} bez hodnoty
+
+{} ripetuto
+{} se opakuje
+
+order ripetuto
+order se opakuje
+
+required ripetuto
+required se opakuje
+
+funzione sconosciuta: {}
+neznámá funkce: {}
+
+chiave sconosciuta: {}
+neznámý klíč: {}
+
+manca {}
+chybí {}
+
+password errata
+nesprávné heslo
+
+segnale perso
+signál ztracen
+
+Lingua
+Jazyk
+
+Menu, finestre e app di justOS
+Nabídky, okna a aplikace justOS
+
+Lingua cambiata
+Jazyk změněn
+
+\nDischi:\n
+\nDisky:\n
+
+\nDispositivi:\n
+\nZařízení:\n
+
+Chiedo a GitHub l'ultima versione.
+Zjišťuje se na GitHubu nejnovější verze.
+
+Torna a Privacy
+Zpět na Soukromí
+
+Programmi Linux e Windows dai progetti open source
+Programy pro Linux a Windows z open source projektů
+
+Just+Spazio
+Just+Mezerník
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} bajtů
+
+required vale yes o no
+required musí být yes nebo no
+
+Salvata in Immagini › Rullino
+Uloženo do Obrázky › Camera Roll
+
+In corso · {} giri
+Běží · kol: {}
+
+ in carica
+ nabíjí se
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Vložte obrázky (PNG, JPEG, GIF, QOI) do složek Obrázky, Plocha nebo Stažené.
+
+In rete: {}
+V síti: {}
+
+Salvata in Musica › Registrazioni
+Uloženo do Hudba › Nahrávky
+
+Installazione in corso…
+Instaluje se…
+
+Riavvia in Windows
+Restartovat do Windows
+
+1 in pausa
+1 pozastavený
+
+In pausa · {}
+Pozastaveno · {}
+
+in carica
+nabíjí se
+
+Benvenuto in justOS
+Vítejte v justOS
+
+Nome in rete: {}
+Název v síti: {}
+
+connessa
+připojeno
+
+assente
+žádný
+
+Layout tedesco
+Německé rozložení
+
+Condividi
+Sdílet
+
+In attesa…
+Čeká se…
+
+Da accettare
+K přijetí
+
+Invio…
+Odesílání…
+
+Inviato
+Odesláno
+
+Ricevuto
+Přijato
+
+Rifiutato
+Odmítnuto
+
+Nessuna rete: collegati a una rete per condividere
+Žádná síť: pro sdílení se připojte k síti
+
+Visibile come
+Viditelný jako
+
+Nascosto: gli altri non vedono questo computer
+Skrytý: ostatní tento počítač nevidí
+
+Scegli un file, poi un dispositivo. O il contrario.
+Vyberte soubor a pak zařízení. Nebo naopak.
+
+Scegli file
+Vybrat soubor
+
+{} file pronti da inviare
+Souborů k odeslání: {}
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Hledají se zařízení poblíž… Otevřete JustShare na telefonu nebo na jiném počítači s justOS ve stejné síti.
+
+Computer
+Počítač
+
+Testo
+Text
+
+Codice {} {}
+Kód {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare pro Android a prohlížeč: share.justapps.it
+
+vuole condividere un testo
+chce sdílet text
+
+vuole condividere un file
+chce sdílet soubor
+
+vuole condividere {} file
+chce sdílet soubory: {}
+
+e altri {}
+a další ({})
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Přijměte jen tehdy, když druhé zařízení ukazuje stejný kód. Soubory se ukládají do Stažených.
+
+Rifiuta
+Odmítnout
+
+Accetta
+Přijmout
+
+VICINI
+POBLÍŽ
+
+TRASFERIMENTI
+PŘENOSY
+
+{} vuole inviarti {}
+{} vám chce poslat {}
+
+{} da {} è in Scaricati
+{} od {} je ve Stažených
+
+{} file da {} sono in Scaricati
+Souborů: {} od {} je ve Stažených
+
+Testo da {} copiato negli appunti
+Text od {} zkopírován do schránky
+
+annullato
+zrušeno
+
+interrotto
+přerušeno
+
+non raggiungibile
+nedostupné
+
+Cambia
+Změnit
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefox získáte zpět příkazem deb get firefox-esr v Terminálu
+
+Ricevuto {} in Scaricati
+Přijato do Stažených: {}
+
+Layout persiano
+Perské rozložení
+
+Tastiera persiana
+Perská klávesnice
+
+Tastiera inglese
+Anglická klávesnice
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Píšete latinkou: Alt+Shift přepne zpět na perštinu
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Píšete persky: Alt+Shift přepne na latinku
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+disk má oddíly starého typu (MBR), ne GPT
+
+altri dati
+jiná data
+
+Accanto a quello che c'è: non si può
+Vedle stávajícího obsahu: nelze
+
+Resta com'è: {}
+Zůstane beze změny: {}
+
+justOS prende {} di spazio libero
+justOS si vezme {} volného místa
+
+Linux (cifrato con LUKS)
+Linux (šifrováno LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD nebo Linux (ZFS)
+
+Converti
+Převést
+
+Azioni
+Akce
+
+Dimezza
+Zmenšit na polovinu
+
+Specchia
+Zrcadlit
+
+Bianco e nero
+Černobíle
+
+Quadrata
+Čtverec
+
+Estrai
+Rozbalit
+
+Comprimi
+Komprimovat
+
+Copia percorso
+Kopírovat cestu
+
+compressa
+komprimováno
+
+ruotata
+otočeno
+
+specchiata
+zrcadleno
+
+quadrata
+čtvercové
+
+bianco e nero
+černobílé
+
+dimezzata
+poloviční
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Klepnutím na Shift převedete, Ctrl pro nástroje, Alt pro akce
+
+Niente per questi file
+Pro tyto soubory nic
+
+Percorso copiato
+Cesta zkopírována
+
+Non c'è abbastanza memoria.
+Není dost paměti.
+
+il file non c'è più
+soubor už neexistuje
+
+{} è nel cestino.
+{} je v koši.
+
+{} elementi sono nel cestino.
+Položek v koši: {}.
+
+{} ha una copia accanto.
+{} má vedle sebe kopii.
+
+{} copie accanto agli originali.
+Kopií vedle originálů: {}.
+
+Fatto: {}
+Hotovo: {}
+
+Fatti {} file.
+Vytvořeno souborů: {}.
+
+l'audio non si legge
+zvuk nelze přečíst
+
+è troppo lungo per la memoria libera
+na volnou paměť je příliš dlouhý
+
+il volume è già al massimo
+hlasitost už je na maximu
+
+non c'è testo da leggere
+není tu žádný text k přečtení
+
+è già compatta così
+menší už být nemůže
+
+la foto è troppo grande
+fotka je příliš velká
+
+la foto non si legge, o è troppo grande
+fotku nelze přečíst, nebo je příliš velká
+
+è troppo grande per la memoria libera
+na volnou paměť je to příliš velké
+
+ci sono troppe cartelle una dentro l'altra
+příliš mnoho složek vnořených do sebe
+
+non è un archivio che si legge, o è troppo grande
+není to čitelný archiv, nebo je příliš velký
+
+Volume al massimo
+Plná hlasitost
+
+Crea una copia
+Vytvořit kopii
+
+ora
+teď
+
+Troppe schede aperte
+Otevřeno příliš mnoho karet
+
+Un programma è in corso: chiudi ancora per fermarlo
+Běží program: dalším zavřením ho ukončíte
+
+Nuovo file
+Nový soubor
+
+Serve un browser: Point è nel Negozio.
+Je potřeba prohlížeč: Point je v Obchodě.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Vložte odkaz magnet, nebo hledejte volné filmy, hudbu a knihy
+
+La ricerca non risponde.
+Vyhledávání neodpovídá.
+
+La ricerca risponde con l'errore {}.
+Vyhledávání odpovědělo chybou {}.
+
+La ricerca non risponde: {}
+Vyhledávání neodpovídá: {}
+
+Cerco chi ce l'ha… · {} connessi
+Hledá se, kdo to má… · připojeno: {}
+
+Controllo i file · {}
+Kontrola souborů · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} h
+
+Finito · {}
+Dokončeno · {}
+
+Nessun download
+Žádná stahování
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Vložte odkaz magnet nebo otevřete soubor .torrent: soubory se ukládají do Stažených.
+
+Libro
+Kniha
+
+Programma
+Program
+
+Scarica
+Stáhnout
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Vyhledávání prochází Internet Archive, knihovnu volných děl.
+
+Apri Scaricati
+Otevřít Stažené
+
+Torna ai download
+Zpět ke stahování
+
+Dall'Internet Archive: materiale libero, per nome.
+Z Internet Archive: volná díla, podle názvu.
+
+Scarica solo ciò che hai il diritto di avere.
+Stahujte jen to, na co máte právo.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point je prohlížeč justOS: lehký a bez reklam. Firefox je v Obchodě.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Plnohodnotný prohlížeč pro weby, které potřebují JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR otevře jakýkoli web: video, e-mail, bankovnictví. Je náročnější než Point, prohlížeč justOS: použijte ho na weby, které Point nezobrazí. Otevírání odkazů ve Firefoxu: Nastavení › Výchozí aplikace.
+
+Apre i programmi per Windows (.exe e .msi).
+Otevírá programy pro Windows (.exe a .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+S Wine dvojklik na soubor .exe nebo .msi otevře program nebo jeho instalaci. Jde o Wine z Debianu, jen pro 64bitové programy: některé velké programy se nespustí a 3D hry jsou pomalé.
+
+Un disegno al volo, o due frecce su una schermata.
+Rychlá kresba nebo dvě šipky do snímku obrazovky.
+
+Sfoglia, ordina e ritocca le foto.
+Procházejte, třiďte a upravujte fotky.
+
+Sviluppa le foto RAW, come Lightroom.
+Vyvolávejte fotky RAW, jako v Lightroomu.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable katalogizuje a vyvolává fotky RAW, aniž by sahal na originály. Chce počítač s alespoň 4 GB paměti.
+
+Lo sviluppo dei RAW, nei dettagli.
+Vyvolávání RAW do nejmenších detailů.
+
+Sceglie un colore e ne dà il codice.
+Vyberte barvu a získejte její kód.
+
+Guarda, confronta e gestisce i caratteri.
+Prohlížejte, porovnávejte a spravujte písma.
+
+Scrive documenti, leggerissimo.
+Psaní dokumentů, velmi nenáročné.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord píše dopisy a dokumenty a otevírá soubory .doc a .odt i na počítačích, kde je LibreOffice příliš těžký.
+
+La contabilità di casa o di una piccola impresa.
+Účetnictví domácnosti nebo malé firmy.
+
+Le spese di casa, con grafici chiari.
+Domácí výdaje s přehlednými grafy.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank zaznamenává příjmy a výdaje a ukazuje, kam peníze mizí. Importuje bankovní soubory (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Vzájemně propojené poznámky, jako wiki.
+
+Unisce, divide e riordina i PDF.
+Spojujte, rozdělujte a přeskládávejte PDF.
+
+L'albero genealogico di famiglia.
+Rodokmen.
+
+La posta elettronica, veloce e leggera.
+E-mail, rychlý a lehký.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail čte schránky IMAP a POP a spustí se v mžiku i na starých počítačích.
+
+Le notizie dei siti che segui (RSS).
+Novinky z webů, které sledujete (RSS).
+
+Sistema titoli e copertine della musica.
+Opravte názvy a obaly hudby.
+
+Converte la musica in un altro formato.
+Převádějte hudbu do jiného formátu.
+
+Confronta file e cartelle, fianco a fianco.
+Porovnávejte soubory a složky vedle sebe.
+
+Guarda e cambia i byte di un file.
+Prohlížejte a měňte bajty souboru.
+
+La storia di un progetto Git, a colori.
+Barevná historie projektu v Gitu.
+
+Apre e modifica i database SQLite.
+Otevírejte a upravujte databáze SQLite.
+
+Il sudoku, da facile a molto difficile.
+Sudoku od lehkého po velmi těžké.
+
+Il campo minato.
+Minové pole.
+
+Il solitario con le tessere del mahjong.
+Pasiáns s mahjongovými kameny.
+
+Gli scacchi, contro il computer o un amico.
+Šachy proti počítači nebo s přítelem.
+
+I blocchi che cadono.
+Padající kostky.
+
+Il serpente che mangia e cresce.
+Had, který žere a roste.
+
+Forza quattro.
+Čtyři v řadě.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Posouvejte kostky a osvoboďte tu správnou.
+
+Svuota la tavola a gruppi di colore.
+Vyčistěte desku po skupinách barev.
+
+Le versioni del tuo codice.
+Verze vašeho kódu.
+
+Il linguaggio Python 3.
+Jazyk Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript mimo prohlížeč, s npm.
+
+I compilatori C e C++.
+Kompilátory C a C++.
+
+Il linguaggio Go.
+Jazyk Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Jazyk Rust, stejný jako u justOS.
+
+Il linguaggio Ruby.
+Jazyk Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Jazyk PHP s malým serverem.
+
+Un database in un solo file.
+Databáze v jediném souboru.
+
+L'editor Vim, rifatto.
+Editor Vim v novém provedení.
+
+Processi e memoria, nel Terminale.
+Procesy a paměť v Terminálu.
+
+Più terminali in uno.
+Více terminálů v jednom.
+
+Due cartelle affiancate, nel Terminale.
+Dvě složky vedle sebe v Terminálu.
+
+Apre e crea archivi 7z, zip e molti altri.
+Otevírá a vytváří 7z, zip a mnoho dalších archivů.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+V Terminálu: 7z x archive.7z ho rozbalí, 7z a new.7z folder ho vytvoří.
+
+Copia solo ciò che è cambiato.
+Kopírujte jen to, co se změnilo.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF z Terminálu: spojit, rozdělit, odstranit heslo.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Příklad: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Čte text z obrázků (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Příklad: tesseract photo.png text -l ita zapíše obsah fotky do text.txt.
+
+I dati nascosti nelle foto.
+Data skrytá ve fotkách.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg prozradí fotoaparát, datum a místo; exiftool -all= photo.jpg je odstraní.
+
+Scarica video e audio da molti siti.
+Stahujte video a zvuk z mnoha webů.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Příklad: yt-dlp adresa. Stahujte jen to, na co máte právo.
+
+Cosa c'è sulla tua rete.
+Co je ve vaší síti.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap vypíše počítače a otevřené porty. Používejte ho jen ve vlastních sítích nebo se svolením.
+
+Entra in un altro computer (SSH).
+Vstupte na jiný počítač (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh jméno@počítač otevře terminál na jiném počítači; scp tam kopíruje soubory.
+
+Il tuo computer in una schermata.
+Váš počítač na jedné obrazovce.
+
+La pioggia di Matrix nel Terminale.
+Matrixový déšť v Terminálu.
+
+Il browser di justOS: leggero e senza pubblicità.
+Prohlížeč justOS: lehký a bez reklam.
+
+Crea
+Vytvořit
+
+Metti
+Přidat
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Přetažením widget na ploše přesunete. Tady si vytvoříte vlastní: text, odpočet, soubor, čas.
+
+Calendario, sistema, note e i tuoi
+Kalendář, systém, poznámky a vaše
+
+Nuovo widget
+Nový widget
+
+Cosa mostra
+Co ukazuje
+
+Il testo in grande
+Velký text
+
+Il giorno: 30/6/2027
+Den: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Soubor: /home/Documenti/lista.txt
+
+Simbolo
+Symbol
+
+Un clic apre
+Kliknutí otevře
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Aplikace, adresa nebo soubor. Prázdné: nic
+
+Il widget non si può scrivere sul disco
+Widget nelze zapsat na disk
+
+Vacanze
+Prázdniny
+
+calendario
+kalendář
+
+Data
+Datum
+
+Conto alla rovescia
+Odpočet
+
+File di testo
+Textový soubor
+
+Scrivi il testo da mostrare
+Napište text k zobrazení
+
+Scrivi una data, per esempio 30/6/2027
+Napište datum, například 30/6/2027
+
+Questo file non c'è
+Tento soubor neexistuje
+
+giorno che manca
+den zbývá
+
+giorni che mancano
+dní zbývá
+
+giorno passato
+den uplynul
+
+giorni passati
+dní uplynulo
+
+di memoria in uso
+paměti využito
+
+liberi
+volných
+
+Creato da te
+Vytvořeno vámi
+
+Non c'è un'app che si chiama {}
+Aplikace {} neexistuje
+
+dice a un SSD quali blocchi sono liberi
+sdělí SSD, které bloky jsou volné
+
+Fa parte di justOS: non si può eliminare.
+Je součástí justOS: nelze ji odebrat.
+
+«{}» è aperta: chiudila e riprova.
+Aplikace „{}“ je otevřená: zavřete ji a zkuste to znovu.
+
+Non disinstallata: {}
+Neodinstalováno: {}
+
+Disinstallata, con {} di dati.
+Odinstalováno, s daty o velikosti {}.
+
+Disinstallata.
+Odinstalováno.
+
+Si apre il suo programma di disinstallazione.
+Otevírá se vlastní odinstalátor.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Zástupce odebrán: soubory zůstaly na disku C: ve Wine.
+
+Elimina app
+Smazat aplikaci
+
+Spostare «{}» nel Cestino?
+Přesunout „{}“ do koše?
+
+Spostare {} app nel Cestino?
+Přesunout do koše aplikace ({})?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Odinstaluje se při vysypání koše. Do té doby ji můžete obnovit.
+
+Elimina anche i suoi dati
+Smazat i její data
+
+Impostazioni, salvataggi e cache
+Nastavení, uložené pozice a mezipaměti
+
+Nessun dato trovato
+Nenalezena žádná data
+
+Impostazioni, salvataggi e cache: {}
+Nastavení, uložené pozice a mezipaměti: {}
+
+Questa app non è più installata.
+Tato aplikace už není nainstalována.
+
+Conferma nella finestra che si è aperta.
+Potvrďte v okně, které se otevřelo.
+
+Rimetti a posto
+Vrátit zpět
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Stahuje přes BitTorrent: odkazy magnet a soubory .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+K otevření nainstalujte Torrent z Obchodu.
+
+I siti vedono questo PC come
+Weby vidí toto PC jako
+
+Dal prossimo avvio del browser
+Od příštího spuštění prohlížeče
+
+Cerca o indirizzo
+Hledat nebo adresa
+
+Ricarica
+Obnovit
+
+Segnalibro
+Přidat záložku
+
+Segnalibri
+Záložky
+
+Apri con un altro browser
+Otevřít v jiném prohlížeči
+
+Schede
+Karty
+
+Chiudi scheda
+Zavřít kartu
+
+Elementi bloccati: {}
+Zablokované prvky: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Lehký web: reklamy se blokují dřív, než se načtou.
+
+Nessun segnalibro
+Zatím žádné záložky
+
+Apri una pagina e premi la stella.
+Otevřete stránku a stiskněte hvězdičku.
+
+Nessuna pagina visitata
+Zatím žádné navštívené stránky
+
+Cancella cronologia
+Vymazat historii
+
+Mostra altro
+Zobrazit další
+
+Mostra tutto
+Zobrazit vše
+
+Esegue gli script delle pagine
+Spouští skripty stránek
+
+JavaScript non è disponibile su questo sistema.
+JavaScript není v tomto systému dostupný.
+
+Estensioni
+Rozšíření
+
+Blocco pubblicità
+Blokování reklam
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reklamy, sledovací prvky a lišty o cookies
+
+Aggiungi le tue in {}
+Přidejte vlastní v {}
+
+Caricamento…
+Načítání…
+
+Impossibile aprire la pagina
+Stránku nelze otevřít
+
+È un file, non una pagina.
+Toto je soubor, ne stránka.
+
+Salva in Scaricati
+Uložit do Stažených
+
+Salvato in Scaricati: {}
+Uloženo do Stažených: {}
+
+Cerca nella pagina
+Najít na stránce
+
+Solo il testo
+Jen text
+
+Tutta la pagina
+Zobrazit celou stránku
+
+Risultati: {}
+Výsledků: {}
+
+Niente da leggere
+Nic ke čtení
+
+Questa pagina non ha testo da leggere.
+Tato stránka nemá čitelný text.
+
+Il server ha risposto con l'errore {}.
+Server odpověděl chybou {}.
+
+Point non apre i link {}:
+Point neotevírá odkazy {}:
+
+Schede in alto
+Karty nahoře
+
+Schede di lato
+Karty na boku
+
+In una riga sopra la pagina, non nella barra laterale
+V řadě nad stránkou, ne v postranním panelu
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Počítač ho vidí, ale při čtení neodpovídá. Zkuste jiný port.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Počítač ho vidí, ale není na něm žádný formát, který justOS zná.
+
+Barra laterale
+Postranní panel
+
+Hello
+Ahoj
+
+giorno {} di 365
+{}. den z 365
+
+Mancano
+Zbývá
+
+{} giorni
+{} dní
+
+Messaggio
+Zpráva
+
+Riapri la scheda chiusa
+Znovu otevřít zavřenou kartu
+
+Salva la pagina
+Uložit stránku
+
+Trova nella pagina
+Najít na stránce
+
+Vista lettura
+Zobrazení pro čtení
+
+Rimpicciolisci
+Zmenšit
+
+Pagina iniziale
+Domovská stránka
+
+Impostazioni di Point
+Nastavení Pointu
+
+Ci sono già 8 schede: chiudine una.
+Už je otevřeno 8 karet: některou zavřete.
+
+Aggiunta ai segnalibri
+Přidáno do záložek
+
+Tolta dai segnalibri
+Odebráno ze záložek
+
+Niente apre questo collegamento.
+Tento odkaz nic neotevře.
+
+Sto scaricando…
+Stahování…
+
+Non scaricato: errore {}
+Nestaženo: chyba {}
+
+Non scaricato: {}
+Nestaženo: {}
+
+In Scaricati:
+Ve Stažených:
+
+Dati dei siti cancellati
+Data webů vymazána
+
+Copia l'indirizzo del collegamento
+Kopírovat adresu odkazu
+
+Scarica il collegamento
+Stáhnout odkaz
+
+Apri l'immagine
+Otevřít obrázek
+
+Salva l'immagine
+Uložit obrázek
+
+Cerca il testo sul web
+Hledat text na webu
+
+Cerca o scrivi un indirizzo
+Hledejte nebo zadejte adresu
+
+Point non ha il permesso di usare la rete.
+Point nemá povoleno používat síť.
+
+Il server non ha risposto in tempo.
+Server neodpověděl včas.
+
+Il server non si raggiunge.
+Server není dostupný.
+
+Il sito rimanda sempre a un altro indirizzo.
+Web stále přesměrovává na jinou adresu.
+
+Riapri le schede dell'ultima volta
+Znovu otevřít karty z minula
+
+Scrivi un indirizzo o qualcosa da cercare.
+Napište adresu nebo něco k vyhledání.
+
+Nessuna pagina visitata.
+Žádné navštívené stránky.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Žádné záložky: přidáte je hvězdičkou vedle adresy.
+
+Pagine
+Stránky
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Bez něj jsou stránky lehčí, ale mnohé nefungují
+
+Blocco della pubblicità
+Blokování reklam
+
+Dati
+Data
+
+Cancella cookie, dati dei siti e cache
+Vymazat cookies, data webů a mezipaměť
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Jak se Point představuje webům (justOS, Windows, Mac, Linux nebo Android), se volí v Nastavení systému.
+
+Pagina non aperta
+Stránka neotevřena
+
+La pagina non si apre
+Stránka se neotevírá
+
+Lista di filtri
+Seznam filtrů
+
+Ad blocker
+Blokování reklam
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Zastaví reklamy, sledování a lišty o cookies
+
+Point non apre questo tipo di indirizzo.
+Point tento druh adresy neotevírá.
+
+Questo sito non si lascia mostrare dentro un altro.
+Tento web nedovoluje zobrazení uvnitř jiného.
+
+Il server ha risposto con l'errore
+Server odpověděl chybou
+
+Non c'è abbastanza memoria per questa pagina.
+Na tuto stránku není dost paměti.
+
+La pagina continua a mandare altrove: fermata.
+Stránka stále přesměrovává jinam: zastaveno.
+
+Il file non si legge.
+Soubor nelze přečíst.
+
+Il file è troppo grande per questa pagina.
+Soubor je pro tuto stránku příliš velký.
+
+In questa pagina non c'è un testo da leggere.
+Na této stránce není žádný text ke čtení.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Prohlížeč justOS: lehký, rychlý a bez reklam.
+
+Link è spento
+Link je vypnutý
+
+Nessun telefono
+Žádný telefon
+
+Solo file, non cartelle
+Jen soubory, ne složky
+
+Niente da comprimere
+Není co komprimovat
+
+Niente da comprimere.
+Není co komprimovat.
+
+Estrai testo
+Vytáhnout text
+
+Nessun testo
+Žádný text
+
+Nessun file da inviare.
+Žádné soubory k odeslání.
+
+Non inviato: {}.
+Neodesláno: {}.
+
+Il file va al telefono.
+Soubor je na cestě do telefonu.
+
+{} file vanno al telefono.
+Souborů na cestě do telefonu: {}.
+
+Troppi file per un archivio.
+Příliš mnoho souborů na jeden archiv.
+
+Non si legge {}.
+Nelze přečíst {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Příliš velké pro archiv (přes 512 MB).
+
+Non si scrive l'archivio qui.
+Sem nelze archiv zapsat.
+
+Nessun testo in questi file.
+V těchto souborech není žádný text.
+
+Troppo grande (oltre 512 MB).
+Příliš velké (přes 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Žádný čitelný text (možná jde o sken).
+
+Testo copiato, ma non si salva qui.
+Text zkopírován, ale sem ho nelze uložit.
+
+{} parole copiate negli appunti e in {}.
+Zkopírováno do schránky a do {2}, slov: {1}.
+
+{} parole copiate negli appunti.
+Zkopírováno slov do schránky: {}.
+
+il sistema non si mette in pausa
+systém nelze pozastavit
+
+il programma non c'è più
+program už neběží
+
+Scrivi un nome
+Zadejte název
+
+Al massimo 63 caratteri
+Nejvýše 63 znaků
+
+Non può iniziare o finire con un trattino
+Nesmí začínat ani končit spojovníkem
+
+Solo lettere senza accenti, cifre e trattini
+Jen písmena bez diakritiky, číslice a spojovníky
+
+dispositivo non trovato
+zařízení nenalezeno
+
+non si può scrivere in Scaricati
+do Stažených nelze zapisovat
+
+disco pieno
+disk je plný
+
+lettura non riuscita
+čtení se nezdařilo
+
+Sospensione non riuscita
+Uspání se nezdařilo
+
+L'app si è chiusa per un errore.
+Aplikace skončila kvůli chybě.
+
+Non è un file torrent valido.
+Neplatný soubor torrent.
+
+Il link magnet non è valido.
+Odkaz magnet není platný.
+
+Non si scarica: {}
+Nelze stáhnout: {}
+
+Il server risponde con l'errore {}.
+Server odpovídá chybou {}.
+
+Un file scaricato è più corto di prima.
+Stažený soubor je kratší než dříve.
+
+Non si scrive sul disco: {}
+Nelze zapisovat na disk: {}
+
+Questo torrent non si può leggere.
+Tento torrent nelze přečíst.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Na disku je potřeba {} volných, k dispozici je {}.
+
+Il download è finito: è in Scaricati.
+Stahování dokončeno: je ve Stažených.
+
+{} · {} · {} connessi
+{} · {} · připojeno: {}
+
+{} · {} · {} connessi{}
+{} · {} · připojeno: {}{}
+
+Finito · {} · condivido a {}
+Dokončeno · {} · sdílí se rychlostí {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Torrentový klient justOS. Hledá volná díla v Internet Archive, otevírá odkazy magnet a soubory .torrent, i z prohlížeče, a po restartu pokračuje ve stahování. Soubory se ukládají do Stažených. Už je součástí systému: instalace ho jen zapne a nic nestahuje. Zatím nešifruje provoz a nepřijímá příchozí spojení.
+
+Aggiornamento disponibile
+Dostupná aktualizace
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Vyšel justOS {}: najdete ho ve vydáních na GitHubu.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Vyšel justOS {}: tento počítač se nespustil z disku se sloty, nainstalujte ho proto ručně.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} je připraven k instalaci: najdete ho v O tomto počítači.
+
+nessun aggiornamento di sistema
+žádná aktualizace systému
+
+sto già aggiornando
+už se aktualizuje
+
+justOS {} è pronto
+justOS {} je připraven
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Spustí se při příštím restartu: restartujte, kdykoli chcete.
+
+Aggiornamento di sistema non riuscito
+Aktualizace systému se nezdařila
+
+Campo minato
+Hledání min
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Číslo udává, kolik min se dotýká políčka. Kliknutím odkryjete, pravým tlačítkem (nebo F) položíte vlajku. Tři úrovně: Lehká, Střední a Těžká. První tah nikdy není mina.
+
+Partita
+Hra
+
+Livello
+Úroveň
+
+Nuova partita
+Nová hra
+
+Metti o togli la bandierina
+Položit nebo odebrat vlajku
+
+Facile
+Lehká
+
+Difficile
+Těžká
+
+Hai vinto!
+Vyhráli jste!
+
+Boom!
+Bum!
+
+In {} secondi
+Za {} sekund
+
+Mancavano {} celle
+Zbývajících políček: {}
+
+Clic per un'altra partita
+Kliknutím hrajte znovu
+
+Disegno
+Kreslení
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Tužka, štětec a guma ve třech velikostech, čáry, obdélníky a kruhy, kbelík na vyplňování ploch a paleta čtrnácti barev. Poslední kroky lze vrátit a kresby uložit do složky Obrázky, odkud je otevřou Fotky.
+
+Cerchio
+Kruh
+
+Riempi
+Vyplnit
+
+ in Immagini
+ do Obrázků
+
+Salvato come «{}»
+Uloženo jako „{}“
+
+Salvato{} come «{}»
+Uloženo{} jako „{}“
+
+Aperto «{}»
+Otevřeno „{}“
+
+Non è un'immagine QOI
+Není to obrázek QOI
+
+Disegno apre le immagini QOI
+Kreslení otevírá obrázky QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Posouvejte všechny kostky šipkami: když se dotknou dvě se stejným číslem, spojí se v jednu s dvojnásobnou hodnotou. Každý tah přinese novou kostku. Dosáhnete 2048? Nejlepší skóre se ukládá.
+
+PUNTI
+SKÓRE
+
+RECORD
+REKORD
+
+Unisci le tessere fino a 2048
+Spojujte kostky až do 2048
+
+Continua per un punteggio più alto
+Pokračujte pro vyšší skóre
+
+Premi un tasto freccia
+Stiskněte šipku
+
+Fine partita
+Konec hry
+
+{} punti
+{} bodů
+
+Invio per ricominciare
+Enterem začnete znovu
+
+Serpente
+Had
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Klasický had: řídíte šipkami, mezerník pozastaví. Čím víc jablek sníte, tím je had delší a rychlejší.
+
+Pronto?
+Připraveni?
+
+Premi una freccia per partire
+Začněte stiskem šipky
+
+Spazio per riprendere
+Mezerníkem pokračujete
+
+{} mele
+Jablek: {}
+
+Invio o clic per ricominciare
+Enterem nebo kliknutím začnete znovu
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Každá hra je nová a má jediné řešení. Tři obtížnosti, tužka na poznámky, chyby označené červeně a běžící časomíra.
+
+TEMPO
+ČAS
+
+Errori: {}
+Chyby: {}
+
+Matita: sì
+Tužka: zapnuta
+
+Matita: no
+Tužka: vypnuta
+
+Risolto!
+Vyřešeno!
+
+In {}:{} con {} errori
+Za {}:{}, chyb: {}
+
+Clic per una nuova partita
+Kliknutím začnete novou hru
+
+Tris
+Piškvorky 3×3
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Spojte tři křížky dřív, než justOS spojí tři kolečka. Na lehké úrovni počítač občas chybuje; na těžké nikdy neprohraje.
+
+Pareggio
+Remíza
+
+Vince justOS
+Vyhrává justOS
+
+Tocca a te (X)
+Jste na řadě (X)
+
+justOS ci pensa…
+justOS přemýšlí…
+
+vuota
+prázdné
+
+gestito
+spravované
+
+alle
+v
+
+ieri
+včera
+
+oggi
+dnes
+
+collegato
+připojeno
+
+associato
+spárováno
+
+tastiera
+klávesnice
+
+mouse
+myš
+
+dispositivo
+zařízení
+
+cuffie
+sluchátka
+
+Mouse
+Myš
+
+Tastiera e mouse
+Klávesnice a myš
+
+Cuffie o cassa
+Sluchátka nebo reproduktor
+
+aperta
+otevřená
+
+disponibile
+dostupné
+
+installato
+nainstalováno
+
+scaricato
+staženo
+
+scarico
+stahování
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Jablka {}   ·   Rekord {}
+
+TEMPO DEL GIRO
+ČAS KOLA
+
+TOTALE
+CELKEM
+
+Ho guardato in {} cartelle.
+Prohledáno složek: {}.
+
+PIN
+PIN
+
+{} in pausa
+{} pozastaveno
+
+memoria
+paměť
+
+batteria
+baterie
+
+Abbinato a «{}»
+Spárováno s „{}“
+
+romperebbe
+by porušilo
+
+disco
+disk
+
+altro
+ostatní
+
+formattazione
+formátování
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Čistý systém: Point, Soubory a Správa disků. Chystáme: mapu místa na disku, předchozí verze souborů a úplnou odinstalaci.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords na hraní (akordy, ladička, metronom a režim pro pódium), Audacity na nahrávání a úpravu zvuku, MuseScore na psaní not.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, Prohlížeč dokumentů, Xournal++ na ruční poznámky a Tesseract na text z obrázků. Chystáme: režim soustředění s časovačem Pomodoro, plochy ukládané jako relace a poznámky do snímků obrazovky.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Vpřed
+
+India
+Indie
+
+Mine {}
+Miny {}
+
+Salvato in Immagini come «{}»
+Uloženo do Obrázků jako „{}“
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Vy {}  ·  Remízy {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Má vlastní jádro napsané v Rustu spolu se systémem: moderní styly, obrázky, formuláře a skripty stránek, i webových aplikací. S kartami, záložkami, historií, hledáním na stránce, zobrazením pro čtení, přiblížením a stahováním; reklamy a lišty o cookies se blokují dřív, než se načtou. Videa se na stránce nepřehrávají: kliknutím se stáhnou.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+nikdy
+
+consentita
+povolena
+
+consentite
+povoleny
+
+negata
+zamítnuta
+
+negate
+zamítnuty
+
+telefono
+telefon
+
+altri
+další
+
+{} · {} core
+{} · jader: {}
+
+{} × {} · {} monitor
+{} × {} · monitory: {}
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Přidávání…
+
+In Immagini: {}
+V Obrázcích: {}
+
+In Immagini › Ritagli
+V Obrázky › Výstřižky
+
+l'id va scritto in minuscolo, senza spazi
+id musí být malými písmeny, bez mezer
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Otevřete JustOS Connect v telefonu ve stejné síti Wi-Fi a klepněte na tento počítač.
+
+Accendi Connect per collegare un telefono.
+Zapněte Connect a propojte telefon.
+
+L'app per Android: justos.dev/connect
+Aplikace pro Android: justos.dev/connect
+
+Bem-vindo.txt
+Vítejte.txt
+
+Nessuna rete trovata.
+Nenalezena žádná síť.
+
+chiavetta USB
+USB flash disk
+
+scheda di memoria
+paměťová karta
+
+un disco esterno
+externí disk
+
+{}/Disegno {}.qoi
+{}/Kresba {}.qoi
+
+Disegno.qoi
+Kresba.qoi
+
+{} app consentita
+{} aplikace povolena
+
+{} app consentite
+Povolených aplikací: {}
+
+{} negata
+{} zamítnuta
+
+{} negate
+Zamítnutých: {}
+
+{} app consentita, {} negata
+{} aplikace povolena, {} zamítnuta
+
+{} app consentita, {} negate
+{} aplikace povolena, zamítnutých: {}
+
+{} app consentite, {} negata
+Povolených aplikací: {}, {} zamítnuta
+
+{} app consentite, {} negate
+Povolených aplikací: {}, zamítnutých: {}
+
+Visualizzatore di documenti
+Prohlížeč dokumentů
+
+Solitario
+Pasiáns
+
+App Android
+Aplikace pro Android
+
+@Shift+
+Shift+
+
+@Space
+Mezerník
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Nahoru
+
+@Down
+Dolů
+
+@Left
+Vlevo
+
+@Right
+Vpravo
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Odesílání
+
+@Receiving
+Příjem
+
+@Sent
+Odesláno
+
+@Latest
+Nejnovější
+
+@to
+do
+
+@app allowed
+aplikace povolena
+
+@apps allowed
+aplikací povoleno
+
+@denied
+zamítnuto
+
+@First
+První
+
+@Last
+Poslední
+
+@of
+z
+
+@at
+v
+
+@lunedì
+pondělí
+
+@martedì
+úterý
+
+@mercoledì
+středa
+
+@giovedì
+čtvrtek
+
+@venerdì
+pátek
+
+@sabato
+sobota
+
+@domenica
+neděle
+
+@letter0
+Po
+
+@letter1
+Út
+
+@letter2
+St
+
+@letter3
+Čt
+
+@letter4
+Pá
+
+@letter5
+So
+
+@letter6
+Ne
+
+@gennaio
+ledna
+
+@febbraio
+února
+
+@marzo
+března
+
+@aprile
+dubna
+
+@maggio
+května
+
+@giugno
+června
+
+@luglio
+července
+
+@agosto
+srpna
+
+@settembre
+září
+
+@ottobre
+října
+
+@novembre
+listopadu
+
+@dicembre
+prosince
+
+@app File
+Soubory
+
+@reminders
+Vyzkoušejte aplikace justOS\nVyberte si tapetu v Nastavení\n[x] Spustit justOS\n
+
+@notes welcome
+Vítejte v Poznámkách\n\nPište sem své nápady: první řádek se stane názvem a vše se ukládá samo.\n\nPár zkratek:\n• Ctrl+N nová poznámka\n• Ctrl+F hledání ve všech poznámkách\n• Ctrl+L seznam s odrážkami\n• Ctrl+P připnout poznámku nahoru\n
+
+# A month by itself (a calendar's heading), where a date has another form.
+
+@month0
+Leden
+
+@month1
+Únor
+
+@month2
+Březen
+
+@month3
+Duben
+
+@month4
+Květen
+
+@month5
+Červen
+
+@month6
+Červenec
+
+@month7
+Srpen
+
+@month8
+Září
+
+@month9
+Říjen
+
+@month10
+Listopad
+
+@month11
+Prosinec
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} se instaluje odsud, z vydání na GitHubu.
+
+Scarico {} di {}…
+Stahování {} z {}…
+
+Aspetto l'altra installazione…
+Čeká se na jinou instalaci…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} se instaluje odsud, z vydání na GitHubu
+
+Chiavetta: formato non letto
+USB flash disk: neznámý formát
+
+La chiavetta non risponde
+USB flash disk neodpovídá
+
+Il computer non è collegato a internet.
+Počítač není připojen k internetu.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Síť neodpovídá při hledání adresy (DNS).
+
+Non esiste un sito con questo indirizzo.
+Na této adrese žádný web není.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Zabezpečené připojení selhalo. Zkontrolujte i datum a čas.
+
+È uscito justOS {}: si installa da Info sistema.
+Vyšel justOS {}: nainstalujete ho v O tomto počítači.
+
+{}: in uso dal sistema
+{}: používá ho systém
+
+Conferma MBR
+Potvrdit MBR
+
+Conferma
+Potvrdit
+
+Formatta
+Formátovat
+
+Inizializza MBR
+Inicializovat MBR
+
+Verifica
+Zkontrolovat
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Upozornění: všechna data na tomto disku budou smazána (tabulka MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Upozornění: všechna data na tomto disku budou smazána (nový svazek JustFS).
+
+Impossibile smontare: {}
+Nelze odpojit: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR vytvořen a naformátován ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR vytvořen, formátování selhalo ({})
+
+{}: tabella MBR creata
+{}: tabulka MBR vytvořena
+
+{}: disco azzerato e montato come {}:
+{}: disk vymazán a připojen jako {}:
+
+{}: formattazione fallita ({})
+{}: formátování selhalo ({})
+
+{}: nessun problema trovato
+{}: nenalezeny žádné problémy
+
+{}: {} problemi trovati
+{}: nalezené problémy: {}
+
+{}: verifica non riuscita ({})
+{}: kontrola selhala ({})
+
+{}: ottimizzati {}
+{}: TRIM proveden: {}
+
+{}: TRIM non supportato
+{}: TRIM není podporován
+
+{}: TRIM non riuscito ({})
+{}: TRIM selhal ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Vybraný disk se změnil: operace zrušena.
+
+Intro di avvio
+Úvod při spuštění
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Úvodní obrazovka justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasický
+
+Minimale
+Minimalistický
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 hodina
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Po nečinnosti vypne obrazovku a uspí počítač, se samostatnými časy pro baterii a napájení ze sítě.
+
+Alimentatore collegato
+Napájecí adaptér připojen
+
+A batteria
+Na baterii
+
+Rete elettrica
+Elektrická síť
+
+Stato attuale del computer
+Aktuální stav napájení
+
+In scarica
+Vybíjí se
+
+Carica
+Nabitá
+
+Batteria interna
+Vnitřní baterie
+
+Salute batteria
+Kondice baterie
+
+Capacità massima rispetto al nuovo
+Maximální kapacita oproti nové
+
+Spegni schermo (batteria)
+Vypnout obrazovku (baterie)
+
+Senza attività a batteria
+Při nečinnosti na baterii
+
+Sospendi (batteria)
+Uspat (baterie)
+
+Mette il computer in sospensione
+Uspí počítač
+
+Spegni schermo (corrente)
+Vypnout obrazovku (síť)
+
+Senza attività collegato alla rete
+Při nečinnosti na napájení ze sítě
+
+Sospendi (corrente)
+Uspat (síť)
+
+Ripristina le impostazioni
+Obnovit výchozí nastavení
+
+Inizializza justOS
+Vymazat justOS
+
+Cancella e riavvia
+Vymazat a restartovat
+
+Inizializza
+Vymazat
+
+File, app e reti restano
+Soubory, aplikace a sítě zůstanou
+
+Cancella file, app installate, reti e impostazioni
+Smaže soubory, nainstalované aplikace, sítě a nastavení
+
+Non si può annullare: premi ancora
+Nelze vrátit zpět: stiskněte znovu
+
+Premi ancora per confermare
+Potvrďte dalším stisknutím
+
+Aggiornamento sulla chiavetta
+Aktualizace na flash disku
+
+Torna a {}
+Vrátit se na {}
+
+Batteria {}%
+Baterie {}%
+
+justOS {} è cambiato
+justOS {} se změnil
+
+questo computer non è partito da un disco con le due copie del sistema
+tento počítač nenastartoval z disku se dvěma kopiemi systému
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+se zapnutým Secure Boot se tato verze instaluje z USB flash disku
+
+la release {} non ha i file per aggiornare da qui
+vydání {} nemá soubory pro aktualizaci odsud
+
+{}: il download non è riuscito ({})
+{}: stahování selhalo ({})
+
+{} non corrisponde alla somma della release
+{} neodpovídá kontrolnímu součtu vydání
+
+l'archivio dei file è danneggiato
+archiv souborů je poškozený
+
+non riesco a salvare {}: {}
+nelze uložit {}: {}

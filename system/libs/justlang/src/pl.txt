@@ -1,0 +1,8147 @@
+# pl: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Konto tego komputera
+
+Utente
+Użytkownik
+
+Togli dalla scrivania
+Usuń z pulpitu
+
+Aggiungi alla scrivania
+Dodaj do pulpitu
+
+Impostazioni di sistema…
+Ustawienia systemowe…
+
+Schermata
+Zrzut ekranu
+
+Blocca schermo
+Zablokuj ekran
+
+Sospendi
+Uśpij
+
+Rilascia qui
+Upuść tutaj
+
+Con JustOS Link
+Przez JustOS Link
+
+Zip accanto al file
+Zip obok pliku
+
+Negli appunti
+Do schowka
+
+Cerca negli appunti
+Przeszukaj schowek
+
+Quello che copi resta qui, anche dal telefono con Link.
+To, co kopiujesz, zostaje tutaj, także z telefonu przez Link.
+
+Prova con altre parole.
+Spróbuj innych słów.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter wkleja · Del usuwa · synchronizacja z Link
+
+Sulla scrivania
+Na pulpicie
+
+Suggerite
+Sugerowane
+
+Nessun risultato per “{}”
+Brak wyników dla „{}”
+
+Notifiche
+Powiadomienia
+
+Notifica silenziata
+Powiadomienie wyciszone
+
+premi un tasto per sbloccare
+naciśnij klawisz, aby odblokować
+
+premi un tasto per entrare
+naciśnij klawisz, aby się zalogować
+
+Bentornato
+Witaj ponownie
+
+Password errata
+Błędne hasło
+
+Scrivi la password
+Wpisz hasło
+
+Non connesso
+Brak połączenia
+
+Nessun adattatore
+Brak karty
+
+Disattivato
+Wył.
+
+Attivo
+Wł.
+
+Non disturbare
+Nie przeszkadzać
+
+Nessuna musica
+Brak muzyki
+
+Apri Musica
+Otwórz Muzykę
+
+Riavvia
+Uruchom ponownie
+
+Spegni
+Wyłącz
+
+In carica
+Ładowanie
+
+Carica bassa
+Niski poziom baterii
+
+Batteria
+Bateria
+
+Alimentazione
+Zasilanie
+
+Corrente
+Podłączony
+
+Nessuna batteria
+Brak baterii
+
+Programmi aperti · metti in pausa quelli che non usi
+Otwarte programy · wstrzymaj te, których nie używasz
+
+Nessun programma in esecuzione
+Brak uruchomionych programów
+
+Le app di sistema non si mettono in pausa.
+Aplikacji systemowych nie można wstrzymać.
+
+Gestione attività…
+Menedżer zadań…
+
+Nessuna notifica
+Brak powiadomień
+
+Le notifiche che arrivano restano qui.
+Tu zostają otrzymane powiadomienia.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (przewiń, by zobaczyć więcej)
+
+Reti disponibili
+Dostępne sieci
+
+Nessuna rete trovata
+Nie znaleziono sieci
+
+Il Bluetooth è disattivato
+Bluetooth jest wyłączony
+
+Nessun dispositivo
+Brak urządzeń
+
+Impostazioni Wi-Fi…
+Ustawienia Wi-Fi…
+
+Impostazioni Bluetooth…
+Ustawienia Bluetooth…
+
+Spegnere il computer?
+Wyłączyć komputer?
+
+Le app aperte verranno chiuse.
+Otwarte aplikacje zostaną zamknięte.
+
+Windows non è pronto
+Windows nie jest gotowy
+
+{} si apre da solo
+{} otworzy się samoczynnie
+
+Calcolo il tempo che manca…
+Szacowanie pozostałego czasu…
+
+Riprova
+Spróbuj ponownie
+
+Da {}
+Od: {}
+
+Installata
+Zainstalowano
+
+Download in corso
+Pobieranie
+
+Solo questa volta
+Tylko tym razem
+
+Ancora
+Jeszcze raz
+
+Trascina per scegliere un'area · Esc per uscire
+Przeciągnij, aby zaznaczyć obszar · Esc: wyjście
+
+Fai clic su una finestra · Esc per uscire
+Kliknij okno · Esc: wyjście
+
+Fai clic per catturare lo schermo · Esc per uscire
+Kliknij, aby przechwycić ekran · Esc: wyjście
+
+Ritaglio salvato
+Wycinek zapisany
+
+Ritaglio non salvato
+Nie zapisano wycinka
+
+Batteria al {}%
+Bateria: {}%
+
+Collega l'alimentatore
+Podłącz ładowarkę
+
+Pronti da installare
+Gotowe do instalacji
+
+Disco quasi pieno
+Dysk prawie pełny
+
+Connesso
+Połączono
+
+Aggiungi widget
+Dodaj widżety
+
+Fine
+Gotowe
+
+Widget
+Widżety
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Na pulpicie nie ma już miejsca: usuń widżet lub go zmniejsz.
+
+Non si può espellere: qualcosa la sta usando.
+Nie można wysunąć: coś z niego korzysta.
+
+Buongiorno
+Dzień dobry
+
+Buon pomeriggio
+Miłego popołudnia
+
+Buonasera
+Dobry wieczór
+
+Buonanotte
+Dobranoc
+
+Prossimi eventi
+Nadchodzące wydarzenia
+
+Nessun evento questa settimana
+Brak wydarzeń w tym tygodniu
+
+Memoria {} su {}
+Pamięć: {} z {}
+
+Acceso da {} h {} min
+Działa od {} godz. {} min
+
+Con la batteria
+Na baterii
+
+Collegata all'alimentatore
+Podłączony do zasilania
+
+Quasi scarica
+Prawie rozładowana
+
+Carica sufficiente
+Poziom naładowania OK
+
+Alimentazione di rete
+Zasilanie sieciowe
+
+Spazio
+Pamięć masowa
+
+Niente in riproduzione
+Nic nie jest odtwarzane
+
+Aggiungi un widget
+Dodaj widżet
+
+Clic per aggiungerlo
+Kliknij, aby dodać
+
+Sulla scrivania ci sono già tutti.
+Wszystkie są już na pulpicie.
+
+Applicazioni
+Aplikacje
+
+Non installato: {}
+Nie zainstalowano: {}
+
+Nessuna app può aprire questo tipo di file.
+Żadna aplikacja nie otwiera tego typu plików.
+
+Non si è potuto avviare: {}
+Nie udało się uruchomić: {}
+
+«{}» si è chiuso per un errore.
+Aplikacja „{}” została zamknięta z powodu błędu.
+
+Non si è avviato.
+Nie uruchomiło się.
+
+non trovo la voce di avvio di Windows
+nie znaleziono wpisu rozruchowego Windows
+
+Non riesco a riavviare in Windows
+Nie można uruchomić ponownie w Windows
+
+Schermata salvata
+Zapisano zrzut ekranu
+
+Schermata non salvata
+Nie zapisano zrzutu ekranu
+
+Svuota cestino
+Opróżnij Kosz
+
+Mostra
+Pokaż
+
+Nuova finestra
+Nowe okno
+
+Rimuovi dal dock
+Usuń z Docka
+
+Mantieni nel dock
+Zatrzymaj w Docku
+
+Impostazioni del dock…
+Ustawienia Docka…
+
+Il Cestino è già vuoto.
+Kosz jest już pusty.
+
+Cestino svuotato
+Opróżniono Kosz
+
+Cestino non svuotato
+Nie opróżniono Kosza
+
+Esci da schermo intero
+Zamknij tryb pełnoekranowy
+
+Schermo intero
+Pełny ekran
+
+Riduci nel dock\tJust+M
+Zminimalizuj do Docka\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Skróty klawiszowe\tJust+K
+
+Chiudi la finestra\tJust+W
+Zamknij okno\tJust+W
+
+Chiudi l'app\tJust+Q
+Zakończ aplikację\tJust+Q
+
+Non apre {}.
+Nie można otworzyć: {}.
+
+Nessuna finestra su questo desktop
+Brak okien na tym pulpicie
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Kliknij okno, by je wybrać · przeciągnij na pulpit, by przenieść · Esc: wyjście
+
+Nascondi i widget
+Ukryj widżety
+
+Mostra i widget
+Pokaż widżety
+
+Cambia sfondo
+Zmień tapetę
+
+Impostazioni Schermo…
+Ustawienia ekranu…
+
+Info su justOS
+O systemie justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Otwórz „Z Windows na justOS” skrótem Just+Spacja
+
+Finestra
+Okno
+
+Chiudi l'app
+Zakończ aplikację
+
+Riduci nel dock
+Zminimalizuj do Docka
+
+Affianca
+Przypnij obok
+
+Just+Su, Giù
+Just+Góra, Dół
+
+Il primo menu
+Pierwsze menu
+
+Cerca e apri
+Szukaj i otwieraj
+
+Desktop e finestre
+Pulpity i okna
+
+Finestra successiva
+Następne okno
+
+Queste scorciatoie
+Te skróty
+
+Blocca
+Zablokuj
+
+Mostra la scrivania
+Pokaż pulpit
+
+Emoji e simboli
+Emoji i symbole
+
+Cronologia degli appunti
+Historia schowka
+
+Istantanea dello schermo
+Zrzut ekranu
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Przytrzymaj Just, aby je zobaczyć
+
+Saluto
+Powitanie
+
+Eventi
+Wydarzenia
+
+Il saluto e la data
+Powitanie i data
+
+Oggi, o tutto il mese
+Dziś lub cały miesiąc
+
+Memoria, rete e da quanto è acceso
+Pamięć, sieć i czas działania
+
+Il brano che suona, con i comandi
+Odtwarzany utwór ze sterowaniem
+
+L'ultima nota
+Ostatnia notatka
+
+Le cose da fare
+Twoje zadania
+
+La carica della batteria
+Poziom naładowania baterii
+
+Lo spazio libero dei dischi
+Wolne miejsce na dyskach
+
+Le app di una cartella del launchpad
+Aplikacje z folderu Launchpada
+
+Piccolo
+Mały
+
+Medio
+Średni
+
+Grande
+Duży
+
+justOS si è dovuto fermare
+justOS musiał się zatrzymać
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Wystąpił problem, którego system nie może sam naprawić.
+
+Spegni e riaccendi il computer.
+Wyłącz komputer i włącz go ponownie.
+
+Tramonto
+Zachód słońca
+
+Notte
+Noc
+
+giù
+dół
+
+paggiù
+pgdn
+
+Su
+Góra
+
+Giù
+Dół
+
+Sinistra
+Lewo
+
+Destra
+Prawo
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} nie jest folderem
+
+{}: non si può spostare un volume
+{}: nie można przenieść woluminu
+
+{} non c'è più
+{} już nie istnieje
+
+{} non può andare dentro sé stessa
+{}: nie można przenieść do samego siebie
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Notatki
+
+Promemoria
+Przypomnienia
+
+Foto
+Zdjęcia
+
+Negozio
+Sklep
+
+Impostazioni
+Ustawienia
+
+Gestione attività
+Menedżer zadań
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Klawiatura ekranowa
+
+Lente d'ingrandimento
+Lupa
+
+Strumento di cattura
+Narzędzie Wycinanie
+
+Registratore di suoni
+Rejestrator dźwięku
+
+Da Windows a justOS
+Z Windows na justOS
+
+Produttività
+Produktywność
+
+Multimedia
+Multimedia
+
+Giochi
+Gry
+
+Sviluppatori
+Programiści
+
+Ufficio
+Biuro
+
+Creatività
+Kreatywność
+
+Internet
+Internet
+
+Strumenti
+Narzędzia
+
+Altre
+Inne
+
+Le app per macOS non funzionano su justOS.
+Aplikacje macOS nie działają w justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Uruchamianie: okno pojawi się za chwilę.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox jest już otwarty: otwórz w nim ten adres albo zamknij go i spróbuj ponownie.
+
+Serve Firefox per aprire le pagine web.
+Do otwierania stron potrzebny jest Firefox.
+
+Si avvia con Wine…
+Uruchamianie przez Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine nie mógł tego uruchomić.
+
+Un'altra installazione è ancora in corso.
+Trwa jeszcze inna instalacja.
+
+L'installazione non è riuscita (codice {}).
+Instalacja nie powiodła się (kod {}).
+
+L'installazione non è partita.
+Instalacja się nie rozpoczęła.
+
+Installo «{}»…
+Instalowanie „{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Do otwarcia tego pliku Windows potrzebny jest Wine, którego nie ma w tym systemie.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Ten rodzaj AppImage (pierwszy, już przestarzały) nie otwiera się w justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Aby otworzyć AppImage, najpierw skopiuj go do folderu w Home.
+
+Si estrae, ci vuole un po'…
+Rozpakowywanie, to chwilę potrwa…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Ten AppImage się nie uruchomił: justOS wymaga programów Wayland, bez FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Ten plik .desktop nie wskazuje, który program uruchomić.
+
+Il programma «{}» non è in questo sistema.
+Programu „{}” nie ma w tym systemie.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox jest już otwarty: otwórz w nim tę stronę (Ctrl+O) albo zamknij go i spróbuj ponownie.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Poprawki .msp nie działają w justOS: potrzebny jest aktualizowany program z jego instalatorem.
+
+I pacchetti .msix non funzionano su justOS.
+Pakiety .msix nie działają w justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Otrzymano schowek z: {}
+
+Link aperto da {}
+Otwarto link z: {}
+
+vuole collegarsi a questo computer
+chce się połączyć z tym komputerem
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Wpisz ten kod na telefonie. Jeśli to nie Ty, odrzuć.
+
+Scrivi lettere, tesi e documenti Word.
+Pisz listy, prace i dokumenty Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Edytor tekstu LibreOffice: otwiera i zapisuje pliki Microsoft Word (.docx, .doc) oraz OpenDocument, ze stylami, tabelami, obrazami i PDF. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Retuszuj zdjęcia i rysuj, jak w Photoshopie.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 edytuje zdjęcia i obrazy: warstwy, maski, filtry, pędzle, tekst; otwiera pliki Photoshop (.psd). Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Grafika wektorowa: logo, ikony, ilustracje.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape rysuje grafikę wektorową i zapisuje SVG, PDF i PNG, jak Illustrator. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Modellazione, animazione e rendering in 3D.
+Modelowanie 3D, animacja i renderowanie.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modeluje, rzeźbi, animuje i renderuje w 3D (EEVEE i Cycles), z węzłami, symulacjami i montażem wideo. To oficjalne wydanie z blender.org, sprawdzone sumą SHA-256; rysuje procesorem (Mesa llvmpipe), więc działa też bez karty graficznej. EEVEE wymaga co najmniej 4 GB pamięci.
+
+Apre le app Android (.apk) con un doppio clic.
+Otwiera aplikacje Android (.apk) dwuklikiem.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Instaluje Android Translation Layer: środowisko Android (ART) z frameworkiem napisanym od nowa na GTK 4, dzięki czemu każda aplikacja Android otwiera się w oknie justOS jak inne. Po instalacji dwuklik na pliku .apk go otwiera. Pochodzi z pakietów Alpine Linux, sprawdzanych ich podpisami. Wiele aplikacji używa części Androida, których jeszcze brakuje: takie zamykają się z komunikatem.
+
+Cerca gli accordi, trasponili e suona.
+Znajduj akordy, transponuj je i graj.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Aplikacja JustApps dla muzyków, dla justOS: wyszukuje akordy utworu w Ultimate Guitar i Accordi e Spartiti, pokazuje je nad tekstem, transponuje (tonacja i kapodaster), zapisuje jako C D E lub Do Re Mi i przechowuje utwory w bibliotece. Napisana w justScript: Sklep pobiera ją z folderu justos/ jej repozytorium.
+
+Le clip migliori di una live, dalla chat.
+Najlepsze klipy ze streamu, na podstawie czatu.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Wklej link do filmu z Twitcha: JustClip czyta czat, znajduje momenty, w których wybucha (śmiech, hype, emoji, wielkie litery), i tworzy z nich poziome lub pionowe klipy za pomocą FFmpeg, który instaluje Sklep. Napisany w justScript: Sklep pobiera go z folderu justos/ jego repozytorium.
+
+Converti video, audio, immagini e documenti.
+Konwertuj wideo, dźwięk, obrazy i dokumenty.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Wybierz plik i format: JustConvert używa FFmpeg do dźwięku i wideo, ImageMagick do obrazów, Pandoc i LibreOffice do dokumentów, a JSON i CSV konwertuje sam. Informuje, jakich programów brakuje, a Sklep je instaluje. Napisany w justScript: Sklep pobiera go z folderu justos/ jego repozytorium.
+
+Un assistente AI che lavora nei tuoi progetti.
+Asystent AI, który pracuje w Twoich projektach.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Poproś JustCode o odczytanie, napisanie lub poprawienie plików projektu: używa wybranego modelu (Gemini, Groq, OpenRouter, OpenAI lub zgodnego serwera) z Twoim kluczem, a każdą zmianę i polecenie najpierw zatwierdzasz. Napisany w justScript: Sklep pobiera go z folderu justos/ jego repozytorium.
+
+La posta elettronica, con calendario e rubrica.
+Poczta e-mail z kalendarzem i kontaktami.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird czyta i wysyła pocztę z dowolnego konta (Gmail, Outlook, własne), z filtrami, kalendarzem i kontaktami. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Legge PDF e documenti da stampare.
+Czyta pliki PDF i dokumenty do druku.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince otwiera PDF, PostScript, DjVu i komiksy (.cbz), z wyszukiwaniem, zakładkami i adnotacjami. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Lekkie arkusze; otwiera pliki Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric to szybki arkusz kalkulacyjny: formuły, wykresy; otwiera i zapisuje pliki Excel (.xlsx, .xls). Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Appunti a mano e firme sui PDF.
+Odręczne notatki i podpisy na PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ pozwala robić odręczne notatki oraz pisać i podpisywać na plikach PDF. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Un editor di testo semplice e veloce.
+Prosty i szybki edytor tekstu.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad otwiera i edytuje pliki tekstowe, z kartami, wyszukiwaniem i kolorowaniem kodu. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Lekkie środowisko do pisania kodu.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany pisze kod w dziesiątkach języków, z kolorowaniem, uzupełnianiem i kompilacją. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Trasferisce file con FTP e SFTP.
+Przesyła pliki przez FTP i SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla łączy komputer z serwerem FTP, FTPS lub SFTP i kopiuje pliki w obie strony. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Controlla da qui un altro computer.
+Steruj stąd innym komputerem.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina otwiera pulpit innego komputera przez RDP (Windows), VNC lub SSH. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Guarda le foto, veloce.
+Szybkie przeglądanie zdjęć.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto pokazuje obrazy z folderu jeden po drugim, na pełnym ekranie lub jako miniatury. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Oltre ottanta solitari con le carte.
+Ponad osiemdziesiąt pasjansów.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider i jeszcze osiemdziesiąt pasjansów. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Bardzo szybko szuka tekstu w tysiącach plików.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep szuka wyrażenia regularnego we wszystkich plikach folderu, z uwzględnieniem .gitignore. Przykład: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Znajduje pliki i foldery po nazwie.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Prosta i szybka alternatywa dla find. Przykład: fd .txt
+
+Mostra i file con i colori della sintassi.
+Pokazuje pliki z kolorami składni.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Jak cat, ale z podświetlaniem składni i numerami wierszy. Przykład: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Kolorowa przeglądarka szesnastkowa.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Pokazuje binarną zawartość pliku szesnastkowo, z kolorami według rodzaju bajtu.
+
+Trova e sostituisci, facile.
+Łatwe znajdowanie i zamienianie.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Zamienia tekst w plikach prostą składnią. Przykład: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interaktywne wyszukiwanie rozmyte.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtruje listy tekstu w trakcie pisania. Przykład: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Scyzoryk szwajcarski do JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Czyta, filtruje i przekształca dane JSON z wiersza poleceń.
+
+jq per YAML, JSON e XML.
+jq dla YAML, JSON i XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Czyta i edytuje pliki YAML, JSON, XML i TOML.
+
+Richieste web dal terminale.
+Żądania sieciowe z terminala.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Przyjazny klient HTTP: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Czytaj Markdown w terminalu.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Pokazuje pliki Markdown z nagłówkami, listami i kolorami. Przykład: glow README.md
+
+Quanto spazio occupano le cartelle.
+Ile miejsca zajmują foldery.
+
+Un du più chiaro, con barre: dust sys:/home
+Czytelniejsze du, ze słupkami: dust sys:/home
+
+Conta le righe di codice.
+Liczy wiersze kodu.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Statystyki projektu według języków: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Nowoczesna lista plików.
+
+Come ls, con colori, icone e albero: eza --tree
+Jak ls, z kolorami, ikonami i drzewem: eza --tree
+
+Differenze tra file, leggibili.
+Czytelne różnice między plikami.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Pokazuje różnice między dwoma plikami z kolorami i podświetlaniem.
+
+Esempi pratici dei comandi.
+Praktyczne przykłady poleceń.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Strony tldr: krótkie przykłady setek poleceń. Przykład: tldr tar
+
+Un editor di testo nel terminale.
+Edytor tekstu w terminalu.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Nowoczesny edytor z obsługą myszy i znanymi skrótami (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Menedżer plików w terminalu.
+
+Sfoglia le cartelle con la tastiera.
+Przeglądaj foldery klawiaturą.
+
+La versione Windows di jq.
+Wersja jq dla Windows.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+To samo jq zbudowane dla Windows: justOS uruchamia je przez winrun.
+
+ripgrep compilato per Windows.
+ripgrep skompilowany dla Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Wersja ripgrep dla Windows (MinGW).
+
+Registra e modifica l'audio, traccia per traccia.
+Nagrywaj i edytuj dźwięk, ścieżka po ścieżce.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity nagrywa z mikrofonu lub karty dźwiękowej, tnie, łączy i miksuje ścieżki, usuwa szum, zmienia tempo i wysokość oraz zapisuje WAV, MP3, OGG i FLAC. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Scrivi spartiti e ascoltali.
+Pisz nuty i słuchaj ich.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore tworzy partytury na dowolny instrument: nuty, akordy, teksty, tabulatury gitarowe; odtwarza je własnymi brzmieniami, drukuje i eksportuje do PDF, MusicXML i MIDI. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Converte e taglia audio e video.
+Konwertuje i przycina dźwięk i wideo.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg konwertuje prawie każdy format audio i wideo (MP4, MKV, WebM, MP3, WAV…), tnie, skaluje i pobiera wideo ze streamingu. Nie ma okna: używają go aplikacje (np. JustClip i JustConvert) i Terminal. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Converte e ridimensiona le immagini.
+Konwertuje obrazy i zmienia ich rozmiar.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick konwertuje obrazy między PNG, JPEG, WebP, GIF, TIFF i innymi formatami, skaluje je, obraca i kompresuje. Nie ma okna: używają go aplikacje (np. JustClip i JustConvert) i Terminal. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Konwertuje dokumenty między Markdown, Word i HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc przekształca dokumenty między Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX i wieloma innymi formatami. Nie ma okna: używają go aplikacje (np. JustClip i JustConvert) i Terminal. Z archiwum Debian 13, podpisany przez Debian: Sklep pobiera też potrzebne pakiety i instaluje je przez dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Odkryj wszystkie pola, nie trafiając na minę.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Rysuj i maluj myszą: pędzle, kształty, kolory i wypełnianie.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Słynna łamigłówka liczbowa: łącz równe kafelki do 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Jedz jabłka i rośnij, nie gryząc własnego ogona.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Każdy wiersz, kolumna i kwadrat z cyframi od 1 do 9.
+
+Il gioco del tris contro il computer.
+Kółko i krzyżyk z komputerem.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} chce wysłać Ci {}, ale brakuje miejsca
+
+Registrazione
+Nagrywanie
+
+Invia al telefono
+Wyślij na telefon
+
+Invio a {}
+Wysyłanie do {}
+
+Roma
+Rzym
+
+Londra
+Londyn
+
+Lisbona
+Lizbona
+
+Parigi
+Paryż
+
+Berlino
+Berlin
+
+Zurigo
+Zurych
+
+Atene
+Ateny
+
+Bucarest
+Bukareszt
+
+Mosca
+Moskwa
+
+Il Cairo
+Kair
+
+Pechino
+Pekin
+
+San Paolo
+São Paulo
+
+parola
+słowo
+
+parole
+słów
+
+carattere
+znak
+
+caratteri
+znaków
+
+riga
+wiersz
+
+righe
+wierszy
+
+processore
+procesor
+
+processori
+procesorów
+
+volta
+wystąpienie
+
+volte
+wystąpień
+
+brano
+utwór
+
+brani
+utworów
+
+Invia a {}
+Wyślij do {}
+
+Invia appunti
+Wyślij schowek
+
+Appunti inviati al telefono
+Schowek wysłany na telefon
+
+gli appunti sono vuoti
+schowek jest pusty
+
+testo troppo lungo
+tekst za długi
+
+CONNESSI
+POŁĄCZONE
+
+ABBINATI
+SPAROWANE
+
+batteria {}% in carica
+bateria {}%, ładowanie
+
+batteria {}%
+bateria {}%
+
+guarda lo schermo
+ogląda ekran
+
+elenca i comandi, o ne spiega uno
+wyświetla polecenia lub objaśnia jedno
+
+elenca i file di una cartella (anche: dir)
+wyświetla pliki w folderze (także: dir)
+
+cambia la cartella corrente
+zmienia bieżący folder
+
+mostra un file di testo (anche: type)
+pokazuje plik tekstowy (także: type)
+
+mostra i byte di un file in esadecimale
+pokazuje bajty pliku szesnastkowo
+
+riscrive un file con un testo
+nadpisuje plik tekstem
+
+aggiunge una riga di testo a un file
+dopisuje wiersz tekstu do pliku
+
+crea una cartella (anche quelle intermedie)
+tworzy folder (i foldery pośrednie)
+
+elimina un file o una cartella (anche: del)
+usuwa plik lub folder (także: del)
+
+rinomina o sposta dentro lo stesso volume
+zmienia nazwę lub przenosi w obrębie woluminu
+
+copia un file
+kopiuje plik
+
+elenca i volumi montati
+wyświetla zamontowane woluminy
+
+elenca dischi e partizioni
+wyświetla dyski i partycje
+
+crea un volume JustFS su un disco
+tworzy wolumin JustFS na dysku
+
+cerca errori in un volume
+szuka błędów na woluminie
+
+smonta un volume (prima di togliere il disco)
+odmontowuje wolumin (przed wyjęciem dysku)
+
+elenca i dispositivi e i loro driver
+wyświetla urządzenia i ich sterowniki
+
+gestisce i driver
+zarządza sterownikami
+
+mostra o cambia il layout della tastiera
+pokazuje lub zmienia układ klawiatury
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: karta, urządzenia, parowanie
+
+quanta memoria è in uso
+ile pamięci jest w użyciu
+
+programmi e thread in esecuzione
+działające programy i wątki
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+oczekujące sygnały i maski wątków programu Linux (bez pid: programy z oczekującymi sygnałami)
+
+termina un programma
+kończy program
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+programy wstrzymane przez Ctrl+Z lub wznowione przez bg
+
+riprende in primo piano un programma sospeso
+wznawia wstrzymany program na pierwszym planie
+
+fa ripartire un programma sospeso senza aspettarlo
+wznawia wstrzymany program bez czekania na niego
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+co robi każdy procesor i opróżnienia TLB wywołane przez programy
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+gdzie jądro czekało na blokady i gdzie najdłużej trzymało muteksy
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+gdzie jest wątek programu Linux (biblioteka+offset), próbkowanie; busy: cztery najbardziej zajęte
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+przez kilka sekund (2): czas bezczynności procesorów, najbardziej zajęte wątki, wywołania systemowe programów Linux
+
+le porte di messaggi con un nome, e di chi sono
+nazwane porty komunikatów i do kogo należą
+
+cosa possono usare le app fuori dalla loro sandbox
+czego aplikacje mogą używać poza piaskownicą
+
+gli aggiornamenti delle app installate
+aktualizacje zainstalowanych aplikacji
+
+gli aggiornamenti di justOS: i due slot di sistema
+aktualizacje justOS: dwa sloty systemowe
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+wpisy rozruchowe firmware UEFI; next: ten na następny start, jednorazowo
+
+installa justOS su un disco di questo computer, cancellandolo
+instaluje justOS na dysku tego komputera, kasując go
+
+prova a spostare e copiare file come quando li trascini
+testuje przenoszenie i kopiowanie plików jak przy przeciąganiu
+
+avvia un programma (basta anche: <programma>)
+uruchamia program (wystarczy też <program>)
+
+le linee di interrupt e gli interrupt a messaggio
+linie przerwań i przerwania sygnalizowane komunikatami
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+interfejsy i adresy sieciowe; adres ręcznie lub z DHCP
+
+manda richieste ICMP echo
+wysyła żądania ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+sieci Wi-Fi: skanuj, połącz, zapomnij
+
+cerca l'indirizzo di un nome di host
+sprawdza adres nazwy hosta
+
+scarica dal web (http e https)
+pobiera z sieci (http i https)
+
+la somma SHA-256 di un file
+suma SHA-256 pliku
+
+informazioni su questo computer
+informacje o tym komputerze
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+bateria, temperatury i firmware (ACPI); sim: sztuczna bateria do testu interfejsu
+
+data e ora
+data i godzina
+
+il fuso orario e l'ora dalla rete
+strefa czasowa i czas z sieci
+
+da quanto tempo il computer è acceso
+od jak dawna komputer jest włączony
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+dziennik systemowy, także z ostatniej sesji lub awarii; save zapisuje go na pendrive'y
+
+mostra sullo schermo i messaggi di debug
+pokazuje komunikaty debugowania na ekranie
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+zapisuje w dzienniku wywołania systemowe programów Linux: tylko nieudane, tylko wybrane, tylko jednego wątku
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+środowisko programów Linux uruchamianych od teraz
+
+scrive un testo
+wypisuje tekst
+
+mostra una notifica sulla scrivania
+pokazuje powiadomienie na pulpicie
+
+rallenta le animazioni della barra (per filmarle)
+spowalnia animacje paska (do nagrywania)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+sztuczny pendrive na pulpicie (do zrzutów ekranu)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+jak trzy palce na touchpadzie, przesunięte o dx i dy µm (w prawo i w dół dodatnie); end je unosi
+
+mostra il testo degli appunti, o ci mette quello dato
+pokazuje tekst ze schowka lub umieszcza w nim podany
+
+pulisce lo schermo (anche: cls)
+czyści ekran (także: cls)
+
+riavvia il computer (anche: reboot)
+uruchamia ponownie komputer (także: reboot)
+
+spegne il computer (anche: off)
+wyłącza komputer (także: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+usypia z zasilaniem pamięci (także: sleep): do RAM (S3) lub z włączonym zasilaniem (s2idle); budzi klawisz, przycisk zasilania lub upływ podanych sekund
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+instaluje program ze Sklepu (także: pkg); pliki .deb trafiają do dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+pakiety Debiana: instaluje .deb wraz z zależnościami z archiwum Debiana (jak apt) lub pakiet po nazwie; dwuklik na .deb robi to samo w oknie
+
+rimuove un programma installato dal Negozio
+usuwa program zainstalowany ze Sklepu
+
+riproduce un file audio
+odtwarza plik audio
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+gra dźwięk (bez wartości: 440 Hz przez 500 ms)
+
+mostra o cambia il volume
+pokazuje lub zmienia głośność
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+wyjścia audio (głośniki, słuchawki Bluetooth): wyświetla je lub wybiera, gdzie gra system
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: urządzenia w pobliżu, wysyłanie im plików i tekstów, przyjmowanie lub odrzucanie przychodzących
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: połączone i sparowane telefony, kod parowania, pliki i dzwonek do telefonu
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+nazwa komputera: pokazuje ją, zmienia lub sprawdza pakiet DHCP, który ją wysyła
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+rysowane teksty, których brakuje w katalogu języka interfejsu (do testu tłumaczenia)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+konfiguracja pierwszego uruchomienia: jak daleko jest, lub oznacza ją jako gotową bez pytania (do testów automatycznych)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profile (Base, Studio, Dev Kit): jakie są i które wybrano, postęp instalacji ich programów; dodaje profil lub ponawia nieudane programy
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+wyświetla rozdzielczości, przełącza je, zmienia rozmiar interfejsu lub układ monitorów
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+ile klatek interfejs narysował w ostatniej sekundzie; lub ustawia maksimum na sekundę
+
+<disco> <etichetta>
+<dysk> <etykieta>
+
+<file> <testo>
+<plik> <tekst>
+
+<host> [numero]
+<host> [liczba]
+
+<nome>
+<nazwa>
+
+<percorso>
+<ścieżka>
+
+<programma> [argomenti]
+<program> [argumenty]
+
+<testo>
+<tekst>
+
+<tid>|busy [campioni]
+<tid>|busy [próbki]
+
+<titolo> <testo> [icona]
+<tytuł> <tekst> [ikona]
+
+[-r] <percorso>
+[-r] <ścieżka>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAZWA=wartość | NAZWA=]
+
+[add <profilo> | retry]
+[add <profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <aplikacja> <uprawnienie> | who <program> | prompt <nazwa> <uprawnienie>]
+
+[comando]
+[polecenie]
+
+[idle | ram] [secondi] | check
+[idle | ram] [sekundy] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <dysk> [--yes-erase <kod>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <plik.deb> | get [-y] <nazwa> | update | remove <nazwa>]
+
+[list | set <zona> | sync | test]
+[list | set <strefa> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <adres>/<prefiks> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <wpis>]
+
+[nome | check]
+[nazwa | check]
+
+[nome]
+[nazwa]
+
+[numero]
+[liczba]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <plik> | ring | forget <telefon>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <urządzenie> <plik> | text <urządzenie> <tekst> | accept | decline]
+
+[percorso]
+[ścieżka]
+
+[righe]
+[wiersze]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <sieć> [hasło] | disconnect | forget <sieć> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <urządzenie>|on|off]
+
+[secondi]
+[sekundy]
+
+[testo]
+[tekst]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [ścieżka] | eval <ścieżka> [n...] | sim <procent> [charging] | off]
+
+slow <volte> | normal
+slow <razy> | normal
+
+usb <nome> | usb off
+usb <nazwa> | usb off
+
+Menu Start
+Menu Start
+
+troppi file
+za dużo plików
+
+troppi processi
+za dużo procesów
+
+{} ({} file)
+{} (plików: {})
+
+{} file
+plików: {}
+
+nessuna risposta
+brak odpowiedzi
+
+file cambiato
+plik się zmienił
+
+niente da inviare
+nie ma nic do wysłania
+
+non ricevuto
+nie odebrano
+
+risposta strana
+nieoczekiwana odpowiedź
+
+spazio esaurito
+brak miejsca
+
+Scaricati pieno
+Pobrane: brak miejsca
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kompilatory (C, C++, Rust, Go, Java, Python, JavaScript i inne: compila <file> buduje i uruchamia) oraz narzędzia terminala (ripgrep, fd, delta, jq). Wkrótce: terminal rozwijany, inspektor interfejsu, stan Git w folderach Plików i klucze SSH w Ustawieniach.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+logo justOS i informacje o systemie (także: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+podświetlenie klawiatury, jeśli firmware pozwala je ustawić
+
+[livello | on | off | up | down]
+[poziom | on | off | up | down]
+
+Widget di {}
+Widżet: {}
+
+Il widget di un'app
+Widżet aplikacji
+
+L'app non lo mostra più
+Aplikacja już go nie pokazuje
+
+Pacchetti Debian: {}.
+Pakiety Debiana: {}.
+
+Pacchetti Debian: {} e altri {}.
+Pakiety Debiana: {} i jeszcze {}.
+
+Pacchetti aggiornati
+Zaktualizowano pakiety
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <plik.deb> | get [-y] <nazwa> | update | upgrade [-y] | remove <nazwa>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Pakiety Debiana z nową wersją: {}. W terminalu: deb upgrade.
+
+Cavo scollegato
+Odłączono kabel
+
+[previous | crash] [righe] | save
+[previous | crash] [wiersze] | save
+
+justOS si era bloccato
+justOS uległ awarii
+
+justOS non è stato spento
+justOS nie został poprawnie wyłączony
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Dziennik z ostatniego razu jest w sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+To nie jest plik dźwiękowy do odtworzenia
+
+Questo tipo di file audio non è supportato
+Ten rodzaj pliku dźwiękowego nie jest obsługiwany
+
+Il file audio è rovinato
+Plik dźwiękowy jest uszkodzony
+
+programmi Linux sul disco di installazione: {}
+programy Linux na dysku instalacyjnym: {}
+
+i programmi Linux non sono aperti
+programy Linux nie są otwarte
+
+programmi Linux: {}: {}
+Programy Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Monitora głównego: inne używają własnej
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sektory {} bajtów: justOS instaluje się na dyskach z sektorami 512 lub 4096 bajtów
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sektory 4096 bajtów: komputer uruchomi go tylko w trybie UEFI, a justOS uruchomiono teraz z BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS użyje pierwszych {} z {} dysku
+
+Panoramica
+Przegląd
+
+Memoria
+Pamięć
+
+Archiviazione
+Pamięć masowa
+
+Dispositivi
+Urządzenia
+
+Aggiornamenti
+Aktualizacje
+
+Sistema
+System
+
+Processore
+Procesor
+
+Schermo
+Ekran
+
+Grafica
+Grafika
+
+Framebuffer del firmware
+Framebuffer firmware
+
+Nessuno
+Brak
+
+Energia
+Zasilanie
+
+Avvio sicuro
+Bezpieczny rozruch
+
+Spento
+Wył.
+
+Acceso da
+Działa od
+
+  {}: {} liberi su {} ({})\n
+  {}: {} wolne z {} ({})\n
+
+Copiate
+Skopiowano
+
+Copia le informazioni
+Kopiuj informacje
+
+Scritto da zero, in Rust · © just
+Napisany od zera w Rust · © just
+
+{} in tutto
+Łącznie {}
+
+In uso
+W użyciu
+
+Quello che il sistema e le app tengono.
+To, co zajmują system i aplikacje.
+
+Cache dei dischi
+Pamięć podręczna dysków
+
+File letti di recente: si libera da sola quando serve.
+Niedawno czytane pliki: zwalniana sama w razie potrzeby.
+
+Libera
+Wolne
+
+Pronta per le app.
+Gotowe dla aplikacji.
+
+{} volumi · {} liberi su {}
+Woluminy: {} · {} wolne z {}
+
+{} liberi su {}{}
+{} wolne z {}{}
+
+In memoria: si svuota allo spegnimento
+W pamięci: czyszczone przy wyłączeniu
+
+{} dispositivi, tutti con un driver
+Urządzenia: {}, wszystkie ze sterownikiem
+
+Tutti
+Wszystkie
+
+Senza driver
+Bez sterownika
+
+Tutti hanno un driver
+Wszystkie mają sterownik
+
+Ogni dispositivo di questo computer funziona con justOS.
+Każde urządzenie w tym komputerze działa z justOS.
+
+Classe
+Klasa
+
+Revisione
+Rewizja
+
+Nessun driver per questo dispositivo.
+Brak sterownika dla tego urządzenia.
+
+gestito dal sistema
+zarządzane przez system
+
+Non ancora controllato
+Jeszcze nie sprawdzano
+
+Cerca se c'è una versione nuova di justOS.
+Sprawdź, czy jest nowa wersja justOS.
+
+justOS è aggiornato
+justOS jest aktualny
+
+La {} è l'ultima versione.
+Wersja {} jest najnowsza.
+
+C'è una versione nuova
+Dostępna jest nowa wersja
+
+justOS {} è pronto da installare.
+justOS {} jest gotowy do instalacji.
+
+justOS {} è nelle release su GitHub.
+justOS {} jest w wydaniach na GitHubie.
+
+Scarico
+Pobieranie
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} z {} ({}%)
+
+Installo
+Instalowanie
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Zapisywanie justOS {} obok tego systemu… {}%
+
+Pronto al riavvio
+Gotowe do ponownego uruchomienia
+
+justOS {} parte al prossimo riavvio.
+justOS {} uruchomi się po następnym restarcie.
+
+Non riuscito
+Niepowodzenie
+
+Riavvia ora
+Uruchom ponownie
+
+Cerca aggiornamenti
+Sprawdź aktualizacje
+
+Annulla
+Anuluj
+
+Passa a
+Przełącz na
+
+Torna a
+Wróć do
+
+Le due copie di justOS
+Dwie kopie justOS
+
+ (in prova: se non parte, si torna indietro)
+ (na próbę: jeśli nie wystartuje, nastąpi powrót)
+
+L'altra
+Druga
+
+Al riavvio
+Po restarcie
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Aktualizacja jest zapisywana na drugiej kopii: używana pozostaje bez zmian.
+
+Modifica
+Edycja
+
+Vista
+Widok
+
+Info sistema
+O tym komputerze
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Paruj tylko, jeśli urządzenie pokazuje ten sam kod.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Wpisz kod na urządzeniu i naciśnij tam Enter. Okno zamknie się samo.
+
+Scrivi il codice che mostra il dispositivo.
+Wpisz kod pokazany przez urządzenie.
+
+Associa
+Sparuj
+
+Errore
+Błąd
+
+Troppo grande
+Za duża liczba
+
+Non si divide per zero
+Nie można dzielić przez zero
+
+Solo interi da 0 a 40
+Tylko liczby całkowite od 0 do 40
+
+Base
+Podstawowy
+
+Scientifica
+Naukowy
+
+Cronologia
+Historia
+
+un clic riprende il risultato.
+kliknij, by użyć wyniku.
+
+Cancella la cronologia
+Wyczyść historię
+
+Calcolatrice
+Kalkulator
+
+Copia il risultato
+Kopiuj wynik
+
+Incolla
+Wklej
+
+Cancella
+Wyczyść
+
+Lunedì
+Poniedziałek
+
+Martedì
+Wtorek
+
+Mercoledì
+Środa
+
+Giovedì
+Czwartek
+
+Venerdì
+Piątek
+
+Sabato
+Sobota
+
+Domenica
+Niedziela
+
+Blu
+Niebieski
+
+Verde
+Zielony
+
+Arancio
+Pomarańczowy
+
+Viola
+Fioletowy
+
+Rosso
+Czerwony
+
+Giallo
+Żółty
+
+Tutto il giorno
+Cały dzień
+
+Capodanno
+Nowy Rok
+
+Epifania
+Objawienie Pańskie
+
+Festa della Liberazione
+Święto Wyzwolenia
+
+Festa del Lavoro
+Święto Pracy
+
+Festa della Repubblica
+Święto Republiki
+
+Ferragosto
+Wniebowzięcie NMP
+
+Ognissanti
+Wszystkich Świętych
+
+Immacolata
+Niepokalane Poczęcie
+
+Natale
+Boże Narodzenie
+
+Pasqua
+Wielkanoc
+
+Lunedì dell'Angelo
+Poniedziałek Wielkanocny
+
+Oggi
+Dziś
+
+Domani
+Jutro
+
+Scrivi un titolo
+Wpisz tytuł
+
+L'ora d'inizio non va (es. 9:30)
+Nieprawidłowa godzina rozpoczęcia (np. 9:30)
+
+Nessun evento
+Brak wydarzeń
+
+Invio per aggiungerne uno
+Enter, aby dodać
+
+Nuovo evento
+Nowe wydarzenie
+
+Mese
+Miesiąc
+
+Settimana
+Tydzień
+
+Modifica evento
+Edytuj wydarzenie
+
+Titolo
+Tytuł
+
+Giorno
+Dzień
+
+A un'ora
+O godzinie
+
+Dura tutto il giorno, senza un orario.
+Trwa cały dzień, bez godziny.
+
+Dalle
+Od
+
+Colore
+Kolor
+
+Elimina
+Usuń
+
+Salva
+Zapisz
+
+Evento
+Wydarzenie
+
+Vai a oggi
+Przejdź do dziś
+
+Calendario
+Kalendarz
+
+Fotocamera
+Aparat
+
+Non salvata: {}
+Nie zapisano: {}
+
+Usare la fotocamera?
+Użyć kamery?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Aparat używa jej tylko, gdy jego okno jest otwarte.
+
+Consenti
+Zezwól
+
+Non consentire
+Nie zezwalaj
+
+La fotocamera non è consentita
+Kamera nie jest dozwolona
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Możesz to zmienić w Ustawienia › Prywatność › Kamera.
+
+Nessuna fotocamera trovata
+Nie znaleziono kamery
+
+La fotocamera si sta avviando…
+Kamera się uruchamia…
+
+Collega una webcam USB: si accende da sola.
+Podłącz kamerę USB: włączy się sama.
+
+Sono le {}.
+Jest {}.
+
+Sveglia
+Alarm
+
+Ora del mondo
+Czas na świecie
+
+Sveglie
+Alarmy
+
+Cronometro
+Stoper
+
+Timer
+Minutnik
+
+lunedì
+poniedziałek
+
+martedì
+wtorek
+
+mercoledì
+środa
+
+giovedì
+czwartek
+
+venerdì
+piątek
+
+sabato
+sobota
+
+domenica
+niedziela
+
+Una volta
+Raz
+
+Ogni giorno
+Codziennie
+
+Giorni feriali
+Dni robocze
+
+Fine settimana
+Weekendy
+
+tra meno di un minuto
+za niecałą minutę
+
+Il tempo è scaduto.
+Czas minął.
+
+Nessuna città
+Brak miast
+
+1 città
+1 miasto
+
+{} città
+Miasta: {}
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Dodaj miasto przyciskiem + (lub Ctrl+N).
+
+Ieri
+Wczoraj
+
+Aggiungi una città
+Dodaj miasto
+
+Cerca una città
+Szukaj miasta
+
+Nessuna città trovata
+Nie znaleziono miast
+
+La prossima suona alle {}, {}
+Następny zadzwoni o {}, {}
+
+Nessuna sveglia
+Brak alarmów
+
+Nessuna sveglia attiva
+Brak włączonych alarmów
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Dodaj przyciskiem + (lub Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Alarmy dzwonią, gdy Zegar jest otwarty, nawet zminimalizowany.
+
+Modifica sveglia
+Edytuj alarm
+
+Nuova sveglia
+Nowy alarm
+
+Ora non valida
+Nieprawidłowa godzina
+
+Ora
+Godzina
+
+Nome
+Nazwa
+
+Ripeti
+Powtarzaj
+
+Ferma
+Zatrzymaj
+
+In corso
+Trwa
+
+Premi Spazio per partire
+Naciśnij spację, by zacząć
+
+Fermo
+Zatrzymany
+
+Giro
+Okrążenie
+
+Azzera
+Zeruj
+
+Stop
+Stop
+
+Avvia
+Start
+
+Tempo del giro
+Czas okrążenia
+
+Totale
+Razem
+
+Il tempo è scaduto
+Czas minął
+
+In pausa
+Wstrzymany
+
+Pausa
+Pauza
+
+Riprendi
+Wznów
+
+Non valido: prova 7:30 o 90
+Nieprawidłowe: spróbuj 7:30 lub 90
+
+File
+Plik
+
+Aggiungi una città o una sveglia
+Dodaj miasto lub alarm
+
+Orologio
+Zegar
+
+Spento: i telefoni non trovano questo computer
+Wył.: telefony nie widzą tego komputera
+
+Codice per abbinare {}
+Kod do sparowania {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Otwórz JustOS Link na telefonie w tej samej sieci Wi-Fi i stuknij ten komputer.
+
+Accendi Link per collegare un telefono.
+Włącz Link, aby połączyć telefon.
+
+ · guarda lo schermo
+ · spójrz na ekran
+
+Invia file
+Wyślij plik
+
+Squilla
+Zadzwoń
+
+{} {} · {} di {}
+{} {} · {} z {}
+
+Invio
+Wysyłanie
+
+Ricezione
+Odbieranie
+
+Dimentica
+Zapomnij
+
+L'app per Android: justos.dev/link
+Aplikacja na Androida: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+W przeglądarce: http://{}:{} · aplikacja: justos.dev/link
+
+telefono non connesso
+telefon niepołączony
+
+percorso non valido
+nieprawidłowa ścieżka
+
+file non trovato
+nie znaleziono pliku
+
+{} è connesso
+{} jest połączony
+
+Codice per {}: {}
+Kod dla {}: {}
+
+{} non inviato
+Nie wysłano: {}
+
+{} non trovato
+Nie znaleziono: {}
+
+ci mette troppo
+trwa to za długo
+
+non riesco a preparare la cartella di lavoro
+nie można przygotować folderu roboczego
+
+dpkg non c'è in questo sistema
+brak dpkg w tym systemie
+
+dpkg non parte: {}
+dpkg się nie uruchamia: {}
+
+{}: non è una cartella dello store
+{}: to nie jest folder sklepu
+
+non riesco a estrarre l'archivio: {}
+nie można rozpakować archiwum: {}
+
+non riesco a togliere {}: {}
+nie można usunąć {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Nie można odczytać pakietu: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Ten plik nie jest prawidłowym pakietem Debiana lub jest uszkodzony.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Ten pakiet jest dla programów 32-bitowych (i386): justOS instaluje tylko pakiety amd64 lub „all”.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Ten pakiet jest dla innego rodzaju procesora ({}): justOS instaluje tylko pakiety amd64 lub „all”.
+
+nome di pacchetto non valido
+nieprawidłowa nazwa pakietu
+
+«{}» fa parte del sistema: non si toglie
+„{}” to część systemu: nie można usunąć
+
+«{}» non è installato
+„{}” nie jest zainstalowany
+
+un'altra installazione è in corso
+trwa inna instalacja
+
+dpkg è finito con {}: {}
+dpkg zakończył z kodem {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Pobierane z archiwum Debiana: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Potrzebny też 1 pakiet, do pobrania {}
+
+Servono anche {} pacchetti, {} da scaricare
+Potrzebne też pakiety: {}, do pobrania {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live CD nie ma dość miejsca (potrzeba około {} wolnego): zainstaluj justOS na dysku, aby dodawać programy.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Za mało miejsca: potrzeba około {} wolnego.
+
+«{}» è già installato, nella versione più recente ({})
+„{}” jest już zainstalowany w najnowszej wersji ({})
+
+non riesco a creare la cartella dei pacchetti
+nie można utworzyć folderu pakietów
+
+Scarico {} ({} di {})…
+Pobieranie {} ({} z {})…
+
+Non riesco ad avviare l'installazione: {}.
+Nie można rozpocząć instalacji: {}.
+
+Copio i file…
+Kopiowanie plików…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Trwa inna instalacja: poczekaj, aż się skończy.
+
+Lo scaricamento non è riuscito: {}.
+Pobieranie nie powiodło się: {}.
+
+«{}» non risulta installato dopo dpkg.
+Po dpkg „{}” nie widnieje jako zainstalowany.
+
+Fatto
+Gotowe
+
+non trovo il file
+nie można znaleźć pliku
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+nie można skopiować pakietu do systemu (brak miejsca?)
+
+Scarico l'indice di {}: {} di {}
+Pobieranie indeksu {}: {} z {}
+
+Leggo l'indice dei pacchetti…
+Czytanie indeksu pakietów…
+
+un altro pacchetto
+inny pakiet
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Plik tego pakietu ({}) należy już do „{}”: nie zostanie nadpisany.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Nie można zainstalować: zależy od {}, które nie pasują do tego systemu.
+
+Non va d'accordo con «{}», che è già installato.
+Koliduje z „{}”, który jest już zainstalowany.
+
+Lo spazio è finito durante l'installazione.
+Podczas instalacji zabrakło miejsca.
+
+Il pacchetto è per un altro tipo di processore.
+Pakiet jest dla innego rodzaju procesora.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Krok instalacji (skrypt pakietu) nie powiódł się.
+
+L'installazione non è riuscita.
+Instalacja nie powiodła się.
+
+«{}» è installato
+„{}” zainstalowano
+
+Lo trovi nel launcher.
+Znajdziesz go w launcherze.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Nie ma okna: używaj go w Terminalu poleceniem „{}”.
+
+Non ha una finestra né un comando da avviare.
+Nie ma okna ani polecenia do uruchomienia.
+
+«{}» è installato: lo trovi nel launcher.
+„{}” zainstalowano: znajdziesz go w launcherze.
+
+«{}» è installato. {}
+„{}” zainstalowano. {}
+
+Reinstalla
+Zainstaluj ponownie
+
+Aggiorna
+Zaktualizuj
+
+Installa
+Zainstaluj
+
+Chiudi
+Zamknij
+
+Apri
+Otwórz
+
+È già installato, nella stessa versione.
+Jest już zainstalowany w tej samej wersji.
+
+Ora c'è la versione {}: verrà sostituita.
+Zainstalowana jest teraz wersja {}: zostanie zastąpiona.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Z archiwum Debiana: podpisany indeks, sprawdzone pliki.
+
+Installazione di «{}»
+Instalowanie „{}”
+
+Installazione
+Instalacja
+
+Leggo il pacchetto…
+Czytanie pakietu…
+
+Cerco quello che gli serve…
+Sprawdzanie, czego potrzebuje…
+
+«{}» non si installa
+Nie można zainstalować „{}”
+
+Non posso aprire il pacchetto
+Nie można otworzyć pakietu
+
+Un momento.
+Chwileczkę.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Brakuje niektórych wymaganych pakietów: szukam ich w archiwum Debiana.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+indeks {} nie ma ważnego podpisu swoim kluczem: nie jest używany
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+indeks {} nie ma ważnego podpisu Debiana: nie jest używany
+
+l'indice di {} non è firmato: non lo uso
+indeks {} nie jest podpisany: nie jest używany
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+indeks {} wygasł (lub zegar się spieszy)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+indeks pakietów {} nie zgadza się z podpisanym
+
+l'indice di {} è danneggiato
+indeks {} jest uszkodzony
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+brakuje kluczy archiwum Debiana (debian-archive-keyring): nie można sprawdzić pobranych danych
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+„{}” wymaga „{}”, którego nie ma ani w systemie, ani w archiwum Debiana.
+
+, che è installato
+, który jest zainstalowany
+
+non va d'accordo con
+koliduje z
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}” {} „{}”{}: pakiety nie zostaną usunięte, by zrobić miejsce.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Potrzebna byłaby nowsza wersja „{}”, ale „{}” wymaga zainstalowanej ({}).
+
+«{}» è per un altro tipo di processore ({}).
+„{}” jest dla innego rodzaju procesora ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+„{}” to pakiet wirtualny: dostarcza go kilka pakietów, wybierz jeden
+
+«{}» non c'è nell'archivio di Debian
+„{}” nie ma w archiwum Debiana
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+indeks nie podaje sumy SHA-256 dla „{}”: nie zostanie pobrany
+
+«{}» scaricato non corrisponde all'indice firmato
+pobrany „{}” nie zgadza się z podpisanym indeksem
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+nie można zapisać pobranych pakietów (brak miejsca?)
+
+Immagini
+Obrazy
+
+Anteprima
+Podgląd
+
+Pagine web
+Strony internetowe
+
+Editor di testo
+Edytor tekstu
+
+Apri con Anteprima
+Otwórz w Podglądzie
+
+Apri con Paint
+Otwórz w Paint
+
+Apri con Editor di testo
+Otwórz w Edytorze tekstu
+
+Virtuale
+Wirtualny
+
+Nessuna
+Brak
+
+Gestione disco
+Zarządzanie dyskami
+
+Dischi
+Dyski
+
+Nessun disco
+Brak dysków
+
+{} · {} · liberi {} su {}
+{} · {} · {} wolne z {}
+
+Espelli
+Wysuń
+
+Sconosciuta
+Nieznany
+
+{} · non montata
+{} · niezamontowany
+
+{}: non espulso ({})
+{}: nie wysunięto ({})
+
+Faccine
+Buźki
+
+Persone
+Ludzie
+
+Cuori
+Serca
+
+Natura
+Natura
+
+Cibo
+Jedzenie
+
+Attività
+Aktywności
+
+Viaggi
+Podróże
+
+Oggetti
+Przedmioty
+
+Simboli
+Symbole
+
+Le emoji che scegli compaiono qui
+Tu pojawią się wybrane emoji
+
+Niente negli appunti
+Schowek jest pusty
+
+Quello che copi resta qui finché non spegni
+To, co kopiujesz, zostaje tu do wyłączenia
+
+Emoji e appunti
+Emoji i schowek
+
+Appunti
+Schowek
+
+Cancella tutto
+Wyczyść wszystko
+
+Home
+Home
+
+Scrivania
+Pulpit
+
+Documenti
+Dokumenty
+
+Scaricati
+Pobrane
+
+Musica
+Muzyka
+
+Video
+Wideo
+
+Cestino
+Kosz
+
+Immagine
+Obraz
+
+Documento di testo
+Dokument tekstowy
+
+Archivio
+Archiwum
+
+Codice sorgente
+Kod źródłowy
+
+Applicazione
+Aplikacja
+
+Cartella
+Folder
+
+Non si può spostare nel Cestino: {}
+Nie można przenieść do Kosza: {}
+
+Non si può eliminare: {}
+Nie można usunąć: {}
+
+Nuova cartella
+Nowy folder
+
+Nuova cartella {}
+Nowy folder {}
+
+Non si può creare: {}
+Nie można utworzyć: {}
+
+Il file è vuoto
+Plik jest pusty
+
+Ovunque
+Wszędzie
+
+Nessun risultato
+Brak wyników
+
+Cerca nei file
+Szukaj plików
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Po nazwie, nawet po inicjałach lub z literówką. W cudzysłowie dokładne słowa. Pliki tekstowe także po treści.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Nic się tak nie nazywa ani tego nie zawiera na żadnym dysku.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Nic w „{}” się tak nie nazywa ani tego nie zawiera. Spróbuj szukać Wszędzie.
+
+Progetti
+Projekty
+
+Nuova scheda
+Nowa karta
+
+Chiudi la scheda
+Zamknij kartę
+
+Rinomina
+Zmień nazwę
+
+Sposta nel cestino
+Przenieś do Kosza
+
+Seleziona tutto
+Zaznacz wszystko
+
+Cerca
+Szukaj
+
+Vai
+Idź
+
+Cartella superiore
+Folder nadrzędny
+
+Scheda successiva
+Następna karta
+
+Risorse
+Miejsca
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+To, co usuniesz, zostaje tu do opróżnienia Kosza.
+
+Il cestino è vuoto
+Kosz jest pusty
+
+Trascina qui i file da copiare.
+Przeciągnij tu pliki, aby je skopiować.
+
+La cartella è vuota
+Folder jest pusty
+
+Elimina definitivamente
+Usuń trwale
+
+Sposta nel Cestino
+Przenieś do Kosza
+
+Apri in una nuova scheda
+Otwórz w nowej karcie
+
+Mostra nella cartella
+Pokaż w folderze
+
+Svuota il Cestino
+Opróżnij Kosz
+
+Tutti i tipi
+Wszystkie typy
+
+Cartelle
+Foldery
+
+Archivi
+Archiwa
+
+Codice
+Kod
+
+Processi
+Procesy
+
+Rete
+Sieć
+
+Disco
+Dysk
+
+App
+Aplikacje
+
+Programmi
+Programy
+
+Termina
+Zakończ
+
+ (nel dock)
+ (w docku)
+
+Niente si chiama «{}».
+Nic nie nazywa się „{}”.
+
+Nessun processo
+Brak procesów
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Pamięć {} z {} · Sieć {}/s · Dysk {}/s · działa {} godz. {} min
+
+Utilizzo
+Użycie
+
+Del sistema
+Systemowe
+
+Cambi di contesto
+Przełączenia kontekstu
+
+Dei programmi
+Programów
+
+Di justOS
+justOS
+
+Ne usa di più
+Używa najwięcej
+
+Nessuna scheda di rete
+Brak kart sieciowych
+
+1 scheda di rete
+1 karta sieciowa
+
+{} schede di rete
+Karty sieciowe: {}
+
+Ricevuti
+Odebrane
+
+Inviati
+Wysłane
+
+Stato
+Stan
+
+Connessa
+Połączono
+
+Non connessa
+Brak połączenia
+
+Indirizzo fisico
+Adres fizyczny
+
+Letti
+Odczytane
+
+Scritti
+Zapisane
+
+Lettura
+Odczyt
+
+Scrittura
+Zapis
+
+Cache
+Cache
+
+Spazio in tutto
+Całkowite miejsce
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Program zamknie się natychmiast: niezapisane dane przepadną.
+
+Processo
+Proces
+
+Passa all'app
+Przejdź do aplikacji
+
+Chiudi la finestra
+Zamknij okno
+
+Termina il programma
+Zakończ program
+
+Nascondi i thread
+Ukryj wątki
+
+Mostra i thread
+Pokaż wątki
+
+La mia musica
+Moja muzyka
+
+Suoni di justOS
+Dźwięki justOS
+
+Tutti i brani
+Wszystkie utwory
+
+Preferiti
+Ulubione
+
+Nessuna scheda audio: collegane una per ascoltare
+Brak karty dźwiękowej: podłącz ją, aby słuchać
+
+Libreria
+Biblioteka
+
+In riproduzione
+Teraz odtwarzane
+
+Riproduci
+Odtwórz
+
+Casuale
+Losowo
+
+Cerca un brano
+Szukaj utworu
+
+Nessun brano
+Brak utworów
+
+Nessun preferito
+Brak ulubionych
+
+Premi il cuore accanto a un brano (o L).
+Naciśnij serce obok utworu (lub L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Umieść pliki MP3, FLAC lub WAV w folderze Muzyka.
+
+Scegli un brano
+Wybierz utwór
+
+Controlli
+Sterowanie
+
+Riproduci o metti in pausa
+Odtwórz lub wstrzymaj
+
+Brano successivo
+Następny utwór
+
+Brano precedente
+Poprzedni utwór
+
+Avanti di 10 secondi
+Do przodu o 10 sekund
+
+Indietro di 10 secondi
+Wstecz o 10 sekund
+
+Alza il volume
+Głośniej
+
+Abbassa il volume
+Ciszej
+
+Brano
+Utwór
+
+Aggiungi ai preferiti
+Dodaj do ulubionych
+
+Nuova nota
+Nowa notatka
+
+Nessun altro testo
+Brak dodatkowego tekstu
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Witaj w Notatkach\n\nZapisuj tu pomysły: pierwszy wiersz staje się tytułem, a wszystko zapisuje się samo.\n\nKilka skrótów:\n• Ctrl+N nowa notatka\n• Ctrl+F szukaj we wszystkich notatkach\n• Ctrl+L lista punktowana\n• Ctrl+P przypina notatkę na górze\n
+
+Scrivi una nota…
+Napisz notatkę…
+
+Fissate
+Przypięte
+
+Prima
+Wcześniej
+
+Nota
+Notatka
+
+Cerca nelle note
+Szukaj w notatkach
+
+Nessuna nota
+Brak notatek
+
+Premi Nuova nota per cominciare.
+Naciśnij Nowa notatka, by zacząć.
+
+Nessuna nota aperta
+Brak otwartej notatki
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Wybierz jedną po lewej lub zacznij pisać: notatka utworzy się sama.
+
+Nota fissata
+Przypięta notatka
+
+Ultima modifica
+Ostatnia edycja
+
+Salvata
+Zapisano
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Notatka trafi do Kosza: nadal można ją stamtąd przywrócić.
+
+Fissa in alto
+Przypnij na górze
+
+Elimina la nota
+Usuń notatkę
+
+Taglia
+Wytnij
+
+Copia
+Kopiuj
+
+Elenco puntato
+Lista punktowana
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Ołówek
+
+Pennello
+Pędzel
+
+Evidenziatore
+Zakreślacz
+
+Gomma
+Gumka
+
+Riempimento
+Wypełnienie
+
+Linea
+Linia
+
+Rettangolo
+Prostokąt
+
+Ellisse
+Elipsa
+
+Contagocce
+Pipeta
+
+Impossibile aprire l'immagine
+Nie można otworzyć obrazu
+
+Non salvato: {}
+Nie zapisano: {}
+
+Senza titolo
+Bez tytułu
+
+Nuovo
+Nowy
+
+Apri…
+Otwórz…
+
+Salva con nome…
+Zapisz jako…
+
+Tutte le foto
+Wszystkie zdjęcia
+
+Preferite
+Ulubione
+
+Le mie immagini
+Moje obrazy
+
+Sfondi
+Tapety
+
+È lo sfondo ora
+Ustawiono jako tapetę
+
+Sfondo
+Tapeta
+
+Piccole
+Małe
+
+Medie
+Średnie
+
+Grandi
+Duże
+
+Nessuna preferita
+Brak ulubionych
+
+Apri una foto e premi il cuore (o F).
+Otwórz zdjęcie i naciśnij serce (lub F).
+
+Nessuno sfondo
+Brak tapet
+
+Gli sfondi di sistema non ci sono.
+Brakuje tapet systemowych.
+
+Nessuna foto
+Brak zdjęć
+
+{} di {}
+{} z {}
+
+Immagine non leggibile
+Nieczytelny obraz
+
+Il file è rovinato o è troppo grande.
+Plik jest uszkodzony lub za duży.
+
+Tipo
+Rodzaj
+
+Pixel
+Piksele
+
+Dimensione
+Rozmiar
+
+Modificata
+Zmodyfikowano
+
+Dove
+Gdzie
+
+Dettagli
+Szczegóły
+
+Miniature più grandi
+Większe miniatury
+
+Miniature più piccole
+Mniejsze miniatury
+
+Aggiungi alle preferite
+Dodaj do ulubionych
+
+Informazioni
+Informacje
+
+Chiudi la foto
+Zamknij zdjęcie
+
+Salva come
+Zapisywanie jako
+
+Nome del file
+Nazwa pliku
+
+Nessun file
+Brak plików
+
+{}: salva
+{}: zapisz
+
+{}: apri
+{}: otwórz
+
+Mai
+Nigdy
+
+Auto
+Auto
+
+Automatica
+Automatycznie
+
+Non riuscito: {}
+Niepowodzenie: {}
+
+Il tuo nome
+Twoje imię
+
+Nome del dispositivo
+Nazwa urządzenia
+
+Configurazione iniziale
+Konfiguracja początkowa
+
+Risoluzione
+Rozdzielczość
+
+Fuso orario
+Strefa czasowa
+
+Indirizzo automatico
+Adres automatyczny
+
+Disposizione
+Układ
+
+Duplica
+Duplikuj
+
+Dimensione interfaccia
+Rozmiar interfejsu
+
+Disposizione dei tasti
+Układ klawiatury
+
+Generale
+Ogólne
+
+Aspetto
+Wygląd
+
+Suono
+Dźwięk
+
+Tastiera
+Klawiatura
+
+Data e ora
+Data i godzina
+
+Blocco e password
+Blokada i hasło
+
+Accessibilità
+Dostępność
+
+App predefinite
+Aplikacje domyślne
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Klawiatury i myszy bezprzewodowe. Wyszukaj urządzenie po włączeniu w nim trybu parowania (zwykle przytrzymując przycisk).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Aplikacje nie mają uprawnień, dopóki ich nie przyznasz: gdy czegoś potrzebują pierwszy raz, pytają. Tutaj możesz zmienić zdanie.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Przy połączeniu z siecią godzina sama pozostaje dokładna, także przy zmianie czasu.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Aby lepiej widzieć ekran i korzystać z justOS bez fizycznej klawiatury.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Aktualizacja jest zapisywana na drugiej kopii justOS: używana pozostaje bez zmian do restartu, a jeśli nowa nie wystartuje, system sam wróci do poprzedniej.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Aplikacja otwierająca dany typ plików dwuklikiem. Tylko raz: w Plikach prawy przycisk › Otwórz za pomocą.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Hasła sieci, z którymi się łączysz, zostają na tym komputerze, poza zasięgiem aplikacji. Bez połączenia justOS sam łączy się z najsilniejszą znaną siecią.
+
+Collega
+Połącz
+
+Scollega
+Odłącz
+
+Neutro
+Neutralny
+
+Turchese
+Turkusowy
+
+Arancione
+Pomarańczowy
+
+Rosa
+Różowy
+
+Consentito
+Dozwolone
+
+Negato una volta: lo chiederà ancora una volta
+Odmówiono raz: zapyta jeszcze raz
+
+Negato
+Odmówiono
+
+Non ancora chiesto: lo chiederà quando serve
+Jeszcze nie pytano: zapyta w razie potrzeby
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Jeśli ten komputer ją ma, justOS nie ma jeszcze jej sterownika.
+
+{} a {} · in attesa di un indirizzo
+{} do {} · oczekiwanie na adres
+
+Ricerca delle reti…
+Wyszukiwanie sieci…
+
+Rete conosciuta
+Znana sieć
+
+Dal router: {}/{}
+Z routera: {}/{}
+
+Lo chiede al router appena c'è la rete
+Zapyta router, gdy tylko pojawi się sieć
+
+Scritto a mano qui sotto
+Wpisane ręcznie poniżej
+
+Con il prefisso: 192.168.1.50/24
+Z prefiksem: 192.168.1.50/24
+
+Il router della rete
+Router sieci
+
+Vuoto: il router
+Puste: router
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Nieprawidłowy adres: np. 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Nie pasuje do wpisanego adresu
+
+Indirizzo salvato
+Adres zapisany
+
+Come ti saluta justOS
+Jak justOS Cię wita
+
+La rifai al prossimo avvio
+Uruchom ponownie przy następnym starcie
+
+Versione
+Wersja
+
+Tema
+Motyw
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Okna, dock i pasek. Automatycznie: jasny od 7:00 do 19:00
+
+Colore d'accento
+Kolor akcentu
+
+Pulsanti, interruttori e ciò che è selezionato
+Przyciski, przełączniki i zaznaczenie
+
+Barra
+Pasek
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Chowa się: ustępuje oknu; wraca, gdy wskaźnik jest na dole
+
+Dietro le finestre e nella schermata di blocco
+Za oknami i na ekranie blokady
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Wybrana przez firmware: żaden sterownik wideo jej nie zmieni.
+
+Testo e finestre più grandi
+Większy tekst i okna
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% wymaga ekranu co najmniej 1000 × 750
+
+Fluidità
+Płynność
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Maksimum klatek na sekundę (Automatycznie: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Wszystkie pokazują ten sam pulpit
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Stuknij monitor, aby był głównym: tam są zegar i dock
+
+Il monitor a sinistra passa a destra
+Lewy monitor przechodzi na prawo
+
+Tutti i monitor mostrano la stessa cosa
+Wszystkie monitory pokazują to samo
+
+Volume
+Głośność
+
+Suono di prova
+Dźwięk testowy
+
+Un breve tono al volume scelto
+Krótki sygnał z wybraną głośnością
+
+Suono all'avvio
+Dźwięk startowy
+
+Quando compare la scrivania
+Gdy pojawia się pulpit
+
+Scheda audio
+Karta dźwiękowa
+
+Volume e suoni compaiono quando ce n'è una.
+Głośność i dźwięki pojawią się, gdy będzie dostępna.
+
+Questa foto non si può modificare
+Tego zdjęcia nie można edytować
+
+Gli sfondi di sistema non si eliminano
+Tapet systemowych nie można usunąć
+
+Nel Cestino
+Przeniesiono do Kosza
+
+Copia salvata
+Zapisano kopię
+
+Libero
+Dowolny
+
+Luce
+Jasność
+
+Contrasto
+Kontrast
+
+Calore
+Ciepło
+
+Salva una copia
+Zapisz kopię
+
+manca la memoria
+za mało pamięci
+
+Manca la memoria
+Za mało pamięci
+
+Ruota e specchia
+Obróć i odbij
+
+Ritaglia
+Przytnij
+
+Ripristina
+Przywróć
+
+la foto non si legge
+nie można odczytać zdjęcia
+
+la foto è cambiata nel frattempo
+zdjęcie w międzyczasie się zmieniło
+
+modificata
+edytowane
+
+Riduci movimento
+Ogranicz ruch
+
+Finestre e barra cambiano subito, senza animazioni
+Okna i pasek zmieniają się od razu, bez animacji
+
+Contrasto elevato
+Wysoki kontrast
+
+Finestre opache, testo e bordi più netti
+Nieprzezroczyste okna, wyraźniejszy tekst i krawędzie
+
+Segue il puntatore. Anche con Just + e Just -
+Podąża za wskaźnikiem. Także Just + i Just -
+
+Scrivi con il mouse o con il tocco
+Pisz myszą lub dotykiem
+
+Cerca se c'è una versione nuova di justOS
+Sprawdź, czy jest nowa wersja justOS
+
+Chiedo l'ultima versione
+Sprawdzanie najnowszej wersji
+
+La {} è l'ultima versione
+Wersja {} jest najnowsza
+
+justOS {} è pronto da installare
+justOS {} jest gotowy do instalacji
+
+justOS {} è nelle release su GitHub
+justOS {} jest w wydaniach na GitHubie
+
+{}%, accanto a questo sistema
+{}%, obok tego systemu
+
+justOS {} parte al prossimo riavvio
+justOS {} uruchomi się po następnym restarcie
+
+Le app del Negozio sono aggiornate
+Aplikacje ze Sklepu są aktualne
+
+1 app da aggiornare
+1 aplikacja do aktualizacji
+
+{} app da aggiornare
+Aplikacje do aktualizacji: {}
+
+Copia in uso
+Używana kopia
+
+Quella che parte adesso
+Ta, która teraz startuje
+
+L'altra copia
+Druga kopia
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Aby wrócić: O tym komputerze › Aktualizacje
+
+Firefox si installa dal Negozio
+Firefox instaluje się ze Sklepu
+
+Si aprono con un doppio clic in File
+Otwierają się dwuklikiem w Plikach
+
+Le lettere e i simboli dei tasti
+Litery i symbole klawiszy
+
+Presa dalla rete
+Pobierana z sieci
+
+Dalla rete, appena c'è la connessione
+Z sieci, gdy tylko jest połączenie
+
+Dall'orologio del computer
+Z zegara komputera
+
+Ora automatica
+Ustawiaj godzinę automatycznie
+
+Con l'ora legale dove c'è
+Z czasem letnim tam, gdzie obowiązuje
+
+Orologio del computer in UTC
+Zegar komputera w UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Pozostaw wyłączone, jeśli na komputerze jest też Windows
+
+Chiesta per sbloccare il computer
+Wymagane do odblokowania komputera
+
+Nessuna: il computer si sblocca senza
+Brak: komputer odblokowuje się bez hasła
+
+Blocca dopo
+Zablokuj po
+
+Senza usare il computer
+Bezczynności komputera
+
+Compare qui quando justOS ne trova uno.
+Pojawi się tu, gdy justOS je znajdzie.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Przez kilka sekund: klawiatury, myszy i inne urządzenia w pobliżu
+
+Cerca dispositivi
+Wyszukaj urządzenia
+
+non associato
+niesparowane
+
+Nessuna app ha ancora chiesto qualcosa.
+Żadna aplikacja jeszcze o nic nie prosiła.
+
+Quando un'app lo chiederà, la troverai qui.
+Gdy aplikacja o to poprosi, znajdziesz ją tutaj.
+
+Tutti i permessi
+Wszystkie uprawnienia
+
+Nessuna app l'ha chiesto
+Żadna aplikacja o to nie prosiła
+
+{} app, non ancora chiesto
+Aplikacje: {}, jeszcze nie pytano
+
+Scuro
+Ciemny
+
+Chiaro
+Jasny
+
+Automatico
+Automatyczny
+
+Sempre visibile
+Zawsze widoczny
+
+Si nasconde
+Chowa się
+
+Spenta
+Wyłączona
+
+Prova
+Testuj
+
+Chiedi di nuovo
+Pytaj ponownie
+
+Indietro
+Wstecz
+
+Apri il Negozio
+Otwórz Sklep
+
+Scambia
+Zamień
+
+Disconnetti
+Rozłącz
+
+Connetti
+Połącz
+
+Risultati per “{}”
+Wyniki dla „{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Aplikacje, które mogą prosić o: {}. Wył.: odmowa bez dalszych pytań.
+
+Imposta
+Ustaw
+
+Nuova password
+Nowe hasło
+
+Togli
+Usuń
+
+Usa
+Użyj
+
+Password della rete
+Hasło sieci
+
+Principale
+Główny
+
+Non si può cambiare ora
+Nie można teraz zmienić
+
+Password tolta
+Usunięto hasło
+
+Password impostata
+Ustawiono hasło
+
+Nome salvato
+Zapisano nazwę
+
+Al prossimo avvio
+Przy następnym starcie
+
+Monitor principale cambiato
+Zmieniono monitor główny
+
+Monitor scambiati
+Zamieniono monitory
+
+Monitor affiancati
+Monitory obok siebie
+
+Monitor duplicati
+Monitory zduplikowane
+
+Risoluzione non disponibile
+Rozdzielczość niedostępna
+
+Dimensione non disponibile
+Rozmiar niedostępny
+
+Di nuovo dal router
+Znów z routera
+
+Fuso orario cambiato
+Zmieniono strefę czasową
+
+Tastiera cambiata
+Zmieniono klawiaturę
+
+Bluetooth spento
+Bluetooth wyłączony
+
+Bluetooth acceso
+Bluetooth włączony
+
+Nessun dispositivo trovato
+Nie znaleziono urządzeń
+
+Trovato un dispositivo
+Znaleziono urządzenie
+
+Associato e collegato
+Sparowano i połączono
+
+Collegato
+Połączono
+
+Scollegato
+Rozłączono
+
+Dimenticato: per usarlo di nuovo va associato
+Zapomniano: aby używać, sparuj ponownie
+
+Sezione precedente
+Poprzednia sekcja
+
+Sezione successiva
+Następna sekcja
+
+Risoluzione dello schermo
+Rozdzielczość ekranu
+
+Blocco automatico
+Blokada automatyczna
+
+Processi e uso del processore
+Procesy i użycie procesora
+
+App e aggiornamenti
+Aplikacje i aktualizacje
+
+File eliminati
+Usunięte pliki
+
+Calcolo
+Obliczenie
+
+Invio per copiarlo
+Enter, aby skopiować
+
+App di justOS
+Aplikacje justOS
+
+Inizio
+Początek
+
+Contenuto
+Zawartość
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofon nie jest dozwolony: zmień to w Ustawienia › Prywatność
+
+Nessun microfono collegato: si registra silenzio
+Brak mikrofonu: nagrywana jest cisza
+
+Non si sente: {}
+Nie można odtworzyć: {}
+
+Impossibile leggere la registrazione
+Nie można odczytać nagrania
+
+Registrazioni
+Nagrania
+
+Nessuna registrazione
+Brak nagrań
+
+Premi il tasto rosso per cominciare.
+Naciśnij czerwony przycisk, by zacząć.
+
+Usare il microfono?
+Użyć mikrofonu?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Rejestrator dźwięku nagrywa z mikrofonu tylko po naciśnięciu przycisku.
+
+Interrompi
+Zatrzymaj
+
+Registra
+Nagraj
+
+Senza il microfono non si registra
+Bez mikrofonu nie można nagrywać
+
+Programmati
+Zaplanowane
+
+Contrassegnati
+Oflagowane
+
+Completati
+Ukończone
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Wypróbuj aplikacje justOS\nWybierz tapetę w Ustawieniach\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Wypróbuj aplikacje justOS\nWybierz tapetę w Ustawieniach\n[x] Uruchom justOS\n
+
+Le mie liste
+Moje listy
+
+Nome della lista
+Nazwa listy
+
+Nuova lista
+Nowa lista
+
+Niente da fare
+Nie ma nic do zrobienia
+
+1 da fare
+1 do zrobienia
+
+{} da fare
+{} do zrobienia
+
+Nuovo promemoria (Invio per aggiungerlo)
+Nowe przypomnienie (Enter, aby dodać)
+
+Nessuno completato
+Brak ukończonych
+
+Quello che spunti finisce qui.
+Tu trafia to, co odhaczysz.
+
+Niente per oggi
+Nic na dziś
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Tu są przypomnienia na dziś (lub wcześniejsze).
+
+Niente in programma
+Nic nie zaplanowano
+
+Dai un giorno a un promemoria: compare qui.
+Ustaw przypomnieniu dzień: pojawi się tutaj.
+
+Nessun contrassegno
+Brak flag
+
+Contrassegna un promemoria con F.
+Oflaguj przypomnienie klawiszem F.
+
+Niente da fare. Ottimo!
+Nic do zrobienia. Świetnie!
+
+Scrivi sopra per aggiungere un promemoria.
+Pisz powyżej, aby dodać przypomnienie.
+
+Nuovo promemoria
+Nowe przypomnienie
+
+Contrassegna
+Oflaguj
+
+Scadenza
+Termin
+
+Tra una settimana
+Za tydzień
+
+Scopri
+Odkrywaj
+
+Installate
+Zainstalowane
+
+Tutte
+Wszystkie
+
+Risultati
+Wyniki
+
+In evidenza
+Polecane
+
+Tutte le app
+Wszystkie aplikacje
+
+Nessuna app installata dal Negozio
+Brak aplikacji zainstalowanych ze Sklepu
+
+Nessuna app
+Brak aplikacji
+
+Cerca «{}» su GitHub
+Szukaj „{}” na GitHubie
+
+Aggiorno il catalogo…
+Aktualizowanie katalogu…
+
+Ottieni
+Pobierz
+
+La trovi tra le applicazioni.
+Znajdziesz ją wśród aplikacji.
+
+Si usa nel Terminale.
+Używa się jej w Terminalu.
+
+Installazione non riuscita: {}
+Instalacja nie powiodła się: {}
+
+Serve una connessione a internet.
+Potrzebne jest połączenie z internetem.
+
+Controlla ora
+Sprawdź teraz
+
+Aggiorna tutte
+Zaktualizuj wszystkie
+
+Aggiorna le app automaticamente
+Aktualizuj aplikacje automatycznie
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Co sześć godzin; otwarta aplikacja aktualizuje się po zamknięciu
+
+Le tue app sono aggiornate
+Twoje aplikacje są aktualne
+
+Chiede anche: {}
+Prosi też o: {}
+
+Si installa quando chiudi l'app
+Zainstaluje się po zamknięciu aplikacji
+
+Scaricato
+Pobrano
+
+Aggiornata
+Zaktualizowano
+
+Puoi installarla di nuovo quando vuoi.
+Możesz zainstalować ją ponownie w dowolnej chwili.
+
+Non si è potuta rimuovere: {}
+Nie udało się usunąć: {}
+
+Cerco su GitHub…
+Przeszukiwanie GitHuba…
+
+GitHub non risponde
+GitHub nie odpowiada
+
+«{}» su GitHub
+„{}” na GitHubie
+
+Nessun progetto trovato
+Nie znaleziono projektów
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+W tym wydaniu brak wersji dla justOS (statyczny Linux, Windows x64 ani Android).
+
+app per justOS
+aplikacja dla justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Aplikacje z GitHuba nie są weryfikowane przez justOS: instaluj tylko projekty, którym ufasz.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Wklej link do projektu: justOS znajdzie właściwą wersję i zapyta, czy ją zainstalować.
+
+Incolla un link con Ctrl+V
+Wklej link skrótem Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Pliki wydania muszą zawierać (statyczne) programy Linux, programy Windows x64 lub aplikacje Android.
+
+Questo non sembra un link di GitHub
+To nie wygląda na link do GitHuba
+
+Un link è fatto così: github.com/autore/progetto
+Link wygląda tak: github.com/autor/projekt
+
+Cerco una versione di {} per justOS…
+Szukanie wersji {} dla justOS…
+
+{} non ha ancora pubblicato release.
+{} nie opublikował jeszcze żadnych wydań.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Żadne wydanie {} (najnowsze to {}) nie ma programu dla statycznego Linuksa, Windows x64 ani Androida.
+
+Nessuna versione per justOS
+Brak wersji dla justOS
+
+Nessuna descrizione
+Brak opisu
+
+{} · app per justOS
+{} · aplikacja dla justOS
+
+È installata.
+Jest zainstalowana.
+
+La sto installando…
+Instalowanie…
+
+Altri file di questa versione
+Inne pliki tej wersji
+
+Rimuovi
+Usuń
+
+{} · {} di {}
+{} · {} z {}
+
+Ultima
+Najnowsza
+
+Provenienza
+Pochodzenie
+
+Fonte
+Źródło
+
+Licenza
+Licencja
+
+Novità
+Co nowego
+
+Descrizione
+Opis
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nUprawnienia: może prosić o {}. Za pierwszym razem decydujesz Ty, a zmienisz to w Ustawieniach, w Prywatności aplikacji.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nDostępna jest wersja {} (masz {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nUżywa się jej w Terminalu poleceniem „{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nTo program Windows: justOS uruchamia go przez winrun, który zna część funkcji Windows.
+
+Controlla gli aggiornamenti
+Sprawdź aktualizacje
+
+Categorie
+Kategorie
+
+Cerca app
+Szukaj aplikacji
+
+il catalogo non è disponibile ({})
+katalog jest niedostępny ({})
+
+il catalogo è danneggiato
+katalog jest uszkodzony
+
+il catalogo è vuoto
+katalog jest pusty
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub prosi, by chwilę poczekać przed kolejnym wyszukiwaniem
+
+GitHub ha mandato una risposta illeggibile
+GitHub przysłał nieczytelną odpowiedź
+
+la firma dell'indice è illeggibile
+podpis indeksu jest nieczytelny
+
+la firma dell'indice non è valida
+podpis indeksu jest nieprawidłowy
+
+l'indice è illeggibile
+indeks jest nieczytelny
+
+l'indice ({}) è più vecchio di uno già visto ({})
+indeks ({}) jest starszy niż już widziany ({})
+
+il file scaricato non corrisponde all'indice
+pobrany plik nie zgadza się z indeksem
+
+l'aggiornamento non è scaricato
+aktualizacja nie jest pobrana
+
+sto già controllando
+sprawdzanie już trwa
+
+È disponibile una nuova versione di {}.
+Dostępna jest nowa wersja {}.
+
+{} app hanno una nuova versione.
+Aplikacje z nową wersją: {}.
+
+Aggiornamenti disponibili
+Dostępne aktualizacje
+
+{} Apri il Negozio.
+{} Otwórz Sklep.
+
+nessun aggiornamento per questa app
+brak aktualizacji tej aplikacji
+
+{} è aggiornata
+Zaktualizowano: {}
+
+Ora c'è la versione {}.
+Teraz zainstalowana jest wersja {}.
+
+Aggiornamento non riuscito
+Aktualizacja nie powiodła się
+
+solo il sistema può farlo
+może to zrobić tylko system
+
+scaricato, aspetta il tuo consenso
+pobrano, czeka na Twoją zgodę
+
+scaricato, si installa alla chiusura
+pobrano, instaluje się po zamknięciu
+
+non riuscito: {}
+niepowodzenie: {}
+
+Altro
+Inne
+
+Copiato
+Skopiowano
+
+Schermo copiato
+Skopiowano ekran
+
+Cerca un comando
+Szukaj polecenia
+
+Nessun comando trovato
+Nie znaleziono poleceń
+
+Pulisci
+Wyczyść
+
+Copia tutto
+Kopiuj wszystko
+
+Pulisci lo schermo
+Wyczyść ekran
+
+Interrompi il comando
+Przerwij polecenie
+
+Non si può aprire: {}
+Nie można otworzyć: {}
+
+File troppo grande (limite: 4 MiB)
+Plik za duży (limit: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+To nie plik tekstowy (nieprawidłowe UTF-8 lub bajty NUL)
+
+Niente da sostituire
+Nie ma czego zamienić
+
+Testo più grande
+Większy tekst
+
+Testo più piccolo
+Mniejszy tekst
+
+Carattere monospaziato
+Czcionka o stałej szerokości
+
+Numeri di riga
+Numery wierszy
+
+Recenti
+Ostatnie
+
+I file che apri o salvi compaiono qui.
+Tu pojawiają się otwierane i zapisywane pliki.
+
+Apri un file…
+Otwórz plik…
+
+Non ancora salvato
+Jeszcze nie zapisano
+
+Vai alla riga (1–{})
+Idź do wiersza (1–{})
+
+Trova
+Znajdź
+
+Sostituisci con
+Zamień na
+
+Sostituisci
+Zamień
+
+Modificato
+Zmodyfikowany
+
+Salvato
+Zapisano
+
+Trova successivo
+Znajdź następne
+
+Vai alla riga…
+Idź do wiersza…
+
+Ingrandisci il testo
+Powiększ tekst
+
+Riduci il testo
+Pomniejsz tekst
+
+Dimensione normale
+Rozmiar domyślny
+
+Il file non c'è più
+Plik już nie istnieje
+
+Il testo è stato salvato in Documenti come «{}».
+Tekst zapisano w Dokumentach jako „{}”.
+
+ · {} di {}
+ · {} z {}
+
+Adatta
+Dopasuj
+
+Il file è rovinato o in un formato che justOS non legge.
+Plik jest uszkodzony lub w formacie, którego justOS nie odczyta.
+
+Dimensioni
+Wymiary
+
+Sullo schermo
+Na ekranie
+
+girata di {}°
+obrócony o {}°
+
+Peso
+Rozmiar pliku
+
+Adatta alla finestra
+Dopasuj do okna
+
+Dimensioni reali
+Rzeczywisty rozmiar
+
+Ingrandisci
+Powiększ
+
+Riduci
+Pomniejsz
+
+Ruota a destra
+Obróć w prawo
+
+Ruota a sinistra
+Obróć w lewo
+
+Immagine precedente
+Poprzedni obraz
+
+Immagine successiva
+Następny obraz
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Klawisz Just lub Just+Spacja, aby szukać i otwierać
+
+Barra delle applicazioni
+Pasek zadań
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock na dole: otwarte aplikacje i te, które zatrzymasz
+
+Esplora file (Win+E)
+Eksplorator plików (Win+E)
+
+File, con Just+E
+Pliki, skrótem Just+E
+
+Pannello di controllo
+Panel sterowania
+
+Impostazioni, con Just+,
+Ustawienia, skrótem Just+,
+
+Gestione attività, con gli stessi tasti
+Menedżer zadań, tymi samymi klawiszami
+
+Uguali: la finestra dopo, chiudi la finestra
+Tak samo: następne okno, zamknij okno
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D pokazuje pulpit, Just+L blokuje
+
+Visualizzazione attività (Win+Tab)
+Widok zadań (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: okna i pulpity
+
+Strumento di cattura (Win+Maiusc+S)
+Narzędzie Wycinanie (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc dla całego ekranu
+
+Si aprono con un doppio clic (Wine è già dentro)
+Otwierają się dwuklikiem (Wine jest wbudowany)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 i exFAT można czytać i zapisywać
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Ustawienia › Dostępność: lupa, kontrast, klawiatura ekranowa
+
+Arrivi da Windows?
+Przychodzisz z Windows?
+
+Ecco dove trovi quello che usavi.
+Tu znajdziesz to, czego używałeś.
+
+Ho capito
+Rozumiem
+
+non parte: {}
+nie uruchamia się: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot zakończył z kodem {}, prefiks kompletny: {}
+
+meno di un minuto
+mniej niż minuta
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+użycie aparatu
+
+Microfono
+Mikrofon
+
+usare il microfono
+użycie mikrofonu
+
+Posizione
+Lokalizacja
+
+conoscere la tua posizione
+poznanie Twojej lokalizacji
+
+usare la rete
+korzystanie z sieci
+
+usare il Bluetooth
+korzystanie z Bluetooth
+
+Cartella {}
+Folder {}
+
+accedere al disco {}:
+dostęp do dysku {}:
+
+accedere alla cartella {}
+dostęp do folderu {}
+
+Consentire a {} di {}?
+Zezwolić aplikacji {} na {}?
+
+Potrà scattare foto e registrare video.
+Będzie mogła robić zdjęcia i nagrywać wideo.
+
+Potrà registrare l'audio.
+Będzie mogła nagrywać dźwięk.
+
+Potrà sapere dove si trova il computer.
+Będzie mogła wiedzieć, gdzie jest komputer.
+
+Potrà collegarsi a Internet.
+Będzie mogła łączyć się z internetem.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Będzie mogła wyszukiwać, parować i łączyć urządzenia Bluetooth.
+
+Potrà mostrarti avvisi sulla scrivania.
+Będzie mogła wyświetlać powiadomienia na pulpicie.
+
+Potrà leggere e cambiare i file che ci sono.
+Będzie mogła czytać i zmieniać znajdujące się tam pliki.
+
+Ho capito, cancella questo disco
+Rozumiem, wymaż ten dysk
+
+la chiavetta
+nośnik USB
+
+dal CD
+z płyty CD
+
+il CD
+płytę CD
+
+dalla scheda di memoria
+z karty pamięci
+
+la scheda
+kartę
+
+da un disco esterno
+z dysku zewnętrznego
+
+il disco esterno
+dysk zewnętrzny
+
+dal disco esterno
+z dysku zewnętrznego
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox jest już zainstalowany: znajdź go przez Ctrl+Space, jak każdą aplikację, plik czy ustawienie.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space wyszukuje aplikacje, pliki i ustawienia, a także liczy.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Aplikacje Windows i Linux otwierają się dwuklikiem: Wine jest już zainstalowany.
+
+I programmi per Linux si aprono con un doppio clic.
+Programy Linux otwierają się dwuklikiem.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+Aktualizacje justOS trafiają do drugiego slotu systemu: jeśli nowa wersja nie wystartuje, komputer sam wróci do poprzedniej.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+W Sklepie są gry, jak 2048 i Sudoku, oraz narzędzia, jak BusyBox i Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Wybierz jasny lub ciemny motyw w Ustawieniach.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 pokazuje wszystkie okna i pulpity wirtualne.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L blokuje ekran; PrtSc zapisuje zrzut ekranu w Obrazach.
+
+Manca meno di un minuto
+Została niecała minuta
+
+Manca circa un minuto
+Została około minuta
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Dysk „{}” się zmienił: sprawdź go i wybierz ponownie.
+
+Il disco «{}» non c'è più.
+Dysku „{}” już nie ma.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Dysk „{}” się zmienił lub zniknął: sprawdź i wybierz ponownie.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS działa teraz {}. Zainstaluj go na dysku tego komputera: będzie się stamtąd uruchamiał szybciej, a {} będzie można wyjąć.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Potrwa to kilka minut, potem wyjmij {} i uruchom ponownie.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Potrzebny jest dysk co najmniej {}. Przed wymazaniem zapytam.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Jeśli wybierzesz tylko wypróbowanie, żaden dysk nie będzie ruszany.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Z płyty CD instalowany jest system z płyty, bez Firefoksa i Wine.
+
+Scegli il disco
+Wybierz dysk
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Na dyskach z wolnym miejscem można zainstalować obok tego, co tam jest.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Wszystko na wybranym dysku zostanie wymazane.
+
+Non trovo dischi su cui installare justOS
+Nie znaleziono dysku, na którym można zainstalować justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Dysk, z którego działa justOS ({}), nie jest tu pokazany. Podłącz inny dysk: pojawi się sam.
+
+{} dischi: scorri per vederli tutti
+Dyski: {}, przewiń, by zobaczyć wszystkie
+
+Come installare justOS?
+Jak zainstalować justOS?
+
+Sul disco «{}» · {} · {}
+Na dysku „{}” · {} · {}
+
+Accanto a quello che c'è
+Obok tego, co tam jest
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Nic nie zostanie wymazane: justOS zajmie {} wolnego miejsca na dysku. Przy włączaniu wybierasz system do uruchomienia.
+
+Su tutto il disco
+Na całym dysku
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Dysk {}: wszystko zostanie wymazane i będzie na nim tylko justOS.
+
+Consigliato
+Zalecane
+
+Cancellare questo disco?
+Wymazać ten dysk?
+
+Questo disco {}.
+Ten dysk {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS zajmie {} wolnego miejsca na dysku, na własnej partycji: to, co tam jest, pozostaje nietknięte. Po restarcie otworzy się justOS; potem komputer uruchamia się jak zawsze, a justOS wybiera się z menu rozruchowego (F12, F11 lub Esc zaraz po włączeniu).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Jeśli przejdziesz dalej, wszystko na tym dysku zostanie usunięte na zawsze: pliki, zdjęcia, programy i inne systemy. Nie da się tego odzyskać.
+
+su «{}» · {}
+na „{}” · {}
+
+Passo {} di {}
+Krok {} z {}
+
+Lo sapevi?
+Czy wiesz, że…?
+
+Non spegnere il computer e non togliere {}.
+Nie wyłączaj komputera i nie wyjmuj: {}.
+
+justOS è installato
+justOS został zainstalowany
+
+il disco
+dysk
+
+Togli {} e riavvia: si aprirà justOS.
+Wyjmij {} i uruchom ponownie: otworzy się justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Wyjmij {} i uruchom ponownie: komputer uruchomi {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Potem komputer uruchamia się jak zawsze: aby włączyć justOS, wybierz go w menu rozruchowym, które zwykle otwiera się klawiszem F12, F11 lub Esc zaraz po włączeniu.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Jeśli znów uruchomi się {} lub justOS nie zostanie znaleziony, wybierz {} w menu rozruchowym komputera: zwykle otwiera je F12, F11 lub Esc zaraz po włączeniu.
+
+L'installazione non è riuscita
+Instalacja nie powiodła się
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Zawartość dysku pozostała nietknięta. Możesz spróbować ponownie.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Dysk {} został częściowo zapisany: jego zawartość przepadła i w tym stanie się nie uruchomi. Możesz spróbować ponownie.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Na dysku nic nie zapisano: jest taki jak przedtem.
+
+Cancella e installa
+Wymaż i zainstaluj
+
+Avanti
+Dalej
+
+Prova senza installare
+Wypróbuj bez instalowania
+
+Continua a provare
+Próbuj dalej
+
+Preparo il disco
+Przygotowywanie dysku
+
+Copio il sistema
+Kopiowanie systemu
+
+Copio le applicazioni
+Kopiowanie aplikacji
+
+Verifico la copia
+Weryfikacja kopii
+
+Ultimi ritocchi
+Ostatnie poprawki
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: nie można odczytać sektora {} (błąd {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: nie można zapisać sektora {} (błąd {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: dysk nie potwierdza zapisu (błąd {})
+
+è vuoto
+jest pusty
+
+contiene dati che justOS non riconosce
+zawiera dane, których justOS nie rozpoznaje
+
+Windows (cifrato con BitLocker)
+Windows (zaszyfrowany funkcją BitLocker)
+
+dati di justOS («{}»)
+dane justOS („{}”)
+
+dati che justOS non riconosce
+dane, których justOS nie rozpoznaje
+
+contiene solo una partizione di avvio
+zawiera tylko partycję rozruchową
+
+protetto da scrittura
+chroniony przed zapisem
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+sektory {}-bajtowe: na razie justOS instaluje się tylko na dyskach z sektorami 512 bajtów
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS użyje pierwszych 2,2 TB z {} dysku
+
+Disco senza nome
+Dysk bez nazwy
+
+l'immagine del sistema non ha un'intestazione valida
+obraz systemu nie ma prawidłowego nagłówka
+
+l'immagine del sistema è danneggiata
+obraz systemu jest uszkodzony
+
+manca {}, che serve all'avvio sicuro
+brakuje {}, potrzebnego do bezpiecznego rozruchu
+
+i caricatori del disco di avvio non sono validi
+programy rozruchowe dysku startowego są nieprawidłowe
+
+il disco di avvio non ha il caricatore BIOS di justOS
+dysk startowy nie ma programu rozruchowego BIOS justOS
+
+la partizione di avvio finisce prima
+partycja rozruchowa kończy się za wcześnie
+
+manca {}/{}: questa copia di justOS non sa installarsi
+brakuje {}/{}: ta kopia justOS nie może się zainstalować
+
+{}: i caricatori non sono validi
+{}: programy rozruchowe są nieprawidłowe
+
+il caricatore UEFI non è valido
+program rozruchowy UEFI jest nieprawidłowy
+
+un'installazione è già in corso
+instalacja już trwa
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} nie jest dyskiem, na którym można zainstalować justOS (dysk działającego systemu nigdy nim nie jest)
+
+{} non si può usare: {}
+{} nie można użyć: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: dysk za mały: potrzeba co najmniej {}
+
+la partizione di avvio non ha posto
+na partycji rozruchowej nie ma miejsca
+
+non riesco a staccare il volume {}: dal disco: {}
+nie można odłączyć woluminu {}: z dysku: {}
+
+inizio del disco
+początek dysku
+
+il disco è troppo piccolo
+dysk jest za mały
+
+partizione di avvio
+partycja rozruchowa
+
+controllo della partizione di avvio
+sprawdzanie partycji rozruchowej
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+odczytany program rozruchowy BIOS się nie zgadza: dysk ma problemy
+
+volume di sistema
+wolumin systemowy
+
+il volume scritto non si rilegge
+zapisanego woluminu nie można odczytać
+
+{}: riletto non è una cartella
+{}: po odczycie to nie jest folder
+
+{}: il collegamento riletto non corrisponde
+{}: odczytane dowiązanie się nie zgadza
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: plik odczytany z dysku się nie zgadza: dysk ma problemy
+
+controllo del volume
+sprawdzanie woluminu
+
+il controllo del volume scritto ha trovato {} problemi
+sprawdzanie zapisanego woluminu wykryło problemy: {}
+
+non riesco ad avviare l'installazione
+nie można rozpocząć instalacji
+
+il disco di avvio non ha la partizione EFI
+dysk startowy nie ma partycji EFI
+
+la partizione EFI esce dal disco
+partycja EFI wykracza poza dysk
+
+nella partizione EFI manca {}
+na partycji EFI brakuje {}
+
+{} non è valido
+{} jest nieprawidłowy
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+tablica partycji (GPT) dysku jest uszkodzona: nie zostanie ruszona
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+zapasowa kopia GPT się nie zgadza: najpierw napraw ją w Windows (lub programem do partycji)
+
+la GPT riletta non corrisponde: il disco ha problemi
+odczytana GPT się nie zgadza: dysk ma problemy
+
+il disco è protetto da scrittura
+dysk jest chroniony przed zapisem
+
+il disco ha settori da {} byte
+dysk ma sektory {}-bajtowe
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+dysk nie ma partycji EFI: to, co na nim jest, nie uruchamia się w trybie UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+brak wolnego miejsca na dysku: zrób je, zmniejszając partycję (w Windows: Zarządzanie dyskami, „Zmniejsz wolumin”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+wolne miejsce na dysku to {}, potrzeba co najmniej {}: zmniejsz partycję (w Windows: Zarządzanie dyskami, „Zmniejsz wolumin”)
+
+{} non è un disco su cui installare justOS
+{} nie jest dyskiem, na którym można zainstalować justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+kod potwierdzenia dla {} to nie {}: dysk się zmienił lub kod jest błędny
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS uruchomił się w trybie BIOS: uruchom ponownie i wybierz wpis UEFI nośnika USB
+
+la partizione EFI è sparita
+partycja EFI zniknęła
+
+la partizione EFI supera il limite LBA a 32 bit
+partycja EFI przekracza limit 32-bitowego LBA
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: na partycji EFI jest {} wolnego, potrzeba około {}
+
+la GPT del disco non ha più posti per una partizione
+w GPT dysku nie ma miejsca na kolejną partycję
+
+lo spazio libero esce dal disco
+wolne miejsce wykracza poza dysk
+
+controllo della partizione EFI
+sprawdzanie partycji EFI
+
+{} non si ritrova nella partizione EFI
+nie odnaleziono {} na partycji EFI
+
+{}: la dimensione riletta non corrisponde
+{}: odczytany rozmiar się nie zgadza
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+odczytany program rozruchowy UEFI się nie zgadza: dysk ma problemy
+
+{} riletto non corrisponde: il disco ha problemi
+odczytany {} się nie zgadza: dysk ma problemy
+
+i caricatori BIOS riletti non corrispondono
+odczytane programy rozruchowe BIOS się nie zgadzają
+
+BOOT.CTL riletto non corrisponde
+odczytany BOOT.CTL się nie zgadza
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+odczytany slot systemowy się nie zgadza: dysk ma problemy
+
+tabella delle partizioni
+tablica partycji
+
+l'MBR riletto non corrisponde: il disco ha problemi
+odczytany MBR się nie zgadza: dysk ma problemy
+
+voce di avvio
+wpis rozruchowy
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS jest zainstalowany, ale firmware nie przyjął wpisu rozruchowego ({}): uruchom go z menu rozruchowego, wybierając plik {}
+
+il disco «{}» è stato scollegato durante l'installazione
+dysk „{}” odłączono podczas instalacji
+
+{}: non è un nome 8.3
+{}: to nie jest nazwa 8.3
+
+la partizione di avvio è piena
+partycja rozruchowa jest pełna
+
+una partizione di avvio di {} MiB non può essere FAT16
+partycja rozruchowa {} MiB nie może być FAT16
+
+troppi file nella partizione di avvio
+za dużo plików na partycji rozruchowej
+
+la partizione di avvio non è FAT
+partycja rozruchowa nie jest FAT
+
+la partizione di avvio non è FAT16
+partycja rozruchowa nie jest FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT partycji rozruchowej się zapętla
+
+la FAT della partizione di avvio è danneggiata
+FAT partycji rozruchowej jest uszkodzona
+
+un file della partizione di avvio ha meno dati della sua dimensione
+plik na partycji rozruchowej ma mniej danych niż jego rozmiar
+
+{} non c'è nella partizione di avvio
+{} nie ma na partycji rozruchowej
+
+{} è una cartella
+{} to folder
+
+{}: non è un nome breve FAT
+{}: to nie jest krótka nazwa FAT
+
+la partizione EFI non è FAT32
+partycja EFI nie jest FAT32
+
+la partizione EFI ha settori da {} byte
+partycja EFI ma sektory {}-bajtowe
+
+la partizione EFI ha un settore di avvio non valido
+partycja EFI ma nieprawidłowy sektor rozruchowy
+
+la partizione EFI ha una catena di cluster che gira in tondo
+partycja EFI ma zapętlony łańcuch klastrów
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+partycja EFI nie ma dość ciągłego wolnego miejsca
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} już jest na partycji EFI, ale nie jest folderem
+
+{} c'è già nella partizione EFI
+{} już jest na partycji EFI
+
+la partizione EFI ha cartelle troppo annidate
+partycja EFI ma zbyt głęboko zagnieżdżone foldery
+
+{}: errore del disco ({})
+{}: błąd dysku ({})
+
+non c'è il volume di sistema
+brak woluminu systemowego
+
+il disco di sistema non c'è
+brak dysku systemowego
+
+il disco di sistema non ha settori da 512 byte
+dysk systemowy nie ma sektorów 512-bajtowych
+
+il disco di sistema non ha gli slot di justOS
+dysk systemowy nie ma slotów justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL jest uszkodzony
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL nie zgadza się z dyskiem
+
+questo sistema non è partito da uno slot
+ten system nie uruchomił się ze slotu
+
+lo slot in uso non ha un'intestazione valida
+używany slot nie ma prawidłowego nagłówka
+
+lo slot in uso è più grande del suo spazio
+używany slot jest większy niż jego miejsce
+
+lo slot in uso è danneggiato sul disco
+używany slot jest uszkodzony na dysku
+
+sto già cambiando gli slot di sistema
+sloty systemowe są już zmieniane
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+ten system nie uruchomił się ze slotu (CD lub dysk bez slotów)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+ta wersja jest jeszcze na próbie: spróbuj ponownie za kilka sekund
+
+non è un'immagine di sistema di justOS
+to nie jest obraz systemu justOS
+
+l'immagine di sistema è troncata
+obraz systemu jest obcięty
+
+l'immagine di sistema è danneggiata
+obraz systemu jest uszkodzony
+
+l'immagine ({}) non entra nello slot ({})
+obraz ({}) nie mieści się w slocie ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+slot odczytany z dysku się nie zgadza: dysk ma problemy
+
+l'intestazione dello slot non si rilegge
+nie można odczytać nagłówka slotu
+
+non c'è nessun cambio in attesa
+brak oczekującej zmiany
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+ta wersja jest jeszcze na próbie: jeśli nie zadziała, justOS sam wróci do poprzedniej
+
+nell'altro slot non c'è una versione che ha funzionato
+drugi slot nie ma działającej wersji
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Nowa wersja się nie uruchomiła: justOS wrócił do {}.
+
+Scegli la tastiera
+Wybierz klawiaturę
+
+Potrai cambiarla dopo nelle Impostazioni.
+Możesz to później zmienić w Ustawieniach.
+
+justOS cerca da solo la rete.
+justOS sam szuka sieci.
+
+Il tuo account
+Twoje konto
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Nazwa pojawia się na pulpicie. Hasło jest opcjonalne.
+
+Così il computer si chiama in casa e in rete.
+Nazwa komputera w domu i w sieci.
+
+Controlla che l'orologio sia giusto.
+Sprawdź, czy zegar pokazuje dobrą godzinę.
+
+Privacy e aggiornamenti
+Prywatność i aktualizacje
+
+Decidi che cosa può fare da solo.
+Zdecyduj, co może robić samodzielnie.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Motyw, rozmiar, pasek i tapetę można zmienić także później.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Sparuj telefon: pliki, powiadomienia i połączenia na komputerze.
+
+Scegli i profili
+Wybierz profile
+
+Anche più d'uno: i programmi si installano da soli.
+Można kilka: programy zainstalują się same.
+
+Aggiornamenti automatici
+Aktualizacje automatyczne
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Aplikacje aktualizują się same, bez pytania za każdym razem.
+
+Un breve suono quando appare la scrivania.
+Krótki dźwięk po pojawieniu się pulpitu.
+
+Widget sulla scrivania
+Widżety na pulpicie
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Powitanie, kalendarz i system; ułożysz je z menu pulpitu.
+
+Password debole: più lunga è meglio
+Słabe hasło: dłuższe jest lepsze
+
+Password discreta
+Przeciętne hasło
+
+Password buona
+Dobre hasło
+
+Nessuna risposta: il cavo è collegato?
+Brak odpowiedzi: czy kabel jest podłączony?
+
+Cerco la rete…
+Szukanie sieci…
+
+Iniziamo
+Zaczynajmy
+
+Inizia
+Rozpocznij
+
+Continua senza rete
+Kontynuuj bez sieci
+
+Salta
+Pomiń
+
+Prepariamo il computer in pochi passi.
+Skonfigurujmy komputer w kilku krokach.
+
+Ci vuole meno di un minuto.
+Zajmie to mniej niż minutę.
+
+Layout italiano
+Układ włoski
+
+Prova a scrivere qui
+Spróbuj pisać tutaj
+
+Scrivi qualcosa
+Napisz coś
+
+Ripeti la password
+Powtórz hasło
+
+Senza password: chiunque può aprire il computer.
+Bez hasła: każdy może otworzyć komputer.
+
+Le password non coincidono.
+Hasła nie są zgodne.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Litery bez znaków diakrytycznych, cyfry i łączniki. Widzą ją router, inne komputery i programy Linux.
+
+Anno
+Rok
+
+Ore
+Godziny
+
+Minuti
+Minuty
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Sprawdź godzinę: jeśli jest zła, popraw przyciskami + i -. Strefę czasową zmienisz w Ustawieniach.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Aplikacje ze Sklepu widzą tylko swój folder: gdy potrzebują więcej, proszą o zgodę (Ustawienia, Prywatność).
+
+Tutto pronto, {}!
+Wszystko gotowe, {}!
+
+Dispositivo
+Urządzenie
+
+Impostata
+Ustawione
+
+Nessuna rete
+Brak sieci
+
+Telefono
+Telefon
+
+Non abbinato
+Niesparowany
+
+Profili
+Profile
+
+Normali
+Zwykłe
+
+Resta in basso; le finestre si fermano sopra di lei.
+Zostaje na dole; okna kończą się nad nim.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Ustępuje oknu: wraca, gdy wskaźnik jest na dole.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Telefon szuka komputera w sieci domowej: podłącz kabel i wróć tutaj.
+
+Scrivi questo codice su «{}»
+Wpisz ten kod na „{}”
+
+Così il telefono sa che è proprio questo computer.
+Dzięki temu telefon wie, że to naprawdę ten komputer.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Tu trafiają pliki, powiadomienia i połączenia z telefonu.
+
+Apri JustOS Link sul telefono
+Otwórz JustOS Link na telefonie
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Stuknij „{}” na liście komputerów: pojawi się tu kod.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Możesz to też zrobić później, w Ustawieniach.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Nie znaleziono profili na dysku: jest tylko system podstawowy.
+
+Sempre incluso
+Zawsze w zestawie
+
+Niente da scaricare: è già tutto sul computer.
+Nic do pobrania: wszystko jest już na komputerze.
+
+1 programma si installerà da solo, in sottofondo.
+1 program zainstaluje się sam w tle.
+
+{} programmi si installeranno da soli, in sottofondo.
+Programy, które zainstalują się same w tle: {}.
+
+{} Appena c'è la rete.
+{} Gdy tylko pojawi się sieć.
+
+Manca il driver, oppure il computer non ne ha una.
+Brakuje sterownika lub komputer jej nie ma.
+
+Nessuna connessione
+Brak połączenia
+
+Internet funziona
+Internet działa
+
+Rete locale soltanto
+Tylko sieć lokalna
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Podłącz kabel sieciowy lub wybierz sieć Wi-Fi w Ustawieniach.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Możesz kontynuować bez sieci: połączysz ją później.
+
+Configurazione
+Konfiguracja
+
+Benvenuto
+Witamy
+
+Account
+Konto
+
+Profilo
+Profil
+
+Scrivi il tuo nome.
+Wpisz swoje imię.
+
+Le due password non sono uguali.
+Hasła nie są takie same.
+
+Dai un nome al computer.
+Nadaj komputerowi nazwę.
+
+Profili pronti
+Profile gotowe
+
+Un programma non si è installato
+Jeden program się nie zainstalował
+
+{} programmi non si sono installati
+Niezainstalowane programy: {}
+
+Installo {} di {}
+Instalowanie {} z {}
+
+In attesa: {} di {}
+Oczekiwanie: {} z {}
+
+manca il segno =
+brakuje znaku =
+
+order non è un numero
+order nie jest liczbą
+
+nome di pacchetto non valido: {}
+nieprawidłowa nazwa pakietu: {}
+
+id {} già usato
+id {} już użyty
+
+serve un solo profilo con required=yes
+potrzebny jest dokładnie jeden profil z required=yes
+
+Ricerca della rete…
+Szukanie sieci…
+
+Verifica della password…
+Sprawdzanie hasła…
+
+nome di rete non valido
+nieprawidłowa nazwa sieci
+
+rete non trovata
+nie znaleziono sieci
+
+serve la password
+potrzebne hasło
+
+tipo di rete non supportato
+nieobsługiwany typ sieci
+
+rifiutato dal router (stato {})
+odrzucone przez router (stan {})
+
+la scheda Wi-Fi si è fermata
+karta Wi-Fi przestała działać
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi wyłączone klawiszem komputera
+
+il router non risponde
+router nie odpowiada
+
+disconnesso dal router (motivo {})
+rozłączone przez router (powód {})
+
+il certificato del server non è quello atteso
+certyfikat serwera jest inny niż oczekiwany
+
+il server di autenticazione non risponde come dovrebbe
+serwer uwierzytelniania nie odpowiada jak należy
+
+un altro dispositivo audio è già collegato
+inne urządzenie audio jest już połączone
+
+il dispositivo non riceve audio (A2DP)
+urządzenie nie odbiera dźwięku (A2DP)
+
+il dispositivo non apre lo stream audio
+urządzenie nie otwiera strumienia audio
+
+il dispositivo non elenca i suoi stream (codice {})
+urządzenie nie podaje swoich strumieni (kod {})
+
+il dispositivo non apre lo stream (codice {})
+urządzenie nie otwiera strumienia (kod {})
+
+il controller non si collega (codice {})
+kontroler się nie łączy (kod {})
+
+il dispositivo non risponde: è acceso e vicino?
+urządzenie nie odpowiada: czy jest włączone i blisko?
+
+collegamento non riuscito (codice {})
+połączenie nieudane (kod {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+klucz odrzucony: urządzenie trzeba sparować ponownie
+
+associazione non riuscita (codice {})
+parowanie nieudane (kod {})
+
+il dispositivo si è scollegato
+urządzenie się rozłączyło
+
+cifratura non riuscita
+szyfrowanie nieudane
+
+il dispositivo non ha il servizio HID
+urządzenie nie ma usługi HID
+
+manca la mappa dei report HID
+brak mapy raportów HID
+
+mappa dei report illeggibile (codice {})
+nieczytelna mapa raportów (kod {})
+
+il dispositivo non manda input
+urządzenie nie wysyła sygnałów wejściowych
+
+il dispositivo non apre il canale
+urządzenie nie otwiera kanału
+
+il dispositivo rifiuta il canale
+urządzenie odrzuca kanał
+
+il dispositivo non configura il canale
+urządzenie nie konfiguruje kanału
+
+configurazione del canale rifiutata
+odrzucono konfigurację kanału
+
+il controller non accetta la ricerca
+kontroler nie przyjmuje wyszukiwania
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth jest zajęty inną operacją
+
+Bluetooth è spento
+Bluetooth jest wyłączony
+
+indirizzo non valido
+nieprawidłowy adres
+
+dispositivo non trovato: cercalo prima
+nie znaleziono urządzenia: najpierw je wyszukaj
+
+dispositivo non associato
+urządzenie niesparowane
+
+il dispositivo non risponde
+urządzenie nie odpowiada
+
+il dispositivo non vuole associarsi
+urządzenie nie chce się sparować
+
+conferma non valida
+nieprawidłowe potwierdzenie
+
+il dispositivo non regge la sicurezza richiesta
+urządzenie nie obsługuje wymaganych zabezpieczeń
+
+il dispositivo ha già troppe associazioni
+urządzenie ma już zbyt wiele sparowań
+
+i numeri non coincidono
+liczby się nie zgadzają
+
+la crittografia non funziona su questo sistema
+kryptografia nie działa w tym systemie
+
+chiave pubblica non valida
+nieprawidłowy klucz publiczny
+
+verifica della chiave non riuscita
+weryfikacja klucza nieudana
+
+il dispositivo non dà una chiave
+urządzenie nie podaje klucza
+
+cifratura non riuscita (codice {})
+szyfrowanie nieudane (kod {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+brak klucza: urządzenie trzeba sparować ponownie
+
+Password
+Hasło
+
+Router
+Router
+
+Monitor
+Monitor
+
+Privacy
+Prywatność
+
+Emoji
+Emoji
+
+Bus
+Bus
+
+Audio
+Audio
+
+Thread
+Wątki
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Skróty klawiszowe
+
+Mac
+Mac
+
+richiesta sconosciuta
+nieznane żądanie
+
+scarico {}%
+pobieranie {}%
+
+{}: solo indirizzi http e https
+{}: tylko adresy http i https
+
+archivio sconosciuto
+nieznane archiwum
+
+nessuno stream SBC libero sul dispositivo
+brak wolnego strumienia SBC na urządzeniu
+
+configurazione audio rifiutata (codice {})
+odrzucono konfigurację audio (kod {})
+
+collegamento audio perso
+utracono połączenie audio
+
+Cuffie Bluetooth
+Słuchawki Bluetooth
+
+autenticazione rifiutata (codice {})
+odmowa uwierzytelnienia (kod {})
+
+tempo scaduto
+upłynął limit czasu
+
+cifratura rifiutata (codice {})
+odmowa szyfrowania (kod {})
+
+collegamento perso
+utracono połączenie
+
+tastiera e mouse
+klawiatura i mysz
+
+cuffie o cassa
+słuchawki lub głośnik
+
+nessun adattatore Bluetooth
+brak karty Bluetooth
+
+risposta inattesa ({})
+nieoczekiwana odpowiedź ({})
+
+codice sbagliato
+błędny kod
+
+associazione rifiutata (codice {})
+odmowa parowania (kod {})
+
+chiave troppo corta
+klucz za krótki
+
+associazione annullata
+parowanie anulowane
+
+cifratura: tempo scaduto
+szyfrowanie: upłynął limit czasu
+
+nessun telefono connesso
+brak połączonego telefonu
+
+{} inviato
+{} wysłano
+
+{} ({} libera)
+{} ({} wolne)
+
+Batteria {}%{}
+Bateria {}%{}
+
+, collegata
+, podłączony
+
+Attivo (UEFI Secure Boot)
+Wł. (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nUrządzenie: {}\n
+
+senza driver
+bez sterownika
+
+Versione {}
+Wersja {}
+
+Dispositivo: {}
+Urządzenie: {}
+
+ · sola lettura
+ · tylko do odczytu
+
+{} dispositivi, 1 senza driver
+Urządzenia: {}, 1 bez sterownika
+
+{} dispositivi, {} senza driver
+Urządzenia: {}, bez sterownika: {}
+
+Nessun driver: {}
+Brak sterownika: {}
+
+Driver: {}
+Sterownik: {}
+
+Controllo…
+Sprawdzanie…
+
+Installa {}
+Zainstaluj {}
+
+Scarico… {}%
+Pobieranie… {}%
+
+Installo… {}%
+Instalowanie… {}%
+
+justOS {}, funzionante
+justOS {}, działa
+
+Associare {}?
+Sparować {}?
+
+I calcoli fatti compaiono qui:
+Tu pojawiają się obliczenia:
+
+Aggiungi (M+)
+Dodaj (M+)
+
+Sottrai (M−)
+Odejmij (M−)
+
+Richiama (MR)
+Przywołaj (MR)
+
+Santo Stefano
+Drugi dzień świąt
+
+{} alle {}
+{} o {}
+
+altri {}
+jeszcze {}
+
+stessa ora
+ta sama godzina
+
+tra {} min
+za {} min
+
+tra {} h
+za {} godz.
+
+tra {} h {} min
+za {} godz. {} min
+
+Qui · {}
+Tutaj · {}
+
+Posticipa ({} min)
+Drzemka ({} min)
+
+Fermo · {} giri
+Zatrzymany · okrążenia: {}
+
+I giri compaiono qui (L o Invio mentre corre).
+Tu pojawiają się okrążenia (L lub Enter w trakcie).
+
+Giro {}
+Okrążenie {}
+
+Suona alle {}:{}
+Dzwoni o {}:{}
+
+Scegli quanto e premi Avvia
+Wybierz czas i naciśnij Start
+
+Altro: 7:30, 90 o 1:15:00
+Inne: 7:30, 90 lub 1:15:00
+
+nessuna rete
+brak sieci
+
+ · batteria {}%{}
+ · bateria {}%{}
+
+{} (aggiornato)
+{} (zaktualizowano)
+
+Configuro…
+Konfigurowanie…
+
+Leggo i pacchetti…
+Czytanie pakietów…
+
+altri pacchetti
+inne pakiety
+
+Memoria insufficiente.
+Za mało pamięci.
+
+Preparo…
+Przygotowywanie…
+
+Installare «{}»?
+Zainstalować „{}”?
+
+Versione {} · occupa {}
+Wersja {} · zajmuje {}
+
+Rimovibile (USB)
+Wymienny (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partycje: {}
+
+{}: espulso, puoi scollegarlo
+{}: wysunięto, możesz odłączyć
+
+Documento PDF
+Dokument PDF
+
+Programma Windows
+Program Windows
+
+Pacchetto Debian
+Pakiet Debiana
+
+Invio apre · Spazio chiude
+Enter otwiera · Spacja zamyka
+
+Cerco…
+Szukanie…
+
+{} trovati…
+Znaleziono: {}…
+
+1 risultato
+1 wynik
+
+{} risultati
+Wyniki: {}
+
+1 elemento
+1 element
+
+{} elementi
+Elementy: {}
+
+Installazione finita.
+Instalacja zakończona.
+
+{} app · {} programmi
+Aplikacje: {} · programy: {}
+
+{} app aperte · {} programmi · {} thread
+Otwarte aplikacje: {} · programy: {} · wątki: {}
+
+1 disco
+1 dysk
+
+{} dischi
+Dyski: {}
+
+Terminare «{}»?
+Zakończyć „{}”?
+
+1 minuto
+1 minuta
+
+{} ore e {} minuti
+{} godz. i {} min
+
+{} minuti
+{} min
+
+Nessun brano contiene «{}».
+Żaden utwór nie zawiera „{}”.
+
+Ultimi 7 giorni
+Ostatnie 7 dni
+
+Ultimi 30 giorni
+Ostatnie 30 dni
+
+Nessuna nota contiene «{}».
+Żadna notatka nie zawiera „{}”.
+
+Salvataggio…
+Zapisywanie…
+
+Eliminare «{}»?
+Usunąć „{}”?
+
+Salvato: {}
+Zapisano: {}
+
+ — modificato
+ — zmodyfikowany
+
+{} × {} pixel
+{} × {} pikseli
+
+Aggiunta alle Preferite
+Dodano do ulubionych
+
+Tolta dalle Preferite
+Usunięto z ulubionych
+
+1 foto
+1 zdjęcie
+
+{} foto
+Zdjęcia: {}
+
+Immagine {}
+Obraz {}
+
+Indirizzo IP
+Adres IP
+
+Rete e Wi-Fi
+Sieć i Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Nie znaleziono karty Wi-Fi.
+
+Connessa · {}
+Połączono · {}
+
+{} · conosciuta
+{} · znana
+
+Nessuna scheda audio trovata.
+Nie znaleziono karty dźwiękowej.
+
+Scarico justOS {}
+Pobieranie justOS {}
+
+Installo justOS {}
+Instalowanie justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Nie znaleziono karty Bluetooth.
+
+Nessun dispositivo.
+Brak urządzeń.
+
+Quelli associati e quelli trovati compaiono qui.
+Tu pojawiają się sparowane i znalezione urządzenia.
+
+Nessuna app l'ha chiesto.
+Żadna aplikacja o to nie prosiła.
+
+Monitor {}
+Monitor {}
+
+Spengo…
+Wyłączanie…
+
+Accendo…
+Włączanie…
+
+Trovati {} dispositivi
+Znalezione urządzenia: {}
+
+Associo…
+Parowanie…
+
+Collego…
+Łączenie…
+
+Scollego…
+Rozłączanie…
+
+Dimentico…
+Zapominanie…
+
+Nessuna impostazione trovata.
+Nie znaleziono ustawień.
+
+1 completato
+1 ukończone
+
+{} completati
+Ukończone: {}
+
+Tra 7 giorni
+Za 7 dni
+
+Processore, memoria, versione
+Procesor, pamięć, wersja
+
+oggi alle {}:{}
+dziś o {}:{}
+
+{}/{} alle {}:{}
+{}/{} o {}:{}
+
+{} installata
+Zainstalowano: {}
+
+Ultimo controllo: {}
+Ostatnie sprawdzenie: {}
+
+Versione {} (prima {})
+Wersja {} (poprzednio {})
+
+Scarico…
+Pobieranie…
+
+{} rimossa
+Usunięto: {}
+
+Ultima versione {}
+Najnowsza wersja {}
+
+Vuoi installarla?
+Czy chcesz ją zainstalować?
+
+justOS e justScript
+justOS i justScript
+
+Scrivi qui…
+Pisz tutaj…
+
+Senza titolo.txt
+Bez tytułu.txt
+
+1 sostituzione
+1 zamiana
+
+{} sostituzioni
+Zamiany: {}
+
+{} trovati
+Znaleziono: {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Wiersz {}, kolumna {} · {} {} · {} {} · {} {}
+
+Trova…
+Znajdź…
+
+Sostituisci…
+Zamień…
+
+{} — modificato
+{} — zmodyfikowany
+
+Immagine PNG
+Obraz PNG
+
+Immagine JPEG
+Obraz JPEG
+
+Immagine GIF
+Obraz GIF
+
+Immagine QOI
+Obraz QOI
+
+{} × {} pixel · 
+{} × {} pikseli · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Menedżer zadań (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Historia schowka (Win+V)
+
+Programmi .exe
+Programy .exe
+
+Dischi NTFS e chiavette
+Dyski NTFS i pendrive'y
+
+sito web
+strona internetowa
+
+memoria insufficiente
+za mało pamięci
+
+circa 1 minuto
+około 1 minuty
+
+circa {} minuti
+około {} min
+
+1 elemento eliminato.
+Usunięto 1 element.
+
+{} elementi eliminati.
+Usunięte elementy: {}.
+
+Modifica i widget…
+Edytuj widżety…
+
+Just+Sinistra, Destra
+Just+Lewo, Prawo
+
+Ingrandisci, ripristina
+Maksymalizuj, przywróć
+
+Negozio…
+Sklep…
+
+Desktop e finestre (F3)
+Pulpity i okna (F3)
+
+Riavvia…
+Uruchom ponownie…
+
+Spegni…
+Wyłącz…
+
+{} righe
+Wiersze: {}
+
+Invio incolla · Canc toglie
+Enter wkleja · Del usuwa
+
+{} copiato negli appunti.
+Skopiowano do schowka: {}.
+
+1 app
+1 aplikacja
+
+{} app
+Aplikacje: {}
+
+1 notifica · {}
+1 powiadomienie · {}
+
+{} notifiche · {}
+Powiadomienia: {} · {}
+
+PIN errato
+Błędny PIN
+
+1 notifica
+1 powiadomienie
+
+{} notifiche
+Powiadomienia: {}
+
+I miei dispositivi
+Moje urządzenia
+
+Nessun adattatore Wi-Fi
+Brak karty Wi-Fi
+
+Nessun adattatore Bluetooth
+Brak karty Bluetooth
+
+Aggiorno i programmi Windows
+Aktualizowanie programów Windows
+
+Preparo i programmi Windows
+Przygotowywanie programów Windows
+
+«{}» e altri {}
+„{}” i jeszcze {}
+
+Puoi riprovare ({})
+Możesz spróbować ponownie ({})
+
+Annullo…
+Anulowanie…
+
+Ultimi ritocchi…
+Ostatnie poprawki…
+
+{} rimasti
+Pozostało: {}
+
+Verso {}
+Do: {}
+
+Sveglia · {}
+Alarm · {}
+
+Posticipa (9 min)
+Drzemka (9 min)
+
+Chiavetta · {}
+Pendrive · {}
+
+1 aggiornamento
+1 aktualizacja
+
+{} aggiornamenti
+Aktualizacje: {}
+
+Liberi {}
+Wolne: {}
+
+{} espulsa
+Wysunięto: {}
+
+Ora puoi scollegarla.
+Możesz teraz odłączyć.
+
+Rete {}
+Sieć {}
+
+{} liberi
+{} wolne
+
+Altre {}
+Jeszcze {}
+
+I prossimi eventi
+Nadchodzące wydarzenia
+
+dalla chiavetta USB
+z pendrive'a
+
+dalla chiavetta
+z pendrive'a
+
+dalla scheda
+z karty
+
+nessuna partizione
+brak partycji
+
+1 partizione
+1 partycja
+
+{} partizioni
+partycje: {}
+
+Mancano circa {} minuti
+Pozostało około {} min
+
+scheda SD
+karta SD
+
+Installa justOS sul computer
+Zainstaluj justOS na komputerze
+
+{} · {} · {} liberi
+{} · {} · {} wolne
+
+Installare accanto?
+Zainstalować obok?
+
+Installo justOS
+Instalowanie justOS
+
+Installa justOS
+Zainstaluj justOS
+
+Rete cablata {}
+Sieć przewodowa {}
+
+Rete cablata · {}
+Sieć przewodowa · {}
+
+Connesso · indirizzo {} (DHCP)
+Połączono · adres {} (DHCP)
+
+Lingua: Italiano
+Język: włoski
+
+Password (facoltativa)
+Hasło (opcjonalne)
+
+Sfondo · {}
+Tapeta · {}
+
+Controllo Internet…
+Sprawdzanie internetu…
+
+partizione EFI
+partycja EFI
+
+{}: percorso vuoto
+{}: pusta ścieżka
+
+swap Linux
+swap Linux
+
+dati ({} «{}»)
+dane ({} „{}”)
+
+dati ({})
+dane ({})
+
+contiene {}
+zawiera: {}
+
+contiene {} e {}
+zawiera: {} i {}
+
+troppo piccolo: servono almeno {}
+za mały: potrzeba co najmniej {}
+
+caricatore BIOS
+program rozruchowy BIOS
+
+Connessione…
+Łączenie…
+
+atteso {}
+oczekiwano {}
+
+inviarti notifiche
+wysyłanie Ci powiadomień
+
+Disco {}:
+Dysk {}:
+
+GitHub ha risposto {}
+GitHub odpowiedział: {}
+
+riga {}: {}
+wiersz {}: {}
+
+{} senza valore
+{} bez wartości
+
+{} ripetuto
+{} powtórzone
+
+order ripetuto
+order powtórzone
+
+required ripetuto
+required powtórzone
+
+funzione sconosciuta: {}
+nieznana funkcja: {}
+
+chiave sconosciuta: {}
+nieznany klucz: {}
+
+manca {}
+brakuje {}
+
+password errata
+błędne hasło
+
+segnale perso
+utracono sygnał
+
+Lingua
+Język
+
+Menu, finestre e app di justOS
+Menu, okna i aplikacje justOS
+
+Lingua cambiata
+Zmieniono język
+
+\nDischi:\n
+\nDyski:\n
+
+\nDispositivi:\n
+\nUrządzenia:\n
+
+Chiedo a GitHub l'ultima versione.
+Sprawdzanie najnowszej wersji na GitHubie.
+
+Torna a Privacy
+Wróć do Prywatności
+
+Programmi Linux e Windows dai progetti open source
+Programy Linux i Windows z projektów open source
+
+Just+Spazio
+Just+Spacja
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} B
+
+required vale yes o no
+required musi mieć wartość yes lub no
+
+Salvata in Immagini › Rullino
+Zapisano w Obrazy › Z aparatu
+
+In corso · {} giri
+Trwa · okrążenia: {}
+
+ in carica
+ ładowanie
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Umieść obrazy (PNG, JPEG, GIF, QOI) w folderze Obrazy, na Pulpicie lub w Pobranych.
+
+In rete: {}
+W sieci: {}
+
+Salvata in Musica › Registrazioni
+Zapisano w Muzyka › Nagrania
+
+Installazione in corso…
+Instalowanie…
+
+Riavvia in Windows
+Uruchom ponownie w Windows
+
+1 in pausa
+1 wstrzymany
+
+In pausa · {}
+Wstrzymane · {}
+
+in carica
+ładowanie
+
+Benvenuto in justOS
+Witamy w justOS
+
+Nome in rete: {}
+Nazwa w sieci: {}
+
+connessa
+połączona
+
+assente
+brak
+
+Layout tedesco
+Układ niemiecki
+
+Condividi
+Udostępnij
+
+In attesa…
+Oczekiwanie…
+
+Da accettare
+Do przyjęcia
+
+Invio…
+Wysyłanie…
+
+Inviato
+Wysłano
+
+Ricevuto
+Odebrano
+
+Rifiutato
+Odrzucono
+
+Nessuna rete: collegati a una rete per condividere
+Brak sieci: połącz się z siecią, aby udostępniać
+
+Visibile come
+Widoczny jako
+
+Nascosto: gli altri non vedono questo computer
+Ukryty: inni nie widzą tego komputera
+
+Scegli un file, poi un dispositivo. O il contrario.
+Wybierz plik, potem urządzenie. Albo odwrotnie.
+
+Scegli file
+Wybierz plik
+
+{} file pronti da inviare
+Pliki gotowe do wysłania: {}
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Szukanie urządzeń w pobliżu… Otwórz JustShare na telefonie lub innym komputerze z justOS w tej samej sieci.
+
+Computer
+Komputer
+
+Testo
+Tekst
+
+Codice {} {}
+Kod {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare na Androida i przeglądarkę: share.justapps.it
+
+vuole condividere un testo
+chce udostępnić tekst
+
+vuole condividere un file
+chce udostępnić plik
+
+vuole condividere {} file
+chce udostępnić pliki: {}
+
+e altri {}
+i jeszcze {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Przyjmij tylko, gdy drugie urządzenie pokazuje ten sam kod. Pliki trafiają do Pobranych.
+
+Rifiuta
+Odrzuć
+
+Accetta
+Przyjmij
+
+VICINI
+W POBLIŻU
+
+TRASFERIMENTI
+TRANSFERY
+
+{} vuole inviarti {}
+{} chce Ci wysłać {}
+
+{} da {} è in Scaricati
+{} od {} jest w Pobranych
+
+{} file da {} sono in Scaricati
+Pliki ({}) od {} są w Pobranych
+
+Testo da {} copiato negli appunti
+Tekst od {} skopiowano do schowka
+
+annullato
+anulowano
+
+interrotto
+przerwano
+
+non raggiungibile
+nieosiągalny
+
+Cambia
+Zmień
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Aby odzyskać Firefoksa: deb get firefox-esr w Terminalu
+
+Ricevuto {} in Scaricati
+Odebrano {} w Pobranych
+
+Layout persiano
+Układ perski
+
+Tastiera persiana
+Klawiatura perska
+
+Tastiera inglese
+Klawiatura angielska
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Piszesz literami łacińskimi: Alt+Shift wraca do perskich
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Piszesz po persku: Alt+Shift przełącza na litery łacińskie
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+dysk ma partycje starego typu (MBR), nie GPT
+
+altri dati
+inne dane
+
+Accanto a quello che c'è: non si può
+Obok tego, co tam jest: niemożliwe
+
+Resta com'è: {}
+Zostaje bez zmian: {}
+
+justOS prende {} di spazio libero
+justOS zajmie {} wolnego miejsca
+
+Linux (cifrato con LUKS)
+Linux (zaszyfrowany przez LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD lub Linux (ZFS)
+
+Converti
+Konwertuj
+
+Azioni
+Działania
+
+Dimezza
+Zmniejsz o połowę
+
+Specchia
+Odbij
+
+Bianco e nero
+Czarno-białe
+
+Quadrata
+Kwadrat
+
+Estrai
+Wypakuj
+
+Comprimi
+Kompresuj
+
+Copia percorso
+Kopiuj ścieżkę
+
+compressa
+skompresowany
+
+ruotata
+obrócony
+
+specchiata
+odbity
+
+quadrata
+kwadratowy
+
+bianco e nero
+czarno-biały
+
+dimezzata
+zmniejszony o połowę
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Stuknij Shift, by konwertować, Ctrl: narzędzia, Alt: działania
+
+Niente per questi file
+Nic dla tych plików
+
+Percorso copiato
+Skopiowano ścieżkę
+
+Non c'è abbastanza memoria.
+Za mało pamięci.
+
+il file non c'è più
+plik już nie istnieje
+
+{} è nel cestino.
+Przeniesiono do Kosza: {}.
+
+{} elementi sono nel cestino.
+Elementy przeniesione do Kosza: {}.
+
+{} ha una copia accanto.
+Obok utworzono kopię: {}.
+
+{} copie accanto agli originali.
+Kopie obok oryginałów: {}.
+
+Fatto: {}
+Gotowe: {}
+
+Fatti {} file.
+Utworzone pliki: {}.
+
+l'audio non si legge
+nie można odczytać dźwięku
+
+è troppo lungo per la memoria libera
+jest za długi na dostępną pamięć
+
+il volume è già al massimo
+głośność jest już maksymalna
+
+non c'è testo da leggere
+nie ma tekstu do odczytania
+
+è già compatta così
+bardziej nie da się zmniejszyć
+
+la foto è troppo grande
+zdjęcie jest za duże
+
+la foto non si legge, o è troppo grande
+zdjęcia nie można odczytać lub jest za duże
+
+è troppo grande per la memoria libera
+jest za duży na dostępną pamięć
+
+ci sono troppe cartelle una dentro l'altra
+za dużo folderów jeden w drugim
+
+non è un archivio che si legge, o è troppo grande
+to nie jest czytelne archiwum lub jest za duże
+
+Volume al massimo
+Maksymalna głośność
+
+Crea una copia
+Utwórz kopię
+
+ora
+teraz
+
+Troppe schede aperte
+Za dużo otwartych kart
+
+Un programma è in corso: chiudi ancora per fermarlo
+Program działa: zamknij ponownie, aby go zatrzymać
+
+Nuovo file
+Nowy plik
+
+Serve un browser: Point è nel Negozio.
+Potrzebna przeglądarka: Point jest w Sklepie.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Wklej link magnet lub szukaj darmowych filmów, muzyki i książek
+
+La ricerca non risponde.
+Wyszukiwanie nie odpowiada.
+
+La ricerca risponde con l'errore {}.
+Wyszukiwanie odpowiada błędem {}.
+
+La ricerca non risponde: {}
+Wyszukiwanie nie odpowiada: {}
+
+Cerco chi ce l'ha… · {} connessi
+Szukanie, kto to ma… · połączonych: {}
+
+Controllo i file · {}
+Sprawdzanie plików · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} godz.
+
+Finito · {}
+Ukończono · {}
+
+Nessun download
+Brak pobranych
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Wklej link magnet lub otwórz plik .torrent: pliki trafią do Pobranych.
+
+Libro
+Książka
+
+Programma
+Program
+
+Scarica
+Pobierz
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Wyszukiwanie przegląda Internet Archive, bibliotekę wolnych dzieł.
+
+Apri Scaricati
+Otwórz Pobrane
+
+Torna ai download
+Wróć do pobierania
+
+Dall'Internet Archive: materiale libero, per nome.
+Z Internet Archive: wolne dzieła, po nazwie.
+
+Scarica solo ciò che hai il diritto di avere.
+Pobieraj tylko to, do czego masz prawo.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point to przeglądarka justOS: lekka i bez reklam. Firefox jest w Sklepie.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Pełna przeglądarka, dla stron wymagających JavaScriptu.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR otwiera każdą stronę: wideo, pocztę, bank. Jest cięższy niż Point, przeglądarka justOS: używaj go dla stron, których Point nie wyświetli. Aby też linki otwierać w Firefoksie: Ustawienia › Aplikacje domyślne.
+
+Apre i programmi per Windows (.exe e .msi).
+Otwiera programy Windows (.exe i .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Z Wine dwuklik na pliku .exe lub .msi otwiera program lub jego instalator. To Wine z Debiana, tylko dla programów 64-bitowych: niektóre duże programy się nie uruchamiają, a gry 3D są wolne.
+
+Un disegno al volo, o due frecce su una schermata.
+Szybki rysunek lub dwie strzałki na zrzucie ekranu.
+
+Sfoglia, ordina e ritocca le foto.
+Przeglądaj, porządkuj i poprawiaj zdjęcia.
+
+Sviluppa le foto RAW, come Lightroom.
+Wywołuj zdjęcia RAW, jak w Lightroomie.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable kataloguje i wywołuje zdjęcia RAW bez zmieniania oryginałów. Wymaga komputera z co najmniej 4 GB pamięci.
+
+Lo sviluppo dei RAW, nei dettagli.
+Wywoływanie RAW w każdym szczególe.
+
+Sceglie un colore e ne dà il codice.
+Wybierz kolor i poznaj jego kod.
+
+Guarda, confronta e gestisce i caratteri.
+Przeglądaj, porównuj i zarządzaj czcionkami.
+
+Scrive documenti, leggerissimo.
+Pisz dokumenty, bardzo lekko.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord pisze listy i dokumenty oraz otwiera pliki .doc i .odt, na komputerach, dla których LibreOffice jest za ciężki.
+
+La contabilità di casa o di una piccola impresa.
+Księgowość domu lub małej firmy.
+
+Le spese di casa, con grafici chiari.
+Wydatki domowe z czytelnymi wykresami.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank zapisuje przychody i wydatki i pokazuje, gdzie idą pieniądze. Importuje pliki z banku (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Notatki połączone ze sobą, jak w wiki.
+
+Unisce, divide e riordina i PDF.
+Łącz, dziel i porządkuj PDF.
+
+L'albero genealogico di famiglia.
+Drzewo genealogiczne rodziny.
+
+La posta elettronica, veloce e leggera.
+Poczta e-mail, szybka i lekka.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail czyta skrzynki IMAP i POP i uruchamia się w mgnieniu oka, nawet na starych komputerach.
+
+Le notizie dei siti che segui (RSS).
+Wiadomości ze śledzonych stron (RSS).
+
+Sistema titoli e copertine della musica.
+Popraw tytuły i okładki muzyki.
+
+Converte la musica in un altro formato.
+Konwertuj muzykę na inny format.
+
+Confronta file e cartelle, fianco a fianco.
+Porównuj pliki i foldery obok siebie.
+
+Guarda e cambia i byte di un file.
+Przeglądaj i zmieniaj bajty pliku.
+
+La storia di un progetto Git, a colori.
+Historia projektu Git w kolorach.
+
+Apre e modifica i database SQLite.
+Otwieraj i edytuj bazy danych SQLite.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, od łatwego do bardzo trudnego.
+
+Il campo minato.
+Saper.
+
+Il solitario con le tessere del mahjong.
+Pasjans z płytkami mahjonga.
+
+Gli scacchi, contro il computer o un amico.
+Szachy przeciwko komputerowi lub znajomemu.
+
+I blocchi che cadono.
+Spadające klocki.
+
+Il serpente che mangia e cresce.
+Wąż, który je i rośnie.
+
+Forza quattro.
+Cztery w rzędzie.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Przesuwaj klocki i uwolnij właściwy.
+
+Svuota la tavola a gruppi di colore.
+Oczyść planszę grupami kolorów.
+
+Le versioni del tuo codice.
+Wersje Twojego kodu.
+
+Il linguaggio Python 3.
+Język Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript poza przeglądarką, z npm.
+
+I compilatori C e C++.
+Kompilatory C i C++.
+
+Il linguaggio Go.
+Język Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Język Rust, ten sam co w justOS.
+
+Il linguaggio Ruby.
+Język Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Język PHP z małym serwerem.
+
+Un database in un solo file.
+Baza danych w jednym pliku.
+
+L'editor Vim, rifatto.
+Edytor Vim w nowej wersji.
+
+Processi e memoria, nel Terminale.
+Procesy i pamięć w Terminalu.
+
+Più terminali in uno.
+Kilka terminali w jednym.
+
+Due cartelle affiancate, nel Terminale.
+Dwa foldery obok siebie, w Terminalu.
+
+Apre e crea archivi 7z, zip e molti altri.
+Otwieraj i twórz archiwa 7z, zip i wiele innych.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+W Terminalu: 7z x archive.7z otwiera, 7z a new.7z folder tworzy.
+
+Copia solo ciò che è cambiato.
+Kopiuj tylko to, co się zmieniło.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF z Terminala: łącz, dziel, usuwaj hasło.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Przykład: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Odczytuj tekst z obrazów (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Przykład: tesseract photo.png text -l ita zapisuje to, co widać na zdjęciu, do text.txt.
+
+I dati nascosti nelle foto.
+Dane ukryte w zdjęciach.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg podaje aparat, datę i miejsce; exiftool -all= photo.jpg je usuwa.
+
+Scarica video e audio da molti siti.
+Pobieraj wideo i dźwięk z wielu stron.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Przykład: yt-dlp adres. Pobieraj tylko to, do czego masz prawo.
+
+Cosa c'è sulla tua rete.
+Co jest w Twojej sieci.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap wyświetla komputery i otwarte porty. Używaj tylko we własnych sieciach lub za zgodą.
+
+Entra in un altro computer (SSH).
+Wejdź na inny komputer (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh nazwa@komputer otwiera terminal na innym komputerze; scp kopiuje tam pliki.
+
+Il tuo computer in una schermata.
+Twój komputer na jednym ekranie.
+
+La pioggia di Matrix nel Terminale.
+Deszcz z Matrixa w Terminalu.
+
+Il browser di justOS: leggero e senza pubblicità.
+Przeglądarka justOS: lekka i bez reklam.
+
+Crea
+Utwórz
+
+Metti
+Dodaj
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Przeciągnij widżet, aby przesunąć go na pulpicie. Tu tworzysz własne: tekst, odliczanie, plik, czas.
+
+Calendario, sistema, note e i tuoi
+Kalendarz, system, notatki i Twoje
+
+Nuovo widget
+Nowy widżet
+
+Cosa mostra
+Co pokazuje
+
+Il testo in grande
+Duży tekst
+
+Il giorno: 30/6/2027
+Dzień: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Plik: /home/Documenti/lista.txt
+
+Simbolo
+Symbol
+
+Un clic apre
+Kliknięcie otwiera
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Aplikacja, adres lub plik. Puste: nic
+
+Il widget non si può scrivere sul disco
+Nie można zapisać widżetu na dysku
+
+Vacanze
+Wakacje
+
+calendario
+kalendarz
+
+Data
+Data
+
+Conto alla rovescia
+Odliczanie
+
+File di testo
+Plik tekstowy
+
+Scrivi il testo da mostrare
+Wpisz tekst do wyświetlenia
+
+Scrivi una data, per esempio 30/6/2027
+Wpisz datę, np. 30/6/2027
+
+Questo file non c'è
+Ten plik nie istnieje
+
+giorno che manca
+dzień do końca
+
+giorni che mancano
+dni do końca
+
+giorno passato
+dzień temu
+
+giorni passati
+dni temu
+
+di memoria in uso
+pamięci w użyciu
+
+liberi
+wolne
+
+Creato da te
+Utworzone przez Ciebie
+
+Non c'è un'app che si chiama {}
+Nie ma aplikacji o nazwie {}
+
+dice a un SSD quali blocchi sono liberi
+informuje SSD, które bloki są wolne
+
+Fa parte di justOS: non si può eliminare.
+To część justOS: nie można usunąć.
+
+«{}» è aperta: chiudila e riprova.
+„{}” jest otwarta: zamknij ją i spróbuj ponownie.
+
+Non disinstallata: {}
+Nie odinstalowano: {}
+
+Disinstallata, con {} di dati.
+Odinstalowano, razem z {} danych.
+
+Disinstallata.
+Odinstalowano.
+
+Si apre il suo programma di disinstallazione.
+Otwiera się jej deinstalator.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Usunięto skrót: pliki nadal są na dysku C: w Wine.
+
+Elimina app
+Usuń aplikację
+
+Spostare «{}» nel Cestino?
+Przenieść „{}” do Kosza?
+
+Spostare {} app nel Cestino?
+Przenieść aplikacje ({}) do Kosza?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Zostanie odinstalowana przy opróżnianiu Kosza. Do tego czasu można ją przywrócić.
+
+Elimina anche i suoi dati
+Usuń też jej dane
+
+Impostazioni, salvataggi e cache
+Ustawienia, zapisy i cache
+
+Nessun dato trovato
+Nie znaleziono danych
+
+Impostazioni, salvataggi e cache: {}
+Ustawienia, zapisy i cache: {}
+
+Questa app non è più installata.
+Ta aplikacja nie jest już zainstalowana.
+
+Conferma nella finestra che si è aperta.
+Potwierdź w otwartym oknie.
+
+Rimetti a posto
+Przywróć
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Pobiera przez BitTorrent: linki magnet i pliki .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+Zainstaluj Torrent ze Sklepu, aby to otworzyć.
+
+I siti vedono questo PC come
+Strony widzą ten PC jako
+
+Dal prossimo avvio del browser
+Od następnego uruchomienia przeglądarki
+
+Cerca o indirizzo
+Szukaj lub wpisz adres
+
+Ricarica
+Odśwież
+
+Segnalibro
+Zakładka
+
+Segnalibri
+Zakładki
+
+Apri con un altro browser
+Otwórz w innej przeglądarce
+
+Schede
+Karty
+
+Chiudi scheda
+Zamknij kartę
+
+Elementi bloccati: {}
+Zablokowane elementy: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Lekki internet: reklamy blokowane przed wczytaniem.
+
+Nessun segnalibro
+Brak zakładek
+
+Apri una pagina e premi la stella.
+Otwórz stronę i naciśnij gwiazdkę.
+
+Nessuna pagina visitata
+Brak odwiedzonych stron
+
+Cancella cronologia
+Wyczyść historię
+
+Mostra altro
+Pokaż więcej
+
+Mostra tutto
+Pokaż wszystko
+
+Esegue gli script delle pagine
+Uruchamia skrypty stron
+
+JavaScript non è disponibile su questo sistema.
+JavaScript nie jest dostępny w tym systemie.
+
+Estensioni
+Rozszerzenia
+
+Blocco pubblicità
+Blokada reklam
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reklamy, trackery i banery o ciasteczkach
+
+Aggiungi le tue in {}
+Dodaj własne w {}
+
+Caricamento…
+Wczytywanie…
+
+Impossibile aprire la pagina
+Nie można otworzyć strony
+
+È un file, non una pagina.
+To plik, nie strona.
+
+Salva in Scaricati
+Zapisz w Pobranych
+
+Salvato in Scaricati: {}
+Zapisano w Pobranych: {}
+
+Cerca nella pagina
+Znajdź na stronie
+
+Solo il testo
+Tylko tekst
+
+Tutta la pagina
+Pełna strona
+
+Risultati: {}
+Wyniki: {}
+
+Niente da leggere
+Nic do czytania
+
+Questa pagina non ha testo da leggere.
+Na tej stronie nie ma czytelnego tekstu.
+
+Il server ha risposto con l'errore {}.
+Serwer odpowiedział błędem {}.
+
+Point non apre i link {}:
+Point nie otwiera linków {}:
+
+Schede in alto
+Karty na górze
+
+Schede di lato
+Karty z boku
+
+In una riga sopra la pagina, non nella barra laterale
+W rzędzie nad stroną, nie na pasku bocznym
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Komputer to widzi, ale nie odpowiada przy odczycie. Spróbuj innego portu.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Komputer to widzi, ale nie ma na tym formatu znanego justOS.
+
+Barra laterale
+Pasek boczny
+
+Hello
+Cześć
+
+giorno {} di 365
+dzień {} z 365
+
+Mancano
+Pozostało
+
+{} giorni
+{} dni
+
+Messaggio
+Wiadomość
+
+Riapri la scheda chiusa
+Otwórz zamkniętą kartę
+
+Salva la pagina
+Zapisz stronę
+
+Trova nella pagina
+Znajdź na stronie
+
+Vista lettura
+Widok czytania
+
+Rimpicciolisci
+Pomniejsz
+
+Pagina iniziale
+Strona startowa
+
+Impostazioni di Point
+Ustawienia Point
+
+Ci sono già 8 schede: chiudine una.
+Jest już 8 kart: zamknij jedną.
+
+Aggiunta ai segnalibri
+Dodano do zakładek
+
+Tolta dai segnalibri
+Usunięto z zakładek
+
+Niente apre questo collegamento.
+Nic nie otwiera tego linku.
+
+Sto scaricando…
+Pobieranie…
+
+Non scaricato: errore {}
+Nie pobrano: błąd {}
+
+Non scaricato: {}
+Nie pobrano: {}
+
+In Scaricati:
+W Pobranych:
+
+Dati dei siti cancellati
+Wyczyszczono dane stron
+
+Copia l'indirizzo del collegamento
+Kopiuj adres linku
+
+Scarica il collegamento
+Pobierz link
+
+Apri l'immagine
+Otwórz obraz
+
+Salva l'immagine
+Zapisz obraz
+
+Cerca il testo sul web
+Szukaj tekstu w sieci
+
+Cerca o scrivi un indirizzo
+Szukaj lub wpisz adres
+
+Point non ha il permesso di usare la rete.
+Point nie ma uprawnień do korzystania z sieci.
+
+Il server non ha risposto in tempo.
+Serwer nie odpowiedział na czas.
+
+Il server non si raggiunge.
+Nie można połączyć się z serwerem.
+
+Il sito rimanda sempre a un altro indirizzo.
+Strona ciągle przekierowuje pod inny adres.
+
+Riapri le schede dell'ultima volta
+Przywracaj karty z ostatniej sesji
+
+Scrivi un indirizzo o qualcosa da cercare.
+Wpisz adres lub to, czego szukasz.
+
+Nessuna pagina visitata.
+Brak odwiedzonych stron.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Brak zakładek: dodaje je gwiazdka obok adresu.
+
+Pagine
+Strony
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Bez niego strony są lżejsze, ale wiele nie działa
+
+Blocco della pubblicità
+Blokowanie reklam
+
+Dati
+Dane
+
+Cancella cookie, dati dei siti e cache
+Wyczyść ciasteczka, dane stron i cache
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+To, jak Point przedstawia się stronom (justOS, Windows, Mac, Linux lub Android), wybiera się w Ustawieniach systemu.
+
+Pagina non aperta
+Nie otwarto strony
+
+La pagina non si apre
+Strona się nie otwiera
+
+Lista di filtri
+Lista filtrów
+
+Ad blocker
+Blokada reklam
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Zatrzymuje reklamy, śledzenie i banery o ciasteczkach
+
+Point non apre questo tipo di indirizzo.
+Point nie otwiera tego rodzaju adresów.
+
+Questo sito non si lascia mostrare dentro un altro.
+Ta strona nie pozwala na wyświetlanie wewnątrz innej.
+
+Il server ha risposto con l'errore
+Serwer odpowiedział błędem
+
+Non c'è abbastanza memoria per questa pagina.
+Za mało pamięci na tę stronę.
+
+La pagina continua a mandare altrove: fermata.
+Strona ciągle przekierowuje gdzie indziej: zatrzymano.
+
+Il file non si legge.
+Nie można odczytać pliku.
+
+Il file è troppo grande per questa pagina.
+Plik jest za duży dla tej strony.
+
+In questa pagina non c'è un testo da leggere.
+Na tej stronie nie ma tekstu do czytania.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Przeglądarka justOS: lekka, szybka i bez reklam.
+
+Link è spento
+Link jest wyłączony
+
+Nessun telefono
+Brak telefonu
+
+Solo file, non cartelle
+Tylko pliki, nie foldery
+
+Niente da comprimere
+Nie ma czego skompresować
+
+Niente da comprimere.
+Nie ma czego skompresować.
+
+Estrai testo
+Wyodrębnij tekst
+
+Nessun testo
+Brak tekstu
+
+Nessun file da inviare.
+Brak plików do wysłania.
+
+Non inviato: {}.
+Nie wysłano: {}.
+
+Il file va al telefono.
+Plik jest w drodze na telefon.
+
+{} file vanno al telefono.
+Pliki w drodze na telefon: {}.
+
+Troppi file per un archivio.
+Za dużo plików na jedno archiwum.
+
+Non si legge {}.
+Nie można odczytać {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Za duże na archiwum (ponad 512 MB).
+
+Non si scrive l'archivio qui.
+Nie można tu zapisać archiwum.
+
+Nessun testo in questi file.
+W tych plikach nie ma tekstu.
+
+Troppo grande (oltre 512 MB).
+Za duże (ponad 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Brak czytelnego tekstu (może to skan).
+
+Testo copiato, ma non si salva qui.
+Tekst skopiowany, ale nie można go tu zapisać.
+
+{} parole copiate negli appunti e in {}.
+Słowa: {}, skopiowano do schowka i do {}.
+
+{} parole copiate negli appunti.
+Skopiowano do schowka, słów: {}.
+
+il sistema non si mette in pausa
+systemu nie można wstrzymać
+
+il programma non c'è più
+program już nie istnieje
+
+Scrivi un nome
+Wpisz nazwę
+
+Al massimo 63 caratteri
+Najwyżej 63 znaki
+
+Non può iniziare o finire con un trattino
+Nie może zaczynać się ani kończyć łącznikiem
+
+Solo lettere senza accenti, cifre e trattini
+Tylko litery bez znaków diakrytycznych, cyfry i łączniki
+
+dispositivo non trovato
+nie znaleziono urządzenia
+
+non si può scrivere in Scaricati
+nie można zapisać w Pobranych
+
+disco pieno
+dysk pełny
+
+lettura non riuscita
+błąd odczytu
+
+Sospensione non riuscita
+Nie udało się uśpić
+
+L'app si è chiusa per un errore.
+Aplikacja została zamknięta z powodu błędu.
+
+Non è un file torrent valido.
+To nie jest prawidłowy plik torrent.
+
+Il link magnet non è valido.
+Link magnet jest nieprawidłowy.
+
+Non si scarica: {}
+Nie można pobrać: {}
+
+Il server risponde con l'errore {}.
+Serwer odpowiada błędem {}.
+
+Un file scaricato è più corto di prima.
+Pobrany plik jest krótszy niż przedtem.
+
+Non si scrive sul disco: {}
+Nie można zapisać na dysku: {}
+
+Questo torrent non si può leggere.
+Nie można odczytać tego torrenta.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Na dysku potrzeba {} wolnego, jest {}.
+
+Il download è finito: è in Scaricati.
+Pobieranie zakończone: plik jest w Pobranych.
+
+{} · {} · {} connessi
+{} · {} · połączonych: {}
+
+{} · {} · {} connessi{}
+{} · {} · połączonych: {}{}
+
+Finito · {} · condivido a {}
+Ukończono · {} · udostępnianie {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Klient torrent justOS. Przeszukuje wolne dzieła Internet Archive, otwiera linki magnet i pliki .torrent, także z przeglądarki, i wznawia pobieranie po restarcie. Pliki trafiają do Pobranych. Jest już częścią systemu: instalacja tylko go włącza, niczego nie pobierając. Nie szyfruje ruchu i nie przyjmuje jeszcze połączeń przychodzących.
+
+Aggiornamento disponibile
+Dostępna aktualizacja
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Wyszedł justOS {}: znajdziesz go w wydaniach na GitHubie.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Wyszedł justOS {}: ten komputer nie uruchomił się z dysku ze slotami, więc zainstaluj go ręcznie.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} jest gotowy do instalacji: znajdziesz go w O tym komputerze.
+
+nessun aggiornamento di sistema
+brak aktualizacji systemu
+
+sto già aggiornando
+aktualizacja już trwa
+
+justOS {} è pronto
+justOS {} jest gotowy
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Uruchomi się po następnym restarcie: zrób go, kiedy chcesz.
+
+Aggiornamento di sistema non riuscito
+Aktualizacja systemu nie powiodła się
+
+Campo minato
+Saper
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Liczba mówi, ile min styka się z polem. Kliknij, aby odkryć, prawym przyciskiem (lub F), aby postawić flagę. Trzy poziomy: łatwy, średni i trudny. Pierwszy ruch nigdy nie trafia na minę.
+
+Partita
+Gra
+
+Livello
+Poziom
+
+Nuova partita
+Nowa gra
+
+Metti o togli la bandierina
+Postaw lub usuń flagę
+
+Facile
+Łatwy
+
+Difficile
+Trudny
+
+Hai vinto!
+Wygrana!
+
+Boom!
+Bum!
+
+In {} secondi
+Czas w sekundach: {}
+
+Mancavano {} celle
+Pozostałe pola: {}
+
+Clic per un'altra partita
+Kliknij, aby zagrać ponownie
+
+Disegno
+Rysunek
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Ołówek, pędzel i gumka w trzech rozmiarach, linie, prostokąty i koła, wiadro do wypełniania i paleta czternastu kolorów. Cofaj ostatnie kroki i zapisuj rysunki w folderze Obrazy, skąd otwiera je aplikacja Zdjęcia.
+
+Cerchio
+Koło
+
+Riempi
+Wypełnij
+
+ in Immagini
+ w Obrazach
+
+Salvato come «{}»
+Zapisano jako „{}”
+
+Salvato{} come «{}»
+Zapisano{} jako „{}”
+
+Aperto «{}»
+Otwarto „{}”
+
+Non è un'immagine QOI
+To nie jest obraz QOI
+
+Disegno apre le immagini QOI
+Rysunek otwiera obrazy QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Przesuwaj wszystkie kafelki strzałkami: gdy dwa z tą samą liczbą się zetkną, łączą się w jeden o podwójnej wartości. Każdy ruch dodaje nowy kafelek. Dojdziesz do 2048? Najlepszy wynik jest zapisywany.
+
+PUNTI
+WYNIK
+
+RECORD
+REKORD
+
+Unisci le tessere fino a 2048
+Łącz kafelki do 2048
+
+Continua per un punteggio più alto
+Graj dalej o wyższy wynik
+
+Premi un tasto freccia
+Naciśnij strzałkę
+
+Fine partita
+Koniec gry
+
+{} punti
+Punkty: {}
+
+Invio per ricominciare
+Enter, aby zacząć od nowa
+
+Serpente
+Wąż
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Klasyczny wąż: steruj strzałkami, spacja wstrzymuje. Im więcej jabłek zjesz, tym wąż jest dłuższy i szybszy.
+
+Pronto?
+Gotowy?
+
+Premi una freccia per partire
+Naciśnij strzałkę, by zacząć
+
+Spazio per riprendere
+Spacja, aby wznowić
+
+{} mele
+Jabłka: {}
+
+Invio o clic per ricominciare
+Enter lub klik, by zacząć od nowa
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Każda gra jest nowa i ma tylko jedno rozwiązanie. Trzy poziomy trudności, ołówek do notatek, błędy na czerwono i licznik czasu.
+
+TEMPO
+CZAS
+
+Errori: {}
+Błędy: {}
+
+Matita: sì
+Ołówek: wł.
+
+Matita: no
+Ołówek: wył.
+
+Risolto!
+Rozwiązane!
+
+In {}:{} con {} errori
+Czas {}:{}, błędy: {}
+
+Clic per una nuova partita
+Kliknij, aby zagrać od nowa
+
+Tris
+Kółko i krzyżyk
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Ułóż trzy X w linii, zanim justOS ułoży trzy O. Na łatwym komputer czasem się myli; na trudnym nigdy nie przegrywa.
+
+Pareggio
+Remis
+
+Vince justOS
+justOS wygrywa
+
+Tocca a te (X)
+Twój ruch (X)
+
+justOS ci pensa…
+justOS myśli…
+
+vuota
+pusta
+
+gestito
+zarządzane
+
+alle
+o
+
+ieri
+wczoraj
+
+oggi
+dziś
+
+collegato
+połączony
+
+associato
+sparowany
+
+tastiera
+klawiatura
+
+mouse
+mysz
+
+dispositivo
+urządzenie
+
+cuffie
+słuchawki
+
+Mouse
+Mysz
+
+Tastiera e mouse
+Klawiatura i mysz
+
+Cuffie o cassa
+Słuchawki lub głośnik
+
+aperta
+otwarta
+
+disponibile
+dostępny
+
+installato
+zainstalowany
+
+scaricato
+pobrany
+
+scarico
+pobieranie
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Jabłka {}   ·   Rekord {}
+
+TEMPO DEL GIRO
+CZAS OKRĄŻENIA
+
+TOTALE
+RAZEM
+
+Ho guardato in {} cartelle.
+Przeszukane foldery: {}.
+
+PIN
+PIN
+
+{} in pausa
+wstrzymane: {}
+
+memoria
+pamięć
+
+batteria
+bateria
+
+Abbinato a «{}»
+Sparowano z „{}”
+
+romperebbe
+uszkodziłoby
+
+disco
+dysk
+
+altro
+inne
+
+formattazione
+formatowanie
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Czysty system: Point, Pliki i Zarządzanie dyskami. Wkrótce: mapa miejsca na dysku, poprzednie wersje plików i pełna deinstalacja.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords do grania (akordy, stroik, metronom i tryb sceniczny), Audacity do nagrywania i edycji dźwięku, MuseScore do pisania nut.
+
+School Kit
+Zestaw szkolny
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, Przeglądarka dokumentów, Xournal++ do odręcznych notatek i Tesseract do tekstu na obrazach. Wkrótce: tryb skupienia z Pomodoro, pulpity zapisywane jako sesje i adnotacje na zrzutach ekranu.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Dalej
+
+India
+Indie
+
+Mine {}
+Miny {}
+
+Salvato in Immagini come «{}»
+Zapisano w Obrazach jako „{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Ty {}  ·  Remisy {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Ma własny silnik, napisany w Rust razem z systemem: nowoczesne style, obrazy, formularze i skrypty stron, także aplikacji webowych. Z kartami, zakładkami, historią, wyszukiwaniem na stronie, widokiem czytania, powiększaniem i pobieraniem; reklamy i komunikaty o ciasteczkach są blokowane przed wczytaniem. Filmy nie odtwarzają się na stronie: kliknięcie je pobiera.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+nigdy
+
+consentita
+dozwolona
+
+consentite
+dozwolone
+
+negata
+odmówiona
+
+negate
+odmówione
+
+telefono
+telefon
+
+altri
+inne
+
+{} · {} core
+{} · rdzenie: {}
+
+{} × {} · {} monitor
+{} × {} · monitory: {}
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Dodawanie…
+
+In Immagini: {}
+W Obrazach: {}
+
+In Immagini › Ritagli
+W Obrazy › Wycinki
+
+l'id va scritto in minuscolo, senza spazi
+ID musi być małymi literami, bez spacji
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Otwórz JustOS Connect na telefonie w tej samej sieci Wi-Fi i stuknij ten komputer.
+
+Accendi Connect per collegare un telefono.
+Włącz Connect, aby połączyć telefon.
+
+L'app per Android: justos.dev/connect
+Aplikacja na Androida: justos.dev/connect
+
+Bem-vindo.txt
+Witaj.txt
+
+Nessuna rete trovata.
+Nie znaleziono sieci.
+
+chiavetta USB
+pendrive USB
+
+scheda di memoria
+karta pamięci
+
+un disco esterno
+dysk zewnętrzny
+
+{}/Disegno {}.qoi
+{}/Rysunek {}.qoi
+
+Disegno.qoi
+Rysunek.qoi
+
+{} app consentita
+Dozwolone aplikacje: {}
+
+{} app consentite
+Dozwolone aplikacje: {}
+
+{} negata
+Odmowy: {}
+
+{} negate
+Odmowy: {}
+
+{} app consentita, {} negata
+Dozwolone aplikacje: {}, odmowy: {}
+
+{} app consentita, {} negate
+Dozwolone aplikacje: {}, odmowy: {}
+
+{} app consentite, {} negata
+Dozwolone aplikacje: {}, odmowy: {}
+
+{} app consentite, {} negate
+Dozwolone aplikacje: {}, odmowy: {}
+
+Visualizzatore di documenti
+Przeglądarka dokumentów
+
+Solitario
+Pasjans
+
+App Android
+Aplikacje Android
+
+@Shift+
+Shift+
+
+@Space
+Spacja
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Góra
+
+@Down
+Dół
+
+@Left
+Lewo
+
+@Right
+Prawo
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Wysyłanie
+
+@Receiving
+Odbieranie
+
+@Sent
+Wysłano
+
+@Latest
+Najnowsza
+
+@to
+do
+
+@app allowed
+dozwolona aplikacja
+
+@apps allowed
+dozwolone aplikacje
+
+@denied
+odrzucone
+
+@First
+Pierwszy
+
+@Last
+Ostatni
+
+@of
+z
+
+@at
+o
+
+@lunedì
+poniedziałek
+
+@martedì
+wtorek
+
+@mercoledì
+środa
+
+@giovedì
+czwartek
+
+@venerdì
+piątek
+
+@sabato
+sobota
+
+@domenica
+niedziela
+
+@letter0
+Pn
+
+@letter1
+Wt
+
+@letter2
+Śr
+
+@letter3
+Cz
+
+@letter4
+Pt
+
+@letter5
+So
+
+@letter6
+Nd
+
+@gennaio
+stycznia
+
+@febbraio
+lutego
+
+@marzo
+marca
+
+@aprile
+kwietnia
+
+@maggio
+maja
+
+@giugno
+czerwca
+
+@luglio
+lipca
+
+@agosto
+sierpnia
+
+@settembre
+września
+
+@ottobre
+października
+
+@novembre
+listopada
+
+@dicembre
+grudnia
+
+@app File
+Pliki
+
+@reminders
+Wypróbuj aplikacje justOS\nWybierz tapetę w Ustawieniach\n[x] Uruchom justOS\n
+
+@notes welcome
+Witaj w Notatkach\n\nZapisuj tu pomysły: pierwszy wiersz staje się tytułem, a wszystko zapisuje się samo.\n\nKilka skrótów:\n• Ctrl+N nowa notatka\n• Ctrl+F szukaj we wszystkich notatkach\n• Ctrl+L lista punktowana\n• Ctrl+P przypina notatkę na górze\n
+
+# A month by itself (a calendar's heading), where a date has another form.
+
+@month0
+Styczeń
+
+@month1
+Luty
+
+@month2
+Marzec
+
+@month3
+Kwiecień
+
+@month4
+Maj
+
+@month5
+Czerwiec
+
+@month6
+Lipiec
+
+@month7
+Sierpień
+
+@month8
+Wrzesień
+
+@month9
+Październik
+
+@month10
+Listopad
+
+@month11
+Grudzień
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} instaluje się stąd, z wydań na GitHubie.
+
+Scarico {} di {}…
+Pobieranie {} z {}…
+
+Aspetto l'altra installazione…
+Czekam na inną instalację…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} instaluje się stąd, z wydań na GitHubie
+
+Chiavetta: formato non letto
+Pendrive: nieznany format
+
+La chiavetta non risponde
+Pendrive nie odpowiada
+
+Il computer non è collegato a internet.
+Komputer nie jest połączony z internetem.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Sieć nie odpowiada na wyszukiwanie adresu (DNS).
+
+Non esiste un sito con questo indirizzo.
+Pod tym adresem nie ma żadnej strony.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Bezpieczne połączenie nie powiodło się. Sprawdź też datę i godzinę.
+
+È uscito justOS {}: si installa da Info sistema.
+Wyszedł justOS {}: zainstaluj go w O tym komputerze.
+
+{}: in uso dal sistema
+{}: używany przez system
+
+Conferma MBR
+Potwierdź MBR
+
+Conferma
+Potwierdź
+
+Formatta
+Formatuj
+
+Inizializza MBR
+Zainicjuj MBR
+
+Verifica
+Sprawdź
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Uwaga: wszystkie dane na tym dysku zostaną usunięte (tablica MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Uwaga: wszystkie dane na tym dysku zostaną usunięte (nowy wolumin JustFS).
+
+Impossibile smontare: {}
+Nie można odmontować: {}
+
+{}: MBR creata e formattata ({}:)
+{}: utworzono MBR i sformatowano ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: utworzono MBR, formatowanie nieudane ({})
+
+{}: tabella MBR creata
+{}: utworzono tablicę MBR
+
+{}: disco azzerato e montato come {}:
+{}: dysk wyczyszczony i zamontowany jako {}:
+
+{}: formattazione fallita ({})
+{}: formatowanie nieudane ({})
+
+{}: nessun problema trovato
+{}: nie znaleziono problemów
+
+{}: {} problemi trovati
+{}: znalezione problemy: {}
+
+{}: verifica non riuscita ({})
+{}: sprawdzanie nieudane ({})
+
+{}: ottimizzati {}
+{}: zoptymalizowano {}
+
+{}: TRIM non supportato
+{}: TRIM nieobsługiwany
+
+{}: TRIM non riuscito ({})
+{}: TRIM nieudany ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Wybrany dysk się zmienił: operację anulowano.
+
+Intro di avvio
+Intro przy starcie
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Ekran startowy justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasyczne
+
+Minimale
+Minimalne
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 godz.
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Wyłącza ekran i usypia komputer po okresie bezczynności, z osobnymi czasami na baterii i na zasilaniu.
+
+Alimentatore collegato
+Ładowarka podłączona
+
+A batteria
+Na baterii
+
+Rete elettrica
+Zasilanie sieciowe
+
+Stato attuale del computer
+Bieżący stan zasilania
+
+In scarica
+Rozładowywanie
+
+Carica
+Naładowana
+
+Batteria interna
+Bateria wewnętrzna
+
+Salute batteria
+Kondycja baterii
+
+Capacità massima rispetto al nuovo
+Maksymalna pojemność w porównaniu z nową
+
+Spegni schermo (batteria)
+Wyłącz ekran (bateria)
+
+Senza attività a batteria
+Przy bezczynności na baterii
+
+Sospendi (batteria)
+Uśpij (bateria)
+
+Mette il computer in sospensione
+Usypia komputer
+
+Spegni schermo (corrente)
+Wyłącz ekran (zasilacz)
+
+Senza attività collegato alla rete
+Przy bezczynności na zasilaniu
+
+Sospendi (corrente)
+Uśpij (zasilacz)
+
+Ripristina le impostazioni
+Przywróć ustawienia
+
+Inizializza justOS
+Wymaż justOS
+
+Cancella e riavvia
+Wymaż i uruchom ponownie
+
+Inizializza
+Wymaż
+
+File, app e reti restano
+Pliki, aplikacje i sieci zostają
+
+Cancella file, app installate, reti e impostazioni
+Usuwa pliki, zainstalowane aplikacje, sieci i ustawienia
+
+Non si può annullare: premi ancora
+Tego nie można cofnąć: naciśnij ponownie
+
+Premi ancora per confermare
+Naciśnij ponownie, aby potwierdzić
+
+Aggiornamento sulla chiavetta
+Aktualizacja na pendrivie
+
+Torna a {}
+Wróć do {}
+
+Batteria {}%
+Bateria {}%
+
+justOS {} è cambiato
+justOS {} się zmienił
+
+questo computer non è partito da un disco con le due copie del sistema
+ten komputer nie uruchomił się z dysku z dwiema kopiami systemu
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+przy włączonym bezpiecznym rozruchu tę wersję instaluje się z pendrive'a
+
+la release {} non ha i file per aggiornare da qui
+wydanie {} nie ma plików do aktualizacji stąd
+
+{}: il download non è riuscito ({})
+{}: pobieranie nieudane ({})
+
+{} non corrisponde alla somma della release
+{} nie zgadza się z sumą kontrolną wydania
+
+l'archivio dei file è danneggiato
+archiwum plików jest uszkodzone
+
+non riesco a salvare {}: {}
+nie można zapisać {}: {}

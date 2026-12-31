@@ -1,0 +1,8147 @@
+# el: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Λογαριασμός αυτού του υπολογιστή
+
+Utente
+Χρήστης
+
+Togli dalla scrivania
+Αφαίρεση από την επιφάνεια εργασίας
+
+Aggiungi alla scrivania
+Προσθήκη στην επιφάνεια εργασίας
+
+Impostazioni di sistema…
+Ρυθμίσεις συστήματος…
+
+Schermata
+Στιγμιότυπο οθόνης
+
+Blocca schermo
+Κλείδωμα οθόνης
+
+Sospendi
+Αναστολή
+
+Rilascia qui
+Αποθέστε εδώ
+
+Con JustOS Link
+Με το JustOS Link
+
+Zip accanto al file
+Zip δίπλα στο αρχείο
+
+Negli appunti
+Στο πρόχειρο
+
+Cerca negli appunti
+Αναζήτηση στο πρόχειρο
+
+Quello che copi resta qui, anche dal telefono con Link.
+Ό,τι αντιγράφετε μένει εδώ, ακόμα και από το κινητό με το Link.
+
+Prova con altre parole.
+Δοκιμάστε άλλες λέξεις.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter: επικόλληση · Del: διαγραφή · συγχρονισμός με Link
+
+Sulla scrivania
+Στην επιφάνεια εργασίας
+
+Suggerite
+Προτεινόμενα
+
+Nessun risultato per “{}”
+Κανένα αποτέλεσμα για «{}»
+
+Notifiche
+Ειδοποιήσεις
+
+Notifica silenziata
+Η ειδοποίηση τέθηκε σε σίγαση
+
+premi un tasto per sbloccare
+πατήστε ένα πλήκτρο για ξεκλείδωμα
+
+premi un tasto per entrare
+πατήστε ένα πλήκτρο για σύνδεση
+
+Bentornato
+Καλώς ήρθατε ξανά
+
+Password errata
+Λάθος κωδικός πρόσβασης
+
+Scrivi la password
+Πληκτρολογήστε τον κωδικό
+
+Non connesso
+Χωρίς σύνδεση
+
+Nessun adattatore
+Δεν υπάρχει προσαρμογέας
+
+Disattivato
+Ανενεργό
+
+Attivo
+Ενεργό
+
+Non disturbare
+Μην ενοχλείτε
+
+Nessuna musica
+Δεν υπάρχει μουσική
+
+Apri Musica
+Άνοιγμα Μουσικής
+
+Riavvia
+Επανεκκίνηση
+
+Spegni
+Τερματισμός
+
+In carica
+Φόρτιση
+
+Carica bassa
+Χαμηλή μπαταρία
+
+Batteria
+Μπαταρία
+
+Alimentazione
+Ενέργεια
+
+Corrente
+Στην πρίζα
+
+Nessuna batteria
+Χωρίς μπαταρία
+
+Programmi aperti · metti in pausa quelli che non usi
+Ανοιχτά προγράμματα · βάλτε σε παύση όσα δεν χρησιμοποιείτε
+
+Nessun programma in esecuzione
+Δεν εκτελείται κανένα πρόγραμμα
+
+Le app di sistema non si mettono in pausa.
+Οι εφαρμογές συστήματος δεν μπαίνουν σε παύση.
+
+Gestione attività…
+Διαχείριση εργασιών…
+
+Nessuna notifica
+Καμία ειδοποίηση
+
+Le notifiche che arrivano restano qui.
+Οι ειδοποιήσεις που λαμβάνετε μένουν εδώ.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (κύλιση για περισσότερες)
+
+Reti disponibili
+Διαθέσιμα δίκτυα
+
+Nessuna rete trovata
+Δεν βρέθηκαν δίκτυα
+
+Il Bluetooth è disattivato
+Το Bluetooth είναι ανενεργό
+
+Nessun dispositivo
+Καμία συσκευή
+
+Impostazioni Wi-Fi…
+Ρυθμίσεις Wi-Fi…
+
+Impostazioni Bluetooth…
+Ρυθμίσεις Bluetooth…
+
+Spegnere il computer?
+Τερματισμός του υπολογιστή;
+
+Le app aperte verranno chiuse.
+Οι ανοιχτές εφαρμογές θα κλείσουν.
+
+Windows non è pronto
+Τα Windows δεν είναι έτοιμα
+
+{} si apre da solo
+Το {} θα ανοίξει μόνο του
+
+Calcolo il tempo che manca…
+Υπολογισμός χρόνου που απομένει…
+
+Riprova
+Δοκιμή ξανά
+
+Da {}
+Από {}
+
+Installata
+Εγκαταστάθηκε
+
+Download in corso
+Γίνεται λήψη
+
+Solo questa volta
+Μόνο αυτή τη φορά
+
+Ancora
+Ξανά
+
+Trascina per scegliere un'area · Esc per uscire
+Σύρετε για επιλογή περιοχής · Esc για έξοδο
+
+Fai clic su una finestra · Esc per uscire
+Κάντε κλικ σε ένα παράθυρο · Esc για έξοδο
+
+Fai clic per catturare lo schermo · Esc per uscire
+Κάντε κλικ για λήψη της οθόνης · Esc για έξοδο
+
+Ritaglio salvato
+Το απόκομμα αποθηκεύτηκε
+
+Ritaglio non salvato
+Το απόκομμα δεν αποθηκεύτηκε
+
+Batteria al {}%
+Μπαταρία στο {}%
+
+Collega l'alimentatore
+Συνδέστε τον φορτιστή
+
+Pronti da installare
+Έτοιμες για εγκατάσταση
+
+Disco quasi pieno
+Ο δίσκος είναι σχεδόν γεμάτος
+
+Connesso
+Συνδέθηκε
+
+Aggiungi widget
+Προσθήκη widget
+
+Fine
+Τέλος
+
+Widget
+Widget
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Δεν υπάρχει άλλος χώρος στην επιφάνεια εργασίας: αφαιρέστε ή μικρύνετε ένα widget.
+
+Non si può espellere: qualcosa la sta usando.
+Δεν είναι δυνατή η εξαγωγή: κάτι τη χρησιμοποιεί.
+
+Buongiorno
+Καλημέρα
+
+Buon pomeriggio
+Καλό απόγευμα
+
+Buonasera
+Καλησπέρα
+
+Buonanotte
+Καληνύχτα
+
+Prossimi eventi
+Προσεχή συμβάντα
+
+Nessun evento questa settimana
+Κανένα συμβάν αυτή την εβδομάδα
+
+Memoria {} su {}
+Μνήμη {} από {}
+
+Acceso da {} h {} min
+Σε λειτουργία {} ώ {} λ
+
+Con la batteria
+Με μπαταρία
+
+Collegata all'alimentatore
+Συνδεδεμένη στο ρεύμα
+
+Quasi scarica
+Σχεδόν άδεια
+
+Carica sufficiente
+Επαρκής φόρτιση
+
+Alimentazione di rete
+Τροφοδοσία από το δίκτυο
+
+Spazio
+Χώρος
+
+Niente in riproduzione
+Δεν παίζει τίποτα
+
+Aggiungi un widget
+Προσθήκη widget
+
+Clic per aggiungerlo
+Κλικ για προσθήκη
+
+Sulla scrivania ci sono già tutti.
+Είναι ήδη όλα στην επιφάνεια εργασίας.
+
+Applicazioni
+Εφαρμογές
+
+Non installato: {}
+Δεν είναι εγκατεστημένο: {}
+
+Nessuna app può aprire questo tipo di file.
+Καμία εφαρμογή δεν ανοίγει αυτόν τον τύπο αρχείου.
+
+Non si è potuto avviare: {}
+Δεν ήταν δυνατή η εκκίνηση: {}
+
+«{}» si è chiuso per un errore.
+Το «{}» έκλεισε λόγω σφάλματος.
+
+Non si è avviato.
+Δεν ξεκίνησε.
+
+non trovo la voce di avvio di Windows
+δεν βρίσκω την καταχώριση εκκίνησης των Windows
+
+Non riesco a riavviare in Windows
+Δεν είναι δυνατή η επανεκκίνηση σε Windows
+
+Schermata salvata
+Το στιγμιότυπο αποθηκεύτηκε
+
+Schermata non salvata
+Το στιγμιότυπο δεν αποθηκεύτηκε
+
+Svuota cestino
+Άδειασμα κάδου
+
+Mostra
+Εμφάνιση
+
+Nuova finestra
+Νέο παράθυρο
+
+Rimuovi dal dock
+Αφαίρεση από το Dock
+
+Mantieni nel dock
+Διατήρηση στο Dock
+
+Impostazioni del dock…
+Ρυθμίσεις Dock…
+
+Il Cestino è già vuoto.
+Ο Κάδος είναι ήδη άδειος.
+
+Cestino svuotato
+Ο Κάδος άδειασε
+
+Cestino non svuotato
+Ο Κάδος δεν άδειασε
+
+Esci da schermo intero
+Έξοδος από πλήρη οθόνη
+
+Schermo intero
+Πλήρης οθόνη
+
+Riduci nel dock\tJust+M
+Ελαχιστοποίηση στο Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Συντομεύσεις πληκτρολογίου\tJust+K
+
+Chiudi la finestra\tJust+W
+Κλείσιμο παραθύρου\tJust+W
+
+Chiudi l'app\tJust+Q
+Τερματισμός εφαρμογής\tJust+Q
+
+Non apre {}.
+Δεν ανοίγει το {}.
+
+Nessuna finestra su questo desktop
+Κανένα παράθυρο σε αυτή την επιφάνεια εργασίας
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Κλικ σε παράθυρο για επιλογή · σύρετέ το σε επιφάνεια εργασίας για μετακίνηση · Esc για έξοδο
+
+Nascondi i widget
+Απόκρυψη widget
+
+Mostra i widget
+Εμφάνιση widget
+
+Cambia sfondo
+Αλλαγή ταπετσαρίας
+
+Impostazioni Schermo…
+Ρυθμίσεις οθόνης…
+
+Info su justOS
+Πληροφορίες για το justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Ανοίξτε το «Από τα Windows στο justOS» με Just+Space
+
+Finestra
+Παράθυρο
+
+Chiudi l'app
+Τερματισμός εφαρμογής
+
+Riduci nel dock
+Ελαχιστοποίηση στο Dock
+
+Affianca
+Παράθεση
+
+Just+Su, Giù
+Just+Πάνω, Κάτω
+
+Il primo menu
+Το πρώτο μενού
+
+Cerca e apri
+Αναζήτηση και άνοιγμα
+
+Desktop e finestre
+Επιφάνειες και παράθυρα
+
+Finestra successiva
+Επόμενο παράθυρο
+
+Queste scorciatoie
+Αυτές οι συντομεύσεις
+
+Blocca
+Κλείδωμα
+
+Mostra la scrivania
+Εμφάνιση επιφάνειας εργασίας
+
+Emoji e simboli
+Emoji και σύμβολα
+
+Cronologia degli appunti
+Ιστορικό προχείρου
+
+Istantanea dello schermo
+Στιγμιότυπο οθόνης
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Κρατήστε το Just για να τις δείτε
+
+Saluto
+Χαιρετισμός
+
+Eventi
+Συμβάντα
+
+Il saluto e la data
+Ο χαιρετισμός και η ημερομηνία
+
+Oggi, o tutto il mese
+Σήμερα ή όλος ο μήνας
+
+Memoria, rete e da quanto è acceso
+Μνήμη, δίκτυο και χρόνος λειτουργίας
+
+Il brano che suona, con i comandi
+Το τραγούδι που παίζει, με χειριστήρια
+
+L'ultima nota
+Η τελευταία σημείωση
+
+Le cose da fare
+Οι εκκρεμότητές σας
+
+La carica della batteria
+Η φόρτιση της μπαταρίας
+
+Lo spazio libero dei dischi
+Ο ελεύθερος χώρος στους δίσκους
+
+Le app di una cartella del launchpad
+Οι εφαρμογές ενός φακέλου του launchpad
+
+Piccolo
+Μικρό
+
+Medio
+Μεσαίο
+
+Grande
+Μεγάλο
+
+justOS si è dovuto fermare
+Το justOS αναγκάστηκε να σταματήσει
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Παρουσιάστηκε πρόβλημα που το σύστημα δεν μπορεί να διορθώσει μόνο του.
+
+Spegni e riaccendi il computer.
+Σβήστε και ανάψτε ξανά τον υπολογιστή.
+
+Tramonto
+Ηλιοβασίλεμα
+
+Notte
+Νύχτα
+
+giù
+κάτω
+
+paggiù
+pgdn
+
+Su
+Πάνω
+
+Giù
+Κάτω
+
+Sinistra
+Αριστερά
+
+Destra
+Δεξιά
+
+PagGiù
+PgDn
+
+{} non è una cartella
+Το {} δεν είναι φάκελος
+
+{}: non si può spostare un volume
+{}: ένας τόμος δεν μετακινείται
+
+{} non c'è più
+Το {} δεν υπάρχει πια
+
+{} non può andare dentro sé stessa
+Το {} δεν μπορεί να μπει μέσα στον εαυτό του
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Σημειώσεις
+
+Promemoria
+Υπενθυμίσεις
+
+Foto
+Φωτογραφίες
+
+Negozio
+Store
+
+Impostazioni
+Ρυθμίσεις
+
+Gestione attività
+Διαχείριση εργασιών
+
+Terminale
+Τερματικό
+
+Tastiera su schermo
+Πληκτρολόγιο οθόνης
+
+Lente d'ingrandimento
+Μεγεθυντικός φακός
+
+Strumento di cattura
+Εργαλείο αποκομμάτων
+
+Registratore di suoni
+Ηχογράφηση
+
+Da Windows a justOS
+Από τα Windows στο justOS
+
+Produttività
+Παραγωγικότητα
+
+Multimedia
+Πολυμέσα
+
+Giochi
+Παιχνίδια
+
+Sviluppatori
+Προγραμματιστές
+
+Ufficio
+Γραφείο
+
+Creatività
+Δημιουργικότητα
+
+Internet
+Διαδίκτυο
+
+Strumenti
+Εργαλεία
+
+Altre
+Άλλα
+
+Le app per macOS non funzionano su justOS.
+Οι εφαρμογές macOS δεν λειτουργούν στο justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Εκκίνηση: το παράθυρο θα εμφανιστεί σε λίγο.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Το Firefox είναι ήδη ανοιχτό: ανοίξτε τη διεύθυνση από εκεί ή κλείστε το και δοκιμάστε ξανά.
+
+Serve Firefox per aprire le pagine web.
+Χρειάζεται το Firefox για το άνοιγμα ιστοσελίδων.
+
+Si avvia con Wine…
+Εκκίνηση με Wine…
+
+Wine non è riuscito ad avviarlo.
+Το Wine δεν μπόρεσε να το εκκινήσει.
+
+Un'altra installazione è ancora in corso.
+Εκτελείται ακόμη άλλη εγκατάσταση.
+
+L'installazione non è riuscita (codice {}).
+Η εγκατάσταση απέτυχε (κωδικός {}).
+
+L'installazione non è partita.
+Η εγκατάσταση δεν ξεκίνησε.
+
+Installo «{}»…
+Εγκατάσταση «{}»…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Για το άνοιγμα αυτού του αρχείου Windows χρειάζεται το Wine, που δεν υπάρχει στο σύστημα.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Αυτός ο τύπος AppImage (ο πρώτος, πλέον παρωχημένος) δεν ανοίγει στο justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Για να ανοίξετε ένα AppImage, αντιγράψτε το πρώτα σε φάκελο του Home.
+
+Si estrae, ci vuole un po'…
+Γίνεται εξαγωγή, θα πάρει λίγη ώρα…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Αυτό το AppImage δεν ξεκίνησε: το justOS χρειάζεται προγράμματα Wayland, χωρίς FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Αυτό το αρχείο .desktop δεν ορίζει ποιο πρόγραμμα να εκκινηθεί.
+
+Il programma «{}» non è in questo sistema.
+Το πρόγραμμα «{}» δεν υπάρχει στο σύστημα.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Το Firefox είναι ήδη ανοιχτό: ανοίξτε τη σελίδα από εκεί (Ctrl+O) ή κλείστε το και δοκιμάστε ξανά.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Οι ενημερώσεις .msp δεν λειτουργούν στο justOS: χρειάζεστε το πρόγραμμα ενημερωμένο, με το πρόγραμμα εγκατάστασής του.
+
+I pacchetti .msix non funzionano su justOS.
+Τα πακέτα .msix δεν λειτουργούν στο justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Λήφθηκε πρόχειρο από {}
+
+Link aperto da {}
+Άνοιξε σύνδεσμος από {}
+
+vuole collegarsi a questo computer
+θέλει να συνδεθεί με αυτόν τον υπολογιστή
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Πληκτρολογήστε αυτόν τον κωδικό στο κινητό. Αν δεν ήσασταν εσείς, απορρίψτε.
+
+Scrivi lettere, tesi e documenti Word.
+Γράψτε επιστολές, εργασίες και έγγραφα Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ο επεξεργαστής κειμένου του LibreOffice: ανοίγει και αποθηκεύει αρχεία Microsoft Word (.docx, .doc) και OpenDocument, με στυλ, πίνακες, εικόνες και PDF. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Ρετουσάρετε φωτογραφίες και σχεδιάστε, όπως στο Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το GIMP 3 επεξεργάζεται φωτογραφίες και εικόνες: επίπεδα, μάσκες, φίλτρα, πινέλα, κείμενο· ανοίγει αρχεία Photoshop (.psd). Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Διανυσματικά γραφικά: λογότυπα, εικονίδια, εικονογραφήσεις.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Inkscape σχεδιάζει διανυσματικά γραφικά και αποθηκεύει SVG, PDF και PNG, όπως το Illustrator. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Modellazione, animazione e rendering in 3D.
+Τρισδιάστατη μοντελοποίηση, κίνηση και απόδοση.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Το Blender 5.2 LTS κάνει μοντελοποίηση, γλυπτική, κίνηση και απόδοση σε 3D (EEVEE και Cycles), με κόμβους, προσομοιώσεις και μοντάζ βίντεο. Είναι η επίσημη έκδοση από το blender.org, ελεγμένη με το άθροισμα SHA-256· σχεδιάζει με τον επεξεργαστή (Mesa llvmpipe), οπότε λειτουργεί και χωρίς κάρτα γραφικών. Το EEVEE χρειάζεται τουλάχιστον 4 GB μνήμης.
+
+Apre le app Android (.apk) con un doppio clic.
+Ανοίγει εφαρμογές Android (.apk) με διπλό κλικ.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Εγκαθιστά το Android Translation Layer: το περιβάλλον εκτέλεσης του Android (ART) με το framework ξαναγραμμένο πάνω σε GTK 4, ώστε κάθε εφαρμογή Android να ανοίγει σε παράθυρο του justOS όπως οι άλλες. Μετά την εγκατάσταση, ένα διπλό κλικ σε αρχείο .apk το ανοίγει. Προέρχεται από τα πακέτα του Alpine Linux, ελεγμένα με τις υπογραφές τους. Πολλές εφαρμογές χρησιμοποιούν τμήματα του Android που δεν υπάρχουν ακόμη: αυτές κλείνουν με μήνυμα.
+
+Cerca gli accordi, trasponili e suona.
+Βρείτε συγχορδίες, αλλάξτε τόνο και παίξτε.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Η εφαρμογή της JustApps για μουσικούς, για το justOS: βρίσκει τις συγχορδίες ενός τραγουδιού στο Ultimate Guitar και στο Accordi e Spartiti, τις δείχνει πάνω από τους στίχους, αλλάζει τόνο (τονικότητα και καποτάστο), τις γράφει ως C D E ή Do Re Mi και κρατά τα τραγούδια σε βιβλιοθήκη. Γραμμένη σε justScript: το Store την κατεβάζει από τον φάκελο justos/ του αποθετηρίου της.
+
+Le clip migliori di una live, dalla chat.
+Τα καλύτερα κλιπ μιας ζωντανής μετάδοσης, από τη συνομιλία.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Επικολλήστε τον σύνδεσμο ενός βίντεο Twitch: το JustClip διαβάζει τη συνομιλία, βρίσκει τις στιγμές που εκρήγνυται (γέλια, ενθουσιασμός, emoji, κεφαλαία) και φτιάχνει οριζόντια ή κάθετα κλιπ με το FFmpeg, το οποίο εγκαθιστά το Store. Γραμμένο σε justScript: το Store το κατεβάζει από τον φάκελο justos/ του αποθετηρίου του.
+
+Converti video, audio, immagini e documenti.
+Μετατρέψτε βίντεο, ήχο, εικόνες και έγγραφα.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Επιλέξτε αρχείο και τη μορφή που θέλετε: το JustConvert χρησιμοποιεί FFmpeg για ήχο και βίντεο, ImageMagick για εικόνες, Pandoc και LibreOffice για έγγραφα, και μετατρέπει μόνο του JSON και CSV. Σας λέει ποια προγράμματα λείπουν και το Store τα εγκαθιστά. Γραμμένο σε justScript: το Store το κατεβάζει από τον φάκελο justos/ του αποθετηρίου του.
+
+Un assistente AI che lavora nei tuoi progetti.
+Βοηθός AI που δουλεύει στα έργα σας.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Ζητήστε από το JustCode να διαβάσει, να γράψει ή να διορθώσει τα αρχεία ενός έργου: χρησιμοποιεί το μοντέλο που προτιμάτε (Gemini, Groq, OpenRouter, OpenAI ή συμβατό διακομιστή) με το δικό σας κλειδί, και κάθε αλλαγή και εντολή περνά πρώτα από εσάς. Γραμμένο σε justScript: το Store το κατεβάζει από τον φάκελο justos/ του αποθετηρίου του.
+
+La posta elettronica, con calendario e rubrica.
+Email, με ημερολόγιο και επαφές.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Thunderbird διαβάζει και γράφει την αλληλογραφία κάθε λογαριασμού (Gmail, Outlook, δικού σας), με φίλτρα, ημερολόγιο και επαφές. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Legge PDF e documenti da stampare.
+Διαβάζει PDF και εκτυπώσιμα έγγραφα.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Evince ανοίγει PDF, PostScript, DjVu και κόμικς (.cbz), με αναζήτηση, σελιδοδείκτες και σχολιασμούς. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Ελαφριά υπολογιστικά φύλλα· ανοίγει αρχεία Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Gnumeric είναι ένα γρήγορο υπολογιστικό φύλλο: τύποι, γραφήματα· ανοίγει και αποθηκεύει αρχεία Excel (.xlsx, .xls). Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Appunti a mano e firme sui PDF.
+Χειρόγραφες σημειώσεις και υπογραφές σε PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Xournal++ κρατά σημειώσεις με το χέρι και γράφει ή υπογράφει πάνω σε PDF. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Un editor di testo semplice e veloce.
+Απλός και γρήγορος επεξεργαστής κειμένου.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Mousepad ανοίγει και επεξεργάζεται αρχεία κειμένου, με καρτέλες, αναζήτηση και χρώματα για κώδικα. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Ελαφρύ περιβάλλον για συγγραφή κώδικα.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Geany γράφει κώδικα σε δεκάδες γλώσσες, με χρώματα, συμπλήρωση και μεταγλώττιση. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Trasferisce file con FTP e SFTP.
+Μεταφέρει αρχεία μέσω FTP και SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το FileZilla συνδέει τον υπολογιστή με διακομιστή FTP, FTPS ή SFTP και αντιγράφει αρχεία και προς τις δύο κατευθύνσεις. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Controlla da qui un altro computer.
+Ελέγξτε από εδώ άλλον υπολογιστή.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Remmina ανοίγει την επιφάνεια εργασίας άλλου υπολογιστή μέσω RDP (Windows), VNC ή SSH. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Guarda le foto, veloce.
+Δείτε φωτογραφίες, γρήγορα.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Ristretto δείχνει τις εικόνες ενός φακέλου τη μία μετά την άλλη, σε πλήρη οθόνη ή ως μικρογραφίες. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Oltre ottanta solitari con le carte.
+Πάνω από ογδόντα πασιέντζες με τράπουλα.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider και άλλες ογδόντα πασιέντζες. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Αναζητά κείμενο σε χιλιάδες αρχεία, πολύ γρήγορα.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+Το ripgrep αναζητά μια κανονική έκφραση σε κάθε αρχείο ενός φακέλου, σεβόμενο το .gitignore. Παράδειγμα: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Βρίσκει αρχεία και φακέλους με το όνομα.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Απλή και γρήγορη εναλλακτική του find. Παράδειγμα: fd .txt
+
+Mostra i file con i colori della sintassi.
+Δείχνει αρχεία με χρωματισμό σύνταξης.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Όπως το cat, με επισήμανση σύνταξης και αριθμούς γραμμών. Παράδειγμα: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Έγχρωμο πρόγραμμα προβολής δεκαεξαδικών.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Δείχνει το δυαδικό περιεχόμενο ενός αρχείου σε δεκαεξαδικό, χρωματισμένο ανά είδος byte.
+
+Trova e sostituisci, facile.
+Εύρεση και αντικατάσταση, απλά.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Αντικαθιστά κείμενο σε αρχεία με απλή σύνταξη. Παράδειγμα: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Διαδραστική ασαφής αναζήτηση.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Φιλτράρει λίστες κειμένου καθώς πληκτρολογείτε. Παράδειγμα: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Ο ελβετικός σουγιάς για το JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Διαβάζει, φιλτράρει και μετασχηματίζει δεδομένα JSON από τη γραμμή εντολών.
+
+jq per YAML, JSON e XML.
+jq για YAML, JSON και XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Διαβάζει και τροποποιεί αρχεία YAML, JSON, XML και TOML.
+
+Richieste web dal terminale.
+Αιτήματα web από το τερματικό.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Φιλικός πελάτης HTTP: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Διαβάστε Markdown στο τερματικό.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Δείχνει αρχεία Markdown με επικεφαλίδες, λίστες και χρώματα. Παράδειγμα: glow README.md
+
+Quanto spazio occupano le cartelle.
+Πόσο χώρο πιάνουν οι φάκελοι.
+
+Un du più chiaro, con barre: dust sys:/home
+Πιο καθαρό du, με ράβδους: dust sys:/home
+
+Conta le righe di codice.
+Μετρά γραμμές κώδικα.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Στατιστικά ενός έργου ανά γλώσσα: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Μια σύγχρονη λίστα αρχείων.
+
+Come ls, con colori, icone e albero: eza --tree
+Όπως το ls, με χρώματα, εικονίδια και δέντρο: eza --tree
+
+Differenze tra file, leggibili.
+Ευανάγνωστες διαφορές μεταξύ αρχείων.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Δείχνει τις διαφορές δύο αρχείων με χρώματα και επισήμανση.
+
+Esempi pratici dei comandi.
+Πρακτικά παραδείγματα εντολών.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Σελίδες tldr: σύντομα παραδείγματα για εκατοντάδες εντολές. Παράδειγμα: tldr tar
+
+Un editor di testo nel terminale.
+Επεξεργαστής κειμένου στο τερματικό.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Σύγχρονος επεξεργαστής με υποστήριξη ποντικιού και γνωστές συντομεύσεις (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Διαχειριστής αρχείων στο τερματικό.
+
+Sfoglia le cartelle con la tastiera.
+Περιηγηθείτε στους φακέλους με το πληκτρολόγιο.
+
+La versione Windows di jq.
+Η έκδοση του jq για Windows.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Το ίδιο jq, χτισμένο για Windows: το justOS το εκτελεί με winrun.
+
+ripgrep compilato per Windows.
+Το ripgrep μεταγλωττισμένο για Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Η έκδοση Windows (MinGW) του ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Ηχογράφηση και επεξεργασία ήχου, κομμάτι κομμάτι.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Audacity ηχογραφεί από μικρόφωνο ή κάρτα ήχου, κόβει, ενώνει και μιξάρει κομμάτια, αφαιρεί θόρυβο, αλλάζει ταχύτητα και τόνο και αποθηκεύει WAV, MP3, OGG και FLAC. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Scrivi spartiti e ascoltali.
+Γράψτε παρτιτούρες και ακούστε τις.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το MuseScore γράφει παρτιτούρες για κάθε όργανο: νότες, συγχορδίες, στίχους, ταμπλατούρα κιθάρας· τις παίζει με δικούς του ήχους, τις τυπώνει και εξάγει PDF, MusicXML και MIDI. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Converte e taglia audio e video.
+Μετατρέπει και κόβει ήχο και βίντεο.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το FFmpeg μετατρέπει σχεδόν κάθε μορφή ήχου και βίντεο (MP4, MKV, WebM, MP3, WAV…), κόβει, αλλάζει μέγεθος και κατεβάζει βίντεο ροής. Δεν έχει παράθυρο: το χρησιμοποιούν εφαρμογές (όπως τα JustClip και JustConvert) και το Τερματικό. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Converte e ridimensiona le immagini.
+Μετατρέπει και αλλάζει το μέγεθος εικόνων.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το ImageMagick μετατρέπει εικόνες μεταξύ PNG, JPEG, WebP, GIF, TIFF και άλλων μορφών, αλλάζει μέγεθος, περιστρέφει και συμπιέζει. Δεν έχει παράθυρο: το χρησιμοποιούν εφαρμογές (όπως τα JustClip και JustConvert) και το Τερματικό. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Μετατρέπει έγγραφα μεταξύ Markdown, Word και HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Το Pandoc μετατρέπει έγγραφα μεταξύ Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX και πολλών άλλων μορφών. Δεν έχει παράθυρο: το χρησιμοποιούν εφαρμογές (όπως τα JustClip και JustConvert) και το Τερματικό. Από το αποθετήριο του Debian 13, υπογεγραμμένο από το Debian: το Store κατεβάζει και τα απαραίτητα πακέτα και τα εγκαθιστά με dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Αποκαλύψτε όλα τα τετράγωνα χωρίς να πατήσετε νάρκη.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Σχεδιάστε και ζωγραφίστε με το ποντίκι: πινέλα, σχήματα, χρώματα και κουβάς γεμίσματος.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Ο διάσημος γρίφος με αριθμούς: ενώστε ίδια πλακίδια ως το 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Φάτε τα μήλα και μεγαλώστε, χωρίς να δαγκώσετε την ουρά σας.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Κάθε γραμμή, στήλη και τετράγωνο με τους αριθμούς 1 έως 9.
+
+Il gioco del tris contro il computer.
+Τρίλιζα με αντίπαλο τον υπολογιστή.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+Το {} ήθελε να σας στείλει {}, αλλά δεν υπάρχει αρκετός χώρος
+
+Registrazione
+Ηχογράφηση
+
+Invia al telefono
+Αποστολή στο κινητό
+
+Invio a {}
+Αποστολή σε {}
+
+Roma
+Ρώμη
+
+Londra
+Λονδίνο
+
+Lisbona
+Λισαβόνα
+
+Parigi
+Παρίσι
+
+Berlino
+Βερολίνο
+
+Zurigo
+Ζυρίχη
+
+Atene
+Αθήνα
+
+Bucarest
+Βουκουρέστι
+
+Mosca
+Μόσχα
+
+Il Cairo
+Κάιρο
+
+Pechino
+Πεκίνο
+
+San Paolo
+Σάο Πάολο
+
+parola
+λέξη
+
+parole
+λέξεις
+
+carattere
+χαρακτήρας
+
+caratteri
+χαρακτήρες
+
+riga
+γραμμή
+
+righe
+γραμμές
+
+processore
+επεξεργαστής
+
+processori
+επεξεργαστές
+
+volta
+αντιστοιχία
+
+volte
+αντιστοιχίες
+
+brano
+τραγούδι
+
+brani
+τραγούδια
+
+Invia a {}
+Αποστολή σε {}
+
+Invia appunti
+Αποστολή προχείρου
+
+Appunti inviati al telefono
+Το πρόχειρο στάλθηκε στο κινητό
+
+gli appunti sono vuoti
+το πρόχειρο είναι άδειο
+
+testo troppo lungo
+το κείμενο είναι πολύ μεγάλο
+
+CONNESSI
+ΣΥΝΔΕΔΕΜΕΝΟΙ
+
+ABBINATI
+ΣΕ ΣΥΖΕΥΞΗ
+
+batteria {}% in carica
+μπαταρία {}% σε φόρτιση
+
+batteria {}%
+μπαταρία {}%
+
+guarda lo schermo
+βλέπει την οθόνη
+
+elenca i comandi, o ne spiega uno
+παραθέτει τις εντολές ή εξηγεί μία
+
+elenca i file di una cartella (anche: dir)
+παραθέτει τα αρχεία ενός φακέλου (επίσης: dir)
+
+cambia la cartella corrente
+αλλάζει τον τρέχοντα φάκελο
+
+mostra un file di testo (anche: type)
+δείχνει ένα αρχείο κειμένου (επίσης: type)
+
+mostra i byte di un file in esadecimale
+δείχνει τα byte ενός αρχείου σε δεκαεξαδικό
+
+riscrive un file con un testo
+αντικαθιστά το περιεχόμενο ενός αρχείου με κείμενο
+
+aggiunge una riga di testo a un file
+προσθέτει μια γραμμή κειμένου σε αρχείο
+
+crea una cartella (anche quelle intermedie)
+δημιουργεί φάκελο (και τους ενδιάμεσους)
+
+elimina un file o una cartella (anche: del)
+διαγράφει αρχείο ή φάκελο (επίσης: del)
+
+rinomina o sposta dentro lo stesso volume
+μετονομάζει ή μετακινεί στον ίδιο τόμο
+
+copia un file
+αντιγράφει αρχείο
+
+elenca i volumi montati
+παραθέτει τους προσαρτημένους τόμους
+
+elenca dischi e partizioni
+παραθέτει δίσκους και διαμερίσματα
+
+crea un volume JustFS su un disco
+δημιουργεί τόμο JustFS σε δίσκο
+
+cerca errori in un volume
+αναζητά σφάλματα σε τόμο
+
+smonta un volume (prima di togliere il disco)
+αποπροσαρτά τόμο (πριν αφαιρέσετε τον δίσκο)
+
+elenca i dispositivi e i loro driver
+παραθέτει τις συσκευές και τα προγράμματα οδήγησής τους
+
+gestisce i driver
+διαχειρίζεται τα προγράμματα οδήγησης
+
+mostra o cambia il layout della tastiera
+δείχνει ή αλλάζει τη διάταξη πληκτρολογίου
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: ο προσαρμογέας, οι συσκευές, η σύζευξη
+
+quanta memoria è in uso
+πόση μνήμη χρησιμοποιείται
+
+programmi e thread in esecuzione
+προγράμματα και νήματα που εκτελούνται
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+εκκρεμή σήματα και μάσκες νημάτων προγράμματος Linux (χωρίς pid: τα προγράμματα με εκκρεμή σήματα)
+
+termina un programma
+τερματίζει ένα πρόγραμμα
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+τα προγράμματα που ανεστάλησαν με Ctrl+Z ή συνεχίστηκαν με bg
+
+riprende in primo piano un programma sospeso
+επαναφέρει στο προσκήνιο ένα πρόγραμμα σε αναστολή
+
+fa ripartire un programma sospeso senza aspettarlo
+συνεχίζει ένα πρόγραμμα σε αναστολή χωρίς να το περιμένει
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+τι εκτελεί κάθε επεξεργαστής και τα TLB flush που προκαλούν τα προγράμματα
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+πού περίμενε ο πυρήνας για κλειδώματα και πού κράτησε περισσότερο τα mutex του
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+πού βρίσκεται ένα νήμα προγράμματος Linux (βιβλιοθήκη+μετατόπιση), δειγματοληπτικά· busy: τα τέσσερα πιο απασχολημένα
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+για λίγα δευτερόλεπτα (2): πόσο έμεινε αδρανής κάθε επεξεργαστής, τα πιο απασχολημένα νήματα, οι κλήσεις συστήματος των προγραμμάτων Linux
+
+le porte di messaggi con un nome, e di chi sono
+οι θύρες μηνυμάτων με όνομα και σε ποιον ανήκουν
+
+cosa possono usare le app fuori dalla loro sandbox
+τι μπορούν να χρησιμοποιούν οι εφαρμογές εκτός του sandbox τους
+
+gli aggiornamenti delle app installate
+οι ενημερώσεις των εγκατεστημένων εφαρμογών
+
+gli aggiornamenti di justOS: i due slot di sistema
+οι ενημερώσεις του justOS: οι δύο θέσεις συστήματος
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+οι καταχωρίσεις εκκίνησης του firmware UEFI· next: αυτή για την επόμενη εκκίνηση, μία φορά
+
+installa justOS su un disco di questo computer, cancellandolo
+εγκαθιστά το justOS σε δίσκο αυτού του υπολογιστή, σβήνοντάς τον
+
+prova a spostare e copiare file come quando li trascini
+δοκιμάζει μετακίνηση και αντιγραφή αρχείων όπως όταν τα σύρετε
+
+avvia un programma (basta anche: <programma>)
+εκκινεί πρόγραμμα (αρκεί και: <πρόγραμμα>)
+
+le linee di interrupt e gli interrupt a messaggio
+οι γραμμές interrupt και τα interrupt με μηνύματα
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+διεπαφές δικτύου και διευθύνσεις· η διεύθυνση χειροκίνητα ή από DHCP
+
+manda richieste ICMP echo
+στέλνει αιτήματα ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+δίκτυα Wi-Fi: σάρωση, σύνδεση, διαγραφή
+
+cerca l'indirizzo di un nome di host
+αναζητά τη διεύθυνση ενός ονόματος host
+
+scarica dal web (http e https)
+κατεβάζει από τον ιστό (http και https)
+
+la somma SHA-256 di un file
+το άθροισμα SHA-256 ενός αρχείου
+
+informazioni su questo computer
+πληροφορίες για αυτόν τον υπολογιστή
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+μπαταρία, θερμοκρασίες και firmware (ACPI)· sim: εικονική μπαταρία για δοκιμή του περιβάλλοντος
+
+data e ora
+ημερομηνία και ώρα
+
+il fuso orario e l'ora dalla rete
+η ζώνη ώρας και η ώρα από το δίκτυο
+
+da quanto tempo il computer è acceso
+πόση ώρα είναι αναμμένος ο υπολογιστής
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+το αρχείο καταγραφής συστήματος, και της προηγούμενης συνεδρίας ή μιας κατάρρευσης· save: το γράφει στα στικάκια USB
+
+mostra sullo schermo i messaggi di debug
+δείχνει στην οθόνη τα μηνύματα αποσφαλμάτωσης
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+καταγράφει τις κλήσεις συστήματος των προγραμμάτων Linux: μόνο τις αποτυχημένες, μόνο κάποιες, μόνο ενός νήματος
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+το περιβάλλον των προγραμμάτων Linux που θα εκκινηθούν από εδώ και πέρα
+
+scrive un testo
+γράφει ένα κείμενο
+
+mostra una notifica sulla scrivania
+δείχνει ειδοποίηση στην επιφάνεια εργασίας
+
+rallenta le animazioni della barra (per filmarle)
+επιβραδύνει τις κινήσεις της γραμμής (για βιντεοσκόπηση)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+ένα εικονικό στικάκι USB στην επιφάνεια εργασίας (για στιγμιότυπα)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+όπως τρία δάχτυλα σε touchpad, μετακινημένα κατά dx και dy µm (δεξιά και κάτω θετικά)· end τα σηκώνει
+
+mostra il testo degli appunti, o ci mette quello dato
+δείχνει το κείμενο του προχείρου ή βάζει αυτό που δίνεται
+
+pulisce lo schermo (anche: cls)
+καθαρίζει την οθόνη (επίσης: cls)
+
+riavvia il computer (anche: reboot)
+επανεκκινεί τον υπολογιστή (επίσης: reboot)
+
+spegne il computer (anche: off)
+τερματίζει τον υπολογιστή (επίσης: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+αναστολή με τη μνήμη σε τροφοδοσία (επίσης: sleep): στη RAM (S3) ή αναμμένος (s2idle)· αφύπνιση με πλήκτρο, το κουμπί τροφοδοσίας ή μετά τα δοσμένα δευτερόλεπτα
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+εγκαθιστά πρόγραμμα από το Store (επίσης: pkg)· ένα .deb πάει στο dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+πακέτα Debian: εγκαθιστά ένα .deb με ό,τι χρειάζεται από το αποθετήριο του Debian (όπως το apt) ή πακέτο με το όνομα· το διπλό κλικ σε .deb κάνει το ίδιο, με παράθυρο
+
+rimuove un programma installato dal Negozio
+αφαιρεί πρόγραμμα εγκατεστημένο από το Store
+
+riproduce un file audio
+αναπαράγει αρχείο ήχου
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+παίζει μια νότα (χωρίς τιμές: 440 Hz για 500 ms)
+
+mostra o cambia il volume
+δείχνει ή αλλάζει την ένταση
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+οι έξοδοι ήχου (ηχεία, ακουστικά Bluetooth): τις παραθέτει ή επιλέγει πού παίζει το σύστημα
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: οι κοντινές συσκευές, αρχεία και κείμενα προς αυτές, αποδοχή ή απόρριψη όσων φτάνουν
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: τα συνδεδεμένα και συζευγμένα κινητά, ο κωδικός σύζευξης, αρχεία και κουδούνισμα στο κινητό
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+το όνομα του υπολογιστή: το δείχνει, το αλλάζει ή ελέγχει το πακέτο DHCP που το στέλνει
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+τα σχεδιασμένα κείμενα που λείπουν από τον κατάλογο της γλώσσας του περιβάλλοντος (για τη δοκιμή μετάφρασης)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+η ρύθμιση πρώτης εκκίνησης: πού έχει φτάσει, ή τη σημειώνει ολοκληρωμένη χωρίς ερώτηση (για αυτόματες δοκιμές)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+τα προφίλ (Base, Studio, Dev Kit): ποια υπάρχουν και ποια έχουν επιλεγεί, πού βρίσκεται η εγκατάσταση των προγραμμάτων τους· add προσθέτει ένα ή retry ξαναδοκιμάζει όσα απέτυχαν
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+παραθέτει τις αναλύσεις οθόνης, αλλάζει ανάλυση, μέγεθος του περιβάλλοντος ή διάταξη των οθονών
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+πόσα καρέ σχεδίασε το περιβάλλον το τελευταίο δευτερόλεπτο· ή ορίζει το μέγιστο ανά δευτερόλεπτο
+
+<disco> <etichetta>
+<δίσκος> <ετικέτα>
+
+<file> <testo>
+<αρχείο> <κείμενο>
+
+<host> [numero]
+<host> [πλήθος]
+
+<nome>
+<όνομα>
+
+<percorso>
+<διαδρομή>
+
+<programma> [argomenti]
+<πρόγραμμα> [ορίσματα]
+
+<testo>
+<κείμενο>
+
+<tid>|busy [campioni]
+<tid>|busy [δείγματα]
+
+<titolo> <testo> [icona]
+<τίτλος> <κείμενο> [εικονίδιο]
+
+[-r] <percorso>
+[-r] <διαδρομή>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[ΟΝΟΜΑ=τιμή | ΟΝΟΜΑ=]
+
+[add <profilo> | retry]
+[add <προφίλ> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[εντολή]
+
+[idle | ram] [secondi] | check
+[idle | ram] [δευτερόλεπτα] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <δίσκος> [--yes-erase <κωδικός>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <ζώνη> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <καταχώριση>]
+
+[nome | check]
+[όνομα | check]
+
+[nome]
+[όνομα]
+
+[numero]
+[αριθμός]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[διαδρομή]
+
+[righe]
+[γραμμές]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[δευτερόλεπτα]
+
+[testo]
+[κείμενο]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <φορές> | normal
+
+usb <nome> | usb off
+usb <όνομα> | usb off
+
+Menu Start
+Μενού Έναρξη
+
+troppi file
+πάρα πολλά αρχεία
+
+troppi processi
+πάρα πολλές διεργασίες
+
+{} ({} file)
+{} ({} αρχεία)
+
+{} file
+{} αρχεία
+
+nessuna risposta
+καμία απάντηση
+
+file cambiato
+το αρχείο άλλαξε
+
+niente da inviare
+τίποτα για αποστολή
+
+non ricevuto
+δεν λήφθηκε
+
+risposta strana
+μη αναμενόμενη απάντηση
+
+spazio esaurito
+δεν υπάρχει χώρος
+
+Scaricati pieno
+Οι Λήψεις γέμισαν
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, οι μεταγλωττιστές (C, C++, Rust, Go, Java, Python, JavaScript και άλλοι: το compila <file> μεταγλωττίζει και εκτελεί) και εργαλεία τερματικού (ripgrep, fd, delta, jq). Έρχονται: αναδυόμενο τερματικό, επιθεωρητής περιβάλλοντος, κατάσταση Git στους φακέλους των Αρχείων και κλειδιά SSH στις Ρυθμίσεις.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+το λογότυπο του justOS και οι πληροφορίες του συστήματος (επίσης: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+ο οπίσθιος φωτισμός του πληκτρολογίου, αν το firmware επιτρέπει τη ρύθμισή του
+
+[livello | on | off | up | down]
+[επίπεδο | on | off | up | down]
+
+Widget di {}
+Widget: {}
+
+Il widget di un'app
+Το widget μιας εφαρμογής
+
+L'app non lo mostra più
+Η εφαρμογή δεν το εμφανίζει πια
+
+Pacchetti Debian: {}.
+Πακέτα Debian: {}.
+
+Pacchetti Debian: {} e altri {}.
+Πακέτα Debian: {} και άλλα {}.
+
+Pacchetti aggiornati
+Τα πακέτα ενημερώθηκαν
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Πακέτα Debian με νέα έκδοση: {}. Στο τερματικό: deb upgrade.
+
+Cavo scollegato
+Το καλώδιο αποσυνδέθηκε
+
+[previous | crash] [righe] | save
+[previous | crash] [γραμμές] | save
+
+justOS si era bloccato
+Το justOS είχε καταρρεύσει
+
+justOS non è stato spento
+Το justOS δεν τερματίστηκε σωστά
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Το αρχείο καταγραφής της προηγούμενης φοράς είναι στο sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Δεν είναι αρχείο ήχου που μπορεί να αναπαραχθεί
+
+Questo tipo di file audio non è supportato
+Αυτός ο τύπος αρχείου ήχου δεν υποστηρίζεται
+
+Il file audio è rovinato
+Το αρχείο ήχου είναι κατεστραμμένο
+
+programmi Linux sul disco di installazione: {}
+Προγράμματα Linux στον δίσκο εγκατάστασης: {}
+
+i programmi Linux non sono aperti
+τα προγράμματα Linux δεν είναι ανοιχτά
+
+programmi Linux: {}: {}
+Προγράμματα Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Της κύριας οθόνης: οι άλλες χρησιμοποιούν τη δική τους
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+τομείς των {} byte: το justOS εγκαθίσταται σε δίσκους με τομείς 512 ή 4096 byte
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+τομείς των 4096 byte: ο υπολογιστής τον εκκινεί μόνο σε λειτουργία UEFI, ενώ τώρα το justOS εκκινήθηκε από BIOS
+
+justOS userà i primi {} dei {} del disco
+το justOS θα χρησιμοποιήσει τα πρώτα {} από τα {} του δίσκου
+
+Panoramica
+Επισκόπηση
+
+Memoria
+Μνήμη
+
+Archiviazione
+Αποθηκευτικός χώρος
+
+Dispositivi
+Συσκευές
+
+Aggiornamenti
+Ενημερώσεις
+
+Sistema
+Σύστημα
+
+Processore
+Επεξεργαστής
+
+Schermo
+Οθόνη
+
+Grafica
+Γραφικά
+
+Framebuffer del firmware
+Framebuffer του firmware
+
+Nessuno
+Κανένα
+
+Energia
+Ενέργεια
+
+Avvio sicuro
+Ασφαλής εκκίνηση
+
+Spento
+Ανενεργή
+
+Acceso da
+Σε λειτουργία
+
+  {}: {} liberi su {} ({})\n
+  {}: {} ελεύθερα από {} ({})\n
+
+Copiate
+Αντιγράφηκαν
+
+Copia le informazioni
+Αντιγραφή πληροφοριών
+
+Scritto da zero, in Rust · © just
+Γραμμένο από το μηδέν, σε Rust · © just
+
+{} in tutto
+{} συνολικά
+
+In uso
+Σε χρήση
+
+Quello che il sistema e le app tengono.
+Όσα κρατούν το σύστημα και οι εφαρμογές.
+
+Cache dei dischi
+Cache δίσκου
+
+File letti di recente: si libera da sola quando serve.
+Αρχεία που διαβάστηκαν πρόσφατα: ελευθερώνεται μόνη της όταν χρειαστεί.
+
+Libera
+Ελεύθερη
+
+Pronta per le app.
+Έτοιμη για τις εφαρμογές.
+
+{} volumi · {} liberi su {}
+{} τόμοι · {} ελεύθερα από {}
+
+{} liberi su {}{}
+{} ελεύθερα από {}{}
+
+In memoria: si svuota allo spegnimento
+Στη μνήμη: αδειάζει με τον τερματισμό
+
+{} dispositivi, tutti con un driver
+{} συσκευές, όλες με πρόγραμμα οδήγησης
+
+Tutti
+Όλες
+
+Senza driver
+Χωρίς πρόγραμμα οδήγησης
+
+Tutti hanno un driver
+Όλες έχουν πρόγραμμα οδήγησης
+
+Ogni dispositivo di questo computer funziona con justOS.
+Κάθε συσκευή αυτού του υπολογιστή λειτουργεί με το justOS.
+
+Classe
+Κλάση
+
+Revisione
+Αναθεώρηση
+
+Nessun driver per questo dispositivo.
+Δεν υπάρχει πρόγραμμα οδήγησης για αυτή τη συσκευή.
+
+gestito dal sistema
+διαχειρίζεται από το σύστημα
+
+Non ancora controllato
+Δεν έχει γίνει ακόμη έλεγχος
+
+Cerca se c'è una versione nuova di justOS.
+Ελέγξτε αν υπάρχει νέα έκδοση του justOS.
+
+justOS è aggiornato
+Το justOS είναι ενημερωμένο
+
+La {} è l'ultima versione.
+Η έκδοση {} είναι η πιο πρόσφατη.
+
+C'è una versione nuova
+Υπάρχει νέα έκδοση
+
+justOS {} è pronto da installare.
+Το justOS {} είναι έτοιμο για εγκατάσταση.
+
+justOS {} è nelle release su GitHub.
+Το justOS {} βρίσκεται στις εκδόσεις στο GitHub.
+
+Scarico
+Γίνεται λήψη
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} από {} ({}%)
+
+Installo
+Γίνεται εγκατάσταση
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Εγγραφή του justOS {} δίπλα σε αυτό το σύστημα… {}%
+
+Pronto al riavvio
+Έτοιμο για επανεκκίνηση
+
+justOS {} parte al prossimo riavvio.
+Το justOS {} θα ξεκινήσει στην επόμενη επανεκκίνηση.
+
+Non riuscito
+Απέτυχε
+
+Riavvia ora
+Επανεκκίνηση τώρα
+
+Cerca aggiornamenti
+Έλεγχος για ενημερώσεις
+
+Annulla
+Ακύρωση
+
+Passa a
+Μετάβαση σε
+
+Torna a
+Επιστροφή σε
+
+Le due copie di justOS
+Τα δύο αντίγραφα του justOS
+
+ (in prova: se non parte, si torna indietro)
+ (σε δοκιμή: αν δεν ξεκινήσει, γίνεται επιστροφή)
+
+L'altra
+Το άλλο
+
+Al riavvio
+Στην επανεκκίνηση
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Η ενημέρωση γράφεται στο άλλο αντίγραφο: αυτό που χρησιμοποιείται μένει ως έχει.
+
+Modifica
+Επεξεργασία
+
+Vista
+Προβολή
+
+Info sistema
+Πληροφορίες συστήματος
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Κάντε σύζευξη μόνο αν η συσκευή δείχνει τον ίδιο κωδικό.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Πληκτρολογήστε τον κωδικό στη συσκευή και πατήστε Enter εκεί. Το παράθυρο κλείνει μόνο του.
+
+Scrivi il codice che mostra il dispositivo.
+Εισαγάγετε τον κωδικό που δείχνει η συσκευή.
+
+Associa
+Σύζευξη
+
+Errore
+Σφάλμα
+
+Troppo grande
+Πολύ μεγάλο
+
+Non si divide per zero
+Δεν γίνεται διαίρεση με το μηδέν
+
+Solo interi da 0 a 40
+Μόνο ακέραιοι από 0 έως 40
+
+Base
+Βασική
+
+Scientifica
+Επιστημονική
+
+Cronologia
+Ιστορικό
+
+un clic riprende il risultato.
+κλικ για να ξαναχρησιμοποιήσετε το αποτέλεσμα.
+
+Cancella la cronologia
+Απαλοιφή ιστορικού
+
+Calcolatrice
+Αριθμομηχανή
+
+Copia il risultato
+Αντιγραφή αποτελέσματος
+
+Incolla
+Επικόλληση
+
+Cancella
+Απαλοιφή
+
+Lunedì
+Δευτέρα
+
+Martedì
+Τρίτη
+
+Mercoledì
+Τετάρτη
+
+Giovedì
+Πέμπτη
+
+Venerdì
+Παρασκευή
+
+Sabato
+Σάββατο
+
+Domenica
+Κυριακή
+
+Blu
+Μπλε
+
+Verde
+Πράσινο
+
+Arancio
+Πορτοκαλί
+
+Viola
+Μοβ
+
+Rosso
+Κόκκινο
+
+Giallo
+Κίτρινο
+
+Tutto il giorno
+Όλη την ημέρα
+
+Capodanno
+Πρωτοχρονιά
+
+Epifania
+Θεοφάνια
+
+Festa della Liberazione
+Ημέρα της Απελευθέρωσης
+
+Festa del Lavoro
+Εργατική Πρωτομαγιά
+
+Festa della Repubblica
+Ημέρα της Δημοκρατίας
+
+Ferragosto
+Δεκαπενταύγουστος
+
+Ognissanti
+Των Αγίων Πάντων
+
+Immacolata
+Άμωμος Σύλληψη
+
+Natale
+Χριστούγεννα
+
+Pasqua
+Πάσχα
+
+Lunedì dell'Angelo
+Δευτέρα του Πάσχα
+
+Oggi
+Σήμερα
+
+Domani
+Αύριο
+
+Scrivi un titolo
+Πληκτρολογήστε τίτλο
+
+L'ora d'inizio non va (es. 9:30)
+Η ώρα έναρξης δεν είναι έγκυρη (π.χ. 9:30)
+
+Nessun evento
+Κανένα συμβάν
+
+Invio per aggiungerne uno
+Enter για προσθήκη
+
+Nuovo evento
+Νέο συμβάν
+
+Mese
+Μήνας
+
+Settimana
+Εβδομάδα
+
+Modifica evento
+Επεξεργασία συμβάντος
+
+Titolo
+Τίτλος
+
+Giorno
+Ημέρα
+
+A un'ora
+Σε ώρα
+
+Dura tutto il giorno, senza un orario.
+Διαρκεί όλη την ημέρα, χωρίς ώρα.
+
+Dalle
+Από
+
+Colore
+Χρώμα
+
+Elimina
+Διαγραφή
+
+Salva
+Αποθήκευση
+
+Evento
+Συμβάν
+
+Vai a oggi
+Μετάβαση στο σήμερα
+
+Calendario
+Ημερολόγιο
+
+Fotocamera
+Κάμερα
+
+Non salvata: {}
+Δεν αποθηκεύτηκε: {}
+
+Usare la fotocamera?
+Να χρησιμοποιηθεί η κάμερα;
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Η Κάμερα τη χρησιμοποιεί μόνο όσο είναι ανοιχτό το παράθυρό της.
+
+Consenti
+Να επιτραπεί
+
+Non consentire
+Να μην επιτραπεί
+
+La fotocamera non è consentita
+Η κάμερα δεν επιτρέπεται
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Μπορείτε να το αλλάξετε στις Ρυθμίσεις › Απόρρητο › Κάμερα.
+
+Nessuna fotocamera trovata
+Δεν βρέθηκε κάμερα
+
+La fotocamera si sta avviando…
+Η κάμερα ξεκινά…
+
+Collega una webcam USB: si accende da sola.
+Συνδέστε μια κάμερα web USB: ανοίγει μόνη της.
+
+Sono le {}.
+Η ώρα είναι {}.
+
+Sveglia
+Ξυπνητήρι
+
+Ora del mondo
+Παγκόσμιο ρολόι
+
+Sveglie
+Ξυπνητήρια
+
+Cronometro
+Χρονόμετρο
+
+Timer
+Χρονοδιακόπτης
+
+lunedì
+Δευτέρα
+
+martedì
+Τρίτη
+
+mercoledì
+Τετάρτη
+
+giovedì
+Πέμπτη
+
+venerdì
+Παρασκευή
+
+sabato
+Σάββατο
+
+domenica
+Κυριακή
+
+Una volta
+Μία φορά
+
+Ogni giorno
+Κάθε μέρα
+
+Giorni feriali
+Καθημερινές
+
+Fine settimana
+Σαββατοκύριακα
+
+tra meno di un minuto
+σε λιγότερο από ένα λεπτό
+
+Il tempo è scaduto.
+Ο χρόνος έληξε.
+
+Nessuna città
+Καμία πόλη
+
+1 città
+1 πόλη
+
+{} città
+{} πόλεις
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Προσθέστε πόλη με το κουμπί + (ή Ctrl+N).
+
+Ieri
+Χθες
+
+Aggiungi una città
+Προσθήκη πόλης
+
+Cerca una città
+Αναζήτηση πόλης
+
+Nessuna città trovata
+Δεν βρέθηκαν πόλεις
+
+La prossima suona alle {}, {}
+Το επόμενο χτυπά στις {}, {}
+
+Nessuna sveglia
+Κανένα ξυπνητήρι
+
+Nessuna sveglia attiva
+Κανένα ενεργό ξυπνητήρι
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Προσθέστε ένα με το κουμπί + (ή Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Τα ξυπνητήρια χτυπούν όσο το Ρολόι είναι ανοιχτό, ακόμα και ελαχιστοποιημένο.
+
+Modifica sveglia
+Επεξεργασία ξυπνητηριού
+
+Nuova sveglia
+Νέο ξυπνητήρι
+
+Ora non valida
+Μη έγκυρη ώρα
+
+Ora
+Ώρα
+
+Nome
+Όνομα
+
+Ripeti
+Επανάληψη
+
+Ferma
+Διακοπή
+
+In corso
+Σε εξέλιξη
+
+Premi Spazio per partire
+Πατήστε Space για έναρξη
+
+Fermo
+Σταματημένο
+
+Giro
+Γύρος
+
+Azzera
+Μηδενισμός
+
+Stop
+Διακοπή
+
+Avvia
+Έναρξη
+
+Tempo del giro
+Χρόνος γύρου
+
+Totale
+Σύνολο
+
+Il tempo è scaduto
+Ο χρόνος έληξε
+
+In pausa
+Σε παύση
+
+Pausa
+Παύση
+
+Riprendi
+Συνέχεια
+
+Non valido: prova 7:30 o 90
+Μη έγκυρο: δοκιμάστε 7:30 ή 90
+
+File
+Αρχείο
+
+Aggiungi una città o una sveglia
+Προσθήκη πόλης ή ξυπνητηριού
+
+Orologio
+Ρολόι
+
+Spento: i telefoni non trovano questo computer
+Ανενεργό: τα κινητά δεν βρίσκουν αυτόν τον υπολογιστή
+
+Codice per abbinare {}
+Κωδικός σύζευξης {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Ανοίξτε το JustOS Link στο κινητό, στο ίδιο δίκτυο Wi-Fi, και πατήστε αυτόν τον υπολογιστή.
+
+Accendi Link per collegare un telefono.
+Ενεργοποιήστε το Link για να συνδέσετε κινητό.
+
+ · guarda lo schermo
+ · βλέπει την οθόνη
+
+Invia file
+Αποστολή αρχείου
+
+Squilla
+Κουδούνισμα
+
+{} {} · {} di {}
+{} {} · {} από {}
+
+Invio
+Αποστολή
+
+Ricezione
+Λήψη
+
+Dimentica
+Διαγραφή συσκευής
+
+L'app per Android: justos.dev/link
+Η εφαρμογή Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Σε πρόγραμμα περιήγησης: http://{}:{} · εφαρμογή: justos.dev/link
+
+telefono non connesso
+το κινητό δεν είναι συνδεδεμένο
+
+percorso non valido
+μη έγκυρη διαδρομή
+
+file non trovato
+το αρχείο δεν βρέθηκε
+
+{} è connesso
+Το {} συνδέθηκε
+
+Codice per {}: {}
+Κωδικός για {}: {}
+
+{} non inviato
+Το {} δεν στάλθηκε
+
+{} non trovato
+Το {} δεν βρέθηκε
+
+ci mette troppo
+αργεί πάρα πολύ
+
+non riesco a preparare la cartella di lavoro
+δεν μπορώ να ετοιμάσω τον φάκελο εργασίας
+
+dpkg non c'è in questo sistema
+το dpkg δεν υπάρχει στο σύστημα
+
+dpkg non parte: {}
+το dpkg δεν εκκινείται: {}
+
+{}: non è una cartella dello store
+{}: δεν είναι φάκελος του store
+
+non riesco a estrarre l'archivio: {}
+δεν μπορώ να εξαγάγω το αρχείο: {}
+
+non riesco a togliere {}: {}
+δεν μπορώ να αφαιρέσω το {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Δεν είναι δυνατή η ανάγνωση του πακέτου: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Το αρχείο δεν είναι έγκυρο πακέτο Debian ή είναι κατεστραμμένο.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Αυτό το πακέτο είναι για προγράμματα 32 bit (i386): το justOS εγκαθιστά μόνο πακέτα amd64 ή «all».
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Αυτό το πακέτο είναι για άλλον τύπο επεξεργαστή ({}): το justOS εγκαθιστά μόνο πακέτα amd64 ή «all».
+
+nome di pacchetto non valido
+μη έγκυρο όνομα πακέτου
+
+«{}» fa parte del sistema: non si toglie
+Το «{}» είναι μέρος του συστήματος: δεν αφαιρείται
+
+«{}» non è installato
+Το «{}» δεν είναι εγκατεστημένο
+
+un'altra installazione è in corso
+εκτελείται άλλη εγκατάσταση
+
+dpkg è finito con {}: {}
+το dpkg τερμάτισε με {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Λήψη από το αποθετήριο του Debian: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Χρειάζεται επίσης 1 πακέτο, λήψη {}
+
+Servono anche {} pacchetti, {} da scaricare
+Χρειάζονται επίσης {} πακέτα, λήψη {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Το live CD δεν έχει αρκετό χώρο (χρειάζονται περίπου {} ελεύθερα): εγκαταστήστε το justOS σε δίσκο για να προσθέσετε προγράμματα.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Δεν υπάρχει αρκετός χώρος: χρειάζονται περίπου {} ελεύθερα.
+
+«{}» è già installato, nella versione più recente ({})
+Το «{}» είναι ήδη εγκατεστημένο, στην τελευταία έκδοση ({})
+
+non riesco a creare la cartella dei pacchetti
+δεν μπορώ να δημιουργήσω τον φάκελο πακέτων
+
+Scarico {} ({} di {})…
+Λήψη {} ({} από {})…
+
+Non riesco ad avviare l'installazione: {}.
+Δεν είναι δυνατή η έναρξη της εγκατάστασης: {}.
+
+Copio i file…
+Αντιγραφή αρχείων…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Εκτελείται άλλη εγκατάσταση: περιμένετε να τελειώσει.
+
+Lo scaricamento non è riuscito: {}.
+Η λήψη απέτυχε: {}.
+
+«{}» non risulta installato dopo dpkg.
+Το «{}» δεν εμφανίζεται ως εγκατεστημένο μετά το dpkg.
+
+Fatto
+Έγινε
+
+non trovo il file
+δεν βρίσκω το αρχείο
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+δεν μπορώ να αντιγράψω το πακέτο στο σύστημα (τελείωσε ο χώρος;)
+
+Scarico l'indice di {}: {} di {}
+Λήψη ευρετηρίου {}: {} από {}
+
+Leggo l'indice dei pacchetti…
+Ανάγνωση ευρετηρίου πακέτων…
+
+un altro pacchetto
+άλλο πακέτο
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Ένα αρχείο αυτού του πακέτου ({}) ανήκει ήδη στο «{}»: δεν θα το αντικαταστήσω.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Δεν μπορεί να εγκατασταθεί: εξαρτάται από {}, που δεν ταιριάζουν με αυτό το σύστημα.
+
+Non va d'accordo con «{}», che è già installato.
+Έρχεται σε σύγκρουση με το «{}», που είναι ήδη εγκατεστημένο.
+
+Lo spazio è finito durante l'installazione.
+Ο χώρος τελείωσε κατά την εγκατάσταση.
+
+Il pacchetto è per un altro tipo di processore.
+Το πακέτο είναι για άλλον τύπο επεξεργαστή.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Ένα βήμα της εγκατάστασης (ένα σενάριο του πακέτου) απέτυχε.
+
+L'installazione non è riuscita.
+Η εγκατάσταση απέτυχε.
+
+«{}» è installato
+Το «{}» εγκαταστάθηκε
+
+Lo trovi nel launcher.
+Θα το βρείτε στον launcher.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Δεν έχει παράθυρο: χρησιμοποιήστε το από το Τερματικό, με την εντολή «{}».
+
+Non ha una finestra né un comando da avviare.
+Δεν έχει παράθυρο ούτε εντολή εκκίνησης.
+
+«{}» è installato: lo trovi nel launcher.
+Το «{}» εγκαταστάθηκε: θα το βρείτε στον launcher.
+
+«{}» è installato. {}
+Το «{}» εγκαταστάθηκε. {}
+
+Reinstalla
+Επανεγκατάσταση
+
+Aggiorna
+Ενημέρωση
+
+Installa
+Εγκατάσταση
+
+Chiudi
+Κλείσιμο
+
+Apri
+Άνοιγμα
+
+È già installato, nella stessa versione.
+Είναι ήδη εγκατεστημένο, στην ίδια έκδοση.
+
+Ora c'è la versione {}: verrà sostituita.
+Τώρα υπάρχει η έκδοση {}: θα αντικατασταθεί.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Από το αποθετήριο του Debian: υπογεγραμμένο ευρετήριο, ελεγμένα αρχεία.
+
+Installazione di «{}»
+Εγκατάσταση «{}»
+
+Installazione
+Εγκατάσταση
+
+Leggo il pacchetto…
+Ανάγνωση πακέτου…
+
+Cerco quello che gli serve…
+Αναζήτηση όσων χρειάζεται…
+
+«{}» non si installa
+Το «{}» δεν μπορεί να εγκατασταθεί
+
+Non posso aprire il pacchetto
+Δεν είναι δυνατό το άνοιγμα του πακέτου
+
+Un momento.
+Μια στιγμή.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Λείπουν ορισμένα απαραίτητα πακέτα: αναζήτηση στο αποθετήριο του Debian.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+το ευρετήριο του {} δεν έχει έγκυρη υπογραφή με το κλειδί του: δεν χρησιμοποιείται
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+το ευρετήριο του {} δεν έχει έγκυρη υπογραφή του Debian: δεν χρησιμοποιείται
+
+l'indice di {} non è firmato: non lo uso
+το ευρετήριο του {} δεν είναι υπογεγραμμένο: δεν χρησιμοποιείται
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+το ευρετήριο του {} έχει λήξει (ή το ρολόι πάει μπροστά)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+το ευρετήριο πακέτων του {} δεν ταιριάζει με το υπογεγραμμένο
+
+l'indice di {} è danneggiato
+το ευρετήριο του {} είναι κατεστραμμένο
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+λείπουν τα κλειδιά του αποθετηρίου Debian (debian-archive-keyring): δεν μπορώ να ελέγξω όσα κατεβάζω
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+Το «{}» χρειάζεται το «{}», που δεν υπάρχει ούτε στο σύστημα ούτε στο αποθετήριο του Debian.
+
+, che è installato
+, το οποίο είναι εγκατεστημένο
+
+non va d'accordo con
+έρχεται σε σύγκρουση με το
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+Το «{}» {} «{}»{}: δεν θα αφαιρέσω πακέτα για να του κάνω χώρο.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Θα χρειαζόταν νεότερη έκδοση του «{}», αλλά το «{}» χρειάζεται την εγκατεστημένη ({}).
+
+«{}» è per un altro tipo di processore ({}).
+Το «{}» είναι για άλλον τύπο επεξεργαστή ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+Το «{}» είναι εικονικό πακέτο: το παρέχουν διάφορα πακέτα, επιλέξτε ένα
+
+«{}» non c'è nell'archivio di Debian
+Το «{}» δεν υπάρχει στο αποθετήριο του Debian
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+το ευρετήριο δεν δίνει άθροισμα SHA-256 για το «{}»: δεν θα ληφθεί
+
+«{}» scaricato non corrisponde all'indice firmato
+το «{}» που λήφθηκε δεν ταιριάζει με το υπογεγραμμένο ευρετήριο
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+δεν μπορώ να αποθηκεύσω τα ληφθέντα πακέτα (τελείωσε ο χώρος;)
+
+Immagini
+Εικόνες
+
+Anteprima
+Προεπισκόπηση
+
+Pagine web
+Ιστοσελίδες
+
+Editor di testo
+Επεξεργαστής κειμένου
+
+Apri con Anteprima
+Άνοιγμα με την Προεπισκόπηση
+
+Apri con Paint
+Άνοιγμα με το Paint
+
+Apri con Editor di testo
+Άνοιγμα με τον Επεξεργαστή κειμένου
+
+Virtuale
+Εικονική
+
+Nessuna
+Καμία
+
+Gestione disco
+Διαχείριση δίσκων
+
+Dischi
+Δίσκοι
+
+Nessun disco
+Δεν υπάρχουν δίσκοι
+
+{} · {} · liberi {} su {}
+{} · {} · {} ελεύθερα από {}
+
+Espelli
+Εξαγωγή
+
+Sconosciuta
+Άγνωστη
+
+{} · non montata
+{} · μη προσαρτημένος
+
+{}: non espulso ({})
+{}: δεν έγινε εξαγωγή ({})
+
+Faccine
+Φατσούλες
+
+Persone
+Άνθρωποι
+
+Cuori
+Καρδιές
+
+Natura
+Φύση
+
+Cibo
+Φαγητό
+
+Attività
+Δραστηριότητες
+
+Viaggi
+Ταξίδια
+
+Oggetti
+Αντικείμενα
+
+Simboli
+Σύμβολα
+
+Le emoji che scegli compaiono qui
+Τα emoji που επιλέγετε εμφανίζονται εδώ
+
+Niente negli appunti
+Δεν υπάρχει τίποτα στο πρόχειρο
+
+Quello che copi resta qui finché non spegni
+Ό,τι αντιγράφετε μένει εδώ μέχρι τον τερματισμό
+
+Emoji e appunti
+Emoji και πρόχειρο
+
+Appunti
+Πρόχειρο
+
+Cancella tutto
+Διαγραφή όλων
+
+Home
+Home
+
+Scrivania
+Επιφάνεια εργασίας
+
+Documenti
+Έγγραφα
+
+Scaricati
+Λήψεις
+
+Musica
+Μουσική
+
+Video
+Βίντεο
+
+Cestino
+Κάδος
+
+Immagine
+Εικόνα
+
+Documento di testo
+Έγγραφο κειμένου
+
+Archivio
+Συμπιεσμένο αρχείο
+
+Codice sorgente
+Πηγαίος κώδικας
+
+Applicazione
+Εφαρμογή
+
+Cartella
+Φάκελος
+
+Non si può spostare nel Cestino: {}
+Δεν είναι δυνατή η μετακίνηση στον Κάδο: {}
+
+Non si può eliminare: {}
+Δεν είναι δυνατή η διαγραφή: {}
+
+Nuova cartella
+Νέος φάκελος
+
+Nuova cartella {}
+Νέος φάκελος {}
+
+Non si può creare: {}
+Δεν είναι δυνατή η δημιουργία: {}
+
+Il file è vuoto
+Το αρχείο είναι κενό
+
+Ovunque
+Παντού
+
+Nessun risultato
+Κανένα αποτέλεσμα
+
+Cerca nei file
+Αναζήτηση αρχείων
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Με το όνομα, ακόμα και με αρχικά ή τυπογραφικό λάθος. Σε εισαγωγικά, οι ακριβείς λέξεις. Τα αρχεία κειμένου και με το περιεχόμενό τους.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Τίποτα δεν ονομάζεται έτσι ούτε το αναφέρει, σε κανέναν δίσκο.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Τίποτα στο «{}» δεν ονομάζεται έτσι ούτε το αναφέρει. Δοκιμάστε αναζήτηση Παντού.
+
+Progetti
+Έργα
+
+Nuova scheda
+Νέα καρτέλα
+
+Chiudi la scheda
+Κλείσιμο καρτέλας
+
+Rinomina
+Μετονομασία
+
+Sposta nel cestino
+Μετακίνηση στον Κάδο
+
+Seleziona tutto
+Επιλογή όλων
+
+Cerca
+Αναζήτηση
+
+Vai
+Μετάβαση
+
+Cartella superiore
+Γονικός φάκελος
+
+Scheda successiva
+Επόμενη καρτέλα
+
+Risorse
+Θέσεις
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Ό,τι διαγράφετε μένει εδώ μέχρι να αδειάσετε τον Κάδο.
+
+Il cestino è vuoto
+Ο Κάδος είναι άδειος
+
+Trascina qui i file da copiare.
+Σύρετε εδώ αρχεία για να αντιγραφούν.
+
+La cartella è vuota
+Ο φάκελος είναι κενός
+
+Elimina definitivamente
+Οριστική διαγραφή
+
+Sposta nel Cestino
+Μετακίνηση στον Κάδο
+
+Apri in una nuova scheda
+Άνοιγμα σε νέα καρτέλα
+
+Mostra nella cartella
+Εμφάνιση στον φάκελο
+
+Svuota il Cestino
+Άδειασμα Κάδου
+
+Tutti i tipi
+Όλοι οι τύποι
+
+Cartelle
+Φάκελοι
+
+Archivi
+Συμπιεσμένα αρχεία
+
+Codice
+Κώδικας
+
+Processi
+Διεργασίες
+
+Rete
+Δίκτυο
+
+Disco
+Δίσκος
+
+App
+Εφαρμογές
+
+Programmi
+Προγράμματα
+
+Termina
+Τερματισμός
+
+ (nel dock)
+ (στο dock)
+
+Niente si chiama «{}».
+Τίποτα δεν ονομάζεται «{}».
+
+Nessun processo
+Καμία διεργασία
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Μνήμη {} από {} · Δίκτυο {}/s · Δίσκος {}/s · σε λειτουργία {} ώ {} λ
+
+Utilizzo
+Χρήση
+
+Del sistema
+Του συστήματος
+
+Cambi di contesto
+Εναλλαγές περιβάλλοντος
+
+Dei programmi
+Των προγραμμάτων
+
+Di justOS
+Του justOS
+
+Ne usa di più
+Μεγαλύτερη χρήση
+
+Nessuna scheda di rete
+Δεν υπάρχουν προσαρμογείς δικτύου
+
+1 scheda di rete
+1 προσαρμογέας δικτύου
+
+{} schede di rete
+{} προσαρμογείς δικτύου
+
+Ricevuti
+Ελήφθησαν
+
+Inviati
+Στάλθηκαν
+
+Stato
+Κατάσταση
+
+Connessa
+Συνδεδεμένη
+
+Non connessa
+Μη συνδεδεμένη
+
+Indirizzo fisico
+Φυσική διεύθυνση
+
+Letti
+Αναγνώσθηκαν
+
+Scritti
+Γράφτηκαν
+
+Lettura
+Ανάγνωση
+
+Scrittura
+Εγγραφή
+
+Cache
+Cache
+
+Spazio in tutto
+Συνολικός χώρος
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Το πρόγραμμα κλείνει αμέσως: ό,τι δεν έχει αποθηκευτεί χάνεται.
+
+Processo
+Διεργασία
+
+Passa all'app
+Μετάβαση στην εφαρμογή
+
+Chiudi la finestra
+Κλείσιμο παραθύρου
+
+Termina il programma
+Τερματισμός προγράμματος
+
+Nascondi i thread
+Απόκρυψη νημάτων
+
+Mostra i thread
+Εμφάνιση νημάτων
+
+La mia musica
+Η μουσική μου
+
+Suoni di justOS
+Ήχοι του justOS
+
+Tutti i brani
+Όλα τα τραγούδια
+
+Preferiti
+Αγαπημένα
+
+Nessuna scheda audio: collegane una per ascoltare
+Δεν υπάρχει κάρτα ήχου: συνδέστε μία για ακρόαση
+
+Libreria
+Βιβλιοθήκη
+
+In riproduzione
+Παίζει τώρα
+
+Riproduci
+Αναπαραγωγή
+
+Casuale
+Τυχαία σειρά
+
+Cerca un brano
+Αναζήτηση τραγουδιού
+
+Nessun brano
+Κανένα τραγούδι
+
+Nessun preferito
+Κανένα αγαπημένο
+
+Premi il cuore accanto a un brano (o L).
+Πατήστε την καρδιά δίπλα σε ένα τραγούδι (ή L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Βάλτε τα αρχεία MP3, FLAC ή WAV στον φάκελο Μουσική.
+
+Scegli un brano
+Επιλέξτε τραγούδι
+
+Controlli
+Χειριστήρια
+
+Riproduci o metti in pausa
+Αναπαραγωγή ή παύση
+
+Brano successivo
+Επόμενο τραγούδι
+
+Brano precedente
+Προηγούμενο τραγούδι
+
+Avanti di 10 secondi
+Μπροστά 10 δευτερόλεπτα
+
+Indietro di 10 secondi
+Πίσω 10 δευτερόλεπτα
+
+Alza il volume
+Αύξηση έντασης
+
+Abbassa il volume
+Μείωση έντασης
+
+Brano
+Τραγούδι
+
+Aggiungi ai preferiti
+Προσθήκη στα αγαπημένα
+
+Nuova nota
+Νέα σημείωση
+
+Nessun altro testo
+Χωρίς άλλο κείμενο
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Καλώς ήρθατε στις Σημειώσεις\n\nΓράψτε εδώ τις ιδέες σας: η πρώτη γραμμή γίνεται ο τίτλος και όλα αποθηκεύονται αυτόματα.\n\nΜερικές συντομεύσεις:\n• Ctrl+N νέα σημείωση\n• Ctrl+F αναζήτηση σε όλες τις σημειώσεις\n• Ctrl+L λίστα με κουκκίδες\n• Ctrl+P καρφιτσώνει τη σημείωση στην κορυφή\n
+
+Scrivi una nota…
+Γράψτε μια σημείωση…
+
+Fissate
+Καρφιτσωμένες
+
+Prima
+Παλαιότερες
+
+Nota
+Σημείωση
+
+Cerca nelle note
+Αναζήτηση σημειώσεων
+
+Nessuna nota
+Καμία σημείωση
+
+Premi Nuova nota per cominciare.
+Πατήστε Νέα σημείωση για να ξεκινήσετε.
+
+Nessuna nota aperta
+Καμία ανοιχτή σημείωση
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Επιλέξτε μία αριστερά ή απλώς πληκτρολογήστε: η σημείωση δημιουργείται μόνη της.
+
+Nota fissata
+Καρφιτσωμένη σημείωση
+
+Ultima modifica
+Τελευταία τροποποίηση
+
+Salvata
+Αποθηκεύτηκε
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Η σημείωση πηγαίνει στον Κάδο: μπορείτε ακόμη να την επαναφέρετε από εκεί.
+
+Fissa in alto
+Καρφίτσωμα στην κορυφή
+
+Elimina la nota
+Διαγραφή σημείωσης
+
+Taglia
+Αποκοπή
+
+Copia
+Αντιγραφή
+
+Elenco puntato
+Λίστα με κουκκίδες
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Μολύβι
+
+Pennello
+Πινέλο
+
+Evidenziatore
+Μαρκαδόρος υπογράμμισης
+
+Gomma
+Γόμα
+
+Riempimento
+Γέμισμα
+
+Linea
+Γραμμή
+
+Rettangolo
+Ορθογώνιο
+
+Ellisse
+Έλλειψη
+
+Contagocce
+Σταγονόμετρο
+
+Impossibile aprire l'immagine
+Δεν είναι δυνατό το άνοιγμα της εικόνας
+
+Non salvato: {}
+Δεν αποθηκεύτηκε: {}
+
+Senza titolo
+Χωρίς τίτλο
+
+Nuovo
+Νέο
+
+Apri…
+Άνοιγμα…
+
+Salva con nome…
+Αποθήκευση ως…
+
+Tutte le foto
+Όλες οι φωτογραφίες
+
+Preferite
+Αγαπημένες
+
+Le mie immagini
+Οι εικόνες μου
+
+Sfondi
+Ταπετσαρίες
+
+È lo sfondo ora
+Ορίστηκε ως ταπετσαρία
+
+Sfondo
+Ταπετσαρία
+
+Piccole
+Μικρές
+
+Medie
+Μεσαίες
+
+Grandi
+Μεγάλες
+
+Nessuna preferita
+Καμία αγαπημένη
+
+Apri una foto e premi il cuore (o F).
+Ανοίξτε μια φωτογραφία και πατήστε την καρδιά (ή F).
+
+Nessuno sfondo
+Δεν υπάρχουν ταπετσαρίες
+
+Gli sfondi di sistema non ci sono.
+Λείπουν οι ταπετσαρίες συστήματος.
+
+Nessuna foto
+Καμία φωτογραφία
+
+{} di {}
+{} από {}
+
+Immagine non leggibile
+Μη αναγνώσιμη εικόνα
+
+Il file è rovinato o è troppo grande.
+Το αρχείο είναι κατεστραμμένο ή πολύ μεγάλο.
+
+Tipo
+Είδος
+
+Pixel
+Εικονοστοιχεία
+
+Dimensione
+Μέγεθος
+
+Modificata
+Τροποποιήθηκε
+
+Dove
+Θέση
+
+Dettagli
+Λεπτομέρειες
+
+Miniature più grandi
+Μεγαλύτερες μικρογραφίες
+
+Miniature più piccole
+Μικρότερες μικρογραφίες
+
+Aggiungi alle preferite
+Προσθήκη στις αγαπημένες
+
+Informazioni
+Πληροφορίες
+
+Chiudi la foto
+Κλείσιμο φωτογραφίας
+
+Salva come
+Αποθήκευση ως
+
+Nome del file
+Όνομα αρχείου
+
+Nessun file
+Κανένα αρχείο
+
+{}: salva
+{}: αποθήκευση
+
+{}: apri
+{}: άνοιγμα
+
+Mai
+Ποτέ
+
+Auto
+Auto
+
+Automatica
+Αυτόματη
+
+Non riuscito: {}
+Αποτυχία: {}
+
+Il tuo nome
+Το όνομά σας
+
+Nome del dispositivo
+Όνομα συσκευής
+
+Configurazione iniziale
+Αρχική ρύθμιση
+
+Risoluzione
+Ανάλυση
+
+Fuso orario
+Ζώνη ώρας
+
+Indirizzo automatico
+Αυτόματη διεύθυνση
+
+Disposizione
+Διάταξη
+
+Duplica
+Κατοπτρισμός
+
+Dimensione interfaccia
+Μέγεθος περιβάλλοντος
+
+Disposizione dei tasti
+Διάταξη πληκτρολογίου
+
+Generale
+Γενικά
+
+Aspetto
+Εμφάνιση
+
+Suono
+Ήχος
+
+Tastiera
+Πληκτρολόγιο
+
+Data e ora
+Ημερομηνία και ώρα
+
+Blocco e password
+Κλείδωμα και κωδικός
+
+Accessibilità
+Προσβασιμότητα
+
+App predefinite
+Προεπιλεγμένες εφαρμογές
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Ασύρματα πληκτρολόγια και ποντίκια. Βάλτε τη συσκευή σε λειτουργία σύζευξης (συνήθως κρατώντας ένα κουμπί) και αναζητήστε την.
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Οι εφαρμογές δεν έχουν άδειες μέχρι να τις δώσετε: την πρώτη φορά που χρειάζονται μία, σας ρωτούν. Εδώ μπορείτε να αλλάξετε γνώμη.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Η ώρα μένει σωστή από μόνη της όταν υπάρχει δίκτυο, ακόμα και όταν αλλάζει η θερινή ώρα.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Για να βλέπετε καλύτερα την οθόνη και να χρησιμοποιείτε το justOS χωρίς φυσικό πληκτρολόγιο.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Η ενημέρωση γράφεται στο άλλο αντίγραφο του justOS: αυτό που χρησιμοποιείται μένει ως έχει μέχρι την επανεκκίνηση, και αν το νέο δεν ξεκινήσει γίνεται αυτόματα επιστροφή.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Η εφαρμογή που ανοίγει κάθε τύπο αρχείου με διπλό κλικ. Για μία μόνο φορά: στα Αρχεία, δεξί κλικ › Άνοιγμα με.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Οι κωδικοί των δικτύων όπου συνδέεστε μένουν σε αυτόν τον υπολογιστή, όπου δεν φτάνουν οι εφαρμογές. Χωρίς σύνδεση, το justOS συνδέεται αυτόματα στο ισχυρότερο γνωστό δίκτυο.
+
+Collega
+Σύνδεση
+
+Scollega
+Αποσύνδεση
+
+Neutro
+Ουδέτερο
+
+Turchese
+Τιρκουάζ
+
+Arancione
+Πορτοκαλί
+
+Rosa
+Ροζ
+
+Consentito
+Επιτρέπεται
+
+Negato una volta: lo chiederà ancora una volta
+Απορρίφθηκε μία φορά: θα ρωτήσει ακόμη μία
+
+Negato
+Απορρίφθηκε
+
+Non ancora chiesto: lo chiederà quando serve
+Δεν ζητήθηκε ακόμη: θα ρωτήσει όταν χρειαστεί
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Αν ο υπολογιστής έχει, το justOS δεν διαθέτει ακόμη το πρόγραμμα οδήγησής του.
+
+{} a {} · in attesa di un indirizzo
+{} σε {} · αναμονή διεύθυνσης
+
+Ricerca delle reti…
+Αναζήτηση δικτύων…
+
+Rete conosciuta
+Γνωστό δίκτυο
+
+Dal router: {}/{}
+Από τον δρομολογητή: {}/{}
+
+Lo chiede al router appena c'è la rete
+Ζητείται από τον δρομολογητή μόλις υπάρξει δίκτυο
+
+Scritto a mano qui sotto
+Γραμμένη χειροκίνητα παρακάτω
+
+Con il prefisso: 192.168.1.50/24
+Με πρόθεμα: 192.168.1.50/24
+
+Il router della rete
+Ο δρομολογητής του δικτύου
+
+Vuoto: il router
+Κενό: ο δρομολογητής
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Μη έγκυρη διεύθυνση: για παράδειγμα 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Δεν ταιριάζει με τη διεύθυνση που γράψατε
+
+Indirizzo salvato
+Η διεύθυνση αποθηκεύτηκε
+
+Come ti saluta justOS
+Πώς σας χαιρετά το justOS
+
+La rifai al prossimo avvio
+Εκτέλεση ξανά στην επόμενη εκκίνηση
+
+Versione
+Έκδοση
+
+Tema
+Θέμα
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Παράθυρα, dock και γραμμή. Αυτόματο: φωτεινό από τις 7 π.μ. έως τις 7 μ.μ.
+
+Colore d'accento
+Χρώμα έμφασης
+
+Pulsanti, interruttori e ciò che è selezionato
+Κουμπιά, διακόπτες και ό,τι είναι επιλεγμένο
+
+Barra
+Γραμμή
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Αποκρύπτεται: κάνει χώρο κάτω από παράθυρο· επιστρέφει με τον δείκτη στο κάτω μέρος
+
+Dietro le finestre e nella schermata di blocco
+Πίσω από τα παράθυρα και στην οθόνη κλειδώματος
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Την επιλέγει το firmware: κανένα πρόγραμμα οδήγησης βίντεο δεν μπορεί να την αλλάξει.
+
+Testo e finestre più grandi
+Μεγαλύτερο κείμενο και παράθυρα
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+Το 125% απαιτεί οθόνη τουλάχιστον 1000 × 750
+
+Fluidità
+Ομαλότητα
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Μέγιστα καρέ ανά δευτερόλεπτο (Αυτόματο: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Όλες δείχνουν την ίδια επιφάνεια εργασίας
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Πατήστε μια οθόνη για να γίνει η κύρια: εκεί βρίσκονται το ρολόι και το dock
+
+Il monitor a sinistra passa a destra
+Η αριστερή οθόνη πηγαίνει δεξιά
+
+Tutti i monitor mostrano la stessa cosa
+Όλες οι οθόνες δείχνουν το ίδιο
+
+Volume
+Ένταση
+
+Suono di prova
+Δοκιμαστικός ήχος
+
+Un breve tono al volume scelto
+Ένας σύντομος τόνος στην επιλεγμένη ένταση
+
+Suono all'avvio
+Ήχος εκκίνησης
+
+Quando compare la scrivania
+Όταν εμφανίζεται η επιφάνεια εργασίας
+
+Scheda audio
+Κάρτα ήχου
+
+Volume e suoni compaiono quando ce n'è una.
+Η ένταση και οι ήχοι εμφανίζονται όταν υπάρχει μία.
+
+Questa foto non si può modificare
+Αυτή η φωτογραφία δεν μπορεί να τροποποιηθεί
+
+Gli sfondi di sistema non si eliminano
+Οι ταπετσαρίες συστήματος δεν διαγράφονται
+
+Nel Cestino
+Μεταφέρθηκε στον Κάδο
+
+Copia salvata
+Το αντίγραφο αποθηκεύτηκε
+
+Libero
+Ελεύθερο
+
+Luce
+Φως
+
+Contrasto
+Αντίθεση
+
+Calore
+Θερμότητα
+
+Salva una copia
+Αποθήκευση αντιγράφου
+
+manca la memoria
+δεν υπάρχει αρκετή μνήμη
+
+Manca la memoria
+Δεν υπάρχει αρκετή μνήμη
+
+Ruota e specchia
+Περιστροφή και αναστροφή
+
+Ritaglia
+Περικοπή
+
+Ripristina
+Επαναφορά
+
+la foto non si legge
+η φωτογραφία δεν διαβάζεται
+
+la foto è cambiata nel frattempo
+η φωτογραφία άλλαξε στο μεταξύ
+
+modificata
+τροποποιημένη
+
+Riduci movimento
+Μείωση κίνησης
+
+Finestre e barra cambiano subito, senza animazioni
+Τα παράθυρα και η γραμμή αλλάζουν αμέσως, χωρίς κινήσεις
+
+Contrasto elevato
+Υψηλή αντίθεση
+
+Finestre opache, testo e bordi più netti
+Αδιαφανή παράθυρα, πιο καθαρό κείμενο και περιγράμματα
+
+Segue il puntatore. Anche con Just + e Just -
+Ακολουθεί τον δείκτη. Και με Just + και Just -
+
+Scrivi con il mouse o con il tocco
+Πληκτρολόγηση με ποντίκι ή αφή
+
+Cerca se c'è una versione nuova di justOS
+Έλεγχος για νέα έκδοση του justOS
+
+Chiedo l'ultima versione
+Ζητείται η τελευταία έκδοση
+
+La {} è l'ultima versione
+Η έκδοση {} είναι η πιο πρόσφατη
+
+justOS {} è pronto da installare
+Το justOS {} είναι έτοιμο για εγκατάσταση
+
+justOS {} è nelle release su GitHub
+Το justOS {} βρίσκεται στις εκδόσεις στο GitHub
+
+{}%, accanto a questo sistema
+{}%, δίπλα σε αυτό το σύστημα
+
+justOS {} parte al prossimo riavvio
+Το justOS {} θα ξεκινήσει στην επόμενη επανεκκίνηση
+
+Le app del Negozio sono aggiornate
+Οι εφαρμογές του Store είναι ενημερωμένες
+
+1 app da aggiornare
+1 εφαρμογή για ενημέρωση
+
+{} app da aggiornare
+{} εφαρμογές για ενημέρωση
+
+Copia in uso
+Αντίγραφο σε χρήση
+
+Quella che parte adesso
+Αυτό που ξεκινά τώρα
+
+L'altra copia
+Το άλλο αντίγραφο
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Για επιστροφή: Πληροφορίες συστήματος › Ενημερώσεις
+
+Firefox si installa dal Negozio
+Το Firefox εγκαθίσταται από το Store
+
+Si aprono con un doppio clic in File
+Ανοίγουν με διπλό κλικ στα Αρχεία
+
+Le lettere e i simboli dei tasti
+Τα γράμματα και τα σύμβολα των πλήκτρων
+
+Presa dalla rete
+Από το δίκτυο
+
+Dalla rete, appena c'è la connessione
+Από το δίκτυο, μόλις υπάρξει σύνδεση
+
+Dall'orologio del computer
+Από το ρολόι του υπολογιστή
+
+Ora automatica
+Αυτόματη ώρα
+
+Con l'ora legale dove c'è
+Με θερινή ώρα όπου ισχύει
+
+Orologio del computer in UTC
+Ρολόι υπολογιστή σε UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Αφήστε το ανενεργό αν στον υπολογιστή υπάρχουν και Windows
+
+Chiesta per sbloccare il computer
+Ζητείται για το ξεκλείδωμα του υπολογιστή
+
+Nessuna: il computer si sblocca senza
+Κανένας: ο υπολογιστής ξεκλειδώνει χωρίς κωδικό
+
+Blocca dopo
+Κλείδωμα μετά από
+
+Senza usare il computer
+Χωρίς χρήση του υπολογιστή
+
+Compare qui quando justOS ne trova uno.
+Εμφανίζεται εδώ όταν το justOS βρει κάποιον.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Για λίγα δευτερόλεπτα: πληκτρολόγια, ποντίκια και άλλες κοντινές συσκευές
+
+Cerca dispositivi
+Αναζήτηση συσκευών
+
+non associato
+χωρίς σύζευξη
+
+Nessuna app ha ancora chiesto qualcosa.
+Καμία εφαρμογή δεν έχει ζητήσει κάτι ακόμη.
+
+Quando un'app lo chiederà, la troverai qui.
+Όταν το ζητήσει μια εφαρμογή, θα τη βρείτε εδώ.
+
+Tutti i permessi
+Όλες οι άδειες
+
+Nessuna app l'ha chiesto
+Καμία εφαρμογή δεν το ζήτησε
+
+{} app, non ancora chiesto
+{} εφαρμογές, δεν ζητήθηκε ακόμη
+
+Scuro
+Σκούρο
+
+Chiaro
+Φωτεινό
+
+Automatico
+Αυτόματο
+
+Sempre visibile
+Πάντα ορατή
+
+Si nasconde
+Αποκρύπτεται
+
+Spenta
+Ανενεργή
+
+Prova
+Δοκιμή
+
+Chiedi di nuovo
+Να ερωτηθώ ξανά
+
+Indietro
+Πίσω
+
+Apri il Negozio
+Άνοιγμα του Store
+
+Scambia
+Εναλλαγή
+
+Disconnetti
+Αποσύνδεση
+
+Connetti
+Σύνδεση
+
+Risultati per “{}”
+Αποτελέσματα για «{}»
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Εφαρμογές που μπορούν να ζητήσουν να {}. Ανενεργό: απόρριψη, χωρίς άλλες ερωτήσεις.
+
+Imposta
+Ορισμός
+
+Nuova password
+Νέος κωδικός
+
+Togli
+Αφαίρεση
+
+Usa
+Χρήση
+
+Password della rete
+Κωδικός δικτύου
+
+Principale
+Κύρια
+
+Non si può cambiare ora
+Δεν μπορεί να αλλάξει τώρα
+
+Password tolta
+Ο κωδικός αφαιρέθηκε
+
+Password impostata
+Ο κωδικός ορίστηκε
+
+Nome salvato
+Το όνομα αποθηκεύτηκε
+
+Al prossimo avvio
+Στην επόμενη εκκίνηση
+
+Monitor principale cambiato
+Η κύρια οθόνη άλλαξε
+
+Monitor scambiati
+Οι οθόνες εναλλάχθηκαν
+
+Monitor affiancati
+Οθόνες η μία δίπλα στην άλλη
+
+Monitor duplicati
+Οθόνες σε κατοπτρισμό
+
+Risoluzione non disponibile
+Η ανάλυση δεν είναι διαθέσιμη
+
+Dimensione non disponibile
+Το μέγεθος δεν είναι διαθέσιμο
+
+Di nuovo dal router
+Ξανά από τον δρομολογητή
+
+Fuso orario cambiato
+Η ζώνη ώρας άλλαξε
+
+Tastiera cambiata
+Το πληκτρολόγιο άλλαξε
+
+Bluetooth spento
+Bluetooth ανενεργό
+
+Bluetooth acceso
+Bluetooth ενεργό
+
+Nessun dispositivo trovato
+Δεν βρέθηκαν συσκευές
+
+Trovato un dispositivo
+Βρέθηκε μια συσκευή
+
+Associato e collegato
+Έγινε σύζευξη και σύνδεση
+
+Collegato
+Συνδεδεμένο
+
+Scollegato
+Αποσυνδεδεμένο
+
+Dimenticato: per usarlo di nuovo va associato
+Διαγράφηκε: για να τη χρησιμοποιήσετε ξανά, κάντε σύζευξη
+
+Sezione precedente
+Προηγούμενη ενότητα
+
+Sezione successiva
+Επόμενη ενότητα
+
+Risoluzione dello schermo
+Ανάλυση οθόνης
+
+Blocco automatico
+Αυτόματο κλείδωμα
+
+Processi e uso del processore
+Διεργασίες και χρήση επεξεργαστή
+
+App e aggiornamenti
+Εφαρμογές και ενημερώσεις
+
+File eliminati
+Διαγραμμένα αρχεία
+
+Calcolo
+Υπολογισμός
+
+Invio per copiarlo
+Enter για αντιγραφή
+
+App di justOS
+Εφαρμογές justOS
+
+Inizio
+Αρχική
+
+Contenuto
+Περιεχόμενο
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Το μικρόφωνο δεν επιτρέπεται: αλλάξτε το στις Ρυθμίσεις › Απόρρητο
+
+Nessun microfono collegato: si registra silenzio
+Δεν έχει συνδεθεί μικρόφωνο: γίνεται εγγραφή σιωπής
+
+Non si sente: {}
+Δεν είναι δυνατή η αναπαραγωγή: {}
+
+Impossibile leggere la registrazione
+Δεν είναι δυνατή η ανάγνωση της ηχογράφησης
+
+Registrazioni
+Ηχογραφήσεις
+
+Nessuna registrazione
+Καμία ηχογράφηση
+
+Premi il tasto rosso per cominciare.
+Πατήστε το κόκκινο κουμπί για να ξεκινήσετε.
+
+Usare il microfono?
+Να χρησιμοποιηθεί το μικρόφωνο;
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Η Ηχογράφηση γράφει από το μικρόφωνο μόνο όσο πατάτε το κουμπί.
+
+Interrompi
+Διακοπή
+
+Registra
+Εγγραφή
+
+Senza il microfono non si registra
+Δεν γίνεται εγγραφή χωρίς μικρόφωνο
+
+Programmati
+Προγραμματισμένες
+
+Contrassegnati
+Με σημαία
+
+Completati
+Ολοκληρωμένες
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Δοκιμάστε τις εφαρμογές του justOS\nΕπιλέξτε ταπετσαρία στις Ρυθμίσεις\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Δοκιμάστε τις εφαρμογές του justOS\nΕπιλέξτε ταπετσαρία στις Ρυθμίσεις\n[x] Ξεκινήστε το justOS\n
+
+Le mie liste
+Οι λίστες μου
+
+Nome della lista
+Όνομα λίστας
+
+Nuova lista
+Νέα λίστα
+
+Niente da fare
+Καμία εκκρεμότητα
+
+1 da fare
+1 εκκρεμότητα
+
+{} da fare
+{} εκκρεμότητες
+
+Nuovo promemoria (Invio per aggiungerlo)
+Νέα υπενθύμιση (Enter για προσθήκη)
+
+Nessuno completato
+Καμία ολοκληρωμένη
+
+Quello che spunti finisce qui.
+Όσα τσεκάρετε καταλήγουν εδώ.
+
+Niente per oggi
+Τίποτα για σήμερα
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Εδώ είναι οι υπενθυμίσεις που λήγουν σήμερα (ή νωρίτερα).
+
+Niente in programma
+Τίποτα προγραμματισμένο
+
+Dai un giorno a un promemoria: compare qui.
+Δώστε ημέρα σε μια υπενθύμιση: θα εμφανιστεί εδώ.
+
+Nessun contrassegno
+Καμία με σημαία
+
+Contrassegna un promemoria con F.
+Βάλτε σημαία σε υπενθύμιση με F.
+
+Niente da fare. Ottimo!
+Καμία εκκρεμότητα. Τέλεια!
+
+Scrivi sopra per aggiungere un promemoria.
+Γράψτε παραπάνω για να προσθέσετε υπενθύμιση.
+
+Nuovo promemoria
+Νέα υπενθύμιση
+
+Contrassegna
+Σημαία
+
+Scadenza
+Προθεσμία
+
+Tra una settimana
+Σε μία εβδομάδα
+
+Scopri
+Ανακαλύψτε
+
+Installate
+Εγκατεστημένες
+
+Tutte
+Όλες
+
+Risultati
+Αποτελέσματα
+
+In evidenza
+Προτεινόμενα
+
+Tutte le app
+Όλες οι εφαρμογές
+
+Nessuna app installata dal Negozio
+Καμία εφαρμογή εγκατεστημένη από το Store
+
+Nessuna app
+Καμία εφαρμογή
+
+Cerca «{}» su GitHub
+Αναζήτηση «{}» στο GitHub
+
+Aggiorno il catalogo…
+Ενημέρωση καταλόγου…
+
+Ottieni
+Λήψη
+
+La trovi tra le applicazioni.
+Θα τη βρείτε στις εφαρμογές.
+
+Si usa nel Terminale.
+Χρησιμοποιείται στο Τερματικό.
+
+Installazione non riuscita: {}
+Η εγκατάσταση απέτυχε: {}
+
+Serve una connessione a internet.
+Απαιτείται σύνδεση στο διαδίκτυο.
+
+Controlla ora
+Έλεγχος τώρα
+
+Aggiorna tutte
+Ενημέρωση όλων
+
+Aggiorna le app automaticamente
+Αυτόματη ενημέρωση εφαρμογών
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Κάθε έξι ώρες· μια ανοιχτή εφαρμογή ενημερώνεται όταν την κλείσετε
+
+Le tue app sono aggiornate
+Οι εφαρμογές σας είναι ενημερωμένες
+
+Chiede anche: {}
+Ζητά επίσης: {}
+
+Si installa quando chiudi l'app
+Εγκαθίσταται όταν κλείσετε την εφαρμογή
+
+Scaricato
+Λήφθηκε
+
+Aggiornata
+Ενημερώθηκε
+
+Puoi installarla di nuovo quando vuoi.
+Μπορείτε να την εγκαταστήσετε ξανά όποτε θέλετε.
+
+Non si è potuta rimuovere: {}
+Δεν ήταν δυνατή η αφαίρεση: {}
+
+Cerco su GitHub…
+Αναζήτηση στο GitHub…
+
+GitHub non risponde
+Το GitHub δεν αποκρίνεται
+
+«{}» su GitHub
+«{}» στο GitHub
+
+Nessun progetto trovato
+Δεν βρέθηκαν έργα
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Καμία έκδοση για το justOS (στατικό Linux, Windows x64 ή Android) σε αυτή την κυκλοφορία.
+
+app per justOS
+εφαρμογή για το justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Οι εφαρμογές από το GitHub δεν ελέγχονται από το justOS: εγκαθιστάτε μόνο έργα που εμπιστεύεστε.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Επικολλήστε τον σύνδεσμο ενός έργου: το justOS βρίσκει τη σωστή έκδοση και ρωτά αν θα την εγκαταστήσει.
+
+Incolla un link con Ctrl+V
+Επικολλήστε σύνδεσμο με Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Τα αρχεία της έκδοσης πρέπει να περιλαμβάνουν προγράμματα Linux (στατικά), προγράμματα Windows x64 ή εφαρμογές Android.
+
+Questo non sembra un link di GitHub
+Αυτό δεν μοιάζει με σύνδεσμο GitHub
+
+Un link è fatto così: github.com/autore/progetto
+Ένας σύνδεσμος έχει τη μορφή: github.com/author/project
+
+Cerco una versione di {} per justOS…
+Αναζήτηση έκδοσης του {} για το justOS…
+
+{} non ha ancora pubblicato release.
+Το {} δεν έχει δημοσιεύσει ακόμη εκδόσεις.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Καμία κυκλοφορία του {} (η τελευταία είναι η {}) δεν έχει πρόγραμμα για στατικό Linux, Windows x64 ή Android.
+
+Nessuna versione per justOS
+Καμία έκδοση για το justOS
+
+Nessuna descrizione
+Χωρίς περιγραφή
+
+{} · app per justOS
+{} · εφαρμογή για το justOS
+
+È installata.
+Εγκαταστάθηκε.
+
+La sto installando…
+Γίνεται εγκατάσταση…
+
+Altri file di questa versione
+Άλλα αρχεία αυτής της έκδοσης
+
+Rimuovi
+Κατάργηση
+
+{} · {} di {}
+{} · {} από {}
+
+Ultima
+Τελευταία
+
+Provenienza
+Προέλευση
+
+Fonte
+Πηγή
+
+Licenza
+Άδεια χρήσης
+
+Novità
+Τι νέο υπάρχει
+
+Descrizione
+Περιγραφή
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nΆδειες: μπορεί να ζητήσει να {}. Εσείς αποφασίζετε την πρώτη φορά, και μπορείτε να το αλλάξετε στις Ρυθμίσεις, στο Απόρρητο εφαρμογών.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nΔιατίθεται η έκδοση {} (έχετε την {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nΧρησιμοποιείται στο Τερματικό με την εντολή «{}».
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nΕίναι πρόγραμμα Windows: το justOS το εκκινεί με το winrun, που γνωρίζει μέρος των λειτουργιών των Windows.
+
+Controlla gli aggiornamenti
+Έλεγχος για ενημερώσεις
+
+Categorie
+Κατηγορίες
+
+Cerca app
+Αναζήτηση εφαρμογών
+
+il catalogo non è disponibile ({})
+ο κατάλογος δεν είναι διαθέσιμος ({})
+
+il catalogo è danneggiato
+ο κατάλογος είναι κατεστραμμένος
+
+il catalogo è vuoto
+ο κατάλογος είναι κενός
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+Το GitHub ζητά να περιμένετε λίγο πριν αναζητήσετε ξανά
+
+GitHub ha mandato una risposta illeggibile
+Το GitHub έστειλε μη αναγνώσιμη απάντηση
+
+la firma dell'indice è illeggibile
+η υπογραφή του ευρετηρίου δεν διαβάζεται
+
+la firma dell'indice non è valida
+η υπογραφή του ευρετηρίου δεν είναι έγκυρη
+
+l'indice è illeggibile
+το ευρετήριο δεν διαβάζεται
+
+l'indice ({}) è più vecchio di uno già visto ({})
+το ευρετήριο ({}) είναι παλαιότερο από ένα που έχει ήδη εμφανιστεί ({})
+
+il file scaricato non corrisponde all'indice
+το ληφθέν αρχείο δεν ταιριάζει με το ευρετήριο
+
+l'aggiornamento non è scaricato
+η ενημέρωση δεν έχει ληφθεί
+
+sto già controllando
+γίνεται ήδη έλεγχος
+
+È disponibile una nuova versione di {}.
+Διατίθεται νέα έκδοση του {}.
+
+{} app hanno una nuova versione.
+{} εφαρμογές έχουν νέα έκδοση.
+
+Aggiornamenti disponibili
+Διαθέσιμες ενημερώσεις
+
+{} Apri il Negozio.
+{} Ανοίξτε το Store.
+
+nessun aggiornamento per questa app
+καμία ενημέρωση για αυτή την εφαρμογή
+
+{} è aggiornata
+Το {} ενημερώθηκε
+
+Ora c'è la versione {}.
+Τώρα υπάρχει η έκδοση {}.
+
+Aggiornamento non riuscito
+Η ενημέρωση απέτυχε
+
+solo il sistema può farlo
+μόνο το σύστημα μπορεί να το κάνει
+
+scaricato, aspetta il tuo consenso
+λήφθηκε, περιμένει τη συγκατάθεσή σας
+
+scaricato, si installa alla chiusura
+λήφθηκε, εγκαθίσταται στο κλείσιμο
+
+non riuscito: {}
+απέτυχε: {}
+
+Altro
+Άλλο
+
+Copiato
+Αντιγράφηκε
+
+Schermo copiato
+Η οθόνη αντιγράφηκε
+
+Cerca un comando
+Αναζήτηση εντολής
+
+Nessun comando trovato
+Δεν βρέθηκαν εντολές
+
+Pulisci
+Απαλοιφή
+
+Copia tutto
+Αντιγραφή όλων
+
+Pulisci lo schermo
+Καθαρισμός οθόνης
+
+Interrompi il comando
+Διακοπή εντολής
+
+Non si può aprire: {}
+Δεν ανοίγει: {}
+
+File troppo grande (limite: 4 MiB)
+Πολύ μεγάλο αρχείο (όριο: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Δεν είναι αρχείο κειμένου (μη έγκυρο UTF-8 ή byte NUL)
+
+Niente da sostituire
+Τίποτα για αντικατάσταση
+
+Testo più grande
+Μεγαλύτερο κείμενο
+
+Testo più piccolo
+Μικρότερο κείμενο
+
+Carattere monospaziato
+Γραμματοσειρά σταθερού πλάτους
+
+Numeri di riga
+Αριθμοί γραμμών
+
+Recenti
+Πρόσφατα
+
+I file che apri o salvi compaiono qui.
+Τα αρχεία που ανοίγετε ή αποθηκεύετε εμφανίζονται εδώ.
+
+Apri un file…
+Άνοιγμα αρχείου…
+
+Non ancora salvato
+Δεν έχει αποθηκευτεί ακόμη
+
+Vai alla riga (1–{})
+Μετάβαση στη γραμμή (1–{})
+
+Trova
+Εύρεση
+
+Sostituisci con
+Αντικατάσταση με
+
+Sostituisci
+Αντικατάσταση
+
+Modificato
+Τροποποιήθηκε
+
+Salvato
+Αποθηκεύτηκε
+
+Trova successivo
+Εύρεση επόμενου
+
+Vai alla riga…
+Μετάβαση σε γραμμή…
+
+Ingrandisci il testo
+Μεγέθυνση
+
+Riduci il testo
+Σμίκρυνση
+
+Dimensione normale
+Κανονικό μέγεθος
+
+Il file non c'è più
+Το αρχείο δεν υπάρχει πια
+
+Il testo è stato salvato in Documenti come «{}».
+Το κείμενο αποθηκεύτηκε στα Έγγραφα ως «{}».
+
+ · {} di {}
+ · {} από {}
+
+Adatta
+Προσαρμογή
+
+Il file è rovinato o in un formato che justOS non legge.
+Το αρχείο είναι κατεστραμμένο ή σε μορφή που το justOS δεν διαβάζει.
+
+Dimensioni
+Διαστάσεις
+
+Sullo schermo
+Στην οθόνη
+
+girata di {}°
+περιστραμμένη κατά {}°
+
+Peso
+Μέγεθος αρχείου
+
+Adatta alla finestra
+Προσαρμογή στο παράθυρο
+
+Dimensioni reali
+Πραγματικό μέγεθος
+
+Ingrandisci
+Μεγέθυνση
+
+Riduci
+Σμίκρυνση
+
+Ruota a destra
+Περιστροφή δεξιά
+
+Ruota a sinistra
+Περιστροφή αριστερά
+
+Immagine precedente
+Προηγούμενη εικόνα
+
+Immagine successiva
+Επόμενη εικόνα
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Πλήκτρο Just ή Just+Space για αναζήτηση και άνοιγμα
+
+Barra delle applicazioni
+Γραμμή εργασιών
+
+Il dock in basso: le app aperte e quelle che tieni
+Το dock στο κάτω μέρος: ανοιχτές εφαρμογές και όσες κρατάτε
+
+Esplora file (Win+E)
+Εξερεύνηση αρχείων (Win+E)
+
+File, con Just+E
+Αρχεία, με Just+E
+
+Pannello di controllo
+Πίνακας Ελέγχου
+
+Impostazioni, con Just+,
+Ρυθμίσεις, με Just+,
+
+Gestione attività, con gli stessi tasti
+Διαχείριση εργασιών, με τα ίδια πλήκτρα
+
+Uguali: la finestra dopo, chiudi la finestra
+Τα ίδια: επόμενο παράθυρο, κλείσιμο παραθύρου
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D εμφανίζει την επιφάνεια εργασίας, Just+L κλειδώνει
+
+Visualizzazione attività (Win+Tab)
+Προβολή εργασιών (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: παράθυρα και επιφάνειες εργασίας
+
+Strumento di cattura (Win+Maiusc+S)
+Εργαλείο αποκομμάτων (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S· PrtSc για όλη την οθόνη
+
+Si aprono con un doppio clic (Wine è già dentro)
+Ανοίγουν με διπλό κλικ (το Wine είναι ενσωματωμένο)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 και exFAT διαβάζονται και γράφονται
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Ρυθμίσεις › Προσβασιμότητα: μεγεθυντικός φακός, αντίθεση, πληκτρολόγιο οθόνης
+
+Arrivi da Windows?
+Έρχεστε από τα Windows;
+
+Ecco dove trovi quello che usavi.
+Δείτε πού θα βρείτε όσα χρησιμοποιούσατε.
+
+Ho capito
+Κατάλαβα
+
+non parte: {}
+δεν εκκινείται: {}
+
+wineboot è finito con {}, prefisso completo: {}
+το wineboot τερμάτισε με {}, πρόθεμα πλήρες: {}
+
+meno di un minuto
+λιγότερο από ένα λεπτό
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+χρησιμοποιήσει την κάμερα
+
+Microfono
+Μικρόφωνο
+
+usare il microfono
+χρησιμοποιήσει το μικρόφωνο
+
+Posizione
+Τοποθεσία
+
+conoscere la tua posizione
+γνωρίζει την τοποθεσία σας
+
+usare la rete
+χρησιμοποιήσει το δίκτυο
+
+usare il Bluetooth
+χρησιμοποιήσει το Bluetooth
+
+Cartella {}
+Φάκελος {}
+
+accedere al disco {}:
+έχει πρόσβαση στον δίσκο {}:
+
+accedere alla cartella {}
+έχει πρόσβαση στον φάκελο {}
+
+Consentire a {} di {}?
+Να επιτραπεί σε «{}» να {};
+
+Potrà scattare foto e registrare video.
+Θα μπορεί να βγάζει φωτογραφίες και να εγγράφει βίντεο.
+
+Potrà registrare l'audio.
+Θα μπορεί να ηχογραφεί.
+
+Potrà sapere dove si trova il computer.
+Θα μπορεί να γνωρίζει πού βρίσκεται ο υπολογιστής.
+
+Potrà collegarsi a Internet.
+Θα μπορεί να συνδέεται στο διαδίκτυο.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Θα μπορεί να αναζητά, να κάνει σύζευξη και να συνδέει συσκευές Bluetooth.
+
+Potrà mostrarti avvisi sulla scrivania.
+Θα μπορεί να σας δείχνει ειδοποιήσεις στην επιφάνεια εργασίας.
+
+Potrà leggere e cambiare i file che ci sono.
+Θα μπορεί να διαβάζει και να τροποποιεί τα αρχεία εκεί.
+
+Ho capito, cancella questo disco
+Κατανοώ, διαγραφή αυτού του δίσκου
+
+la chiavetta
+το στικάκι USB
+
+dal CD
+από το CD
+
+il CD
+το CD
+
+dalla scheda di memoria
+από την κάρτα μνήμης
+
+la scheda
+την κάρτα
+
+da un disco esterno
+από εξωτερικό δίσκο
+
+il disco esterno
+τον εξωτερικό δίσκο
+
+dal disco esterno
+από τον εξωτερικό δίσκο
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Το Firefox είναι ήδη εγκατεστημένο: βρείτε το με Ctrl+Space, όπως κάθε εφαρμογή, αρχείο ή ρύθμιση.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Το Ctrl+Space αναζητά εφαρμογές, αρχεία και ρυθμίσεις, και κάνει και πράξεις.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Εφαρμογές Windows και Linux ανοίγουν με διπλό κλικ: το Wine είναι ήδη εγκατεστημένο.
+
+I programmi per Linux si aprono con un doppio clic.
+Τα προγράμματα Linux ανοίγουν με διπλό κλικ.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+Οι ενημερώσεις του justOS μπαίνουν στη δεύτερη θέση του συστήματος: αν η νέα έκδοση δεν ξεκινήσει, ο υπολογιστής επιστρέφει μόνος του στην προηγούμενη.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Το Store έχει παιχνίδια όπως το 2048 και το Sudoku, και εργαλεία όπως το BusyBox και το Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Επιλέξτε φωτεινό ή σκούρο θέμα στις Ρυθμίσεις.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+Το F3 δείχνει όλα τα παράθυρα και τις εικονικές επιφάνειες εργασίας.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Το Ctrl+Shift+L κλειδώνει την οθόνη· το PrtSc αποθηκεύει στιγμιότυπο στις Εικόνες.
+
+Manca meno di un minuto
+Απομένει λιγότερο από ένα λεπτό
+
+Manca circa un minuto
+Απομένει περίπου ένα λεπτό
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Ο δίσκος «{}» άλλαξε: ελέγξτε τον και επιλέξτε τον ξανά.
+
+Il disco «{}» non c'è più.
+Ο δίσκος «{}» δεν υπάρχει πια.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Ο δίσκος «{}» άλλαξε ή δεν υπάρχει πια: ελέγξτε και επιλέξτε ξανά.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+Το justOS εκτελείται τώρα {}. Εγκαταστήστε το σε δίσκο αυτού του υπολογιστή: θα ξεκινά από εκεί, πιο γρήγορα, και δεν θα χρειάζεστε πια {}.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Χρειάζονται λίγα λεπτά, μετά αφαιρείτε {} και κάνετε επανεκκίνηση.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Χρειάζεται δίσκος τουλάχιστον {}. Θα ερωτηθείτε πριν διαγραφεί.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Αν επιλέξετε απλώς να το δοκιμάσετε, δεν πειράζεται κανένας δίσκος.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Από το CD εγκαθίσταται το σύστημα του CD, χωρίς Firefox και Wine.
+
+Scegli il disco
+Επιλέξτε δίσκο
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Σε δίσκους με ελεύθερο χώρο μπορείτε να το εγκαταστήσετε δίπλα σε όσα υπάρχουν.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Όλα όσα υπάρχουν στον δίσκο που θα επιλέξετε θα διαγραφούν.
+
+Non trovo dischi su cui installare justOS
+Δεν βρίσκω δίσκο για εγκατάσταση του justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Ο δίσκος από τον οποίο εκτελείται το justOS ({}) δεν εμφανίζεται εδώ. Συνδέστε άλλον δίσκο: θα εμφανιστεί μόνος του.
+
+{} dischi: scorri per vederli tutti
+{} δίσκοι: κάντε κύλιση για να τους δείτε όλους
+
+Come installare justOS?
+Πώς να εγκατασταθεί το justOS;
+
+Sul disco «{}» · {} · {}
+Στον δίσκο «{}» · {} · {}
+
+Accanto a quello che c'è
+Δίπλα σε όσα υπάρχουν
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Δεν διαγράφεται τίποτα: το justOS μπαίνει στα {} ελεύθερα του δίσκου. Κατά την εκκίνηση επιλέγετε ποιο σύστημα θα ξεκινήσει.
+
+Su tutto il disco
+Σε ολόκληρο τον δίσκο
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Ο δίσκος {}: όλα θα διαγραφούν και θα υπάρχει μόνο το justOS.
+
+Consigliato
+Προτείνεται
+
+Cancellare questo disco?
+Να διαγραφεί αυτός ο δίσκος;
+
+Questo disco {}.
+Αυτός ο δίσκος {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+Το justOS μπαίνει στα {} ελεύθερου χώρου του δίσκου, σε δικό του διαμέρισμα: όσα υπάρχουν δεν πειράζονται. Στην επανεκκίνηση ανοίγει το justOS· μετά ο υπολογιστής ξεκινά όπως πάντα, και το justOS επιλέγεται από το μενού εκκίνησης (F12, F11 ή Esc αμέσως μετά το άναμμα).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Αν συνεχίσετε, όλα όσα υπάρχουν σε αυτόν τον δίσκο θα διαγραφούν για πάντα: αρχεία, φωτογραφίες, προγράμματα και άλλα λειτουργικά συστήματα. Δεν ανακτώνται.
+
+su «{}» · {}
+στον «{}» · {}
+
+Passo {} di {}
+Βήμα {} από {}
+
+Lo sapevi?
+Το ξέρατε;
+
+Non spegnere il computer e non togliere {}.
+Μην σβήσετε τον υπολογιστή και μην αφαιρέσετε {}.
+
+justOS è installato
+Το justOS εγκαταστάθηκε
+
+il disco
+τον δίσκο
+
+Togli {} e riavvia: si aprirà justOS.
+Αφαιρέστε {} και κάντε επανεκκίνηση: θα ανοίξει το justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Αφαιρέστε {} και κάντε επανεκκίνηση: ο υπολογιστής θα ξεκινήσει από {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Μετά ο υπολογιστής ξεκινά όπως πάντα: για να ξεκινήσετε το justOS, επιλέξτε το στο μενού εκκίνησης, που συνήθως ανοίγει με F12, F11 ή Esc αμέσως μετά το άναμμα.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Αν ξεκινήσει ξανά {} ή δεν βρεθεί το justOS, επιλέξτε {} στο μενού εκκίνησης του υπολογιστή: συνήθως ανοίγει με F12, F11 ή Esc αμέσως μετά το άναμμα.
+
+L'installazione non è riuscita
+Η εγκατάσταση απέτυχε
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Ό,τι υπήρχε στον δίσκο δεν πειράχτηκε. Μπορείτε να δοκιμάσετε ξανά.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Ο δίσκος {} γράφτηκε εν μέρει: ό,τι περιείχε χάθηκε και ως έχει δεν ξεκινά. Μπορείτε να δοκιμάσετε ξανά.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Δεν γράφτηκε τίποτα στον δίσκο: είναι όπως πριν.
+
+Cancella e installa
+Διαγραφή και εγκατάσταση
+
+Avanti
+Επόμενο
+
+Prova senza installare
+Δοκιμή χωρίς εγκατάσταση
+
+Continua a provare
+Συνέχιση δοκιμής
+
+Preparo il disco
+Προετοιμασία δίσκου
+
+Copio il sistema
+Αντιγραφή συστήματος
+
+Copio le applicazioni
+Αντιγραφή εφαρμογών
+
+Verifico la copia
+Επαλήθευση αντιγράφου
+
+Ultimi ritocchi
+Τελευταίες πινελιές
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: δεν διαβάζεται ο τομέας {} (σφάλμα {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: δεν γράφεται ο τομέας {} (σφάλμα {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: ο δίσκος δεν επιβεβαιώνει την εγγραφή (σφάλμα {})
+
+è vuoto
+είναι κενός
+
+contiene dati che justOS non riconosce
+περιέχει δεδομένα που το justOS δεν αναγνωρίζει
+
+Windows (cifrato con BitLocker)
+Windows (κρυπτογραφημένα με BitLocker)
+
+dati di justOS («{}»)
+δεδομένα justOS («{}»)
+
+dati che justOS non riconosce
+δεδομένα που το justOS δεν αναγνωρίζει
+
+contiene solo una partizione di avvio
+περιέχει μόνο διαμέρισμα εκκίνησης
+
+protetto da scrittura
+με προστασία εγγραφής
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+τομείς των {} byte: προς το παρόν το justOS εγκαθίσταται μόνο σε δίσκους με τομείς 512 byte
+
+justOS userà i primi 2,2 TB dei {} del disco
+το justOS θα χρησιμοποιήσει τα πρώτα 2,2 TB από τα {} του δίσκου
+
+Disco senza nome
+Δίσκος χωρίς όνομα
+
+l'immagine del sistema non ha un'intestazione valida
+η εικόνα του συστήματος δεν έχει έγκυρη κεφαλίδα
+
+l'immagine del sistema è danneggiata
+η εικόνα του συστήματος είναι κατεστραμμένη
+
+manca {}, che serve all'avvio sicuro
+λείπει το {}, που χρειάζεται για την ασφαλή εκκίνηση
+
+i caricatori del disco di avvio non sono validi
+τα προγράμματα φόρτωσης του δίσκου εκκίνησης δεν είναι έγκυρα
+
+il disco di avvio non ha il caricatore BIOS di justOS
+ο δίσκος εκκίνησης δεν έχει το πρόγραμμα φόρτωσης BIOS του justOS
+
+la partizione di avvio finisce prima
+το διαμέρισμα εκκίνησης τελειώνει πρόωρα
+
+manca {}/{}: questa copia di justOS non sa installarsi
+λείπει το {}/{}: αυτό το αντίγραφο του justOS δεν μπορεί να εγκατασταθεί μόνο του
+
+{}: i caricatori non sono validi
+{}: τα προγράμματα φόρτωσης δεν είναι έγκυρα
+
+il caricatore UEFI non è valido
+το πρόγραμμα φόρτωσης UEFI δεν είναι έγκυρο
+
+un'installazione è già in corso
+εκτελείται ήδη εγκατάσταση
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+το {} δεν είναι δίσκος για εγκατάσταση του justOS (ο δίσκος του συστήματος που εκτελείται δεν είναι ποτέ)
+
+{} non si può usare: {}
+Το {} δεν μπορεί να χρησιμοποιηθεί: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: ο δίσκος είναι πολύ μικρός: χρειάζονται τουλάχιστον {}
+
+la partizione di avvio non ha posto
+το διαμέρισμα εκκίνησης δεν έχει χώρο
+
+non riesco a staccare il volume {}: dal disco: {}
+δεν μπορώ να αποσπάσω τον τόμο {}: από τον δίσκο: {}
+
+inizio del disco
+αρχή του δίσκου
+
+il disco è troppo piccolo
+ο δίσκος είναι πολύ μικρός
+
+partizione di avvio
+διαμέρισμα εκκίνησης
+
+controllo della partizione di avvio
+έλεγχος του διαμερίσματος εκκίνησης
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+το πρόγραμμα φόρτωσης BIOS που διαβάστηκε ξανά δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+volume di sistema
+τόμος συστήματος
+
+il volume scritto non si rilegge
+ο τόμος που γράφτηκε δεν διαβάζεται ξανά
+
+{}: riletto non è una cartella
+{}: όταν διαβάστηκε ξανά, δεν είναι φάκελος
+
+{}: il collegamento riletto non corrisponde
+{}: ο σύνδεσμος που διαβάστηκε ξανά δεν ταιριάζει
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: το αρχείο που διαβάστηκε ξανά από τον δίσκο δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+controllo del volume
+έλεγχος του τόμου
+
+il controllo del volume scritto ha trovato {} problemi
+ο έλεγχος του τόμου που γράφτηκε βρήκε {} προβλήματα
+
+non riesco ad avviare l'installazione
+δεν μπορώ να ξεκινήσω την εγκατάσταση
+
+il disco di avvio non ha la partizione EFI
+ο δίσκος εκκίνησης δεν έχει διαμέρισμα EFI
+
+la partizione EFI esce dal disco
+το διαμέρισμα EFI ξεπερνά τον δίσκο
+
+nella partizione EFI manca {}
+λείπει το {} από το διαμέρισμα EFI
+
+{} non è valido
+το {} δεν είναι έγκυρο
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+ο πίνακας διαμερισμάτων (GPT) του δίσκου δεν είναι ακέραιος: δεν θα τον πειράξω
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+το εφεδρικό αντίγραφο του GPT δεν ταιριάζει: διορθώστε το πρώτα με τα Windows (ή με πρόγραμμα διαμερισμάτων)
+
+la GPT riletta non corrisponde: il disco ha problemi
+το GPT που διαβάστηκε ξανά δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+il disco è protetto da scrittura
+ο δίσκος έχει προστασία εγγραφής
+
+il disco ha settori da {} byte
+ο δίσκος έχει τομείς των {} byte
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+ο δίσκος δεν έχει διαμέρισμα EFI: ό,τι περιέχει δεν εκκινεί σε λειτουργία UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+δεν υπάρχει ελεύθερος χώρος στον δίσκο: δημιουργήστε συρρικνώνοντας ένα διαμέρισμα (στα Windows: Διαχείριση δίσκων, «Συρρίκνωση τόμου»)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+ο ελεύθερος χώρος στον δίσκο είναι {}, χρειάζονται τουλάχιστον {}: δημιουργήστε συρρικνώνοντας ένα διαμέρισμα (στα Windows: Διαχείριση δίσκων, «Συρρίκνωση τόμου»)
+
+{} non è un disco su cui installare justOS
+το {} δεν είναι δίσκος για εγκατάσταση του justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+ο κωδικός επιβεβαίωσης για το {} δεν είναι {}: ο δίσκος άλλαξε ή ο κωδικός είναι λάθος
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+το justOS εκκινήθηκε σε λειτουργία BIOS: κάντε επανεκκίνηση και επιλέξτε την καταχώριση UEFI του στικακιού USB
+
+la partizione EFI è sparita
+το διαμέρισμα EFI εξαφανίστηκε
+
+la partizione EFI supera il limite LBA a 32 bit
+το διαμέρισμα EFI ξεπερνά το όριο LBA 32 bit
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: το διαμέρισμα EFI έχει {} ελεύθερα, χρειάζονται περίπου {}
+
+la GPT del disco non ha più posti per una partizione
+το GPT του δίσκου δεν έχει χώρο για άλλο διαμέρισμα
+
+lo spazio libero esce dal disco
+ο ελεύθερος χώρος ξεπερνά τον δίσκο
+
+controllo della partizione EFI
+έλεγχος του διαμερίσματος EFI
+
+{} non si ritrova nella partizione EFI
+το {} δεν ξαναβρίσκεται στο διαμέρισμα EFI
+
+{}: la dimensione riletta non corrisponde
+{}: το μέγεθος που διαβάστηκε ξανά δεν ταιριάζει
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+το πρόγραμμα φόρτωσης UEFI που διαβάστηκε ξανά δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+{} riletto non corrisponde: il disco ha problemi
+το {} που διαβάστηκε ξανά δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+i caricatori BIOS riletti non corrispondono
+τα προγράμματα φόρτωσης BIOS που διαβάστηκαν ξανά δεν ταιριάζουν
+
+BOOT.CTL riletto non corrisponde
+το BOOT.CTL που διαβάστηκε ξανά δεν ταιριάζει
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+μια θέση συστήματος που διαβάστηκε ξανά δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+tabella delle partizioni
+πίνακας διαμερισμάτων
+
+l'MBR riletto non corrisponde: il disco ha problemi
+το MBR που διαβάστηκε ξανά δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+voce di avvio
+καταχώριση εκκίνησης
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+το justOS εγκαταστάθηκε, αλλά το firmware δεν δέχτηκε την καταχώριση εκκίνησης ({}): εκκινήστε το από το μενού εκκίνησης του υπολογιστή επιλέγοντας το αρχείο {}
+
+il disco «{}» è stato scollegato durante l'installazione
+ο δίσκος «{}» αποσυνδέθηκε κατά την εγκατάσταση
+
+{}: non è un nome 8.3
+{}: δεν είναι όνομα 8.3
+
+la partizione di avvio è piena
+το διαμέρισμα εκκίνησης είναι γεμάτο
+
+una partizione di avvio di {} MiB non può essere FAT16
+διαμέρισμα εκκίνησης {} MiB δεν μπορεί να είναι FAT16
+
+troppi file nella partizione di avvio
+πάρα πολλά αρχεία στο διαμέρισμα εκκίνησης
+
+la partizione di avvio non è FAT
+το διαμέρισμα εκκίνησης δεν είναι FAT
+
+la partizione di avvio non è FAT16
+το διαμέρισμα εκκίνησης δεν είναι FAT16
+
+la FAT della partizione di avvio gira in tondo
+ο FAT του διαμερίσματος εκκίνησης κάνει κύκλους
+
+la FAT della partizione di avvio è danneggiata
+ο FAT του διαμερίσματος εκκίνησης είναι κατεστραμμένος
+
+un file della partizione di avvio ha meno dati della sua dimensione
+ένα αρχείο στο διαμέρισμα εκκίνησης έχει λιγότερα δεδομένα από το μέγεθός του
+
+{} non c'è nella partizione di avvio
+το {} δεν υπάρχει στο διαμέρισμα εκκίνησης
+
+{} è una cartella
+το {} είναι φάκελος
+
+{}: non è un nome breve FAT
+{}: δεν είναι σύντομο όνομα FAT
+
+la partizione EFI non è FAT32
+το διαμέρισμα EFI δεν είναι FAT32
+
+la partizione EFI ha settori da {} byte
+το διαμέρισμα EFI έχει τομείς των {} byte
+
+la partizione EFI ha un settore di avvio non valido
+το διαμέρισμα EFI έχει μη έγκυρο τομέα εκκίνησης
+
+la partizione EFI ha una catena di cluster che gira in tondo
+το διαμέρισμα EFI έχει αλυσίδα συστάδων που κάνει κύκλο
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+το διαμέρισμα EFI δεν έχει αρκετό συνεχόμενο ελεύθερο χώρο
+
+{} c'è già nella partizione EFI, ma non è una cartella
+το {} υπάρχει ήδη στο διαμέρισμα EFI, αλλά δεν είναι φάκελος
+
+{} c'è già nella partizione EFI
+το {} υπάρχει ήδη στο διαμέρισμα EFI
+
+la partizione EFI ha cartelle troppo annidate
+το διαμέρισμα EFI έχει φακέλους σε υπερβολικό βάθος
+
+{}: errore del disco ({})
+{}: σφάλμα δίσκου ({})
+
+non c'è il volume di sistema
+δεν υπάρχει τόμος συστήματος
+
+il disco di sistema non c'è
+λείπει ο δίσκος του συστήματος
+
+il disco di sistema non ha settori da 512 byte
+ο δίσκος του συστήματος δεν έχει τομείς 512 byte
+
+il disco di sistema non ha gli slot di justOS
+ο δίσκος του συστήματος δεν έχει τις θέσεις του justOS
+
+BOOT.CTL è danneggiato
+το BOOT.CTL είναι κατεστραμμένο
+
+BOOT.CTL non corrisponde al disco
+το BOOT.CTL δεν ταιριάζει με τον δίσκο
+
+questo sistema non è partito da uno slot
+αυτό το σύστημα δεν εκκινήθηκε από θέση συστήματος
+
+lo slot in uso non ha un'intestazione valida
+η θέση σε χρήση δεν έχει έγκυρη κεφαλίδα
+
+lo slot in uso è più grande del suo spazio
+η θέση σε χρήση είναι μεγαλύτερη από τον χώρο της
+
+lo slot in uso è danneggiato sul disco
+η θέση σε χρήση είναι κατεστραμμένη στον δίσκο
+
+sto già cambiando gli slot di sistema
+γίνεται ήδη αλλαγή των θέσεων συστήματος
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+αυτό το σύστημα δεν εκκινήθηκε από θέση συστήματος (CD ή δίσκος χωρίς θέσεις)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+αυτή η έκδοση είναι ακόμη σε δοκιμή: δοκιμάστε ξανά σε λίγα δευτερόλεπτα
+
+non è un'immagine di sistema di justOS
+δεν είναι εικόνα συστήματος justOS
+
+l'immagine di sistema è troncata
+η εικόνα του συστήματος είναι περικομμένη
+
+l'immagine di sistema è danneggiata
+η εικόνα του συστήματος είναι κατεστραμμένη
+
+l'immagine ({}) non entra nello slot ({})
+η εικόνα ({}) δεν χωρά στη θέση ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+η θέση που διαβάστηκε ξανά από τον δίσκο δεν ταιριάζει: ο δίσκος έχει προβλήματα
+
+l'intestazione dello slot non si rilegge
+η κεφαλίδα της θέσης δεν διαβάζεται ξανά
+
+non c'è nessun cambio in attesa
+δεν υπάρχει αλλαγή σε εκκρεμότητα
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+αυτή η έκδοση είναι ακόμη σε δοκιμή: αν δεν λειτουργήσει, το justOS επιστρέφει μόνο του
+
+nell'altro slot non c'è una versione che ha funzionato
+η άλλη θέση δεν έχει έκδοση που να λειτούργησε
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Η νέα έκδοση δεν ξεκίνησε: το justOS επέστρεψε στην {}.
+
+Scegli la tastiera
+Επιλέξτε πληκτρολόγιο
+
+Potrai cambiarla dopo nelle Impostazioni.
+Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.
+
+justOS cerca da solo la rete.
+Το justOS αναζητά μόνο του το δίκτυο.
+
+Il tuo account
+Ο λογαριασμός σας
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Το όνομα εμφανίζεται στην επιφάνεια εργασίας. Ο κωδικός είναι προαιρετικός.
+
+Così il computer si chiama in casa e in rete.
+Πώς ονομάζεται ο υπολογιστής στο σπίτι και στο δίκτυο.
+
+Controlla che l'orologio sia giusto.
+Ελέγξτε ότι το ρολόι είναι σωστό.
+
+Privacy e aggiornamenti
+Απόρρητο και ενημερώσεις
+
+Decidi che cosa può fare da solo.
+Αποφασίστε τι μπορεί να κάνει μόνο του.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Θέμα, μέγεθος, γραμμή και ταπετσαρία: μπορείτε να τα αλλάξετε και αργότερα.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Συζεύξτε το κινητό: αρχεία, ειδοποιήσεις και κλήσεις στον υπολογιστή.
+
+Scegli i profili
+Επιλέξτε προφίλ
+
+Anche più d'uno: i programmi si installano da soli.
+Μπορείτε και περισσότερα από ένα: τα προγράμματα εγκαθίστανται μόνα τους.
+
+Aggiornamenti automatici
+Αυτόματες ενημερώσεις
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Οι εφαρμογές ενημερώνονται μόνες τους, χωρίς να σας ρωτούν κάθε φορά.
+
+Un breve suono quando appare la scrivania.
+Ένας σύντομος ήχος όταν εμφανίζεται η επιφάνεια εργασίας.
+
+Widget sulla scrivania
+Widget στην επιφάνεια εργασίας
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Χαιρετισμός, ημερολόγιο και σύστημα· τακτοποιήστε τα από το μενού της επιφάνειας εργασίας.
+
+Password debole: più lunga è meglio
+Αδύναμος κωδικός: όσο μεγαλύτερος τόσο καλύτερα
+
+Password discreta
+Μέτριος κωδικός
+
+Password buona
+Καλός κωδικός
+
+Nessuna risposta: il cavo è collegato?
+Καμία απόκριση: είναι συνδεδεμένο το καλώδιο;
+
+Cerco la rete…
+Αναζήτηση δικτύου…
+
+Iniziamo
+Ας ξεκινήσουμε
+
+Inizia
+Έναρξη
+
+Continua senza rete
+Συνέχεια χωρίς δίκτυο
+
+Salta
+Παράλειψη
+
+Prepariamo il computer in pochi passi.
+Ας ρυθμίσουμε τον υπολογιστή σε λίγα βήματα.
+
+Ci vuole meno di un minuto.
+Χρειάζεται λιγότερο από ένα λεπτό.
+
+Layout italiano
+Ιταλική διάταξη
+
+Prova a scrivere qui
+Δοκιμάστε να γράψετε εδώ
+
+Scrivi qualcosa
+Γράψτε κάτι
+
+Ripeti la password
+Επαναλάβετε τον κωδικό
+
+Senza password: chiunque può aprire il computer.
+Χωρίς κωδικό: οποιοσδήποτε μπορεί να ανοίξει τον υπολογιστή.
+
+Le password non coincidono.
+Οι κωδικοί δεν ταιριάζουν.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Γράμματα χωρίς τόνους, ψηφία και παύλες. Το βλέπουν ο δρομολογητής, άλλοι υπολογιστές και τα προγράμματα Linux.
+
+Anno
+Έτος
+
+Ore
+Ώρες
+
+Minuti
+Λεπτά
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Ελέγξτε την ώρα: αν είναι λάθος, διορθώστε την με + και -. Τη ζώνη ώρας την αλλάζετε στις Ρυθμίσεις.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Οι εφαρμογές του Store βλέπουν μόνο τον δικό τους φάκελο: ζητούν άδεια όταν χρειάζονται περισσότερα (Ρυθμίσεις, Απόρρητο).
+
+Tutto pronto, {}!
+Όλα έτοιμα, {}!
+
+Dispositivo
+Συσκευή
+
+Impostata
+Ορίστηκε
+
+Nessuna rete
+Χωρίς δίκτυο
+
+Telefono
+Κινητό
+
+Non abbinato
+Χωρίς σύζευξη
+
+Profili
+Προφίλ
+
+Normali
+Κανονικοί
+
+Resta in basso; le finestre si fermano sopra di lei.
+Μένει στο κάτω μέρος· τα παράθυρα σταματούν πάνω από αυτό.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Κάνει χώρο κάτω από παράθυρο: επιστρέφει με τον δείκτη στο κάτω μέρος.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Το κινητό αναζητά τον υπολογιστή στο οικιακό δίκτυο: συνδέστε το καλώδιο και επιστρέψτε εδώ.
+
+Scrivi questo codice su «{}»
+Πληκτρολογήστε αυτόν τον κωδικό στο «{}»
+
+Così il telefono sa che è proprio questo computer.
+Έτσι το κινητό ξέρει ότι είναι πράγματι αυτός ο υπολογιστής.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Τα αρχεία, οι ειδοποιήσεις και οι κλήσεις του κινητού φτάνουν εδώ.
+
+Apri JustOS Link sul telefono
+Ανοίξτε το JustOS Link στο κινητό
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Πατήστε «{}» στη λίστα υπολογιστών: εδώ θα εμφανιστεί ένας κωδικός.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Μπορείτε να το κάνετε και αργότερα, από τις Ρυθμίσεις.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Δεν βρίσκονται τα προφίλ στον δίσκο: υπάρχει μόνο το βασικό σύστημα.
+
+Sempre incluso
+Περιλαμβάνεται πάντα
+
+Niente da scaricare: è già tutto sul computer.
+Τίποτα για λήψη: όλα υπάρχουν ήδη στον υπολογιστή.
+
+1 programma si installerà da solo, in sottofondo.
+1 πρόγραμμα θα εγκατασταθεί μόνο του, στο παρασκήνιο.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} προγράμματα θα εγκατασταθούν μόνα τους, στο παρασκήνιο.
+
+{} Appena c'è la rete.
+{} Μόλις υπάρξει δίκτυο.
+
+Manca il driver, oppure il computer non ne ha una.
+Λείπει το πρόγραμμα οδήγησης ή ο υπολογιστής δεν διαθέτει.
+
+Nessuna connessione
+Χωρίς σύνδεση
+
+Internet funziona
+Το διαδίκτυο λειτουργεί
+
+Rete locale soltanto
+Μόνο τοπικό δίκτυο
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Συνδέστε καλώδιο δικτύου ή επιλέξτε δίκτυο Wi-Fi στις Ρυθμίσεις.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Μπορείτε να συνεχίσετε και χωρίς δίκτυο: συνδεθείτε αργότερα.
+
+Configurazione
+Ρύθμιση
+
+Benvenuto
+Καλώς ήρθατε
+
+Account
+Λογαριασμός
+
+Profilo
+Προφίλ
+
+Scrivi il tuo nome.
+Πληκτρολογήστε το όνομά σας.
+
+Le due password non sono uguali.
+Οι δύο κωδικοί δεν είναι ίδιοι.
+
+Dai un nome al computer.
+Δώστε όνομα στον υπολογιστή.
+
+Profili pronti
+Τα προφίλ είναι έτοιμα
+
+Un programma non si è installato
+Ένα πρόγραμμα δεν εγκαταστάθηκε
+
+{} programmi non si sono installati
+{} προγράμματα δεν εγκαταστάθηκαν
+
+Installo {} di {}
+Εγκατάσταση {} από {}
+
+In attesa: {} di {}
+Σε αναμονή: {} από {}
+
+manca il segno =
+λείπει το σύμβολο =
+
+order non è un numero
+το order δεν είναι αριθμός
+
+nome di pacchetto non valido: {}
+μη έγκυρο όνομα πακέτου: {}
+
+id {} già usato
+το id {} χρησιμοποιείται ήδη
+
+serve un solo profilo con required=yes
+χρειάζεται ακριβώς ένα προφίλ με required=yes
+
+Ricerca della rete…
+Αναζήτηση δικτύου…
+
+Verifica della password…
+Έλεγχος κωδικού…
+
+nome di rete non valido
+μη έγκυρο όνομα δικτύου
+
+rete non trovata
+το δίκτυο δεν βρέθηκε
+
+serve la password
+απαιτείται κωδικός
+
+tipo di rete non supportato
+μη υποστηριζόμενος τύπος δικτύου
+
+rifiutato dal router (stato {})
+απορρίφθηκε από τον δρομολογητή (κατάσταση {})
+
+la scheda Wi-Fi si è fermata
+η κάρτα Wi-Fi σταμάτησε να λειτουργεί
+
+Wi-Fi spento dal tasto del computer
+Το Wi-Fi απενεργοποιήθηκε από το πλήκτρο του υπολογιστή
+
+il router non risponde
+ο δρομολογητής δεν αποκρίνεται
+
+disconnesso dal router (motivo {})
+αποσυνδέθηκε από τον δρομολογητή (αιτία {})
+
+il certificato del server non è quello atteso
+το πιστοποιητικό του διακομιστή δεν είναι το αναμενόμενο
+
+il server di autenticazione non risponde come dovrebbe
+ο διακομιστής ελέγχου ταυτότητας δεν αποκρίνεται όπως θα έπρεπε
+
+un altro dispositivo audio è già collegato
+είναι ήδη συνδεδεμένη άλλη συσκευή ήχου
+
+il dispositivo non riceve audio (A2DP)
+η συσκευή δεν λαμβάνει ήχο (A2DP)
+
+il dispositivo non apre lo stream audio
+η συσκευή δεν ανοίγει τη ροή ήχου
+
+il dispositivo non elenca i suoi stream (codice {})
+η συσκευή δεν παραθέτει τις ροές της (κωδικός {})
+
+il dispositivo non apre lo stream (codice {})
+η συσκευή δεν ανοίγει τη ροή (κωδικός {})
+
+il controller non si collega (codice {})
+ο ελεγκτής δεν συνδέεται (κωδικός {})
+
+il dispositivo non risponde: è acceso e vicino?
+η συσκευή δεν αποκρίνεται: είναι αναμμένη και κοντά;
+
+collegamento non riuscito (codice {})
+η σύνδεση απέτυχε (κωδικός {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+το κλειδί απορρίφθηκε: χρειάζεται νέα σύζευξη της συσκευής
+
+associazione non riuscita (codice {})
+η σύζευξη απέτυχε (κωδικός {})
+
+il dispositivo si è scollegato
+η συσκευή αποσυνδέθηκε
+
+cifratura non riuscita
+η κρυπτογράφηση απέτυχε
+
+il dispositivo non ha il servizio HID
+η συσκευή δεν έχει υπηρεσία HID
+
+manca la mappa dei report HID
+λείπει ο χάρτης αναφορών HID
+
+mappa dei report illeggibile (codice {})
+μη αναγνώσιμος χάρτης αναφορών (κωδικός {})
+
+il dispositivo non manda input
+η συσκευή δεν στέλνει είσοδο
+
+il dispositivo non apre il canale
+η συσκευή δεν ανοίγει το κανάλι
+
+il dispositivo rifiuta il canale
+η συσκευή απορρίπτει το κανάλι
+
+il dispositivo non configura il canale
+η συσκευή δεν διαμορφώνει το κανάλι
+
+configurazione del canale rifiutata
+η διαμόρφωση του καναλιού απορρίφθηκε
+
+il controller non accetta la ricerca
+ο ελεγκτής δεν δέχεται την αναζήτηση
+
+Bluetooth è occupato con un'altra operazione
+Το Bluetooth εκτελεί άλλη λειτουργία
+
+Bluetooth è spento
+Το Bluetooth είναι ανενεργό
+
+indirizzo non valido
+μη έγκυρη διεύθυνση
+
+dispositivo non trovato: cercalo prima
+η συσκευή δεν βρέθηκε: αναζητήστε την πρώτα
+
+dispositivo non associato
+η συσκευή δεν έχει συζευχθεί
+
+il dispositivo non risponde
+η συσκευή δεν αποκρίνεται
+
+il dispositivo non vuole associarsi
+η συσκευή δεν θέλει να κάνει σύζευξη
+
+conferma non valida
+μη έγκυρη επιβεβαίωση
+
+il dispositivo non regge la sicurezza richiesta
+η συσκευή δεν υποστηρίζει την απαιτούμενη ασφάλεια
+
+il dispositivo ha già troppe associazioni
+η συσκευή έχει ήδη πάρα πολλές συζεύξεις
+
+i numeri non coincidono
+οι αριθμοί δεν ταιριάζουν
+
+la crittografia non funziona su questo sistema
+η κρυπτογραφία δεν λειτουργεί σε αυτό το σύστημα
+
+chiave pubblica non valida
+μη έγκυρο δημόσιο κλειδί
+
+verifica della chiave non riuscita
+η επαλήθευση του κλειδιού απέτυχε
+
+il dispositivo non dà una chiave
+η συσκευή δεν δίνει κλειδί
+
+cifratura non riuscita (codice {})
+η κρυπτογράφηση απέτυχε (κωδικός {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+χωρίς κλειδί: χρειάζεται νέα σύζευξη της συσκευής
+
+Password
+Κωδικός πρόσβασης
+
+Router
+Δρομολογητής
+
+Monitor
+Οθόνη
+
+Privacy
+Απόρρητο
+
+Emoji
+Emoji
+
+Bus
+Bus
+
+Audio
+Ήχος
+
+Thread
+Νήματα
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Συντομεύσεις πληκτρολογίου
+
+Mac
+Mac
+
+richiesta sconosciuta
+άγνωστο αίτημα
+
+scarico {}%
+λήψη {}%
+
+{}: solo indirizzi http e https
+{}: μόνο διευθύνσεις http και https
+
+archivio sconosciuto
+άγνωστο αρχείο συμπίεσης
+
+nessuno stream SBC libero sul dispositivo
+καμία ελεύθερη ροή SBC στη συσκευή
+
+configurazione audio rifiutata (codice {})
+η διαμόρφωση ήχου απορρίφθηκε (κωδικός {})
+
+collegamento audio perso
+η σύνδεση ήχου χάθηκε
+
+Cuffie Bluetooth
+Ακουστικά Bluetooth
+
+autenticazione rifiutata (codice {})
+ο έλεγχος ταυτότητας απορρίφθηκε (κωδικός {})
+
+tempo scaduto
+έληξε το χρονικό όριο
+
+cifratura rifiutata (codice {})
+η κρυπτογράφηση απορρίφθηκε (κωδικός {})
+
+collegamento perso
+η σύνδεση χάθηκε
+
+tastiera e mouse
+πληκτρολόγιο και ποντίκι
+
+cuffie o cassa
+ακουστικά ή ηχείο
+
+nessun adattatore Bluetooth
+δεν υπάρχει προσαρμογέας Bluetooth
+
+risposta inattesa ({})
+μη αναμενόμενη απάντηση ({})
+
+codice sbagliato
+λάθος κωδικός
+
+associazione rifiutata (codice {})
+η σύζευξη απορρίφθηκε (κωδικός {})
+
+chiave troppo corta
+πολύ μικρό κλειδί
+
+associazione annullata
+η σύζευξη ακυρώθηκε
+
+cifratura: tempo scaduto
+κρυπτογράφηση: έληξε το χρονικό όριο
+
+nessun telefono connesso
+κανένα συνδεδεμένο κινητό
+
+{} inviato
+{} στάλθηκε
+
+{} ({} libera)
+{} ({} ελεύθερα)
+
+Batteria {}%{}
+Μπαταρία {}%{}
+
+, collegata
+, στην πρίζα
+
+Attivo (UEFI Secure Boot)
+Ενεργή (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nΣυσκευή: {}\n
+
+senza driver
+χωρίς πρόγραμμα οδήγησης
+
+Versione {}
+Έκδοση {}
+
+Dispositivo: {}
+Συσκευή: {}
+
+ · sola lettura
+ · μόνο ανάγνωση
+
+{} dispositivi, 1 senza driver
+{} συσκευές, 1 χωρίς πρόγραμμα οδήγησης
+
+{} dispositivi, {} senza driver
+{} συσκευές, {} χωρίς πρόγραμμα οδήγησης
+
+Nessun driver: {}
+Χωρίς πρόγραμμα οδήγησης: {}
+
+Driver: {}
+Πρόγραμμα οδήγησης: {}
+
+Controllo…
+Έλεγχος…
+
+Installa {}
+Εγκατάσταση {}
+
+Scarico… {}%
+Λήψη… {}%
+
+Installo… {}%
+Εγκατάσταση… {}%
+
+justOS {}, funzionante
+justOS {}, λειτουργικό
+
+Associare {}?
+Σύζευξη {};
+
+I calcoli fatti compaiono qui:
+Οι υπολογισμοί σας εμφανίζονται εδώ:
+
+Aggiungi (M+)
+Πρόσθεση (M+)
+
+Sottrai (M−)
+Αφαίρεση (M−)
+
+Richiama (MR)
+Ανάκληση (MR)
+
+Santo Stefano
+Αγίου Στεφάνου
+
+{} alle {}
+{} στις {}
+
+altri {}
+ακόμη {}
+
+stessa ora
+ίδια ώρα
+
+tra {} min
+σε {} λ
+
+tra {} h
+σε {} ώ
+
+tra {} h {} min
+σε {} ώ {} λ
+
+Qui · {}
+Εδώ · {}
+
+Posticipa ({} min)
+Αναβολή ({} λ)
+
+Fermo · {} giri
+Σταματημένο · {} γύροι
+
+I giri compaiono qui (L o Invio mentre corre).
+Οι γύροι εμφανίζονται εδώ (L ή Enter ενώ τρέχει).
+
+Giro {}
+Γύρος {}
+
+Suona alle {}:{}
+Χτυπά στις {}:{}
+
+Scegli quanto e premi Avvia
+Επιλέξτε διάρκεια και πατήστε Έναρξη
+
+Altro: 7:30, 90 o 1:15:00
+Άλλο: 7:30, 90 ή 1:15:00
+
+nessuna rete
+χωρίς δίκτυο
+
+ · batteria {}%{}
+ · μπαταρία {}%{}
+
+{} (aggiornato)
+{} (ενημερώθηκε)
+
+Configuro…
+Διαμόρφωση…
+
+Leggo i pacchetti…
+Ανάγνωση πακέτων…
+
+altri pacchetti
+άλλα πακέτα
+
+Memoria insufficiente.
+Δεν υπάρχει αρκετή μνήμη.
+
+Preparo…
+Προετοιμασία…
+
+Installare «{}»?
+Να εγκατασταθεί το «{}»;
+
+Versione {} · occupa {}
+Έκδοση {} · καταλαμβάνει {}
+
+Rimovibile (USB)
+Αφαιρούμενο (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · διαμερίσματα: {}
+
+{}: espulso, puoi scollegarlo
+{}: έγινε εξαγωγή, μπορείτε να το αποσυνδέσετε
+
+Documento PDF
+Έγγραφο PDF
+
+Programma Windows
+Πρόγραμμα Windows
+
+Pacchetto Debian
+Πακέτο Debian
+
+Invio apre · Spazio chiude
+Enter: άνοιγμα · Space: κλείσιμο
+
+Cerco…
+Αναζήτηση…
+
+{} trovati…
+Βρέθηκαν {}…
+
+1 risultato
+1 αποτέλεσμα
+
+{} risultati
+{} αποτελέσματα
+
+1 elemento
+1 στοιχείο
+
+{} elementi
+{} στοιχεία
+
+Installazione finita.
+Η εγκατάσταση ολοκληρώθηκε.
+
+{} app · {} programmi
+{} εφαρμογές · {} προγράμματα
+
+{} app aperte · {} programmi · {} thread
+{} ανοιχτές εφαρμογές · {} προγράμματα · {} νήματα
+
+1 disco
+1 δίσκος
+
+{} dischi
+{} δίσκοι
+
+Terminare «{}»?
+Να τερματιστεί το «{}»;
+
+1 minuto
+1 λεπτό
+
+{} ore e {} minuti
+{} ώρες και {} λεπτά
+
+{} minuti
+{} λεπτά
+
+Nessun brano contiene «{}».
+Κανένα τραγούδι δεν περιέχει «{}».
+
+Ultimi 7 giorni
+Τελευταίες 7 ημέρες
+
+Ultimi 30 giorni
+Τελευταίες 30 ημέρες
+
+Nessuna nota contiene «{}».
+Καμία σημείωση δεν περιέχει «{}».
+
+Salvataggio…
+Αποθήκευση…
+
+Eliminare «{}»?
+Να διαγραφεί το «{}»;
+
+Salvato: {}
+Αποθηκεύτηκε: {}
+
+ — modificato
+ — τροποποιημένο
+
+{} × {} pixel
+{} × {} εικονοστοιχεία
+
+Aggiunta alle Preferite
+Προστέθηκε στα Αγαπημένα
+
+Tolta dalle Preferite
+Αφαιρέθηκε από τα Αγαπημένα
+
+1 foto
+1 φωτογραφία
+
+{} foto
+{} φωτογραφίες
+
+Immagine {}
+Εικόνα {}
+
+Indirizzo IP
+Διεύθυνση IP
+
+Rete e Wi-Fi
+Δίκτυο και Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Δεν βρέθηκε προσαρμογέας Wi-Fi.
+
+Connessa · {}
+Συνδεδεμένο · {}
+
+{} · conosciuta
+{} · γνωστό
+
+Nessuna scheda audio trovata.
+Δεν βρέθηκε κάρτα ήχου.
+
+Scarico justOS {}
+Λήψη justOS {}
+
+Installo justOS {}
+Εγκατάσταση justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Δεν βρέθηκε προσαρμογέας Bluetooth.
+
+Nessun dispositivo.
+Καμία συσκευή.
+
+Quelli associati e quelli trovati compaiono qui.
+Οι συζευγμένες συσκευές και όσες βρεθούν εμφανίζονται εδώ.
+
+Nessuna app l'ha chiesto.
+Καμία εφαρμογή δεν το ζήτησε.
+
+Monitor {}
+Οθόνη {}
+
+Spengo…
+Απενεργοποίηση…
+
+Accendo…
+Ενεργοποίηση…
+
+Trovati {} dispositivi
+Βρέθηκαν {} συσκευές
+
+Associo…
+Σύζευξη…
+
+Collego…
+Σύνδεση…
+
+Scollego…
+Αποσύνδεση…
+
+Dimentico…
+Διαγραφή…
+
+Nessuna impostazione trovata.
+Δεν βρέθηκαν ρυθμίσεις.
+
+1 completato
+1 ολοκληρωμένη
+
+{} completati
+{} ολοκληρωμένες
+
+Tra 7 giorni
+Σε 7 ημέρες
+
+Processore, memoria, versione
+Επεξεργαστής, μνήμη, έκδοση
+
+oggi alle {}:{}
+σήμερα στις {}:{}
+
+{}/{} alle {}:{}
+{}/{} στις {}:{}
+
+{} installata
+Το {} εγκαταστάθηκε
+
+Ultimo controllo: {}
+Τελευταίος έλεγχος: {}
+
+Versione {} (prima {})
+Έκδοση {} (πριν {})
+
+Scarico…
+Λήψη…
+
+{} rimossa
+Το {} αφαιρέθηκε
+
+Ultima versione {}
+Τελευταία έκδοση {}
+
+Vuoi installarla?
+Θέλετε να την εγκαταστήσετε;
+
+justOS e justScript
+justOS και justScript
+
+Scrivi qui…
+Πληκτρολογήστε εδώ…
+
+Senza titolo.txt
+Χωρίς τίτλο.txt
+
+1 sostituzione
+1 αντικατάσταση
+
+{} sostituzioni
+{} αντικαταστάσεις
+
+{} trovati
+Βρέθηκαν {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Γραμμή {}, στήλη {} · {} {} · {} {} · {} {}
+
+Trova…
+Εύρεση…
+
+Sostituisci…
+Αντικατάσταση…
+
+{} — modificato
+{} — τροποποιημένο
+
+Immagine PNG
+Εικόνα PNG
+
+Immagine JPEG
+Εικόνα JPEG
+
+Immagine GIF
+Εικόνα GIF
+
+Immagine QOI
+Εικόνα QOI
+
+{} × {} pixel · 
+{} × {} εικονοστοιχεία · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Διαχείριση εργασιών (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Ιστορικό προχείρου (Win+V)
+
+Programmi .exe
+Προγράμματα .exe
+
+Dischi NTFS e chiavette
+Δίσκοι και στικάκια NTFS
+
+sito web
+ιστότοπος
+
+memoria insufficiente
+δεν υπάρχει αρκετή μνήμη
+
+circa 1 minuto
+περίπου 1 λεπτό
+
+circa {} minuti
+περίπου {} λεπτά
+
+1 elemento eliminato.
+Διαγράφηκε 1 στοιχείο.
+
+{} elementi eliminati.
+Διαγράφηκαν {} στοιχεία.
+
+Modifica i widget…
+Επεξεργασία widget…
+
+Just+Sinistra, Destra
+Just+Αριστερά, Δεξιά
+
+Ingrandisci, ripristina
+Μεγιστοποίηση, επαναφορά
+
+Negozio…
+Store…
+
+Desktop e finestre (F3)
+Επιφάνειες και παράθυρα (F3)
+
+Riavvia…
+Επανεκκίνηση…
+
+Spegni…
+Τερματισμός…
+
+{} righe
+{} γραμμές
+
+Invio incolla · Canc toglie
+Enter: επικόλληση · Del: διαγραφή
+
+{} copiato negli appunti.
+Αντιγράφηκε στο πρόχειρο: {}.
+
+1 app
+1 εφαρμογή
+
+{} app
+{} εφαρμογές
+
+1 notifica · {}
+1 ειδοποίηση · {}
+
+{} notifiche · {}
+{} ειδοποιήσεις · {}
+
+PIN errato
+Λάθος PIN
+
+1 notifica
+1 ειδοποίηση
+
+{} notifiche
+{} ειδοποιήσεις
+
+I miei dispositivi
+Οι συσκευές μου
+
+Nessun adattatore Wi-Fi
+Δεν υπάρχει προσαρμογέας Wi-Fi
+
+Nessun adattatore Bluetooth
+Δεν υπάρχει προσαρμογέας Bluetooth
+
+Aggiorno i programmi Windows
+Ενημέρωση προγραμμάτων Windows
+
+Preparo i programmi Windows
+Προετοιμασία προγραμμάτων Windows
+
+«{}» e altri {}
+«{}» και άλλα {}
+
+Puoi riprovare ({})
+Μπορείτε να δοκιμάσετε ξανά ({})
+
+Annullo…
+Ακύρωση…
+
+Ultimi ritocchi…
+Τελευταίες πινελιές…
+
+{} rimasti
+απομένουν {}
+
+Verso {}
+Προς {}
+
+Sveglia · {}
+Ξυπνητήρι · {}
+
+Posticipa (9 min)
+Αναβολή (9 λ)
+
+Chiavetta · {}
+Στικάκι USB · {}
+
+1 aggiornamento
+1 ενημέρωση
+
+{} aggiornamenti
+{} ενημερώσεις
+
+Liberi {}
+{} ελεύθερα
+
+{} espulsa
+{}: έγινε εξαγωγή
+
+Ora puoi scollegarla.
+Μπορείτε τώρα να το αποσυνδέσετε.
+
+Rete {}
+Δίκτυο {}
+
+{} liberi
+{} ελεύθερα
+
+Altre {}
+Ακόμη {}
+
+I prossimi eventi
+Τα προσεχή συμβάντα
+
+dalla chiavetta USB
+από το στικάκι USB
+
+dalla chiavetta
+από το στικάκι
+
+dalla scheda
+από την κάρτα
+
+nessuna partizione
+κανένα διαμέρισμα
+
+1 partizione
+1 διαμέρισμα
+
+{} partizioni
+{} διαμερίσματα
+
+Mancano circa {} minuti
+Απομένουν περίπου {} λεπτά
+
+scheda SD
+κάρτα SD
+
+Installa justOS sul computer
+Εγκατάσταση του justOS στον υπολογιστή
+
+{} · {} · {} liberi
+{} · {} · {} ελεύθερα
+
+Installare accanto?
+Να εγκατασταθεί δίπλα;
+
+Installo justOS
+Εγκατάσταση justOS
+
+Installa justOS
+Εγκατάσταση justOS
+
+Rete cablata {}
+Ενσύρματο δίκτυο {}
+
+Rete cablata · {}
+Ενσύρματο δίκτυο · {}
+
+Connesso · indirizzo {} (DHCP)
+Συνδέθηκε · διεύθυνση {} (DHCP)
+
+Lingua: Italiano
+Γλώσσα: Ιταλικά
+
+Password (facoltativa)
+Κωδικός (προαιρετικός)
+
+Sfondo · {}
+Ταπετσαρία · {}
+
+Controllo Internet…
+Έλεγχος διαδικτύου…
+
+partizione EFI
+διαμέρισμα EFI
+
+{}: percorso vuoto
+{}: κενή διαδρομή
+
+swap Linux
+swap Linux
+
+dati ({} «{}»)
+δεδομένα ({} «{}»)
+
+dati ({})
+δεδομένα ({})
+
+contiene {}
+περιέχει {}
+
+contiene {} e {}
+περιέχει {} και {}
+
+troppo piccolo: servono almeno {}
+πολύ μικρός: χρειάζονται τουλάχιστον {}
+
+caricatore BIOS
+πρόγραμμα φόρτωσης BIOS
+
+Connessione…
+Σύνδεση…
+
+atteso {}
+αναμενόταν {}
+
+inviarti notifiche
+σας στέλνει ειδοποιήσεις
+
+Disco {}:
+Δίσκος {}:
+
+GitHub ha risposto {}
+Το GitHub απάντησε {}
+
+riga {}: {}
+γραμμή {}: {}
+
+{} senza valore
+{} χωρίς τιμή
+
+{} ripetuto
+το {} επαναλαμβάνεται
+
+order ripetuto
+το order επαναλαμβάνεται
+
+required ripetuto
+το required επαναλαμβάνεται
+
+funzione sconosciuta: {}
+άγνωστη συνάρτηση: {}
+
+chiave sconosciuta: {}
+άγνωστο κλειδί: {}
+
+manca {}
+λείπει το {}
+
+password errata
+λάθος κωδικός
+
+segnale perso
+το σήμα χάθηκε
+
+Lingua
+Γλώσσα
+
+Menu, finestre e app di justOS
+Μενού, παράθυρα και εφαρμογές του justOS
+
+Lingua cambiata
+Η γλώσσα άλλαξε
+
+\nDischi:\n
+\nΔίσκοι:\n
+
+\nDispositivi:\n
+\nΣυσκευές:\n
+
+Chiedo a GitHub l'ultima versione.
+Ζητείται από το GitHub η τελευταία έκδοση.
+
+Torna a Privacy
+Πίσω στο Απόρρητο
+
+Programmi Linux e Windows dai progetti open source
+Προγράμματα Linux και Windows από έργα ανοιχτού κώδικα
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} byte
+
+required vale yes o no
+το required πρέπει να είναι yes ή no
+
+Salvata in Immagini › Rullino
+Αποθηκεύτηκε στις Εικόνες › Άλμπουμ κάμερας
+
+In corso · {} giri
+Σε εξέλιξη · {} γύροι
+
+ in carica
+ σε φόρτιση
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Βάλτε εικόνες (PNG, JPEG, GIF, QOI) στις Εικόνες, στην Επιφάνεια εργασίας ή στις Λήψεις.
+
+In rete: {}
+Στο δίκτυο: {}
+
+Salvata in Musica › Registrazioni
+Αποθηκεύτηκε στη Μουσική › Ηχογραφήσεις
+
+Installazione in corso…
+Γίνεται εγκατάσταση…
+
+Riavvia in Windows
+Επανεκκίνηση σε Windows
+
+1 in pausa
+1 σε παύση
+
+In pausa · {}
+Σε παύση · {}
+
+in carica
+σε φόρτιση
+
+Benvenuto in justOS
+Καλώς ήρθατε στο justOS
+
+Nome in rete: {}
+Όνομα στο δίκτυο: {}
+
+connessa
+συνδεδεμένη
+
+assente
+κανένα
+
+Layout tedesco
+Γερμανική διάταξη
+
+Condividi
+Κοινή χρήση
+
+In attesa…
+Σε αναμονή…
+
+Da accettare
+Προς αποδοχή
+
+Invio…
+Αποστολή…
+
+Inviato
+Στάλθηκε
+
+Ricevuto
+Λήφθηκε
+
+Rifiutato
+Απορρίφθηκε
+
+Nessuna rete: collegati a una rete per condividere
+Χωρίς δίκτυο: συνδεθείτε σε δίκτυο για κοινή χρήση
+
+Visibile come
+Ορατός ως
+
+Nascosto: gli altri non vedono questo computer
+Κρυφός: οι άλλοι δεν βλέπουν αυτόν τον υπολογιστή
+
+Scegli un file, poi un dispositivo. O il contrario.
+Επιλέξτε αρχείο και μετά συσκευή. Ή αντίστροφα.
+
+Scegli file
+Επιλογή αρχείου
+
+{} file pronti da inviare
+{} αρχεία έτοιμα για αποστολή
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Αναζήτηση κοντινών συσκευών… Ανοίξτε το JustShare στο κινητό ή σε άλλον υπολογιστή με justOS, στο ίδιο δίκτυο.
+
+Computer
+Υπολογιστής
+
+Testo
+Κείμενο
+
+Codice {} {}
+Κωδικός {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare για Android και πρόγραμμα περιήγησης: share.justapps.it
+
+vuole condividere un testo
+θέλει να μοιραστεί ένα κείμενο
+
+vuole condividere un file
+θέλει να μοιραστεί ένα αρχείο
+
+vuole condividere {} file
+θέλει να μοιραστεί {} αρχεία
+
+e altri {}
+και άλλα {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Αποδεχτείτε μόνο αν η άλλη συσκευή δείχνει τον ίδιο κωδικό. Τα αρχεία πηγαίνουν στις Λήψεις.
+
+Rifiuta
+Απόρριψη
+
+Accetta
+Αποδοχή
+
+VICINI
+ΚΟΝΤΙΝΕΣ
+
+TRASFERIMENTI
+ΜΕΤΑΦΟΡΕΣ
+
+{} vuole inviarti {}
+Το {} θέλει να σας στείλει {}
+
+{} da {} è in Scaricati
+Το {} από {} βρίσκεται στις Λήψεις
+
+{} file da {} sono in Scaricati
+{} αρχεία από {} βρίσκονται στις Λήψεις
+
+Testo da {} copiato negli appunti
+Το κείμενο από {} αντιγράφηκε στο πρόχειρο
+
+annullato
+ακυρώθηκε
+
+interrotto
+διακόπηκε
+
+non raggiungibile
+μη προσβάσιμο
+
+Cambia
+Αλλαγή
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Για να ξαναβρείτε το Firefox: deb get firefox-esr στο Τερματικό
+
+Ricevuto {} in Scaricati
+Λήφθηκε το {} στις Λήψεις
+
+Layout persiano
+Περσική διάταξη
+
+Tastiera persiana
+Περσικό πληκτρολόγιο
+
+Tastiera inglese
+Αγγλικό πληκτρολόγιο
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Γράφετε με λατινικούς χαρακτήρες: Alt+Shift για επιστροφή στα περσικά
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Γράφετε περσικά: Alt+Shift για λατινικούς χαρακτήρες
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+ο δίσκος έχει διαμερίσματα παλαιού τύπου (MBR), όχι GPT
+
+altri dati
+άλλα δεδομένα
+
+Accanto a quello che c'è: non si può
+Δίπλα σε όσα υπάρχουν: δεν γίνεται
+
+Resta com'è: {}
+Μένει ως έχει: {}
+
+justOS prende {} di spazio libero
+το justOS παίρνει {} ελεύθερου χώρου
+
+Linux (cifrato con LUKS)
+Linux (κρυπτογραφημένο με LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD ή Linux (ZFS)
+
+Converti
+Μετατροπή
+
+Azioni
+Ενέργειες
+
+Dimezza
+Στο μισό
+
+Specchia
+Κατοπτρισμός
+
+Bianco e nero
+Ασπρόμαυρο
+
+Quadrata
+Τετράγωνη
+
+Estrai
+Εξαγωγή
+
+Comprimi
+Συμπίεση
+
+Copia percorso
+Αντιγραφή διαδρομής
+
+compressa
+συμπιεσμένη
+
+ruotata
+περιστραμμένη
+
+specchiata
+κατοπτρισμένη
+
+quadrata
+τετράγωνη
+
+bianco e nero
+ασπρόμαυρη
+
+dimezzata
+μισού μεγέθους
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Πατήστε Shift για μετατροπή, Ctrl για εργαλεία, Alt για ενέργειες
+
+Niente per questi file
+Τίποτα για αυτά τα αρχεία
+
+Percorso copiato
+Η διαδρομή αντιγράφηκε
+
+Non c'è abbastanza memoria.
+Δεν υπάρχει αρκετή μνήμη.
+
+il file non c'è più
+το αρχείο δεν υπάρχει πια
+
+{} è nel cestino.
+Το {} είναι στον Κάδο.
+
+{} elementi sono nel cestino.
+{} στοιχεία είναι στον Κάδο.
+
+{} ha una copia accanto.
+Το {} έχει ένα αντίγραφο δίπλα του.
+
+{} copie accanto agli originali.
+{} αντίγραφα δίπλα στα πρωτότυπα.
+
+Fatto: {}
+Έγινε: {}
+
+Fatti {} file.
+Δημιουργήθηκαν {} αρχεία.
+
+l'audio non si legge
+ο ήχος δεν διαβάζεται
+
+è troppo lungo per la memoria libera
+είναι πολύ μεγάλο για την ελεύθερη μνήμη
+
+il volume è già al massimo
+η ένταση είναι ήδη στο μέγιστο
+
+non c'è testo da leggere
+δεν υπάρχει κείμενο για ανάγνωση
+
+è già compatta così
+είναι ήδη όσο πιο μικρό γίνεται
+
+la foto è troppo grande
+η φωτογραφία είναι πολύ μεγάλη
+
+la foto non si legge, o è troppo grande
+η φωτογραφία δεν διαβάζεται ή είναι πολύ μεγάλη
+
+è troppo grande per la memoria libera
+είναι πολύ μεγάλο για την ελεύθερη μνήμη
+
+ci sono troppe cartelle una dentro l'altra
+υπάρχουν πάρα πολλοί φάκελοι ο ένας μέσα στον άλλο
+
+non è un archivio che si legge, o è troppo grande
+δεν είναι συμπιεσμένο αρχείο που διαβάζεται ή είναι πολύ μεγάλο
+
+Volume al massimo
+Μέγιστη ένταση
+
+Crea una copia
+Δημιουργία αντιγράφου
+
+ora
+τώρα
+
+Troppe schede aperte
+Πάρα πολλές ανοιχτές καρτέλες
+
+Un programma è in corso: chiudi ancora per fermarlo
+Εκτελείται πρόγραμμα: κλείστε ξανά για να σταματήσει
+
+Nuovo file
+Νέο αρχείο
+
+Serve un browser: Point è nel Negozio.
+Χρειάζεται πρόγραμμα περιήγησης: το Point είναι στο Store.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Επικολλήστε σύνδεσμο magnet ή αναζητήστε ελεύθερες ταινίες, μουσική και βιβλία
+
+La ricerca non risponde.
+Η αναζήτηση δεν αποκρίνεται.
+
+La ricerca risponde con l'errore {}.
+Η αναζήτηση απαντά με σφάλμα {}.
+
+La ricerca non risponde: {}
+Η αναζήτηση δεν αποκρίνεται: {}
+
+Cerco chi ce l'ha… · {} connessi
+Αναζήτηση όσων το έχουν… · {} συνδεδεμένοι
+
+Controllo i file · {}
+Έλεγχος αρχείων · {}
+
+ · {} min
+ · {} λ
+
+ · {} ore
+ · {} ώρες
+
+Finito · {}
+Ολοκληρώθηκε · {}
+
+Nessun download
+Καμία λήψη
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Επικολλήστε σύνδεσμο magnet ή ανοίξτε αρχείο .torrent: τα αρχεία πηγαίνουν στις Λήψεις.
+
+Libro
+Βιβλίο
+
+Programma
+Πρόγραμμα
+
+Scarica
+Λήψη
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Η αναζήτηση γίνεται στο Internet Archive, μια βιβλιοθήκη ελεύθερων έργων.
+
+Apri Scaricati
+Άνοιγμα Λήψεων
+
+Torna ai download
+Πίσω στις λήψεις
+
+Dall'Internet Archive: materiale libero, per nome.
+Από το Internet Archive: ελεύθερα έργα, με το όνομα.
+
+Scarica solo ciò che hai il diritto di avere.
+Κατεβάζετε μόνο ό,τι έχετε δικαίωμα να έχετε.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Το Point είναι το πρόγραμμα περιήγησης του justOS: ελαφρύ και χωρίς διαφημίσεις. Το Firefox είναι στο Store.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Το πλήρες πρόγραμμα περιήγησης, για ιστότοπους που χρειάζονται JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Το Firefox ESR ανοίγει κάθε ιστότοπο: βίντεο, email, τράπεζα. Είναι βαρύτερο από το Point, το πρόγραμμα περιήγησης του justOS: χρησιμοποιήστε το για ιστότοπους που το Point δεν δείχνει. Για να ανοίγουν και οι σύνδεσμοι με το Firefox: Ρυθμίσεις › Προεπιλεγμένες εφαρμογές.
+
+Apre i programmi per Windows (.exe e .msi).
+Ανοίγει προγράμματα Windows (.exe και .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Με το Wine, διπλό κλικ σε αρχείο .exe ή .msi ανοίγει το πρόγραμμα ή την εγκατάστασή του. Είναι το Wine του Debian, μόνο για προγράμματα 64 bit: ορισμένα μεγάλα προγράμματα δεν ξεκινούν και τα 3D παιχνίδια είναι αργά.
+
+Un disegno al volo, o due frecce su una schermata.
+Ένα γρήγορο σχέδιο ή δύο βέλη σε στιγμιότυπο.
+
+Sfoglia, ordina e ritocca le foto.
+Περιήγηση, ταξινόμηση και ρετουσάρισμα φωτογραφιών.
+
+Sviluppa le foto RAW, come Lightroom.
+Εμφανίστε φωτογραφίες RAW, όπως στο Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+Το darktable καταλογογραφεί και εμφανίζει φωτογραφίες RAW χωρίς να πειράζει τα πρωτότυπα. Θέλει υπολογιστή με τουλάχιστον 4 GB μνήμης.
+
+Lo sviluppo dei RAW, nei dettagli.
+Εμφάνιση RAW, ως την τελευταία λεπτομέρεια.
+
+Sceglie un colore e ne dà il codice.
+Επιλέξτε χρώμα και πάρτε τον κωδικό του.
+
+Guarda, confronta e gestisce i caratteri.
+Δείτε, συγκρίνετε και διαχειριστείτε γραμματοσειρές.
+
+Scrive documenti, leggerissimo.
+Συγγραφή εγγράφων, πολύ ελαφρύ.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+Το AbiWord γράφει επιστολές και έγγραφα και ανοίγει αρχεία .doc και .odt, σε υπολογιστές όπου το LibreOffice είναι πολύ βαρύ.
+
+La contabilità di casa o di una piccola impresa.
+Τα λογιστικά ενός σπιτιού ή μιας μικρής επιχείρησης.
+
+Le spese di casa, con grafici chiari.
+Τα έξοδα του σπιτιού, με καθαρά γραφήματα.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+Το HomeBank καταγράφει έσοδα και έξοδα και δείχνει πού πάνε τα χρήματα. Εισάγει τα αρχεία της τράπεζας (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Σημειώσεις συνδεδεμένες μεταξύ τους, σαν wiki.
+
+Unisce, divide e riordina i PDF.
+Ένωση, διαίρεση και αναδιάταξη PDF.
+
+L'albero genealogico di famiglia.
+Το οικογενειακό δέντρο.
+
+La posta elettronica, veloce e leggera.
+Email, γρήγορο και ελαφρύ.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Το Claws Mail διαβάζει γραμματοκιβώτια IMAP και POP και ξεκινά σε μια στιγμή, ακόμα και σε παλιούς υπολογιστές.
+
+Le notizie dei siti che segui (RSS).
+Τα νέα των ιστότοπων που ακολουθείτε (RSS).
+
+Sistema titoli e copertine della musica.
+Διορθώστε τίτλους και εξώφυλλα της μουσικής.
+
+Converte la musica in un altro formato.
+Μετατροπή μουσικής σε άλλη μορφή.
+
+Confronta file e cartelle, fianco a fianco.
+Σύγκριση αρχείων και φακέλων, δίπλα δίπλα.
+
+Guarda e cambia i byte di un file.
+Δείτε και αλλάξτε τα byte ενός αρχείου.
+
+La storia di un progetto Git, a colori.
+Το ιστορικό ενός έργου Git, με χρώματα.
+
+Apre e modifica i database SQLite.
+Άνοιγμα και επεξεργασία βάσεων δεδομένων SQLite.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, από εύκολο έως πολύ δύσκολο.
+
+Il campo minato.
+Ο ναρκαλιευτής.
+
+Il solitario con le tessere del mahjong.
+Η πασιέντζα με πλακίδια mahjong.
+
+Gli scacchi, contro il computer o un amico.
+Σκάκι, με τον υπολογιστή ή με φίλο.
+
+I blocchi che cadono.
+Τα τουβλάκια που πέφτουν.
+
+Il serpente che mangia e cresce.
+Το φίδι που τρώει και μεγαλώνει.
+
+Forza quattro.
+Τέσσερα στη σειρά.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Μετακινήστε τα κομμάτια και ελευθερώστε το σωστό.
+
+Svuota la tavola a gruppi di colore.
+Αδειάστε το ταμπλό ανά ομάδες χρώματος.
+
+Le versioni del tuo codice.
+Οι εκδόσεις του κώδικά σας.
+
+Il linguaggio Python 3.
+Η γλώσσα Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript έξω από το πρόγραμμα περιήγησης, με npm.
+
+I compilatori C e C++.
+Οι μεταγλωττιστές C και C++.
+
+Il linguaggio Go.
+Η γλώσσα Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Η γλώσσα Rust, η ίδια με του justOS.
+
+Il linguaggio Ruby.
+Η γλώσσα Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Η γλώσσα PHP, με έναν μικρό διακομιστή.
+
+Un database in un solo file.
+Βάση δεδομένων σε ένα μόνο αρχείο.
+
+L'editor Vim, rifatto.
+Ο επεξεργαστής Vim, από την αρχή.
+
+Processi e memoria, nel Terminale.
+Διεργασίες και μνήμη, στο Τερματικό.
+
+Più terminali in uno.
+Πολλά τερματικά σε ένα.
+
+Due cartelle affiancate, nel Terminale.
+Δύο φάκελοι δίπλα δίπλα, στο Τερματικό.
+
+Apre e crea archivi 7z, zip e molti altri.
+Ανοίγει και δημιουργεί αρχεία 7z, zip και πολλά άλλα.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Στο Τερματικό: το 7z x archive.7z το ανοίγει, το 7z a new.7z folder το δημιουργεί.
+
+Copia solo ciò che è cambiato.
+Αντιγραφή μόνο όσων άλλαξαν.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF από το Τερματικό: ένωση, διαίρεση, αφαίρεση κωδικού.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Παράδειγμα: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Διαβάζει το κείμενο μέσα σε εικόνες (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Παράδειγμα: το tesseract photo.png text -l ita γράφει ό,τι λέει η φωτογραφία στο text.txt.
+
+I dati nascosti nelle foto.
+Τα κρυμμένα δεδομένα των φωτογραφιών.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+Το exiftool photo.jpg δείχνει κάμερα, ημερομηνία και τόπο· το exiftool -all= photo.jpg τα αφαιρεί.
+
+Scarica video e audio da molti siti.
+Λήψη βίντεο και ήχου από πολλούς ιστότοπους.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Παράδειγμα: yt-dlp διεύθυνση. Κατεβάζετε μόνο ό,τι έχετε δικαίωμα να έχετε.
+
+Cosa c'è sulla tua rete.
+Τι υπάρχει στο δίκτυό σας.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+Το nmap παραθέτει υπολογιστές και ανοιχτές θύρες. Χρησιμοποιήστε το μόνο στα δικά σας δίκτυα ή με άδεια.
+
+Entra in un altro computer (SSH).
+Σύνδεση σε άλλον υπολογιστή (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+Το ssh name@computer ανοίγει τερματικό σε άλλον υπολογιστή· το scp αντιγράφει αρχεία εκεί.
+
+Il tuo computer in una schermata.
+Ο υπολογιστής σας σε μία οθόνη.
+
+La pioggia di Matrix nel Terminale.
+Η βροχή του Matrix στο Τερματικό.
+
+Il browser di justOS: leggero e senza pubblicità.
+Το πρόγραμμα περιήγησης του justOS: ελαφρύ και χωρίς διαφημίσεις.
+
+Crea
+Δημιουργία
+
+Metti
+Προσθήκη
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Σύρετε ένα widget για να το μετακινήσετε στην επιφάνεια εργασίας. Εδώ φτιάχνετε τα δικά σας: κείμενο, αντίστροφη μέτρηση, αρχείο, την ώρα.
+
+Calendario, sistema, note e i tuoi
+Ημερολόγιο, σύστημα, σημειώσεις και τα δικά σας
+
+Nuovo widget
+Νέο widget
+
+Cosa mostra
+Τι δείχνει
+
+Il testo in grande
+Το κείμενο σε μεγάλα
+
+Il giorno: 30/6/2027
+Η ημέρα: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Το αρχείο: /home/Documenti/lista.txt
+
+Simbolo
+Σύμβολο
+
+Un clic apre
+Το κλικ ανοίγει
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Εφαρμογή, διεύθυνση ή αρχείο. Κενό: τίποτα
+
+Il widget non si può scrivere sul disco
+Το widget δεν μπορεί να γραφτεί στον δίσκο
+
+Vacanze
+Διακοπές
+
+calendario
+ημερολόγιο
+
+Data
+Ημερομηνία
+
+Conto alla rovescia
+Αντίστροφη μέτρηση
+
+File di testo
+Αρχείο κειμένου
+
+Scrivi il testo da mostrare
+Γράψτε το κείμενο που θα εμφανίζεται
+
+Scrivi una data, per esempio 30/6/2027
+Γράψτε ημερομηνία, για παράδειγμα 30/6/2027
+
+Questo file non c'è
+Αυτό το αρχείο δεν υπάρχει
+
+giorno che manca
+ημέρα ακόμη
+
+giorni che mancano
+ημέρες ακόμη
+
+giorno passato
+ημέρα πριν
+
+giorni passati
+ημέρες πριν
+
+di memoria in uso
+μνήμης σε χρήση
+
+liberi
+ελεύθερα
+
+Creato da te
+Δικό σας
+
+Non c'è un'app che si chiama {}
+Δεν υπάρχει εφαρμογή με όνομα {}
+
+dice a un SSD quali blocchi sono liberi
+λέει σε έναν SSD ποια μπλοκ είναι ελεύθερα
+
+Fa parte di justOS: non si può eliminare.
+Είναι μέρος του justOS: δεν μπορεί να αφαιρεθεί.
+
+«{}» è aperta: chiudila e riprova.
+Το «{}» είναι ανοιχτό: κλείστε το και δοκιμάστε ξανά.
+
+Non disinstallata: {}
+Δεν απεγκαταστάθηκε: {}
+
+Disinstallata, con {} di dati.
+Απεγκαταστάθηκε, με {} δεδομένων.
+
+Disinstallata.
+Απεγκαταστάθηκε.
+
+Si apre il suo programma di disinstallazione.
+Ανοίγει το δικό του πρόγραμμα απεγκατάστασης.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Η συντόμευση αφαιρέθηκε: τα αρχεία της είναι ακόμη στη μονάδα C: του Wine.
+
+Elimina app
+Διαγραφή εφαρμογής
+
+Spostare «{}» nel Cestino?
+Να μετακινηθεί το «{}» στον Κάδο;
+
+Spostare {} app nel Cestino?
+Να μετακινηθούν {} εφαρμογές στον Κάδο;
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Απεγκαθίσταται όταν αδειάσετε τον Κάδο. Ως τότε μπορείτε να την επαναφέρετε.
+
+Elimina anche i suoi dati
+Διαγραφή και των δεδομένων της
+
+Impostazioni, salvataggi e cache
+Ρυθμίσεις, αποθηκεύσεις και cache
+
+Nessun dato trovato
+Δεν βρέθηκαν δεδομένα
+
+Impostazioni, salvataggi e cache: {}
+Ρυθμίσεις, αποθηκεύσεις και cache: {}
+
+Questa app non è più installata.
+Αυτή η εφαρμογή δεν είναι πια εγκατεστημένη.
+
+Conferma nella finestra che si è aperta.
+Επιβεβαιώστε στο παράθυρο που άνοιξε.
+
+Rimetti a posto
+Επαναφορά στη θέση
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Λήψεις με BitTorrent: σύνδεσμοι magnet και αρχεία .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+Εγκαταστήστε το Torrent από το Store για να το ανοίξετε.
+
+I siti vedono questo PC come
+Οι ιστότοποι βλέπουν αυτόν τον υπολογιστή ως
+
+Dal prossimo avvio del browser
+Από την επόμενη εκκίνηση του προγράμματος περιήγησης
+
+Cerca o indirizzo
+Αναζήτηση ή διεύθυνση
+
+Ricarica
+Ανανέωση
+
+Segnalibro
+Σελιδοδείκτης
+
+Segnalibri
+Σελιδοδείκτες
+
+Apri con un altro browser
+Άνοιγμα με άλλο πρόγραμμα περιήγησης
+
+Schede
+Καρτέλες
+
+Chiudi scheda
+Κλείσιμο καρτέλας
+
+Elementi bloccati: {}
+Αποκλεισμένα στοιχεία: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Ο ιστός, ελαφρύς: οι διαφημίσεις αποκλείονται πριν φορτωθούν.
+
+Nessun segnalibro
+Δεν υπάρχουν σελιδοδείκτες
+
+Apri una pagina e premi la stella.
+Ανοίξτε μια σελίδα και πατήστε το αστέρι.
+
+Nessuna pagina visitata
+Καμία σελίδα δεν έχει προβληθεί
+
+Cancella cronologia
+Απαλοιφή ιστορικού
+
+Mostra altro
+Περισσότερα
+
+Mostra tutto
+Εμφάνιση όλων
+
+Esegue gli script delle pagine
+Εκτελεί τα σενάρια των σελίδων
+
+JavaScript non è disponibile su questo sistema.
+Η JavaScript δεν είναι διαθέσιμη σε αυτό το σύστημα.
+
+Estensioni
+Επεκτάσεις
+
+Blocco pubblicità
+Αποκλεισμός διαφημίσεων
+
+Pubblicità, tracciamento e avvisi sui cookie
+Διαφημίσεις, ιχνηλάτες και ειδοποιήσεις cookie
+
+Aggiungi le tue in {}
+Προσθέστε τα δικά σας στο {}
+
+Caricamento…
+Φόρτωση…
+
+Impossibile aprire la pagina
+Δεν ήταν δυνατό το άνοιγμα της σελίδας
+
+È un file, non una pagina.
+Αυτό είναι αρχείο, όχι σελίδα.
+
+Salva in Scaricati
+Αποθήκευση στις Λήψεις
+
+Salvato in Scaricati: {}
+Αποθηκεύτηκε στις Λήψεις: {}
+
+Cerca nella pagina
+Εύρεση στη σελίδα
+
+Solo il testo
+Μόνο κείμενο
+
+Tutta la pagina
+Πλήρης σελίδα
+
+Risultati: {}
+Αποτελέσματα: {}
+
+Niente da leggere
+Τίποτα για ανάγνωση
+
+Questa pagina non ha testo da leggere.
+Αυτή η σελίδα δεν έχει αναγνώσιμο κείμενο.
+
+Il server ha risposto con l'errore {}.
+Ο διακομιστής απάντησε με σφάλμα {}.
+
+Point non apre i link {}:
+Το Point δεν ανοίγει συνδέσμους {}:
+
+Schede in alto
+Καρτέλες πάνω
+
+Schede di lato
+Καρτέλες στο πλάι
+
+In una riga sopra la pagina, non nella barra laterale
+Σε σειρά πάνω από τη σελίδα, όχι στην πλαϊνή στήλη
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Ο υπολογιστής το βλέπει, αλλά δεν απαντά στην ανάγνωση. Δοκιμάστε άλλη θύρα.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Ο υπολογιστής το βλέπει, αλλά δεν έχει μορφή που γνωρίζει το justOS.
+
+Barra laterale
+Πλαϊνή στήλη
+
+Hello
+Γεια σας
+
+giorno {} di 365
+ημέρα {} από 365
+
+Mancano
+Απομένουν
+
+{} giorni
+{} ημέρες
+
+Messaggio
+Μήνυμα
+
+Riapri la scheda chiusa
+Επαναφορά κλειστής καρτέλας
+
+Salva la pagina
+Αποθήκευση σελίδας
+
+Trova nella pagina
+Εύρεση στη σελίδα
+
+Vista lettura
+Προβολή ανάγνωσης
+
+Rimpicciolisci
+Σμίκρυνση
+
+Pagina iniziale
+Αρχική σελίδα
+
+Impostazioni di Point
+Ρυθμίσεις του Point
+
+Ci sono già 8 schede: chiudine una.
+Υπάρχουν ήδη 8 καρτέλες: κλείστε μία.
+
+Aggiunta ai segnalibri
+Προστέθηκε στους σελιδοδείκτες
+
+Tolta dai segnalibri
+Αφαιρέθηκε από τους σελιδοδείκτες
+
+Niente apre questo collegamento.
+Τίποτα δεν ανοίγει αυτόν τον σύνδεσμο.
+
+Sto scaricando…
+Γίνεται λήψη…
+
+Non scaricato: errore {}
+Δεν λήφθηκε: σφάλμα {}
+
+Non scaricato: {}
+Δεν λήφθηκε: {}
+
+In Scaricati:
+Στις Λήψεις:
+
+Dati dei siti cancellati
+Τα δεδομένα ιστοτόπων διαγράφηκαν
+
+Copia l'indirizzo del collegamento
+Αντιγραφή διεύθυνσης συνδέσμου
+
+Scarica il collegamento
+Λήψη συνδέσμου
+
+Apri l'immagine
+Άνοιγμα εικόνας
+
+Salva l'immagine
+Αποθήκευση εικόνας
+
+Cerca il testo sul web
+Αναζήτηση του κειμένου στον ιστό
+
+Cerca o scrivi un indirizzo
+Αναζητήστε ή πληκτρολογήστε διεύθυνση
+
+Point non ha il permesso di usare la rete.
+Το Point δεν έχει άδεια χρήσης του δικτύου.
+
+Il server non ha risposto in tempo.
+Ο διακομιστής δεν απάντησε εγκαίρως.
+
+Il server non si raggiunge.
+Δεν είναι δυνατή η σύνδεση με τον διακομιστή.
+
+Il sito rimanda sempre a un altro indirizzo.
+Ο ιστότοπος ανακατευθύνει συνεχώς σε άλλη διεύθυνση.
+
+Riapri le schede dell'ultima volta
+Άνοιγμα καρτελών της τελευταίας συνεδρίας
+
+Scrivi un indirizzo o qualcosa da cercare.
+Πληκτρολογήστε διεύθυνση ή κάτι προς αναζήτηση.
+
+Nessuna pagina visitata.
+Καμία σελίδα δεν έχει προβληθεί.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Δεν υπάρχουν σελιδοδείκτες: το αστέρι δίπλα στη διεύθυνση προσθέτει έναν.
+
+Pagine
+Σελίδες
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Χωρίς αυτήν οι σελίδες είναι ελαφρύτερες, αλλά πολλές δεν λειτουργούν
+
+Blocco della pubblicità
+Αποκλεισμός διαφημίσεων
+
+Dati
+Δεδομένα
+
+Cancella cookie, dati dei siti e cache
+Διαγραφή cookie, δεδομένων ιστοτόπων και cache
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Πώς αναγνωρίζεται το Point από τους ιστότοπους (justOS, Windows, Mac, Linux ή Android) το επιλέγετε στις Ρυθμίσεις του συστήματος.
+
+Pagina non aperta
+Η σελίδα δεν άνοιξε
+
+La pagina non si apre
+Η σελίδα δεν ανοίγει
+
+Lista di filtri
+Λίστα φίλτρων
+
+Ad blocker
+Αποκλεισμός διαφημίσεων
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Σταματά διαφημίσεις, παρακολούθηση και ειδοποιήσεις cookie
+
+Point non apre questo tipo di indirizzo.
+Το Point δεν ανοίγει αυτόν τον τύπο διεύθυνσης.
+
+Questo sito non si lascia mostrare dentro un altro.
+Αυτός ο ιστότοπος δεν επιτρέπει να εμφανίζεται μέσα σε άλλον.
+
+Il server ha risposto con l'errore
+Ο διακομιστής απάντησε με σφάλμα
+
+Non c'è abbastanza memoria per questa pagina.
+Δεν υπάρχει αρκετή μνήμη για αυτή τη σελίδα.
+
+La pagina continua a mandare altrove: fermata.
+Η σελίδα ανακατευθύνει συνεχώς αλλού: διακόπηκε.
+
+Il file non si legge.
+Το αρχείο δεν διαβάζεται.
+
+Il file è troppo grande per questa pagina.
+Το αρχείο είναι πολύ μεγάλο για αυτή τη σελίδα.
+
+In questa pagina non c'è un testo da leggere.
+Δεν υπάρχει κείμενο για ανάγνωση σε αυτή τη σελίδα.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Το πρόγραμμα περιήγησης του justOS: ελαφρύ, γρήγορο και χωρίς διαφημίσεις.
+
+Link è spento
+Το Link είναι ανενεργό
+
+Nessun telefono
+Δεν υπάρχει κινητό
+
+Solo file, non cartelle
+Μόνο αρχεία, όχι φάκελοι
+
+Niente da comprimere
+Τίποτα για συμπίεση
+
+Niente da comprimere.
+Τίποτα για συμπίεση.
+
+Estrai testo
+Εξαγωγή κειμένου
+
+Nessun testo
+Χωρίς κείμενο
+
+Nessun file da inviare.
+Δεν υπάρχουν αρχεία για αποστολή.
+
+Non inviato: {}.
+Δεν στάλθηκε: {}.
+
+Il file va al telefono.
+Το αρχείο στέλνεται στο κινητό.
+
+{} file vanno al telefono.
+{} αρχεία στέλνονται στο κινητό.
+
+Troppi file per un archivio.
+Πάρα πολλά αρχεία για ένα συμπιεσμένο αρχείο.
+
+Non si legge {}.
+Δεν διαβάζεται το {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Πολύ μεγάλο για συμπιεσμένο αρχείο (πάνω από 512 MB).
+
+Non si scrive l'archivio qui.
+Δεν μπορεί να γραφτεί το συμπιεσμένο αρχείο εδώ.
+
+Nessun testo in questi file.
+Δεν υπάρχει κείμενο σε αυτά τα αρχεία.
+
+Troppo grande (oltre 512 MB).
+Πολύ μεγάλο (πάνω από 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Δεν υπάρχει αναγνώσιμο κείμενο (ίσως είναι σάρωση).
+
+Testo copiato, ma non si salva qui.
+Το κείμενο αντιγράφηκε, αλλά δεν μπορεί να αποθηκευτεί εδώ.
+
+{} parole copiate negli appunti e in {}.
+{} λέξεις αντιγράφηκαν στο πρόχειρο και στο {}.
+
+{} parole copiate negli appunti.
+{} λέξεις αντιγράφηκαν στο πρόχειρο.
+
+il sistema non si mette in pausa
+το σύστημα δεν μπαίνει σε παύση
+
+il programma non c'è più
+το πρόγραμμα δεν υπάρχει πια
+
+Scrivi un nome
+Πληκτρολογήστε όνομα
+
+Al massimo 63 caratteri
+Το πολύ 63 χαρακτήρες
+
+Non può iniziare o finire con un trattino
+Δεν μπορεί να αρχίζει ή να τελειώνει με παύλα
+
+Solo lettere senza accenti, cifre e trattini
+Μόνο γράμματα χωρίς τόνους, ψηφία και παύλες
+
+dispositivo non trovato
+η συσκευή δεν βρέθηκε
+
+non si può scrivere in Scaricati
+δεν είναι δυνατή η εγγραφή στις Λήψεις
+
+disco pieno
+ο δίσκος είναι γεμάτος
+
+lettura non riuscita
+η ανάγνωση απέτυχε
+
+Sospensione non riuscita
+Η αναστολή απέτυχε
+
+L'app si è chiusa per un errore.
+Η εφαρμογή έκλεισε λόγω σφάλματος.
+
+Non è un file torrent valido.
+Δεν είναι έγκυρο αρχείο torrent.
+
+Il link magnet non è valido.
+Ο σύνδεσμος magnet δεν είναι έγκυρος.
+
+Non si scarica: {}
+Δεν είναι δυνατή η λήψη: {}
+
+Il server risponde con l'errore {}.
+Ο διακομιστής απαντά με σφάλμα {}.
+
+Un file scaricato è più corto di prima.
+Ένα ληφθέν αρχείο είναι μικρότερο από πριν.
+
+Non si scrive sul disco: {}
+Δεν είναι δυνατή η εγγραφή στον δίσκο: {}
+
+Questo torrent non si può leggere.
+Αυτό το torrent δεν διαβάζεται.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Χρειάζονται {} ελεύθερα στον δίσκο, υπάρχουν {}.
+
+Il download è finito: è in Scaricati.
+Η λήψη ολοκληρώθηκε: βρίσκεται στις Λήψεις.
+
+{} · {} · {} connessi
+{} · {} · {} συνδεδεμένοι
+
+{} · {} · {} connessi{}
+{} · {} · {} συνδεδεμένοι{}
+
+Finito · {} · condivido a {}
+Ολοκληρώθηκε · {} · διαμοιρασμός στα {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Το πρόγραμμα torrent του justOS. Αναζητά ελεύθερα έργα στο Internet Archive, ανοίγει συνδέσμους magnet και αρχεία .torrent, και από το πρόγραμμα περιήγησης, και συνεχίζει τις λήψεις μετά από επανεκκίνηση. Τα αρχεία πηγαίνουν στις Λήψεις. Είναι ήδη μέρος του συστήματος: η εγκατάσταση απλώς το ενεργοποιεί, χωρίς να κατεβάσει τίποτα. Δεν κρυπτογραφεί την κίνηση και δεν δέχεται ακόμη εισερχόμενες συνδέσεις.
+
+Aggiornamento disponibile
+Διαθέσιμη ενημέρωση
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Βγήκε το justOS {}: θα το βρείτε στις εκδόσεις στο GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Βγήκε το justOS {}: αυτός ο υπολογιστής δεν εκκινήθηκε από δίσκο με θέσεις, οπότε εγκαταστήστε το χειροκίνητα.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+Το justOS {} είναι έτοιμο για εγκατάσταση: θα το βρείτε στις Πληροφορίες συστήματος.
+
+nessun aggiornamento di sistema
+δεν υπάρχει ενημέρωση συστήματος
+
+sto già aggiornando
+γίνεται ήδη ενημέρωση
+
+justOS {} è pronto
+Το justOS {} είναι έτοιμο
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Θα ξεκινήσει στην επόμενη επανεκκίνηση: κάντε επανεκκίνηση όποτε θέλετε.
+
+Aggiornamento di sistema non riuscito
+Η ενημέρωση συστήματος απέτυχε
+
+Campo minato
+Ναρκαλιευτής
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Ένας αριθμός δείχνει πόσες νάρκες αγγίζουν το τετράγωνο. Κλικ για αποκάλυψη, δεξί κλικ (ή F) για σημαία. Τρία επίπεδα: Εύκολο, Μεσαίο και Δύσκολο. Η πρώτη κίνηση δεν είναι ποτέ νάρκη.
+
+Partita
+Παιχνίδι
+
+Livello
+Επίπεδο
+
+Nuova partita
+Νέο παιχνίδι
+
+Metti o togli la bandierina
+Τοποθέτηση ή αφαίρεση σημαίας
+
+Facile
+Εύκολο
+
+Difficile
+Δύσκολο
+
+Hai vinto!
+Κερδίσατε!
+
+Boom!
+Μπουμ!
+
+In {} secondi
+Σε {} δευτερόλεπτα
+
+Mancavano {} celle
+Απέμεναν {} τετράγωνα
+
+Clic per un'altra partita
+Κλικ για νέο παιχνίδι
+
+Disegno
+Σχέδιο
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Μολύβι, πινέλο και γόμα σε τρία μεγέθη, γραμμές, ορθογώνια και κύκλοι, κουβάς γεμίσματος και παλέτα με δεκατέσσερα χρώματα. Αναιρέστε τα τελευταία βήματα και αποθηκεύστε τα σχέδια στον φάκελο Εικόνες, όπου τα ανοίγει η εφαρμογή Φωτογραφίες.
+
+Cerchio
+Κύκλος
+
+Riempi
+Γέμισμα
+
+ in Immagini
+ στις Εικόνες
+
+Salvato come «{}»
+Αποθηκεύτηκε ως «{}»
+
+Salvato{} come «{}»
+Αποθηκεύτηκε{} ως «{}»
+
+Aperto «{}»
+Άνοιξε το «{}»
+
+Non è un'immagine QOI
+Δεν είναι εικόνα QOI
+
+Disegno apre le immagini QOI
+Το Σχέδιο ανοίγει εικόνες QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Σύρετε όλα τα πλακίδια με τα βέλη: όταν ακουμπήσουν δύο με τον ίδιο αριθμό, γίνονται ένα με διπλάσια αξία. Κάθε κίνηση φέρνει νέο πλακίδιο. Θα φτάσετε στο 2048; Το καλύτερο σκορ αποθηκεύεται.
+
+PUNTI
+ΣΚΟΡ
+
+RECORD
+ΡΕΚΟΡ
+
+Unisci le tessere fino a 2048
+Ενώστε πλακίδια ως το 2048
+
+Continua per un punteggio più alto
+Συνεχίστε για υψηλότερο σκορ
+
+Premi un tasto freccia
+Πατήστε ένα βέλος
+
+Fine partita
+Τέλος παιχνιδιού
+
+{} punti
+{} πόντοι
+
+Invio per ricominciare
+Enter για νέα αρχή
+
+Serpente
+Φιδάκι
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Το κλασικό φιδάκι: οδηγείτε με τα βέλη, το πλήκτρο διαστήματος κάνει παύση. Όσο περισσότερα μήλα τρώτε, τόσο μακρύτερο και ταχύτερο γίνεται το φίδι.
+
+Pronto?
+Έτοιμοι;
+
+Premi una freccia per partire
+Πατήστε ένα βέλος για να ξεκινήσετε
+
+Spazio per riprendere
+Space για συνέχεια
+
+{} mele
+{} μήλα
+
+Invio o clic per ricominciare
+Enter ή κλικ για νέα αρχή
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Κάθε παιχνίδι είναι νέο και έχει μία μόνο λύση. Τρία επίπεδα δυσκολίας, μολύβι για σημειώσεις, λάθη με κόκκινο και χρονόμετρο.
+
+TEMPO
+ΧΡΟΝΟΣ
+
+Errori: {}
+Λάθη: {}
+
+Matita: sì
+Μολύβι: ναι
+
+Matita: no
+Μολύβι: όχι
+
+Risolto!
+Λύθηκε!
+
+In {}:{} con {} errori
+Σε {}:{} με {} λάθη
+
+Clic per una nuova partita
+Κλικ για νέο παιχνίδι
+
+Tris
+Τρίλιζα
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Βάλτε τρία Χ στη σειρά πριν το justOS βάλει τρία Ο. Στο Εύκολο ο υπολογιστής κάνει πού και πού λάθη· στο Δύσκολο δεν χάνει ποτέ.
+
+Pareggio
+Ισοπαλία
+
+Vince justOS
+Νίκησε το justOS
+
+Tocca a te (X)
+Σειρά σας (X)
+
+justOS ci pensa…
+Το justOS σκέφτεται…
+
+vuota
+κενή
+
+gestito
+σε διαχείριση
+
+alle
+στις
+
+ieri
+χθες
+
+oggi
+σήμερα
+
+collegato
+συνδεδεμένο
+
+associato
+σε σύζευξη
+
+tastiera
+πληκτρολόγιο
+
+mouse
+ποντίκι
+
+dispositivo
+συσκευή
+
+cuffie
+ακουστικά
+
+Mouse
+Ποντίκι
+
+Tastiera e mouse
+Πληκτρολόγιο και ποντίκι
+
+Cuffie o cassa
+Ακουστικά ή ηχείο
+
+aperta
+ανοιχτή
+
+disponibile
+διαθέσιμο
+
+installato
+εγκατεστημένο
+
+scaricato
+λήφθηκε
+
+scarico
+λήψη
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Μήλα {}   ·   Ρεκόρ {}
+
+TEMPO DEL GIRO
+ΧΡΟΝΟΣ ΓΥΡΟΥ
+
+TOTALE
+ΣΥΝΟΛΟ
+
+Ho guardato in {} cartelle.
+Αναζήτηση σε {} φακέλους.
+
+PIN
+PIN
+
+{} in pausa
+{} σε παύση
+
+memoria
+μνήμη
+
+batteria
+μπαταρία
+
+Abbinato a «{}»
+Σύζευξη με «{}»
+
+romperebbe
+θα χαλούσε
+
+disco
+δίσκος
+
+altro
+άλλο
+
+formattazione
+διαμόρφωση
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Το καθαρό σύστημα: Point, Αρχεία και Διαχείριση δίσκων. Έρχονται: χάρτης χώρου δίσκου, προηγούμενες εκδόσεις αρχείων και πλήρης απεγκατάσταση.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords για παίξιμο (συγχορδίες, κουρδιστήρι, μετρονόμος και λειτουργία σκηνής), Audacity για ηχογράφηση και επεξεργασία ήχου, MuseScore για παρτιτούρες.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, το πρόγραμμα προβολής εγγράφων, Xournal++ για χειρόγραφες σημειώσεις και Tesseract για το κείμενο σε εικόνες. Έρχονται: λειτουργία συγκέντρωσης με χρονόμετρο Pomodoro, επιφάνειες εργασίας αποθηκευμένες ως συνεδρίες και σχολιασμοί σε στιγμιότυπα.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Μπροστά
+
+India
+Ινδία
+
+Mine {}
+Νάρκες {}
+
+Salvato in Immagini come «{}»
+Αποθηκεύτηκε στις Εικόνες ως «{}»
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Εσείς {}  ·  Ισοπαλίες {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Έχει δική του μηχανή, γραμμένη σε Rust μαζί με το σύστημα: σύγχρονα στυλ, εικόνες, φόρμες και τα σενάρια των σελίδων, ακόμα και εφαρμογών web. Με καρτέλες, σελιδοδείκτες, ιστορικό, αναζήτηση στη σελίδα, προβολή ανάγνωσης, ζουμ και λήψεις· οι διαφημίσεις και οι ειδοποιήσεις cookie αποκλείονται πριν φορτωθούν. Τα βίντεο δεν παίζουν μέσα στη σελίδα: ένα κλικ τα κατεβάζει.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+ποτέ
+
+consentita
+επιτρέπεται
+
+consentite
+επιτρέπονται
+
+negata
+απορρίφθηκε
+
+negate
+απορρίφθηκαν
+
+telefono
+κινητό
+
+altri
+ακόμη
+
+{} · {} core
+{} · {} πυρήνες
+
+{} × {} · {} monitor
+{} × {} · {} οθόνες
+
+{} min
+{} λ
+
+{} min {} s
+{} λ {} δ
+
+Aggiungo…
+Προσθήκη…
+
+In Immagini: {}
+Στις Εικόνες: {}
+
+In Immagini › Ritagli
+Στις Εικόνες › Αποκόμματα
+
+l'id va scritto in minuscolo, senza spazi
+το id πρέπει να γράφεται με πεζά, χωρίς κενά
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Ανοίξτε το JustOS Connect στο κινητό, στο ίδιο δίκτυο Wi-Fi, και πατήστε αυτόν τον υπολογιστή.
+
+Accendi Connect per collegare un telefono.
+Ενεργοποιήστε το Connect για να συνδέσετε κινητό.
+
+L'app per Android: justos.dev/connect
+Η εφαρμογή για Android: justos.dev/connect
+
+Bem-vindo.txt
+Καλώς ήρθατε.txt
+
+Nessuna rete trovata.
+Δεν βρέθηκε δίκτυο.
+
+chiavetta USB
+στικάκι USB
+
+scheda di memoria
+κάρτα μνήμης
+
+un disco esterno
+εξωτερικός δίσκος
+
+{}/Disegno {}.qoi
+{}/Σχέδιο {}.qoi
+
+Disegno.qoi
+Σχέδιο.qoi
+
+{} app consentita
+{} εφαρμογή με άδεια
+
+{} app consentite
+{} εφαρμογές με άδεια
+
+{} negata
+{} χωρίς άδεια
+
+{} negate
+{} χωρίς άδεια
+
+{} app consentita, {} negata
+{} εφαρμογή με άδεια, {} χωρίς
+
+{} app consentita, {} negate
+{} εφαρμογή με άδεια, {} χωρίς
+
+{} app consentite, {} negata
+{} εφαρμογές με άδεια, {} χωρίς
+
+{} app consentite, {} negate
+{} εφαρμογές με άδεια, {} χωρίς
+
+Visualizzatore di documenti
+Πρόγραμμα προβολής εγγράφων
+
+Solitario
+Πασιέντζα
+
+App Android
+Εφαρμογές Android
+
+@Shift+
+Shift+
+
+@Space
+Space
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Πάνω
+
+@Down
+Κάτω
+
+@Left
+Αριστερά
+
+@Right
+Δεξιά
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Αποστολή
+
+@Receiving
+Λήψη
+
+@Sent
+Στάλθηκε
+
+@Latest
+Τελευταία
+
+@to
+προς
+
+@app allowed
+εφαρμογή με άδεια
+
+@apps allowed
+εφαρμογές με άδεια
+
+@denied
+χωρίς άδεια
+
+@First
+Πρώτη
+
+@Last
+Τελευταία
+
+@of
+από
+
+@at
+στις
+
+@lunedì
+Δευτέρα
+
+@martedì
+Τρίτη
+
+@mercoledì
+Τετάρτη
+
+@giovedì
+Πέμπτη
+
+@venerdì
+Παρασκευή
+
+@sabato
+Σάββατο
+
+@domenica
+Κυριακή
+
+@letter0
+Δε
+
+@letter1
+Τρ
+
+@letter2
+Τε
+
+@letter3
+Πε
+
+@letter4
+Πα
+
+@letter5
+Σα
+
+@letter6
+Κυ
+
+@gennaio
+Ιανουαρίου
+
+@febbraio
+Φεβρουαρίου
+
+@marzo
+Μαρτίου
+
+@aprile
+Απριλίου
+
+@maggio
+Μαΐου
+
+@giugno
+Ιουνίου
+
+@luglio
+Ιουλίου
+
+@agosto
+Αυγούστου
+
+@settembre
+Σεπτεμβρίου
+
+@ottobre
+Οκτωβρίου
+
+@novembre
+Νοεμβρίου
+
+@dicembre
+Δεκεμβρίου
+
+@app File
+Αρχεία
+
+@reminders
+Δοκιμάστε τις εφαρμογές του justOS\nΕπιλέξτε ταπετσαρία στις Ρυθμίσεις\n[x] Ξεκινήστε το justOS\n
+
+@notes welcome
+Καλώς ήρθατε στις Σημειώσεις\n\nΓράψτε εδώ τις ιδέες σας: η πρώτη γραμμή γίνεται ο τίτλος και όλα αποθηκεύονται αυτόματα.\n\nΜερικές συντομεύσεις:\n• Ctrl+N νέα σημείωση\n• Ctrl+F αναζήτηση σε όλες τις σημειώσεις\n• Ctrl+L λίστα με κουκκίδες\n• Ctrl+P καρφίτσωμα της σημείωσης στην κορυφή\n
+
+# A month by itself (a calendar's heading), where a date has another form.
+
+@month0
+Ιανουάριος
+
+@month1
+Φεβρουάριος
+
+@month2
+Μάρτιος
+
+@month3
+Απρίλιος
+
+@month4
+Μάιος
+
+@month5
+Ιούνιος
+
+@month6
+Ιούλιος
+
+@month7
+Αύγουστος
+
+@month8
+Σεπτέμβριος
+
+@month9
+Οκτώβριος
+
+@month10
+Νοέμβριος
+
+@month11
+Δεκέμβριος
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+Το justOS {} εγκαθίσταται από εδώ, από τις εκδόσεις στο GitHub.
+
+Scarico {} di {}…
+Λήψη {} από {}…
+
+Aspetto l'altra installazione…
+Αναμονή για την άλλη εγκατάσταση…
+
+justOS {} si installa da qui, dalle release su GitHub
+Το justOS {} εγκαθίσταται από εδώ, από τις εκδόσεις στο GitHub
+
+Chiavetta: formato non letto
+Στικάκι USB: άγνωστη μορφή
+
+La chiavetta non risponde
+Το στικάκι USB δεν αποκρίνεται
+
+Il computer non è collegato a internet.
+Ο υπολογιστής δεν είναι συνδεδεμένος στο internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Το δίκτυο δεν απαντά στην αναζήτηση της διεύθυνσης (DNS).
+
+Non esiste un sito con questo indirizzo.
+Δεν υπάρχει ιστότοπος σε αυτή τη διεύθυνση.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Η ασφαλής σύνδεση απέτυχε. Ελέγξτε και ημερομηνία και ώρα.
+
+È uscito justOS {}: si installa da Info sistema.
+Κυκλοφόρησε το justOS {}: εγκαταστήστε το από τις Πληροφορίες συστήματος.
+
+{}: in uso dal sistema
+{}: σε χρήση από το σύστημα
+
+Conferma MBR
+Επιβεβαίωση MBR
+
+Conferma
+Επιβεβαίωση
+
+Formatta
+Διαμόρφωση
+
+Inizializza MBR
+Αρχικοποίηση MBR
+
+Verifica
+Έλεγχος
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Προσοχή: όλα τα δεδομένα του δίσκου θα διαγραφούν (πίνακας MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Προσοχή: όλα τα δεδομένα του δίσκου θα διαγραφούν (νέος τόμος JustFS).
+
+Impossibile smontare: {}
+Αδύνατη η αποπροσάρτηση: {}
+
+{}: MBR creata e formattata ({}:)
+{}: το MBR δημιουργήθηκε και διαμορφώθηκε ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: το MBR δημιουργήθηκε, η διαμόρφωση απέτυχε ({})
+
+{}: tabella MBR creata
+{}: ο πίνακας MBR δημιουργήθηκε
+
+{}: disco azzerato e montato come {}:
+{}: ο δίσκος διαγράφηκε και προσαρτήθηκε ως {}:
+
+{}: formattazione fallita ({})
+{}: η διαμόρφωση απέτυχε ({})
+
+{}: nessun problema trovato
+{}: δεν βρέθηκαν προβλήματα
+
+{}: {} problemi trovati
+{}: βρέθηκαν {} προβλήματα
+
+{}: verifica non riuscita ({})
+{}: ο έλεγχος απέτυχε ({})
+
+{}: ottimizzati {}
+{}: έγινε TRIM σε {}
+
+{}: TRIM non supportato
+{}: το TRIM δεν υποστηρίζεται
+
+{}: TRIM non riuscito ({})
+{}: το TRIM απέτυχε ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Ο επιλεγμένος δίσκος άλλαξε: η ενέργεια ακυρώθηκε.
+
+Intro di avvio
+Εισαγωγή εκκίνησης
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Οθόνη εκκίνησης του justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Κλασική
+
+Minimale
+Λιτή
+
+Logo
+Λογότυπο
+
+1 min
+1 λεπ.
+
+3 min
+3 λεπ.
+
+10 min
+10 λεπ.
+
+30 min
+30 λεπ.
+
+1 ora
+1 ώρα
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Σβήνει την οθόνη και θέτει τον υπολογιστή σε αναστολή μετά από αδράνεια, με χωριστούς χρόνους για μπαταρία και ρεύμα.
+
+Alimentatore collegato
+Ο φορτιστής είναι συνδεδεμένος
+
+A batteria
+Με μπαταρία
+
+Rete elettrica
+Ρεύμα δικτύου
+
+Stato attuale del computer
+Τρέχουσα κατάσταση τροφοδοσίας
+
+In scarica
+Αποφόρτιση
+
+Carica
+Φορτισμένη
+
+Batteria interna
+Εσωτερική μπαταρία
+
+Salute batteria
+Υγεία μπαταρίας
+
+Capacità massima rispetto al nuovo
+Μέγιστη χωρητικότητα σε σχέση με καινούργια
+
+Spegni schermo (batteria)
+Σβήσιμο οθόνης (μπαταρία)
+
+Senza attività a batteria
+Σε αδράνεια με μπαταρία
+
+Sospendi (batteria)
+Αναστολή (μπαταρία)
+
+Mette il computer in sospensione
+Θέτει τον υπολογιστή σε αναστολή
+
+Spegni schermo (corrente)
+Σβήσιμο οθόνης (ρεύμα)
+
+Senza attività collegato alla rete
+Σε αδράνεια με ρεύμα
+
+Sospendi (corrente)
+Αναστολή (ρεύμα)
+
+Ripristina le impostazioni
+Επαναφορά ρυθμίσεων
+
+Inizializza justOS
+Απαλοιφή justOS
+
+Cancella e riavvia
+Απαλοιφή και επανεκκίνηση
+
+Inizializza
+Απαλοιφή
+
+File, app e reti restano
+Αρχεία, εφαρμογές και δίκτυα μένουν
+
+Cancella file, app installate, reti e impostazioni
+Διαγράφει αρχεία, εγκατεστημένες εφαρμογές, δίκτυα και ρυθμίσεις
+
+Non si può annullare: premi ancora
+Δεν αναιρείται: πατήστε ξανά
+
+Premi ancora per confermare
+Πατήστε ξανά για επιβεβαίωση
+
+Aggiornamento sulla chiavetta
+Ενημέρωση στο στικάκι
+
+Torna a {}
+Επιστροφή σε {}
+
+Batteria {}%
+Μπαταρία {}%
+
+justOS {} è cambiato
+Το justOS {} άλλαξε
+
+questo computer non è partito da un disco con le due copie del sistema
+ο υπολογιστής δεν εκκίνησε από δίσκο με τα δύο αντίγραφα του συστήματος
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+με ενεργή την ασφαλή εκκίνηση, αυτή η έκδοση εγκαθίσταται από στικάκι USB
+
+la release {} non ha i file per aggiornare da qui
+η έκδοση {} δεν έχει αρχεία για ενημέρωση από εδώ
+
+{}: il download non è riuscito ({})
+{}: η λήψη απέτυχε ({})
+
+{} non corrisponde alla somma della release
+το {} δεν ταιριάζει με το άθροισμα ελέγχου της έκδοσης
+
+l'archivio dei file è danneggiato
+η αρχειοθήκη αρχείων είναι κατεστραμμένη
+
+non riesco a salvare {}: {}
+αδύνατη η αποθήκευση του {}: {}

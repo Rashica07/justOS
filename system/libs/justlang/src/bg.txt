@@ -1,0 +1,8109 @@
+# bg: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Акаунтът на този компютър
+
+Utente
+Потребител
+
+Togli dalla scrivania
+Премахване от работния плот
+
+Aggiungi alla scrivania
+Добавяне към работния плот
+
+Impostazioni di sistema…
+Системни настройки…
+
+Schermata
+Екранна снимка
+
+Blocca schermo
+Заключване на екрана
+
+Sospendi
+Приспиване
+
+Rilascia qui
+Пуснете тук
+
+Con JustOS Link
+С JustOS Link
+
+Zip accanto al file
+Zip до файла
+
+Negli appunti
+В клипборда
+
+Cerca negli appunti
+Търсене в клипборда
+
+Quello che copi resta qui, anche dal telefono con Link.
+Копираното остава тук, дори от телефона с Link.
+
+Prova con altre parole.
+Опитайте с други думи.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter поставя · Del премахва · синхронизирано с Link
+
+Sulla scrivania
+На работния плот
+
+Suggerite
+Предложени
+
+Nessun risultato per “{}”
+Няма резултати за „{}“
+
+Notifiche
+Известия
+
+Notifica silenziata
+Известието е заглушено
+
+premi un tasto per sbloccare
+натиснете клавиш за отключване
+
+premi un tasto per entrare
+натиснете клавиш за вход
+
+Bentornato
+Добре дошли отново
+
+Password errata
+Грешна парола
+
+Scrivi la password
+Въведете паролата си
+
+Non connesso
+Няма връзка
+
+Nessun adattatore
+Няма адаптер
+
+Disattivato
+Изкл.
+
+Attivo
+Вкл.
+
+Non disturbare
+Не ме безпокойте
+
+Nessuna musica
+Няма музика
+
+Apri Musica
+Отвори „Музика“
+
+Riavvia
+Рестартиране
+
+Spegni
+Изключване
+
+In carica
+Зареждане
+
+Carica bassa
+Слаба батерия
+
+Batteria
+Батерия
+
+Alimentazione
+Захранване
+
+Corrente
+Включен в мрежата
+
+Nessuna batteria
+Няма батерия
+
+Programmi aperti · metti in pausa quelli che non usi
+Отворени програми · поставете на пауза неизползваните
+
+Nessun programma in esecuzione
+Няма работещи програми
+
+Le app di sistema non si mettono in pausa.
+Системните приложения не могат да се поставят на пауза.
+
+Gestione attività…
+Диспечер на задачите…
+
+Nessuna notifica
+Няма известия
+
+Le notifiche che arrivano restano qui.
+Получените известия остават тук.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (превъртете за още)
+
+Reti disponibili
+Достъпни мрежи
+
+Nessuna rete trovata
+Не са намерени мрежи
+
+Il Bluetooth è disattivato
+Bluetooth е изключен
+
+Nessun dispositivo
+Няма устройства
+
+Impostazioni Wi-Fi…
+Настройки на Wi-Fi…
+
+Impostazioni Bluetooth…
+Настройки на Bluetooth…
+
+Spegnere il computer?
+Изключване на компютъра?
+
+Le app aperte verranno chiuse.
+Отворените приложения ще бъдат затворени.
+
+Windows non è pronto
+Windows не е готов
+
+{} si apre da solo
+{} ще се отвори сам
+
+Calcolo il tempo che manca…
+Изчисляване на оставащото време…
+
+Riprova
+Опитайте отново
+
+Da {}
+От {}
+
+Installata
+Инсталирано
+
+Download in corso
+Изтегляне
+
+Solo questa volta
+Само този път
+
+Ancora
+Отново
+
+Trascina per scegliere un'area · Esc per uscire
+Плъзнете, за да изберете област · Esc за изход
+
+Fai clic su una finestra · Esc per uscire
+Щракнете върху прозорец · Esc за изход
+
+Fai clic per catturare lo schermo · Esc per uscire
+Щракнете, за да заснемете екрана · Esc за изход
+
+Ritaglio salvato
+Изрезката е запазена
+
+Ritaglio non salvato
+Изрезката не е запазена
+
+Batteria al {}%
+Батерия на {}%
+
+Collega l'alimentatore
+Включете зарядното
+
+Pronti da installare
+Готови за инсталиране
+
+Disco quasi pieno
+Дискът е почти пълен
+
+Connesso
+Свързано
+
+Aggiungi widget
+Добавяне на джаджи
+
+Fine
+Готово
+
+Widget
+Джаджи
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Няма повече място на работния плот: премахнете джаджа или я намалете.
+
+Non si può espellere: qualcosa la sta usando.
+Не може да се извади: нещо я използва.
+
+Buongiorno
+Добро утро
+
+Buon pomeriggio
+Добър ден
+
+Buonasera
+Добър вечер
+
+Buonanotte
+Лека нощ
+
+Prossimi eventi
+Предстоящи събития
+
+Nessun evento questa settimana
+Няма събития тази седмица
+
+Memoria {} su {}
+Памет {} от {}
+
+Acceso da {} h {} min
+Работи от {} ч {} мин
+
+Con la batteria
+На батерия
+
+Collegata all'alimentatore
+Включен в мрежата
+
+Quasi scarica
+Почти изтощена
+
+Carica sufficiente
+Достатъчен заряд
+
+Alimentazione di rete
+Захранване от мрежата
+
+Spazio
+Хранилище
+
+Niente in riproduzione
+Нищо не се възпроизвежда
+
+Aggiungi un widget
+Добавяне на джаджа
+
+Clic per aggiungerlo
+Щракнете, за да я добавите
+
+Sulla scrivania ci sono già tutti.
+Всички вече са на работния плот.
+
+Applicazioni
+Приложения
+
+Non installato: {}
+Не е инсталирано: {}
+
+Nessuna app può aprire questo tipo di file.
+Няма приложение за този тип файл.
+
+Non si è potuto avviare: {}
+Неуспешно стартиране: {}
+
+«{}» si è chiuso per un errore.
+„{}“ се затвори поради грешка.
+
+Non si è avviato.
+Не се стартира.
+
+non trovo la voce di avvio di Windows
+не се намира записът за зареждане на Windows
+
+Non riesco a riavviare in Windows
+Не може да се рестартира в Windows
+
+Schermata salvata
+Екранната снимка е запазена
+
+Schermata non salvata
+Екранната снимка не е запазена
+
+Svuota cestino
+Изпразване на кошчето
+
+Mostra
+Показване
+
+Nuova finestra
+Нов прозорец
+
+Rimuovi dal dock
+Премахване от Dock
+
+Mantieni nel dock
+Задържане в Dock
+
+Impostazioni del dock…
+Настройки на Dock…
+
+Il Cestino è già vuoto.
+Кошчето вече е празно.
+
+Cestino svuotato
+Кошчето е изпразнено
+
+Cestino non svuotato
+Кошчето не е изпразнено
+
+Esci da schermo intero
+Изход от цял екран
+
+Schermo intero
+Цял екран
+
+Riduci nel dock\tJust+M
+Минимизиране в Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Клавишни комбинации\tJust+K
+
+Chiudi la finestra\tJust+W
+Затваряне на прозореца\tJust+W
+
+Chiudi l'app\tJust+Q
+Изход от приложението\tJust+Q
+
+Non apre {}.
+{} не може да се отвори.
+
+Nessuna finestra su questo desktop
+Няма прозорци на този работен плот
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Щракнете прозорец, за да го изберете · плъзнете го на плот, за да го преместите · Esc за изход
+
+Nascondi i widget
+Скриване на джаджите
+
+Mostra i widget
+Показване на джаджите
+
+Cambia sfondo
+Смяна на тапета
+
+Impostazioni Schermo…
+Настройки на екрана…
+
+Info su justOS
+Относно justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Отворете „От Windows към justOS“ с Just+Space
+
+Finestra
+Прозорец
+
+Chiudi l'app
+Изход от приложението
+
+Riduci nel dock
+Минимизиране в Dock
+
+Affianca
+Подреждане
+
+Just+Su, Giù
+Just+Нагоре, Надолу
+
+Il primo menu
+Първото меню
+
+Cerca e apri
+Търсене и отваряне
+
+Desktop e finestre
+Работни плотове и прозорци
+
+Finestra successiva
+Следващ прозорец
+
+Queste scorciatoie
+Тези комбинации
+
+Blocca
+Заключване
+
+Mostra la scrivania
+Показване на работния плот
+
+Emoji e simboli
+Емоджи и символи
+
+Cronologia degli appunti
+История на клипборда
+
+Istantanea dello schermo
+Екранна снимка
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Задръжте Just, за да ги видите
+
+Saluto
+Поздрав
+
+Eventi
+Събития
+
+Il saluto e la data
+Поздравът и датата
+
+Oggi, o tutto il mese
+Днес или целият месец
+
+Memoria, rete e da quanto è acceso
+Памет, мрежа и време на работа
+
+Il brano che suona, con i comandi
+Текущата песен с бутони за управление
+
+L'ultima nota
+Последната бележка
+
+Le cose da fare
+Задачите ви
+
+La carica della batteria
+Зарядът на батерията
+
+Lo spazio libero dei dischi
+Свободното място на дисковете
+
+Le app di una cartella del launchpad
+Приложенията от папка в Launchpad
+
+Piccolo
+Малък
+
+Medio
+Среден
+
+Grande
+Голям
+
+justOS si è dovuto fermare
+justOS трябваше да спре
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Възникна проблем, който системата не може да отстрани сама.
+
+Spegni e riaccendi il computer.
+Изключете компютъра и го включете отново.
+
+Tramonto
+Залез
+
+Notte
+Нощ
+
+giù
+надолу
+
+paggiù
+pgdn
+
+Su
+Нагоре
+
+Giù
+Надолу
+
+Sinistra
+Наляво
+
+Destra
+Надясно
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} не е папка
+
+{}: non si può spostare un volume
+{}: том не може да се мести
+
+{} non c'è più
+{} вече не съществува
+
+{} non può andare dentro sé stessa
+{} не може да се постави в себе си
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Бележки
+
+Promemoria
+Напомняния
+
+Foto
+Снимки
+
+Negozio
+Магазин
+
+Impostazioni
+Настройки
+
+Gestione attività
+Диспечер на задачите
+
+Terminale
+Терминал
+
+Tastiera su schermo
+Екранна клавиатура
+
+Lente d'ingrandimento
+Лупа
+
+Strumento di cattura
+Инструмент за изрязване
+
+Registratore di suoni
+Диктофон
+
+Da Windows a justOS
+От Windows към justOS
+
+Produttività
+Продуктивност
+
+Multimedia
+Мултимедия
+
+Giochi
+Игри
+
+Sviluppatori
+Разработчици
+
+Ufficio
+Офис
+
+Creatività
+Творчество
+
+Internet
+Интернет
+
+Strumenti
+Инструменти
+
+Altre
+Други
+
+Le app per macOS non funzionano su justOS.
+Приложенията за macOS не работят на justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Стартира се: прозорецът ще се появи след малко.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox вече е отворен: отворете адреса оттам или го затворете и опитайте отново.
+
+Serve Firefox per aprire le pagine web.
+За отваряне на уеб страници е нужен Firefox.
+
+Si avvia con Wine…
+Стартиране с Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine не успя да го стартира.
+
+Un'altra installazione è ancora in corso.
+Друга инсталация все още се изпълнява.
+
+L'installazione non è riuscita (codice {}).
+Инсталацията е неуспешна (код {}).
+
+L'installazione non è partita.
+Инсталацията не започна.
+
+Installo «{}»…
+Инсталиране на „{}“…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+За отваряне на този Windows файл е нужен Wine, който липсва в системата.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Този вид AppImage (първият, вече остарял) не се отваря на justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+За да отворите AppImage, първо го копирайте в папка в Home.
+
+Si estrae, ci vuole un po'…
+Разархивира се, това отнема малко…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Този AppImage не се стартира: justOS изисква програми за Wayland, без FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Този .desktop файл не посочва коя програма да се стартира.
+
+Il programma «{}» non è in questo sistema.
+Програмата „{}“ липсва в тази система.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox вече е отворен: отворете страницата оттам (Ctrl+O) или го затворете и опитайте отново.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Кръпките .msp не работят на justOS: нужна е програмата за обновяване с нейния инсталатор.
+
+I pacchetti .msix non funzionano su justOS.
+Пакетите .msix не работят на justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Получен клипборд от {}
+
+Link aperto da {}
+Връзка, отворена от {}
+
+vuole collegarsi a questo computer
+иска да се свърже с този компютър
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Въведете този код на телефона. Ако не сте вие, откажете.
+
+Scrivi lettere, tesi e documenti Word.
+Пишете писма, дипломни работи и документи на Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Текстообработката на LibreOffice: отваря и записва файлове на Microsoft Word (.docx, .doc) и OpenDocument, със стилове, таблици, картинки и PDF. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Ретуширайте снимки и рисувайте, като във Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 редактира снимки и картинки: слоеве, маски, филтри, четки, текст; отваря файлове на Photoshop (.psd). От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Векторна графика: лога, икони, илюстрации.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape чертае векторна графика и записва SVG, PDF и PNG, като Illustrator. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D моделиране, анимация и рендиране.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS моделира, извайва, анимира и рендира в 3D (EEVEE и Cycles), с възли, симулации и видеомонтаж. Това е официалната версия от blender.org, проверена по SHA-256 сумата; рисува с процесора (Mesa llvmpipe), така че работи и без видеокарта. EEVEE изисква поне 4 GB памет.
+
+Apre le app Android (.apk) con un doppio clic.
+Отваря Android приложения (.apk) с двойно щракване.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Инсталира Android Translation Layer: средата на Android (ART) с рамката, пренаписана върху GTK 4, така че всяко Android приложение се отваря в прозорец на justOS като останалите. След инсталиране двойно щракване върху .apk файл го отваря. Идва от пакетите на Alpine Linux, проверени по подписите им. Много приложения използват части от Android, които още липсват: те се затварят със съобщение.
+
+Cerca gli accordi, trasponili e suona.
+Намирайте акорди, транспонирайте ги и свирете.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Приложението на JustApps за музиканти, за justOS: намира акордите на песен в Ultimate Guitar и Accordi e Spartiti, показва ги над текста, транспонира ги (тоналност и капо), изписва ги като C D E или Do Re Mi и пази песните в библиотека. Написано на justScript: Магазинът го изтегля от папката justos/ на хранилището му.
+
+Le clip migliori di una live, dalla chat.
+Най-добрите клипове от излъчване според чата.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Поставете връзка към видео от Twitch: JustClip чете чата, намира моментите, в които той избухва (смях, еуфория, емоджи, главни букви), и прави от тях хоризонтални или вертикални клипове с FFmpeg, който Магазинът инсталира. Написано на justScript: Магазинът го изтегля от папката justos/ на хранилището му.
+
+Converti video, audio, immagini e documenti.
+Конвертирайте видео, аудио, снимки и документи.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Изберете файл и желания формат: JustConvert използва FFmpeg за аудио и видео, ImageMagick за картинки, Pandoc и LibreOffice за документи и сам конвертира JSON и CSV. Казва кои програми липсват, а Магазинът ги инсталира. Написано на justScript: Магазинът го изтегля от папката justos/ на хранилището му.
+
+Un assistente AI che lavora nei tuoi progetti.
+AI асистент, който работи във вашите проекти.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Помолете JustCode да прочете, напише или поправи файловете на проект: той използва предпочитания от вас модел (Gemini, Groq, OpenRouter, OpenAI или съвместим сървър) с вашия ключ, а всяка промяна и команда минават първо през вас. Написано на justScript: Магазинът го изтегля от папката justos/ на хранилището му.
+
+La posta elettronica, con calendario e rubrica.
+Електронна поща с календар и контакти.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird чете и пише пощата на всеки акаунт (Gmail, Outlook, ваш собствен), с филтри, календар и контакти. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Legge PDF e documenti da stampare.
+Чете PDF и документи за печат.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince отваря PDF, PostScript, DjVu и комикси (.cbz), с търсене, отметки и анотации. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Леки електронни таблици; отваря файлове на Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric е бърза програма за таблици: формули, диаграми; отваря и записва файлове на Excel (.xlsx, .xls). От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Appunti a mano e firme sui PDF.
+Ръкописни бележки и подписи върху PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ води бележки на ръка и пише или подписва върху PDF. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Un editor di testo semplice e veloce.
+Прост и бърз текстов редактор.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad отваря и редактира текстови файлове, с раздели, търсене и оцветяване на код. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Лека среда за писане на код.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany пише код на десетки езици, с оцветяване, довършване и компилиране. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Trasferisce file con FTP e SFTP.
+Прехвърля файлове по FTP и SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla свързва компютъра с FTP, FTPS или SFTP сървър и копира файлове в двете посоки. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Controlla da qui un altro computer.
+Управлявайте друг компютър оттук.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina отваря работния плот на друг компютър по RDP (Windows), VNC или SSH. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Guarda le foto, veloce.
+Разглеждайте снимки бързо.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto показва картинките от папка една след друга, на цял екран или като миниатюри. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Oltre ottanta solitari con le carte.
+Над осемдесет пасианса.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider и още осемдесет пасианса. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Търси текст в хиляди файлове, много бързо.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep търси регулярен израз във всеки файл от папка, като спазва .gitignore. Пример: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Намира файлове и папки по име.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Проста и бърза алтернатива на find. Пример: fd .txt
+
+Mostra i file con i colori della sintassi.
+Показва файлове с оцветен синтаксис.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Като cat, но с оцветяване на синтаксиса и номера на редовете. Пример: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Цветен шестнадесетичен преглед.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Показва двоичното съдържание на файл в шестнадесетичен вид, оцветено по вида на байта.
+
+Trova e sostituisci, facile.
+Търсене и замяна, лесно.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Заменя текст във файлове с прост синтаксис. Пример: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Интерактивно приблизително търсене.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Филтрира списъци с текст, докато пишете. Пример: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Швейцарското ножче за JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Чете, филтрира и преобразува JSON данни от командния ред.
+
+jq per YAML, JSON e XML.
+jq за YAML, JSON и XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Чете и редактира файлове YAML, JSON, XML и TOML.
+
+Richieste web dal terminale.
+Уеб заявки от терминала.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Дружелюбен HTTP клиент: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Четете Markdown в терминала.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Показва Markdown файлове със заглавия, списъци и цветове. Пример: glow README.md
+
+Quanto spazio occupano le cartelle.
+Колко място заемат папките.
+
+Un du più chiaro, con barre: dust sys:/home
+По-ясен du с ленти: dust sys:/home
+
+Conta le righe di codice.
+Брои редовете код.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Статистика на проект по езици: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Модерен списък на файловете.
+
+Come ls, con colori, icone e albero: eza --tree
+Като ls, с цветове, икони и дърво: eza --tree
+
+Differenze tra file, leggibili.
+Четими разлики между файлове.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Показва разликите между два файла с цветове и открояване.
+
+Esempi pratici dei comandi.
+Практични примери за команди.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Страници tldr: кратки примери за стотици команди. Пример: tldr tar
+
+Un editor di testo nel terminale.
+Текстов редактор в терминала.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Модерен редактор с поддръжка на мишка и познати клавишни комбинации (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Файлов мениджър в терминала.
+
+Sfoglia le cartelle con la tastiera.
+Разглеждайте папки с клавиатурата.
+
+La versione Windows di jq.
+Версията на jq за Windows.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Същият jq, компилиран за Windows: justOS го изпълнява с winrun.
+
+ripgrep compilato per Windows.
+ripgrep, компилиран за Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Версията на ripgrep за Windows (MinGW).
+
+Registra e modifica l'audio, traccia per traccia.
+Записвайте и редактирайте звук, писта по писта.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity записва от микрофона или звуковата карта, изрязва, слепва и смесва писти, премахва шум, променя скоростта и височината и записва WAV, MP3, OGG и FLAC. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Scrivi spartiti e ascoltali.
+Пишете ноти и ги слушайте.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore пише партитури за всеки инструмент: ноти, акорди, текстове, китарни табулатури; свири ги със собствени звуци, отпечатва ги и експортира PDF, MusicXML и MIDI. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Converte e taglia audio e video.
+Конвертира и изрязва аудио и видео.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg конвертира почти всеки аудио и видео формат (MP4, MKV, WebM, MP3, WAV…), изрязва, преоразмерява и изтегля поточно видео. Няма прозорец: използват го приложения (като JustClip и JustConvert) и Терминалът. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Converte e ridimensiona le immagini.
+Конвертира и преоразмерява картинки.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick конвертира картинки между PNG, JPEG, WebP, GIF, TIFF и други формати, преоразмерява, завърта и компресира. Няма прозорец: използват го приложения (като JustClip и JustConvert) и Терминалът. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Конвертира документи между Markdown, Word и HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc преобразува документи между Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX и много други формати. Няма прозорец: използват го приложения (като JustClip и JustConvert) и Терминалът. От архива на Debian 13, подписан от Debian: Магазинът изтегля и нужните пакети и ги инсталира с dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Открийте всички квадратчета, без да взривите мина.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Рисувайте с мишката: четки, фигури, цветове и кофа с боя.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Известната игра с числа: сливайте еднакви плочки до 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Яжте ябълките и растете, без да захапете опашката си.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Всеки ред, колона и квадрат с числата от 1 до 9.
+
+Il gioco del tris contro il computer.
+Морски шах срещу компютъра.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} искаше да ви изпрати {}, но няма достатъчно място
+
+Registrazione
+Записване
+
+Invia al telefono
+Изпращане до телефона
+
+Invio a {}
+Изпращане до {}
+
+Roma
+Рим
+
+Londra
+Лондон
+
+Lisbona
+Лисабон
+
+Parigi
+Париж
+
+Berlino
+Берлин
+
+Zurigo
+Цюрих
+
+Atene
+Атина
+
+Bucarest
+Букурещ
+
+Mosca
+Москва
+
+Il Cairo
+Кайро
+
+Pechino
+Пекин
+
+San Paolo
+Сао Пауло
+
+parola
+дума
+
+parole
+думи
+
+carattere
+знак
+
+caratteri
+знака
+
+riga
+ред
+
+righe
+реда
+
+processore
+процесор
+
+processori
+процесора
+
+volta
+съвпадение
+
+volte
+съвпадения
+
+brano
+песен
+
+brani
+песни
+
+Invia a {}
+Изпращане до {}
+
+Invia appunti
+Изпращане на клипборда
+
+Appunti inviati al telefono
+Клипбордът е изпратен до телефона
+
+gli appunti sono vuoti
+клипбордът е празен
+
+testo troppo lungo
+твърде дълъг текст
+
+CONNESSI
+СВЪРЗАНИ
+
+ABBINATI
+СДВОЕНИ
+
+batteria {}% in carica
+батерия {}%, зарежда се
+
+batteria {}%
+батерия {}%
+
+guarda lo schermo
+гледа екрана
+
+elenca i comandi, o ne spiega uno
+изброява командите или обяснява една
+
+elenca i file di una cartella (anche: dir)
+изброява файловете в папка (също: dir)
+
+cambia la cartella corrente
+сменя текущата папка
+
+mostra un file di testo (anche: type)
+показва текстов файл (също: type)
+
+mostra i byte di un file in esadecimale
+показва байтовете на файл в шестнадесетичен вид
+
+riscrive un file con un testo
+презаписва файл с текст
+
+aggiunge una riga di testo a un file
+добавя ред текст към файл
+
+crea una cartella (anche quelle intermedie)
+създава папка (и междинните)
+
+elimina un file o una cartella (anche: del)
+изтрива файл или папка (също: del)
+
+rinomina o sposta dentro lo stesso volume
+преименува или мести в същия том
+
+copia un file
+копира файл
+
+elenca i volumi montati
+изброява монтираните томове
+
+elenca dischi e partizioni
+изброява дискове и дялове
+
+crea un volume JustFS su un disco
+създава том JustFS на диск
+
+cerca errori in un volume
+търси грешки в том
+
+smonta un volume (prima di togliere il disco)
+демонтира том (преди да извадите диска)
+
+elenca i dispositivi e i loro driver
+изброява устройствата и драйверите им
+
+gestisce i driver
+управлява драйверите
+
+mostra o cambia il layout della tastiera
+показва или сменя клавиатурната подредба
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: адаптерът, устройствата, сдвояване
+
+quanta memoria è in uso
+колко памет се използва
+
+programmi e thread in esecuzione
+работещи програми и нишки
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+чакащи сигнали и маски на нишките на Linux програма (без pid: програмите с чакащи сигнали)
+
+termina un programma
+прекратява програма
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+програмите, спрени с Ctrl+Z или продължени с bg
+
+riprende in primo piano un programma sospeso
+възобновява спряна програма на преден план
+
+fa ripartire un programma sospeso senza aspettarlo
+възобновява спряна програма, без да я изчаква
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+какво изпълнява всеки процесор и изчистванията на TLB, предизвикани от програмите
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+къде ядрото е чакало заключвания и къде е държало мютексите най-дълго
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+къде е нишка на Linux програма (библиотека+отместване), чрез извадки; busy: четирите най-натоварени
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+за няколко секунди (2): колко е бездействал всеки процесор, най-натоварените нишки, системните извиквания на Linux програмите
+
+le porte di messaggi con un nome, e di chi sono
+именуваните портове за съобщения и чии са
+
+cosa possono usare le app fuori dalla loro sandbox
+какво могат да ползват приложенията извън изолираната си среда
+
+gli aggiornamenti delle app installate
+обновяванията на инсталираните приложения
+
+gli aggiornamenti di justOS: i due slot di sistema
+обновяванията на justOS: двата системни слота
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+записите за зареждане на UEFI фърмуера; next: този за следващото стартиране, еднократно
+
+installa justOS su un disco di questo computer, cancellandolo
+инсталира justOS на диск на този компютър, като го изтрива
+
+prova a spostare e copiare file come quando li trascini
+опитва преместване и копиране на файлове, както при влачене
+
+avvia un programma (basta anche: <programma>)
+стартира програма (достатъчно е и: <program>)
+
+le linee di interrupt e gli interrupt a messaggio
+линиите за прекъсвания и прекъсванията чрез съобщения
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+мрежови интерфейси и адреси; адресът ръчно или от DHCP
+
+manda richieste ICMP echo
+изпраща ICMP echo заявки
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi мрежи: търсене, свързване, забравяне
+
+cerca l'indirizzo di un nome di host
+търси адреса на име на хост
+
+scarica dal web (http e https)
+изтегля от мрежата (http и https)
+
+la somma SHA-256 di un file
+SHA-256 сумата на файл
+
+informazioni su questo computer
+информация за този компютър
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+батерия, температури и фърмуер (ACPI); sim: фалшива батерия за изпробване на интерфейса
+
+data e ora
+дата и час
+
+il fuso orario e l'ora dalla rete
+часовата зона и часът от мрежата
+
+da quanto tempo il computer è acceso
+откога компютърът е включен
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+системният дневник, също от последната сесия или срив; save го записва на USB флашките
+
+mostra sullo schermo i messaggi di debug
+показва съобщенията за отстраняване на грешки на екрана
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+записва в дневника системните извиквания на Linux програмите: само неуспешните, само някои, само на една нишка
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+средата на Linux програмите, стартирани оттук нататък
+
+scrive un testo
+отпечатва текст
+
+mostra una notifica sulla scrivania
+показва известие на работния плот
+
+rallenta le animazioni della barra (per filmarle)
+забавя анимациите на лентата (за заснемане)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+фалшива USB флашка на работния плот (за екранни снимки)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+като три пръста на тъчпад, преместени с dx и dy µm (надясно и надолу са положителни); end ги вдига
+
+mostra il testo degli appunti, o ci mette quello dato
+показва текста в клипборда или поставя там зададения
+
+pulisce lo schermo (anche: cls)
+изчиства екрана (също: cls)
+
+riavvia il computer (anche: reboot)
+рестартира компютъра (също: reboot)
+
+spegne il computer (anche: off)
+изключва компютъра (също: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+приспива, паметта остава захранена (също: sleep): в RAM (S3) или с включено захранване (s2idle); събужда се с клавиш, бутона за захранване или след зададените секунди
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+инсталира програма от Магазина (също: pkg); .deb отива към dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+пакети на Debian: инсталира .deb с нужното от архива на Debian (като apt) или пакет по име; двойно щракване върху .deb прави същото, с прозорец
+
+rimuove un programma installato dal Negozio
+премахва програма, инсталирана от Магазина
+
+riproduce un file audio
+възпроизвежда аудиофайл
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+свири нота (без стойности: 440 Hz за 500 ms)
+
+mostra o cambia il volume
+показва или променя силата на звука
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+аудиоизходите (високоговорители, Bluetooth слушалки): изброява ги или избира къде да свири системата
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: близките устройства, файлове и текстове към тях, приема или отказва пристигащото
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: свързаните и сдвоените телефони, кодът за сдвояване, файлове и позвъняване към телефона
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+името на компютъра: показва го, сменя го или проверява DHCP пакета, който го изпраща
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+изчертаните текстове, които липсват в каталога на езика на интерфейса (за теста на превода)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+първоначалната настройка: докъде е стигнала, или я отбелязва като готова без питане (за автоматични тестове)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+профилите (Base, Studio, Dev Kit): кои има и кои са избрани, докъде е инсталирането на програмите им; добавя един или опитва пак неуспелите
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+изброява разделителните способности, превключва на една, сменя размера на интерфейса или подредбата на мониторите
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+колко кадъра е изчертал интерфейсът в последната секунда; или задава максимума в секунда
+
+<disco> <etichetta>
+<диск> <етикет>
+
+<file> <testo>
+<файл> <текст>
+
+<host> [numero]
+<хост> [брой]
+
+<nome>
+<име>
+
+<percorso>
+<път>
+
+<programma> [argomenti]
+<програма> [аргументи]
+
+<testo>
+<текст>
+
+<tid>|busy [campioni]
+<tid>|busy [извадки]
+
+<titolo> <testo> [icona]
+<заглавие> <текст> [икона]
+
+[-r] <percorso>
+[-r] <път>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[ИМЕ=стойност | ИМЕ=]
+
+[add <profilo> | retry]
+[add <профил> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[команда]
+
+[idle | ram] [secondi] | check
+[idle | ram] [секунди] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <диск> [--yes-erase <код>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <зона> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <запис>]
+
+[nome | check]
+[име | check]
+
+[nome]
+[име]
+
+[numero]
+[номер]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[път]
+
+[righe]
+[редове]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[секунди]
+
+[testo]
+[текст]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <пъти> | normal
+
+usb <nome> | usb off
+usb <име> | usb off
+
+Menu Start
+Меню „Старт“
+
+troppi file
+твърде много файлове
+
+troppi processi
+твърде много процеси
+
+{} ({} file)
+{} ({} файла)
+
+{} file
+{} файла
+
+nessuna risposta
+няма отговор
+
+file cambiato
+файлът е променен
+
+niente da inviare
+няма нищо за изпращане
+
+non ricevuto
+не е получено
+
+risposta strana
+неочакван отговор
+
+spazio esaurito
+няма свободно място
+
+Scaricati pieno
+„Изтегляния“ е пълна
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, компилаторите (C, C++, Rust, Go, Java, Python, JavaScript и други: compila <file> го компилира и изпълнява) и инструменти за терминал (ripgrep, fd, delta, jq). Предстоят: падащ терминал, инспектор на интерфейса, състоянието на Git в папките на „Файлове“ и SSH ключове в Настройки.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+логото на justOS и информацията за системата (също: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+подсветката на клавиатурата, ако фърмуерът позволява настройването ѝ
+
+[livello | on | off | up | down]
+[ниво | on | off | up | down]
+
+Widget di {}
+Джаджа на {}
+
+Il widget di un'app
+Джаджа на приложение
+
+L'app non lo mostra più
+Приложението вече не я показва
+
+Pacchetti Debian: {}.
+Пакети на Debian: {}.
+
+Pacchetti Debian: {} e altri {}.
+Пакети на Debian: {} и още {}.
+
+Pacchetti aggiornati
+Пакетите са обновени
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Пакети на Debian с нова версия: {}. В терминала: deb upgrade.
+
+Cavo scollegato
+Кабелът е изключен
+
+[previous | crash] [righe] | save
+[previous | crash] [редове] | save
+
+justOS si era bloccato
+justOS беше блокирал
+
+justOS non è stato spento
+justOS не беше изключен
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Дневникът от предишния път е в sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Не е звуков файл, който може да се възпроизведе
+
+Questo tipo di file audio non è supportato
+Този вид звуков файл не се поддържа
+
+Il file audio è rovinato
+Звуковият файл е повреден
+
+programmi Linux sul disco di installazione: {}
+Linux програми на инсталационния диск: {}
+
+i programmi Linux non sono aperti
+Linux програмите не са отворени
+
+programmi Linux: {}: {}
+Linux програми: {}: {}
+
+Del monitor principale: gli altri usano la loro
+На главния монитор: другите ползват своите
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+сектори от {} байта: justOS се инсталира на дискове със сектори от 512 или 4096 байта
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+сектори от 4096 байта: компютърът може да го стартира само в режим UEFI, а justOS сега е стартиран от BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS ще използва първите {} от {} на диска
+
+Panoramica
+Общ преглед
+
+Memoria
+Памет
+
+Archiviazione
+Хранилище
+
+Dispositivi
+Устройства
+
+Aggiornamenti
+Обновявания
+
+Sistema
+Система
+
+Processore
+Процесор
+
+Schermo
+Екран
+
+Grafica
+Графика
+
+Framebuffer del firmware
+Framebuffer на фърмуера
+
+Nessuno
+Няма
+
+Energia
+Захранване
+
+Avvio sicuro
+Secure Boot
+
+Spento
+Изкл.
+
+Acceso da
+Работи от
+
+  {}: {} liberi su {} ({})\n
+  {}: {} свободни от {} ({})\n
+
+Copiate
+Копирано
+
+Copia le informazioni
+Копиране на информацията
+
+Scritto da zero, in Rust · © just
+Написано от нулата, на Rust · © just
+
+{} in tutto
+{} общо
+
+In uso
+Използвана
+
+Quello che il sistema e le app tengono.
+Заетото от системата и приложенията.
+
+Cache dei dischi
+Дисков кеш
+
+File letti di recente: si libera da sola quando serve.
+Наскоро четени файлове: освобождава се сам при нужда.
+
+Libera
+Свободна
+
+Pronta per le app.
+Готова за приложенията.
+
+{} volumi · {} liberi su {}
+{} тома · {} свободни от {}
+
+{} liberi su {}{}
+{} свободни от {}{}
+
+In memoria: si svuota allo spegnimento
+В паметта: изпразва се при изключване
+
+{} dispositivi, tutti con un driver
+{} устройства, всички с драйвер
+
+Tutti
+Всички
+
+Senza driver
+Без драйвер
+
+Tutti hanno un driver
+Всички имат драйвер
+
+Ogni dispositivo di questo computer funziona con justOS.
+Всяко устройство в този компютър работи с justOS.
+
+Classe
+Клас
+
+Revisione
+Ревизия
+
+Nessun driver per questo dispositivo.
+Няма драйвер за това устройство.
+
+gestito dal sistema
+управлява се от системата
+
+Non ancora controllato
+Още не е проверено
+
+Cerca se c'è una versione nuova di justOS.
+Проверка за нова версия на justOS.
+
+justOS è aggiornato
+justOS е актуален
+
+La {} è l'ultima versione.
+Версия {} е най-новата.
+
+C'è una versione nuova
+Има нова версия
+
+justOS {} è pronto da installare.
+justOS {} е готов за инсталиране.
+
+justOS {} è nelle release su GitHub.
+justOS {} е сред изданията в GitHub.
+
+Scarico
+Изтегляне
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} от {} ({}%)
+
+Installo
+Инсталиране
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Записване на justOS {} до тази система… {}%
+
+Pronto al riavvio
+Готово за рестартиране
+
+justOS {} parte al prossimo riavvio.
+justOS {} стартира при следващото рестартиране.
+
+Non riuscito
+Неуспешно
+
+Riavvia ora
+Рестартиране сега
+
+Cerca aggiornamenti
+Проверка за обновявания
+
+Annulla
+Отказ
+
+Passa a
+Превключване към
+
+Torna a
+Връщане към
+
+Le due copie di justOS
+Двете копия на justOS
+
+ (in prova: se non parte, si torna indietro)
+ (пробно: ако не стартира, се връща назад)
+
+L'altra
+Другото
+
+Al riavvio
+При рестартиране
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Обновяването се записва в другото копие: използваното остава непроменено.
+
+Modifica
+Редактиране
+
+Vista
+Изглед
+
+Info sistema
+За този компютър
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Сдвоете само ако устройството показва същия код.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Въведете кода на устройството и натиснете Enter там. Този прозорец се затваря сам.
+
+Scrivi il codice che mostra il dispositivo.
+Въведете кода, който устройството показва.
+
+Associa
+Сдвояване
+
+Errore
+Грешка
+
+Troppo grande
+Твърде голямо
+
+Non si divide per zero
+Не се дели на нула
+
+Solo interi da 0 a 40
+Само цели числа от 0 до 40
+
+Base
+Основен
+
+Scientifica
+Научен
+
+Cronologia
+История
+
+un clic riprende il risultato.
+щракване взема резултата отново.
+
+Cancella la cronologia
+Изчистване на историята
+
+Calcolatrice
+Калкулатор
+
+Copia il risultato
+Копиране на резултата
+
+Incolla
+Поставяне
+
+Cancella
+Изчистване
+
+Lunedì
+Понеделник
+
+Martedì
+Вторник
+
+Mercoledì
+Сряда
+
+Giovedì
+Четвъртък
+
+Venerdì
+Петък
+
+Sabato
+Събота
+
+Domenica
+Неделя
+
+Blu
+Син
+
+Verde
+Зелен
+
+Arancio
+Оранжев
+
+Viola
+Лилав
+
+Rosso
+Червен
+
+Giallo
+Жълт
+
+Tutto il giorno
+Цял ден
+
+Capodanno
+Нова година
+
+Epifania
+Богоявление
+
+Festa della Liberazione
+Ден на освобождението
+
+Festa del Lavoro
+Ден на труда
+
+Festa della Repubblica
+Ден на републиката
+
+Ferragosto
+Успение Богородично
+
+Ognissanti
+Вси светии
+
+Immacolata
+Непорочно зачатие
+
+Natale
+Коледа
+
+Pasqua
+Великден
+
+Lunedì dell'Angelo
+Светли понеделник
+
+Oggi
+Днес
+
+Domani
+Утре
+
+Scrivi un titolo
+Въведете заглавие
+
+L'ora d'inizio non va (es. 9:30)
+Началният час не е валиден (напр. 9:30)
+
+Nessun evento
+Няма събития
+
+Invio per aggiungerne uno
+Enter, за да добавите
+
+Nuovo evento
+Ново събитие
+
+Mese
+Месец
+
+Settimana
+Седмица
+
+Modifica evento
+Редактиране на събитие
+
+Titolo
+Заглавие
+
+Giorno
+Ден
+
+A un'ora
+В определен час
+
+Dura tutto il giorno, senza un orario.
+Трае цял ден, без час.
+
+Dalle
+От
+
+Colore
+Цвят
+
+Elimina
+Изтриване
+
+Salva
+Запазване
+
+Evento
+Събитие
+
+Vai a oggi
+Към днес
+
+Calendario
+Календар
+
+Fotocamera
+Камера
+
+Non salvata: {}
+Не е запазено: {}
+
+Usare la fotocamera?
+Да се използва ли камерата?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+„Камера“ я използва само докато прозорецът ѝ е отворен.
+
+Consenti
+Разрешаване
+
+Non consentire
+Без разрешение
+
+La fotocamera non è consentita
+Камерата не е разрешена
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Можете да промените това в Настройки › Поверителност › Камера.
+
+Nessuna fotocamera trovata
+Не е намерена камера
+
+La fotocamera si sta avviando…
+Камерата се стартира…
+
+Collega una webcam USB: si accende da sola.
+Свържете USB уеб камера: тя се включва сама.
+
+Sono le {}.
+Часът е {}.
+
+Sveglia
+Аларма
+
+Ora del mondo
+Световен часовник
+
+Sveglie
+Аларми
+
+Cronometro
+Хронометър
+
+Timer
+Таймер
+
+lunedì
+понеделник
+
+martedì
+вторник
+
+mercoledì
+сряда
+
+giovedì
+четвъртък
+
+venerdì
+петък
+
+sabato
+събота
+
+domenica
+неделя
+
+Una volta
+Веднъж
+
+Ogni giorno
+Всеки ден
+
+Giorni feriali
+Делнични дни
+
+Fine settimana
+Уикенди
+
+tra meno di un minuto
+след по-малко от минута
+
+Il tempo è scaduto.
+Времето изтече.
+
+Nessuna città
+Няма градове
+
+1 città
+1 град
+
+{} città
+{} града
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Добавете град с бутона + (или Ctrl+N).
+
+Ieri
+Вчера
+
+Aggiungi una città
+Добавяне на град
+
+Cerca una città
+Търсене на град
+
+Nessuna città trovata
+Не са намерени градове
+
+La prossima suona alle {}, {}
+Следващата звъни в {}, {}
+
+Nessuna sveglia
+Няма аларми
+
+Nessuna sveglia attiva
+Няма включени аларми
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Добавете с бутона + (или Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Алармите звънят, докато „Часовник“ е отворен, дори минимизиран.
+
+Modifica sveglia
+Редактиране на аларма
+
+Nuova sveglia
+Нова аларма
+
+Ora non valida
+Невалиден час
+
+Ora
+Час
+
+Nome
+Име
+
+Ripeti
+Повторение
+
+Ferma
+Спиране
+
+In corso
+Тече
+
+Premi Spazio per partire
+Натиснете Space за старт
+
+Fermo
+Спрян
+
+Giro
+Обиколка
+
+Azzera
+Нулиране
+
+Stop
+Стоп
+
+Avvia
+Старт
+
+Tempo del giro
+Време на обиколка
+
+Totale
+Общо
+
+Il tempo è scaduto
+Времето изтече
+
+In pausa
+На пауза
+
+Pausa
+Пауза
+
+Riprendi
+Продължаване
+
+Non valido: prova 7:30 o 90
+Невалидно: опитайте 7:30 или 90
+
+File
+Файл
+
+Aggiungi una città o una sveglia
+Добавяне на град или аларма
+
+Orologio
+Часовник
+
+Spento: i telefoni non trovano questo computer
+Изключено: телефоните не намират този компютър
+
+Codice per abbinare {}
+Код за сдвояване на {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Отворете JustOS Link на телефона, в същата Wi-Fi мрежа, и докоснете този компютър.
+
+Accendi Link per collegare un telefono.
+Включете Link, за да свържете телефон.
+
+ · guarda lo schermo
+ · гледайте екрана
+
+Invia file
+Изпращане на файл
+
+Squilla
+Позвъняване
+
+{} {} · {} di {}
+{} {} · {} от {}
+
+Invio
+Изпращане
+
+Ricezione
+Получаване
+
+Dimentica
+Забравяне
+
+L'app per Android: justos.dev/link
+Приложението за Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+В браузър: http://{}:{} · приложение: justos.dev/link
+
+telefono non connesso
+телефонът не е свързан
+
+percorso non valido
+невалиден път
+
+file non trovato
+файлът не е намерен
+
+{} è connesso
+{} е свързан
+
+Codice per {}: {}
+Код за {}: {}
+
+{} non inviato
+{} не е изпратен
+
+{} non trovato
+{} не е намерен
+
+ci mette troppo
+отнема твърде дълго
+
+non riesco a preparare la cartella di lavoro
+не може да се подготви работната папка
+
+dpkg non c'è in questo sistema
+dpkg липсва в тази система
+
+dpkg non parte: {}
+dpkg не се стартира: {}
+
+{}: non è una cartella dello store
+{}: не е папка на магазина
+
+non riesco a estrarre l'archivio: {}
+архивът не може да се разархивира: {}
+
+non riesco a togliere {}: {}
+{} не може да се премахне: {}
+
+Non riesco a leggere il pacchetto: {}.
+Пакетът не може да се прочете: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Файлът не е валиден пакет на Debian или е повреден.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Този пакет е за 32-битови програми (i386): justOS инсталира само пакети amd64 или „all“.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Този пакет е за друг вид процесор ({}): justOS инсталира само пакети amd64 или „all“.
+
+nome di pacchetto non valido
+невалидно име на пакет
+
+«{}» fa parte del sistema: non si toglie
+„{}“ е част от системата: не може да се премахне
+
+«{}» non è installato
+„{}“ не е инсталиран
+
+un'altra installazione è in corso
+изпълнява се друга инсталация
+
+dpkg è finito con {}: {}
+dpkg приключи с {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Изтегля се от архива на Debian: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Нужен е и 1 пакет, {} за изтегляне
+
+Servono anche {} pacchetti, {} da scaricare
+Нужни са и {} пакета, {} за изтегляне
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live CD няма достатъчно място (нужни са около {} свободни): инсталирайте justOS на диск, за да добавяте програми.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Няма достатъчно място: нужни са около {} свободни.
+
+«{}» è già installato, nella versione più recente ({})
+„{}“ вече е инсталиран, в най-новата версия ({})
+
+non riesco a creare la cartella dei pacchetti
+папката за пакети не може да се създаде
+
+Scarico {} ({} di {})…
+Изтегляне на {} ({} от {})…
+
+Non riesco ad avviare l'installazione: {}.
+Инсталацията не може да започне: {}.
+
+Copio i file…
+Копиране на файлове…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Изпълнява се друга инсталация: изчакайте да приключи.
+
+Lo scaricamento non è riuscito: {}.
+Изтеглянето е неуспешно: {}.
+
+«{}» non risulta installato dopo dpkg.
+„{}“ не се отчита като инсталиран след dpkg.
+
+Fatto
+Готово
+
+non trovo il file
+файлът не се намира
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+пакетът не може да се копира в системата (няма място?)
+
+Scarico l'indice di {}: {} di {}
+Изтегляне на индекса на {}: {} от {}
+
+Leggo l'indice dei pacchetti…
+Четене на индекса на пакетите…
+
+un altro pacchetto
+друг пакет
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Файл от този пакет ({}) вече принадлежи на „{}“: няма да го презапиша.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Не може да се инсталира: зависи от {}, които не са подходящи за тази система.
+
+Non va d'accordo con «{}», che è già installato.
+Влиза в конфликт с „{}“, който вече е инсталиран.
+
+Lo spazio è finito durante l'installazione.
+Мястото свърши по време на инсталацията.
+
+Il pacchetto è per un altro tipo di processore.
+Пакетът е за друг вид процесор.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Стъпка от инсталацията (скрипт на пакета) е неуспешна.
+
+L'installazione non è riuscita.
+Инсталацията е неуспешна.
+
+«{}» è installato
+„{}“ е инсталиран
+
+Lo trovi nel launcher.
+Ще го намерите в стартовия панел.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Няма прозорец: използвайте го от Терминала с командата „{}“.
+
+Non ha una finestra né un comando da avviare.
+Няма нито прозорец, нито команда за стартиране.
+
+«{}» è installato: lo trovi nel launcher.
+„{}“ е инсталиран: ще го намерите в стартовия панел.
+
+«{}» è installato. {}
+„{}“ е инсталиран. {}
+
+Reinstalla
+Преинсталиране
+
+Aggiorna
+Обновяване
+
+Installa
+Инсталиране
+
+Chiudi
+Затваряне
+
+Apri
+Отваряне
+
+È già installato, nella stessa versione.
+Вече е инсталиран, в същата версия.
+
+Ora c'è la versione {}: verrà sostituita.
+Сега е инсталирана версия {}: тя ще бъде заменена.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+От архива на Debian: подписан индекс, проверени файлове.
+
+Installazione di «{}»
+Инсталиране на „{}“
+
+Installazione
+Инсталация
+
+Leggo il pacchetto…
+Четене на пакета…
+
+Cerco quello che gli serve…
+Търсене на нужното за него…
+
+«{}» non si installa
+„{}“ не може да се инсталира
+
+Non posso aprire il pacchetto
+Пакетът не може да се отвори
+
+Un momento.
+Един момент.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Липсват нужни пакети: търсят се в архива на Debian.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+индексът на {} няма валиден подпис от своя ключ: не се използва
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+индексът на {} няма валиден подпис на Debian: не се използва
+
+l'indice di {} non è firmato: non lo uso
+индексът на {} не е подписан: не се използва
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+индексът на {} е изтекъл (или часовникът избързва)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+индексът на пакетите на {} не съвпада с подписания
+
+l'indice di {} è danneggiato
+индексът на {} е повреден
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+ключовете на архива на Debian липсват (debian-archive-keyring): изтегленото не може да се провери
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+„{}“ изисква „{}“, който липсва и в системата, и в архива на Debian.
+
+, che è installato
+, който е инсталиран
+
+non va d'accordo con
+е в конфликт с
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}“ {} „{}“{}: няма да премахвам пакети, за да му направя място.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Нужна е по-нова версия на „{}“, но „{}“ изисква инсталираната ({}).
+
+«{}» è per un altro tipo di processore ({}).
+„{}“ е за друг вид процесор ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+„{}“ е виртуален пакет: предоставят го няколко пакета, изберете един
+
+«{}» non c'è nell'archivio di Debian
+„{}“ липсва в архива на Debian
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+индексът не дава SHA-256 сума за „{}“: не се изтегля
+
+«{}» scaricato non corrisponde all'indice firmato
+изтегленият „{}“ не съответства на подписания индекс
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+изтеглените пакети не могат да се запазят (няма място?)
+
+Immagini
+Картини
+
+Anteprima
+Преглед
+
+Pagine web
+Уеб страници
+
+Editor di testo
+Текстов редактор
+
+Apri con Anteprima
+Отваряне с „Преглед“
+
+Apri con Paint
+Отваряне с Paint
+
+Apri con Editor di testo
+Отваряне с „Текстов редактор“
+
+Virtuale
+Виртуален
+
+Nessuna
+Няма
+
+Gestione disco
+Управление на дискове
+
+Dischi
+Дискове
+
+Nessun disco
+Няма дискове
+
+{} · {} · liberi {} su {}
+{} · {} · {} свободни от {}
+
+Espelli
+Изваждане
+
+Sconosciuta
+Неизвестно
+
+{} · non montata
+{} · не е монтиран
+
+{}: non espulso ({})
+{}: не е изваден ({})
+
+Faccine
+Усмивки
+
+Persone
+Хора
+
+Cuori
+Сърца
+
+Natura
+Природа
+
+Cibo
+Храна
+
+Attività
+Дейности
+
+Viaggi
+Пътуване
+
+Oggetti
+Предмети
+
+Simboli
+Символи
+
+Le emoji che scegli compaiono qui
+Избраните емоджи се появяват тук
+
+Niente negli appunti
+Клипбордът е празен
+
+Quello che copi resta qui finché non spegni
+Копираното остава тук, докато не изключите компютъра
+
+Emoji e appunti
+Емоджи и клипборд
+
+Appunti
+Клипборд
+
+Cancella tutto
+Изчистване на всичко
+
+Home
+Home
+
+Scrivania
+Работен плот
+
+Documenti
+Документи
+
+Scaricati
+Изтегляния
+
+Musica
+Музика
+
+Video
+Видео
+
+Cestino
+Кошче
+
+Immagine
+Изображение
+
+Documento di testo
+Текстов документ
+
+Archivio
+Архив
+
+Codice sorgente
+Изходен код
+
+Applicazione
+Приложение
+
+Cartella
+Папка
+
+Non si può spostare nel Cestino: {}
+Не може да се премести в кошчето: {}
+
+Non si può eliminare: {}
+Не може да се изтрие: {}
+
+Nuova cartella
+Нова папка
+
+Nuova cartella {}
+Нова папка {}
+
+Non si può creare: {}
+Не може да се създаде: {}
+
+Il file è vuoto
+Файлът е празен
+
+Ovunque
+Навсякъде
+
+Nessun risultato
+Няма резултати
+
+Cerca nei file
+Търсене на файлове
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+По име, дори само по инициали или с печатна грешка. В кавички – точните думи. Текстовите файлове – и по съдържание.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Нищо не се казва така и не го съдържа, на никой диск.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Нищо в „{}“ не се казва така и не го съдържа. Опитайте с „Навсякъде“.
+
+Progetti
+Проекти
+
+Nuova scheda
+Нов раздел
+
+Chiudi la scheda
+Затваряне на раздела
+
+Rinomina
+Преименуване
+
+Sposta nel cestino
+Преместване в кошчето
+
+Seleziona tutto
+Избиране на всичко
+
+Cerca
+Търсене
+
+Vai
+Отиване
+
+Cartella superiore
+Горна папка
+
+Scheda successiva
+Следващ раздел
+
+Risorse
+Места
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Изтритото остава тук, докато не изпразните кошчето.
+
+Il cestino è vuoto
+Кошчето е празно
+
+Trascina qui i file da copiare.
+Плъзнете тук файлове, за да ги копирате.
+
+La cartella è vuota
+Папката е празна
+
+Elimina definitivamente
+Изтриване завинаги
+
+Sposta nel Cestino
+Преместване в кошчето
+
+Apri in una nuova scheda
+Отваряне в нов раздел
+
+Mostra nella cartella
+Показване в папката
+
+Svuota il Cestino
+Изпразване на кошчето
+
+Tutti i tipi
+Всички типове
+
+Cartelle
+Папки
+
+Archivi
+Архиви
+
+Codice
+Код
+
+Processi
+Процеси
+
+Rete
+Мрежа
+
+Disco
+Диск
+
+App
+Приложения
+
+Programmi
+Програми
+
+Termina
+Прекратяване
+
+ (nel dock)
+ (в Dock)
+
+Niente si chiama «{}».
+Нищо не се казва „{}“.
+
+Nessun processo
+Няма процеси
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Памет {} от {} · Мрежа {}/s · Диск {}/s · работи {} ч {} мин
+
+Utilizzo
+Натоварване
+
+Del sistema
+Системни
+
+Cambi di contesto
+Превключвания на контекста
+
+Dei programmi
+На програмите
+
+Di justOS
+justOS
+
+Ne usa di più
+Използва най-много
+
+Nessuna scheda di rete
+Няма мрежови адаптери
+
+1 scheda di rete
+1 мрежов адаптер
+
+{} schede di rete
+{} мрежови адаптера
+
+Ricevuti
+Получени
+
+Inviati
+Изпратени
+
+Stato
+Състояние
+
+Connessa
+Свързана
+
+Non connessa
+Няма връзка
+
+Indirizzo fisico
+Физически адрес
+
+Letti
+Прочетени
+
+Scritti
+Записани
+
+Lettura
+Четене
+
+Scrittura
+Запис
+
+Cache
+Кеш
+
+Spazio in tutto
+Общо място
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Програмата се затваря веднага: незапазеното се губи.
+
+Processo
+Процес
+
+Passa all'app
+Към приложението
+
+Chiudi la finestra
+Затваряне на прозореца
+
+Termina il programma
+Прекратяване на програмата
+
+Nascondi i thread
+Скриване на нишките
+
+Mostra i thread
+Показване на нишките
+
+La mia musica
+Моята музика
+
+Suoni di justOS
+Звуци на justOS
+
+Tutti i brani
+Всички песни
+
+Preferiti
+Любими
+
+Nessuna scheda audio: collegane una per ascoltare
+Няма звукова карта: свържете, за да слушате
+
+Libreria
+Библиотека
+
+In riproduzione
+Сега се възпроизвежда
+
+Riproduci
+Възпроизвеждане
+
+Casuale
+Разбъркано
+
+Cerca un brano
+Търсене на песен
+
+Nessun brano
+Няма песни
+
+Nessun preferito
+Няма любими
+
+Premi il cuore accanto a un brano (o L).
+Натиснете сърцето до песен (или L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Сложете своите MP3, FLAC или WAV файлове в папка „Музика“.
+
+Scegli un brano
+Изберете песен
+
+Controlli
+Управление
+
+Riproduci o metti in pausa
+Възпроизвеждане или пауза
+
+Brano successivo
+Следваща песен
+
+Brano precedente
+Предишна песен
+
+Avanti di 10 secondi
+10 секунди напред
+
+Indietro di 10 secondi
+10 секунди назад
+
+Alza il volume
+Увеличаване на звука
+
+Abbassa il volume
+Намаляване на звука
+
+Brano
+Песен
+
+Aggiungi ai preferiti
+Добавяне към любими
+
+Nuova nota
+Нова бележка
+
+Nessun altro testo
+Няма друг текст
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Добре дошли в „Бележки“\n\nЗапишете идеите си тук: първият ред става заглавие и всичко се запазва само.\n\nНякои комбинации:\n• Ctrl+N нова бележка\n• Ctrl+F търсене във всички бележки\n• Ctrl+L прави списък с водещи символи\n• Ctrl+P закача бележката най-горе\n
+
+Scrivi una nota…
+Напишете бележка…
+
+Fissate
+Закачени
+
+Prima
+По-рано
+
+Nota
+Бележка
+
+Cerca nelle note
+Търсене в бележките
+
+Nessuna nota
+Няма бележки
+
+Premi Nuova nota per cominciare.
+Натиснете „Нова бележка“, за да започнете.
+
+Nessuna nota aperta
+Няма отворена бележка
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Изберете отляво или просто пишете: бележката се създава сама.
+
+Nota fissata
+Закачена бележка
+
+Ultima modifica
+Последна редакция
+
+Salvata
+Запазена
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Бележката отива в кошчето: оттам още може да се възстанови.
+
+Fissa in alto
+Закачане най-горе
+
+Elimina la nota
+Изтриване на бележката
+
+Taglia
+Изрязване
+
+Copia
+Копиране
+
+Elenco puntato
+Списък с водещи символи
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Молив
+
+Pennello
+Четка
+
+Evidenziatore
+Маркер
+
+Gomma
+Гума
+
+Riempimento
+Запълване
+
+Linea
+Линия
+
+Rettangolo
+Правоъгълник
+
+Ellisse
+Елипса
+
+Contagocce
+Капкомер
+
+Impossibile aprire l'immagine
+Изображението не може да се отвори
+
+Non salvato: {}
+Не е запазено: {}
+
+Senza titolo
+Без заглавие
+
+Nuovo
+Ново
+
+Apri…
+Отваряне…
+
+Salva con nome…
+Запазване като…
+
+Tutte le foto
+Всички снимки
+
+Preferite
+Любими
+
+Le mie immagini
+Моите картини
+
+Sfondi
+Тапети
+
+È lo sfondo ora
+Вече е тапет
+
+Sfondo
+Тапет
+
+Piccole
+Малки
+
+Medie
+Средни
+
+Grandi
+Големи
+
+Nessuna preferita
+Няма любими
+
+Apri una foto e premi il cuore (o F).
+Отворете снимка и натиснете сърцето (или F).
+
+Nessuno sfondo
+Няма тапети
+
+Gli sfondi di sistema non ci sono.
+Системните тапети липсват.
+
+Nessuna foto
+Няма снимки
+
+{} di {}
+{} от {}
+
+Immagine non leggibile
+Нечетимо изображение
+
+Il file è rovinato o è troppo grande.
+Файлът е повреден или твърде голям.
+
+Tipo
+Вид
+
+Pixel
+Пиксели
+
+Dimensione
+Размер
+
+Modificata
+Променено
+
+Dove
+Къде
+
+Dettagli
+Подробности
+
+Miniature più grandi
+По-големи миниатюри
+
+Miniature più piccole
+По-малки миниатюри
+
+Aggiungi alle preferite
+Добавяне към любими
+
+Informazioni
+Информация
+
+Chiudi la foto
+Затваряне на снимката
+
+Salva come
+Запазване като
+
+Nome del file
+Име на файла
+
+Nessun file
+Няма файлове
+
+{}: salva
+{}: запазване
+
+{}: apri
+{}: отваряне
+
+Mai
+Никога
+
+Auto
+Авт.
+
+Automatica
+Автоматично
+
+Non riuscito: {}
+Неуспешно: {}
+
+Il tuo nome
+Вашето име
+
+Nome del dispositivo
+Име на устройството
+
+Configurazione iniziale
+Първоначална настройка
+
+Risoluzione
+Разделителна способност
+
+Fuso orario
+Часова зона
+
+Indirizzo automatico
+Автоматичен адрес
+
+Disposizione
+Разположение
+
+Duplica
+Дублиране
+
+Dimensione interfaccia
+Размер на интерфейса
+
+Disposizione dei tasti
+Клавиатурна подредба
+
+Generale
+Общи
+
+Aspetto
+Облик
+
+Suono
+Звук
+
+Tastiera
+Клавиатура
+
+Data e ora
+Дата и час
+
+Blocco e password
+Заключване и парола
+
+Accessibilità
+Достъпност
+
+App predefinite
+Приложения по подразбиране
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Безжични клавиатури и мишки. Търсете устройството, след като го поставите в режим на сдвояване (обикновено със задържане на бутон).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Приложенията нямат разрешения, докато не им ги дадете: първия път, когато им потрябва, те питат. Тук можете да промените решението си.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+При наличие на мрежа часът остава верен сам, дори при смяна на лятното часово време.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+За по-добра видимост на екрана и работа с justOS без физическа клавиатура.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Обновяването се записва в другото копие на justOS: използваното остава непроменено, докато не рестартирате, а ако новото не стартира, системата се връща сама.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Приложението, което отваря всеки тип файл с двойно щракване. Само веднъж: в „Файлове“ щракнете с десен бутон › „Отваряне с“.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Паролите на мрежите, към които се свързвате, остават на този компютър, където приложенията не могат да ги достигнат. Без връзка justOS сам се свързва с най-силната позната мрежа.
+
+Collega
+Свързване
+
+Scollega
+Изключване
+
+Neutro
+Неутрален
+
+Turchese
+Тюркоазен
+
+Arancione
+Оранжев
+
+Rosa
+Розов
+
+Consentito
+Разрешено
+
+Negato una volta: lo chiederà ancora una volta
+Отказано веднъж: ще попита още веднъж
+
+Negato
+Отказано
+
+Non ancora chiesto: lo chiederà quando serve
+Още не е питано: ще попита при нужда
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Ако този компютър има такъв, justOS все още няма драйвер за него.
+
+{} a {} · in attesa di un indirizzo
+{} към {} · изчаква се адрес
+
+Ricerca delle reti…
+Търсене на мрежи…
+
+Rete conosciuta
+Позната мрежа
+
+Dal router: {}/{}
+От рутера: {}/{}
+
+Lo chiede al router appena c'è la rete
+Иска го от рутера веднага щом има мрежа
+
+Scritto a mano qui sotto
+Въведен ръчно по-долу
+
+Con il prefisso: 192.168.1.50/24
+С префикса: 192.168.1.50/24
+
+Il router della rete
+Рутерът на мрежата
+
+Vuoto: il router
+Празно: рутерът
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Невалиден адрес: например 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Не съответства на въведения адрес
+
+Indirizzo salvato
+Адресът е запазен
+
+Come ti saluta justOS
+Как ви поздравява justOS
+
+La rifai al prossimo avvio
+Повторно при следващото стартиране
+
+Versione
+Версия
+
+Tema
+Тема
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Прозорци, Dock и лента. Автоматично: светла от 7 до 19 ч
+
+Colore d'accento
+Акцентен цвят
+
+Pulsanti, interruttori e ciò che è selezionato
+Бутони, превключватели и избраното
+
+Barra
+Лента
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Скриване: отмества се под прозорец; връща се, когато показалецът е долу
+
+Dietro le finestre e nella schermata di blocco
+Зад прозорците и на заключения екран
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Избрана от фърмуера: никой видеодрайвер не може да я смени.
+
+Testo e finestre più grandi
+По-голям текст и прозорци
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% изисква екран поне 1000 × 750
+
+Fluidità
+Плавност
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Максимум кадри в секунда (Автоматично: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Всички показват един и същ плот
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Докоснете монитор, за да го направите главен: там са часовникът и Dock
+
+Il monitor a sinistra passa a destra
+Левият монитор отива вдясно
+
+Tutti i monitor mostrano la stessa cosa
+Всички монитори показват едно и също
+
+Volume
+Сила на звука
+
+Suono di prova
+Пробен звук
+
+Un breve tono al volume scelto
+Кратък тон с избраната сила
+
+Suono all'avvio
+Звук при стартиране
+
+Quando compare la scrivania
+Когато се появи работният плот
+
+Scheda audio
+Звукова карта
+
+Volume e suoni compaiono quando ce n'è una.
+Силата и звуците се появяват, когато има такава.
+
+Questa foto non si può modificare
+Тази снимка не може да се редактира
+
+Gli sfondi di sistema non si eliminano
+Системните тапети не могат да се изтрият
+
+Nel Cestino
+Преместено в кошчето
+
+Copia salvata
+Копието е запазено
+
+Libero
+Свободно
+
+Luce
+Светлина
+
+Contrasto
+Контраст
+
+Calore
+Топлина
+
+Salva una copia
+Запазване на копие
+
+manca la memoria
+недостатъчно памет
+
+Manca la memoria
+Недостатъчно памет
+
+Ruota e specchia
+Завъртане и обръщане
+
+Ritaglia
+Изрязване
+
+Ripristina
+Възстановяване
+
+la foto non si legge
+снимката не може да се прочете
+
+la foto è cambiata nel frattempo
+снимката междувременно е променена
+
+modificata
+редактирана
+
+Riduci movimento
+Намаляване на движението
+
+Finestre e barra cambiano subito, senza animazioni
+Прозорците и лентата се сменят наведнъж, без анимации
+
+Contrasto elevato
+Висок контраст
+
+Finestre opache, testo e bordi più netti
+Непрозрачни прозорци, по-ясни текст и рамки
+
+Segue il puntatore. Anche con Just + e Just -
+Следва показалеца. Също с Just + и Just -
+
+Scrivi con il mouse o con il tocco
+Пишете с мишката или с докосване
+
+Cerca se c'è una versione nuova di justOS
+Проверка за нова версия на justOS
+
+Chiedo l'ultima versione
+Запитване за последната версия
+
+La {} è l'ultima versione
+Версия {} е най-новата
+
+justOS {} è pronto da installare
+justOS {} е готов за инсталиране
+
+justOS {} è nelle release su GitHub
+justOS {} е сред изданията в GitHub
+
+{}%, accanto a questo sistema
+{}%, до тази система
+
+justOS {} parte al prossimo riavvio
+justOS {} стартира при следващото рестартиране
+
+Le app del Negozio sono aggiornate
+Приложенията от Магазина са актуални
+
+1 app da aggiornare
+1 приложение за обновяване
+
+{} app da aggiornare
+{} приложения за обновяване
+
+Copia in uso
+Използвано копие
+
+Quella che parte adesso
+Това, което стартира сега
+
+L'altra copia
+Другото копие
+
+Per tornare indietro: Info sistema › Aggiornamenti
+За връщане: „За този компютър“ › Обновявания
+
+Firefox si installa dal Negozio
+Firefox се инсталира от Магазина
+
+Si aprono con un doppio clic in File
+Отварят се с двойно щракване във „Файлове“
+
+Le lettere e i simboli dei tasti
+Буквите и символите на клавишите
+
+Presa dalla rete
+От мрежата
+
+Dalla rete, appena c'è la connessione
+От мрежата, веднага щом има връзка
+
+Dall'orologio del computer
+От часовника на компютъра
+
+Ora automatica
+Автоматично настройване на часа
+
+Con l'ora legale dove c'è
+С лятно часово време, където се прилага
+
+Orologio del computer in UTC
+Часовникът на компютъра е по UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Оставете изключено, ако на компютъра има и Windows
+
+Chiesta per sbloccare il computer
+Иска се за отключване на компютъра
+
+Nessuna: il computer si sblocca senza
+Няма: компютърът се отключва без парола
+
+Blocca dopo
+Заключване след
+
+Senza usare il computer
+Без използване на компютъра
+
+Compare qui quando justOS ne trova uno.
+Появява се тук, когато justOS намери такъв.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+За няколко секунди: клавиатури, мишки и други устройства наблизо
+
+Cerca dispositivi
+Търсене на устройства
+
+non associato
+не е сдвоено
+
+Nessuna app ha ancora chiesto qualcosa.
+Още никое приложение не е поискало нещо.
+
+Quando un'app lo chiederà, la troverai qui.
+Когато приложение го поиска, ще го намерите тук.
+
+Tutti i permessi
+Всички разрешения
+
+Nessuna app l'ha chiesto
+Никое приложение не го е поискало
+
+{} app, non ancora chiesto
+{} приложения, още не е питано
+
+Scuro
+Тъмна
+
+Chiaro
+Светла
+
+Automatico
+Автоматично
+
+Sempre visibile
+Винаги видима
+
+Si nasconde
+Скрива се
+
+Spenta
+Изключена
+
+Prova
+Проба
+
+Chiedi di nuovo
+Питай отново
+
+Indietro
+Назад
+
+Apri il Negozio
+Отвори Магазина
+
+Scambia
+Размяна
+
+Disconnetti
+Прекъсване
+
+Connetti
+Свързване
+
+Risultati per “{}”
+Резултати за „{}“
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Приложения, които могат да поискат разрешение {}. Изключено: отказ без повече въпроси.
+
+Imposta
+Задаване
+
+Nuova password
+Нова парола
+
+Togli
+Премахване
+
+Usa
+Използване
+
+Password della rete
+Парола за мрежата
+
+Principale
+Главен
+
+Non si può cambiare ora
+Не може да се промени сега
+
+Password tolta
+Паролата е премахната
+
+Password impostata
+Паролата е зададена
+
+Nome salvato
+Името е запазено
+
+Al prossimo avvio
+При следващото стартиране
+
+Monitor principale cambiato
+Главният монитор е сменен
+
+Monitor scambiati
+Мониторите са разменени
+
+Monitor affiancati
+Мониторите са един до друг
+
+Monitor duplicati
+Мониторите са дублирани
+
+Risoluzione non disponibile
+Разделителната способност не е достъпна
+
+Dimensione non disponibile
+Размерът не е достъпен
+
+Di nuovo dal router
+Отново от рутера
+
+Fuso orario cambiato
+Часовата зона е сменена
+
+Tastiera cambiata
+Клавиатурата е сменена
+
+Bluetooth spento
+Bluetooth е изключен
+
+Bluetooth acceso
+Bluetooth е включен
+
+Nessun dispositivo trovato
+Не са намерени устройства
+
+Trovato un dispositivo
+Намерено е устройство
+
+Associato e collegato
+Сдвоено и свързано
+
+Collegato
+Свързано
+
+Scollegato
+Връзката е прекъсната
+
+Dimenticato: per usarlo di nuovo va associato
+Забравено: сдвоете го отново, за да го ползвате
+
+Sezione precedente
+Предишна секция
+
+Sezione successiva
+Следваща секция
+
+Risoluzione dello schermo
+Разделителна способност на екрана
+
+Blocco automatico
+Автоматично заключване
+
+Processi e uso del processore
+Процеси и натоварване на процесора
+
+App e aggiornamenti
+Приложения и обновявания
+
+File eliminati
+Изтрити файлове
+
+Calcolo
+Изчисление
+
+Invio per copiarlo
+Enter за копиране
+
+App di justOS
+Приложения на justOS
+
+Inizio
+Начало
+
+Contenuto
+Съдържание
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Микрофонът не е разрешен: променете от Настройки › Поверителност
+
+Nessun microfono collegato: si registra silenzio
+Няма свързан микрофон: записва се тишина
+
+Non si sente: {}
+Не може да се възпроизведе: {}
+
+Impossibile leggere la registrazione
+Записът не може да се прочете
+
+Registrazioni
+Записи
+
+Nessuna registrazione
+Няма записи
+
+Premi il tasto rosso per cominciare.
+Натиснете червения бутон, за да започнете.
+
+Usare il microfono?
+Да се използва ли микрофонът?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+„Диктофон“ записва от микрофона само докато натискате бутона.
+
+Interrompi
+Спиране
+
+Registra
+Запис
+
+Senza il microfono non si registra
+Без микрофона не може да се записва
+
+Programmati
+Планирани
+
+Contrassegnati
+С флаг
+
+Completati
+Завършени
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Изпробвайте приложенията на justOS\nИзберете тапет в Настройки\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Изпробвайте приложенията на justOS\nИзберете тапет в Настройки\n[x] Стартирайте justOS\n
+
+Le mie liste
+Моите списъци
+
+Nome della lista
+Име на списъка
+
+Nuova lista
+Нов списък
+
+Niente da fare
+Няма задачи
+
+1 da fare
+1 задача
+
+{} da fare
+{} задачи
+
+Nuovo promemoria (Invio per aggiungerlo)
+Ново напомняне (Enter за добавяне)
+
+Nessuno completato
+Няма завършени
+
+Quello che spunti finisce qui.
+Отметнатото отива тук.
+
+Niente per oggi
+Нищо за днес
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Тук са напомнянията за днес (или по-рано).
+
+Niente in programma
+Нищо планирано
+
+Dai un giorno a un promemoria: compare qui.
+Задайте ден на напомняне: ще се появи тук.
+
+Nessun contrassegno
+Нищо с флаг
+
+Contrassegna un promemoria con F.
+Отбележете напомняне с флаг чрез F.
+
+Niente da fare. Ottimo!
+Няма задачи. Чудесно!
+
+Scrivi sopra per aggiungere un promemoria.
+Пишете отгоре, за да добавите напомняне.
+
+Nuovo promemoria
+Ново напомняне
+
+Contrassegna
+Поставяне на флаг
+
+Scadenza
+Срок
+
+Tra una settimana
+След седмица
+
+Scopri
+Открийте
+
+Installate
+Инсталирани
+
+Tutte
+Всички
+
+Risultati
+Резултати
+
+In evidenza
+Препоръчани
+
+Tutte le app
+Всички приложения
+
+Nessuna app installata dal Negozio
+Няма инсталирани приложения от Магазина
+
+Nessuna app
+Няма приложения
+
+Cerca «{}» su GitHub
+Търсене на „{}“ в GitHub
+
+Aggiorno il catalogo…
+Обновяване на каталога…
+
+Ottieni
+Вземи
+
+La trovi tra le applicazioni.
+Ще го намерите сред приложенията.
+
+Si usa nel Terminale.
+Използва се в Терминала.
+
+Installazione non riuscita: {}
+Неуспешна инсталация: {}
+
+Serve una connessione a internet.
+Нужна е връзка с интернет.
+
+Controlla ora
+Провери сега
+
+Aggiorna tutte
+Обнови всички
+
+Aggiorna le app automaticamente
+Автоматично обновяване на приложенията
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+На всеки шест часа; отворено приложение се обновява при затваряне
+
+Le tue app sono aggiornate
+Приложенията ви са актуални
+
+Chiede anche: {}
+Иска също: {}
+
+Si installa quando chiudi l'app
+Инсталира се, когато затворите приложението
+
+Scaricato
+Изтеглено
+
+Aggiornata
+Обновено
+
+Puoi installarla di nuovo quando vuoi.
+Можете да го инсталирате отново, когато пожелаете.
+
+Non si è potuta rimuovere: {}
+Не можа да се премахне: {}
+
+Cerco su GitHub…
+Търсене в GitHub…
+
+GitHub non risponde
+GitHub не отговаря
+
+«{}» su GitHub
+„{}“ в GitHub
+
+Nessun progetto trovato
+Не са намерени проекти
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+В това издание няма версия за justOS (статичен Linux, Windows x64 или Android).
+
+app per justOS
+приложение за justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Приложенията от GitHub не са проверени от justOS: инсталирайте само проекти, на които имате доверие.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Поставете връзка към проект: justOS намира правилната версия и пита дали да я инсталира.
+
+Incolla un link con Ctrl+V
+Поставете връзка с Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Файловете на изданието трябва да включват (статични) Linux програми, Windows x64 програми или Android приложения.
+
+Questo non sembra un link di GitHub
+Това не прилича на връзка към GitHub
+
+Un link è fatto così: github.com/autore/progetto
+Връзката изглежда така: github.com/автор/проект
+
+Cerco una versione di {} per justOS…
+Търсене на версия на {} за justOS…
+
+{} non ha ancora pubblicato release.
+{} все още няма публикувани издания.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Никое издание на {} (последното е {}) няма програма за статичен Linux, Windows x64 или Android.
+
+Nessuna versione per justOS
+Няма версия за justOS
+
+Nessuna descrizione
+Няма описание
+
+{} · app per justOS
+{} · приложение за justOS
+
+È installata.
+Инсталирано е.
+
+La sto installando…
+Инсталира се…
+
+Altri file di questa versione
+Други файлове от тази версия
+
+Rimuovi
+Премахване
+
+{} · {} di {}
+{} · {} от {}
+
+Ultima
+Най-нова
+
+Provenienza
+Произход
+
+Fonte
+Източник
+
+Licenza
+Лиценз
+
+Novità
+Какво ново
+
+Descrizione
+Описание
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nРазрешения: може да поиска разрешение {}. Вие решавате първия път и можете да го промените в Настройки, в „Поверителност на приложенията“.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nДостъпна е версия {} (имате {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nИзползва се в Терминала с командата „{}“.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nТова е Windows програма: justOS я стартира с winrun, който познава част от функциите на Windows.
+
+Controlla gli aggiornamenti
+Проверка за обновявания
+
+Categorie
+Категории
+
+Cerca app
+Търсене на приложения
+
+il catalogo non è disponibile ({})
+каталогът не е достъпен ({})
+
+il catalogo è danneggiato
+каталогът е повреден
+
+il catalogo è vuoto
+каталогът е празен
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub иска да изчакате малко преди ново търсене
+
+GitHub ha mandato una risposta illeggibile
+GitHub изпрати нечетим отговор
+
+la firma dell'indice è illeggibile
+подписът на индекса е нечетим
+
+la firma dell'indice non è valida
+подписът на индекса не е валиден
+
+l'indice è illeggibile
+индексът е нечетим
+
+l'indice ({}) è più vecchio di uno già visto ({})
+индексът ({}) е по-стар от вече видян ({})
+
+il file scaricato non corrisponde all'indice
+изтегленият файл не съответства на индекса
+
+l'aggiornamento non è scaricato
+обновяването не е изтеглено
+
+sto già controllando
+вече се проверява
+
+È disponibile una nuova versione di {}.
+Достъпна е нова версия на {}.
+
+{} app hanno una nuova versione.
+{} приложения имат нова версия.
+
+Aggiornamenti disponibili
+Има обновявания
+
+{} Apri il Negozio.
+{} Отворете Магазина.
+
+nessun aggiornamento per questa app
+няма обновяване за това приложение
+
+{} è aggiornata
+{} е обновено
+
+Ora c'è la versione {}.
+Сега е инсталирана версия {}.
+
+Aggiornamento non riuscito
+Неуспешно обновяване
+
+solo il sistema può farlo
+само системата може да направи това
+
+scaricato, aspetta il tuo consenso
+изтеглено, чака съгласието ви
+
+scaricato, si installa alla chiusura
+изтеглено, инсталира се при затваряне
+
+non riuscito: {}
+неуспешно: {}
+
+Altro
+Друго
+
+Copiato
+Копирано
+
+Schermo copiato
+Екранът е копиран
+
+Cerca un comando
+Търсене на команда
+
+Nessun comando trovato
+Не са намерени команди
+
+Pulisci
+Изчисти
+
+Copia tutto
+Копиране на всичко
+
+Pulisci lo schermo
+Изчистване на екрана
+
+Interrompi il comando
+Прекъсване на командата
+
+Non si può aprire: {}
+Не може да се отвори: {}
+
+File troppo grande (limite: 4 MiB)
+Файлът е твърде голям (лимит: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Не е текстов файл (невалиден UTF-8 или NUL байтове)
+
+Niente da sostituire
+Няма какво да се замени
+
+Testo più grande
+По-голям текст
+
+Testo più piccolo
+По-малък текст
+
+Carattere monospaziato
+Равноширок шрифт
+
+Numeri di riga
+Номера на редовете
+
+Recenti
+Скорошни
+
+I file che apri o salvi compaiono qui.
+Тук се появяват файловете, които отваряте или запазвате.
+
+Apri un file…
+Отваряне на файл…
+
+Non ancora salvato
+Още не е запазен
+
+Vai alla riga (1–{})
+Отиване на ред (1–{})
+
+Trova
+Търсене
+
+Sostituisci con
+Замяна с
+
+Sostituisci
+Замяна
+
+Modificato
+Редактиран
+
+Salvato
+Запазен
+
+Trova successivo
+Намиране на следващо
+
+Vai alla riga…
+Отиване на ред…
+
+Ingrandisci il testo
+Увеличаване на текста
+
+Riduci il testo
+Намаляване на текста
+
+Dimensione normale
+Нормален размер
+
+Il file non c'è più
+Файлът вече не съществува
+
+Il testo è stato salvato in Documenti come «{}».
+Текстът е запазен в „Документи“ като „{}“.
+
+ · {} di {}
+ · {} от {}
+
+Adatta
+Побиране
+
+Il file è rovinato o in un formato che justOS non legge.
+Файлът е повреден или е във формат, който justOS не чете.
+
+Dimensioni
+Размери
+
+Sullo schermo
+На екрана
+
+girata di {}°
+завъртяно на {}°
+
+Peso
+Размер на файла
+
+Adatta alla finestra
+Побиране в прозореца
+
+Dimensioni reali
+Действителен размер
+
+Ingrandisci
+Увеличаване
+
+Riduci
+Намаляване
+
+Ruota a destra
+Завъртане надясно
+
+Ruota a sinistra
+Завъртане наляво
+
+Immagine precedente
+Предишно изображение
+
+Immagine successiva
+Следващо изображение
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Клавиш Just или Just+Space за търсене и отваряне
+
+Barra delle applicazioni
+Лента на задачите
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock долу: отворените приложения и тези, които задържате
+
+Esplora file (Win+E)
+Файлов мениджър (Win+E)
+
+File, con Just+E
+Файлове, с Just+E
+
+Pannello di controllo
+Контролен панел
+
+Impostazioni, con Just+,
+Настройки, с Just+,
+
+Gestione attività, con gli stessi tasti
+Диспечер на задачите, със същите клавиши
+
+Uguali: la finestra dopo, chiudi la finestra
+Същите: следващ прозорец, затваряне на прозорец
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D показва работния плот, Just+L заключва
+
+Visualizzazione attività (Win+Tab)
+Изглед на задачите (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: прозорците и работните плотове
+
+Strumento di cattura (Win+Maiusc+S)
+Инструмент за изрязване (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc за целия екран
+
+Si aprono con un doppio clic (Wine è già dentro)
+Отварят се с двойно щракване (Wine е вграден)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 и exFAT се четат и записват
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Настройки › Достъпност: лупа, контраст, екранна клавиатура
+
+Arrivi da Windows?
+Идвате от Windows?
+
+Ecco dove trovi quello che usavi.
+Ето къде да намерите познатото.
+
+Ho capito
+Разбрах
+
+non parte: {}
+не се стартира: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot приключи с {}, префиксът е пълен: {}
+
+meno di un minuto
+по-малко от минута
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+да използва камерата
+
+Microfono
+Микрофон
+
+usare il microfono
+да използва микрофона
+
+Posizione
+Местоположение
+
+conoscere la tua posizione
+да знае местоположението ви
+
+usare la rete
+да използва мрежата
+
+usare il Bluetooth
+да използва Bluetooth
+
+Cartella {}
+Папка {}
+
+accedere al disco {}:
+да има достъп до диска {}:
+
+accedere alla cartella {}
+да има достъп до папката {}
+
+Consentire a {} di {}?
+Да се разреши ли на {} {}?
+
+Potrà scattare foto e registrare video.
+Ще може да прави снимки и да записва видео.
+
+Potrà registrare l'audio.
+Ще може да записва звук.
+
+Potrà sapere dove si trova il computer.
+Ще може да знае къде се намира компютърът.
+
+Potrà collegarsi a Internet.
+Ще може да се свързва с интернет.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Ще може да търси, сдвоява и свързва Bluetooth устройства.
+
+Potrà mostrarti avvisi sulla scrivania.
+Ще може да ви показва известия на работния плот.
+
+Potrà leggere e cambiare i file che ci sono.
+Ще може да чете и променя файловете там.
+
+Ho capito, cancella questo disco
+Разбирам, изтрий този диск
+
+la chiavetta
+флашката
+
+dal CD
+от CD
+
+il CD
+CD диска
+
+dalla scheda di memoria
+от картата с памет
+
+la scheda
+картата
+
+da un disco esterno
+от външен диск
+
+il disco esterno
+външния диск
+
+dal disco esterno
+от външния диск
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox вече е инсталиран: намерете го с Ctrl+Space, както всяко приложение, файл или настройка.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space търси приложения, файлове и настройки, а и смята.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Приложенията за Windows и Linux се отварят с двойно щракване: Wine вече е инсталиран.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux програмите се отварят с двойно щракване.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+Обновяванията на justOS отиват във втория слот на системата: ако новата версия не стартира, компютърът сам се връща към предишната.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+В Магазина има игри като 2048 и Sudoku, както и инструменти като BusyBox и Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Изберете светла или тъмна тема в Настройки.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 показва всички прозорци и виртуални плотове.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L заключва екрана; PrtSc запазва екранна снимка в „Картини“.
+
+Manca meno di un minuto
+Остава по-малко от минута
+
+Manca circa un minuto
+Остава около минута
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Дискът „{}“ е променен: проверете го и го изберете отново.
+
+Il disco «{}» non c'è più.
+Дискът „{}“ вече го няма.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Дискът „{}“ е променен или го няма: проверете и изберете отново.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS сега работи {}. Инсталирайте го на диск на този компютър: ще стартира оттам, по-бързо, и вече няма да ви трябва {}.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Отнема няколко минути, после извадете {} и рестартирайте.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Нужен е диск с поне {}. Ще попитам, преди да го изтрия.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Ако изберете само да го изпробвате, никой диск не се пипа.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+От CD се инсталира системата от диска, без Firefox и Wine.
+
+Scegli il disco
+Изберете диска
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+На дискове със свободно място можете да го инсталирате до наличното.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Всичко на избрания диск ще бъде изтрито.
+
+Non trovo dischi su cui installare justOS
+Не са намерени дискове, на които да се инсталира justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Дискът, от който работи justOS ({}), не е показан тук. Свържете друг диск: ще се появи сам.
+
+{} dischi: scorri per vederli tutti
+{} диска: превъртете, за да видите всички
+
+Come installare justOS?
+Как да се инсталира justOS?
+
+Sul disco «{}» · {} · {}
+На диска „{}“ · {} · {}
+
+Accanto a quello che c'è
+До наличното
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Нищо не се изтрива: justOS отива в свободните {} на диска. При включване избирате коя система да стартира.
+
+Su tutto il disco
+На целия диск
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Дискът {}: всичко ще бъде изтрито и там ще остане само justOS.
+
+Consigliato
+Препоръчително
+
+Cancellare questo disco?
+Да се изтрие ли този диск?
+
+Questo disco {}.
+Този диск {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS отива в {} свободно място на диска, в свой дял: наличното не се пипа. При рестартиране се отваря justOS; след това компютърът стартира както винаги, а justOS се избира от менюто за зареждане (F12, F11 или Esc веднага след включване).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Ако продължите, всичко на този диск ще бъде изтрито завинаги: файлове, снимки, програми и други операционни системи. Не може да се възстанови.
+
+su «{}» · {}
+на „{}“ · {}
+
+Passo {} di {}
+Стъпка {} от {}
+
+Lo sapevi?
+Знаете ли, че?
+
+Non spegnere il computer e non togliere {}.
+Не изключвайте компютъра и не изваждайте {}.
+
+justOS è installato
+justOS е инсталиран
+
+il disco
+диска
+
+Togli {} e riavvia: si aprirà justOS.
+Извадете {} и рестартирайте: ще се отвори justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Извадете {} и рестартирайте: компютърът ще стартира от {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+След това компютърът стартира както винаги: за да стартирате justOS, изберете го от менюто за зареждане, което обикновено се отваря с F12, F11 или Esc веднага след включване.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Ако отново стартира {} или justOS не се намира, изберете {} от менюто за зареждане на компютъра: то обикновено се отваря с F12, F11 или Esc веднага след включване.
+
+L'installazione non è riuscita
+Инсталацията е неуспешна
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Наличното на диска не е пипнато. Можете да опитате отново.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Дискът {} е записан частично: съдържанието му е изгубено и в този вид няма да стартира. Можете да опитате отново.
+
+Sul disco non è stato scritto niente: è com'era prima.
+На диска не е записано нищо: той е както преди.
+
+Cancella e installa
+Изтрий и инсталирай
+
+Avanti
+Напред
+
+Prova senza installare
+Изпробване без инсталиране
+
+Continua a provare
+Продължи да пробваш
+
+Preparo il disco
+Подготовка на диска
+
+Copio il sistema
+Копиране на системата
+
+Copio le applicazioni
+Копиране на приложенията
+
+Verifico la copia
+Проверка на копието
+
+Ultimi ritocchi
+Последни щрихи
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: сектор {} не може да се прочете (грешка {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: сектор {} не може да се запише (грешка {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: дискът не потвърждава записа (грешка {})
+
+è vuoto
+е празен
+
+contiene dati che justOS non riconosce
+съдържа данни, които justOS не разпознава
+
+Windows (cifrato con BitLocker)
+Windows (шифрован с BitLocker)
+
+dati di justOS («{}»)
+данни на justOS („{}“)
+
+dati che justOS non riconosce
+данни, които justOS не разпознава
+
+contiene solo una partizione di avvio
+съдържа само дял за зареждане
+
+protetto da scrittura
+защитен от запис
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{}-байтови сектори: засега justOS се инсталира само на дискове със сектори от 512 байта
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS ще използва първите 2,2 TB от {} на диска
+
+Disco senza nome
+Диск без име
+
+l'immagine del sistema non ha un'intestazione valida
+образът на системата няма валидна заглавна част
+
+l'immagine del sistema è danneggiata
+образът на системата е повреден
+
+manca {}, che serve all'avvio sicuro
+липсва {}, което е нужно за Secure Boot
+
+i caricatori del disco di avvio non sono validi
+зареждащите програми на диска за зареждане не са валидни
+
+il disco di avvio non ha il caricatore BIOS di justOS
+дискът за зареждане няма BIOS зареждащата програма на justOS
+
+la partizione di avvio finisce prima
+дялът за зареждане свършва твърде рано
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} липсва: това копие на justOS не може да инсталира себе си
+
+{}: i caricatori non sono validi
+{}: зареждащите програми не са валидни
+
+il caricatore UEFI non è valido
+UEFI зареждащата програма не е валидна
+
+un'installazione è già in corso
+вече се изпълнява инсталация
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} не е диск, на който да се инсталира justOS (дискът на работещата система никога не е)
+
+{} non si può usare: {}
+{} не може да се използва: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: дискът е твърде малък: нужни са поне {}
+
+la partizione di avvio non ha posto
+в дяла за зареждане няма място
+
+non riesco a staccare il volume {}: dal disco: {}
+том {}: не може да се откачи от диска: {}
+
+inizio del disco
+началото на диска
+
+il disco è troppo piccolo
+дискът е твърде малък
+
+partizione di avvio
+дял за зареждане
+
+controllo della partizione di avvio
+проверка на дяла за зареждане
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+прочетената обратно BIOS зареждаща програма не съвпада: дискът има проблеми
+
+volume di sistema
+системен том
+
+il volume scritto non si rilegge
+записаният том не може да се прочете обратно
+
+{}: riletto non è una cartella
+{}: при обратно четене не е папка
+
+{}: il collegamento riletto non corrisponde
+{}: прочетената обратно връзка не съвпада
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: файлът, прочетен обратно от диска, не съвпада: дискът има проблеми
+
+controllo del volume
+проверка на тома
+
+il controllo del volume scritto ha trovato {} problemi
+проверката на записания том откри {} проблема
+
+non riesco ad avviare l'installazione
+инсталацията не може да започне
+
+il disco di avvio non ha la partizione EFI
+дискът за зареждане няма EFI дял
+
+la partizione EFI esce dal disco
+EFI дялът излиза извън диска
+
+nella partizione EFI manca {}
+{} липсва в EFI дяла
+
+{} non è valido
+{} не е валиден
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+таблицата на дяловете (GPT) на диска не е цяла: няма да я пипам
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+резервното копие на GPT не съвпада: първо го поправете с Windows (или програма за дялове)
+
+la GPT riletta non corrisponde: il disco ha problemi
+прочетената обратно GPT не съвпада: дискът има проблеми
+
+il disco è protetto da scrittura
+дискът е защитен от запис
+
+il disco ha settori da {} byte
+дискът има {}-байтови сектори
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+дискът няма EFI дял: съдържанието му не стартира в режим UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+на диска няма свободно място: освободете, като свиете дял (в Windows: Управление на дискове, „Свиване на том“)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+свободното място на диска е {}, нужни са поне {}: освободете, като свиете дял (в Windows: Управление на дискове, „Свиване на том“)
+
+{} non è un disco su cui installare justOS
+{} не е диск, на който да се инсталира justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+кодът за потвърждение за {} не е {}: дискът е променен или кодът е грешен
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS е стартиран в режим BIOS: рестартирайте и изберете UEFI записа на USB флашката
+
+la partizione EFI è sparita
+EFI дялът изчезна
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI дялът е отвъд 32-битовата граница на LBA
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: в EFI дяла има {} свободни, нужни са около {}
+
+la GPT del disco non ha più posti per una partizione
+в GPT на диска няма място за още дял
+
+lo spazio libero esce dal disco
+свободното място излиза извън диска
+
+controllo della partizione EFI
+проверка на EFI дяла
+
+{} non si ritrova nella partizione EFI
+{} не се намира отново в EFI дяла
+
+{}: la dimensione riletta non corrisponde
+{}: прочетеният обратно размер не съвпада
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+прочетената обратно UEFI зареждаща програма не съвпада: дискът има проблеми
+
+{} riletto non corrisponde: il disco ha problemi
+прочетеният обратно {} не съвпада: дискът има проблеми
+
+i caricatori BIOS riletti non corrispondono
+прочетените обратно BIOS зареждащи програми не съвпадат
+
+BOOT.CTL riletto non corrisponde
+прочетеният обратно BOOT.CTL не съвпада
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+прочетеният обратно системен слот не съвпада: дискът има проблеми
+
+tabella delle partizioni
+таблица на дяловете
+
+l'MBR riletto non corrisponde: il disco ha problemi
+прочетеният обратно MBR не съвпада: дискът има проблеми
+
+voce di avvio
+запис за зареждане
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS е инсталиран, но фърмуерът не прие записа за зареждане ({}): стартирайте го от менюто за зареждане на компютъра, като изберете файла {}
+
+il disco «{}» è stato scollegato durante l'installazione
+дискът „{}“ беше изключен по време на инсталацията
+
+{}: non è un nome 8.3
+{}: не е име 8.3
+
+la partizione di avvio è piena
+дялът за зареждане е пълен
+
+una partizione di avvio di {} MiB non può essere FAT16
+дял за зареждане от {} MiB не може да е FAT16
+
+troppi file nella partizione di avvio
+твърде много файлове в дяла за зареждане
+
+la partizione di avvio non è FAT
+дялът за зареждане не е FAT
+
+la partizione di avvio non è FAT16
+дялът за зареждане не е FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT на дяла за зареждане се зацикля
+
+la FAT della partizione di avvio è danneggiata
+FAT на дяла за зареждане е повредена
+
+un file della partizione di avvio ha meno dati della sua dimensione
+файл в дяла за зареждане има по-малко данни от размера си
+
+{} non c'è nella partizione di avvio
+{} липсва в дяла за зареждане
+
+{} è una cartella
+{} е папка
+
+{}: non è un nome breve FAT
+{}: не е кратко FAT име
+
+la partizione EFI non è FAT32
+EFI дялът не е FAT32
+
+la partizione EFI ha settori da {} byte
+EFI дялът има {}-байтови сектори
+
+la partizione EFI ha un settore di avvio non valido
+EFI дялът има невалиден сектор за зареждане
+
+la partizione EFI ha una catena di cluster che gira in tondo
+в EFI дяла има зациклена верига от клъстери
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+в EFI дяла няма достатъчно непрекъснато свободно място
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} вече е в EFI дяла, но не е папка
+
+{} c'è già nella partizione EFI
+{} вече е в EFI дяла
+
+la partizione EFI ha cartelle troppo annidate
+EFI дялът има твърде дълбоко вложени папки
+
+{}: errore del disco ({})
+{}: грешка на диска ({})
+
+non c'è il volume di sistema
+няма системен том
+
+il disco di sistema non c'è
+системният диск липсва
+
+il disco di sistema non ha settori da 512 byte
+системният диск няма 512-байтови сектори
+
+il disco di sistema non ha gli slot di justOS
+системният диск няма слотовете на justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL е повреден
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL не съответства на диска
+
+questo sistema non è partito da uno slot
+тази система не е стартирана от слот
+
+lo slot in uso non ha un'intestazione valida
+използваният слот няма валидна заглавна част
+
+lo slot in uso è più grande del suo spazio
+използваният слот е по-голям от мястото си
+
+lo slot in uso è danneggiato sul disco
+използваният слот е повреден на диска
+
+sto già cambiando gli slot di sistema
+системните слотове вече се променят
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+тази система не е стартирана от слот (CD или диск без слотове)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+тази версия все още е пробна: опитайте след няколко секунди
+
+non è un'immagine di sistema di justOS
+не е системен образ на justOS
+
+l'immagine di sistema è troncata
+системният образ е отрязан
+
+l'immagine di sistema è danneggiata
+системният образ е повреден
+
+l'immagine ({}) non entra nello slot ({})
+образът ({}) не се побира в слота ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+прочетеният обратно от диска слот не съвпада: дискът има проблеми
+
+l'intestazione dello slot non si rilegge
+заглавната част на слота не може да се прочете обратно
+
+non c'è nessun cambio in attesa
+няма чакаща промяна
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+тази версия все още е пробна: ако не работи, justOS се връща назад сам
+
+nell'altro slot non c'è una versione che ha funzionato
+в другия слот няма работеща версия
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Новата версия не стартира: justOS се върна към {}.
+
+Scegli la tastiera
+Изберете клавиатура
+
+Potrai cambiarla dopo nelle Impostazioni.
+Можете да я смените по-късно в Настройки.
+
+justOS cerca da solo la rete.
+justOS сам търси мрежата.
+
+Il tuo account
+Вашият акаунт
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Името се показва на работния плот. Паролата не е задължителна.
+
+Così il computer si chiama in casa e in rete.
+Как се казва компютърът у дома и в мрежата.
+
+Controlla che l'orologio sia giusto.
+Проверете дали часовникът е верен.
+
+Privacy e aggiornamenti
+Поверителност и обновявания
+
+Decidi che cosa può fare da solo.
+Решете какво може да прави сам.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Тема, размер, лента и тапет: можете да ги смените и по-късно.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Сдвоете телефона си: файлове, известия и обаждания на компютъра.
+
+Scegli i profili
+Изберете профили
+
+Anche più d'uno: i programmi si installano da soli.
+Може повече от един: програмите се инсталират сами.
+
+Aggiornamenti automatici
+Автоматични обновявания
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Приложенията се обновяват сами, без да ви питат всеки път.
+
+Un breve suono quando appare la scrivania.
+Кратък звук при появата на работния плот.
+
+Widget sulla scrivania
+Джаджи на работния плот
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Поздрав, календар и система; подреждайте ги от менюто на плота.
+
+Password debole: più lunga è meglio
+Слаба парола: по-дългата е по-добра
+
+Password discreta
+Средна парола
+
+Password buona
+Добра парола
+
+Nessuna risposta: il cavo è collegato?
+Няма отговор: включен ли е кабелът?
+
+Cerco la rete…
+Търсене на мрежата…
+
+Iniziamo
+Да започваме
+
+Inizia
+Начало
+
+Continua senza rete
+Продължи без мрежа
+
+Salta
+Пропусни
+
+Prepariamo il computer in pochi passi.
+Да настроим компютъра в няколко стъпки.
+
+Ci vuole meno di un minuto.
+Отнема по-малко от минута.
+
+Layout italiano
+Италианска подредба
+
+Prova a scrivere qui
+Опитайте да пишете тук
+
+Scrivi qualcosa
+Напишете нещо
+
+Ripeti la password
+Повторете паролата
+
+Senza password: chiunque può aprire il computer.
+Без парола: всеки може да отвори компютъра.
+
+Le password non coincidono.
+Паролите не съвпадат.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Букви без диакритични знаци, цифри и тирета. Вижда се от рутера, другите компютри и Linux програмите.
+
+Anno
+Година
+
+Ore
+Часове
+
+Minuti
+Минути
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Проверете часа: ако е грешен, поправете го с + и -. Часовата зона се сменя в Настройки.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Приложенията от Магазина виждат само своята папка: искат разрешение, когато им трябва повече (Настройки, Поверителност).
+
+Tutto pronto, {}!
+Всичко е готово, {}!
+
+Dispositivo
+Устройство
+
+Impostata
+Зададена
+
+Nessuna rete
+Няма мрежа
+
+Telefono
+Телефон
+
+Non abbinato
+Не е сдвоен
+
+Profili
+Профили
+
+Normali
+Нормални
+
+Resta in basso; le finestre si fermano sopra di lei.
+Стои долу; прозорците спират над него.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Отмества се под прозорец: връща се, когато показалецът е долу.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Телефонът търси компютъра в домашната мрежа: включете кабела и се върнете тук.
+
+Scrivi questo codice su «{}»
+Въведете този код на „{}“
+
+Così il telefono sa che è proprio questo computer.
+Така телефонът знае, че това наистина е компютърът.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Файловете, известията и обажданията от телефона пристигат тук.
+
+Apri JustOS Link sul telefono
+Отворете JustOS Link на телефона
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Докоснете „{}“ в списъка с компютри: тук ще се появи код.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Можете да го направите и по-късно от Настройки.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Профилите на диска не са намерени: има само основната система.
+
+Sempre incluso
+Винаги включено
+
+Niente da scaricare: è già tutto sul computer.
+Нищо за изтегляне: всичко вече е на компютъра.
+
+1 programma si installerà da solo, in sottofondo.
+1 програма ще се инсталира сама във фонов режим.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} програми ще се инсталират сами във фонов режим.
+
+{} Appena c'è la rete.
+{} Веднага щом има мрежа.
+
+Manca il driver, oppure il computer non ne ha una.
+Драйверът липсва или компютърът няма такова устройство.
+
+Nessuna connessione
+Няма връзка
+
+Internet funziona
+Интернет работи
+
+Rete locale soltanto
+Само локална мрежа
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Включете мрежов кабел или изберете Wi-Fi мрежа в Настройки.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Можете да продължите и без мрежа: свържете се по-късно.
+
+Configurazione
+Настройка
+
+Benvenuto
+Добре дошли
+
+Account
+Акаунт
+
+Profilo
+Профил
+
+Scrivi il tuo nome.
+Въведете името си.
+
+Le due password non sono uguali.
+Двете пароли не са еднакви.
+
+Dai un nome al computer.
+Дайте име на компютъра.
+
+Profili pronti
+Профилите са готови
+
+Un programma non si è installato
+Една програма не се инсталира
+
+{} programmi non si sono installati
+{} програми не се инсталираха
+
+Installo {} di {}
+Инсталиране {} от {}
+
+In attesa: {} di {}
+Изчакване: {} от {}
+
+manca il segno =
+липсва знакът =
+
+order non è un numero
+order не е число
+
+nome di pacchetto non valido: {}
+невалидно име на пакет: {}
+
+id {} già usato
+id {} вече се използва
+
+serve un solo profilo con required=yes
+нужен е точно един профил с required=yes
+
+Ricerca della rete…
+Търсене на мрежата…
+
+Verifica della password…
+Проверка на паролата…
+
+nome di rete non valido
+невалидно име на мрежа
+
+rete non trovata
+мрежата не е намерена
+
+serve la password
+нужна е парола
+
+tipo di rete non supportato
+типът мрежа не се поддържа
+
+rifiutato dal router (stato {})
+отказано от рутера (състояние {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi картата спря да работи
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi е изключен с клавиша на компютъра
+
+il router non risponde
+рутерът не отговаря
+
+disconnesso dal router (motivo {})
+прекъснато от рутера (причина {})
+
+il certificato del server non è quello atteso
+сертификатът на сървъра не е очакваният
+
+il server di autenticazione non risponde come dovrebbe
+сървърът за удостоверяване не отговаря както трябва
+
+un altro dispositivo audio è già collegato
+вече е свързано друго аудиоустройство
+
+il dispositivo non riceve audio (A2DP)
+устройството не приема аудио (A2DP)
+
+il dispositivo non apre lo stream audio
+устройството не отваря аудиопотока
+
+il dispositivo non elenca i suoi stream (codice {})
+устройството не изброява потоците си (код {})
+
+il dispositivo non apre lo stream (codice {})
+устройството не отваря потока (код {})
+
+il controller non si collega (codice {})
+контролерът не се свързва (код {})
+
+il dispositivo non risponde: è acceso e vicino?
+устройството не отговаря: включено ли е и наблизо ли е?
+
+collegamento non riuscito (codice {})
+неуспешна връзка (код {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+ключът е отхвърлен: устройството трябва да се сдвои отново
+
+associazione non riuscita (codice {})
+неуспешно сдвояване (код {})
+
+il dispositivo si è scollegato
+устройството прекъсна връзката
+
+cifratura non riuscita
+неуспешно шифроване
+
+il dispositivo non ha il servizio HID
+устройството няма HID услуга
+
+manca la mappa dei report HID
+липсва картата на HID отчетите
+
+mappa dei report illeggibile (codice {})
+нечетима карта на отчетите (код {})
+
+il dispositivo non manda input
+устройството не изпраща вход
+
+il dispositivo non apre il canale
+устройството не отваря канала
+
+il dispositivo rifiuta il canale
+устройството отхвърля канала
+
+il dispositivo non configura il canale
+устройството не конфигурира канала
+
+configurazione del canale rifiutata
+конфигурацията на канала е отхвърлена
+
+il controller non accetta la ricerca
+контролерът не приема търсенето
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth е зает с друга операция
+
+Bluetooth è spento
+Bluetooth е изключен
+
+indirizzo non valido
+невалиден адрес
+
+dispositivo non trovato: cercalo prima
+устройството не е намерено: първо го потърсете
+
+dispositivo non associato
+устройството не е сдвоено
+
+il dispositivo non risponde
+устройството не отговаря
+
+il dispositivo non vuole associarsi
+устройството не иска да се сдвои
+
+conferma non valida
+невалидно потвърждение
+
+il dispositivo non regge la sicurezza richiesta
+устройството не поддържа нужната защита
+
+il dispositivo ha già troppe associazioni
+устройството вече има твърде много сдвоявания
+
+i numeri non coincidono
+числата не съвпадат
+
+la crittografia non funziona su questo sistema
+криптографията не работи на тази система
+
+chiave pubblica non valida
+невалиден публичен ключ
+
+verifica della chiave non riuscita
+неуспешна проверка на ключа
+
+il dispositivo non dà una chiave
+устройството не дава ключ
+
+cifratura non riuscita (codice {})
+неуспешно шифроване (код {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+няма ключ: устройството трябва да се сдвои отново
+
+Password
+Парола
+
+Router
+Рутер
+
+Monitor
+Монитор
+
+Privacy
+Поверителност
+
+Emoji
+Емоджи
+
+Bus
+Шина
+
+Audio
+Аудио
+
+Thread
+Нишки
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Клавишни комбинации
+
+Mac
+Mac
+
+richiesta sconosciuta
+неизвестна заявка
+
+scarico {}%
+изтегляне {}%
+
+{}: solo indirizzi http e https
+{}: само адреси http и https
+
+archivio sconosciuto
+неизвестен архив
+
+nessuno stream SBC libero sul dispositivo
+няма свободен SBC поток на устройството
+
+configurazione audio rifiutata (codice {})
+аудиоконфигурацията е отхвърлена (код {})
+
+collegamento audio perso
+аудиовръзката е изгубена
+
+Cuffie Bluetooth
+Bluetooth слушалки
+
+autenticazione rifiutata (codice {})
+удостоверяването е отказано (код {})
+
+tempo scaduto
+времето изтече
+
+cifratura rifiutata (codice {})
+шифроването е отказано (код {})
+
+collegamento perso
+връзката е изгубена
+
+tastiera e mouse
+клавиатура и мишка
+
+cuffie o cassa
+слушалки или тонколона
+
+nessun adattatore Bluetooth
+няма Bluetooth адаптер
+
+risposta inattesa ({})
+неочакван отговор ({})
+
+codice sbagliato
+грешен код
+
+associazione rifiutata (codice {})
+сдвояването е отказано (код {})
+
+chiave troppo corta
+твърде къс ключ
+
+associazione annullata
+сдвояването е отменено
+
+cifratura: tempo scaduto
+шифроване: времето изтече
+
+nessun telefono connesso
+няма свързан телефон
+
+{} inviato
+{} е изпратено
+
+{} ({} libera)
+{} ({} свободни)
+
+Batteria {}%{}
+Батерия {}%{}
+
+, collegata
+, включена в мрежата
+
+Attivo (UEFI Secure Boot)
+Включено (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nУстройство: {}\n
+
+senza driver
+без драйвер
+
+Versione {}
+Версия {}
+
+Dispositivo: {}
+Устройство: {}
+
+ · sola lettura
+ · само за четене
+
+{} dispositivi, 1 senza driver
+{} устройства, 1 без драйвер
+
+{} dispositivi, {} senza driver
+{} устройства, {} без драйвер
+
+Nessun driver: {}
+Без драйвер: {}
+
+Driver: {}
+Драйвер: {}
+
+Controllo…
+Проверка…
+
+Installa {}
+Инсталиране на {}
+
+Scarico… {}%
+Изтегляне… {}%
+
+Installo… {}%
+Инсталиране… {}%
+
+justOS {}, funzionante
+justOS {}, работи
+
+Associare {}?
+Да се сдвои ли {}?
+
+I calcoli fatti compaiono qui:
+Тук се появяват изчисленията ви:
+
+Aggiungi (M+)
+Добавяне (M+)
+
+Sottrai (M−)
+Изваждане (M−)
+
+Richiama (MR)
+Извикване (MR)
+
+Santo Stefano
+Стефановден
+
+{} alle {}
+{} в {}
+
+altri {}
+още {}
+
+stessa ora
+по същото време
+
+tra {} min
+след {} мин
+
+tra {} h
+след {} ч
+
+tra {} h {} min
+след {} ч {} мин
+
+Qui · {}
+Тук · {}
+
+Posticipa ({} min)
+Отлагане ({} мин)
+
+Fermo · {} giri
+Спрян · {} обиколки
+
+I giri compaiono qui (L o Invio mentre corre).
+Обиколките се появяват тук (L или Enter, докато тече).
+
+Giro {}
+Обиколка {}
+
+Suona alle {}:{}
+Звъни в {}:{}
+
+Scegli quanto e premi Avvia
+Изберете колко и натиснете „Старт“
+
+Altro: 7:30, 90 o 1:15:00
+Друго: 7:30, 90 или 1:15:00
+
+nessuna rete
+няма мрежа
+
+ · batteria {}%{}
+ · батерия {}%{}
+
+{} (aggiornato)
+{} (обновено)
+
+Configuro…
+Конфигуриране…
+
+Leggo i pacchetti…
+Четене на пакетите…
+
+altri pacchetti
+други пакети
+
+Memoria insufficiente.
+Недостатъчно памет.
+
+Preparo…
+Подготовка…
+
+Installare «{}»?
+Да се инсталира ли „{}“?
+
+Versione {} · occupa {}
+Версия {} · заема {}
+
+Rimovibile (USB)
+Преносим (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · дялове: {}
+
+{}: espulso, puoi scollegarlo
+{}: изваден, можете да го изключите
+
+Documento PDF
+PDF документ
+
+Programma Windows
+Windows програма
+
+Pacchetto Debian
+Пакет на Debian
+
+Invio apre · Spazio chiude
+Enter отваря · Space затваря
+
+Cerco…
+Търсене…
+
+{} trovati…
+Намерени: {}…
+
+1 risultato
+1 резултат
+
+{} risultati
+{} резултата
+
+1 elemento
+1 елемент
+
+{} elementi
+{} елемента
+
+Installazione finita.
+Инсталацията приключи.
+
+{} app · {} programmi
+{} приложения · {} програми
+
+{} app aperte · {} programmi · {} thread
+{} отворени приложения · {} програми · {} нишки
+
+1 disco
+1 диск
+
+{} dischi
+{} диска
+
+Terminare «{}»?
+Да се прекрати ли „{}“?
+
+1 minuto
+1 минута
+
+{} ore e {} minuti
+{} часа и {} минути
+
+{} minuti
+{} минути
+
+Nessun brano contiene «{}».
+Никоя песен не съдържа „{}“.
+
+Ultimi 7 giorni
+Последните 7 дни
+
+Ultimi 30 giorni
+Последните 30 дни
+
+Nessuna nota contiene «{}».
+Никоя бележка не съдържа „{}“.
+
+Salvataggio…
+Запазване…
+
+Eliminare «{}»?
+Да се изтрие ли „{}“?
+
+Salvato: {}
+Запазено: {}
+
+ — modificato
+ — редактиран
+
+{} × {} pixel
+{} × {} пиксела
+
+Aggiunta alle Preferite
+Добавено към любими
+
+Tolta dalle Preferite
+Премахнато от любими
+
+1 foto
+1 снимка
+
+{} foto
+{} снимки
+
+Immagine {}
+Изображение {}
+
+Indirizzo IP
+IP адрес
+
+Rete e Wi-Fi
+Мрежа и Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Не е намерен Wi-Fi адаптер.
+
+Connessa · {}
+Свързана · {}
+
+{} · conosciuta
+{} · позната
+
+Nessuna scheda audio trovata.
+Не е намерена звукова карта.
+
+Scarico justOS {}
+Изтегляне на justOS {}
+
+Installo justOS {}
+Инсталиране на justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Не е намерен Bluetooth адаптер.
+
+Nessun dispositivo.
+Няма устройства.
+
+Quelli associati e quelli trovati compaiono qui.
+Тук се появяват сдвоените и откритите устройства.
+
+Nessuna app l'ha chiesto.
+Никое приложение не го е поискало.
+
+Monitor {}
+Монитор {}
+
+Spengo…
+Изключване…
+
+Accendo…
+Включване…
+
+Trovati {} dispositivi
+Намерени са {} устройства
+
+Associo…
+Сдвояване…
+
+Collego…
+Свързване…
+
+Scollego…
+Прекъсване на връзката…
+
+Dimentico…
+Забравяне…
+
+Nessuna impostazione trovata.
+Не са намерени настройки.
+
+1 completato
+1 завършено
+
+{} completati
+{} завършени
+
+Tra 7 giorni
+След 7 дни
+
+Processore, memoria, versione
+Процесор, памет, версия
+
+oggi alle {}:{}
+днес в {}:{}
+
+{}/{} alle {}:{}
+{}/{} в {}:{}
+
+{} installata
+{} е инсталирано
+
+Ultimo controllo: {}
+Последна проверка: {}
+
+Versione {} (prima {})
+Версия {} (преди {})
+
+Scarico…
+Изтегляне…
+
+{} rimossa
+{} е премахнато
+
+Ultima versione {}
+Последна версия {}
+
+Vuoi installarla?
+Искате ли да го инсталирате?
+
+justOS e justScript
+justOS и justScript
+
+Scrivi qui…
+Пишете тук…
+
+Senza titolo.txt
+Без заглавие.txt
+
+1 sostituzione
+1 замяна
+
+{} sostituzioni
+{} замени
+
+{} trovati
+Намерени: {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Ред {}, колона {} · {} {} · {} {} · {} {}
+
+Trova…
+Търсене…
+
+Sostituisci…
+Замяна…
+
+{} — modificato
+{} — редактиран
+
+Immagine PNG
+PNG изображение
+
+Immagine JPEG
+JPEG изображение
+
+Immagine GIF
+GIF изображение
+
+Immagine QOI
+QOI изображение
+
+{} × {} pixel · 
+{} × {} пиксела · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Task Manager (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+История на клипборда (Win+V)
+
+Programmi .exe
+Програми .exe
+
+Dischi NTFS e chiavette
+NTFS дискове и USB флашки
+
+sito web
+уебсайт
+
+memoria insufficiente
+недостатъчно памет
+
+circa 1 minuto
+около 1 минута
+
+circa {} minuti
+около {} минути
+
+1 elemento eliminato.
+Изтрит е 1 елемент.
+
+{} elementi eliminati.
+Изтрити са {} елемента.
+
+Modifica i widget…
+Редактиране на джаджите…
+
+Just+Sinistra, Destra
+Just+Наляво, Надясно
+
+Ingrandisci, ripristina
+Максимизиране, възстановяване
+
+Negozio…
+Магазин…
+
+Desktop e finestre (F3)
+Плотове и прозорци (F3)
+
+Riavvia…
+Рестартиране…
+
+Spegni…
+Изключване…
+
+{} righe
+{} реда
+
+Invio incolla · Canc toglie
+Enter поставя · Del премахва
+
+{} copiato negli appunti.
+{} е копирано в клипборда.
+
+1 app
+1 приложение
+
+{} app
+{} приложения
+
+1 notifica · {}
+1 известие · {}
+
+{} notifiche · {}
+{} известия · {}
+
+PIN errato
+Грешен PIN
+
+1 notifica
+1 известие
+
+{} notifiche
+{} известия
+
+I miei dispositivi
+Моите устройства
+
+Nessun adattatore Wi-Fi
+Няма Wi-Fi адаптер
+
+Nessun adattatore Bluetooth
+Няма Bluetooth адаптер
+
+Aggiorno i programmi Windows
+Обновяване на Windows програмите
+
+Preparo i programmi Windows
+Подготовка на Windows програмите
+
+«{}» e altri {}
+„{}“ и още {}
+
+Puoi riprovare ({})
+Можете да опитате отново ({})
+
+Annullo…
+Отказване…
+
+Ultimi ritocchi…
+Последни щрихи…
+
+{} rimasti
+Остават {}
+
+Verso {}
+До {}
+
+Sveglia · {}
+Аларма · {}
+
+Posticipa (9 min)
+Отлагане (9 мин)
+
+Chiavetta · {}
+USB флашка · {}
+
+1 aggiornamento
+1 обновяване
+
+{} aggiornamenti
+{} обновявания
+
+Liberi {}
+Свободни {}
+
+{} espulsa
+{} е изваден
+
+Ora puoi scollegarla.
+Вече можете да го изключите.
+
+Rete {}
+Мрежа {}
+
+{} liberi
+{} свободни
+
+Altre {}
+Още {}
+
+I prossimi eventi
+Предстоящи събития
+
+dalla chiavetta USB
+от USB флашката
+
+dalla chiavetta
+от USB флашката
+
+dalla scheda
+от картата
+
+nessuna partizione
+няма дялове
+
+1 partizione
+1 дял
+
+{} partizioni
+{} дяла
+
+Mancano circa {} minuti
+Остават около {} минути
+
+scheda SD
+SD карта
+
+Installa justOS sul computer
+Инсталиране на justOS на компютъра
+
+{} · {} · {} liberi
+{} · {} · {} свободни
+
+Installare accanto?
+Да се инсталира ли до наличното?
+
+Installo justOS
+Инсталиране на justOS
+
+Installa justOS
+Инсталирай justOS
+
+Rete cablata {}
+Кабелна мрежа {}
+
+Rete cablata · {}
+Кабелна мрежа · {}
+
+Connesso · indirizzo {} (DHCP)
+Свързано · адрес {} (DHCP)
+
+Lingua: Italiano
+Език: Български
+
+Password (facoltativa)
+Парола (по избор)
+
+Sfondo · {}
+Тапет · {}
+
+Controllo Internet…
+Проверка на интернет…
+
+partizione EFI
+EFI дял
+
+{}: percorso vuoto
+{}: празен път
+
+swap Linux
+Linux swap
+
+dati ({} «{}»)
+данни ({} „{}“)
+
+dati ({})
+данни ({})
+
+contiene {}
+съдържа {}
+
+contiene {} e {}
+съдържа {} и {}
+
+troppo piccolo: servono almeno {}
+твърде малък: нужни са поне {}
+
+caricatore BIOS
+BIOS зареждаща програма
+
+Connessione…
+Свързване…
+
+atteso {}
+очаквано {}
+
+inviarti notifiche
+да ви изпраща известия
+
+Disco {}:
+Диск {}:
+
+GitHub ha risposto {}
+GitHub отговори {}
+
+riga {}: {}
+ред {}: {}
+
+{} senza valore
+{} без стойност
+
+{} ripetuto
+{} е повторен
+
+order ripetuto
+order е повторен
+
+required ripetuto
+required е повторен
+
+funzione sconosciuta: {}
+неизвестна функция: {}
+
+chiave sconosciuta: {}
+неизвестен ключ: {}
+
+manca {}
+{} липсва
+
+password errata
+грешна парола
+
+segnale perso
+сигналът е изгубен
+
+Lingua
+Език
+
+Menu, finestre e app di justOS
+Менюта, прозорци и приложения на justOS
+
+Lingua cambiata
+Езикът е сменен
+
+\nDischi:\n
+\nДискове:\n
+
+\nDispositivi:\n
+\nУстройства:\n
+
+Chiedo a GitHub l'ultima versione.
+Питам GitHub за последната версия.
+
+Torna a Privacy
+Назад към „Поверителност“
+
+Programmi Linux e Windows dai progetti open source
+Linux и Windows програми от проекти с отворен код
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} байта
+
+required vale yes o no
+required трябва да е yes или no
+
+Salvata in Immagini › Rullino
+Запазено в „Картини“ › „Албум на камерата“
+
+In corso · {} giri
+Тече · {} обиколки
+
+ in carica
+ зарежда се
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Сложете изображения (PNG, JPEG, GIF, QOI) в „Картини“, „Работен плот“ или „Изтегляния“.
+
+In rete: {}
+В мрежата: {}
+
+Salvata in Musica › Registrazioni
+Запазено в „Музика“ › „Записи“
+
+Installazione in corso…
+Инсталиране…
+
+Riavvia in Windows
+Рестартиране в Windows
+
+1 in pausa
+1 на пауза
+
+In pausa · {}
+На пауза · {}
+
+in carica
+зарежда се
+
+Benvenuto in justOS
+Добре дошли в justOS
+
+Nome in rete: {}
+Име в мрежата: {}
+
+connessa
+свързана
+
+assente
+няма
+
+Layout tedesco
+Немска подредба
+
+Condividi
+Споделяне
+
+In attesa…
+Изчакване…
+
+Da accettare
+За приемане
+
+Invio…
+Изпращане…
+
+Inviato
+Изпратено
+
+Ricevuto
+Получено
+
+Rifiutato
+Отказано
+
+Nessuna rete: collegati a una rete per condividere
+Няма мрежа: свържете се с мрежа, за да споделяте
+
+Visibile come
+Видим като
+
+Nascosto: gli altri non vedono questo computer
+Скрит: другите не виждат този компютър
+
+Scegli un file, poi un dispositivo. O il contrario.
+Изберете файл, после устройство. Или обратно.
+
+Scegli file
+Избор на файл
+
+{} file pronti da inviare
+{} файла, готови за изпращане
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Търсене на устройства наблизо… Отворете JustShare на телефона или на друг компютър с justOS в същата мрежа.
+
+Computer
+Компютър
+
+Testo
+Текст
+
+Codice {} {}
+Код {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare за Android и браузър: share.justapps.it
+
+vuole condividere un testo
+иска да сподели текст
+
+vuole condividere un file
+иска да сподели файл
+
+vuole condividere {} file
+иска да сподели {} файла
+
+e altri {}
+и още {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Приемете само ако другото устройство показва същия код. Файловете отиват в „Изтегляния“.
+
+Rifiuta
+Отказ
+
+Accetta
+Приемане
+
+VICINI
+НАБЛИЗО
+
+TRASFERIMENTI
+ПРЕХВЪРЛЯНИЯ
+
+{} vuole inviarti {}
+{} иска да ви изпрати {}
+
+{} da {} è in Scaricati
+{} от {} е в „Изтегляния“
+
+{} file da {} sono in Scaricati
+{} файла от {} са в „Изтегляния“
+
+Testo da {} copiato negli appunti
+Текст от {} е копиран в клипборда
+
+annullato
+отменено
+
+interrotto
+прекъснато
+
+non raggiungibile
+недостъпно
+
+Cambia
+Промяна
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+За да върнете Firefox: deb get firefox-esr в Терминала
+
+Ricevuto {} in Scaricati
+Получен {} в „Изтегляния“
+
+Layout persiano
+Персийска подредба
+
+Tastiera persiana
+Персийска клавиатура
+
+Tastiera inglese
+Английска клавиатура
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Пишете с латински букви: Alt+Shift връща персийския
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Пишете на персийски: Alt+Shift превключва на латиница
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+дискът има дялове от стар тип (MBR), не GPT
+
+altri dati
+други данни
+
+Accanto a quello che c'è: non si può
+До наличното: не е възможно
+
+Resta com'è: {}
+Остава както е: {}
+
+justOS prende {} di spazio libero
+justOS заема {} свободно място
+
+Linux (cifrato con LUKS)
+Linux (шифрован с LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD или Linux (ZFS)
+
+Converti
+Конвертиране
+
+Azioni
+Действия
+
+Dimezza
+Намаляване наполовина
+
+Specchia
+Огледално
+
+Bianco e nero
+Черно-бяло
+
+Quadrata
+Квадрат
+
+Estrai
+Извличане
+
+Comprimi
+Компресиране
+
+Copia percorso
+Копиране на пътя
+
+compressa
+компресирана
+
+ruotata
+завъртяна
+
+specchiata
+огледална
+
+quadrata
+квадратна
+
+bianco e nero
+черно-бяла
+
+dimezzata
+намалена наполовина
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Натиснете Shift за конвертиране, Ctrl за инструменти, Alt за действия
+
+Niente per questi file
+Нищо за тези файлове
+
+Percorso copiato
+Пътят е копиран
+
+Non c'è abbastanza memoria.
+Няма достатъчно памет.
+
+il file non c'è più
+файлът вече не съществува
+
+{} è nel cestino.
+{} е в кошчето.
+
+{} elementi sono nel cestino.
+{} елемента са в кошчето.
+
+{} ha una copia accanto.
+{} има копие до него.
+
+{} copie accanto agli originali.
+{} копия до оригиналите.
+
+Fatto: {}
+Готово: {}
+
+Fatti {} file.
+Създадени са {} файла.
+
+l'audio non si legge
+звукът не може да се прочете
+
+è troppo lungo per la memoria libera
+твърде е дълъг за свободната памет
+
+il volume è già al massimo
+вече е на максимална сила
+
+non c'è testo da leggere
+няма текст за четене
+
+è già compatta così
+вече е възможно най-малък
+
+la foto è troppo grande
+снимката е твърде голяма
+
+la foto non si legge, o è troppo grande
+снимката не може да се прочете или е твърде голяма
+
+è troppo grande per la memoria libera
+твърде голям е за свободната памет
+
+ci sono troppe cartelle una dentro l'altra
+има твърде много вложени една в друга папки
+
+non è un archivio che si legge, o è troppo grande
+не е архив, който може да се прочете, или е твърде голям
+
+Volume al massimo
+Максимална сила
+
+Crea una copia
+Създаване на копие
+
+ora
+сега
+
+Troppe schede aperte
+Твърде много отворени раздели
+
+Un programma è in corso: chiudi ancora per fermarlo
+Изпълнява се програма: затворете отново, за да я спрете
+
+Nuovo file
+Нов файл
+
+Serve un browser: Point è nel Negozio.
+Нужен е браузър: Point е в Магазина.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Поставете magnet връзка или търсете свободни филми, музика и книги
+
+La ricerca non risponde.
+Търсенето не отговаря.
+
+La ricerca risponde con l'errore {}.
+Търсенето отговаря с грешка {}.
+
+La ricerca non risponde: {}
+Търсенето не отговаря: {}
+
+Cerco chi ce l'ha… · {} connessi
+Търсене кой го има… · {} свързани
+
+Controllo i file · {}
+Проверка на файловете · {}
+
+ · {} min
+ · {} мин
+
+ · {} ore
+ · {} часа
+
+Finito · {}
+Приключено · {}
+
+Nessun download
+Няма изтегляния
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Поставете magnet връзка или отворете .torrent файл: файловете отиват в „Изтегляния“.
+
+Libro
+Книга
+
+Programma
+Програма
+
+Scarica
+Изтегли
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Търсенето е в Internet Archive – библиотека със свободни произведения.
+
+Apri Scaricati
+Отвори „Изтегляния“
+
+Torna ai download
+Назад към изтеглянията
+
+Dall'Internet Archive: materiale libero, per nome.
+От Internet Archive: свободни произведения по име.
+
+Scarica solo ciò che hai il diritto di avere.
+Изтегляйте само това, за което имате право.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point е браузърът на justOS: лек и без реклами. Firefox е в Магазина.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Пълният браузър за сайтове, които изискват JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR отваря всеки сайт: видео, поща, банки. По-тежък е от Point, браузъра на justOS: ползвайте го за сайтовете, които Point не може да покаже. За да отваряте и връзки с Firefox: Настройки › Приложения по подразбиране.
+
+Apre i programmi per Windows (.exe e .msi).
+Отваря програми за Windows (.exe и .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+С Wine двойно щракване върху .exe или .msi файл отваря програмата или инсталатора ѝ. Това е Wine на Debian само за 64-битови програми: някои големи програми не стартират, а 3D игрите са бавни.
+
+Un disegno al volo, o due frecce su una schermata.
+Бърза скица или две стрелки върху екранна снимка.
+
+Sfoglia, ordina e ritocca le foto.
+Разглеждайте, подреждайте и ретуширайте снимки.
+
+Sviluppa le foto RAW, come Lightroom.
+Проявявайте RAW снимки, като в Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable каталогизира и проявява RAW снимки, без да пипа оригиналите. Изисква компютър с поне 4 GB памет.
+
+Lo sviluppo dei RAW, nei dettagli.
+Проявяване на RAW до най-малките детайли.
+
+Sceglie un colore e ne dà il codice.
+Изберете цвят и вземете кода му.
+
+Guarda, confronta e gestisce i caratteri.
+Разглеждайте, сравнявайте и управлявайте шрифтове.
+
+Scrive documenti, leggerissimo.
+Пише документи, много лека.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord пише писма и документи и отваря файлове .doc и .odt на компютри, за които LibreOffice е твърде тежък.
+
+La contabilità di casa o di una piccola impresa.
+Счетоводството на домакинство или малка фирма.
+
+Le spese di casa, con grafici chiari.
+Домашните разходи с ясни диаграми.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank записва приходите и разходите и показва къде отиват парите. Внася файлове от банката (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Свързани помежду си бележки, като уики.
+
+Unisce, divide e riordina i PDF.
+Обединява, разделя и пренарежда PDF.
+
+L'albero genealogico di famiglia.
+Родословното дърво.
+
+La posta elettronica, veloce e leggera.
+Електронна поща, бърза и лека.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail чете IMAP и POP пощенски кутии и стартира мигновено, дори на стари компютри.
+
+Le notizie dei siti che segui (RSS).
+Новини от сайтовете, които следите (RSS).
+
+Sistema titoli e copertine della musica.
+Оправя заглавията и обложките на музиката.
+
+Converte la musica in un altro formato.
+Конвертира музика в друг формат.
+
+Confronta file e cartelle, fianco a fianco.
+Сравнява файлове и папки един до друг.
+
+Guarda e cambia i byte di un file.
+Преглежда и променя байтовете на файл.
+
+La storia di un progetto Git, a colori.
+Историята на Git проект, в цвят.
+
+Apre e modifica i database SQLite.
+Отваря и редактира бази данни SQLite.
+
+Il sudoku, da facile a molto difficile.
+Судоку, от лесно до много трудно.
+
+Il campo minato.
+Минно поле.
+
+Il solitario con le tessere del mahjong.
+Пасианс с плочки маджонг.
+
+Gli scacchi, contro il computer o un amico.
+Шах срещу компютъра или приятел.
+
+I blocchi che cadono.
+Падащите блокчета.
+
+Il serpente che mangia e cresce.
+Змията, която яде и расте.
+
+Forza quattro.
+Четири в редица.
+
+Il Reversi (Othello).
+Реверси (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Местете блоковете и освободете правилния.
+
+Svuota la tavola a gruppi di colore.
+Изчистете дъската по групи цветове.
+
+Le versioni del tuo codice.
+Версиите на кода ви.
+
+Il linguaggio Python 3.
+Езикът Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript извън браузъра, с npm.
+
+I compilatori C e C++.
+Компилаторите за C и C++.
+
+Il linguaggio Go.
+Езикът Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Езикът Rust, същият като на justOS.
+
+Il linguaggio Ruby.
+Езикът Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Езикът PHP, с малък сървър.
+
+Un database in un solo file.
+База данни в един файл.
+
+L'editor Vim, rifatto.
+Редакторът Vim, преработен.
+
+Processi e memoria, nel Terminale.
+Процеси и памет в Терминала.
+
+Più terminali in uno.
+Няколко терминала в един.
+
+Due cartelle affiancate, nel Terminale.
+Две папки една до друга в Терминала.
+
+Apre e crea archivi 7z, zip e molti altri.
+Отваря и създава 7z, zip и много други архиви.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+В Терминала: 7z x archive.7z го отваря, 7z a new.7z folder го създава.
+
+Copia solo ciò che è cambiato.
+Копира само промененото.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF от Терминала: обединяване, разделяне, премахване на паролата.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Пример: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Чете текста в изображения (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Пример: tesseract photo.png text -l ita записва казаното на снимката в text.txt.
+
+I dati nascosti nelle foto.
+Скритите данни в снимките.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg показва камерата, датата и мястото; exiftool -all= photo.jpg ги премахва.
+
+Scarica video e audio da molti siti.
+Изтегля видео и аудио от много сайтове.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Пример: yt-dlp адрес. Изтегляйте само това, за което имате право.
+
+Cosa c'è sulla tua rete.
+Какво има в мрежата ви.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap изброява компютри и отворени портове. Ползвайте го само в свои мрежи или с разрешение.
+
+Entra in un altro computer (SSH).
+Влиза в друг компютър (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh име@компютър отваря терминал на друг компютър; scp копира файлове там.
+
+Il tuo computer in una schermata.
+Компютърът ви на един екран.
+
+La pioggia di Matrix nel Terminale.
+Дъждът от „Матрицата“ в Терминала.
+
+Il browser di justOS: leggero e senza pubblicità.
+Браузърът на justOS: лек и без реклами.
+
+Crea
+Създай
+
+Metti
+Добави
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Плъзнете джаджа, за да я преместите на плота. Тук създавате своя: текст, обратно броене, файл, часът.
+
+Calendario, sistema, note e i tuoi
+Календар, система, бележки и вашите
+
+Nuovo widget
+Нова джаджа
+
+Cosa mostra
+Какво показва
+
+Il testo in grande
+Едрият текст
+
+Il giorno: 30/6/2027
+Денят: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Файлът: /home/Documenti/lista.txt
+
+Simbolo
+Символ
+
+Un clic apre
+Щракване отваря
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Приложение, адрес или файл. Празно: нищо
+
+Il widget non si può scrivere sul disco
+Джаджата не може да се запише на диска
+
+Vacanze
+Ваканция
+
+calendario
+календар
+
+Data
+Дата
+
+Conto alla rovescia
+Обратно броене
+
+File di testo
+Текстов файл
+
+Scrivi il testo da mostrare
+Напишете текста за показване
+
+Scrivi una data, per esempio 30/6/2027
+Напишете дата, например 30/6/2027
+
+Questo file non c'è
+Този файл не съществува
+
+giorno che manca
+оставащ ден
+
+giorni che mancano
+оставащи дни
+
+giorno passato
+изминал ден
+
+giorni passati
+изминали дни
+
+di memoria in uso
+памет се използва
+
+liberi
+свободни
+
+Creato da te
+Създадено от вас
+
+Non c'è un'app che si chiama {}
+Няма приложение с име {}
+
+dice a un SSD quali blocchi sono liberi
+казва на SSD кои блокове са свободни
+
+Fa parte di justOS: non si può eliminare.
+Част е от justOS: не може да се премахне.
+
+«{}» è aperta: chiudila e riprova.
+„{}“ е отворено: затворете го и опитайте отново.
+
+Non disinstallata: {}
+Не е деинсталирано: {}
+
+Disinstallata, con {} di dati.
+Деинсталирано, с {} данни.
+
+Disinstallata.
+Деинсталирано.
+
+Si apre il suo programma di disinstallazione.
+Отваря се собственият му деинсталатор.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Прекият път е премахнат: файловете му са още на диск C: на Wine.
+
+Elimina app
+Изтриване на приложението
+
+Spostare «{}» nel Cestino?
+Да се премести ли „{}“ в кошчето?
+
+Spostare {} app nel Cestino?
+Да се преместят ли {} приложения в кошчето?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Деинсталира се, когато изпразните кошчето. Дотогава можете да го възстановите.
+
+Elimina anche i suoi dati
+Изтрий и данните му
+
+Impostazioni, salvataggi e cache
+Настройки, записи и кеш
+
+Nessun dato trovato
+Не са намерени данни
+
+Impostazioni, salvataggi e cache: {}
+Настройки, записи и кеш: {}
+
+Questa app non è più installata.
+Това приложение вече не е инсталирано.
+
+Conferma nella finestra che si è aperta.
+Потвърдете в отворилия се прозорец.
+
+Rimetti a posto
+Връщане на място
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Изтегляне с BitTorrent: magnet връзки и .torrent файлове.
+
+Per aprirlo, installa Torrent dal Negozio.
+За да отворите това, инсталирайте Torrent от Магазина.
+
+I siti vedono questo PC come
+Сайтовете виждат този PC като
+
+Dal prossimo avvio del browser
+От следващото стартиране на браузъра
+
+Cerca o indirizzo
+Търсене или адрес
+
+Ricarica
+Презареждане
+
+Segnalibro
+Отметка
+
+Segnalibri
+Отметки
+
+Apri con un altro browser
+Отваряне в друг браузър
+
+Schede
+Раздели
+
+Chiudi scheda
+Затваряне на раздела
+
+Elementi bloccati: {}
+Блокирани елементи: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Лекият уеб: рекламите се блокират, преди да се заредят.
+
+Nessun segnalibro
+Още няма отметки
+
+Apri una pagina e premi la stella.
+Отворете страница и натиснете звездата.
+
+Nessuna pagina visitata
+Още няма посетени страници
+
+Cancella cronologia
+Изчистване на историята
+
+Mostra altro
+Покажи още
+
+Mostra tutto
+Покажи всичко
+
+Esegue gli script delle pagine
+Изпълнява скриптовете на страниците
+
+JavaScript non è disponibile su questo sistema.
+JavaScript не е достъпен на тази система.
+
+Estensioni
+Разширения
+
+Blocco pubblicità
+Блокиране на реклами
+
+Pubblicità, tracciamento e avvisi sui cookie
+Реклами, тракери и банери за бисквитки
+
+Aggiungi le tue in {}
+Добавете свои в {}
+
+Caricamento…
+Зареждане…
+
+Impossibile aprire la pagina
+Страницата не може да се отвори
+
+È un file, non una pagina.
+Това е файл, не страница.
+
+Salva in Scaricati
+Запазване в „Изтегляния“
+
+Salvato in Scaricati: {}
+Запазено в „Изтегляния“: {}
+
+Cerca nella pagina
+Търсене в страницата
+
+Solo il testo
+Само текст
+
+Tutta la pagina
+Цялата страница
+
+Risultati: {}
+Резултати: {}
+
+Niente da leggere
+Няма нищо за четене
+
+Questa pagina non ha testo da leggere.
+Тази страница няма четим текст.
+
+Il server ha risposto con l'errore {}.
+Сървърът отговори с грешка {}.
+
+Point non apre i link {}:
+Point не отваря връзки {}:
+
+Schede in alto
+Раздели отгоре
+
+Schede di lato
+Раздели отстрани
+
+In una riga sopra la pagina, non nella barra laterale
+В редица над страницата, не в страничната лента
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Компютърът го вижда, но не отговаря при четене. Опитайте друг порт.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Компютърът го вижда, но на него няма формат, познат на justOS.
+
+Barra laterale
+Странична лента
+
+Hello
+Здравейте
+
+giorno {} di 365
+ден {} от 365
+
+Mancano
+Остават
+
+{} giorni
+{} дни
+
+Messaggio
+Съобщение
+
+Riapri la scheda chiusa
+Отваряне на затворения раздел
+
+Salva la pagina
+Запазване на страницата
+
+Trova nella pagina
+Търсене в страницата
+
+Vista lettura
+Изглед за четене
+
+Rimpicciolisci
+Намаляване
+
+Pagina iniziale
+Начална страница
+
+Impostazioni di Point
+Настройки на Point
+
+Ci sono già 8 schede: chiudine una.
+Вече има 8 раздела: затворете един.
+
+Aggiunta ai segnalibri
+Добавено към отметките
+
+Tolta dai segnalibri
+Премахнато от отметките
+
+Niente apre questo collegamento.
+Нищо не отваря тази връзка.
+
+Sto scaricando…
+Изтегляне…
+
+Non scaricato: errore {}
+Не е изтеглено: грешка {}
+
+Non scaricato: {}
+Не е изтеглено: {}
+
+In Scaricati:
+В „Изтегляния“:
+
+Dati dei siti cancellati
+Данните от сайтовете са изчистени
+
+Copia l'indirizzo del collegamento
+Копиране на адреса на връзката
+
+Scarica il collegamento
+Изтегляне на връзката
+
+Apri l'immagine
+Отваряне на изображението
+
+Salva l'immagine
+Запазване на изображението
+
+Cerca il testo sul web
+Търсене на текста в мрежата
+
+Cerca o scrivi un indirizzo
+Търсете или въведете адрес
+
+Point non ha il permesso di usare la rete.
+Point няма разрешение да използва мрежата.
+
+Il server non ha risposto in tempo.
+Сървърът не отговори навреме.
+
+Il server non si raggiunge.
+Сървърът не е достъпен.
+
+Il sito rimanda sempre a un altro indirizzo.
+Сайтът непрекъснато пренасочва към друг адрес.
+
+Riapri le schede dell'ultima volta
+Отваряне на разделите от последната сесия
+
+Scrivi un indirizzo o qualcosa da cercare.
+Въведете адрес или нещо за търсене.
+
+Nessuna pagina visitata.
+Няма посетени страници.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Няма отметки: звездата до адреса добавя.
+
+Pagine
+Страници
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Без него страниците са по-леки, но много не работят
+
+Blocco della pubblicità
+Блокиране на реклами
+
+Dati
+Данни
+
+Cancella cookie, dati dei siti e cache
+Изчистване на бисквитки, данни от сайтове и кеш
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Как Point се представя пред сайтовете (justOS, Windows, Mac, Linux или Android) се избира в системните Настройки.
+
+Pagina non aperta
+Страницата не е отворена
+
+La pagina non si apre
+Страницата не се отваря
+
+Lista di filtri
+Списък с филтри
+
+Ad blocker
+Блокиране на реклами
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Спира реклами, проследяване и банери за бисквитки
+
+Point non apre questo tipo di indirizzo.
+Point не отваря този вид адреси.
+
+Questo sito non si lascia mostrare dentro un altro.
+Този сайт не позволява да бъде показван вътре в друг.
+
+Il server ha risposto con l'errore
+Сървърът отговори с грешка
+
+Non c'è abbastanza memoria per questa pagina.
+Няма достатъчно памет за тази страница.
+
+La pagina continua a mandare altrove: fermata.
+Страницата непрекъснато пренасочва: спряна.
+
+Il file non si legge.
+Файлът не може да се прочете.
+
+Il file è troppo grande per questa pagina.
+Файлът е твърде голям за тази страница.
+
+In questa pagina non c'è un testo da leggere.
+На тази страница няма текст за четене.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Браузърът на justOS: лек, бърз и без реклами.
+
+Link è spento
+Link е изключен
+
+Nessun telefono
+Няма телефон
+
+Solo file, non cartelle
+Само файлове, не папки
+
+Niente da comprimere
+Няма нищо за компресиране
+
+Niente da comprimere.
+Няма нищо за компресиране.
+
+Estrai testo
+Извличане на текст
+
+Nessun testo
+Няма текст
+
+Nessun file da inviare.
+Няма файлове за изпращане.
+
+Non inviato: {}.
+Не е изпратено: {}.
+
+Il file va al telefono.
+Файлът пътува към телефона.
+
+{} file vanno al telefono.
+{} файла пътуват към телефона.
+
+Troppi file per un archivio.
+Твърде много файлове за един архив.
+
+Non si legge {}.
+{} не може да се прочете.
+
+Troppo grande per un archivio (oltre 512 MB).
+Твърде голямо за архив (над 512 MB).
+
+Non si scrive l'archivio qui.
+Тук архивът не може да се запише.
+
+Nessun testo in questi file.
+В тези файлове няма текст.
+
+Troppo grande (oltre 512 MB).
+Твърде голямо (над 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Няма четим текст (може би е сканирано).
+
+Testo copiato, ma non si salva qui.
+Текстът е копиран, но не може да се запази тук.
+
+{} parole copiate negli appunti e in {}.
+{} думи са копирани в клипборда и в {}.
+
+{} parole copiate negli appunti.
+{} думи са копирани в клипборда.
+
+il sistema non si mette in pausa
+системата не може да се постави на пауза
+
+il programma non c'è più
+програмата вече не съществува
+
+Scrivi un nome
+Въведете име
+
+Al massimo 63 caratteri
+Най-много 63 знака
+
+Non può iniziare o finire con un trattino
+Не може да започва или завършва с тире
+
+Solo lettere senza accenti, cifre e trattini
+Само букви без диакритични знаци, цифри и тирета
+
+dispositivo non trovato
+устройството не е намерено
+
+non si può scrivere in Scaricati
+не може да се записва в „Изтегляния“
+
+disco pieno
+дискът е пълен
+
+lettura non riuscita
+неуспешно четене
+
+Sospensione non riuscita
+Неуспешно приспиване
+
+L'app si è chiusa per un errore.
+Приложението се затвори поради грешка.
+
+Non è un file torrent valido.
+Невалиден torrent файл.
+
+Il link magnet non è valido.
+Magnet връзката не е валидна.
+
+Non si scarica: {}
+Не може да се изтегли: {}
+
+Il server risponde con l'errore {}.
+Сървърът отговаря с грешка {}.
+
+Un file scaricato è più corto di prima.
+Изтеглен файл е по-къс отпреди.
+
+Non si scrive sul disco: {}
+Не може да се записва на диска: {}
+
+Questo torrent non si può leggere.
+Този torrent не може да се прочете.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Нужни са {} свободни на диска, има {}.
+
+Il download è finito: è in Scaricati.
+Изтеглянето приключи: в „Изтегляния“ е.
+
+{} · {} · {} connessi
+{} · {} · {} свързани
+
+{} · {} · {} connessi{}
+{} · {} · {} свързани{}
+
+Finito · {} · condivido a {}
+Приключено · {} · споделяне с {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Torrent клиентът на justOS. Търси свободните произведения в Internet Archive, отваря magnet връзки и .torrent файлове, също от браузъра, и продължава изтеглянията след рестартиране. Файловете отиват в „Изтегляния“. Вече е част от системата: инсталирането го включва, без да изтегля нищо. Още не шифрова трафика и не приема входящи връзки.
+
+Aggiornamento disponibile
+Има обновяване
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} излезе: ще го намерите в изданията в GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} излезе: този компютър не е стартиран от диск със слотове, затова го инсталирайте ръчно.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} е готов за инсталиране: намерете го в „За този компютър“.
+
+nessun aggiornamento di sistema
+няма обновяване на системата
+
+sto già aggiornando
+вече се обновява
+
+justOS {} è pronto
+justOS {} е готов
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Стартира при следващото рестартиране: рестартирайте, когато пожелаете.
+
+Aggiornamento di sistema non riuscito
+Неуспешно обновяване на системата
+
+Campo minato
+Миночистач
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Числото показва колко мини докосват квадратчето. Щракнете, за да откриете, щракнете с десен бутон (или F), за да поставите флаг. Три нива: лесно, средно и трудно. Първият ход никога не е мина.
+
+Partita
+Игра
+
+Livello
+Ниво
+
+Nuova partita
+Нова игра
+
+Metti o togli la bandierina
+Поставяне или махане на флаг
+
+Facile
+Лесно
+
+Difficile
+Трудно
+
+Hai vinto!
+Победа!
+
+Boom!
+Бум!
+
+In {} secondi
+За {} секунди
+
+Mancavano {} celle
+Оставаха {} квадратчета
+
+Clic per un'altra partita
+Щракнете за нова игра
+
+Disegno
+Рисуване
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Молив, четка и гума в три размера, линии, правоъгълници и кръгове, кофа с боя за запълване и палитра с четиринадесет цвята. Отменяйте последните стъпки и запазвайте рисунките в папка „Картини“, откъдето ги отваря приложението „Снимки“.
+
+Cerchio
+Кръг
+
+Riempi
+Запълване
+
+ in Immagini
+ в „Картини“
+
+Salvato come «{}»
+Запазено като „{}“
+
+Salvato{} come «{}»
+Запазено{} като „{}“
+
+Aperto «{}»
+Отворено „{}“
+
+Non è un'immagine QOI
+Не е QOI изображение
+
+Disegno apre le immagini QOI
+„Рисуване“ отваря QOI изображения
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Плъзгайте всички плочки със стрелките: когато две плочки с еднакво число се докоснат, стават една с двойна стойност. Всеки ход носи нова плочка. Ще стигнете ли до 2048? Най-добрият ви резултат се запазва.
+
+PUNTI
+ТОЧКИ
+
+RECORD
+РЕКОРД
+
+Unisci le tessere fino a 2048
+Слейте плочки до 2048
+
+Continua per un punteggio più alto
+Продължете за по-висок резултат
+
+Premi un tasto freccia
+Натиснете клавиш със стрелка
+
+Fine partita
+Край на играта
+
+{} punti
+{} точки
+
+Invio per ricominciare
+Enter за ново начало
+
+Serpente
+Змия
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Класическата игра със змия: управлявайте със стрелките, интервалът поставя на пауза. Колкото повече ябълки изяде, толкова по-дълга и бърза става змията.
+
+Pronto?
+Готови ли сте?
+
+Premi una freccia per partire
+Натиснете стрелка за начало
+
+Spazio per riprendere
+Space за продължаване
+
+{} mele
+{} ябълки
+
+Invio o clic per ricominciare
+Enter или щракване за ново начало
+
+Sudoku
+Судоку
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Всяка игра е нова и има само едно решение. Три нива на трудност, молив за бележки, грешките са в червено и има хронометър.
+
+TEMPO
+ВРЕМЕ
+
+Errori: {}
+Грешки: {}
+
+Matita: sì
+Молив: вкл.
+
+Matita: no
+Молив: изкл.
+
+Risolto!
+Решено!
+
+In {}:{} con {} errori
+За {}:{} с {} грешки
+
+Clic per una nuova partita
+Щракнете за нова игра
+
+Tris
+Морски шах
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Подредете три X, преди justOS да подреди три O. На „Лесно“ компютърът понякога греши; на „Трудно“ никога не губи.
+
+Pareggio
+Равен
+
+Vince justOS
+justOS печели
+
+Tocca a te (X)
+Ваш ред (X)
+
+justOS ci pensa…
+justOS мисли…
+
+vuota
+празно
+
+gestito
+управлява се
+
+alle
+в
+
+ieri
+вчера
+
+oggi
+днес
+
+collegato
+свързано
+
+associato
+сдвоено
+
+tastiera
+клавиатура
+
+mouse
+мишка
+
+dispositivo
+устройство
+
+cuffie
+слушалки
+
+Mouse
+Мишка
+
+Tastiera e mouse
+Клавиатура и мишка
+
+Cuffie o cassa
+Слушалки или тонколона
+
+aperta
+отворено
+
+disponibile
+достъпно
+
+installato
+инсталирано
+
+scaricato
+изтеглено
+
+scarico
+изтегляне
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Ябълки {}   ·   Рекорд {}
+
+TEMPO DEL GIRO
+ВРЕМЕ НА ОБИКОЛКА
+
+TOTALE
+ОБЩО
+
+Ho guardato in {} cartelle.
+Прегледани са {} папки.
+
+PIN
+PIN
+
+{} in pausa
+{} на пауза
+
+memoria
+памет
+
+batteria
+батерия
+
+Abbinato a «{}»
+Сдвоено с „{}“
+
+romperebbe
+би счупило
+
+disco
+диск
+
+altro
+друго
+
+formattazione
+форматиране
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Чистата система: Point, „Файлове“ и „Управление на дискове“. Предстоят: карта на мястото на диска, предишни версии на файлове и пълно деинсталиране.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords за свирене (акорди, тунер, метроном и режим за сцена), Audacity за запис и редактиране на звук, MuseScore за писане на ноти.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, прегледът на документи, Xournal++ за ръкописни бележки и Tesseract за текста в изображения. Предстоят: режим „Фокус“ с таймер Pomodoro, плотове, запазени като сесии, и анотации върху екранни снимки.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Напред
+
+India
+Индия
+
+Mine {}
+Мини {}
+
+Salvato in Immagini come «{}»
+Запазено в „Картини“ като „{}“
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Вие {}  ·  Равни {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Има собствен двигател, написан на Rust заедно със системата: модерни стилове, изображения, формуляри и скриптовете на страниците, включително уеб приложения. С раздели, отметки, история, търсене в страницата, изглед за четене, мащабиране и изтегляния; рекламите и известията за бисквитки се блокират, преди да се заредят. Видеата не се пускат в страницата: щракване ги изтегля.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+никога
+
+consentita
+разрешено
+
+consentite
+разрешени
+
+negata
+отказано
+
+negate
+отказани
+
+telefono
+телефон
+
+altri
+още
+
+{} · {} core
+{} · {} ядра
+
+{} × {} · {} monitor
+{} × {} · {} монитора
+
+{} min
+{} мин
+
+{} min {} s
+{} мин {} с
+
+Aggiungo…
+Добавяне…
+
+In Immagini: {}
+В „Картини“: {}
+
+In Immagini › Ritagli
+В „Картини“ › „Изрезки“
+
+l'id va scritto in minuscolo, senza spazi
+id трябва да е с малки букви и без интервали
+
+Alpe di Siusi
+Алпе ди Сюзи
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Отворете JustOS Connect на телефона, в същата Wi-Fi мрежа, и докоснете този компютър.
+
+Accendi Connect per collegare un telefono.
+Включете Connect, за да свържете телефон.
+
+L'app per Android: justos.dev/connect
+Приложението за Android: justos.dev/connect
+
+Bem-vindo.txt
+Добре дошли.txt
+
+Nessuna rete trovata.
+Не е намерена мрежа.
+
+chiavetta USB
+USB флашка
+
+scheda di memoria
+карта с памет
+
+un disco esterno
+външен диск
+
+{}/Disegno {}.qoi
+{}/Рисунка {}.qoi
+
+Disegno.qoi
+Рисунка.qoi
+
+{} app consentita
+{} приложение с разрешение
+
+{} app consentite
+{} приложения с разрешение
+
+{} negata
+{} отказано
+
+{} negate
+{} отказани
+
+{} app consentita, {} negata
+{} приложение с разрешение, {} отказано
+
+{} app consentita, {} negate
+{} приложение с разрешение, {} отказани
+
+{} app consentite, {} negata
+{} приложения с разрешение, {} отказано
+
+{} app consentite, {} negate
+{} приложения с разрешение, {} отказани
+
+Visualizzatore di documenti
+Преглед на документи
+
+Solitario
+Пасианс
+
+App Android
+Android приложения
+
+@Shift+
+Shift+
+
+@Space
+Space
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Нагоре
+
+@Down
+Надолу
+
+@Left
+Наляво
+
+@Right
+Надясно
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Изпращане
+
+@Receiving
+Получаване
+
+@Sent
+Изпратено
+
+@Latest
+Най-нова
+
+@to
+до
+
+@app allowed
+приложение с разрешение
+
+@apps allowed
+приложения с разрешение
+
+@denied
+отказано
+
+@First
+Първи
+
+@Last
+Последен
+
+@of
+от
+
+@at
+в
+
+@lunedì
+понеделник
+
+@martedì
+вторник
+
+@mercoledì
+сряда
+
+@giovedì
+четвъртък
+
+@venerdì
+петък
+
+@sabato
+събота
+
+@domenica
+неделя
+
+@letter0
+Пн
+
+@letter1
+Вт
+
+@letter2
+Ср
+
+@letter3
+Чт
+
+@letter4
+Пт
+
+@letter5
+Сб
+
+@letter6
+Нд
+
+@gennaio
+януари
+
+@febbraio
+февруари
+
+@marzo
+март
+
+@aprile
+април
+
+@maggio
+май
+
+@giugno
+юни
+
+@luglio
+юли
+
+@agosto
+август
+
+@settembre
+септември
+
+@ottobre
+октомври
+
+@novembre
+ноември
+
+@dicembre
+декември
+
+@app File
+Файлове
+
+@reminders
+Изпробвайте приложенията на justOS\nИзберете тапет в Настройки\n[x] Стартирайте justOS\n
+
+@notes welcome
+Добре дошли в „Бележки“\n\nЗапишете идеите си тук: първият ред става заглавие и всичко се запазва само.\n\nНякои комбинации:\n• Ctrl+N нова бележка\n• Ctrl+F търсене във всички бележки\n• Ctrl+L списък с водещи символи\n• Ctrl+P закачане на бележката най-горе\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} се инсталира оттук, от изданията в GitHub.
+
+Scarico {} di {}…
+Изтегляне на {} от {}…
+
+Aspetto l'altra installazione…
+Изчакване на другата инсталация…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} се инсталира оттук, от изданията в GitHub
+
+Chiavetta: formato non letto
+USB флашка: непознат формат
+
+La chiavetta non risponde
+USB флашката не отговаря
+
+Il computer non è collegato a internet.
+Компютърът не е свързан с интернет.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Мрежата не отговаря при търсенето на адреса (DNS).
+
+Non esiste un sito con questo indirizzo.
+На този адрес няма сайт.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Защитената връзка не бе установена. Проверете и датата и часа.
+
+È uscito justOS {}: si installa da Info sistema.
+Излезе justOS {}: инсталирайте от „За този компютър“.
+
+{}: in uso dal sistema
+{}: използва се от системата
+
+Conferma MBR
+Потвърждаване на MBR
+
+Conferma
+Потвърждаване
+
+Formatta
+Форматиране
+
+Inizializza MBR
+Инициализиране на MBR
+
+Verifica
+Проверка
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Внимание: всички данни на диска ще бъдат изтрити (таблица MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Внимание: всички данни на диска ще бъдат изтрити (нов том JustFS).
+
+Impossibile smontare: {}
+Неуспешно демонтиране: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR е създадена и форматирана ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR е създадена, форматирането е неуспешно ({})
+
+{}: tabella MBR creata
+{}: таблицата MBR е създадена
+
+{}: disco azzerato e montato come {}:
+{}: дискът е изтрит и монтиран като {}:
+
+{}: formattazione fallita ({})
+{}: неуспешно форматиране ({})
+
+{}: nessun problema trovato
+{}: не са открити проблеми
+
+{}: {} problemi trovati
+{}: открити проблеми: {}
+
+{}: verifica non riuscita ({})
+{}: неуспешна проверка ({})
+
+{}: ottimizzati {}
+{}: TRIM е изпълнен за {}
+
+{}: TRIM non supportato
+{}: TRIM не се поддържа
+
+{}: TRIM non riuscito ({})
+{}: неуспешен TRIM ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Избраният диск се промени: операцията е отменена.
+
+Intro di avvio
+Въведение при стартиране
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Начален екран на justOS (лого: sys:/system/boot/logo.qoi)
+
+Classico
+Класически
+
+Minimale
+Минимален
+
+Logo
+Лого
+
+1 min
+1 мин
+
+3 min
+3 мин
+
+10 min
+10 мин
+
+30 min
+30 мин
+
+1 ora
+1 час
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Изключва екрана и приспива компютъра при бездействие, с отделни времена на батерия и на захранване от мрежата.
+
+Alimentatore collegato
+Зарядното е включено
+
+A batteria
+На батерия
+
+Rete elettrica
+Електрическа мрежа
+
+Stato attuale del computer
+Текущо състояние на захранването
+
+In scarica
+Разрежда се
+
+Carica
+Заредена
+
+Batteria interna
+Вътрешна батерия
+
+Salute batteria
+Състояние на батерията
+
+Capacità massima rispetto al nuovo
+Максимален капацитет спрямо нова
+
+Spegni schermo (batteria)
+Изключване на екрана (батерия)
+
+Senza attività a batteria
+При бездействие на батерия
+
+Sospendi (batteria)
+Приспиване (батерия)
+
+Mette il computer in sospensione
+Приспива компютъра
+
+Spegni schermo (corrente)
+Изключване на екрана (мрежа)
+
+Senza attività collegato alla rete
+При бездействие на захранване от мрежата
+
+Sospendi (corrente)
+Приспиване (мрежа)
+
+Ripristina le impostazioni
+Нулиране на настройките
+
+Inizializza justOS
+Изтриване на justOS
+
+Cancella e riavvia
+Изтриване и рестартиране
+
+Inizializza
+Изтриване
+
+File, app e reti restano
+Файловете, приложенията и мрежите остават
+
+Cancella file, app installate, reti e impostazioni
+Изтрива файлове, инсталирани приложения, мрежи и настройки
+
+Non si può annullare: premi ancora
+Не може да се отмени: натиснете пак
+
+Premi ancora per confermare
+Натиснете пак за потвърждение
+
+Aggiornamento sulla chiavetta
+Обновяване на флашката
+
+Torna a {}
+Връщане към {}
+
+Batteria {}%
+Батерия {}%
+
+justOS {} è cambiato
+justOS {} е променен
+
+questo computer non è partito da un disco con le due copie del sistema
+компютърът не е стартиран от диск с двете копия на системата
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+при включен Secure Boot тази версия се инсталира от USB флашка
+
+la release {} non ha i file per aggiornare da qui
+изданието {} няма файлове за обновяване оттук
+
+{}: il download non è riuscito ({})
+{}: неуспешно изтегляне ({})
+
+{} non corrisponde alla somma della release
+{} не съвпада с контролната сума на изданието
+
+l'archivio dei file è danneggiato
+архивът с файлове е повреден
+
+non riesco a salvare {}: {}
+не може да се запише {}: {}

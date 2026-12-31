@@ -454,6 +454,9 @@ dependencies = [
 [[package]]
 name = "justlang"
 version = "1.0.0-beta"
+dependencies = [
+ "justzip",
+]
 
 [[package]]
 name = "justmath"
@@ -571,6 +574,7 @@ dependencies = [
  "justdk",
  "justgfx",
  "justkit",
+ "justlang",
  "justrt",
 ]
 

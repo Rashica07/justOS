@@ -1,0 +1,7939 @@
+# ja: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+このコンピューターのアカウント
+
+Utente
+ユーザー
+
+Togli dalla scrivania
+デスクトップから削除
+
+Aggiungi alla scrivania
+デスクトップに追加
+
+Impostazioni di sistema…
+システム設定…
+
+Schermata
+スクリーンショット
+
+Blocca schermo
+画面をロック
+
+Sospendi
+スリープ
+
+Rilascia qui
+ここにドロップ
+
+Con JustOS Link
+JustOS Linkで
+
+Zip accanto al file
+ファイルの隣にZip作成
+
+Negli appunti
+クリップボードへ
+
+Cerca negli appunti
+クリップボードを検索
+
+Quello che copi resta qui, anche dal telefono con Link.
+コピーした内容はここに残ります。Linkでスマホからコピーした分も含まれます。
+
+Prova con altre parole.
+別の言葉を試してください。
+
+Invio incolla · Canc toglie · in sync con Link
+Enterで貼り付け · Delで削除 · Linkと同期
+
+Sulla scrivania
+デスクトップ上
+
+Suggerite
+おすすめ
+
+Nessun risultato per “{}”
+「{}」の検索結果はありません
+
+Notifiche
+通知
+
+Notifica silenziata
+通知をミュートしました
+
+premi un tasto per sbloccare
+キーを押してロック解除
+
+premi un tasto per entrare
+キーを押してサインイン
+
+Bentornato
+おかえりなさい
+
+Password errata
+パスワードが違います
+
+Scrivi la password
+パスワードを入力
+
+Non connesso
+未接続
+
+Nessun adattatore
+アダプターなし
+
+Disattivato
+オフ
+
+Attivo
+オン
+
+Non disturbare
+おやすみモード
+
+Nessuna musica
+音楽がありません
+
+Apri Musica
+ミュージックを開く
+
+Riavvia
+再起動
+
+Spegni
+シャットダウン
+
+In carica
+充電中
+
+Carica bassa
+バッテリー残量低下
+
+Batteria
+バッテリー
+
+Alimentazione
+電源
+
+Corrente
+電源接続中
+
+Nessuna batteria
+バッテリーなし
+
+Programmi aperti · metti in pausa quelli che non usi
+実行中のプログラム · 使わないものは一時停止
+
+Nessun programma in esecuzione
+実行中のプログラムはありません
+
+Le app di sistema non si mettono in pausa.
+システムアプリは一時停止できません。
+
+Gestione attività…
+タスクマネージャー…
+
+Nessuna notifica
+通知はありません
+
+Le notifiche che arrivano restano qui.
+受け取った通知はここに残ります。
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (スクロールで続き)
+
+Reti disponibili
+利用可能なネットワーク
+
+Nessuna rete trovata
+ネットワークが見つかりません
+
+Il Bluetooth è disattivato
+Bluetoothはオフです
+
+Nessun dispositivo
+デバイスがありません
+
+Impostazioni Wi-Fi…
+Wi-Fi設定…
+
+Impostazioni Bluetooth…
+Bluetooth設定…
+
+Spegnere il computer?
+コンピューターをシャットダウンしますか?
+
+Le app aperte verranno chiuse.
+開いているアプリは終了します。
+
+Windows non è pronto
+Windowsの準備ができていません
+
+{} si apre da solo
+{}は自動的に開きます
+
+Calcolo il tempo che manca…
+残り時間を計算中…
+
+Riprova
+再試行
+
+Da {}
+{}から
+
+Installata
+インストール済み
+
+Download in corso
+ダウンロード中
+
+Solo questa volta
+今回のみ
+
+Ancora
+もう一度
+
+Trascina per scegliere un'area · Esc per uscire
+ドラッグして範囲を選択 · Escで終了
+
+Fai clic su una finestra · Esc per uscire
+ウィンドウをクリック · Escで終了
+
+Fai clic per catturare lo schermo · Esc per uscire
+クリックで画面を撮影 · Escで終了
+
+Ritaglio salvato
+切り取りを保存しました
+
+Ritaglio non salvato
+切り取りを保存できませんでした
+
+Batteria al {}%
+バッテリー残量{}%
+
+Collega l'alimentatore
+充電器を接続してください
+
+Pronti da installare
+インストールできます
+
+Disco quasi pieno
+ディスクの空きがわずかです
+
+Connesso
+接続済み
+
+Aggiungi widget
+ウィジェットを追加
+
+Fine
+完了
+
+Widget
+ウィジェット
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+デスクトップに空きがありません。ウィジェットを削除するか小さくしてください。
+
+Non si può espellere: qualcosa la sta usando.
+取り出せません。何かが使用中です。
+
+Buongiorno
+おはようございます
+
+Buon pomeriggio
+こんにちは
+
+Buonasera
+こんばんは
+
+Buonanotte
+おやすみなさい
+
+Prossimi eventi
+今後の予定
+
+Nessun evento questa settimana
+今週の予定はありません
+
+Memoria {} su {}
+メモリ {} / {}
+
+Acceso da {} h {} min
+稼働時間 {}時間{}分
+
+Con la batteria
+バッテリー駆動
+
+Collegata all'alimentatore
+電源に接続中
+
+Quasi scarica
+残量わずか
+
+Carica sufficiente
+残量十分
+
+Alimentazione di rete
+AC電源
+
+Spazio
+ストレージ
+
+Niente in riproduzione
+再生していません
+
+Aggiungi un widget
+ウィジェットを追加
+
+Clic per aggiungerlo
+クリックで追加
+
+Sulla scrivania ci sono già tutti.
+すべてデスクトップに追加済みです。
+
+Applicazioni
+アプリケーション
+
+Non installato: {}
+未インストール: {}
+
+Nessuna app può aprire questo tipo di file.
+この種類のファイルを開けるアプリがありません。
+
+Non si è potuto avviare: {}
+起動できませんでした: {}
+
+«{}» si è chiuso per un errore.
+「{}」はエラーのため終了しました。
+
+Non si è avviato.
+起動しませんでした。
+
+non trovo la voce di avvio di Windows
+Windowsの起動エントリが見つかりません
+
+Non riesco a riavviare in Windows
+Windowsで再起動できません
+
+Schermata salvata
+スクリーンショットを保存しました
+
+Schermata non salvata
+スクリーンショットを保存できませんでした
+
+Svuota cestino
+ゴミ箱を空にする
+
+Mostra
+表示
+
+Nuova finestra
+新規ウィンドウ
+
+Rimuovi dal dock
+Dockから削除
+
+Mantieni nel dock
+Dockに追加
+
+Impostazioni del dock…
+Dockの設定…
+
+Il Cestino è già vuoto.
+ゴミ箱はすでに空です。
+
+Cestino svuotato
+ゴミ箱を空にしました
+
+Cestino non svuotato
+ゴミ箱を空にできませんでした
+
+Esci da schermo intero
+全画面表示を終了
+
+Schermo intero
+全画面表示
+
+Riduci nel dock\tJust+M
+Dockに最小化\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+キーボードショートカット\tJust+K
+
+Chiudi la finestra\tJust+W
+ウィンドウを閉じる\tJust+W
+
+Chiudi l'app\tJust+Q
+アプリを終了\tJust+Q
+
+Non apre {}.
+{}を開けません。
+
+Nessuna finestra su questo desktop
+このデスクトップにウィンドウはありません
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+クリックで選択 · デスクトップへドラッグで移動 · Escで終了
+
+Nascondi i widget
+ウィジェットを隠す
+
+Mostra i widget
+ウィジェットを表示
+
+Cambia sfondo
+壁紙を変更
+
+Impostazioni Schermo…
+ディスプレイ設定…
+
+Info su justOS
+justOSについて
+
+Apri «Da Windows a justOS» con Just+Spazio
+Just+Spaceで「WindowsからjustOSへ」を開く
+
+Finestra
+ウィンドウ
+
+Chiudi l'app
+アプリを終了
+
+Riduci nel dock
+Dockに最小化
+
+Affianca
+並べて表示
+
+Just+Su, Giù
+Just+上, 下
+
+Il primo menu
+最初のメニュー
+
+Cerca e apri
+検索して開く
+
+Desktop e finestre
+デスクトップとウィンドウ
+
+Finestra successiva
+次のウィンドウ
+
+Queste scorciatoie
+このショートカット一覧
+
+Blocca
+ロック
+
+Mostra la scrivania
+デスクトップを表示
+
+Emoji e simboli
+絵文字と記号
+
+Cronologia degli appunti
+クリップボード履歴
+
+Istantanea dello schermo
+スクリーンショット
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Justを長押しで表示
+
+Saluto
+あいさつ
+
+Eventi
+予定
+
+Il saluto e la data
+あいさつと日付
+
+Oggi, o tutto il mese
+今日または月全体
+
+Memoria, rete e da quanto è acceso
+メモリ、ネットワーク、稼働時間
+
+Il brano che suona, con i comandi
+再生中の曲と操作ボタン
+
+L'ultima nota
+最新のメモ
+
+Le cose da fare
+やること
+
+La carica della batteria
+バッテリー残量
+
+Lo spazio libero dei dischi
+ディスクの空き容量
+
+Le app di una cartella del launchpad
+Launchpadフォルダのアプリ
+
+Piccolo
+小
+
+Medio
+中
+
+Grande
+大
+
+justOS si è dovuto fermare
+justOSを停止しました
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+システムが自力で解決できない問題が発生しました。
+
+Spegni e riaccendi il computer.
+コンピューターの電源を切って入れ直してください。
+
+Tramonto
+日の入り
+
+Notte
+夜
+
+giù
+下
+
+paggiù
+pgdn
+
+Su
+上
+
+Giù
+下
+
+Sinistra
+左
+
+Destra
+右
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{}はフォルダではありません
+
+{}: non si può spostare un volume
+{}: ボリュームは移動できません
+
+{} non c'è più
+{}はもうありません
+
+{} non può andare dentro sé stessa
+{}は自身の中に移動できません
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+メモ
+
+Promemoria
+リマインダー
+
+Foto
+写真
+
+Negozio
+ストア
+
+Impostazioni
+設定
+
+Gestione attività
+タスクマネージャー
+
+Terminale
+ターミナル
+
+Tastiera su schermo
+スクリーンキーボード
+
+Lente d'ingrandimento
+拡大鏡
+
+Strumento di cattura
+切り取りツール
+
+Registratore di suoni
+サウンドレコーダー
+
+Da Windows a justOS
+WindowsからjustOSへ
+
+Produttività
+仕事効率化
+
+Multimedia
+マルチメディア
+
+Giochi
+ゲーム
+
+Sviluppatori
+開発
+
+Ufficio
+オフィス
+
+Creatività
+クリエイティブ
+
+Internet
+インターネット
+
+Strumenti
+ツール
+
+Altre
+その他
+
+Le app per macOS non funzionano su justOS.
+macOSアプリはjustOSでは動作しません。
+
+Si sta avviando: la finestra arriva tra poco.
+起動中です。まもなくウィンドウが表示されます。
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefoxはすでに開いています。そこからアドレスを開くか、閉じてから再試行してください。
+
+Serve Firefox per aprire le pagine web.
+Webページを開くにはFirefoxが必要です。
+
+Si avvia con Wine…
+Wineで起動中…
+
+Wine non è riuscito ad avviarlo.
+Wineで起動できませんでした。
+
+Un'altra installazione è ancora in corso.
+別のインストールがまだ実行中です。
+
+L'installazione non è riuscita (codice {}).
+インストールに失敗しました (コード{})。
+
+L'installazione non è partita.
+インストールが開始されませんでした。
+
+Installo «{}»…
+「{}」をインストール中…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+このWindowsファイルを開くにはWineが必要ですが、このシステムにはありません。
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+この形式のAppImage (旧式の第1形式) はjustOSでは開けません。
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+AppImageを開くには、まずHome内のフォルダにコピーしてください。
+
+Si estrae, ci vuole un po'…
+展開中です。しばらくかかります…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+このAppImageは起動しませんでした。justOSにはFUSEを使わないWaylandプログラムが必要です。
+
+Questo file .desktop non dice quale programma avviare.
+この.desktopファイルには起動するプログラムが指定されていません。
+
+Il programma «{}» non è in questo sistema.
+プログラム「{}」はこのシステムにありません。
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefoxはすでに開いています。そこからページを開く (Ctrl+O) か、閉じてから再試行してください。
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.mspパッチはjustOSでは使えません。更新対象のプログラムをインストーラーで入れてください。
+
+I pacchetti .msix non funzionano su justOS.
+.msixパッケージはjustOSでは使えません。
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+{}からクリップボードを受信しました
+
+Link aperto da {}
+{}からリンクを開きました
+
+vuole collegarsi a questo computer
+このコンピューターへの接続を求めています
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+このコードをスマホに入力してください。心当たりがなければ拒否してください。
+
+Scrivi lettere, tesi e documenti Word.
+手紙、論文、Word文書を作成。
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOfficeのワープロ。Microsoft Word (.docx、.doc) やOpenDocumentファイルを開いて保存でき、スタイル、表、画像、PDFに対応。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Ritocca foto e disegna, come Photoshop.
+Photoshopのように写真加工や描画。
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3は写真や画像を編集します。レイヤー、マスク、フィルター、ブラシ、文字に対応し、Photoshopファイル (.psd) も開けます。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+ベクター画像: ロゴ、アイコン、イラスト。
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscapeはベクター画像を描き、IllustratorのようにSVG、PDF、PNGで保存します。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Modellazione, animazione e rendering in 3D.
+3Dモデリング、アニメーション、レンダリング。
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTSは3Dのモデリング、スカルプト、アニメーション、レンダリング (EEVEEとCycles) を行い、ノード、シミュレーション、動画編集にも対応。blender.orgの公式ビルドで、SHA-256値を検証済み。CPUで描画する (Mesa llvmpipe) ため、グラフィックカードがなくても動作します。EEVEEには4 GB以上のメモリが必要です。
+
+Apre le app Android (.apk) con un doppio clic.
+Androidアプリ (.apk) をダブルクリックで開く。
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Android Translation Layerをインストールします。AndroidのランタイムART と、GTK 4上に書き直したフレームワークにより、すべてのAndroidアプリが他と同じようにjustOSのウィンドウで開きます。インストール後は.apkファイルのダブルクリックで開けます。Alpine Linuxのパッケージから署名を検証して取得します。多くのアプリは未対応のAndroid機能を使っており、その場合はメッセージを出して終了します。
+
+Cerca gli accordi, trasponili e suona.
+コードを検索し、移調して演奏。
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustAppsのミュージシャン向けjustOS用アプリ。Ultimate GuitarやAccordi e Spartitiで曲のコードを探し、歌詞の上に表示して移調 (キーとカポ) でき、C D EまたはDo Re Miで表記して曲をライブラリに保存します。justScript製で、Storeがリポジトリのjustos/フォルダからダウンロードします。
+
+Le clip migliori di una live, dalla chat.
+配信の名場面クリップをチャットから。
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Twitch動画のリンクを貼ると、JustClipがチャットを読み、盛り上がった瞬間 (笑い、興奮、絵文字、大文字) を見つけて、Storeが入れるFFmpegで横型や縦型のクリップを作ります。justScript製で、Storeがリポジトリのjustos/フォルダからダウンロードします。
+
+Converti video, audio, immagini e documenti.
+動画、音声、画像、文書を変換。
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+ファイルと形式を選ぶだけ。JustConvertは音声と動画にFFmpeg、画像にImageMagick、文書にPandocとLibreOfficeを使い、JSONとCSVは自身で変換します。足りないプログラムは通知され、Storeがインストールします。justScript製で、Storeがリポジトリのjustos/フォルダからダウンロードします。
+
+Un assistente AI che lavora nei tuoi progetti.
+プロジェクトで働くAIアシスタント。
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustCodeにプロジェクトのファイルの読み書きや修正を頼めます。好みのモデル (Gemini、Groq、OpenRouter、OpenAI、互換サーバー) をあなたのキーで使い、変更やコマンドはすべて事前にあなたの確認を経ます。justScript製で、Storeがリポジトリのjustos/フォルダからダウンロードします。
+
+La posta elettronica, con calendario e rubrica.
+メール、カレンダー、連絡先。
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbirdはあらゆるアカウント (Gmail、Outlook、独自) のメールを送受信でき、フィルター、カレンダー、連絡先も備えます。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Legge PDF e documenti da stampare.
+PDFや印刷用文書を読む。
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+EvinceはPDF、PostScript、DjVu、コミック (.cbz) を開き、検索、ブックマーク、注釈に対応。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Fogli di calcolo leggeri, apre i file Excel.
+軽い表計算。Excelファイルも開けます。
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumericは高速な表計算ソフトです。数式やグラフに対応し、Excelファイル (.xlsx、.xls) を開いて保存できます。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Appunti a mano e firme sui PDF.
+手書きメモとPDFへの署名。
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++は手書きメモを取り、PDFの上に書き込みや署名ができます。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Un editor di testo semplice e veloce.
+シンプルで速いテキストエディタ。
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepadはテキストファイルを開いて編集します。タブ、検索、コードの色分けに対応。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Un ambiente per scrivere codice, leggero.
+軽量なコーディング環境。
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geanyは数十の言語のコードを書けます。色分け、補完、ビルドに対応。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Trasferisce file con FTP e SFTP.
+FTPやSFTPでファイル転送。
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZillaはFTP、FTPS、SFTPサーバーに接続し、双方向にファイルをコピーします。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Controlla da qui un altro computer.
+ここから別のコンピューターを操作。
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remminaは別のコンピューターのデスクトップをRDP (Windows)、VNC、SSHで開きます。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Guarda le foto, veloce.
+写真をすばやく閲覧。
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristrettoはフォルダ内の画像を順に、全画面やサムネイルで表示します。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Oltre ottanta solitari con le carte.
+80種類以上のソリティア。
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: クロンダイク、フリーセル、スパイダーなど80以上のソリティア。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Cerca testo in migliaia di file, velocissimo.
+数千のファイルから超高速で文字列検索。
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrepはフォルダ内の全ファイルから正規表現で検索し、.gitignoreに従います。例: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+名前でファイルやフォルダを検索。
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+findの代わりになるシンプルで速いツール。例: fd .txt
+
+Mostra i file con i colori della sintassi.
+構文を色分けしてファイルを表示。
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+catに構文の色分けと行番号を加えたもの。例: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+カラー表示の16進ビューア。
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+ファイルのバイナリ内容を16進で表示し、バイトの種類ごとに色分けします。
+
+Trova e sostituisci, facile.
+簡単な検索と置換。
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+簡単な構文でファイル内の文字列を置換します。例: sd old new file.txt
+
+Ricerca approssimata interattiva.
+対話式のあいまい検索。
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+入力に合わせてテキストの一覧を絞り込みます。例: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+JSONの万能ツール。
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+コマンドラインでJSONデータを読み込み、抽出し、変換します。
+
+jq per YAML, JSON e XML.
+YAML、JSON、XML向けのjq。
+
+Legge e modifica file YAML, JSON, XML e TOML.
+YAML、JSON、XML、TOMLファイルを読み込んで編集。
+
+Richieste web dal terminale.
+ターミナルからWebリクエスト。
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+使いやすいHTTPクライアント: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+ターミナルでMarkdownを読む。
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Markdownファイルを見出し、リスト、色付きで表示します。例: glow README.md
+
+Quanto spazio occupano le cartelle.
+フォルダが使っている容量。
+
+Un du più chiaro, con barre: dust sys:/home
+棒グラフで見やすいdu: dust sys:/home
+
+Conta le righe di codice.
+コードの行数を数える。
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+プロジェクトの言語別統計: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+モダンなファイル一覧。
+
+Come ls, con colori, icone e albero: eza --tree
+lsに色、アイコン、ツリー表示を追加: eza --tree
+
+Differenze tra file, leggibili.
+読みやすいファイル差分。
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+2つのファイルの違いを色とハイライトで表示します。
+
+Esempi pratici dei comandi.
+コマンドの実用例。
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldrページ: 何百ものコマンドの短い例。例: tldr tar
+
+Un editor di testo nel terminale.
+ターミナルのテキストエディタ。
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+マウス対応で、なじみのショートカット (Ctrl+S、Ctrl+Q) を備えたモダンなエディタ。
+
+Gestore di file nel terminale.
+ターミナルのファイルマネージャー。
+
+Sfoglia le cartelle con la tastiera.
+キーボードでフォルダを閲覧。
+
+La versione Windows di jq.
+Windows版のjq。
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+同じjqのWindows版。justOSはwinrunで実行します。
+
+ripgrep compilato per Windows.
+Windows向けにビルドしたripgrep。
+
+La versione Windows (MinGW) di ripgrep.
+ripgrepのWindows (MinGW) 版。
+
+Registra e modifica l'audio, traccia per traccia.
+音声をトラックごとに録音・編集。
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacityはマイクやサウンドカードから録音し、トラックの切り取り、結合、ミックス、ノイズ除去、速度やピッチの変更ができ、WAV、MP3、OGG、FLACで保存します。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Scrivi spartiti e ascoltali.
+楽譜を書いて聴く。
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScoreはあらゆる楽器の楽譜を書けます。音符、コード、歌詞、ギターTAB譜に対応し、独自の音で再生、印刷、PDF、MusicXML、MIDIへの書き出しができます。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Converte e taglia audio e video.
+音声と動画の変換・カット。
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpegはほぼすべての音声・動画形式 (MP4、MKV、WebM、MP3、WAVなど) を変換し、カット、サイズ変更、配信動画のダウンロードを行います。ウィンドウはなく、アプリ (JustClipやJustConvertなど) とターミナルから使います。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Converte e ridimensiona le immagini.
+画像の変換とサイズ変更。
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagickはPNG、JPEG、WebP、GIF、TIFFなどの形式で画像を変換し、サイズ変更、回転、圧縮を行います。ウィンドウはなく、アプリ (JustClipやJustConvertなど) とターミナルから使います。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Converte i documenti tra Markdown, Word e HTML.
+Markdown、Word、HTML間の文書変換。
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+PandocはMarkdown、Word (.docx)、OpenDocument、HTML、EPUB、LaTeXなど多くの形式の間で文書を変換します。ウィンドウはなく、アプリ (JustClipやJustConvertなど) とターミナルから使います。Debian 13のアーカイブからDebianの署名付きで提供。必要なパッケージもStoreがダウンロードし、dpkgでインストールします。
+
+Scopri tutte le caselle senza far saltare una mina.
+地雷を踏まずにすべてのマスを開けよう。
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+マウスで描く・塗る: ブラシ、図形、色、塗りつぶし。
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+有名な数字パズル。同じタイルを合わせて2048を目指そう。
+
+Mangia le mele e cresci, senza morderti la coda.
+リンゴを食べて成長。自分の尻尾をかまないように。
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+すべての行、列、ブロックに1から9の数字を。
+
+Il gioco del tris contro il computer.
+コンピューターと対戦する三目並べ。
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{}が{}を送ろうとしましたが、空き容量が足りません
+
+Registrazione
+録音中
+
+Invia al telefono
+スマホへ送信
+
+Invio a {}
+{}へ送信中
+
+Roma
+ローマ
+
+Londra
+ロンドン
+
+Lisbona
+リスボン
+
+Parigi
+パリ
+
+Berlino
+ベルリン
+
+Zurigo
+チューリッヒ
+
+Atene
+アテネ
+
+Bucarest
+ブカレスト
+
+Mosca
+モスクワ
+
+Il Cairo
+カイロ
+
+Pechino
+北京
+
+San Paolo
+サンパウロ
+
+parola
+単語
+
+parole
+単語
+
+carattere
+文字
+
+caratteri
+文字
+
+riga
+行
+
+righe
+行
+
+processore
+プロセッサ
+
+processori
+プロセッサ
+
+volta
+回
+
+volte
+回
+
+brano
+曲
+
+brani
+曲
+
+Invia a {}
+{}へ送る
+
+Invia appunti
+クリップボードを送信
+
+Appunti inviati al telefono
+クリップボードをスマホへ送信しました
+
+gli appunti sono vuoti
+クリップボードは空です
+
+testo troppo lungo
+テキストが長すぎます
+
+CONNESSI
+接続中
+
+ABBINATI
+ペアリング済み
+
+batteria {}% in carica
+バッテリー{}% 充電中
+
+batteria {}%
+バッテリー{}%
+
+guarda lo schermo
+画面を閲覧中
+
+elenca i comandi, o ne spiega uno
+コマンドの一覧表示、または説明
+
+elenca i file di una cartella (anche: dir)
+フォルダのファイル一覧 (dirも可)
+
+cambia la cartella corrente
+現在のフォルダを変更
+
+mostra un file di testo (anche: type)
+テキストファイルを表示 (typeも可)
+
+mostra i byte di un file in esadecimale
+ファイルのバイトを16進で表示
+
+riscrive un file con un testo
+ファイルをテキストで上書き
+
+aggiunge una riga di testo a un file
+ファイルに1行追加
+
+crea una cartella (anche quelle intermedie)
+フォルダを作成 (途中のフォルダも)
+
+elimina un file o una cartella (anche: del)
+ファイルやフォルダを削除 (delも可)
+
+rinomina o sposta dentro lo stesso volume
+同じボリューム内で名前変更・移動
+
+copia un file
+ファイルをコピー
+
+elenca i volumi montati
+マウント中のボリューム一覧
+
+elenca dischi e partizioni
+ディスクとパーティションの一覧
+
+crea un volume JustFS su un disco
+ディスクにJustFSボリュームを作成
+
+cerca errori in un volume
+ボリュームのエラーを検査
+
+smonta un volume (prima di togliere il disco)
+ボリュームをマウント解除 (ディスクを抜く前に)
+
+elenca i dispositivi e i loro driver
+デバイスとドライバーの一覧
+
+gestisce i driver
+ドライバーを管理
+
+mostra o cambia il layout della tastiera
+キーボード配列の表示・変更
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: アダプター、デバイス、ペアリング
+
+quanta memoria è in uso
+メモリ使用量
+
+programmi e thread in esecuzione
+実行中のプログラムとスレッド
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+Linuxプログラムの保留シグナルとスレッドマスク (pidなし: 保留シグナルのあるプログラム)
+
+termina un programma
+プログラムを終了
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+Ctrl+Zで中断、またはbgで再開したプログラム
+
+riprende in primo piano un programma sospeso
+中断したプログラムをフォアグラウンドで再開
+
+fa ripartire un programma sospeso senza aspettarlo
+中断したプログラムを待たずに再開
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+各プロセッサの実行内容と、プログラムによるTLBフラッシュ
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+カーネルがロックを待った場所と、ミューテックスを最も長く保持した場所
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+Linuxプログラムのスレッドの位置 (ライブラリ+オフセット) をサンプリング。busy: 最も忙しい4つ
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+数秒間 (2): 各プロセッサのアイドル時間、最も忙しいスレッド、Linuxプログラムのシステムコール
+
+le porte di messaggi con un nome, e di chi sono
+名前付きメッセージポートとその所有者
+
+cosa possono usare le app fuori dalla loro sandbox
+アプリがサンドボックス外で使えるもの
+
+gli aggiornamenti delle app installate
+インストール済みアプリの更新
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOSの更新: 2つのシステムスロット
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFIファームウェアの起動エントリ。next: 次回起動のみ使うもの
+
+installa justOS su un disco di questo computer, cancellandolo
+このコンピューターのディスクを消去してjustOSをインストール
+
+prova a spostare e copiare file come quando li trascini
+ドラッグ時と同じ方法でファイルの移動とコピーを試す
+
+avvia un programma (basta anche: <programma>)
+プログラムを起動 (<program> だけでも可)
+
+le linee di interrupt e gli interrupt a messaggio
+割り込みラインとメッセージ通知割り込み
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+ネットワークインターフェースとアドレス。手動またはDHCPで設定
+
+manda richieste ICMP echo
+ICMPエコー要求を送信
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fiネットワーク: 検索、接続、削除
+
+cerca l'indirizzo di un nome di host
+ホスト名のアドレスを調べる
+
+scarica dal web (http e https)
+Webからダウンロード (httpとhttps)
+
+la somma SHA-256 di un file
+ファイルのSHA-256値
+
+informazioni su questo computer
+このコンピューターの情報
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+バッテリー、温度、ファームウェア (ACPI)。sim: 画面確認用の模擬バッテリー
+
+data e ora
+日付と時刻
+
+il fuso orario e l'ora dalla rete
+タイムゾーンとネットワーク時刻
+
+da quanto tempo il computer è acceso
+コンピューターの稼働時間
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+システムログ (前回のセッションやクラッシュ分も)。saveでUSBメモリに保存
+
+mostra sullo schermo i messaggi di debug
+デバッグメッセージを画面に表示
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+Linuxプログラムのシステムコールをログに記録: 失敗分のみ、一部のみ、特定スレッドのみ
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+今後起動するLinuxプログラムの環境変数
+
+scrive un testo
+テキストを表示
+
+mostra una notifica sulla scrivania
+デスクトップに通知を表示
+
+rallenta le animazioni della barra (per filmarle)
+バーのアニメーションを遅くする (撮影用)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+デスクトップに模擬USBメモリを表示 (スクリーンショット用)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+タッチパッドの3本指操作を再現。dxとdy µm移動 (右と下が正)。endで指を離す
+
+mostra il testo degli appunti, o ci mette quello dato
+クリップボードのテキストを表示、または指定したテキストを設定
+
+pulisce lo schermo (anche: cls)
+画面を消去 (clsも可)
+
+riavvia il computer (anche: reboot)
+コンピューターを再起動 (rebootも可)
+
+spegne il computer (anche: off)
+コンピューターの電源を切る (offも可)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+メモリに通電したままスリープ (sleepも可): RAM (S3) または通電状態 (s2idle)。キー、電源ボタン、指定秒数後に復帰
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+Storeからプログラムをインストール (pkgも可)。.debはdpkgで処理
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debianパッケージ: .debを必要なものと一緒にDebianのアーカイブから (aptのように)、または名前でインストール。.debのダブルクリックも同じで、ウィンドウ表示
+
+rimuove un programma installato dal Negozio
+Storeでインストールしたプログラムを削除
+
+riproduce un file audio
+音声ファイルを再生
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+音を鳴らす (指定なし: 440 Hzを500 ms)
+
+mostra o cambia il volume
+音量の表示・変更
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+音声出力 (スピーカー、Bluetoothヘッドホン): 一覧表示または再生先の選択
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: 近くのデバイス、ファイルやテキストの送信、受信の承認・拒否
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: 接続中・ペアリング済みのスマホ、ペアリングコード、スマホへのファイルと呼び出し
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+コンピューター名: 表示、変更、または送信するDHCPパケットの確認
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+画面の言語カタログにない描画済みテキスト (翻訳テスト用)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+初回セットアップ: 進行状況の表示、または確認なしで完了扱い (自動テスト用)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+プロファイル (Base、Studio、Dev Kit): 一覧と選択中のもの、プログラムのインストール状況。追加または失敗分の再試行
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+画面解像度の一覧と切り替え、インターフェースの大きさやモニター配置の変更
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+直近1秒の描画フレーム数、または1秒あたりの上限を設定
+
+<disco> <etichetta>
+<ディスク> <ラベル>
+
+<file> <testo>
+<ファイル> <テキスト>
+
+<host> [numero]
+<ホスト> [回数]
+
+<nome>
+<名前>
+
+<percorso>
+<パス>
+
+<programma> [argomenti]
+<プログラム> [引数]
+
+<testo>
+<テキスト>
+
+<tid>|busy [campioni]
+<tid>|busy [サンプル数]
+
+<titolo> <testo> [icona]
+<タイトル> <テキスト> [アイコン]
+
+[-r] <percorso>
+[-r] <パス>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[名前=値 | 名前=]
+
+[add <profilo> | retry]
+[add <プロファイル> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[コマンド]
+
+[idle | ram] [secondi] | check
+[idle | ram] [秒] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <ディスク> [--yes-erase <コード>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <ゾーン> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <エントリ>]
+
+[nome | check]
+[名前 | check]
+
+[nome]
+[名前]
+
+[numero]
+[番号]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[パス]
+
+[righe]
+[行数]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[秒]
+
+[testo]
+[テキスト]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <倍率> | normal
+
+usb <nome> | usb off
+usb <名前> | usb off
+
+Menu Start
+スタートメニュー
+
+troppi file
+ファイルが多すぎます
+
+troppi processi
+プロセスが多すぎます
+
+{} ({} file)
+{} ({}個のファイル)
+
+{} file
+{}個のファイル
+
+nessuna risposta
+応答なし
+
+file cambiato
+ファイルが変更されました
+
+niente da inviare
+送るものがありません
+
+non ricevuto
+受信されませんでした
+
+risposta strana
+予期しない応答
+
+spazio esaurito
+空き容量がありません
+
+Scaricati pieno
+ダウンロードがいっぱいです
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git、SSH、Geany、コンパイラ (C、C++、Rust、Go、Java、Python、JavaScriptなど: compila <file> でビルドして実行)、ターミナルツール (ripgrep、fd、delta、jq)。今後追加: ドロップダウンターミナル、インターフェースインスペクター、ファイルのフォルダでのGit状態表示、設定でのSSH鍵。
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOSのロゴとシステム情報 (neofetchも可)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+キーボードのバックライト (ファームウェアが対応する場合)
+
+[livello | on | off | up | down]
+[レベル | on | off | up | down]
+
+Widget di {}
+{}のウィジェット
+
+Il widget di un'app
+アプリのウィジェット
+
+L'app non lo mostra più
+アプリが表示しなくなりました
+
+Pacchetti Debian: {}.
+Debianパッケージ: {}。
+
+Pacchetti Debian: {} e altri {}.
+Debianパッケージ: {}、ほか{}件。
+
+Pacchetti aggiornati
+パッケージを更新しました
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+新しいバージョンのあるDebianパッケージ: {}。ターミナルで: deb upgrade。
+
+Cavo scollegato
+ケーブルが抜けています
+
+[previous | crash] [righe] | save
+[previous | crash] [行数] | save
+
+justOS si era bloccato
+justOSがクラッシュしました
+
+justOS non è stato spento
+justOSが正しくシャットダウンされませんでした
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+前回のログは sys:/system/log/crash.log にあります
+
+Non è un file audio che si può ascoltare
+再生できる音声ファイルではありません
+
+Questo tipo di file audio non è supportato
+この種類の音声ファイルには対応していません
+
+Il file audio è rovinato
+音声ファイルが壊れています
+
+programmi Linux sul disco di installazione: {}
+インストールディスク上のLinuxプログラム: {}
+
+i programmi Linux non sono aperti
+Linuxプログラムが開かれていません
+
+programmi Linux: {}: {}
+Linuxプログラム: {}: {}
+
+Del monitor principale: gli altri usano la loro
+メインモニターの設定。他は各自の設定を使用
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{}バイトのセクタ: justOSは512か4096バイトのセクタのディスクに入ります
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096バイトのセクタ: コンピューターはUEFIモードでしか起動できませんが、justOSは今BIOSから起動しています
+
+justOS userà i primi {} dei {} del disco
+justOSはディスクの{2}のうち先頭の{1}を使います
+
+Panoramica
+概要
+
+Memoria
+メモリ
+
+Archiviazione
+ストレージ
+
+Dispositivi
+デバイス
+
+Aggiornamenti
+アップデート
+
+Sistema
+システム
+
+Processore
+プロセッサ
+
+Schermo
+ディスプレイ
+
+Grafica
+グラフィックス
+
+Framebuffer del firmware
+ファームウェアのフレームバッファ
+
+Nessuno
+なし
+
+Energia
+電源
+
+Avvio sicuro
+セキュアブート
+
+Spento
+オフ
+
+Acceso da
+稼働時間
+
+  {}: {} liberi su {} ({})\n
+  {}: 空き{} / {} ({})\n
+
+Copiate
+コピーしました
+
+Copia le informazioni
+情報をコピー
+
+Scritto da zero, in Rust · © just
+Rustでゼロから開発 · © just
+
+{} in tutto
+合計{}
+
+In uso
+使用中
+
+Quello che il sistema e le app tengono.
+システムとアプリが使っている分。
+
+Cache dei dischi
+ディスクキャッシュ
+
+File letti di recente: si libera da sola quando serve.
+最近読んだファイル。必要に応じて自動で解放されます。
+
+Libera
+空き
+
+Pronta per le app.
+アプリが使えます。
+
+{} volumi · {} liberi su {}
+{}ボリューム · 空き{} / {}
+
+{} liberi su {}{}
+空き{} / {}{}
+
+In memoria: si svuota allo spegnimento
+メモリ内: シャットダウンで消去
+
+{} dispositivi, tutti con un driver
+{}台のデバイス、すべてドライバーあり
+
+Tutti
+すべて
+
+Senza driver
+ドライバーなし
+
+Tutti hanno un driver
+すべてドライバーあり
+
+Ogni dispositivo di questo computer funziona con justOS.
+このコンピューターのすべてのデバイスがjustOSで動作します。
+
+Classe
+クラス
+
+Revisione
+リビジョン
+
+Nessun driver per questo dispositivo.
+このデバイスのドライバーはありません。
+
+gestito dal sistema
+システムが管理
+
+Non ancora controllato
+まだ確認していません
+
+Cerca se c'è una versione nuova di justOS.
+justOSの新しいバージョンを確認します。
+
+justOS è aggiornato
+justOSは最新です
+
+La {} è l'ultima versione.
+バージョン{}が最新です。
+
+C'è una versione nuova
+新しいバージョンがあります
+
+justOS {} è pronto da installare.
+justOS {}をインストールできます。
+
+justOS {} è nelle release su GitHub.
+justOS {}はGitHubのリリースにあります。
+
+Scarico
+ダウンロード中
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} ({}%)
+
+Installo
+インストール中
+
+Scrivo justOS {} accanto a questo sistema… {}%
+このシステムの隣にjustOS {}を書き込み中… {}%
+
+Pronto al riavvio
+再起動の準備ができました
+
+justOS {} parte al prossimo riavvio.
+justOS {}は次回の再起動で起動します。
+
+Non riuscito
+失敗
+
+Riavvia ora
+今すぐ再起動
+
+Cerca aggiornamenti
+アップデートを確認
+
+Annulla
+キャンセル
+
+Passa a
+切り替え先
+
+Torna a
+戻る先
+
+Le due copie di justOS
+justOSの2つのコピー
+
+ (in prova: se non parte, si torna indietro)
+ (試用中: 起動しなければ元に戻ります)
+
+L'altra
+もう一方
+
+Al riavvio
+再起動時
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+アップデートはもう一方のコピーに書き込まれます。使用中のコピーは変わりません。
+
+Modifica
+編集
+
+Vista
+表示
+
+Info sistema
+このコンピューターについて
+
+Associa solo se il dispositivo mostra lo stesso codice.
+デバイスに同じコードが表示される場合のみペアリングしてください。
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+デバイスでコードを入力してEnterを押してください。このウィンドウは自動で閉じます。
+
+Scrivi il codice che mostra il dispositivo.
+デバイスに表示されたコードを入力してください。
+
+Associa
+ペアリング
+
+Errore
+エラー
+
+Troppo grande
+大きすぎます
+
+Non si divide per zero
+0では割れません
+
+Solo interi da 0 a 40
+0から40の整数のみ
+
+Base
+基本
+
+Scientifica
+関数電卓
+
+Cronologia
+履歴
+
+un clic riprende il risultato.
+クリックで結果を再利用。
+
+Cancella la cronologia
+履歴を消去
+
+Calcolatrice
+電卓
+
+Copia il risultato
+結果をコピー
+
+Incolla
+貼り付け
+
+Cancella
+クリア
+
+Lunedì
+月曜日
+
+Martedì
+火曜日
+
+Mercoledì
+水曜日
+
+Giovedì
+木曜日
+
+Venerdì
+金曜日
+
+Sabato
+土曜日
+
+Domenica
+日曜日
+
+Blu
+青
+
+Verde
+緑
+
+Arancio
+オレンジ
+
+Viola
+紫
+
+Rosso
+赤
+
+Giallo
+黄
+
+Tutto il giorno
+終日
+
+Capodanno
+元日
+
+Epifania
+公現祭
+
+Festa della Liberazione
+解放記念日
+
+Festa del Lavoro
+メーデー
+
+Festa della Repubblica
+共和国記念日
+
+Ferragosto
+聖母被昇天祭
+
+Ognissanti
+諸聖人の日
+
+Immacolata
+無原罪の御宿り
+
+Natale
+クリスマス
+
+Pasqua
+復活祭
+
+Lunedì dell'Angelo
+復活祭の月曜日
+
+Oggi
+今日
+
+Domani
+明日
+
+Scrivi un titolo
+タイトルを入力
+
+L'ora d'inizio non va (es. 9:30)
+開始時刻が正しくありません (例: 9:30)
+
+Nessun evento
+予定はありません
+
+Invio per aggiungerne uno
+Enterで追加
+
+Nuovo evento
+新規イベント
+
+Mese
+月
+
+Settimana
+週
+
+Modifica evento
+イベントを編集
+
+Titolo
+タイトル
+
+Giorno
+日
+
+A un'ora
+時刻指定
+
+Dura tutto il giorno, senza un orario.
+時刻指定なしの終日。
+
+Dalle
+開始
+
+Colore
+色
+
+Elimina
+削除
+
+Salva
+保存
+
+Evento
+イベント
+
+Vai a oggi
+今日へ移動
+
+Calendario
+カレンダー
+
+Fotocamera
+カメラ
+
+Non salvata: {}
+保存できませんでした: {}
+
+Usare la fotocamera?
+カメラを使用しますか?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+カメラはウィンドウが開いている間だけ使用します。
+
+Consenti
+許可
+
+Non consentire
+許可しない
+
+La fotocamera non è consentita
+カメラは許可されていません
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+設定 › プライバシー › カメラで変更できます。
+
+Nessuna fotocamera trovata
+カメラが見つかりません
+
+La fotocamera si sta avviando…
+カメラを起動中…
+
+Collega una webcam USB: si accende da sola.
+USBウェブカメラを接続すると自動でオンになります。
+
+Sono le {}.
+{}です。
+
+Sveglia
+アラーム
+
+Ora del mondo
+世界時計
+
+Sveglie
+アラーム
+
+Cronometro
+ストップウォッチ
+
+Timer
+タイマー
+
+lunedì
+月曜日
+
+martedì
+火曜日
+
+mercoledì
+水曜日
+
+giovedì
+木曜日
+
+venerdì
+金曜日
+
+sabato
+土曜日
+
+domenica
+日曜日
+
+Una volta
+1回のみ
+
+Ogni giorno
+毎日
+
+Giorni feriali
+平日
+
+Fine settimana
+週末
+
+tra meno di un minuto
+1分未満後
+
+Il tempo è scaduto.
+時間になりました。
+
+Nessuna città
+都市がありません
+
+1 città
+1都市
+
+{} città
+{}都市
+
+Aggiungi una città con il tasto + (o Ctrl+N).
++ボタン (またはCtrl+N) で都市を追加します。
+
+Ieri
+昨日
+
+Aggiungi una città
+都市を追加
+
+Cerca una città
+都市を検索
+
+Nessuna città trovata
+都市が見つかりません
+
+La prossima suona alle {}, {}
+次のアラームは{}、{}
+
+Nessuna sveglia
+アラームはありません
+
+Nessuna sveglia attiva
+オンのアラームはありません
+
+Aggiungine una con il tasto + (o Ctrl+N).
++ボタン (またはCtrl+N) で追加します。
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+アラームは時計を開いている間、最小化していても鳴ります。
+
+Modifica sveglia
+アラームを編集
+
+Nuova sveglia
+新規アラーム
+
+Ora non valida
+無効な時刻
+
+Ora
+時刻
+
+Nome
+名前
+
+Ripeti
+繰り返し
+
+Ferma
+停止
+
+In corso
+実行中
+
+Premi Spazio per partire
+スペースキーで開始
+
+Fermo
+停止中
+
+Giro
+ラップ
+
+Azzera
+リセット
+
+Stop
+停止
+
+Avvia
+開始
+
+Tempo del giro
+ラップタイム
+
+Totale
+合計
+
+Il tempo è scaduto
+時間になりました
+
+In pausa
+一時停止中
+
+Pausa
+一時停止
+
+Riprendi
+再開
+
+Non valido: prova 7:30 o 90
+無効です。7:30や90を試してください
+
+File
+ファイル
+
+Aggiungi una città o una sveglia
+都市またはアラームを追加
+
+Orologio
+時計
+
+Spento: i telefoni non trovano questo computer
+オフ: スマホからこのコンピューターは見つかりません
+
+Codice per abbinare {}
+{}のペアリングコード
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+同じWi-FiネットワークのスマホでJustOS Linkを開き、このコンピューターをタップしてください。
+
+Accendi Link per collegare un telefono.
+Linkをオンにしてスマホをつなぎます。
+
+ · guarda lo schermo
+ · 画面を閲覧
+
+Invia file
+ファイルを送信
+
+Squilla
+呼び出し
+
+{} {} · {} di {}
+{} {} · {} / {}
+
+Invio
+送信中
+
+Ricezione
+受信中
+
+Dimentica
+削除
+
+L'app per Android: justos.dev/link
+Androidアプリ: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+ブラウザー: http://{}:{} · アプリ: justos.dev/link
+
+telefono non connesso
+スマホが接続されていません
+
+percorso non valido
+無効なパス
+
+file non trovato
+ファイルが見つかりません
+
+{} è connesso
+{}が接続されました
+
+Codice per {}: {}
+{}のコード: {}
+
+{} non inviato
+{}は送信されませんでした
+
+{} non trovato
+{}が見つかりません
+
+ci mette troppo
+時間がかかりすぎています
+
+non riesco a preparare la cartella di lavoro
+作業フォルダを準備できません
+
+dpkg non c'è in questo sistema
+このシステムにdpkgがありません
+
+dpkg non parte: {}
+dpkgが起動しません: {}
+
+{}: non è una cartella dello store
+{}: ストアのフォルダではありません
+
+non riesco a estrarre l'archivio: {}
+アーカイブを展開できません: {}
+
+non riesco a togliere {}: {}
+{}を削除できません: {}
+
+Non riesco a leggere il pacchetto: {}.
+パッケージを読み込めません: {}。
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+有効なDebianパッケージではないか、壊れています。
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+このパッケージは32ビット (i386) 用です。justOSはamd64か「all」のパッケージのみインストールできます。
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+このパッケージは別の種類のプロセッサ ({}) 用です。justOSはamd64か「all」のパッケージのみインストールできます。
+
+nome di pacchetto non valido
+無効なパッケージ名
+
+«{}» fa parte del sistema: non si toglie
+「{}」はシステムの一部のため削除できません
+
+«{}» non è installato
+「{}」はインストールされていません
+
+un'altra installazione è in corso
+別のインストールが実行中です
+
+dpkg è finito con {}: {}
+dpkgが{}で終了しました: {}
+
+Si scarica dall'archivio di Debian: {}
+Debianのアーカイブからダウンロード: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+ほかに1個のパッケージ ({}のダウンロード) が必要です
+
+Servono anche {} pacchetti, {} da scaricare
+ほかに{}個のパッケージ ({}のダウンロード) が必要です
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live CDでは空き容量が足りません (約{}必要)。プログラムを追加するにはjustOSをディスクにインストールしてください。
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+空き容量が足りません。約{}必要です。
+
+«{}» è già installato, nella versione più recente ({})
+「{}」は最新版 ({}) がインストール済みです
+
+non riesco a creare la cartella dei pacchetti
+パッケージフォルダを作成できません
+
+Scarico {} ({} di {})…
+{}をダウンロード中 ({} / {})…
+
+Non riesco ad avviare l'installazione: {}.
+インストールを開始できません: {}。
+
+Copio i file…
+ファイルをコピー中…
+
+Un'altra installazione è in corso: aspetta che finisca.
+別のインストールが実行中です。終わるまでお待ちください。
+
+Lo scaricamento non è riuscito: {}.
+ダウンロードに失敗しました: {}。
+
+«{}» non risulta installato dopo dpkg.
+dpkgの後も「{}」がインストール済みになりません。
+
+Fatto
+完了
+
+non trovo il file
+ファイルが見つかりません
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+パッケージをシステムにコピーできません (空き容量不足?)
+
+Scarico l'indice di {}: {} di {}
+{}のインデックスをダウンロード中: {} / {}
+
+Leggo l'indice dei pacchetti…
+パッケージインデックスを読み込み中…
+
+un altro pacchetto
+別のパッケージ
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+このパッケージのファイル ({}) はすでに「{}」のものです。上書きはしません。
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+インストールできません。このシステムに合わない{}に依存しています。
+
+Non va d'accordo con «{}», che è già installato.
+インストール済みの「{}」と競合します。
+
+Lo spazio è finito durante l'installazione.
+インストール中に空き容量がなくなりました。
+
+Il pacchetto è per un altro tipo di processore.
+このパッケージは別の種類のプロセッサ用です。
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+インストールの手順 (パッケージのスクリプト) が失敗しました。
+
+L'installazione non è riuscita.
+インストールに失敗しました。
+
+«{}» è installato
+「{}」をインストールしました
+
+Lo trovi nel launcher.
+ランチャーにあります。
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+ウィンドウはありません。ターミナルで「{}」コマンドを使ってください。
+
+Non ha una finestra né un comando da avviare.
+ウィンドウも起動コマンドもありません。
+
+«{}» è installato: lo trovi nel launcher.
+「{}」をインストールしました。ランチャーにあります。
+
+«{}» è installato. {}
+「{}」をインストールしました。{}
+
+Reinstalla
+再インストール
+
+Aggiorna
+更新
+
+Installa
+インストール
+
+Chiudi
+閉じる
+
+Apri
+開く
+
+È già installato, nella stessa versione.
+同じバージョンがすでにインストールされています。
+
+Ora c'è la versione {}: verrà sostituita.
+現在バージョン{}がインストールされています。置き換えます。
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Debianのアーカイブから: 署名付きインデックス、検証済みファイル。
+
+Installazione di «{}»
+「{}」をインストール中
+
+Installazione
+インストール
+
+Leggo il pacchetto…
+パッケージを読み込み中…
+
+Cerco quello che gli serve…
+必要なものを調べています…
+
+«{}» non si installa
+「{}」はインストールできません
+
+Non posso aprire il pacchetto
+パッケージを開けません
+
+Un momento.
+お待ちください。
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+必要なパッケージが不足しています。Debianのアーカイブで検索しています。
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{}のインデックスに、その鍵の有効な署名がないため使いません
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{}のインデックスに有効なDebian署名がないため使いません
+
+l'indice di {} non è firmato: non lo uso
+{}のインデックスは署名されていないため使いません
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{}のインデックスは期限切れです (または時計が進んでいます)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{}のパッケージインデックスが署名されたものと一致しません
+
+l'indice di {} è danneggiato
+{}のインデックスが壊れています
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debianアーカイブの鍵 (debian-archive-keyring) がないため、ダウンロードを検証できません
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+「{}」には「{}」が必要ですが、システムにもDebianのアーカイブにもありません。
+
+, che è installato
+(インストール済み)
+
+non va d'accordo con
+は次と競合:
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+「{}」{}「{}」{}: 場所を空けるためのパッケージ削除はしません。
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+「{}」の新しいバージョンが必要ですが、「{}」にはインストール済みの版 ({}) が必要です。
+
+«{}» è per un altro tipo di processore ({}).
+「{}」は別の種類のプロセッサ ({}) 用です。
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+「{}」は仮想パッケージです。複数のパッケージが提供するので、1つ選んでください
+
+«{}» non c'è nell'archivio di Debian
+「{}」はDebianのアーカイブにありません
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+「{}」のSHA-256値がインデックスにないため、ダウンロードしません
+
+«{}» scaricato non corrisponde all'indice firmato
+ダウンロードした「{}」が署名付きインデックスと一致しません
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+ダウンロードしたパッケージを保存できません (空き容量不足?)
+
+Immagini
+ピクチャ
+
+Anteprima
+プレビュー
+
+Pagine web
+Webページ
+
+Editor di testo
+テキストエディタ
+
+Apri con Anteprima
+プレビューで開く
+
+Apri con Paint
+Paintで開く
+
+Apri con Editor di testo
+テキストエディタで開く
+
+Virtuale
+仮想
+
+Nessuna
+なし
+
+Gestione disco
+ディスク管理
+
+Dischi
+ディスク
+
+Nessun disco
+ディスクがありません
+
+{} · {} · liberi {} su {}
+{} · {} · 空き{} / {}
+
+Espelli
+取り出す
+
+Sconosciuta
+不明
+
+{} · non montata
+{} · 未マウント
+
+{}: non espulso ({})
+{}: 取り出せませんでした ({})
+
+Faccine
+顔文字
+
+Persone
+人物
+
+Cuori
+ハート
+
+Natura
+自然
+
+Cibo
+食べ物
+
+Attività
+アクティビティ
+
+Viaggi
+旅行
+
+Oggetti
+物
+
+Simboli
+記号
+
+Le emoji che scegli compaiono qui
+選んだ絵文字がここに表示されます
+
+Niente negli appunti
+クリップボードは空です
+
+Quello che copi resta qui finché non spegni
+コピーした内容はシャットダウンするまで残ります
+
+Emoji e appunti
+絵文字とクリップボード
+
+Appunti
+クリップボード
+
+Cancella tutto
+すべて消去
+
+Home
+ホーム
+
+Scrivania
+デスクトップ
+
+Documenti
+ドキュメント
+
+Scaricati
+ダウンロード
+
+Musica
+ミュージック
+
+Video
+ビデオ
+
+Cestino
+ゴミ箱
+
+Immagine
+画像
+
+Documento di testo
+テキスト文書
+
+Archivio
+アーカイブ
+
+Codice sorgente
+ソースコード
+
+Applicazione
+アプリケーション
+
+Cartella
+フォルダ
+
+Non si può spostare nel Cestino: {}
+ゴミ箱に移動できません: {}
+
+Non si può eliminare: {}
+削除できません: {}
+
+Nuova cartella
+新規フォルダ
+
+Nuova cartella {}
+新規フォルダ {}
+
+Non si può creare: {}
+作成できません: {}
+
+Il file è vuoto
+ファイルは空です
+
+Ovunque
+すべての場所
+
+Nessun risultato
+結果がありません
+
+Cerca nei file
+ファイルを検索
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+名前で検索 (頭文字や打ち間違いもOK)。引用符で完全一致。テキストファイルは中身でも検索します。
+
+Nulla si chiama così o lo dice, in nessun disco.
+どのディスクにも、その名前や内容を持つものはありません。
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+「{}」内に、その名前や内容を持つものはありません。「すべての場所」で検索してください。
+
+Progetti
+プロジェクト
+
+Nuova scheda
+新規タブ
+
+Chiudi la scheda
+タブを閉じる
+
+Rinomina
+名前を変更
+
+Sposta nel cestino
+ゴミ箱に移動
+
+Seleziona tutto
+すべて選択
+
+Cerca
+検索
+
+Vai
+移動
+
+Cartella superiore
+上のフォルダ
+
+Scheda successiva
+次のタブ
+
+Risorse
+場所
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+削除した項目はゴミ箱を空にするまでここに残ります。
+
+Il cestino è vuoto
+ゴミ箱は空です
+
+Trascina qui i file da copiare.
+ここにファイルをドラッグしてコピーします。
+
+La cartella è vuota
+フォルダは空です
+
+Elimina definitivamente
+完全に削除
+
+Sposta nel Cestino
+ゴミ箱に移動
+
+Apri in una nuova scheda
+新しいタブで開く
+
+Mostra nella cartella
+フォルダで表示
+
+Svuota il Cestino
+ゴミ箱を空にする
+
+Tutti i tipi
+すべての種類
+
+Cartelle
+フォルダ
+
+Archivi
+アーカイブ
+
+Codice
+コード
+
+Processi
+プロセス
+
+Rete
+ネットワーク
+
+Disco
+ディスク
+
+App
+アプリ
+
+Programmi
+プログラム
+
+Termina
+終了
+
+ (nel dock)
+ (Dock内)
+
+Niente si chiama «{}».
+「{}」という名前はありません。
+
+Nessun processo
+プロセスはありません
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · メモリ {} / {} · ネットワーク {}/s · ディスク {}/s · 稼働 {}時間{}分
+
+Utilizzo
+使用状況
+
+Del sistema
+システム
+
+Cambi di contesto
+コンテキストスイッチ
+
+Dei programmi
+プログラム
+
+Di justOS
+justOS
+
+Ne usa di più
+使用量上位
+
+Nessuna scheda di rete
+ネットワークアダプターなし
+
+1 scheda di rete
+ネットワークアダプター1台
+
+{} schede di rete
+ネットワークアダプター{}台
+
+Ricevuti
+受信
+
+Inviati
+送信
+
+Stato
+状態
+
+Connessa
+接続済み
+
+Non connessa
+未接続
+
+Indirizzo fisico
+物理アドレス
+
+Letti
+読み取り
+
+Scritti
+書き込み
+
+Lettura
+読み取り中
+
+Scrittura
+書き込み中
+
+Cache
+キャッシュ
+
+Spazio in tutto
+合計容量
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+プログラムはすぐに終了し、未保存の内容は失われます。
+
+Processo
+プロセス
+
+Passa all'app
+アプリに切り替え
+
+Chiudi la finestra
+ウィンドウを閉じる
+
+Termina il programma
+プログラムを終了
+
+Nascondi i thread
+スレッドを隠す
+
+Mostra i thread
+スレッドを表示
+
+La mia musica
+マイミュージック
+
+Suoni di justOS
+justOSのサウンド
+
+Tutti i brani
+すべての曲
+
+Preferiti
+お気に入り
+
+Nessuna scheda audio: collegane una per ascoltare
+サウンドカードがありません。接続すると再生できます
+
+Libreria
+ライブラリ
+
+In riproduzione
+再生中
+
+Riproduci
+再生
+
+Casuale
+シャッフル
+
+Cerca un brano
+曲を検索
+
+Nessun brano
+曲がありません
+
+Nessun preferito
+お気に入りはありません
+
+Premi il cuore accanto a un brano (o L).
+曲の横のハート (またはL) を押してください。
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+MP3、FLAC、WAVファイルをミュージックフォルダに入れてください。
+
+Scegli un brano
+曲を選んでください
+
+Controlli
+操作
+
+Riproduci o metti in pausa
+再生/一時停止
+
+Brano successivo
+次の曲
+
+Brano precedente
+前の曲
+
+Avanti di 10 secondi
+10秒進む
+
+Indietro di 10 secondi
+10秒戻る
+
+Alza il volume
+音量を上げる
+
+Abbassa il volume
+音量を下げる
+
+Brano
+曲
+
+Aggiungi ai preferiti
+お気に入りに追加
+
+Nuova nota
+新規メモ
+
+Nessun altro testo
+本文なし
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+メモへようこそ\n\nここにアイデアを書いてください。最初の行がタイトルになり、すべて自動で保存されます。\n\nショートカット:\n• Ctrl+N 新規メモ\n• Ctrl+F すべてのメモを検索\n• Ctrl+L 箇条書きにする\n• Ctrl+P メモを上部に固定\n
+
+Scrivi una nota…
+メモを書く…
+
+Fissate
+固定済み
+
+Prima
+以前
+
+Nota
+メモ
+
+Cerca nelle note
+メモを検索
+
+Nessuna nota
+メモがありません
+
+Premi Nuova nota per cominciare.
+「新規メモ」を押して始めましょう。
+
+Nessuna nota aperta
+開いているメモはありません
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+左から選ぶか、そのまま入力してください。メモは自動で作られます。
+
+Nota fissata
+固定したメモ
+
+Ultima modifica
+最終編集
+
+Salvata
+保存済み
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+メモはゴミ箱に移動します。そこから復元できます。
+
+Fissa in alto
+上部に固定
+
+Elimina la nota
+メモを削除
+
+Taglia
+切り取り
+
+Copia
+コピー
+
+Elenco puntato
+箇条書き
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+鉛筆
+
+Pennello
+ブラシ
+
+Evidenziatore
+蛍光ペン
+
+Gomma
+消しゴム
+
+Riempimento
+塗りつぶし
+
+Linea
+直線
+
+Rettangolo
+長方形
+
+Ellisse
+楕円
+
+Contagocce
+スポイト
+
+Impossibile aprire l'immagine
+画像を開けません
+
+Non salvato: {}
+保存できませんでした: {}
+
+Senza titolo
+無題
+
+Nuovo
+新規
+
+Apri…
+開く…
+
+Salva con nome…
+名前を付けて保存…
+
+Tutte le foto
+すべての写真
+
+Preferite
+お気に入り
+
+Le mie immagini
+マイピクチャ
+
+Sfondi
+壁紙
+
+È lo sfondo ora
+壁紙に設定しました
+
+Sfondo
+壁紙
+
+Piccole
+小
+
+Medie
+中
+
+Grandi
+大
+
+Nessuna preferita
+お気に入りはありません
+
+Apri una foto e premi il cuore (o F).
+写真を開いてハート (またはF) を押してください。
+
+Nessuno sfondo
+壁紙がありません
+
+Gli sfondi di sistema non ci sono.
+システムの壁紙がありません。
+
+Nessuna foto
+写真がありません
+
+{} di {}
+{} / {}
+
+Immagine non leggibile
+画像を読み込めません
+
+Il file è rovinato o è troppo grande.
+ファイルが壊れているか大きすぎます。
+
+Tipo
+種類
+
+Pixel
+ピクセル
+
+Dimensione
+サイズ
+
+Modificata
+変更日
+
+Dove
+場所
+
+Dettagli
+詳細
+
+Miniature più grandi
+サムネイルを拡大
+
+Miniature più piccole
+サムネイルを縮小
+
+Aggiungi alle preferite
+お気に入りに追加
+
+Informazioni
+情報
+
+Chiudi la foto
+写真を閉じる
+
+Salva come
+名前を付けて保存
+
+Nome del file
+ファイル名
+
+Nessun file
+ファイルがありません
+
+{}: salva
+{}: 保存
+
+{}: apri
+{}: 開く
+
+Mai
+しない
+
+Auto
+自動
+
+Automatica
+自動
+
+Non riuscito: {}
+失敗しました: {}
+
+Il tuo nome
+あなたの名前
+
+Nome del dispositivo
+デバイス名
+
+Configurazione iniziale
+初期設定
+
+Risoluzione
+解像度
+
+Fuso orario
+タイムゾーン
+
+Indirizzo automatico
+自動アドレス
+
+Disposizione
+配置
+
+Duplica
+ミラーリング
+
+Dimensione interfaccia
+インターフェースの大きさ
+
+Disposizione dei tasti
+キーボード配列
+
+Generale
+一般
+
+Aspetto
+外観
+
+Suono
+サウンド
+
+Tastiera
+キーボード
+
+Data e ora
+日付と時刻
+
+Blocco e password
+ロックとパスワード
+
+Accessibilità
+アクセシビリティ
+
+App predefinite
+既定のアプリ
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+ワイヤレスのキーボードやマウス。ペアリングモード (通常はボタン長押し) にしてから検索してください。
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+アプリは許可するまで権限がありません。初めて必要になったときに確認します。ここで変更できます。
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+ネットワークがあれば、夏時間の切り替えがあっても時刻は自動で正しく保たれます。
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+画面を見やすくしたり、物理キーボードなしでjustOSを使ったりできます。
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+アップデートはjustOSのもう一方のコピーに書き込まれます。再起動まで使用中のコピーは変わらず、新しい方が起動しなければ自動で元に戻ります。
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+ダブルクリックで各種類のファイルを開くアプリ。一度だけなら、ファイルで右クリック › このアプリで開く。
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+接続したネットワークのパスワードはこのコンピューターに保存され、アプリからはアクセスできません。接続がないときは、justOSが最も強い既知のネットワークに自動接続します。
+
+Collega
+接続
+
+Scollega
+切断
+
+Neutro
+ニュートラル
+
+Turchese
+ターコイズ
+
+Arancione
+オレンジ
+
+Rosa
+ピンク
+
+Consentito
+許可
+
+Negato una volta: lo chiederà ancora una volta
+一度拒否: もう一度だけ確認します
+
+Negato
+拒否
+
+Non ancora chiesto: lo chiederà quando serve
+未確認: 必要なときに確認します
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+このコンピューターにあっても、justOSにはまだドライバーがありません。
+
+{} a {} · in attesa di un indirizzo
+{} → {} · アドレスを待っています
+
+Ricerca delle reti…
+ネットワークを検索中…
+
+Rete conosciuta
+既知のネットワーク
+
+Dal router: {}/{}
+ルーターから: {}/{}
+
+Lo chiede al router appena c'è la rete
+ネットワーク接続時にルーターから取得します
+
+Scritto a mano qui sotto
+下で手動入力
+
+Con il prefisso: 192.168.1.50/24
+プレフィックス付き: 192.168.1.50/24
+
+Il router della rete
+ネットワークのルーター
+
+Vuoto: il router
+空欄: ルーター
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+無効なアドレス: 例 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+入力したアドレスと合いません
+
+Indirizzo salvato
+アドレスを保存しました
+
+Come ti saluta justOS
+justOSのあいさつ
+
+La rifai al prossimo avvio
+次回起動時にもう一度実行
+
+Versione
+バージョン
+
+Tema
+テーマ
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+ウィンドウ、Dock、バー。自動: 午前7時から午後7時はライト
+
+Colore d'accento
+アクセントカラー
+
+Pulsanti, interruttori e ciò che è selezionato
+ボタン、スイッチ、選択中の項目
+
+Barra
+バー
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+隠す: ウィンドウが重なると退避し、ポインタを下に移すと戻ります
+
+Dietro le finestre e nella schermata di blocco
+ウィンドウの後ろとロック画面
+
+Scelta dal firmware: nessun driver video la può cambiare.
+ファームウェアが決定。ビデオドライバーでは変更できません。
+
+Testo e finestre più grandi
+文字とウィンドウを大きく
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125%には1000 × 750以上の画面が必要です
+
+Fluidità
+なめらかさ
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+1秒あたりの最大フレーム数 (自動: {} Hz)
+
+Tutti mostrano la stessa scrivania
+すべて同じデスクトップを表示
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+モニターをタップしてメインに設定: 時計とDockが表示されます
+
+Il monitor a sinistra passa a destra
+左のモニターが右へ移動します
+
+Tutti i monitor mostrano la stessa cosa
+すべてのモニターに同じ内容を表示
+
+Volume
+音量
+
+Suono di prova
+テスト音
+
+Un breve tono al volume scelto
+選んだ音量で短い音を鳴らします
+
+Suono all'avvio
+起動音
+
+Quando compare la scrivania
+デスクトップの表示時
+
+Scheda audio
+サウンドカード
+
+Volume e suoni compaiono quando ce n'è una.
+サウンドカードがあると音量と音の設定が表示されます。
+
+Questa foto non si può modificare
+この写真は編集できません
+
+Gli sfondi di sistema non si eliminano
+システムの壁紙は削除できません
+
+Nel Cestino
+ゴミ箱に移動しました
+
+Copia salvata
+コピーを保存しました
+
+Libero
+自由
+
+Luce
+明るさ
+
+Contrasto
+コントラスト
+
+Calore
+暖かみ
+
+Salva una copia
+コピーを保存
+
+manca la memoria
+メモリが足りません
+
+Manca la memoria
+メモリが足りません
+
+Ruota e specchia
+回転と反転
+
+Ritaglia
+切り抜き
+
+Ripristina
+リセット
+
+la foto non si legge
+写真を読み込めません
+
+la foto è cambiata nel frattempo
+写真が途中で変更されました
+
+modificata
+編集済み
+
+Riduci movimento
+視差効果を減らす
+
+Finestre e barra cambiano subito, senza animazioni
+ウィンドウとバーがアニメーションなしで切り替わります
+
+Contrasto elevato
+ハイコントラスト
+
+Finestre opache, testo e bordi più netti
+不透明なウィンドウ、くっきりした文字と枠
+
+Segue il puntatore. Anche con Just + e Just -
+ポインタに追従。Just + と Just - でも操作
+
+Scrivi con il mouse o con il tocco
+マウスやタッチで入力
+
+Cerca se c'è una versione nuova di justOS
+justOSの新しいバージョンを確認
+
+Chiedo l'ultima versione
+最新バージョンを確認中
+
+La {} è l'ultima versione
+バージョン{}が最新です
+
+justOS {} è pronto da installare
+justOS {}をインストールできます
+
+justOS {} è nelle release su GitHub
+justOS {}はGitHubのリリースにあります
+
+{}%, accanto a questo sistema
+{}%、このシステムの隣に書き込み
+
+justOS {} parte al prossimo riavvio
+justOS {}は次回の再起動で起動します
+
+Le app del Negozio sono aggiornate
+Storeのアプリは最新です
+
+1 app da aggiornare
+アップデートするアプリ1個
+
+{} app da aggiornare
+アップデートするアプリ{}個
+
+Copia in uso
+使用中のコピー
+
+Quella che parte adesso
+今起動しているもの
+
+L'altra copia
+もう一方のコピー
+
+Per tornare indietro: Info sistema › Aggiornamenti
+戻すには: このコンピューターについて › アップデート
+
+Firefox si installa dal Negozio
+FirefoxはStoreからインストールします
+
+Si aprono con un doppio clic in File
+ファイルでダブルクリックして開きます
+
+Le lettere e i simboli dei tasti
+キーの文字と記号
+
+Presa dalla rete
+ネットワークから取得
+
+Dalla rete, appena c'è la connessione
+接続次第、ネットワークから取得
+
+Dall'orologio del computer
+コンピューターの時計から
+
+Ora automatica
+時刻を自動設定
+
+Con l'ora legale dove c'è
+該当地域では夏時間を適用
+
+Orologio del computer in UTC
+コンピューターの時計はUTC
+
+Lascialo spento se sul computer c'è anche Windows
+Windowsも入っている場合はオフにしてください
+
+Chiesta per sbloccare il computer
+ロック解除時に入力
+
+Nessuna: il computer si sblocca senza
+なし: パスワードなしで解除
+
+Blocca dopo
+ロックするまで
+
+Senza usare il computer
+操作がない時間
+
+Compare qui quando justOS ne trova uno.
+justOSが見つけると、ここに表示されます。
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+数秒間、キーボード、マウスなどの近くのデバイスを検索
+
+Cerca dispositivi
+デバイスを検索
+
+non associato
+未ペアリング
+
+Nessuna app ha ancora chiesto qualcosa.
+まだどのアプリも要求していません。
+
+Quando un'app lo chiederà, la troverai qui.
+アプリが要求すると、ここに表示されます。
+
+Tutti i permessi
+すべての権限
+
+Nessuna app l'ha chiesto
+要求したアプリはありません
+
+{} app, non ancora chiesto
+{}個のアプリは未確認
+
+Scuro
+ダーク
+
+Chiaro
+ライト
+
+Automatico
+自動
+
+Sempre visibile
+常に表示
+
+Si nasconde
+隠す
+
+Spenta
+オフ
+
+Prova
+テスト
+
+Chiedi di nuovo
+もう一度確認
+
+Indietro
+戻る
+
+Apri il Negozio
+Storeを開く
+
+Scambia
+入れ替え
+
+Disconnetti
+切断
+
+Connetti
+接続
+
+Risultati per “{}”
+「{}」の検索結果
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+{}の許可を求められるアプリ。オフ: 確認せず拒否します。
+
+Imposta
+設定
+
+Nuova password
+新しいパスワード
+
+Togli
+削除
+
+Usa
+使用
+
+Password della rete
+ネットワークのパスワード
+
+Principale
+メイン
+
+Non si può cambiare ora
+今は変更できません
+
+Password tolta
+パスワードを削除しました
+
+Password impostata
+パスワードを設定しました
+
+Nome salvato
+名前を保存しました
+
+Al prossimo avvio
+次回起動時
+
+Monitor principale cambiato
+メインモニターを変更しました
+
+Monitor scambiati
+モニターを入れ替えました
+
+Monitor affiancati
+モニターを並べて表示
+
+Monitor duplicati
+モニターをミラーリング
+
+Risoluzione non disponibile
+その解像度は使えません
+
+Dimensione non disponibile
+その大きさは使えません
+
+Di nuovo dal router
+再びルーターから取得
+
+Fuso orario cambiato
+タイムゾーンを変更しました
+
+Tastiera cambiata
+キーボードを変更しました
+
+Bluetooth spento
+Bluetoothオフ
+
+Bluetooth acceso
+Bluetoothオン
+
+Nessun dispositivo trovato
+デバイスが見つかりません
+
+Trovato un dispositivo
+デバイスが見つかりました
+
+Associato e collegato
+ペアリングして接続しました
+
+Collegato
+接続済み
+
+Scollegato
+切断されました
+
+Dimenticato: per usarlo di nuovo va associato
+削除しました。使うには再度ペアリングしてください
+
+Sezione precedente
+前のセクション
+
+Sezione successiva
+次のセクション
+
+Risoluzione dello schermo
+画面の解像度
+
+Blocco automatico
+自動ロック
+
+Processi e uso del processore
+プロセスとCPU使用率
+
+App e aggiornamenti
+アプリと更新
+
+File eliminati
+削除したファイル
+
+Calcolo
+計算
+
+Invio per copiarlo
+Enterでコピー
+
+App di justOS
+justOSのアプリ
+
+Inizio
+ホーム
+
+Contenuto
+内容
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+マイクは許可されていません。設定 › プライバシーで変更してください
+
+Nessun microfono collegato: si registra silenzio
+マイクが接続されていません。無音を録音します
+
+Non si sente: {}
+再生できません: {}
+
+Impossibile leggere la registrazione
+録音を読み込めません
+
+Registrazioni
+録音
+
+Nessuna registrazione
+録音はありません
+
+Premi il tasto rosso per cominciare.
+赤いボタンを押して始めましょう。
+
+Usare il microfono?
+マイクを使用しますか?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+サウンドレコーダーはボタンを押している間だけマイクから録音します。
+
+Interrompi
+停止
+
+Registra
+録音
+
+Senza il microfono non si registra
+マイクなしでは録音できません
+
+Programmati
+予定あり
+
+Contrassegnati
+フラグ付き
+
+Completati
+完了済み
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+justOSのアプリを試す\n設定で壁紙を選ぶ\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+justOSのアプリを試す\n設定で壁紙を選ぶ\n[x] justOSを起動\n
+
+Le mie liste
+マイリスト
+
+Nome della lista
+リスト名
+
+Nuova lista
+新規リスト
+
+Niente da fare
+やることはありません
+
+1 da fare
+残り1件
+
+{} da fare
+残り{}件
+
+Nuovo promemoria (Invio per aggiungerlo)
+新規リマインダー (Enterで追加)
+
+Nessuno completato
+完了した項目はありません
+
+Quello che spunti finisce qui.
+チェックを付けた項目はここに入ります。
+
+Niente per oggi
+今日の予定はありません
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+今日 (またはそれ以前) が期限のリマインダーです。
+
+Niente in programma
+予定はありません
+
+Dai un giorno a un promemoria: compare qui.
+リマインダーに日付を付けると、ここに表示されます。
+
+Nessun contrassegno
+フラグ付きはありません
+
+Contrassegna un promemoria con F.
+Fでリマインダーにフラグを付けます。
+
+Niente da fare. Ottimo!
+やることはありません。すばらしい!
+
+Scrivi sopra per aggiungere un promemoria.
+上に入力してリマインダーを追加します。
+
+Nuovo promemoria
+新規リマインダー
+
+Contrassegna
+フラグ
+
+Scadenza
+期限
+
+Tra una settimana
+1週間後
+
+Scopri
+見つける
+
+Installate
+インストール済み
+
+Tutte
+すべて
+
+Risultati
+結果
+
+In evidenza
+おすすめ
+
+Tutte le app
+すべてのアプリ
+
+Nessuna app installata dal Negozio
+Storeからインストールしたアプリはありません
+
+Nessuna app
+アプリがありません
+
+Cerca «{}» su GitHub
+GitHubで「{}」を検索
+
+Aggiorno il catalogo…
+カタログを更新中…
+
+Ottieni
+入手
+
+La trovi tra le applicazioni.
+アプリケーションの中にあります。
+
+Si usa nel Terminale.
+ターミナルで使います。
+
+Installazione non riuscita: {}
+インストールに失敗しました: {}
+
+Serve una connessione a internet.
+インターネット接続が必要です。
+
+Controlla ora
+今すぐ確認
+
+Aggiorna tutte
+すべてアップデート
+
+Aggiorna le app automaticamente
+アプリを自動でアップデート
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+6時間ごと。開いているアプリは閉じたときに更新します
+
+Le tue app sono aggiornate
+アプリはすべて最新です
+
+Chiede anche: {}
+追加の要求: {}
+
+Si installa quando chiudi l'app
+アプリを閉じるとインストールします
+
+Scaricato
+ダウンロード済み
+
+Aggiornata
+更新しました
+
+Puoi installarla di nuovo quando vuoi.
+いつでも再インストールできます。
+
+Non si è potuta rimuovere: {}
+削除できませんでした: {}
+
+Cerco su GitHub…
+GitHubを検索中…
+
+GitHub non risponde
+GitHubが応答しません
+
+«{}» su GitHub
+GitHubの「{}」
+
+Nessun progetto trovato
+プロジェクトが見つかりません
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+このリリースにはjustOS向け (静的Linux、Windows x64、Android) のバージョンがありません。
+
+app per justOS
+justOS用アプリ
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+GitHubのアプリはjustOSが検証していません。信頼できるプロジェクトのみインストールしてください。
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+プロジェクトのリンクを貼ると、justOSが適切なバージョンを探し、インストールするか確認します。
+
+Incolla un link con Ctrl+V
+Ctrl+Vでリンクを貼り付け
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+リリースのファイルには (静的) Linuxプログラム、Windows x64プログラム、Androidアプリのいずれかが必要です。
+
+Questo non sembra un link di GitHub
+GitHubのリンクではないようです
+
+Un link è fatto così: github.com/autore/progetto
+リンクの形式: github.com/author/project
+
+Cerco una versione di {} per justOS…
+justOS向けの{}のバージョンを検索中…
+
+{} non ha ancora pubblicato release.
+{}はまだリリースを公開していません。
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+{}のどのリリース (最新は{}) にも、静的Linux、Windows x64、Android向けのプログラムがありません。
+
+Nessuna versione per justOS
+justOS向けのバージョンはありません
+
+Nessuna descrizione
+説明がありません
+
+{} · app per justOS
+{} · justOS用アプリ
+
+È installata.
+インストール済みです。
+
+La sto installando…
+インストール中…
+
+Altri file di questa versione
+このバージョンの他のファイル
+
+Rimuovi
+削除
+
+{} · {} di {}
+{} · {} / {}
+
+Ultima
+最新
+
+Provenienza
+提供元
+
+Fonte
+ソース
+
+Licenza
+ライセンス
+
+Novità
+新機能
+
+Descrizione
+説明
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\n権限: {}の許可を求めることがあります。初回に判断でき、設定のアプリのプライバシーで変更できます。
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nバージョン{}が利用可能です (現在は{})。
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nターミナルで「{}」コマンドを使います。
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nWindowsプログラムです。justOSは一部のWindows機能に対応したwinrunで起動します。
+
+Controlla gli aggiornamenti
+アップデートを確認
+
+Categorie
+カテゴリ
+
+Cerca app
+アプリを検索
+
+il catalogo non è disponibile ({})
+カタログを利用できません ({})
+
+il catalogo è danneggiato
+カタログが壊れています
+
+il catalogo è vuoto
+カタログが空です
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHubから、少し待ってから再検索するよう求められています
+
+GitHub ha mandato una risposta illeggibile
+GitHubから読み取れない応答がありました
+
+la firma dell'indice è illeggibile
+インデックスの署名を読み取れません
+
+la firma dell'indice non è valida
+インデックスの署名が無効です
+
+l'indice è illeggibile
+インデックスを読み取れません
+
+l'indice ({}) è più vecchio di uno già visto ({})
+インデックス ({}) は、以前確認したもの ({}) より古いです
+
+il file scaricato non corrisponde all'indice
+ダウンロードしたファイルがインデックスと一致しません
+
+l'aggiornamento non è scaricato
+更新がダウンロードされていません
+
+sto già controllando
+確認中です
+
+È disponibile una nuova versione di {}.
+{}の新しいバージョンがあります。
+
+{} app hanno una nuova versione.
+{}個のアプリに新しいバージョンがあります。
+
+Aggiornamenti disponibili
+アップデートがあります
+
+{} Apri il Negozio.
+{} Storeを開いてください。
+
+nessun aggiornamento per questa app
+このアプリの更新はありません
+
+{} è aggiornata
+{}を更新しました
+
+Ora c'è la versione {}.
+現在のバージョンは{}です。
+
+Aggiornamento non riuscito
+更新に失敗しました
+
+solo il sistema può farlo
+システムのみが実行できます
+
+scaricato, aspetta il tuo consenso
+ダウンロード済み、同意待ち
+
+scaricato, si installa alla chiusura
+ダウンロード済み、閉じるとインストール
+
+non riuscito: {}
+失敗: {}
+
+Altro
+その他
+
+Copiato
+コピーしました
+
+Schermo copiato
+画面をコピーしました
+
+Cerca un comando
+コマンドを検索
+
+Nessun comando trovato
+コマンドが見つかりません
+
+Pulisci
+消去
+
+Copia tutto
+すべてコピー
+
+Pulisci lo schermo
+画面を消去
+
+Interrompi il comando
+コマンドを中断
+
+Non si può aprire: {}
+開けません: {}
+
+File troppo grande (limite: 4 MiB)
+ファイルが大きすぎます (上限: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+テキストファイルではありません (無効なUTF-8またはNULバイト)
+
+Niente da sostituire
+置き換えるものがありません
+
+Testo più grande
+文字を大きく
+
+Testo più piccolo
+文字を小さく
+
+Carattere monospaziato
+等幅フォント
+
+Numeri di riga
+行番号
+
+Recenti
+最近使った項目
+
+I file che apri o salvi compaiono qui.
+開いたり保存したりしたファイルがここに表示されます。
+
+Apri un file…
+ファイルを開く…
+
+Non ancora salvato
+未保存
+
+Vai alla riga (1–{})
+行へ移動 (1–{})
+
+Trova
+検索
+
+Sostituisci con
+置換後の文字列
+
+Sostituisci
+置換
+
+Modificato
+編集済み
+
+Salvato
+保存済み
+
+Trova successivo
+次を検索
+
+Vai alla riga…
+行へ移動…
+
+Ingrandisci il testo
+拡大
+
+Riduci il testo
+縮小
+
+Dimensione normale
+標準サイズ
+
+Il file non c'è più
+ファイルがありません
+
+Il testo è stato salvato in Documenti come «{}».
+テキストはドキュメントに「{}」として保存しました。
+
+ · {} di {}
+ · {} / {}
+
+Adatta
+合わせる
+
+Il file è rovinato o in un formato che justOS non legge.
+ファイルが壊れているか、justOSで読めない形式です。
+
+Dimensioni
+寸法
+
+Sullo schermo
+画面上
+
+girata di {}°
+{}°回転
+
+Peso
+ファイルサイズ
+
+Adatta alla finestra
+ウィンドウに合わせる
+
+Dimensioni reali
+実際のサイズ
+
+Ingrandisci
+拡大
+
+Riduci
+縮小
+
+Ruota a destra
+右に回転
+
+Ruota a sinistra
+左に回転
+
+Immagine precedente
+前の画像
+
+Immagine successiva
+次の画像
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Justキー、またはJust+Spaceで検索して開く
+
+Barra delle applicazioni
+タスクバー
+
+Il dock in basso: le app aperte e quelle che tieni
+下のDock: 開いているアプリと常駐アプリ
+
+Esplora file (Win+E)
+エクスプローラー (Win+E)
+
+File, con Just+E
+ファイル、Just+Eで開く
+
+Pannello di controllo
+コントロールパネル
+
+Impostazioni, con Just+,
+設定、Just+,で開く
+
+Gestione attività, con gli stessi tasti
+タスクマネージャー、同じキー操作
+
+Uguali: la finestra dopo, chiudi la finestra
+同じ: 次のウィンドウ、ウィンドウを閉じる
+
+Just+D mostra la scrivania, Just+L blocca
+Just+Dでデスクトップ表示、Just+Lでロック
+
+Visualizzazione attività (Win+Tab)
+タスクビュー (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: ウィンドウとデスクトップ
+
+Strumento di cattura (Win+Maiusc+S)
+Snipping Tool (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S。画面全体はPrtSc
+
+Si aprono con un doppio clic (Wine è già dentro)
+ダブルクリックで開きます (Wine内蔵)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS、FAT32、exFATを読み書きできます
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+設定 › アクセシビリティ: 拡大鏡、コントラスト、スクリーンキーボード
+
+Arrivi da Windows?
+Windowsから来ましたか?
+
+Ecco dove trovi quello che usavi.
+いつもの機能の場所をご案内します。
+
+Ho capito
+了解
+
+non parte: {}
+起動できません: {}
+
+wineboot è finito con {}, prefisso completo: {}
+winebootが{}で終了しました。prefix完了: {}
+
+meno di un minuto
+1分未満
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+カメラの使用
+
+Microfono
+マイク
+
+usare il microfono
+マイクの使用
+
+Posizione
+位置情報
+
+conoscere la tua posizione
+位置情報の取得
+
+usare la rete
+ネットワークの使用
+
+usare il Bluetooth
+Bluetoothの使用
+
+Cartella {}
+フォルダ {}
+
+accedere al disco {}:
+ディスク{}:へのアクセス
+
+accedere alla cartella {}
+フォルダ{}へのアクセス
+
+Consentire a {} di {}?
+{}に{}を許可しますか?
+
+Potrà scattare foto e registrare video.
+写真の撮影と動画の録画ができるようになります。
+
+Potrà registrare l'audio.
+音声を録音できるようになります。
+
+Potrà sapere dove si trova il computer.
+コンピューターの位置を知ることができるようになります。
+
+Potrà collegarsi a Internet.
+インターネットに接続できるようになります。
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Bluetoothデバイスの検索、ペアリング、接続ができるようになります。
+
+Potrà mostrarti avvisi sulla scrivania.
+デスクトップに通知を表示できるようになります。
+
+Potrà leggere e cambiare i file che ci sono.
+そこのファイルを読み取り、変更できるようになります。
+
+Ho capito, cancella questo disco
+理解しました。このディスクを消去します
+
+la chiavetta
+USBメモリ
+
+dal CD
+CDから
+
+il CD
+CD
+
+dalla scheda di memoria
+メモリーカードから
+
+la scheda
+カード
+
+da un disco esterno
+外付けディスクから
+
+il disco esterno
+外付けディスク
+
+dal disco esterno
+外付けディスクから
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefoxはインストール済みです。Ctrl+Spaceで、他のアプリやファイル、設定と同じように探せます。
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Spaceでアプリ、ファイル、設定を検索でき、計算もできます。
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+WindowsとLinuxのアプリはダブルクリックで開きます。Wineはインストール済みです。
+
+I programmi per Linux si aprono con un doppio clic.
+Linuxのプログラムはダブルクリックで開きます。
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOSのアップデートはシステムの2番目のスロットに入ります。新しいバージョンが起動しなければ、自動で前のバージョンに戻ります。
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Storeには2048や数独などのゲームと、BusyBoxやLuaなどのツールがあります。
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+ライトかダークのテーマは設定で選べます。
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3ですべてのウィンドウと仮想デスクトップを表示します。
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+Lで画面をロック。PrtScでスクリーンショットをピクチャに保存します。
+
+Manca meno di un minuto
+残り1分未満
+
+Manca circa un minuto
+残り約1分
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+ディスク「{}」が変化しました。確認してもう一度選んでください。
+
+Il disco «{}» non c'è più.
+ディスク「{}」がなくなりました。
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+ディスク「{}」が変化したか、なくなりました。確認してもう一度選んでください。
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOSは現在{}実行中です。このコンピューターのディスクにインストールすると、そこから高速に起動し、{}は不要になります。
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+数分で終わります。その後{}を取り外して再起動してください。
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+{}以上のディスクが必要です。消去する前に確認します。
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+試すだけを選ぶと、どのディスクにも触れません。
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CDからは、FirefoxとWineを含まないCDのシステムがインストールされます。
+
+Scegli il disco
+ディスクを選択
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+空きのあるディスクには、今あるものの隣にインストールできます。
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+選んだディスクの内容はすべて消去されます。
+
+Non trovo dischi su cui installare justOS
+justOSをインストールできるディスクが見つかりません
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+justOSを実行中のディスク ({}) はここに表示されません。別のディスクを接続すると自動で表示されます。
+
+{} dischi: scorri per vederli tutti
+{}台のディスク: スクロールしてすべて表示
+
+Come installare justOS?
+justOSのインストール方法は?
+
+Sul disco «{}» · {} · {}
+ディスク「{}」上 · {} · {}
+
+Accanto a quello che c'è
+今あるものの隣に
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+何も消去されません。justOSはディスクの空き{}に入ります。電源投入時に起動するシステムを選びます。
+
+Su tutto il disco
+ディスク全体に
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+ディスク{}: すべて消去され、justOSだけになります。
+
+Consigliato
+おすすめ
+
+Cancellare questo disco?
+このディスクを消去しますか?
+
+Questo disco {}.
+このディスクは{}。
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOSはディスクの空き領域{}に専用のパーティションで入ります。既存の内容には触れません。再起動するとjustOSが開きます。それ以降はいつもどおり起動し、justOSはブートメニュー (電源投入直後にF12、F11、Esc) で選びます。
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+続行すると、このディスクのすべて (ファイル、写真、プログラム、他のOS) が完全に消去されます。復元はできません。
+
+su «{}» · {}
+「{}」上 · {}
+
+Passo {} di {}
+ステップ {} / {}
+
+Lo sapevi?
+ご存じですか?
+
+Non spegnere il computer e non togliere {}.
+コンピューターの電源を切らず、{}を取り外さないでください。
+
+justOS è installato
+justOSをインストールしました
+
+il disco
+ディスク
+
+Togli {} e riavvia: si aprirà justOS.
+{}を取り外して再起動してください。justOSが開きます。
+
+Togli {} e riavvia: il computer partirà da {}.
+{}を取り外して再起動してください。コンピューターは{}から起動します。
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+それ以降はいつもどおり起動します。justOSを起動するにはブートメニューで選びます。通常は電源投入直後にF12、F11、Escで開きます。
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+{}がまた起動する場合やjustOSが見つからない場合は、コンピューターのブートメニューで{}を選んでください。通常は電源投入直後にF12、F11、Escで開きます。
+
+L'installazione non è riuscita
+インストールに失敗しました
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+ディスクの内容には触れていません。もう一度試せます。
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+ディスク{}は一部が書き込まれました。元の内容は失われ、このままでは起動しません。もう一度試せます。
+
+Sul disco non è stato scritto niente: è com'era prima.
+ディスクには何も書き込まれていません。以前のままです。
+
+Cancella e installa
+消去してインストール
+
+Avanti
+次へ
+
+Prova senza installare
+インストールせずに試す
+
+Continua a provare
+引き続き試す
+
+Preparo il disco
+ディスクを準備中
+
+Copio il sistema
+システムをコピー中
+
+Copio le applicazioni
+アプリケーションをコピー中
+
+Verifico la copia
+コピーを検証中
+
+Ultimi ritocchi
+仕上げ中
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: セクタ{}を読み取れません (エラー{})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: セクタ{}に書き込めません (エラー{})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: ディスクが書き込みを確認しません (エラー{})
+
+è vuoto
+空です
+
+contiene dati che justOS non riconosce
+justOSが認識できないデータを含んでいます
+
+Windows (cifrato con BitLocker)
+Windows (BitLockerで暗号化)
+
+dati di justOS («{}»)
+justOSのデータ (「{}」)
+
+dati che justOS non riconosce
+justOSが認識できないデータ
+
+contiene solo una partizione di avvio
+起動パーティションのみを含んでいます
+
+protetto da scrittura
+書き込み禁止
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{}バイトのセクタ: 現時点のjustOSは512バイトのセクタのディスクにのみ入ります
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOSはディスクの{}のうち先頭の2.2 TBを使います
+
+Disco senza nome
+名前のないディスク
+
+l'immagine del sistema non ha un'intestazione valida
+システムイメージに有効なヘッダーがありません
+
+l'immagine del sistema è danneggiata
+システムイメージが壊れています
+
+manca {}, che serve all'avvio sicuro
+セキュアブートに必要な{}がありません
+
+i caricatori del disco di avvio non sono validi
+起動ディスクのローダーが無効です
+
+il disco di avvio non ha il caricatore BIOS di justOS
+起動ディスクにjustOSのBIOSローダーがありません
+
+la partizione di avvio finisce prima
+起動パーティションが途中で終わっています
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{}がありません。このjustOSのコピーは自身をインストールできません
+
+{}: i caricatori non sono validi
+{}: ローダーが無効です
+
+il caricatore UEFI non è valido
+UEFIローダーが無効です
+
+un'installazione è già in corso
+インストールはすでに実行中です
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{}はjustOSをインストールできるディスクではありません (実行中のシステムのディスクは対象外です)
+
+{} non si può usare: {}
+{}は使えません: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: ディスクが小さすぎます。{}以上必要です
+
+la partizione di avvio non ha posto
+起動パーティションに空きがありません
+
+non riesco a staccare il volume {}: dal disco: {}
+ディスクからボリューム{}:を切り離せません: {}
+
+inizio del disco
+ディスクの先頭
+
+il disco è troppo piccolo
+ディスクが小さすぎます
+
+partizione di avvio
+起動パーティション
+
+controllo della partizione di avvio
+起動パーティションの確認中
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+読み戻したBIOSローダーが一致しません。ディスクに問題があります
+
+volume di sistema
+システムボリューム
+
+il volume scritto non si rilegge
+書き込んだボリュームを読み戻せません
+
+{}: riletto non è una cartella
+{}: 読み戻すとフォルダではありません
+
+{}: il collegamento riletto non corrisponde
+{}: 読み戻したリンクが一致しません
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: ディスクから読み戻したファイルが一致しません。ディスクに問題があります
+
+controllo del volume
+ボリュームの確認中
+
+il controllo del volume scritto ha trovato {} problemi
+書き込んだボリュームの確認で{}件の問題が見つかりました
+
+non riesco ad avviare l'installazione
+インストールを開始できません
+
+il disco di avvio non ha la partizione EFI
+起動ディスクにEFIパーティションがありません
+
+la partizione EFI esce dal disco
+EFIパーティションがディスクの外にはみ出しています
+
+nella partizione EFI manca {}
+EFIパーティションに{}がありません
+
+{} non è valido
+{}は無効です
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+ディスクのパーティションテーブル (GPT) が壊れているため、触れません
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPTのバックアップが一致しません。先にWindows (またはパーティションツール) で修復してください
+
+la GPT riletta non corrisponde: il disco ha problemi
+読み戻したGPTが一致しません。ディスクに問題があります
+
+il disco è protetto da scrittura
+ディスクは書き込み禁止です
+
+il disco ha settori da {} byte
+ディスクのセクタは{}バイトです
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+ディスクにEFIパーティションがないため、中のシステムはUEFIモードで起動しません
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+ディスクに空き領域がありません。パーティションを縮小して空けてください (Windowsでは: ディスクの管理の「ボリュームの縮小」)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+ディスクの空き領域は{}ですが、{}以上必要です。パーティションを縮小して空けてください (Windowsでは: ディスクの管理の「ボリュームの縮小」)
+
+{} non è un disco su cui installare justOS
+{}はjustOSをインストールできるディスクではありません
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+{}の確認コードは{}ではありません。ディスクが変わったか、コードが違います
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOSはBIOSモードで起動しました。再起動してUSBメモリのUEFI項目を選んでください
+
+la partizione EFI è sparita
+EFIパーティションがなくなりました
+
+la partizione EFI supera il limite LBA a 32 bit
+EFIパーティションが32ビットLBAの上限を超えています
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFIパーティションの空きは{}ですが、約{}必要です
+
+la GPT del disco non ha più posti per una partizione
+ディスクのGPTにパーティションを追加する余地がありません
+
+lo spazio libero esce dal disco
+空き領域がディスクの外にはみ出しています
+
+controllo della partizione EFI
+EFIパーティションの確認中
+
+{} non si ritrova nella partizione EFI
+EFIパーティションに{}が見つからなくなりました
+
+{}: la dimensione riletta non corrisponde
+{}: 読み戻したサイズが一致しません
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+読み戻したUEFIローダーが一致しません。ディスクに問題があります
+
+{} riletto non corrisponde: il disco ha problemi
+読み戻した{}が一致しません。ディスクに問題があります
+
+i caricatori BIOS riletti non corrispondono
+読み戻したBIOSローダーが一致しません
+
+BOOT.CTL riletto non corrisponde
+読み戻したBOOT.CTLが一致しません
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+読み戻したシステムスロットが一致しません。ディスクに問題があります
+
+tabella delle partizioni
+パーティションテーブル
+
+l'MBR riletto non corrisponde: il disco ha problemi
+読み戻したMBRが一致しません。ディスクに問題があります
+
+voce di avvio
+起動エントリ
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOSはインストールされましたが、ファームウェアが起動エントリを受け付けませんでした ({})。コンピューターのブートメニューでファイル{}を選んで起動してください
+
+il disco «{}» è stato scollegato durante l'installazione
+インストール中にディスク「{}」が切断されました
+
+{}: non è un nome 8.3
+{}: 8.3形式の名前ではありません
+
+la partizione di avvio è piena
+起動パーティションがいっぱいです
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiBの起動パーティションはFAT16にできません
+
+troppi file nella partizione di avvio
+起動パーティションのファイルが多すぎます
+
+la partizione di avvio non è FAT
+起動パーティションがFATではありません
+
+la partizione di avvio non è FAT16
+起動パーティションがFAT16ではありません
+
+la FAT della partizione di avvio gira in tondo
+起動パーティションのFATがループしています
+
+la FAT della partizione di avvio è danneggiata
+起動パーティションのFATが壊れています
+
+un file della partizione di avvio ha meno dati della sua dimensione
+起動パーティションに、サイズよりデータが少ないファイルがあります
+
+{} non c'è nella partizione di avvio
+起動パーティションに{}がありません
+
+{} è una cartella
+{}はフォルダです
+
+{}: non è un nome breve FAT
+{}: FATの短い名前ではありません
+
+la partizione EFI non è FAT32
+EFIパーティションがFAT32ではありません
+
+la partizione EFI ha settori da {} byte
+EFIパーティションのセクタは{}バイトです
+
+la partizione EFI ha un settore di avvio non valido
+EFIパーティションのブートセクタが無効です
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFIパーティションにループするクラスタチェーンがあります
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFIパーティションに十分な連続した空き領域がありません
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{}はEFIパーティションにすでにありますが、フォルダではありません
+
+{} c'è già nella partizione EFI
+{}はすでにEFIパーティションにあります
+
+la partizione EFI ha cartelle troppo annidate
+EFIパーティションのフォルダの階層が深すぎます
+
+{}: errore del disco ({})
+{}: ディスクエラー ({})
+
+non c'è il volume di sistema
+システムボリュームがありません
+
+il disco di sistema non c'è
+システムディスクがありません
+
+il disco di sistema non ha settori da 512 byte
+システムディスクのセクタが512バイトではありません
+
+il disco di sistema non ha gli slot di justOS
+システムディスクにjustOSのスロットがありません
+
+BOOT.CTL è danneggiato
+BOOT.CTLが壊れています
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTLがディスクと一致しません
+
+questo sistema non è partito da uno slot
+このシステムはスロットから起動していません
+
+lo slot in uso non ha un'intestazione valida
+使用中のスロットに有効なヘッダーがありません
+
+lo slot in uso è più grande del suo spazio
+使用中のスロットが割り当て領域より大きいです
+
+lo slot in uso è danneggiato sul disco
+使用中のスロットがディスク上で壊れています
+
+sto già cambiando gli slot di sistema
+システムスロットはすでに変更中です
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+このシステムはスロットから起動していません (CD、またはスロットのないディスク)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+このバージョンはまだ試用中です。数秒後にもう一度試してください
+
+non è un'immagine di sistema di justOS
+justOSのシステムイメージではありません
+
+l'immagine di sistema è troncata
+システムイメージが途中で切れています
+
+l'immagine di sistema è danneggiata
+システムイメージが壊れています
+
+l'immagine ({}) non entra nello slot ({})
+イメージ ({}) がスロット ({}) に収まりません
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+ディスクから読み戻したスロットが一致しません。ディスクに問題があります
+
+l'intestazione dello slot non si rilegge
+スロットのヘッダーを読み戻せません
+
+non c'è nessun cambio in attesa
+保留中の変更はありません
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+このバージョンはまだ試用中です。動作しなければjustOSは自動で元に戻ります
+
+nell'altro slot non c'è una versione che ha funzionato
+もう一方のスロットには正常に動作したバージョンがありません
+
+La nuova versione non è partita: justOS è tornato alla {}.
+新しいバージョンが起動しなかったため、justOSは{}に戻りました。
+
+Scegli la tastiera
+キーボードを選択
+
+Potrai cambiarla dopo nelle Impostazioni.
+後で設定から変更できます。
+
+justOS cerca da solo la rete.
+justOSがネットワークを自動で探します。
+
+Il tuo account
+アカウント
+
+Il nome compare sulla scrivania. La password è facoltativa.
+名前はデスクトップに表示されます。パスワードは任意です。
+
+Così il computer si chiama in casa e in rete.
+家やネットワークでのコンピューターの呼び名です。
+
+Controlla che l'orologio sia giusto.
+時計が正しいか確認してください。
+
+Privacy e aggiornamenti
+プライバシーと更新
+
+Decidi che cosa può fare da solo.
+自動で行うことを選びます。
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+テーマ、大きさ、バー、壁紙は後からでも変更できます。
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+スマホをペアリング: ファイル、通知、通話をコンピューターで。
+
+Scegli i profili
+プロファイルを選択
+
+Anche più d'uno: i programmi si installano da soli.
+複数選べます。プログラムは自動でインストールされます。
+
+Aggiornamenti automatici
+自動アップデート
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+アプリは毎回確認せずに自動で更新されます。
+
+Un breve suono quando appare la scrivania.
+デスクトップの表示時に短い音を鳴らします。
+
+Widget sulla scrivania
+デスクトップウィジェット
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+あいさつ、カレンダー、システム。デスクトップのメニューで配置できます。
+
+Password debole: più lunga è meglio
+弱いパスワード: 長いほど安全です
+
+Password discreta
+まずまずのパスワード
+
+Password buona
+良いパスワード
+
+Nessuna risposta: il cavo è collegato?
+応答がありません。ケーブルはつながっていますか?
+
+Cerco la rete…
+ネットワークを探しています…
+
+Iniziamo
+始めましょう
+
+Inizia
+開始
+
+Continua senza rete
+ネットワークなしで続行
+
+Salta
+スキップ
+
+Prepariamo il computer in pochi passi.
+いくつかの手順でコンピューターを設定しましょう。
+
+Ci vuole meno di un minuto.
+1分もかかりません。
+
+Layout italiano
+イタリア語配列
+
+Prova a scrivere qui
+ここで入力を試してください
+
+Scrivi qualcosa
+何か入力してください
+
+Ripeti la password
+パスワードをもう一度
+
+Senza password: chiunque può aprire il computer.
+パスワードなし: 誰でもコンピューターを開けます。
+
+Le password non coincidono.
+パスワードが一致しません。
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+アクセントなしの英字、数字、ハイフン。ルーター、他のコンピューター、Linuxプログラムから見えます。
+
+Anno
+年
+
+Ore
+時
+
+Minuti
+分
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+時刻を確認してください。違っていれば + と - で直します。タイムゾーンは設定で変更できます。
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Storeのアプリは自分のフォルダしか見えません。それ以上が必要な場合は許可を求めます (設定、プライバシー)。
+
+Tutto pronto, {}!
+準備ができました、{}さん!
+
+Dispositivo
+デバイス
+
+Impostata
+設定済み
+
+Nessuna rete
+ネットワークなし
+
+Telefono
+スマホ
+
+Non abbinato
+未ペアリング
+
+Profili
+プロファイル
+
+Normali
+標準
+
+Resta in basso; le finestre si fermano sopra di lei.
+下に固定します。ウィンドウはその上で止まります。
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+ウィンドウが重なると退避し、ポインタを下に移すと戻ります。
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+スマホが家のネットワークでコンピューターを探します。ケーブルを接続して、ここに戻ってください。
+
+Scrivi questo codice su «{}»
+「{}」でこのコードを入力してください
+
+Così il telefono sa che è proprio questo computer.
+本当にこのコンピューターだとスマホが確認できます。
+
+File, notifiche e chiamate del telefono arrivano qui.
+スマホのファイル、通知、通話がここに届きます。
+
+Apri JustOS Link sul telefono
+スマホでJustOS Linkを開く
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+コンピューター一覧の「{}」をタップすると、ここにコードが表示されます。
+
+Puoi farlo anche dopo, dalle Impostazioni.
+後で設定からも行えます。
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+ディスクにプロファイルが見つかりません。基本システムのみです。
+
+Sempre incluso
+常に含まれます
+
+Niente da scaricare: è già tutto sul computer.
+ダウンロードするものはありません。すべてコンピューターにあります。
+
+1 programma si installerà da solo, in sottofondo.
+1個のプログラムがバックグラウンドで自動インストールされます。
+
+{} programmi si installeranno da soli, in sottofondo.
+{}個のプログラムがバックグラウンドで自動インストールされます。
+
+{} Appena c'è la rete.
+{} ネットワークにつながり次第。
+
+Manca il driver, oppure il computer non ne ha una.
+ドライバーがないか、コンピューターに搭載されていません。
+
+Nessuna connessione
+接続なし
+
+Internet funziona
+インターネットに接続できます
+
+Rete locale soltanto
+ローカルネットワークのみ
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+ネットワークケーブルを接続するか、設定でWi-Fiネットワークを選んでください。
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+ネットワークなしでも続行できます。後で接続してください。
+
+Configurazione
+セットアップ
+
+Benvenuto
+ようこそ
+
+Account
+アカウント
+
+Profilo
+プロファイル
+
+Scrivi il tuo nome.
+名前を入力してください。
+
+Le due password non sono uguali.
+2つのパスワードが一致しません。
+
+Dai un nome al computer.
+コンピューターに名前を付けてください。
+
+Profili pronti
+プロファイルの準備完了
+
+Un programma non si è installato
+1個のプログラムをインストールできませんでした
+
+{} programmi non si sono installati
+{}個のプログラムをインストールできませんでした
+
+Installo {} di {}
+インストール中 {} / {}
+
+In attesa: {} di {}
+待機中: {} / {}
+
+manca il segno =
+=記号がありません
+
+order non è un numero
+orderが数値ではありません
+
+nome di pacchetto non valido: {}
+無効なパッケージ名: {}
+
+id {} già usato
+id {}はすでに使われています
+
+serve un solo profilo con required=yes
+required=yesのプロファイルがちょうど1つ必要です
+
+Ricerca della rete…
+ネットワークを探しています…
+
+Verifica della password…
+パスワードを確認中…
+
+nome di rete non valido
+無効なネットワーク名
+
+rete non trovata
+ネットワークが見つかりません
+
+serve la password
+パスワードが必要です
+
+tipo di rete non supportato
+対応していないネットワークの種類です
+
+rifiutato dal router (stato {})
+ルーターに拒否されました (状態{})
+
+la scheda Wi-Fi si è fermata
+Wi-Fiカードが停止しました
+
+Wi-Fi spento dal tasto del computer
+コンピューターのキーでWi-Fiがオフになりました
+
+il router non risponde
+ルーターが応答しません
+
+disconnesso dal router (motivo {})
+ルーターに切断されました (理由{})
+
+il certificato del server non è quello atteso
+サーバー証明書が想定と異なります
+
+il server di autenticazione non risponde come dovrebbe
+認証サーバーが正しく応答しません
+
+un altro dispositivo audio è già collegato
+別のオーディオデバイスがすでに接続されています
+
+il dispositivo non riceve audio (A2DP)
+デバイスが音声を受信できません (A2DP)
+
+il dispositivo non apre lo stream audio
+デバイスがオーディオストリームを開きません
+
+il dispositivo non elenca i suoi stream (codice {})
+デバイスがストリーム一覧を返しません (コード{})
+
+il dispositivo non apre lo stream (codice {})
+デバイスがストリームを開きません (コード{})
+
+il controller non si collega (codice {})
+コントローラーが接続できません (コード{})
+
+il dispositivo non risponde: è acceso e vicino?
+デバイスが応答しません。電源が入っていて近くにありますか?
+
+collegamento non riuscito (codice {})
+接続に失敗しました (コード{})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+キーが拒否されました。デバイスの再ペアリングが必要です
+
+associazione non riuscita (codice {})
+ペアリングに失敗しました (コード{})
+
+il dispositivo si è scollegato
+デバイスが切断されました
+
+cifratura non riuscita
+暗号化に失敗しました
+
+il dispositivo non ha il servizio HID
+デバイスにHIDサービスがありません
+
+manca la mappa dei report HID
+HIDレポートマップがありません
+
+mappa dei report illeggibile (codice {})
+レポートマップを読み取れません (コード{})
+
+il dispositivo non manda input
+デバイスが入力を送りません
+
+il dispositivo non apre il canale
+デバイスがチャネルを開きません
+
+il dispositivo rifiuta il canale
+デバイスがチャネルを拒否しました
+
+il dispositivo non configura il canale
+デバイスがチャネルを設定しません
+
+configurazione del canale rifiutata
+チャネル設定が拒否されました
+
+il controller non accetta la ricerca
+コントローラーが検索を受け付けません
+
+Bluetooth è occupato con un'altra operazione
+Bluetoothは別の操作中です
+
+Bluetooth è spento
+Bluetoothはオフです
+
+indirizzo non valido
+無効なアドレス
+
+dispositivo non trovato: cercalo prima
+デバイスが見つかりません。先に検索してください
+
+dispositivo non associato
+デバイスがペアリングされていません
+
+il dispositivo non risponde
+デバイスが応答しません
+
+il dispositivo non vuole associarsi
+デバイスがペアリングを拒んでいます
+
+conferma non valida
+無効な確認
+
+il dispositivo non regge la sicurezza richiesta
+デバイスが必要なセキュリティに対応していません
+
+il dispositivo ha già troppe associazioni
+デバイスのペアリング数が上限に達しています
+
+i numeri non coincidono
+番号が一致しません
+
+la crittografia non funziona su questo sistema
+このシステムでは暗号機能が動作しません
+
+chiave pubblica non valida
+無効な公開鍵
+
+verifica della chiave non riuscita
+鍵の検証に失敗しました
+
+il dispositivo non dà una chiave
+デバイスが鍵を渡しません
+
+cifratura non riuscita (codice {})
+暗号化に失敗しました (コード{})
+
+nessuna chiave: il dispositivo va associato di nuovo
+鍵がありません。デバイスの再ペアリングが必要です
+
+Password
+パスワード
+
+Router
+ルーター
+
+Monitor
+モニター
+
+Privacy
+プライバシー
+
+Emoji
+絵文字
+
+Bus
+バス
+
+Audio
+オーディオ
+
+Thread
+スレッド
+
+Shell
+シェル
+
+Link
+Link
+
+Scorciatoie da tastiera
+キーボードショートカット
+
+Mac
+Mac
+
+richiesta sconosciuta
+不明な要求
+
+scarico {}%
+ダウンロード中 {}%
+
+{}: solo indirizzi http e https
+{}: httpとhttpsのアドレスのみ
+
+archivio sconosciuto
+不明なアーカイブ
+
+nessuno stream SBC libero sul dispositivo
+デバイスに空きSBCストリームがありません
+
+configurazione audio rifiutata (codice {})
+オーディオ設定が拒否されました (コード{})
+
+collegamento audio perso
+オーディオ接続が切れました
+
+Cuffie Bluetooth
+Bluetoothヘッドホン
+
+autenticazione rifiutata (codice {})
+認証が拒否されました (コード{})
+
+tempo scaduto
+タイムアウト
+
+cifratura rifiutata (codice {})
+暗号化が拒否されました (コード{})
+
+collegamento perso
+接続が切れました
+
+tastiera e mouse
+キーボードとマウス
+
+cuffie o cassa
+ヘッドホンまたはスピーカー
+
+nessun adattatore Bluetooth
+Bluetoothアダプターがありません
+
+risposta inattesa ({})
+予期しない応答 ({})
+
+codice sbagliato
+コードが違います
+
+associazione rifiutata (codice {})
+ペアリングが拒否されました (コード{})
+
+chiave troppo corta
+鍵が短すぎます
+
+associazione annullata
+ペアリングはキャンセルされました
+
+cifratura: tempo scaduto
+暗号化: タイムアウト
+
+nessun telefono connesso
+接続中のスマホがありません
+
+{} inviato
+{}を送信しました
+
+{} ({} libera)
+{} (空き{})
+
+Batteria {}%{}
+バッテリー{}%{}
+
+, collegata
+、電源接続中
+
+Attivo (UEFI Secure Boot)
+オン (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nデバイス: {}\n
+
+senza driver
+ドライバーなし
+
+Versione {}
+バージョン{}
+
+Dispositivo: {}
+デバイス: {}
+
+ · sola lettura
+ · 読み取り専用
+
+{} dispositivi, 1 senza driver
+{}台のデバイス、1台はドライバーなし
+
+{} dispositivi, {} senza driver
+{}台のデバイス、{}台はドライバーなし
+
+Nessun driver: {}
+ドライバーなし: {}
+
+Driver: {}
+ドライバー: {}
+
+Controllo…
+確認中…
+
+Installa {}
+{}をインストール
+
+Scarico… {}%
+ダウンロード中… {}%
+
+Installo… {}%
+インストール中… {}%
+
+justOS {}, funzionante
+justOS {}、動作中
+
+Associare {}?
+{}をペアリングしますか?
+
+I calcoli fatti compaiono qui:
+計算の履歴はここに表示されます:
+
+Aggiungi (M+)
+加算 (M+)
+
+Sottrai (M−)
+減算 (M−)
+
+Richiama (MR)
+呼び出し (MR)
+
+Santo Stefano
+聖ステファノの日
+
+{} alle {}
+{} {}
+
+altri {}
+ほか{}件
+
+stessa ora
+同じ時刻
+
+tra {} min
+{}分後
+
+tra {} h
+{}時間後
+
+tra {} h {} min
+{}時間{}分後
+
+Qui · {}
+ここ · {}
+
+Posticipa ({} min)
+スヌーズ ({}分)
+
+Fermo · {} giri
+停止中 · ラップ{}
+
+I giri compaiono qui (L o Invio mentre corre).
+ラップはここに表示されます (実行中にLかEnter)。
+
+Giro {}
+ラップ{}
+
+Suona alle {}:{}
+{}:{}に鳴ります
+
+Scegli quanto e premi Avvia
+時間を選んで「開始」を押してください
+
+Altro: 7:30, 90 o 1:15:00
+その他: 7:30、90、1:15:00
+
+nessuna rete
+ネットワークなし
+
+ · batteria {}%{}
+ · バッテリー{}%{}
+
+{} (aggiornato)
+{} (更新)
+
+Configuro…
+設定中…
+
+Leggo i pacchetti…
+パッケージを読み込み中…
+
+altri pacchetti
+その他のパッケージ
+
+Memoria insufficiente.
+メモリが足りません。
+
+Preparo…
+準備中…
+
+Installare «{}»?
+「{}」をインストールしますか?
+
+Versione {} · occupa {}
+バージョン{} · 使用容量{}
+
+Rimovibile (USB)
+リムーバブル (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · パーティション: {}
+
+{}: espulso, puoi scollegarlo
+{}: 取り出しました。取り外せます
+
+Documento PDF
+PDF文書
+
+Programma Windows
+Windowsプログラム
+
+Pacchetto Debian
+Debianパッケージ
+
+Invio apre · Spazio chiude
+Enterで開く · Spaceで閉じる
+
+Cerco…
+検索中…
+
+{} trovati…
+{}件見つかりました…
+
+1 risultato
+1件の結果
+
+{} risultati
+{}件の結果
+
+1 elemento
+1項目
+
+{} elementi
+{}項目
+
+Installazione finita.
+インストールが完了しました。
+
+{} app · {} programmi
+{}個のアプリ · {}個のプログラム
+
+{} app aperte · {} programmi · {} thread
+実行中のアプリ{}個 · プログラム{}個 · スレッド{}個
+
+1 disco
+ディスク1台
+
+{} dischi
+ディスク{}台
+
+Terminare «{}»?
+「{}」を終了しますか?
+
+1 minuto
+1分
+
+{} ore e {} minuti
+{}時間{}分
+
+{} minuti
+{}分
+
+Nessun brano contiene «{}».
+「{}」を含む曲はありません。
+
+Ultimi 7 giorni
+過去7日間
+
+Ultimi 30 giorni
+過去30日間
+
+Nessuna nota contiene «{}».
+「{}」を含むメモはありません。
+
+Salvataggio…
+保存中…
+
+Eliminare «{}»?
+「{}」を削除しますか?
+
+Salvato: {}
+保存しました: {}
+
+ — modificato
+ — 編集済み
+
+{} × {} pixel
+{} × {} ピクセル
+
+Aggiunta alle Preferite
+お気に入りに追加しました
+
+Tolta dalle Preferite
+お気に入りから削除しました
+
+1 foto
+1枚の写真
+
+{} foto
+{}枚の写真
+
+Immagine {}
+画像{}
+
+Indirizzo IP
+IPアドレス
+
+Rete e Wi-Fi
+ネットワークとWi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Wi-Fiアダプターが見つかりません。
+
+Connessa · {}
+接続済み · {}
+
+{} · conosciuta
+{} · 既知
+
+Nessuna scheda audio trovata.
+サウンドカードが見つかりません。
+
+Scarico justOS {}
+justOS {}をダウンロード中
+
+Installo justOS {}
+justOS {}をインストール中
+
+Nessun adattatore Bluetooth trovato.
+Bluetoothアダプターが見つかりません。
+
+Nessun dispositivo.
+デバイスはありません。
+
+Quelli associati e quelli trovati compaiono qui.
+ペアリング済みと検出されたデバイスがここに表示されます。
+
+Nessuna app l'ha chiesto.
+要求したアプリはありません。
+
+Monitor {}
+モニター{}
+
+Spengo…
+オフにしています…
+
+Accendo…
+オンにしています…
+
+Trovati {} dispositivi
+{}台のデバイスが見つかりました
+
+Associo…
+ペアリング中…
+
+Collego…
+接続中…
+
+Scollego…
+切断中…
+
+Dimentico…
+削除中…
+
+Nessuna impostazione trovata.
+設定が見つかりません。
+
+1 completato
+1件完了
+
+{} completati
+{}件完了
+
+Tra 7 giorni
+7日後
+
+Processore, memoria, versione
+プロセッサ、メモリ、バージョン
+
+oggi alle {}:{}
+今日 {}:{}
+
+{}/{} alle {}:{}
+{}/{} {}:{}
+
+{} installata
+{}をインストールしました
+
+Ultimo controllo: {}
+最終確認: {}
+
+Versione {} (prima {})
+バージョン{} (以前は{})
+
+Scarico…
+ダウンロード中…
+
+{} rimossa
+{}を削除しました
+
+Ultima versione {}
+最新バージョン{}
+
+Vuoi installarla?
+インストールしますか?
+
+justOS e justScript
+justOSとjustScript
+
+Scrivi qui…
+ここに入力…
+
+Senza titolo.txt
+無題.txt
+
+1 sostituzione
+1件置換しました
+
+{} sostituzioni
+{}件置換しました
+
+{} trovati
+{}件見つかりました
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+{}行、{}列 · {} {} · {} {} · {} {}
+
+Trova…
+検索…
+
+Sostituisci…
+置換…
+
+{} — modificato
+{} — 編集済み
+
+Immagine PNG
+PNG画像
+
+Immagine JPEG
+JPEG画像
+
+Immagine GIF
+GIF画像
+
+Immagine QOI
+QOI画像
+
+{} × {} pixel · 
+{} × {} ピクセル · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+タスクマネージャー (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+クリップボード履歴 (Win+V)
+
+Programmi .exe
+.exeプログラム
+
+Dischi NTFS e chiavette
+NTFSディスクとUSBメモリ
+
+sito web
+Webサイト
+
+memoria insufficiente
+メモリが足りません
+
+circa 1 minuto
+約1分
+
+circa {} minuti
+約{}分
+
+1 elemento eliminato.
+1項目を削除しました。
+
+{} elementi eliminati.
+{}項目を削除しました。
+
+Modifica i widget…
+ウィジェットを編集…
+
+Just+Sinistra, Destra
+Just+左, 右
+
+Ingrandisci, ripristina
+最大化、元に戻す
+
+Negozio…
+ストア…
+
+Desktop e finestre (F3)
+デスクトップとウィンドウ (F3)
+
+Riavvia…
+再起動…
+
+Spegni…
+シャットダウン…
+
+{} righe
+{}行
+
+Invio incolla · Canc toglie
+Enterで貼り付け · Delで削除
+
+{} copiato negli appunti.
+{}をクリップボードにコピーしました。
+
+1 app
+1個のアプリ
+
+{} app
+{}個のアプリ
+
+1 notifica · {}
+通知1件 · {}
+
+{} notifiche · {}
+通知{}件 · {}
+
+PIN errato
+PINが違います
+
+1 notifica
+通知1件
+
+{} notifiche
+通知{}件
+
+I miei dispositivi
+マイデバイス
+
+Nessun adattatore Wi-Fi
+Wi-Fiアダプターなし
+
+Nessun adattatore Bluetooth
+Bluetoothアダプターなし
+
+Aggiorno i programmi Windows
+Windowsプログラムを更新中
+
+Preparo i programmi Windows
+Windowsプログラムを準備中
+
+«{}» e altri {}
+「{}」ほか{}件
+
+Puoi riprovare ({})
+もう一度試せます ({})
+
+Annullo…
+キャンセル中…
+
+Ultimi ritocchi…
+仕上げ中…
+
+{} rimasti
+残り{}
+
+Verso {}
+{}へ
+
+Sveglia · {}
+アラーム · {}
+
+Posticipa (9 min)
+スヌーズ (9分)
+
+Chiavetta · {}
+USBメモリ · {}
+
+1 aggiornamento
+アップデート1件
+
+{} aggiornamenti
+アップデート{}件
+
+Liberi {}
+空き{}
+
+{} espulsa
+{}を取り出しました
+
+Ora puoi scollegarla.
+取り外せます。
+
+Rete {}
+ネットワーク{}
+
+{} liberi
+空き{}
+
+Altre {}
+ほか{}件
+
+I prossimi eventi
+今後の予定
+
+dalla chiavetta USB
+USBメモリから
+
+dalla chiavetta
+USBメモリから
+
+dalla scheda
+カードから
+
+nessuna partizione
+パーティションなし
+
+1 partizione
+1パーティション
+
+{} partizioni
+{}パーティション
+
+Mancano circa {} minuti
+残り約{}分
+
+scheda SD
+SDカード
+
+Installa justOS sul computer
+justOSをコンピューターにインストール
+
+{} · {} · {} liberi
+{} · {} · 空き{}
+
+Installare accanto?
+並べてインストールしますか?
+
+Installo justOS
+justOSをインストール中
+
+Installa justOS
+justOSをインストール
+
+Rete cablata {}
+有線ネットワーク{}
+
+Rete cablata · {}
+有線ネットワーク · {}
+
+Connesso · indirizzo {} (DHCP)
+接続済み · アドレス{} (DHCP)
+
+Lingua: Italiano
+言語: イタリア語
+
+Password (facoltativa)
+パスワード (任意)
+
+Sfondo · {}
+壁紙 · {}
+
+Controllo Internet…
+インターネットを確認中…
+
+partizione EFI
+EFIパーティション
+
+{}: percorso vuoto
+{}: パスが空です
+
+swap Linux
+Linuxスワップ
+
+dati ({} «{}»)
+データ ({} 「{}」)
+
+dati ({})
+データ ({})
+
+contiene {}
+{}を含んでいます
+
+contiene {} e {}
+{}と{}を含んでいます
+
+troppo piccolo: servono almeno {}
+小さすぎます。{}以上必要です
+
+caricatore BIOS
+BIOSローダー
+
+Connessione…
+接続中…
+
+atteso {}
+{}が必要
+
+inviarti notifiche
+通知の送信
+
+Disco {}:
+ディスク{}:
+
+GitHub ha risposto {}
+GitHubの応答: {}
+
+riga {}: {}
+{}行目: {}
+
+{} senza valore
+{}に値がありません
+
+{} ripetuto
+{}が重複しています
+
+order ripetuto
+orderが重複しています
+
+required ripetuto
+requiredが重複しています
+
+funzione sconosciuta: {}
+不明な関数: {}
+
+chiave sconosciuta: {}
+不明なキー: {}
+
+manca {}
+{}がありません
+
+password errata
+パスワードが違います
+
+segnale perso
+信号が途切れました
+
+Lingua
+言語
+
+Menu, finestre e app di justOS
+justOSのメニュー、ウィンドウ、アプリ
+
+Lingua cambiata
+言語を変更しました
+
+\nDischi:\n
+\nディスク:\n
+
+\nDispositivi:\n
+\nデバイス:\n
+
+Chiedo a GitHub l'ultima versione.
+GitHubに最新バージョンを問い合わせ中。
+
+Torna a Privacy
+プライバシーに戻る
+
+Programmi Linux e Windows dai progetti open source
+オープンソースプロジェクトのLinux・Windowsプログラム
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{}バイト
+
+required vale yes o no
+requiredはyesかnoにしてください
+
+Salvata in Immagini › Rullino
+ピクチャ › カメラロールに保存しました
+
+In corso · {} giri
+実行中 · ラップ{}
+
+ in carica
+ 充電中
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+画像 (PNG、JPEG、GIF、QOI) をピクチャ、デスクトップ、ダウンロードに入れてください。
+
+In rete: {}
+ネットワーク上: {}
+
+Salvata in Musica › Registrazioni
+ミュージック › 録音に保存しました
+
+Installazione in corso…
+インストール中…
+
+Riavvia in Windows
+Windowsで再起動
+
+1 in pausa
+1件一時停止中
+
+In pausa · {}
+一時停止中 · {}
+
+in carica
+充電中
+
+Benvenuto in justOS
+justOSへようこそ
+
+Nome in rete: {}
+ネットワーク名: {}
+
+connessa
+接続済み
+
+assente
+なし
+
+Layout tedesco
+ドイツ語配列
+
+Condividi
+共有
+
+In attesa…
+待機中…
+
+Da accettare
+承認待ち
+
+Invio…
+送信中…
+
+Inviato
+送信済み
+
+Ricevuto
+受信済み
+
+Rifiutato
+拒否されました
+
+Nessuna rete: collegati a una rete per condividere
+ネットワークがありません。共有するにはネットワークに接続してください
+
+Visibile come
+表示名
+
+Nascosto: gli altri non vedono questo computer
+非表示: 他の人にはこのコンピューターが見えません
+
+Scegli un file, poi un dispositivo. O il contrario.
+ファイルを選んでからデバイスを選ぶか、その逆の順で。
+
+Scegli file
+ファイルを選択
+
+{} file pronti da inviare
+{}個のファイルを送信できます
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+近くのデバイスを検索中… 同じネットワークのスマホやjustOSのコンピューターでJustShareを開いてください。
+
+Computer
+コンピューター
+
+Testo
+テキスト
+
+Codice {} {}
+コード {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+Androidとブラウザー向けのJustShare: share.justapps.it
+
+vuole condividere un testo
+テキストを共有しようとしています
+
+vuole condividere un file
+ファイルを共有しようとしています
+
+vuole condividere {} file
+{}個のファイルを共有しようとしています
+
+e altri {}
+ほか{}件
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+相手のデバイスに同じコードが表示される場合のみ承認してください。ファイルはダウンロードに保存されます。
+
+Rifiuta
+拒否
+
+Accetta
+承認
+
+VICINI
+近くのデバイス
+
+TRASFERIMENTI
+転送
+
+{} vuole inviarti {}
+{}が{}を送ろうとしています
+
+{} da {} è in Scaricati
+{}を{}から受信し、ダウンロードに保存しました
+
+{} file da {} sono in Scaricati
+{2}からの{1}個のファイルをダウンロードに保存しました
+
+Testo da {} copiato negli appunti
+{}からのテキストをクリップボードにコピーしました
+
+annullato
+キャンセルされました
+
+interrotto
+中断されました
+
+non raggiungibile
+接続できません
+
+Cambia
+変更
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefoxを戻すには: ターミナルでdeb get firefox-esr
+
+Ricevuto {} in Scaricati
+{}をダウンロードに受信しました
+
+Layout persiano
+ペルシア語配列
+
+Tastiera persiana
+ペルシア語キーボード
+
+Tastiera inglese
+英語キーボード
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+ラテン文字を入力中です。Alt+Shiftでペルシア語に戻ります
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+ペルシア語を入力中です。Alt+Shiftでラテン文字に切り替えます
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+ディスクはGPTではなく旧式のパーティション (MBR) です
+
+altri dati
+その他のデータ
+
+Accanto a quello che c'è: non si può
+今あるものの隣に: できません
+
+Resta com'è: {}
+そのまま残るもの: {}
+
+justOS prende {} di spazio libero
+justOSは空き領域{}を使います
+
+Linux (cifrato con LUKS)
+Linux (LUKSで暗号化)
+
+FreeBSD o Linux (ZFS)
+FreeBSDまたはLinux (ZFS)
+
+Converti
+変換
+
+Azioni
+アクション
+
+Dimezza
+半分に縮小
+
+Specchia
+左右反転
+
+Bianco e nero
+白黒
+
+Quadrata
+正方形
+
+Estrai
+展開
+
+Comprimi
+圧縮
+
+Copia percorso
+パスをコピー
+
+compressa
+圧縮
+
+ruotata
+回転
+
+specchiata
+反転
+
+quadrata
+正方形
+
+bianco e nero
+白黒
+
+dimezzata
+半分
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Shiftで変換、Ctrlでツール、Altで操作
+
+Niente per questi file
+これらのファイルに使える操作はありません
+
+Percorso copiato
+パスをコピーしました
+
+Non c'è abbastanza memoria.
+メモリが足りません。
+
+il file non c'è più
+ファイルがなくなりました
+
+{} è nel cestino.
+{}はゴミ箱にあります。
+
+{} elementi sono nel cestino.
+{}個の項目はゴミ箱にあります。
+
+{} ha una copia accanto.
+{}の隣にコピーがあります。
+
+{} copie accanto agli originali.
+元のファイルの隣に{}個のコピーを作りました。
+
+Fatto: {}
+完了: {}
+
+Fatti {} file.
+{}個のファイルを作成しました。
+
+l'audio non si legge
+音声を読み込めません
+
+è troppo lungo per la memoria libera
+空きメモリに対して長すぎます
+
+il volume è già al massimo
+すでに最大音量です
+
+non c'è testo da leggere
+読み取るテキストがありません
+
+è già compatta così
+これ以上は小さくできません
+
+la foto è troppo grande
+写真が大きすぎます
+
+la foto non si legge, o è troppo grande
+写真を読み込めないか、大きすぎます
+
+è troppo grande per la memoria libera
+空きメモリに対して大きすぎます
+
+ci sono troppe cartelle una dentro l'altra
+フォルダの階層が深すぎます
+
+non è un archivio che si legge, o è troppo grande
+読み込めるアーカイブでないか、大きすぎます
+
+Volume al massimo
+最大音量
+
+Crea una copia
+コピーを作成
+
+ora
+今
+
+Troppe schede aperte
+開いているタブが多すぎます
+
+Un programma è in corso: chiudi ancora per fermarlo
+プログラムが実行中です。もう一度閉じると停止します
+
+Nuovo file
+新規ファイル
+
+Serve un browser: Point è nel Negozio.
+ブラウザーが必要です。PointはStoreにあります。
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+マグネットリンクを貼るか、無料の映画、音楽、本を検索
+
+La ricerca non risponde.
+検索の応答がありません。
+
+La ricerca risponde con l'errore {}.
+検索がエラー{}を返しました。
+
+La ricerca non risponde: {}
+検索の応答がありません: {}
+
+Cerco chi ce l'ha… · {} connessi
+持っている相手を探しています… · {}件接続
+
+Controllo i file · {}
+ファイルを確認中 · {}
+
+ · {} min
+ · {}分
+
+ · {} ore
+ · {}時間
+
+Finito · {}
+完了 · {}
+
+Nessun download
+ダウンロードはありません
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+マグネットリンクを貼るか.torrentファイルを開いてください。ファイルはダウンロードに保存されます。
+
+Libro
+本
+
+Programma
+プログラム
+
+Scarica
+ダウンロード
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+検索はインターネットアーカイブ (自由に使える作品のライブラリ) を調べます。
+
+Apri Scaricati
+ダウンロードを開く
+
+Torna ai download
+ダウンロードに戻る
+
+Dall'Internet Archive: materiale libero, per nome.
+インターネットアーカイブから: 自由に使える作品を名前で検索。
+
+Scarica solo ciò che hai il diritto di avere.
+入手する権利があるものだけをダウンロードしてください。
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+PointはjustOSのブラウザー。軽くて広告なし。FirefoxはStoreにあります。
+
+Il browser completo, per i siti che chiedono JavaScript.
+JavaScriptが必要なサイト向けのフルブラウザー。
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESRは動画、メール、銀行などあらゆるサイトを開けます。justOSのブラウザーPointより重いので、Pointで表示できないサイトに使ってください。リンクもFirefoxで開くには: 設定 › 既定のアプリ。
+
+Apre i programmi per Windows (.exe e .msi).
+Windowsプログラム (.exeと.msi) を開きます。
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Wineがあれば、.exeや.msiファイルのダブルクリックでプログラムやセットアップが開きます。DebianのWineで64ビットプログラム専用です。大きなプログラムは起動しないことがあり、3Dゲームは低速です。
+
+Un disegno al volo, o due frecce su una schermata.
+手早い描画や、スクリーンショットへの矢印の書き込み。
+
+Sfoglia, ordina e ritocca le foto.
+写真の閲覧、整理、簡単な補正。
+
+Sviluppa le foto RAW, come Lightroom.
+LightroomのようにRAW写真を現像。
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktableは原本に触れずにRAW写真を整理・現像します。4 GB以上のメモリが必要です。
+
+Lo sviluppo dei RAW, nei dettagli.
+細部までこだわるRAW現像。
+
+Sceglie un colore e ne dà il codice.
+色を拾ってコードを取得。
+
+Guarda, confronta e gestisce i caratteri.
+フォントの閲覧、比較、管理。
+
+Scrive documenti, leggerissimo.
+とても軽い文書作成。
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWordは手紙や文書を作成し、.docや.odtファイルを開きます。LibreOfficeが重すぎるコンピューターに向いています。
+
+La contabilità di casa o di una piccola impresa.
+家庭や小規模事業の会計。
+
+Le spese di casa, con grafici chiari.
+わかりやすいグラフの家計簿。
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBankは収入と支出を記録し、お金の行き先を示します。銀行のファイル (QIF、OFX、CSV) を読み込めます。
+
+Appunti collegati tra loro, come un wiki.
+ウィキのようにつながるメモ。
+
+Unisce, divide e riordina i PDF.
+PDFの結合、分割、並べ替え。
+
+L'albero genealogico di famiglia.
+家系図。
+
+La posta elettronica, veloce e leggera.
+速くて軽いメール。
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws MailはIMAPとPOPのメールボックスを読み、古いコンピューターでもすぐに起動します。
+
+Le notizie dei siti che segui (RSS).
+フォロー中のサイトのニュース (RSS)。
+
+Sistema titoli e copertine della musica.
+音楽のタイトルとジャケットを修正。
+
+Converte la musica in un altro formato.
+音楽を別の形式に変換。
+
+Confronta file e cartelle, fianco a fianco.
+ファイルやフォルダを並べて比較。
+
+Guarda e cambia i byte di un file.
+ファイルのバイトを表示・編集。
+
+La storia di un progetto Git, a colori.
+Gitプロジェクトの履歴をカラー表示。
+
+Apre e modifica i database SQLite.
+SQLiteデータベースを開いて編集。
+
+Il sudoku, da facile a molto difficile.
+やさしい問題から超難問までの数独。
+
+Il campo minato.
+地雷原のゲーム。
+
+Il solitario con le tessere del mahjong.
+麻雀牌のソリティア。
+
+Gli scacchi, contro il computer o un amico.
+コンピューターや友達と対戦するチェス。
+
+I blocchi che cadono.
+落ちてくるブロック。
+
+Il serpente che mangia e cresce.
+食べて大きくなるヘビ。
+
+Forza quattro.
+四目並べ。
+
+Il Reversi (Othello).
+リバーシ (オセロ)。
+
+Sposta i blocchi e libera quello giusto.
+ブロックを動かして目的のものを脱出させる。
+
+Svuota la tavola a gruppi di colore.
+同じ色の塊を消して盤面を空にする。
+
+Le versioni del tuo codice.
+コードのバージョン管理。
+
+Il linguaggio Python 3.
+Python 3言語。
+
+JavaScript fuori dal browser, con npm.
+ブラウザー外で動くJavaScript、npm付き。
+
+I compilatori C e C++.
+CとC++のコンパイラ。
+
+Il linguaggio Go.
+Go言語。
+
+Il linguaggio Rust, lo stesso di justOS.
+justOSと同じRust言語。
+
+Il linguaggio Ruby.
+Ruby言語。
+
+Il linguaggio PHP, con un piccolo server.
+小さなサーバー付きのPHP言語。
+
+Un database in un solo file.
+1つのファイルに収まるデータベース。
+
+L'editor Vim, rifatto.
+作り直されたVimエディタ。
+
+Processi e memoria, nel Terminale.
+ターミナルでプロセスとメモリを確認。
+
+Più terminali in uno.
+複数のターミナルを1つに。
+
+Due cartelle affiancate, nel Terminale.
+ターミナルで2つのフォルダを並べて表示。
+
+Apre e crea archivi 7z, zip e molti altri.
+7z、zipなど多くのアーカイブを開いて作成。
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+ターミナルで: 7z x archive.7zで展開、7z a new.7z folderで作成。
+
+Copia solo ciò che è cambiato.
+変更分だけをコピー。
+
+PDF dal Terminale: unire, dividere, togliere la password.
+ターミナルでPDF: 結合、分割、パスワード解除。
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+例: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+画像内の文字を読み取る (OCR)。
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+例: tesseract photo.png text -l ita で写真の文字をtext.txtに書き出します。
+
+I dati nascosti nelle foto.
+写真に隠れたデータ。
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpgでカメラ、日付、場所がわかります。exiftool -all= photo.jpgで削除します。
+
+Scarica video e audio da molti siti.
+多くのサイトから動画や音声をダウンロード。
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+例: yt-dlp アドレス。入手する権利があるものだけをダウンロードしてください。
+
+Cosa c'è sulla tua rete.
+ネットワーク上にあるものを調べる。
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmapはコンピューターと開いているポートを一覧します。自分のネットワークか、許可がある場合のみ使ってください。
+
+Entra in un altro computer (SSH).
+別のコンピューターに接続 (SSH)。
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computerで別のコンピューターのターミナルを開き、scpでファイルをコピーします。
+
+Il tuo computer in una schermata.
+コンピューター情報を1画面で。
+
+La pioggia di Matrix nel Terminale.
+ターミナルにマトリックスの雨。
+
+Il browser di justOS: leggero e senza pubblicità.
+justOSのブラウザー。軽くて広告なし。
+
+Crea
+作成
+
+Metti
+追加
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+ウィジェットをドラッグしてデスクトップ上で移動します。ここでは自分用を作れます: テキスト、カウントダウン、ファイル、時刻。
+
+Calendario, sistema, note e i tuoi
+カレンダー、システム、メモ、自作
+
+Nuovo widget
+新規ウィジェット
+
+Cosa mostra
+表示する内容
+
+Il testo in grande
+大きな文字
+
+Il giorno: 30/6/2027
+日付: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+ファイル: /home/Documenti/lista.txt
+
+Simbolo
+記号
+
+Un clic apre
+クリックで開く
+
+Un'app, un indirizzo o un file. Vuoto: niente
+アプリ、アドレス、ファイル。空欄: なし
+
+Il widget non si può scrivere sul disco
+ウィジェットをディスクに書き込めません
+
+Vacanze
+休暇
+
+calendario
+カレンダー
+
+Data
+日付
+
+Conto alla rovescia
+カウントダウン
+
+File di testo
+テキストファイル
+
+Scrivi il testo da mostrare
+表示するテキストを入力
+
+Scrivi una data, per esempio 30/6/2027
+日付を入力してください (例: 30/6/2027)
+
+Questo file non c'è
+このファイルは存在しません
+
+giorno che manca
+日後
+
+giorni che mancano
+日後
+
+giorno passato
+日前
+
+giorni passati
+日前
+
+di memoria in uso
+メモリ使用中
+
+liberi
+空き
+
+Creato da te
+自作
+
+Non c'è un'app che si chiama {}
+{}という名前のアプリはありません
+
+dice a un SSD quali blocchi sono liberi
+SSDに空きブロックを通知
+
+Fa parte di justOS: non si può eliminare.
+justOSの一部のため削除できません。
+
+«{}» è aperta: chiudila e riprova.
+「{}」は開いています。閉じてから再試行してください。
+
+Non disinstallata: {}
+アンインストールできませんでした: {}
+
+Disinstallata, con {} di dati.
+アンインストールしました (データ{}を含む)。
+
+Disinstallata.
+アンインストールしました。
+
+Si apre il suo programma di disinstallazione.
+専用のアンインストーラーを開きます。
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+ショートカットを削除しました。ファイルはWineのC:ドライブに残っています。
+
+Elimina app
+アプリを削除
+
+Spostare «{}» nel Cestino?
+「{}」をゴミ箱に移動しますか?
+
+Spostare {} app nel Cestino?
+{}個のアプリをゴミ箱に移動しますか?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+ゴミ箱を空にするとアンインストールされます。それまでは復元できます。
+
+Elimina anche i suoi dati
+データも削除
+
+Impostazioni, salvataggi e cache
+設定、セーブデータ、キャッシュ
+
+Nessun dato trovato
+データは見つかりません
+
+Impostazioni, salvataggi e cache: {}
+設定、セーブデータ、キャッシュ: {}
+
+Questa app non è più installata.
+このアプリはもうインストールされていません。
+
+Conferma nella finestra che si è aperta.
+開いたウィンドウで確認してください。
+
+Rimetti a posto
+元に戻す
+
+Scarica con BitTorrent: link magnet e file .torrent.
+BitTorrentでダウンロード: マグネットリンクと.torrentファイル。
+
+Per aprirlo, installa Torrent dal Negozio.
+開くにはStoreからTorrentをインストールしてください。
+
+I siti vedono questo PC come
+Webサイトに伝えるこのPCの種類
+
+Dal prossimo avvio del browser
+ブラウザーの次回起動から
+
+Cerca o indirizzo
+検索またはアドレス
+
+Ricarica
+再読み込み
+
+Segnalibro
+ブックマーク
+
+Segnalibri
+ブックマーク
+
+Apri con un altro browser
+別のブラウザーで開く
+
+Schede
+タブ
+
+Chiudi scheda
+タブを閉じる
+
+Elementi bloccati: {}
+ブロックした項目: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+軽いWeb。広告は読み込む前にブロックします。
+
+Nessun segnalibro
+ブックマークはまだありません
+
+Apri una pagina e premi la stella.
+ページを開いて星を押してください。
+
+Nessuna pagina visitata
+閲覧したページはまだありません
+
+Cancella cronologia
+履歴を消去
+
+Mostra altro
+もっと見る
+
+Mostra tutto
+すべて表示
+
+Esegue gli script delle pagine
+ページのスクリプトを実行
+
+JavaScript non è disponibile su questo sistema.
+このシステムではJavaScriptを使用できません。
+
+Estensioni
+拡張機能
+
+Blocco pubblicità
+広告ブロッカー
+
+Pubblicità, tracciamento e avvisi sui cookie
+広告、トラッカー、Cookieバナー
+
+Aggiungi le tue in {}
+{}に自分の項目を追加
+
+Caricamento…
+読み込み中…
+
+Impossibile aprire la pagina
+ページを開けませんでした
+
+È un file, non una pagina.
+これはページではなくファイルです。
+
+Salva in Scaricati
+ダウンロードに保存
+
+Salvato in Scaricati: {}
+ダウンロードに保存しました: {}
+
+Cerca nella pagina
+ページ内を検索
+
+Solo il testo
+テキストのみ
+
+Tutta la pagina
+ページ全体を表示
+
+Risultati: {}
+結果: {}
+
+Niente da leggere
+読む内容がありません
+
+Questa pagina non ha testo da leggere.
+このページには読み取れる本文がありません。
+
+Il server ha risposto con l'errore {}.
+サーバーがエラー{}を返しました。
+
+Point non apre i link {}:
+Pointは{}: のリンクを開きません
+
+Schede in alto
+タブを上に
+
+Schede di lato
+タブを横に
+
+In una riga sopra la pagina, non nella barra laterale
+サイドバーではなく、ページの上に一列で表示
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+コンピューターは認識していますが、読み取りに応答しません。別のポートを試してください。
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+コンピューターは認識していますが、justOSが対応する形式がありません。
+
+Barra laterale
+サイドバー
+
+Hello
+こんにちは
+
+giorno {} di 365
+365日中の{}日目
+
+Mancano
+残り
+
+{} giorni
+{}日
+
+Messaggio
+メッセージ
+
+Riapri la scheda chiusa
+閉じたタブを開き直す
+
+Salva la pagina
+ページを保存
+
+Trova nella pagina
+ページ内を検索
+
+Vista lettura
+リーダービュー
+
+Rimpicciolisci
+縮小
+
+Pagina iniziale
+ホームページ
+
+Impostazioni di Point
+Pointの設定
+
+Ci sono già 8 schede: chiudine una.
+タブはすでに8個あります。1つ閉じてください。
+
+Aggiunta ai segnalibri
+ブックマークに追加しました
+
+Tolta dai segnalibri
+ブックマークから削除しました
+
+Niente apre questo collegamento.
+このリンクを開けるものがありません。
+
+Sto scaricando…
+ダウンロード中…
+
+Non scaricato: errore {}
+ダウンロードできませんでした: エラー{}
+
+Non scaricato: {}
+ダウンロードできませんでした: {}
+
+In Scaricati:
+ダウンロード内:
+
+Dati dei siti cancellati
+サイトのデータを消去しました
+
+Copia l'indirizzo del collegamento
+リンクのアドレスをコピー
+
+Scarica il collegamento
+リンク先をダウンロード
+
+Apri l'immagine
+画像を開く
+
+Salva l'immagine
+画像を保存
+
+Cerca il testo sul web
+テキストをWebで検索
+
+Cerca o scrivi un indirizzo
+検索またはアドレスを入力
+
+Point non ha il permesso di usare la rete.
+Pointにはネットワークを使う権限がありません。
+
+Il server non ha risposto in tempo.
+サーバーが時間内に応答しませんでした。
+
+Il server non si raggiunge.
+サーバーに接続できません。
+
+Il sito rimanda sempre a un altro indirizzo.
+サイトが別のアドレスへの転送を繰り返しています。
+
+Riapri le schede dell'ultima volta
+前回のタブを開き直す
+
+Scrivi un indirizzo o qualcosa da cercare.
+アドレスか検索語を入力してください。
+
+Nessuna pagina visitata.
+閲覧したページはありません。
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+ブックマークはありません。アドレス横の星で追加します。
+
+Pagine
+ページ
+
+Senza, le pagine sono più leggere ma molte non funzionano
+オフにするとページは軽くなりますが、多くが動作しません
+
+Blocco della pubblicità
+広告ブロック
+
+Dati
+データ
+
+Cancella cookie, dati dei siti e cache
+Cookie、サイトデータ、キャッシュを消去
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+PointがWebサイトに名乗る種類 (justOS、Windows、Mac、Linux、Android) は、システム設定で選びます。
+
+Pagina non aperta
+ページは開かれませんでした
+
+La pagina non si apre
+ページが開きません
+
+Lista di filtri
+フィルターリスト
+
+Ad blocker
+広告ブロッカー
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+広告、トラッキング、Cookieバナーを止めます
+
+Point non apre questo tipo di indirizzo.
+Pointはこの種類のアドレスを開けません。
+
+Questo sito non si lascia mostrare dentro un altro.
+このサイトは他のサイト内での表示を許可していません。
+
+Il server ha risposto con l'errore
+サーバーが返したエラー
+
+Non c'è abbastanza memoria per questa pagina.
+このページを表示するメモリが足りません。
+
+La pagina continua a mandare altrove: fermata.
+ページが転送を繰り返すため停止しました。
+
+Il file non si legge.
+ファイルを読み込めません。
+
+Il file è troppo grande per questa pagina.
+ファイルがこのページには大きすぎます。
+
+In questa pagina non c'è un testo da leggere.
+このページには読み取れる本文がありません。
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOSのブラウザー。軽くて速く、広告なし。
+
+Link è spento
+Linkはオフです
+
+Nessun telefono
+スマホがありません
+
+Solo file, non cartelle
+ファイルのみ (フォルダは不可)
+
+Niente da comprimere
+圧縮するものがありません
+
+Niente da comprimere.
+圧縮するものがありません。
+
+Estrai testo
+テキストを抽出
+
+Nessun testo
+テキストがありません
+
+Nessun file da inviare.
+送信するファイルがありません。
+
+Non inviato: {}.
+送信されませんでした: {}。
+
+Il file va al telefono.
+ファイルをスマホに送信中です。
+
+{} file vanno al telefono.
+{}個のファイルをスマホに送信中です。
+
+Troppi file per un archivio.
+1つのアーカイブにはファイルが多すぎます。
+
+Non si legge {}.
+{}を読み込めません。
+
+Troppo grande per un archivio (oltre 512 MB).
+アーカイブには大きすぎます (512 MB超)。
+
+Non si scrive l'archivio qui.
+ここにはアーカイブを書き込めません。
+
+Nessun testo in questi file.
+これらのファイルにはテキストがありません。
+
+Troppo grande (oltre 512 MB).
+大きすぎます (512 MB超)。
+
+Nessun testo leggibile (forse è una scansione).
+読み取れるテキストがありません (スキャン画像かもしれません)。
+
+Testo copiato, ma non si salva qui.
+テキストをコピーしましたが、ここには保存できません。
+
+{} parole copiate negli appunti e in {}.
+{}語をクリップボードと{}にコピーしました。
+
+{} parole copiate negli appunti.
+{}語をクリップボードにコピーしました。
+
+il sistema non si mette in pausa
+システムは一時停止できません
+
+il programma non c'è più
+プログラムはもうありません
+
+Scrivi un nome
+名前を入力してください
+
+Al massimo 63 caratteri
+最大63文字
+
+Non può iniziare o finire con un trattino
+先頭と末尾にハイフンは使えません
+
+Solo lettere senza accenti, cifre e trattini
+アクセントなしの英字、数字、ハイフンのみ
+
+dispositivo non trovato
+デバイスが見つかりません
+
+non si può scrivere in Scaricati
+ダウンロードに書き込めません
+
+disco pieno
+ディスクがいっぱいです
+
+lettura non riuscita
+読み取りに失敗しました
+
+Sospensione non riuscita
+スリープできませんでした
+
+L'app si è chiusa per un errore.
+アプリはエラーのため終了しました。
+
+Non è un file torrent valido.
+有効なtorrentファイルではありません。
+
+Il link magnet non è valido.
+マグネットリンクが無効です。
+
+Non si scarica: {}
+ダウンロードできません: {}
+
+Il server risponde con l'errore {}.
+サーバーがエラー{}を返しました。
+
+Un file scaricato è più corto di prima.
+ダウンロードしたファイルが以前より短くなっています。
+
+Non si scrive sul disco: {}
+ディスクに書き込めません: {}
+
+Questo torrent non si può leggere.
+このtorrentは読み込めません。
+
+Servono {} liberi sul disco, ce ne sono {}.
+ディスクに{}の空きが必要ですが、{}しかありません。
+
+Il download è finito: è in Scaricati.
+ダウンロードが完了しました。ダウンロードにあります。
+
+{} · {} · {} connessi
+{} · {} · {}件接続
+
+{} · {} · {} connessi{}
+{} · {} · {}件接続{}
+
+Finito · {} · condivido a {}
+完了 · {} · {}で共有中
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOSのtorrentクライアント。インターネットアーカイブの自由に使える作品を検索し、ブラウザーからも含めてマグネットリンクと.torrentファイルを開き、再起動後もダウンロードを再開します。ファイルはダウンロードに保存されます。すでにシステムに含まれており、インストールすると何もダウンロードせずに有効になります。通信の暗号化と受信接続にはまだ対応していません。
+
+Aggiornamento disponibile
+アップデートがあります
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {}が公開されました。GitHubのリリースにあります。
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {}が公開されました。このコンピューターはスロット付きディスクから起動していないため、手動でインストールしてください。
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {}をインストールできます。「このコンピューターについて」にあります。
+
+nessun aggiornamento di sistema
+システムの更新はありません
+
+sto già aggiornando
+すでに更新中です
+
+justOS {} è pronto
+justOS {}の準備ができました
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+次回の再起動で起動します。好きなときに再起動してください。
+
+Aggiornamento di sistema non riuscito
+システムの更新に失敗しました
+
+Campo minato
+マインスイーパー
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+数字はそのマスに接する地雷の数です。クリックで開き、右クリック (またはF) で旗を立てます。レベルは初級、中級、上級の3つ。最初の一手は地雷に当たりません。
+
+Partita
+ゲーム
+
+Livello
+レベル
+
+Nuova partita
+新しいゲーム
+
+Metti o togli la bandierina
+旗を立てる/外す
+
+Facile
+初級
+
+Difficile
+上級
+
+Hai vinto!
+勝利です!
+
+Boom!
+ドカン!
+
+In {} secondi
+{}秒でクリア
+
+Mancavano {} celle
+残り{}マスでした
+
+Clic per un'altra partita
+クリックでもう一度
+
+Disegno
+お絵かき
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+3段階の太さの鉛筆、ブラシ、消しゴム、直線、長方形、円、塗りつぶし、14色のパレット。操作を元に戻せて、描いた絵はピクチャフォルダに保存し、写真アプリで開けます。
+
+Cerchio
+円
+
+Riempi
+塗りつぶし
+
+ in Immagini
+ (ピクチャ内)
+
+Salvato come «{}»
+「{}」として保存しました
+
+Salvato{} come «{}»
+保存しました{}: 「{}」
+
+Aperto «{}»
+「{}」を開きました
+
+Non è un'immagine QOI
+QOI画像ではありません
+
+Disegno apre le immagini QOI
+お絵かきはQOI画像を開けます
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+矢印キーですべてのタイルを滑らせます。同じ数字のタイルが触れると、2倍の1枚になります。動かすたびに新しいタイルが出ます。2048を作れますか? 最高得点は保存されます。
+
+PUNTI
+スコア
+
+RECORD
+ベスト
+
+Unisci le tessere fino a 2048
+タイルを合わせて2048を作ろう
+
+Continua per un punteggio più alto
+さらに高得点を目指して続ける
+
+Premi un tasto freccia
+矢印キーを押してください
+
+Fine partita
+ゲームオーバー
+
+{} punti
+{}点
+
+Invio per ricominciare
+Enterでもう一度
+
+Serpente
+スネーク
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+定番のヘビゲーム。矢印キーで操作し、スペースキーで一時停止。リンゴを食べるほど、ヘビは長く速くなります。
+
+Pronto?
+準備はいい?
+
+Premi una freccia per partire
+矢印キーで開始
+
+Spazio per riprendere
+スペースで再開
+
+{} mele
+リンゴ{}個
+
+Invio o clic per ricominciare
+Enterかクリックでもう一度
+
+Sudoku
+数独
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+毎回新しい問題で、解は1つだけ。3段階の難易度、メモ用の鉛筆、間違いの赤表示、タイマー付き。
+
+TEMPO
+時間
+
+Errori: {}
+ミス: {}
+
+Matita: sì
+鉛筆: オン
+
+Matita: no
+鉛筆: オフ
+
+Risolto!
+クリア!
+
+In {}:{} con {} errori
+{}:{}、ミス{}回
+
+Clic per una nuova partita
+クリックで新しいゲーム
+
+Tris
+三目並べ
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+justOSがOを3つ並べる前に、Xを3つ並べましょう。初級ではコンピューターがときどきミスをし、上級では負けません。
+
+Pareggio
+引き分け
+
+Vince justOS
+justOSの勝ち
+
+Tocca a te (X)
+あなたの番 (X)
+
+justOS ci pensa…
+justOSが考えています…
+
+vuota
+空
+
+gestito
+管理対象
+
+alle
+の
+
+ieri
+昨日
+
+oggi
+今日
+
+collegato
+接続済み
+
+associato
+ペアリング済み
+
+tastiera
+キーボード
+
+mouse
+マウス
+
+dispositivo
+デバイス
+
+cuffie
+ヘッドホン
+
+Mouse
+マウス
+
+Tastiera e mouse
+キーボードとマウス
+
+Cuffie o cassa
+ヘッドホンまたはスピーカー
+
+aperta
+起動中
+
+disponibile
+利用可能
+
+installato
+インストール済み
+
+scaricato
+ダウンロード済み
+
+scarico
+ダウンロード中
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+リンゴ{}   ·   ベスト{}
+
+TEMPO DEL GIRO
+ラップタイム
+
+TOTALE
+合計
+
+Ho guardato in {} cartelle.
+{}個のフォルダを検索しました。
+
+PIN
+PIN
+
+{} in pausa
+{}件一時停止中
+
+memoria
+メモリ
+
+batteria
+バッテリー
+
+Abbinato a «{}»
+「{}」とペアリングしました
+
+romperebbe
+が壊れます
+
+disco
+ディスク
+
+altro
+その他
+
+formattazione
+フォーマット中
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+まっさらなシステム: Point、ファイル、ディスク管理。今後追加: ディスク使用量マップ、ファイルの以前のバージョン、完全アンインストール。
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+演奏用のJustChords (コード、チューナー、メトロノーム、ステージモード)、録音と編集のAudacity、楽譜作成のMuseScore。
+
+School Kit
+スクールキット
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice、文書ビューア、手書きメモのXournal++、画像の文字を読むTesseract。今後追加: ポモドーロタイマー付き集中モード、セッションとして保存するデスクトップ、スクリーンショットへの注釈。
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+進む
+
+India
+インド
+
+Mine {}
+地雷{}
+
+Salvato in Immagini come «{}»
+「{}」としてピクチャに保存しました
+
+Tu {}  ·  Pari {}  ·  justOS {}
+あなた{}  ·  引き分け{}  ·  justOS {}
+
+mai
+なし
+
+consentita
+許可
+
+consentite
+許可
+
+negata
+拒否
+
+negate
+拒否
+
+telefono
+スマホ
+
+altri
+件
+
+{} · {} core
+{} · {}コア
+
+{} × {} · {} monitor
+{} × {} · モニター{}台
+
+{} min
+{}分
+
+{} min {} s
+{}分{}秒
+
+Aggiungo…
+追加中…
+
+In Immagini: {}
+ピクチャ内: {}
+
+In Immagini › Ritagli
+ピクチャ › 切り取り
+
+l'id va scritto in minuscolo, senza spazi
+idは小文字で、空白なしにしてください
+
+Alpe di Siusi
+アルペ・ディ・シウージ
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+同じWi-FiネットワークのスマホでJustOS Connectを開き、このコンピューターをタップしてください。
+
+Accendi Connect per collegare un telefono.
+Connectをオンにしてスマホをつなぎます。
+
+L'app per Android: justos.dev/connect
+Androidアプリ: justos.dev/connect
+
+Bem-vindo.txt
+ようこそ.txt
+
+Nessuna rete trovata.
+ネットワークが見つかりません。
+
+chiavetta USB
+USBメモリ
+
+scheda di memoria
+メモリーカード
+
+un disco esterno
+外付けディスク
+
+{}/Disegno {}.qoi
+{}/描画 {}.qoi
+
+Disegno.qoi
+描画.qoi
+
+{} app consentita
+{}個のアプリを許可
+
+{} app consentite
+{}個のアプリを許可
+
+{} negata
+{}個を拒否
+
+{} negate
+{}個を拒否
+
+{} app consentita, {} negata
+{}個のアプリを許可、{}個を拒否
+
+{} app consentita, {} negate
+{}個のアプリを許可、{}個を拒否
+
+{} app consentite, {} negata
+{}個のアプリを許可、{}個を拒否
+
+{} app consentite, {} negate
+{}個のアプリを許可、{}個を拒否
+
+Visualizzatore di documenti
+文書ビューア
+
+Solitario
+ソリティア
+
+App Android
+Androidアプリ
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {}はここからGitHubのリリースよりインストールできます。
+
+Scarico {} di {}…
+ダウンロード中 {} / {}…
+
+Aspetto l'altra installazione…
+別のインストールを待っています…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {}はここからGitHubのリリースよりインストールできます
+
+Chiavetta: formato non letto
+USBメモリ: 不明な形式
+
+La chiavetta non risponde
+USBメモリが応答しません
+
+Il computer non è collegato a internet.
+コンピューターはインターネットに接続されていません。
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+アドレスの検索 (DNS) にネットワークが応答しません。
+
+Non esiste un sito con questo indirizzo.
+このアドレスのサイトはありません。
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+安全な接続に失敗しました。日付と時刻も確認してください。
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {}が公開されました。「このコンピューターについて」からインストールできます。
+
+{}: in uso dal sistema
+{}: システムが使用中
+
+Conferma MBR
+MBRを確定
+
+Conferma
+確認
+
+Formatta
+フォーマット
+
+Inizializza MBR
+MBRで初期化
+
+Verifica
+検証
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+警告: このディスクのすべてのデータが消去されます (MBRテーブル + JustFS)。
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+警告: このディスクのすべてのデータが消去されます (新しいJustFSボリューム)。
+
+Impossibile smontare: {}
+マウント解除できませんでした: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBRを作成してフォーマットしました ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBRは作成しましたが、フォーマットに失敗しました ({})
+
+{}: tabella MBR creata
+{}: MBRテーブルを作成しました
+
+{}: disco azzerato e montato come {}:
+{}: ディスクを消去して{}:としてマウントしました
+
+{}: formattazione fallita ({})
+{}: フォーマットに失敗しました ({})
+
+{}: nessun problema trovato
+{}: 問題は見つかりません
+
+{}: {} problemi trovati
+{}: {}件の問題が見つかりました
+
+{}: verifica non riuscita ({})
+{}: 検査に失敗しました ({})
+
+{}: ottimizzati {}
+{}: {}をトリムしました
+
+{}: TRIM non supportato
+{}: TRIM非対応
+
+{}: TRIM non riuscito ({})
+{}: TRIMに失敗しました ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+選択したディスクが変わったため、操作を中止しました。
+
+Intro di avvio
+起動イントロ
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOSの起動画面 (ロゴ: sys:/system/boot/logo.qoi)
+
+Classico
+クラシック
+
+Minimale
+ミニマル
+
+Logo
+ロゴ
+
+1 min
+1分
+
+3 min
+3分
+
+10 min
+10分
+
+30 min
+30分
+
+1 ora
+1時間
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+操作がないと画面を消してスリープします。バッテリーと電源接続で別々に時間を設定できます。
+
+Alimentatore collegato
+電源アダプター接続中
+
+A batteria
+バッテリー駆動
+
+Rete elettrica
+AC電源
+
+Stato attuale del computer
+現在の電源の状態
+
+In scarica
+放電中
+
+Carica
+充電完了
+
+Batteria interna
+内蔵バッテリー
+
+Salute batteria
+バッテリーの状態
+
+Capacità massima rispetto al nuovo
+新品時と比べた最大容量
+
+Spegni schermo (batteria)
+画面オフ (バッテリー)
+
+Senza attività a batteria
+バッテリー駆動で操作がないとき
+
+Sospendi (batteria)
+スリープ (バッテリー)
+
+Mette il computer in sospensione
+コンピューターをスリープします
+
+Spegni schermo (corrente)
+画面オフ (電源接続)
+
+Senza attività collegato alla rete
+電源接続中に操作がないとき
+
+Sospendi (corrente)
+スリープ (電源接続)
+
+Ripristina le impostazioni
+設定をリセット
+
+Inizializza justOS
+justOSを初期化
+
+Cancella e riavvia
+消去して再起動
+
+Inizializza
+消去
+
+File, app e reti restano
+ファイル、アプリ、ネットワークは残ります
+
+Cancella file, app installate, reti e impostazioni
+ファイル、インストールしたアプリ、ネットワーク、設定を消去します
+
+Non si può annullare: premi ancora
+元に戻せません。もう一度押してください
+
+Premi ancora per confermare
+もう一度押して確定
+
+Aggiornamento sulla chiavetta
+USBメモリでアップデート
+
+Torna a {}
+{}に戻す
+
+Batteria {}%
+バッテリー{}%
+
+justOS {} è cambiato
+justOS {}で変わりました
+
+questo computer non è partito da un disco con le due copie del sistema
+このコンピューターは、システムのコピーが2つあるディスクから起動していません
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+セキュアブートがオンの場合、このバージョンはUSBメモリからインストールします
+
+la release {} non ha i file per aggiornare da qui
+リリース{}には、ここから更新するためのファイルがありません
+
+{}: il download non è riuscito ({})
+{}: ダウンロードに失敗しました ({})
+
+{} non corrisponde alla somma della release
+{}がリリースのチェックサムと一致しません
+
+l'archivio dei file è danneggiato
+ファイルのアーカイブが壊れています
+
+non riesco a salvare {}: {}
+{}を保存できません: {}

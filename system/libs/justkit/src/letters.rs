@@ -5,7 +5,7 @@
 
 use alloc::boxed::Box;
 use alloc::vec::Vec;
-use justgfx::extra::{Extra, WORLD};
+use justgfx::extra::{Extra, ASIA, WORLD};
 use justgfx::rtl::LETTERS;
 use justgfx::Fonts;
 
@@ -22,6 +22,10 @@ pub struct Set {
 pub static PERSIAN: Set = Set { path: "/system/gui/persian.bin", sharp_path: "/system/gui/persian@2x.bin", extra: &LETTERS };
 /// Latin with any accent, Greek, Cyrillic, common signs.
 pub static OTHERS: Set = Set { path: "/system/gui/world.bin", sharp_path: "/system/gui/world@2x.bin", extra: &WORLD };
+
+/// Chinese, Japanese, Korean, Hebrew, Thai, Hindi and Bengali. There is no
+/// sharper file: on screens with two pixels per unit it is stretched.
+pub static EAST: Set = Set { path: "/system/gui/asia.bin", sharp_path: "/system/gui/asia@2x.bin", extra: &ASIA };
 
 impl Set {
     /// Installs the letters from the two files, as `file` reads them;
@@ -51,6 +55,20 @@ mod tests {
         let mut c = Canvas::new(120, 60, 0);
         fonts.draw(&mut c, font, 4, 4, text, 0xFFFF_FFFF);
         c.px
+    }
+
+    #[test]
+    fn east_asian_letters_and_shaped_syllables_are_drawn() {
+        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
+        let read = |path: &str| std::fs::read(path).ok();
+        let fonts = Fonts::parse(include_bytes!("../../../kernel/assets/fonts.bin")).expect("the system's atlas");
+        assert!(EAST.load(|p| read(&std::format!("{root}/rootfs{p}"))));
+        // Chinese, kana, Hangul, Hebrew, and Thai's first syllable.
+        for font in [Font::Body, Font::Small, Font::Title, Font::Caps] {
+            for l in ["中", "語", "あ", "한", "ש", "\u{100000}"] {
+                assert!(drawn(&fonts, font, l) != drawn(&fonts, font, "?"), "{l}, {}", font as u32);
+            }
+        }
     }
 
     #[test]

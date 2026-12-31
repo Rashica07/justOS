@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+.card { position: absolute; left: 50px; top: 0; width: 980px; height: 551.25px; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 40px 100px -30px rgba(0,0,0,.65); transform-origin: 50% 50%; }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.line { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff;
+  box-shadow: 0 0 24px rgba(0,0,0,.35); }
+.knob { position: absolute; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%;
+  background: #fff; color: #151518; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.label { position: absolute; left: 0; right: 0; text-align: center; font-size: 60px; font-weight: 750;
+  letter-spacing: -.02em; font-variation-settings: "opsz" 32; }
+.tag { position: absolute; top: 22px; font-size: 26px; font-weight: 600; padding: 8px 18px; border-radius: 22px;
+  background: rgba(0,0,0,.45); backdrop-filter: blur(12px); }
+</style>
+</head>
+<body>
+<script src="common.js"></script>
+<script>
+buildStage();
+const CY = 960, CW = 980, CH = 551.25, SLOT = CFG.duration / CFG.pairs.length;
+const items = CFG.pairs.map(p => {
+  const card = el('div', 'card', document.body);
+  card.style.top = px(CY - CH / 2);
+  const dark = el('img', null, card); dark.src = p.dark;
+  const light = el('img', null, card); light.src = p.light;
+  const tagD = el('div', 'tag', card, 'Dark'); tagD.style.left = '22px';
+  const tagL = el('div', 'tag', card, 'Light'); tagL.style.right = '22px'; tagL.style.color = '#151518';
+  tagL.style.background = 'rgba(255,255,255,.7)';
+  const line = el('div', 'line', card);
+  const knob = el('div', 'knob', card); const icon = ico('sun-moon', 34, knob);
+  const label = el('div', 'label', document.body, p.name); label.style.top = px(CY + CH / 2 + 56);
+  return { card, light, line, knob, label, tagD, tagL };
+});
+
+// divider position (0 = all dark, 1 = all light) over one slot
+function split(u) {
+  if (u < 1.2) return 0;
+  if (u < 2.5) return INOUT((u - 1.2) / 1.3);           // sweep to light
+  if (u < 3.3) return 1;
+  return lerp(1, .5, INOUT((u - 3.3) / 1.0));          // back to half and half
+}
+
+window.subframes = t => ((t % SLOT) < .7 ? 5 : 1);
+
+window.render = function (t) {
+  renderStage(t);
+  const k = Math.min(items.length - 1, Math.floor(t / SLOT));
+  items.forEach((it, i) => {
+    let op = 0, sc = 1, y = 0, bl = 0, lab = 0, labBlur = 0, labY = 0, s = 0, show = 0;
+    if (i === k) {
+      const u = t - k * SLOT;
+      const z = springTo1(u, 1.9, .55, 1.0), far = clamp((z - 1) / .9);
+      op = smooth(u / .28); sc = z; bl = 26 * Math.pow(far, 1.2); y = 60 * far;
+      const e = expo((u - .3) / .8);
+      lab = smooth((u - .3) / .4); labBlur = 12 * (1 - e); labY = 28 * (1 - e);
+      s = split(u);
+      show = smooth((u - 1.0) / .25);                    // divider appears just before the sweep
+    } else if (i === k - 1) {
+      const p = t - k * SLOT, e = EASE(p / .45);
+      op = 1 - smooth(p / .3); sc = lerp(1, .86, e); y = lerp(0, -70, e); bl = 10 * e;
+      lab = op; labBlur = 10 * e; labY = -20 * e; s = .5; show = 1 - smooth(p / .2);
+    }
+    it.card.style.display = op > .001 ? 'block' : 'none';
+    it.label.style.display = lab > .001 ? 'block' : 'none';
+    it.card.style.opacity = op;
+    it.card.style.transform = `translateY(${px(y)}) scale(${sc.toFixed(5)})`;
+    setBlur(it.card, bl);
+    it.label.style.opacity = lab;
+    it.label.style.transform = `translateY(${px(labY)})`;
+    setBlur(it.label, labBlur);
+    const x = s * CW;
+    it.light.style.clipPath = `inset(0 ${px(CW - x)} 0 0)`;
+    it.line.style.left = px(x); it.knob.style.left = px(Math.min(CW - 50, Math.max(50, x)));
+    it.line.style.opacity = it.knob.style.opacity = show;
+    it.knob.style.transform = `scale(${lerp(.6, 1, EASE(show)).toFixed(4)})`;
+    it.tagD.style.opacity = show * clamp((1 - s) * 3);
+    it.tagL.style.opacity = show * clamp(s * 3);
+  });
+};
+window.ready = Promise.all([document.fonts.load('20px Allo'), document.fonts.load('20px Lucide'), document.fonts.ready,
+  ...[...document.images].map(im => im.decode().catch(() => {}))]);
+</script>
+</body>
+</html>

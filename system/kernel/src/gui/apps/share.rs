@@ -111,7 +111,7 @@ fn state_text(t: &share::Transfer) -> String {
     match t.state {
         State::Asking if t.out => String::from("In attesa…"),
         State::Asking => String::from("Da accettare"),
-        State::Going if t.size > 0 => format!("{} di {}", Size(t.done), Size(t.size)),
+        State::Going if t.size > 0 => format!("{} {} {}", Size(t.done), justlang::of(), Size(t.size)),
         State::Going => String::from("Invio…"),
         State::Done if t.out => String::from("Inviato"),
         State::Done => String::from("Ricevuto"),

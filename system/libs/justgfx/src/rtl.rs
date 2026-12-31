@@ -41,7 +41,8 @@ pub struct Seen {
 pub fn has(s: &str) -> bool {
     // U+0600..=U+07FF start with D8..DF in UTF-8; the presentation forms
     // (U+FB50 on) with EF AD..BB, which emoji selectors (EF B8) also do.
-    s.bytes().any(|b| matches!(b, 0xD8..=0xDB | 0xEF)) && s.chars().any(|c| arabic(c) || arabic_digit(c) || persian_digit(c))
+    // Hebrew (U+0590..=U+05FF) starts with D6 or D7.
+    s.bytes().any(|b| matches!(b, 0xD6..=0xDB | 0xEF)) && s.chars().any(|c| arabic(c) || hebrew(c) || arabic_digit(c) || persian_digit(c))
 }
 
 /// Does `s` run from right to left (its first letter is Arabic)?
@@ -78,6 +79,11 @@ fn arabic_digit(c: char) -> bool {
     matches!(c, '\u{0660}'..='\u{0669}' | '\u{066B}' | '\u{066C}')
 }
 
+/// A Hebrew letter or sign: written from right to left, each as it is.
+fn hebrew(c: char) -> bool {
+    matches!(c, '\u{05BE}' | '\u{05D0}'..='\u{05F4}')
+}
+
 /// A letter or a sign written from right to left.
 fn arabic(c: char) -> bool {
     matches!(c, '\u{0608}' | '\u{060B}' | '\u{060D}' | '\u{061B}'..='\u{064A}' | '\u{066D}'..='\u{06EF}' | '\u{06FA}'..='\u{06FF}'
@@ -87,7 +93,7 @@ fn arabic(c: char) -> bool {
 
 /// The direction of a character that has one: right to left?
 fn strong(c: char) -> Option<bool> {
-    if arabic(c) {
+    if arabic(c) || hebrew(c) {
         Some(true)
     } else if c.is_alphabetic() {
         Some(false)
@@ -240,7 +246,7 @@ fn kind(c: char) -> Type {
         ',' | '.' | ':' | '/' | '\u{060C}' | '\u{A0}' => Type::Point,
         c if persian_digit(c) => Type::Number,
         c if arabic_digit(c) => Type::ArabicNumber,
-        c if arabic(c) => Type::Right,
+        c if arabic(c) || hebrew(c) => Type::Right,
         c if c.is_alphabetic() => Type::Left,
         _ => Type::Neutral,
     }
@@ -406,6 +412,15 @@ mod tests {
             n += 1;
         }
         assert!(n > 30, "{n} cases");
+    }
+
+    #[test]
+    fn hebrew_is_seen_from_right_to_left() {
+        assert!(has("שלום") && starts_rtl("שלום"));
+        assert_eq!(seen("שלום"), "םולש");
+        // A number and a Latin word keep their own order.
+        assert_eq!(seen("קובץ 12"), "12 ץבוק");
+        assert_eq!(seen("פתח justOS"), "justOS חתפ");
     }
 
     #[test]

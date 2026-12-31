@@ -1,0 +1,199 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* The dynamic bar, in logical px (docs/design/dynamic-bar), scaled by K as a whole. */
+#wrap { position: absolute; left: 540px; transform-origin: 50% 100%; }
+#bar { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); overflow: hidden;
+  background: var(--glass); backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.07), 0 24px 60px -18px rgba(0,0,0,.6); }
+.view { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; }
+
+/* dock */
+.dock { height: 68px; display: flex; align-items: center; padding: 0 10px; }
+.dock img { width: 54px; height: 54px; margin: 0 -5px; display: block; }
+.sep { width: 1px; height: 34px; background: rgba(255,255,255,.14); margin: 0 13px; flex: none; }
+.apps { display: flex; gap: 16px; }
+.status { width: 96px; height: 50px; border-radius: 14px; background: rgba(0,0,0,.32);
+  box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; justify-content: center; gap: 14px; }
+
+/* search */
+.search { height: 60px; display: flex; align-items: center; padding: 0 16px 0 20px; gap: 14px; }
+.search .q { font-size: 19px; font-weight: 450; flex: 1; display: flex; align-items: center; }
+.caret { width: 2px; height: 22px; background: #fff; margin-left: 1px; border-radius: 1px; }
+.kbd { font-size: 12.5px; color: var(--t2); background: var(--fill); border-radius: 11px; padding: 4px 9px; }
+
+/* alarm */
+.alarm { padding: 16px; }
+.alarm .top { display: flex; align-items: center; gap: 16px; }
+.tile { width: 56px; height: 56px; border-radius: 14px; background: #f7d154; display: grid; place-items: center; color: #3b2d00; }
+.alarm .time { font-size: 32px; font-weight: 500; letter-spacing: -.01em; line-height: 1; }
+.alarm .sub { font-size: 14px; color: var(--t2); margin-top: 6px; }
+.btns { display: flex; gap: 8px; margin-top: 16px; }
+.btn { flex: 1; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 16px; font-weight: 600; }
+
+/* control center */
+.cc { display: grid; grid-template-columns: 238px 96px 96px 246px; grid-template-rows: 96px 96px 96px;
+  gap: 6px; padding: 6px; }
+.t { background: rgba(255,255,255,.06); border-radius: 16px; }
+.big { display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+.circ { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; flex: none; }
+.big b { display: block; font-size: 17px; font-weight: 600; }
+.big small { display: block; font-size: 13px; color: var(--t2); margin-top: 2px; }
+.big .grow { flex: 1; min-width: 0; }
+.slider { grid-row: 1 / span 3; position: relative; overflow: hidden; }
+.slider .fill { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; }
+.slider .num { position: absolute; top: 18px; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 600; }
+.slider .ic { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #151518; }
+.row3 { display: flex; gap: 6px; }
+.row3 .t { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 14px; }
+.power { padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+.art { width: 44px; height: 44px; border-radius: 11px; background: linear-gradient(135deg, #ff5f9e, #a46bff); flex: none; }
+.round { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* lock */
+.lock { height: 64px; display: flex; align-items: center; padding: 0 18px 0 10px; gap: 12px; font-size: 17px; font-weight: 450; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 17px;
+  background: radial-gradient(120% 90% at 30% 15%, #c7a8ff 0%, #8c52ff 45%, #3e1c9c 100%); }
+</style>
+</head>
+<body>
+<script src="common.js"></script>
+<script>
+buildStage();
+const K = 1.42, ANCHOR = 1250;   // bar bottom edge
+const wrap = el('div', null, document.body); wrap.id = 'wrap';
+wrap.style.top = ANCHOR + 'px';
+wrap.style.transform = `scale(${K})`;
+const bar = el('div', null, wrap); bar.id = 'bar';
+
+// ---- views
+const views = {};
+function view(name, w, h, r) { const v = el('div', 'view ' + name, bar); v.style.width = w + 'px'; v.style.height = h + 'px';
+  views[name] = { el: v, w, h, r }; return v; }
+
+{ const v = view('dock', 676, 68, 22);
+  const lg = el('img', null, v); lg.src = CFG.launcher;
+  el('div', 'sep', v);
+  const apps = el('div', 'apps', v);
+  CFG.dock.forEach(s => { const i = el('img', null, apps); i.src = s; });
+  el('div', 'sep', v);
+  const st = el('div', 'status', v); ico('wifi', 20, st, 'rgba(255,255,255,.75)'); ico('volume-2', 20, st, 'rgba(255,255,255,.75)'); }
+
+let qText, caret;
+{ const v = view('search', 540, 60, 30);
+  ico('search', 21, v, 'rgba(255,255,255,.62)');
+  const q = el('div', 'q', v); qText = el('span', null, q); caret = el('span', 'caret', q);
+  el('span', 'kbd', v, 'esc'); }
+
+let bell;
+{ const v = view('alarm', 560, 152, 24);
+  const top = el('div', 'top', v);
+  const tile = el('div', 'tile', top); bell = ico('alarm-clock', 30, tile);
+  const tx = el('div', null, top); el('div', 'time', tx, '19:56'); el('div', 'sub', tx, 'Sveglia · Riunione');
+  const b = el('div', 'btns', v);
+  const b1 = el('div', 'btn', b, 'Posticipa (9 min)'); b1.style.background = 'rgba(255,255,255,.08)';
+  const b2 = el('div', 'btn', b, 'Ferma'); b2.style.background = '#fbe08a'; b2.style.color = '#1c1c1c'; }
+
+let volFill, volNum;
+{ const v = view('cc', 712, 312, 28);
+  const tiles = [['wifi', 'Wi-Fi', 'Casa'], ['bluetooth', 'Bluetooth', 'Acceso'], ['moon', 'Non disturbare', 'Spento']];
+  tiles.forEach(([i, b, s], k) => {
+    const t = el('div', 't big', v); t.style.gridColumn = '1'; t.style.gridRow = String(k + 1);
+    const c = el('div', 'circ', t); ico(i, 20, c);
+    if (k < 2) { c.style.background = '#fff'; c.firstChild.style.color = '#151518'; }
+    const g = el('div', 'grow', t); el('b', null, g, b); el('small', null, g, s);
+    if (k < 2) ico('chevron-right', 18, t, 'rgba(255,255,255,.42)');
+  });
+  const mk = (col, value, icon) => {
+    const s = el('div', 't slider', v); s.style.gridColumn = String(col);
+    const f = el('div', 'fill', s); f.style.height = value + '%';
+    const n = el('div', 'num', s, String(value));
+    const ic = el('div', 'ic', s); ico(icon, 22, ic);
+    return [f, n];
+  };
+  [volFill, volNum] = mk(2, 55, 'volume-2');
+  const [bf, bn] = mk(3, 100, 'sun'); bn.style.color = '#151518';
+  const mu = el('div', 't big', v); mu.style.gridColumn = '4'; mu.style.gridRow = '1'; mu.style.gap = '10px'; mu.style.padding = '0 10px';
+  el('div', 'art', mu);
+  const g = el('div', 'grow', mu); el('b', 'ellip', g, 'Alba sulle Dolomiti'); el('small', 'ellip', g, 'La mia musica');
+  const pl = el('div', 'round', mu); pl.style.background = '#fff'; ico('play', 18, pl, '#151518');
+  const r3 = el('div', 'row3', v); r3.style.gridColumn = '4'; r3.style.gridRow = '2';
+  [['lock', 'Blocca'], ['rotate-ccw', 'Riavvia'], ['power', 'Spegni']].forEach(([i, l], k) => {
+    const t = el('div', 't', r3); ico(i, 22, t); el('span', null, t, l);
+    if (k === 2) { t.style.background = 'rgba(255,69,58,.18)'; t.style.color = '#ff7a70'; }
+  });
+  const pw = el('div', 't power', v); pw.style.gridColumn = '4'; pw.style.gridRow = '3';
+  el('small', null, pw, 'Alimentazione').style.cssText = 'font-size:13px;color:var(--t3)';
+  const c = el('div', null, pw); c.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:20px;font-weight:600';
+  ico('zap', 20, c, '#34c759'); el('span', null, c, 'Corrente');
+  el('small', null, pw, 'Nessuna batteria').style.cssText = 'font-size:13px;color:var(--t3)'; }
+
+{ const v = view('lock', 560, 64, 32);
+  el('div', 'avatar', v, 'A');
+  ico('lock', 18, v, 'rgba(255,255,255,.62)');
+  el('span', null, v, 'Alex · premi un tasto per entrare').style.flex = '1';
+  const s = el('div', 'sep', v); s.style.margin = '0 4px'; s.style.height = '28px';
+  ico('wifi', 19, v, 'rgba(255,255,255,.62)'); }
+
+// ---- timeline: [start, view]
+const STEPS = [[0, 'dock'], [1.6, 'search'], [4.0, 'dock'], [5.0, 'alarm'], [7.6, 'cc'], [10.8, 'lock'], [13.2, 'dock']];
+const TYPE = { start: 2.0, text: 'Note', every: .16 };
+
+function stepAt(t) { let i = 0; for (let k = 0; k < STEPS.length; k++) if (t >= STEPS[k][0]) i = k; return i; }
+
+window.subframes = t => {
+  for (const [s] of STEPS) if (s > 0 && t >= s - .01 && t < s + .5) return 5;
+  return 1;
+};
+
+window.render = function (t) {
+  renderStage(t);
+  const i = stepAt(t), [ts, cur] = STEPS[i];
+  const prev = i > 0 ? STEPS[i - 1][1] : cur;
+  const a = views[prev], b = views[cur];
+  const m = i > 0 ? MORPH((t - ts) / .52) : 1;
+  bar.style.width = px(lerp(a.w, b.w, m)); bar.style.height = px(lerp(a.h, b.h, m));
+  bar.style.borderRadius = px(lerp(a.r, b.r, m));
+
+  for (const [name, v] of Object.entries(views)) {
+    const e = v.el;
+    let op = 0, sc = .97, bl = 6;
+    if (name === cur) {
+      const q = i > 0 ? t - ts - .08 : 1;
+      op = smooth(q / .2); sc = lerp(.97, 1, EASE(q / .45)); bl = 6 * (1 - clamp(q / .25));
+    } else if (name === prev && i > 0) {
+      const p = t - ts;
+      op = 1 - clamp(p / .2); sc = lerp(1, .97, EASE(p / .45)); bl = 6 * clamp(p / .25);
+    }
+    e.style.opacity = op;
+    e.style.display = op > .001 ? 'flex' : 'none';
+    if (name === 'alarm' || name === 'cc') e.style.display = op > .001 ? (name === 'cc' ? 'grid' : 'block') : 'none';
+    e.style.transform = `translateX(-50%) scale(${sc.toFixed(5)})`;
+    setBlur(e, bl);
+  }
+
+  // search typing
+  const n = clamp(Math.floor((t - TYPE.start) / TYPE.every) + 1, 0, TYPE.text.length);
+  qText.textContent = t >= TYPE.start ? TYPE.text.slice(0, n) : '';
+  caret.style.opacity = (n >= TYPE.text.length && Math.floor((t - TYPE.start) * 1.9) % 2) ? 0 : 1;
+
+  // alarm rings
+  const at = t - 5.25;
+  const ring = at > 0 && at < 2.2 ? Math.sin(at * 2 * Math.PI * 7) * 12 * Math.exp(-((at % .9) / .35)) : 0;
+  bell.style.transform = `rotate(${ring.toFixed(2)}deg)`;
+
+  // volume slider glides up in the control center
+  const vol = lerp(55, 85, INOUT((t - 8.6) / 1.1));
+  volFill.style.height = vol + '%';
+  volNum.textContent = Math.round(vol);
+  volNum.style.color = vol > 88 ? '#151518' : '#fff';
+};
+window.ready = Promise.all([document.fonts.load('20px Allo'), document.fonts.load('20px Lucide'), document.fonts.ready,
+  ...[...document.images].map(im => im.decode().catch(() => {}))]);
+</script>
+</body>
+</html>
