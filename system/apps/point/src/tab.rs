@@ -1964,6 +1964,7 @@ impl Near<'_> {
         match what {
             4..=9 => self.look(what, said).map(String::into_bytes),
             10 => net::wait(said, self.url, self.origin),
+            11 | 12 => net::data(what, said, self.origin),
             _ => crate::ask::host(what, said),
         }
     }

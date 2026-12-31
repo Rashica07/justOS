@@ -212,6 +212,30 @@ pub fn wait(said: &str, page: &str, from: &str) -> Option<Vec<u8>> {
     None
 }
 
+/// The largest file of a site's data.
+const DATA_MAX: usize = 32 << 20;
+
+/// The file `name` of the data (`indexedDB`) of the site `from`: read, or
+/// written with `said`, "name\0data" (no data: taken away).
+pub fn data(what: u32, said: &str, from: &str) -> Option<Vec<u8>> {
+    // SAFETY: as in `wait`.
+    let home = unsafe { &*core::ptr::addr_of!(HOME) };
+    if from.is_empty() {
+        return None;
+    }
+    let file = |name: &str| format!("{home}/local/{:016x}-{:016x}.db", hash(from), hash(name));
+    if what == 11 {
+        return fs::read(&file(said)).ok();
+    }
+    // The name has zeros in it, what is JSON has none.
+    let (name, data) = said.rsplit_once('\0')?;
+    if data.is_empty() {
+        let _ = fs::remove(&file(name));
+        return Some(Vec::from(*b"1"));
+    }
+    (data.len() <= DATA_MAX && fs::write(&file(name), data.as_bytes()).is_ok()).then(|| Vec::from(*b"1"))
+}
+
 /// "https://host:port" of an address.
 pub fn origin(url: &str) -> &str {
     let from = url.find("://").map_or(0, |i| i + 3);
