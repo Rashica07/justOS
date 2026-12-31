@@ -286,8 +286,9 @@ pub fn mount_ram(bytes: usize) {
 }
 
 /// Mounts the disk if it holds a file system justOS knows (called for
-/// every new disk and partition): JustFS, or the FAT, exFAT and NTFS of
-/// USB sticks, memory cards and the disks of Windows computers.
+/// every new disk and partition): JustFS, the FAT, exFAT and NTFS of USB
+/// sticks, memory cards and the disks of Windows computers, or the ext2 to
+/// ext4 of Linux's (read only).
 pub fn offer(disk: &Arc<Disk>) {
     if disk.sector_size as usize > justfs::BLOCK_SIZE || is_mounted_on(&disk.name) {
         return;
@@ -329,6 +330,17 @@ pub fn offer(disk: &Arc<Disk>) {
             .map(|f| Box::new(f) as VolFs)
             .inspect_err(|_| {
                 crate::warn!("fs", "{}: NTFS volume not mounted", disk.name);
+            })
+    } else if justext::probe(&block0) {
+        justext::ExtFs::mount(dev)
+            .inspect(|f| {
+                if f.needs_recovery() {
+                    crate::warn!("fs", "{}: Linux did not close this volume: its newest changes may be missing", disk.name);
+                }
+            })
+            .map(|f| Box::new(f) as VolFs)
+            .inspect_err(|_| {
+                crate::warn!("fs", "{}: ext volume not mounted", disk.name);
             })
     } else {
         return;

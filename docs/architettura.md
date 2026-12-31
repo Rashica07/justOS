@@ -470,6 +470,14 @@ che così crea e modifica i volumi dal computer di sviluppo.
 All'avvio ogni partizione JustFS viene montata. La prima con etichetta
 "System" diventa `sys:`, le altre prendono il nome dalla loro etichetta.
 
+### I dischi di Linux: ext2, ext3, ext4
+
+Si montano da soli, **in sola lettura** (`system/libs/justext`): extent e
+mappe a blocchi, cartelle anche grandi, collegamenti simbolici. Il journal
+non viene riapplicato: se Linux non ha chiuso bene il disco, le ultime
+modifiche possono mancare. File cifrati o tenuti nell'inode (`inline_data`)
+non si leggono.
+
 ### File system di altri sistemi: FAT, exFAT, NTFS
 
 Le chiavette, le schede di memoria e i dischi di Windows si montano da soli

@@ -24,6 +24,7 @@ use alloc::boxed::Box;
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::{String, ToString};
+use alloc::vec;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicPtr, Ordering};
 use arc_vm::theme::Scheme;
@@ -634,9 +635,43 @@ impl View {
         let cells = [(Rect::new(area.x, area.y, side, area.h), pad.unwrap_or(12)), (content, pad.unwrap_or(24))];
         for (i, (ch, (cell, pad))) in children.iter().zip(cells).enumerate() {
             let view = cell.grow(-pad);
-            let id = self.id(ch) ^ 0x55;
+            // The content's scroll is the window's: the keys move it, and
+            // another page on a canvas starts from the top.
+            let id = if i == 1 { MAIN } else { self.id(ch) ^ 0x55 };
             let node: &UiNode = ch;
             let error = if i == 1 { self.error.clone() } else { None };
+            // A side that ends with a page or a `scroll` keeps what is
+            // above it in place, as a browser its address and its tabs.
+            let last = ch.children.last().filter(|n| error.is_none() && ch.kind == UiKind::Column && moves(n));
+            if let Some(last) = last {
+                let gap = fixed(ch, Attr::Gap).unwrap_or(8);
+                let above: Vec<&UiNode> = ch.children[..ch.children.len() - 1].iter().collect();
+                let used = self.column(c, &above, view, gap, Align::Start, false);
+                let top = view.y + if used > 0 { used + gap } else { 0 };
+                let rest = Rect::new(view.x, top, view.w, (view.bottom() - top).max(0));
+                let page = last.kind == UiKind::Canvas;
+                // A page ends where its box does; the rest may cast its
+                // shadows round it, but not over what stays.
+                let m = pad.min(12);
+                let room = match (page, used > 0) {
+                    (true, _) => rest,
+                    (_, true) => Rect::new(rest.x - m, rest.y, rest.w + 2 * m, rest.h + m),
+                    _ => rest.grow(m),
+                };
+                self.page_min = if page { rest.h } else { 0 };
+                self.scrolling(c, id, rest, m, |v, c, rr| {
+                    let old = v.clip_to(c, room);
+                    let body = if page { vec![last] } else { kids_all(last) };
+                    let h = v.column(c, &body, Rect::new(rr.x, rr.y, rr.w, 0), gap, Align::Start, false);
+                    v.unclip(c, old);
+                    h
+                });
+                self.page_min = 0;
+                if page {
+                    c.round_off(rest, PANEL_RADIUS - pad);
+                }
+                continue;
+            }
             self.scrolling(c, id, view, pad.min(12), |v, c, rr| {
                 let mut y = rr.y;
                 if let Some(e) = &error {
@@ -1140,7 +1175,7 @@ impl View {
                     continue;
                 }
                 let gap_here = if count > 0 { gap } else { 0 };
-                let (w, hh) = self.measure(ch, (inner - used - gap_here).max(0), true);
+                let (w, hh) = self.measure(ch, (inner - used - gap_here - self.beside(n, ch, gap)).max(0), true);
                 used += gap_here + w;
                 h = h.max(hh);
                 count += 1;
@@ -1158,6 +1193,16 @@ impl View {
             outer
         };
         (w, fixed(n, Attr::Height).unwrap_or(ch + 2 * inset))
+    }
+
+    /// The room the buttons after the group `ch` of the row `n` take: many
+    /// tabs get narrower, they do not push out what closes them.
+    fn beside(&self, n: &UiNode, ch: &UiNode, gap: i32) -> i32 {
+        if ch.kind != UiKind::Group {
+            return 0;
+        }
+        let after = n.children.iter().skip_while(|c| !core::ptr::eq(*c, ch)).skip(1);
+        after.filter(|c| c.kind == UiKind::Button).map(|c| self.measure(c, i32::MAX / 4, true).0 + gap).sum()
     }
 
     fn draw_stack(&mut self, c: &mut Canvas, n: &UiNode, r: Rect, row: bool) {
@@ -1192,7 +1237,7 @@ impl View {
                     continue;
                 }
                 let gap_here = if count > 0 { gap } else { 0 };
-                let s = self.measure(ch, (inner.w - used - gap_here).max(0), true);
+                let s = self.measure(ch, (inner.w - used - gap_here - self.beside(n, ch, gap)).max(0), true);
                 used += gap_here + s.0;
                 count += 1;
                 sizes.push(s);
@@ -2321,6 +2366,12 @@ fn kids_all(n: &UiNode) -> Vec<&UiNode> {
 
 fn skeleton_rows(n: &UiNode) -> i32 {
     n.value.as_ref().and_then(UiValue::as_f64).map_or(5, |v| v.clamp(1.0, 50.0) as i32)
+}
+
+/// Whether `n` at the end of a side of a split scrolls by itself, under
+/// what is above it: a page, or a `scroll` with no height of its own.
+fn moves(n: &UiNode) -> bool {
+    n.kind == UiKind::Canvas || (n.kind == UiKind::Scroll && n.attr(Attr::Height).is_none())
 }
 
 /// The panel widths of a split `total` wide: a child's `width` is its

@@ -288,6 +288,7 @@ dependencies = [
  "justconv",
  "justdeb",
  "justdk",
+ "justext",
  "justfat",
  "justfs",
  "justgfx",
@@ -348,6 +349,14 @@ name = "justdrv"
 version = "0.22.0"
 dependencies = [
  "justdk",
+]
+
+[[package]]
+name = "justext"
+version = "0.22.0"
+dependencies = [
+ "justfs",
+ "justzip",
 ]
 
 [[package]]

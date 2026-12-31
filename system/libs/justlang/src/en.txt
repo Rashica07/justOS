@@ -6945,3 +6945,78 @@ Websites see this PC as
 
 Dal prossimo avvio del browser
 From the browser's next start
+# Point, the browser
+Cerca o indirizzo
+Search or address
+Ricarica
+Reload
+Segnalibro
+Bookmark
+Segnalibri
+Bookmarks
+Apri con un altro browser
+Open in another browser
+Schede
+Tabs
+Chiudi scheda
+Close tab
+Elementi bloccati: {}
+Items blocked: {}
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+The web, light: ads are blocked before they load.
+Nessun segnalibro
+No bookmarks yet
+Apri una pagina e premi la stella.
+Open a page and press the star.
+Nessuna pagina visitata
+No pages visited yet
+Cancella cronologia
+Clear history
+Mostra altro
+Show more
+Mostra tutto
+Show all
+Esegue gli script delle pagine
+Runs the scripts of the pages
+JavaScript non è disponibile su questo sistema.
+JavaScript is not available on this system.
+Estensioni
+Extensions
+Blocco pubblicità
+Ad blocker
+Pubblicità, tracciamento e avvisi sui cookie
+Ads, trackers and cookie banners
+Aggiungi le tue in {}
+Add yours in {}
+Caricamento…
+Loading…
+Impossibile aprire la pagina
+Could not open the page
+È un file, non una pagina.
+This is a file, not a page.
+Salva in Scaricati
+Save to Downloads
+Salvato in Scaricati: {}
+Saved in Downloads: {}
+Cerca nella pagina
+Find in page
+Solo il testo
+Text only
+Tutta la pagina
+Show full page
+Risultati: {}
+Results: {}
+Niente da leggere
+Nothing to read
+Questa pagina non ha testo da leggere.
+This page has no readable text.
+Il server ha risposto con l'errore {}.
+The server answered with error {}.
+Point non apre i link {}:
+Point does not open {}: links
+Schede in alto
+Tabs on top
+Schede di lato
+Tabs on the side
+In una riga sopra la pagina, non nella barra laterale
+In a row over the page, not in the sidebar

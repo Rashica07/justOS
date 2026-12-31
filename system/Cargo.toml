@@ -45,6 +45,7 @@ justsetup = { path = "libs/justsetup" }
 arcc-core = { path = "libs/arcc-core" }
 arc-vm = { path = "libs/arc-vm" }
 justfat = { path = "libs/justfat" }
+justext = { path = "libs/justext" }
 justntfs = { path = "libs/justntfs" }
 justi2c = { path = "libs/justi2c" }
 justnic = { path = "libs/justnic" }

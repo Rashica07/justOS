@@ -53,13 +53,14 @@ def _():
 
 @icon("image-viewer")
 def _():
-    # The tile is the picture.
-    tile("#86dcff", "#5cb8ff")
-    sign(circ(1.05, 1.55, 1.75), satin("#ffd84a"), 0, "Sole")
-    far = Polygon([(-FAR, -FAR), (-FAR, -.6)] + bez((-FAR, -.6), (-3.2, 1.6), (-1.9, 1.6), (.4, -1.2)) + [(FAR, -FAR)])
-    near = Polygon([(-2.6, -FAR)] + bez((-2.6, -4.2), (.2, -.9), (1.7, -1.6), (FAR, .9)) + [(FAR, -FAR)])
-    part(far, satin("#4a8dff"), 0, "Collina lontana")
-    part(near, satin("#2f62ee"), .08, "Collina vicina")
+    # A picture between the corners of a viewfinder.
+    tile("#5b5c62", "#2f3035")
+    corners = rr(7.1, 7.1, 1.5) - rr(5.95, 5.95, .95) - box(-1.6, -9, 1.6, 9) - box(-9, -1.6, 9, 1.6)
+    sign(soften(corners, .26), white(), 0, "Angoli")
+    picture = rr(4.5, 4.5, .7)
+    solid(picture, 0, .24, satin("#7fd3ff", "#4f9dff", (2.2, -2.2)), .08, "Foto")
+    solid(picture & circ(2.7, -.9, -2.7), .24, .29, satin("#3f7dfb", "#2a59e6", (0, -2)), .03, "Collina")
+    solid(circ(.68, 1.0, .95), .24, .3, satin("#ffd84a"), .04, "Sole")
 
 
 @icon("calendar")

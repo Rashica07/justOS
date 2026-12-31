@@ -526,7 +526,7 @@ photos:
 	tools/assets/gen_thumbs.py rootfs/system/gui/wallpapers
 
 check:
-	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justdk -p justfs -p justfat -p justntfs -p justi2c -p justpart -p justaudio -p justconv -p justgfx -p justimage -p justmath -p justtls -p justzip -p justhttp -p justjson -p justdex -p justaml -p justdeb -p justsbc -p justwifi -p justshell -p justsetup
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justdk -p justfs -p justext -p justfat -p justntfs -p justi2c -p justpart -p justaudio -p justconv -p justgfx -p justimage -p justmath -p justtls -p justzip -p justhttp -p justjson -p justdex -p justaml -p justdeb -p justsbc -p justwifi -p justshell -p justsetup
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw8852be --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p iwlwifi --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p mt7921e --lib
