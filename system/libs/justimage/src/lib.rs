@@ -11,6 +11,7 @@ extern crate alloc;
 
 mod bmp;
 mod gif;
+mod ico;
 mod jpeg;
 mod jpeg_enc;
 mod png;
@@ -41,6 +42,8 @@ pub fn decode(data: &[u8]) -> Option<Canvas> {
         webp::decode(data)
     } else if data.starts_with(b"BM") {
         bmp::decode(data)
+    } else if ico::sniff(data) {
+        ico::decode(data)
     } else if svg::sniff(data) {
         svg::decode(data)
     } else {
@@ -62,6 +65,9 @@ pub fn size(data: &[u8]) -> Option<(u32, u32)> {
     }
     if data.starts_with(b"BM") {
         return bmp::size(data);
+    }
+    if ico::sniff(data) {
+        return ico::size(data);
     }
     None
 }
