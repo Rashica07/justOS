@@ -5803,3 +5803,28 @@ Sem atividade conectado à tomada
 
 Sospendi (corrente)
 Suspender (tomada)
+
+# system/kernel/src/gui/apps/prefs.rs (Ripristino)
+Ripristina impostazioni
+Redefinir configurações
+
+Inizializza justOS
+Apagar justOS
+
+Conferma ripristino
+Confirmar redefinição
+
+Conferma e riavvia
+Confirmar e reiniciar
+
+Inizializza
+Apagar
+
+Impostazioni ripristinate
+Configurações redefinidas
+
+Clicca di nuovo per confermare
+Clique novamente para confirmar
+
+Attenzione: clicca di nuovo per cancellare tutto e riavviare
+Atenção: clique novamente para apagar tudo e reiniciar

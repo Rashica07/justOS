@@ -7211,3 +7211,28 @@ When idle on AC power
 
 Sospendi (corrente)
 Sleep (AC power)
+
+# system/kernel/src/gui/apps/prefs.rs (Ripristino)
+Ripristina impostazioni
+Reset settings
+
+Inizializza justOS
+Erase justOS
+
+Conferma ripristino
+Confirm reset
+
+Conferma e riavvia
+Confirm and restart
+
+Inizializza
+Erase
+
+Impostazioni ripristinate
+Settings reset
+
+Clicca di nuovo per confermare
+Click again to confirm
+
+Attenzione: clicca di nuovo per cancellare tutto e riavviare
+Warning: click again to erase all data and restart

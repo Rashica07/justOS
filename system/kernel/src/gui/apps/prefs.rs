@@ -386,6 +386,10 @@ enum Ctl {
     Device,
     /// The first-start setup again, at the next start.
     Setup,
+    /// Reset preferences to defaults (two-click confirmation).
+    ResetSettings,
+    /// Erase all user content and settings and reboot (two-click confirmation).
+    FactoryReset,
     /// The wallpapers, a grid of previews.
     Wallpapers,
     /// The resolutions the display offers.
@@ -623,6 +627,8 @@ pub struct Prefs {
     /// The computer's name being typed.
     device: String,
     editing_device: bool,
+    /// Pending confirmation for OS reset: `Some(false)` = settings only, `Some(true)` = factory reset.
+    reset_confirm: Option<bool>,
     /// A new password being typed.
     password: String,
     editing_password: bool,
@@ -860,6 +866,7 @@ impl Prefs {
             editing: false,
             device: crate::host::name(),
             editing_device: false,
+            reset_confirm: None,
             password: String::new(),
             editing_password: false,
             ip_fields: ip_fields_now(),
@@ -1109,6 +1116,8 @@ impl Prefs {
                 ]),
                 card(vec![
                     row(L_SETUP, "La rifai al prossimo avvio", Ctl::Setup),
+                    row("Ripristina impostazioni", "Riporta le preferenze ai valori predefiniti senza toccare i file", Ctl::ResetSettings),
+                    row("Inizializza justOS", "Cancella file personali, app e impostazioni e riavvia come nuovo", Ctl::FactoryReset),
                     row("Versione", "", Ctl::Info(format!("justOS {}", crate::VERSION))),
                 ]),
             ],
@@ -1548,6 +1557,14 @@ impl Prefs {
                 (inner, rows * BUTTON_H + (rows - 1) * 8)
             }
             Ctl::Setup => (button_w("Ripeti"), BUTTON_H),
+            Ctl::ResetSettings => {
+                let lbl = if self.reset_confirm == Some(false) { "Conferma ripristino" } else { "Ripristina" };
+                (button_w(lbl), BUTTON_H)
+            }
+            Ctl::FactoryReset => {
+                let lbl = if self.reset_confirm == Some(true) { "Conferma e riavvia" } else { "Inizializza" };
+                (button_w(lbl), BUTTON_H)
+            }
             Ctl::Test => (button_w("Prova"), BUTTON_H),
             Ctl::Output(..) => (button_w("In uso"), BUTTON_H),
             Ctl::Forget(_) => (button_w("Chiedi di nuovo"), BUTTON_H),
@@ -1696,7 +1713,7 @@ impl Prefs {
                 let (f, b) = field_and_button(r, "Imposta");
                 vec![f, b]
             }
-            Ctl::Setup | Ctl::Test | Ctl::Output(..) | Ctl::Forget(_) | Ctl::Chime | Ctl::Perm(..) | Ctl::Back => vec![r],
+            Ctl::Setup | Ctl::ResetSettings | Ctl::FactoryReset | Ctl::Test | Ctl::Output(..) | Ctl::Forget(_) | Ctl::Chime | Ctl::Perm(..) | Ctl::Back => vec![r],
             Ctl::Contrast | Ctl::LessMotion | Ctl::Osk | Ctl::SysUpdate | Ctl::AppUpdates => vec![r],
             // The whole row opens the permission's page.
             Ctl::PermView(_) => vec![p.r],
@@ -1999,6 +2016,14 @@ impl Prefs {
                 ui::button(c, b, label, self.editing_password, hot(1));
             }
             Ctl::Setup => ui::button(c, r, "Ripeti", false, hot(0)),
+            Ctl::ResetSettings => {
+                let armed = self.reset_confirm == Some(false);
+                ui::button(c, r, if armed { "Conferma ripristino" } else { "Ripristina" }, armed, hot(0));
+            }
+            Ctl::FactoryReset => {
+                let armed = self.reset_confirm == Some(true);
+                ui::button(c, r, if armed { "Conferma e riavvia" } else { "Inizializza" }, armed, hot(0));
+            }
             Ctl::Test => ui::button(c, r, "Prova", false, hot(0)),
             Ctl::Output(_, used) => ui::button(c, r, if *used { "In uso" } else { "Usa" }, *used, hot(0) && !*used),
             Ctl::Forget(_) => ui::button(c, r, "Chiedi di nuovo", false, hot(0)),
@@ -2342,6 +2367,33 @@ impl Prefs {
             Ctl::Setup => {
                 settings::update(|s| s.setup_done = false);
                 self.note = (L_SETUP, "Al prossimo avvio");
+            }
+            Ctl::ResetSettings => {
+                if self.reset_confirm == Some(false) {
+                    self.reset_confirm = None;
+                    if crate::reset::reset_settings().is_ok() {
+                        self.name = settings::get().name;
+                        self.device = crate::host::name();
+                        self.note = ("Ripristina impostazioni", "Impostazioni ripristinate");
+                        return Action::Wallpaper;
+                    }
+                    self.note = ("Ripristina impostazioni", "Non riuscito");
+                } else {
+                    self.reset_confirm = Some(false);
+                    self.note = ("Ripristina impostazioni", "Clicca di nuovo per confermare");
+                }
+            }
+            Ctl::FactoryReset => {
+                if self.reset_confirm == Some(true) {
+                    self.reset_confirm = None;
+                    if crate::reset::factory_reset().is_ok() {
+                        crate::acpi::reboot();
+                    }
+                    self.note = ("Inizializza justOS", "Non riuscito");
+                } else {
+                    self.reset_confirm = Some(true);
+                    self.note = ("Inizializza justOS", "Attenzione: clicca di nuovo per cancellare tutto e riavviare");
+                }
             }
             Ctl::Wallpapers => {
                 settings::update(|s| s.wallpaper = String::from(res::WALLPAPERS[k].0));

@@ -43,6 +43,7 @@ mod sleep;
 mod store;
 mod sync;
 mod syslog;
+mod reset;
 mod sysupdate;
 mod task;
 mod time;

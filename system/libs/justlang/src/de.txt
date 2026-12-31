@@ -7214,3 +7214,28 @@ Bei Inaktivität im Netzbetrieb
 
 Sospendi (corrente)
 Ruhezustand (Netzbetrieb)
+
+# system/kernel/src/gui/apps/prefs.rs (Ripristino)
+Ripristina impostazioni
+Einstellungen zurücksetzen
+
+Inizializza justOS
+justOS zurücksetzen
+
+Conferma ripristino
+Zurücksetzen bestätigen
+
+Conferma e riavvia
+Bestätigen und neu starten
+
+Inizializza
+Löschen
+
+Impostazioni ripristinate
+Einstellungen zurückgesetzt
+
+Clicca di nuovo per confermare
+Zum Bestätigen erneut klicken
+
+Attenzione: clicca di nuovo per cancellare tutto e riavviare
+Warnung: Erneut klicken, um alle Daten zu löschen und neu zu starten
