@@ -291,4 +291,5 @@ tabelle fisse degli standard in `src/h264/tables.rs` e `src/aac/tables.rs` sono
 disposte come in FFmpeg (https://ffmpeg.org, (c) gli autori di FFmpeg, licenza
 LGPL-2.1 o successiva, qui usata con la GPL-3.0) e, per H.264, in OpenH264
 (https://github.com/cisco/openh264, (c) Cisco Systems, licenza BSD a 2
-clausole). I nomi degli autori sono in testa ai due file.
+clausole: `src/h264/openh264-LICENSE.txt`). I nomi degli autori sono in testa
+ai due file.
