@@ -645,6 +645,20 @@ fn setup_screen(info: &mut BootInfo) {
         info.fb_bpp = 32;
         info.fb_kind = FB_RGB;
         info.channels = [r.0, r.1, g.0, g.1, b.0, b.1];
+
+        // Clear any OEM BGRT splash logo left in the linear framebuffer by the
+        // firmware before handing off to the kernel's graphical splash.
+        if info.flags & FLAG_DEBUG_CONSOLE == 0 && info.fb_addr != 0 && info.fb_width > 0 && info.fb_height > 0 {
+            let bg = (0x12u32 << r.0) | (0x12u32 << g.0) | (0x16u32 << b.0);
+            let stride = m.pixels_per_scan_line as usize;
+            let fb = info.fb_addr as *mut u32;
+            for y in 0..m.height as usize {
+                let row = fb.add(y * stride);
+                for x in 0..m.width as usize {
+                    row.add(x).write_volatile(bg);
+                }
+            }
+        }
     }
 }
 
