@@ -29,7 +29,7 @@ use core::sync::atomic::{fence, AtomicBool, Ordering};
 
 justdrv::driver! {
     name: "xhci",
-    version: "1.1.1",
+    version: "1.1.2",
     probe: probe,
 }
 
@@ -402,7 +402,14 @@ impl Xhci {
             }
             let waited = justdrv::time_ms() - start;
             if waited >= 5000 {
-                justdrv::warn!("command {} timed out", trb[3] >> 10 & 0x3F);
+                // Halted, host system error and controller error are bits 0,
+                // 2 and 12 of the status; bit 3 of CRCR: commands still run.
+                justdrv::warn!(
+                    "command {} timed out (status {:#x}, command ring {:#x})",
+                    trb[3] >> 10 & 0x3F,
+                    self.op_read(USBSTS),
+                    self.op_read(CRCR)
+                );
                 return Err(E_TIMEOUT);
             }
             self.cmd_done.wait(if self.has_irq.load(Ordering::Relaxed) { 50 } else { 2 });
@@ -769,6 +776,7 @@ impl Xhci {
             // One TRB per piece that stays inside a 64 KiB window.
             let mut trbs: Vec<u64> = Vec::new();
             let mut lens: Vec<usize> = Vec::new();
+            let mps = (ep.max_packet & 0x7FF).max(1) as usize;
             {
                 let mut ring = ep.ring.lock();
                 let mut off = 0;
@@ -778,7 +786,10 @@ impl Xhci {
                     let len = (n - off).min(room);
                     let last = off + len >= n;
                     let flags = TRB_NORMAL << 10 | TRB_ISP | if last { TRB_IOC } else { TRB_CHAIN };
-                    trbs.push(ring.push([p as u32, (p >> 32) as u32, len as u32, flags]));
+                    // The packets still to come after this TRB: a controller
+                    // may go by it to know where the transfer ends.
+                    let td_size = (n - off - len).div_ceil(mps).min(31) as u32;
+                    trbs.push(ring.push([p as u32, (p >> 32) as u32, len as u32 | td_size << 17, flags]));
                     lens.push(len);
                     off += len;
                     if last {

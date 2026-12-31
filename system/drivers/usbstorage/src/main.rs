@@ -29,7 +29,7 @@ use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 justdrv::driver! {
     name: "usbstorage",
-    version: "1.0.4",
+    version: "1.0.5",
     probe: probe,
     remove: remove,
 }
@@ -65,6 +65,9 @@ const MODESWITCH: &[(u16, u16, &str)] = &[
 const IO_TIMEOUT: u32 = 20_000;
 /// The same until a device was read once: a silent one is started over.
 const FIRST_IO_TIMEOUT: u32 = 20_000;
+/// Bytes asked for with one command. Cheap flash drives are known to go
+/// silent on large requests, and the file cache asks for up to 256 KiB.
+const MOST: u32 = 32 * 1024;
 /// Some flash drives need a while after a reset before they answer again.
 const SETTLE_MS: u64 = 500;
 /// Pause for one just plugged in (Linux's `delay_use`); while the system
@@ -284,7 +287,7 @@ impl Lun {
             if m.care >= 2 || m.small.load(Ordering::Acquire) {
                 self.pieces(lba, few, data, write)
             } else {
-                let st = self.piece(lba, count, data, write);
+                let st = self.pieces(lba, (MOST / self.block_size).max(1), data, write);
                 if st == OK || st == E_GONE || count <= few || m.gone.load(Ordering::Acquire) {
                     st
                 } else {
