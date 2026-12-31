@@ -283,3 +283,12 @@ sopra, in `tools/assets/fonts`.
 `system/libs/justfont/src/brotli-words.gz` (il dizionario) e le tabelle in
 `brotli.rs` vengono da https://github.com/google/brotli, (c) 2009, 2010,
 2013-2016 the Brotli Authors, licenza MIT: `justfont/src/brotli-LICENSE.txt`.
+
+## Tabelle di H.264 e AAC
+
+I decodificatori di `system/libs/justmedia/` sono scritti per justOS; le
+tabelle fisse degli standard in `src/h264/tables.rs` e `src/aac/tables.rs` sono
+disposte come in FFmpeg (https://ffmpeg.org, (c) gli autori di FFmpeg, licenza
+LGPL-2.1 o successiva, qui usata con la GPL-3.0) e, per H.264, in OpenH264
+(https://github.com/cisco/openh264, (c) Cisco Systems, licenza BSD a 2
+clausole). I nomi degli autori sono in testa ai due file.
