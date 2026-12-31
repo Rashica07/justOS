@@ -402,6 +402,11 @@ pub trait App {
     /// A short name, to find an open window of the same kind.
     fn kind(&self) -> &'static str;
     /// Mouse wheel over the content.
+    /// Every key is the content's own (a program, a shell): `key` returning
+    /// `None` does not mean it was left for the window to scroll with.
+    fn takes_keys(&self) -> bool {
+        false
+    }
     fn scroll(&mut self, _lines: i32) -> bool {
         false
     }

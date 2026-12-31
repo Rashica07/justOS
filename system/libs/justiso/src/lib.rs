@@ -125,8 +125,10 @@ impl IsoFs {
         })
     }
 
+    /// An empty file may share its first sector with the file after it: the
+    /// size tells them apart.
     fn alloc_node(&mut self, node: IsoNode) -> NodeId {
-        if let Some(pos) = self.nodes.iter().position(|n| n.extent_lba == node.extent_lba && n.is_dir == node.is_dir) {
+        if let Some(pos) = self.nodes.iter().position(|n| n.extent_lba == node.extent_lba && n.size == node.size && n.is_dir == node.is_dir) {
             return pos as NodeId;
         }
         let id = self.nodes.len() as NodeId;

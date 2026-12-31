@@ -35,6 +35,9 @@ enum Hot {
     ConfirmNo,
 }
 
+/// How long after the question an answer counts.
+const CONFIRM_MS: u64 = 1000;
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ConfirmKind {
     InitMbr,
@@ -44,6 +47,8 @@ enum ConfirmKind {
 #[derive(Clone, PartialEq, Eq)]
 struct Confirm {
     kind: ConfirmKind,
+    /// When it was asked (uptime, ms): a double click does not answer it.
+    asked: u64,
     disk_name: String,
 }
 
@@ -417,13 +422,13 @@ impl App for Disks {
             }
             Some(Hot::InitMbr) => {
                 if let Some(disk) = self.disks.get(self.selected) {
-                    self.confirm = Some(Confirm { kind: ConfirmKind::InitMbr, disk_name: disk.name.clone() });
+                    self.confirm = Some(Confirm { kind: ConfirmKind::InitMbr, asked: crate::time::uptime_ms(), disk_name: disk.name.clone() });
                     self.note = String::from("Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).");
                 }
             }
             Some(Hot::Erase) => {
                 if let Some(disk) = self.disks.get(self.selected) {
-                    self.confirm = Some(Confirm { kind: ConfirmKind::Erase, disk_name: disk.name.clone() });
+                    self.confirm = Some(Confirm { kind: ConfirmKind::Erase, asked: crate::time::uptime_ms(), disk_name: disk.name.clone() });
                     self.note = String::from("Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).");
                 }
             }
@@ -431,6 +436,8 @@ impl App for Disks {
                 self.confirm = None;
                 self.note.clear();
             }
+            // The button is where "Formatta" was.
+            Some(Hot::ConfirmYes) if self.confirm.as_ref().is_some_and(|c| crate::time::uptime_ms() < c.asked + CONFIRM_MS) => {}
             Some(Hot::ConfirmYes) => {
                 let what = self.confirm.take();
                 if let (Some(what), Some(disk)) = (what, self.disks.get(self.selected).cloned()) {

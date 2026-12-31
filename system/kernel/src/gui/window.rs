@@ -502,6 +502,10 @@ impl App for UserWindow {
         Action::None
     }
 
+    fn takes_keys(&self) -> bool {
+        true
+    }
+
     fn scroll(&mut self, lines: i32) -> bool {
         self.push([sys::WIN_EV_SCROLL, lines as i64 as u64, 0, 0]);
         false

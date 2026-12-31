@@ -1237,7 +1237,7 @@ pub struct Looper {
     long_touch: bool,
     /// When the left button (a finger) last went down.
     pressed_at: u64,
-    /// Driver-free drag-to-scroll active (middle button, Alt+left, or left+right chord).
+    /// Driver-free drag-to-scroll active (middle button).
     scroll_drag: bool,
     /// Sub-line pixel accumulator `(dx, dy)` while `scroll_drag` is active.
     scroll_acc: (i32, i32),
@@ -1388,7 +1388,6 @@ impl Looper {
             }
             let (x, y) = (self.cursor.x, self.cursor.y);
             let b = self.cursor.buttons;
-            let alt_held = input::mods().1;
             // Safety reset if all mouse buttons were released.
             if self.scroll_drag && (b & 7) == 0 {
                 self.scroll_drag = false;
@@ -1429,10 +1428,6 @@ impl Looper {
                         self.scroll_drag = false;
                         self.scroll_acc = (0, 0);
                     }
-                    (0, true) if alt_held || (b & 2 != 0) => {
-                        self.scroll_drag = true;
-                        self.scroll_acc = (0, 0);
-                    }
                     (0, true) => {
                         let now = crate::time::uptime_ms();
                         let (t, px, py) = self.last_click;
@@ -1445,10 +1440,6 @@ impl Looper {
                         self.long_touch = false;
                         events.push(Event::Press { x: cx, y: cy, double });
                     }
-                    (0, false) if self.scroll_drag => {
-                        self.scroll_drag = false;
-                        self.scroll_acc = (0, 0);
-                    }
                     (0, false) => {
                         self.hold = None;
                         if core::mem::take(&mut self.long_touch) {
@@ -1457,16 +1448,7 @@ impl Looper {
                         events.push(Event::Release);
                         tapped |= touch;
                     }
-                    (1, true) if b & 1 != 0 => {
-                        self.scroll_drag = true;
-                        self.scroll_acc = (0, 0);
-                        events.push(Event::Release);
-                    }
                     (1, true) => events.push(Event::Menu { x: cx, y: cy }),
-                    (1, false) if self.scroll_drag && (b & 4 == 0) => {
-                        self.scroll_drag = false;
-                        self.scroll_acc = (0, 0);
-                    }
                     _ => {}
                 }
             }

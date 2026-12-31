@@ -2573,7 +2573,7 @@ impl Desktop {
             }
             if let Some(win) = self.window_mut(id) {
                 let action = win.app.key(k);
-                if matches!(action, Action::None) {
+                if matches!(action, Action::None) && !win.app.takes_keys() {
                     // Driver-free keyboard scrolling fallback when the focused
                     // app did not consume the key itself.
                     let scrolled = match k.key {

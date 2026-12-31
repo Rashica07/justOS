@@ -345,6 +345,9 @@ impl Channel {
                 break;
             }
             let chunk = ((port::inb(self.base + LBA2) as usize) << 8) | port::inb(self.base + LBA1) as usize;
+            if chunk == 0 {
+                return E_IO;
+            }
             let words_n = chunk.div_ceil(2);
             let mut tmp = [0u16; 1024];
             let mut left = words_n;
@@ -544,7 +547,7 @@ struct Controller {
 unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     // SAFETY: ctx is the Controller registered with the hooks.
     let c = unsafe { &*(ctx as *const Controller) };
-    for d in &c.disks {
+    for d in c.disks.iter().filter(|d| !d.atapi) {
         let ch = d.channel.lock();
         let st = d.flush_locked(&ch);
         if st != OK {
@@ -633,13 +636,18 @@ fn probe(dev: &DeviceInfo) -> Status {
                 Identify::Atapi(id) => {
                     let mut cap = [0u8; 8];
                     let cap_cdb = [0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-                    let sectors = if channel.lock().packet_read(slave, &cap_cdb, &mut cap) == OK {
+                    // The first command after a reset is refused to tell of the reset.
+                    let sectors = if (0..3).any(|_| channel.lock().packet_read(slave, &cap_cdb, &mut cap) == OK) {
                         let last = u32::from_be_bytes([cap[0], cap[1], cap[2], cap[3]]) as u64;
                         let blk = u32::from_be_bytes([cap[4], cap[5], cap[6], cap[7]]);
                         if blk == ATAPI_SECTOR as u32 { last + 1 } else { 0 }
                     } else {
                         0
                     };
+                    if sectors == 0 {
+                        justdrv::info!("{} {}: optical drive, no disc", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" });
+                        continue;
+                    }
                     justdrv::info!("{} {}: ATAPI optical ({} MiB)", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" }, sectors * 2 / 1024);
                     let disk: &'static Disk = Box::leak(Box::new(Disk { channel, slave, lba48: false, atapi: true, sectors, dma: AtomicBool::new(false) }));
                     let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {

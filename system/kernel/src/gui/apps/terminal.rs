@@ -746,6 +746,10 @@ impl App for Terminal {
         changed
     }
 
+    fn takes_keys(&self) -> bool {
+        true
+    }
+
     fn scroll(&mut self, lines: i32) -> bool {
         let over_output = self.pointer.is_some_and(|(x, y)| Self::main(self.last).contains(x, y));
         if over_output {

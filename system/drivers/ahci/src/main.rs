@@ -417,7 +417,7 @@ unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     // SAFETY: ctx is the leaked Hba.
     let hba = unsafe { &*(ctx as *const Hba) };
     // First every flush, so a disk that refuses leaves all of them running.
-    for d in &hba.disks {
+    for d in hba.disks.iter().filter(|d| !d.atapi) {
         let st = d.port.lock().command(ATA_FLUSH_EXT, 0, 0, 0, false);
         if st != OK {
             return st;
@@ -425,7 +425,9 @@ unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     }
     for d in &hba.disks {
         let port = d.port.lock();
-        port.command(ATA_STANDBY_IMMEDIATE, 0, 0, 0, false);
+        if !d.atapi {
+            port.command(ATA_STANDBY_IMMEDIATE, 0, 0, 0, false);
+        }
         port.stop();
     }
     OK
@@ -472,13 +474,19 @@ fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<Option<&'static Disk>
         // Probe disc capacity via SCSI READ CAPACITY(10); 0 if tray is empty.
         let mut sectors = 0u64;
         let cap_cdb = [0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-        if port.packet(&cap_cdb, 8) == OK {
+        // The first command after a reset is refused to tell of the reset.
+        if (0..3).any(|_| port.packet(&cap_cdb, 8) == OK) {
             let cap = &port.bounce.as_slice()[..8];
             let last_lba = u32::from_be_bytes([cap[0], cap[1], cap[2], cap[3]]) as u64;
             let blk_sz = u32::from_be_bytes([cap[4], cap[5], cap[6], cap[7]]);
             if blk_sz == ATAPI_SECTOR as u32 {
                 sectors = last_lba + 1;
             }
+        }
+        if sectors == 0 {
+            justdrv::info!("port {index}: {name}: no disc");
+            port.stop();
+            return Ok(None);
         }
         let disk: &'static Disk = Box::leak(Box::new(Disk { port: Mutex::new(port), sectors, atapi: true }));
         let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {

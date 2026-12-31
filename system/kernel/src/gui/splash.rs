@@ -121,9 +121,11 @@ fn load_custom_logo() -> Option<Canvas> {
 /// The splash with the bar at `percent`; the first call clears any leftover
 /// firmware/OEM (BGRT) screen immediately and draws the selected justOS intro.
 pub fn show(percent: u32) {
-    let theme = if crate::fs::volume("sys").is_some() { super::settings::get().boot_intro } else { 0 };
+    // The settings are read at 85: until then the first picture stays, so
+    // that the bar never gets a background other than the one around it.
+    let theme = if percent >= 85 && crate::fs::volume("sys").is_some() { super::settings::get().boot_intro } else { 0 };
     let (top, bot, glow_col, glow_alpha) = theme_colors(theme);
-    let custom = if theme == 3 && percent >= 20 { load_custom_logo() } else { None };
+    let custom = if theme == 3 && percent == 85 { load_custom_logo() } else { None };
     super::with_display(|d| {
         let (w, h) = (d.width(), d.height());
         let cx = w / 2;
