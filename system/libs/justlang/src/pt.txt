@@ -1416,8 +1416,11 @@ Negato
 Negado
 Non ancora chiesto: lo chiederà quando serve
 Ainda não pedido: pedirá quando precisar
-justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.
-O justOS tem o driver das Realtek RTL8852BE; as outras placas ainda não.
+La scheda di rete {}:{} non ha un driver che la fa funzionare.
+A placa de rede {}:{} não tem um driver que a faça funcionar.
+
+Il computer non ne ha una, o justOS non la vede.
+O computador não tem uma, ou o justOS não a vê.
 {} a {} · in attesa di un indirizzo
 {} a {} · aguardando um endereço
 Ricerca delle reti…
@@ -3459,8 +3462,8 @@ Indirizzo IP
 Endereço IP
 Rete e Wi-Fi
 Rede e Wi-Fi
-Nessuna scheda Wi-Fi trovata.
-Nenhuma placa Wi-Fi encontrada.
+Nessuna scheda Wi-Fi in funzione.
+Nenhuma placa Wi-Fi em funcionamento.
 Nessuna rete trovata.
 Nenhuma rede encontrada.
 In rete: {}

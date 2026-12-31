@@ -243,6 +243,13 @@ impl<'a> Manifest<'a> {
         matches!(self.get("boot"), Some("yes" | "true" | "1"))
     }
 
+    /// A driver that can lead to a disk (a disk controller, or a bus with one
+    /// behind it), by its class. The others wait for the system disk: many
+    /// read their card's firmware from it.
+    pub fn finds_disks(&self) -> bool {
+        matches!(self.class(), "storage" | "usb" | "bus")
+    }
+
     pub fn rules(&self) -> impl Iterator<Item = MatchRule<'a>> + 'a {
         self.entries().filter(|(k, _)| *k == "match").filter_map(|(_, v)| MatchRule::parse(v).ok())
     }
@@ -294,6 +301,18 @@ mod tests {
         dev.class = 2;
         dev.vendor = 0;
         assert_eq!(m.score(&dev), None);
+    }
+
+    #[test]
+    fn only_storage_and_buses_find_disks() {
+        let of = |class: &str| {
+            let text = std::format!("name = x\nversion = 1.0.0\nclass = {class}\n");
+            Manifest::parse(&text).unwrap().finds_disks()
+        };
+        assert!(of("storage") && of("usb") && of("bus"));
+        // These read their firmware from the system disk.
+        assert!(!of("network") && !of("display") && !of("audio") && !of("camera") && !of("input"));
+        assert!(!Manifest::parse(TEXT).unwrap().finds_disks());
     }
 
     #[test]

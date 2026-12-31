@@ -3111,7 +3111,12 @@ fn wifi_command(rest: &[&str]) {
     use justwifi::sta::State;
     let sub = rest.first().copied().unwrap_or("status");
     if sub != "sim" && !wifi::present() {
-        println!("{ERR}no Wi-Fi card{RESET} {DIM}(drivers: iwlwifi, rtw8852be; for tests: wifi sim net<N>){RESET}");
+        println!("{ERR}no Wi-Fi card is running{RESET} {DIM}(for tests: wifi sim net<N>){RESET}");
+        for d in dev::network_without_driver() {
+            let i = &d.info;
+            let why = d.problem.as_deref().unwrap_or("no driver");
+            println!("      {} {:04x}:{:04x}: {WARN}{why}{RESET} {DIM}(dev {}){RESET}", d.description(), i.vendor, i.device, i.id);
+        }
         return;
     }
     match sub {

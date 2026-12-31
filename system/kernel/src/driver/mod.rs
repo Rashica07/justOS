@@ -6,8 +6,8 @@
 //!   (disk controllers, keyboard), inside the boot pack;
 //! * `boot:/system` — every other driver that comes with the system, also
 //!   in the boot pack (so a system update brings its drivers along, and
-//!   going back to the previous system brings back its own); used from the
-//!   second pass on, as before the store;
+//!   going back to the previous system brings back its own); used once the
+//!   system disk is mounted, except those that may find it;
 //! * `sys:/system/drivers` — the **driver store**: drivers added later.
 //!
 //! Whenever a device has no driver, the manager matches the device against
@@ -97,14 +97,26 @@ impl Loaded {
     }
 }
 
+/// Which packages count, as the start goes on.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Pass {
+    /// The boot pack's.
+    Boot,
+    /// Looking for the system disk: also the system's other drivers that can
+    /// lead to one. The rest would not find their firmware yet
+    /// (`sys:/system/firmware`).
+    Disks,
+    /// Every one.
+    All,
+}
+
 struct Manager {
     packages: Vec<PackageEntry>,
     loaded: Vec<Loaded>,
-    /// Past the first pass: the system's other drivers count too.
-    all: bool,
+    pass: Pass,
 }
 
-static MANAGER: Mutex<Manager> = Mutex::new(Manager { packages: Vec::new(), loaded: Vec::new(), all: false });
+static MANAGER: Mutex<Manager> = Mutex::new(Manager { packages: Vec::new(), loaded: Vec::new(), pass: Pass::Boot });
 
 /// Reads and validates a package file.
 fn read_package(path: &Path) -> Result<(Vec<u8>, String), String> {
@@ -138,8 +150,11 @@ impl Manager {
     fn refresh(&mut self) {
         let mut packages = Vec::new();
         scan_folder(BOOT_DRIVERS, Origin::Boot, &mut packages);
-        if self.all {
+        if self.pass != Pass::Boot {
             scan_folder(SYSTEM_DRIVERS, Origin::System, &mut packages);
+        }
+        if self.pass == Pass::Disks {
+            packages.retain(|p| p.origin == Origin::Boot || p.manifest().finds_disks());
         }
         scan_folder(STORE, Origin::Store, &mut packages);
         self.packages = packages;
@@ -275,6 +290,12 @@ impl Manager {
                     let e = alloc::format!("{} could not start the device: {}", self.loaded[idx].name, justdk::status_name(status));
                     crate::warn!("drivers", "{e} ({})", d.location());
                     last_error = Some(e);
+                } else if d.info.bus == justdk::BUS_PCI {
+                    // Not only "not mine": a driver also says it once it has
+                    // started the card and misses its firmware. (On USB it is
+                    // usual: a driver takes one interface of several.)
+                    quiet(&d.info);
+                    last_error.get_or_insert_with(|| alloc::format!("{} did not take the device (see log)", self.loaded[idx].name));
                 }
             }
             dev::set_problem(d.info.id, last_error);
@@ -414,18 +435,22 @@ pub fn wait_for_system(ms: u64) {
     let until = crate::time::uptime_ms() + ms;
     while fs::volume("sys").is_none() && crate::time::uptime_ms() < until {
         if PENDING.wait(Some(100)) {
-            configure_all();
+            configure(Pass::Disks);
         }
     }
+}
+
+fn configure(pass: Pass) -> usize {
+    let mut m = MANAGER.lock();
+    m.pass = pass;
+    m.refresh();
+    m.configure()
 }
 
 /// After the system volume is mounted: every driver of the system and the
 /// whole store.
 pub fn configure_all() -> usize {
-    let mut m = MANAGER.lock();
-    m.all = true;
-    m.refresh();
-    m.configure()
+    configure(Pass::All)
 }
 
 /// Rescans the hardware and configures new devices.

@@ -195,6 +195,13 @@ pub fn list() -> Vec<Device> {
     DEVICES.lock().iter().filter(|d| !d.gone).cloned().collect()
 }
 
+/// The network cards on PCI that no driver runs, Wi-Fi ones or not: some
+/// Wi-Fi cards say they are Ethernet controllers.
+pub fn network_without_driver() -> Vec<Device> {
+    const NETWORK: u8 = 0x02;
+    list().into_iter().filter(|d| d.info.bus == BUS_PCI && d.info.class == NETWORK && !d.has_driver()).collect()
+}
+
 /// Finds hardware: PCI functions and platform devices. Returns the ids of
 /// devices seen for the first time.
 pub fn scan() -> Vec<u32> {
