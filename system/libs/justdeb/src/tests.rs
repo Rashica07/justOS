@@ -314,6 +314,35 @@ fn resolver_upgrades() {
 }
 
 #[test]
+fn resolver_upgrades_dependants() {
+    let old = index::installed(
+        "Package: bin\nStatus: install ok installed\nVersion: 1-2\nArchitecture: amd64\n\n\
+         Package: x11\nStatus: install ok installed\nVersion: 1-2\nArchitecture: amd64\nDepends: bin (= 1-2)\n\n\
+         Package: session\nStatus: install ok installed\nVersion: 1-2\nArchitecture: amd64\nDepends: x11 (= 1-2)\n\n\
+         Package: grump\nStatus: install ok installed\nVersion: 1\nArchitecture: amd64\nBreaks: helper\n",
+    );
+    let mut i = Index::new();
+    i.add(
+        index::compact("Package: bin\nVersion: 1-3\nArchitecture: amd64\nFilename: a\nSize: 1\n\n\
+         Package: x11\nVersion: 1-3\nArchitecture: amd64\nDepends: bin (= 1-3), extra\nFilename: b\nSize: 1\n\n\
+         Package: session\nVersion: 1-3\nArchitecture: amd64\nDepends: x11 (= 1-3)\nFilename: c\nSize: 1\n\n\
+         Package: extra\nVersion: 1\nArchitecture: amd64\nFilename: d\nSize: 1\n\n\
+         Package: grump\nVersion: 2\nArchitecture: amd64\nFilename: e\nSize: 1\n\n\
+         Package: helper\nVersion: 1\nArchitecture: amd64\nFilename: f\nSize: 1\n"),
+        0,
+    );
+    let app = |depends: &str| Pkg::from_paragraph(&alloc::format!("Package: app\nVersion: 1\nArchitecture: amd64\nDepends: {depends}\n"), resolve::LOCAL);
+    let plan = resolve::plan(&old, &i, alloc::vec![app("bin (>= 1-3)")]).unwrap();
+    let mut got = names(&plan);
+    got.sort_unstable();
+    assert_eq!(got, ["app", "bin", "extra", "session", "x11"]);
+    assert_eq!(plan.upgrades.len(), 3);
+    // An installed package that breaks a new one gets newer as well.
+    let plan = resolve::plan(&old, &i, alloc::vec![app("helper")]).unwrap();
+    assert_eq!(plan.upgrades, [(String::from("grump"), String::from("1"))]);
+}
+
+#[test]
 fn release_and_sources() {
     let text = "Origin: Debian\nSuite: stable\nCodename: trixie\nDate: Sat, 12 Sep 2026 07:55:41 UTC\nValid-Until: Sat, 19 Sep 2026 07:55:41 +0100\nAcquire-By-Hash: yes\nSHA256:\n 42c23aaca08e8225ed0449360724b92531952cbe4ce3bbf189298a7108f40a85 13332733 main/binary-amd64/Packages.gz\n 4f2c68d67001d595fbd343f6dbad44468953a51c4d9dec3a4803249f6e295940 56620099 main/binary-amd64/Packages\n 7778d3e3f303b7ddb8ce0fe7c8d57473a076c6bf2e8f241f75421d2396352498  9678380 main/binary-amd64/Packages.xz\n";
     let r = release::Release::parse(text);

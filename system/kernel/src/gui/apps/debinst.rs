@@ -154,7 +154,7 @@ info) exec dpkg-deb -f \"$DEB\" > \"$OUT.control\" 2> \"$OUT.log\" ;;
 install) IFS='
 '
 set -f
-dpkg --force-confold -i $(cat \"$DEB\") > \"$OUT.log\" 2>&1
+dpkg --force-confold --auto-deconfigure -i $(cat \"$DEB\") > \"$OUT.log\" 2>&1
 r=$?
 caches > /dev/null 2>&1
 exit $r ;;

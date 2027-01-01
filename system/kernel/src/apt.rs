@@ -326,8 +326,10 @@ pub fn plan(wanted: Vec<Pkg>, step: &mut dyn FnMut(Step<'_>)) -> Result<(Plan, V
     if wanted.iter().all(|p| p.source == resolve::LOCAL) {
         match resolve::plan(&installed, &Index::new(), wanted.clone()) {
             Ok(p) => return Ok((p, Vec::new())),
-            Err(Problem::Missing { .. }) => {}
-            Err(e) => return Err(explain(&e, &installed)),
+            Err(e @ Problem::Arch { .. }) => return Err(explain(&e, &installed)),
+            // The archives may have what is missing, or a newer version of
+            // what is in the way.
+            Err(_) => {}
         }
     }
     let (idx, sources) = load(false, step)?;

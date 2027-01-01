@@ -5,9 +5,10 @@
 //! chosen) does not meet is met by the first alternative that can be, with
 //! the newest version of a package that fits, or else with a package that
 //! provides it. A package whose newer version is needed replaces the
-//! installed one, once the packages that depend on the old one are still
-//! content with the new one. Conflicts and Breaks, either way between a new
-//! package and the system, stop the plan: nothing is removed to make room.
+//! installed one; an installed package that needs the old one, or does not
+//! go with a new one, gets its own newer version when that settles it.
+//! Conflicts and Breaks that no newer version settles stop the plan:
+//! nothing is removed to make room.
 //!
 //! The order is dpkg's to work out within one `dpkg -i` call (it unpacks
 //! all, then configures each after what it depends on), except for
@@ -21,8 +22,7 @@ use alloc::collections::BTreeMap;
 
 /// Packages chosen only when no other alternative will do: systemd, which
 /// justOS does not run (its kernel is the init), and what needs it to be
-/// the init (a session bus started by : 
-/// starts one without it).
+/// the init (a session bus: `dbus-run-session` starts one without it).
 const AVOID: [&str; 4] = ["systemd", "systemd-sysv", "libpam-systemd", "dbus-user-session"];
 use alloc::format;
 use alloc::string::String;
@@ -130,6 +130,37 @@ impl Solver<'_> {
         None
     }
 
+    /// A newer version of the installed `q` that `fits` and goes with the
+    /// rest.
+    fn newer(&self, q: &Pkg, fits: impl Fn(&Pkg) -> bool) -> Option<Pkg> {
+        self.index
+            .versions(&q.name)
+            .into_iter()
+            .find(|v| crate::version::compare(&v.version, &q.version).is_gt() && native_arch(&v.arch) && fits(v) && self.clash(v).is_none())
+    }
+
+    /// Chooses `p`, with newer versions of the installed packages that do
+    /// not go with it. Nothing is chosen when one has none.
+    fn make_room(&mut self, p: Pkg) -> Result<usize, Problem> {
+        let had = self.chosen.len();
+        while let Some(c) = self.clash(&p) {
+            let Problem::Conflict { other, .. } = &c else { return Err(c) };
+            let old = self.installed.iter().find(|q| q.name == *other && !self.by_name.contains_key(other));
+            match old.and_then(|q| self.newer(q, |v| hits(&p, v).is_none() && hits(v, &p).is_none())) {
+                Some(v) => {
+                    self.choose(v);
+                }
+                None => {
+                    for q in self.chosen.drain(had..) {
+                        self.by_name.remove(&q.name);
+                    }
+                    return Err(c);
+                }
+            }
+        }
+        Ok(self.choose(p))
+    }
+
     /// Packages that could meet one alternative: a package of that name
     /// (newest first; only the chosen version once one is chosen), then
     /// those that provide it.
@@ -167,6 +198,7 @@ impl Solver<'_> {
         // others keep their order).
         let mut alts: Vec<&Dep> = g.iter().collect();
         alts.sort_by_key(|d| AVOID.contains(&d.name.as_str()));
+        let mut tight = Vec::new();
         for d in alts {
             for p in self.options(d) {
                 if self.by_name.get(&p.name).is_some_and(|&i| self.chosen[i].version == p.version) {
@@ -175,9 +207,17 @@ impl Solver<'_> {
                     continue;
                 }
                 match self.clash(&p) {
-                    Some(c) => clash = clash.or(Some(c)),
+                    Some(c) => {
+                        clash = clash.or(Some(c));
+                        tight.push(p);
+                    }
                     None => return Ok(Some(self.choose(p))),
                 }
+            }
+        }
+        for p in tight {
+            if let Ok(i) = self.make_room(p) {
+                return Ok(Some(i));
             }
         }
         Err(clash.unwrap_or_else(|| Problem::Missing { what: group_text(g), needed_by: String::from(who) }))
@@ -196,8 +236,9 @@ impl Solver<'_> {
         Ok(())
     }
 
-    /// An installed package whose dependency an upgrade no longer meets.
-    fn broken_by_upgrades(&self) -> Option<Problem> {
+    /// An installed package whose dependency an upgrade no longer meets,
+    /// and its newer version that is content, if there is one.
+    fn broken_by_upgrades(&self) -> Option<(Problem, Option<Pkg>)> {
         let upgraded: Vec<&Pkg> = self.chosen.iter().filter(|p| self.installed.iter().any(|q| q.name == p.name)).collect();
         if upgraded.is_empty() {
             return None;
@@ -209,7 +250,11 @@ impl Solver<'_> {
                 let before = self.installed.iter().any(|p| g.iter().any(|d| p.meets(d)));
                 if before && !self.met(g) {
                     let up = upgraded.iter().find(|p| g.iter().any(|d| d.name == p.name || p.provides.iter().any(|v| v.name == d.name)));
-                    return Some(Problem::Upgrade { upgraded: up.map_or_else(String::new, |p| p.name.clone()), installed: q.name.clone(), what: group_text(g) });
+                    let problem = Problem::Upgrade { upgraded: up.map_or_else(String::new, |p| p.name.clone()), installed: q.name.clone(), what: group_text(g) };
+                    // What it needs may still be to choose, but not from
+                    // the packages chosen already.
+                    let fits = |v: &Pkg| v.all_depends().all(|(g, _)| self.met(g) || !g.iter().all(|d| self.by_name.contains_key(&d.name)));
+                    return Some((problem, self.newer(q, fits)));
                 }
             }
         }
@@ -266,21 +311,20 @@ pub fn plan(installed: &[Pkg], index: &Index, wanted: Vec<Pkg>) -> Result<Plan, 
         if !native_arch(&p.arch) {
             return Err(Problem::Arch { name: p.name, arch: p.arch });
         }
-        if let Some(c) = s.clash(&p) {
-            return Err(c);
-        }
-        s.choose(p);
+        s.make_room(p)?;
     }
     s.close()?;
+    // Each round chooses one more installed package, so it ends.
+    while let Some((problem, newer)) = s.broken_by_upgrades() {
+        s.choose(newer.ok_or(problem)?);
+        s.close()?;
+    }
     // A later choice may clash with an earlier one: checked once more on
     // the whole.
     for p in &s.chosen {
         if let Some(c) = s.clash(p) {
             return Err(c);
         }
-    }
-    if let Some(problem) = s.broken_by_upgrades() {
-        return Err(problem);
     }
     let order = s.order();
     // Batches: a package that pre-depends on one of the current batch
