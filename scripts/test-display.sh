@@ -6,7 +6,8 @@
 # Usage: scripts/test-display.sh <image> [case...]
 # Cases: std (QEMU VGA), bochs (bochs-display), qxl, vmware, virtio, cirrus
 # (800x600 at most in 32-bit colour), ati (no driver of its own: the generic
-# driver keeps the 1024x768 the loader set up).
+# driver keeps the size the loader set up, the 1280x800 that QEMU's
+# monitor says it has).
 # virtio2 is a virtio GPU with two monitors: they show the same until
 # "display mirror off" puts them side by side; the primary must then have
 # the new size, the second its own (the 1024x768 it asks for), and each a
@@ -261,6 +262,7 @@ for c in $CASES; do
             # driver chose (cirrus), kept across sleep.
             SLEEP=1 DELAY="6 19" MODE=1024x768
             c=${c%-sleep}
+            [ $c = std ] && MODE=1280x800
             [ $c = cirrus ] && MODE=800x600 ;;
     esac
     case $c in
@@ -279,7 +281,7 @@ display"
             fi
             ARGS="-vga none -device virtio-gpu-pci,max_outputs=2,id=gpu -vnc unix:$WORK/vnc1.sock,id=vnc1,display=gpu,head=1" ;;
         cirrus) ARGS="-vga cirrus"; MODE=800x600 ;;
-        ati) ARGS="-vga none -device ati-vga"; MODE=1024x768 ;;
+        ati) ARGS="-vga none -device ati-vga"; MODE=1280x800 ;;
         *) echo "unknown case: $c" >&2; exit 2 ;;
     esac
     commands

@@ -262,6 +262,9 @@ def main():
     args = [qemu, "-m", os.environ.get("MEMORY", "512M"), "-display", "none", "-no-reboot",
             "-chardev", f"socket,id=ser,path={ser},server=on,wait=off,logfile={out}/serial.log", "-serial", "chardev:ser",
             "-qmp", f"unix:{sock},server,nowait", "-usb", "-device", "usb-tablet"]
+    if "-vga" not in extra:
+        # The size QEMU's monitor says it has: the loader starts in it.
+        args += ["-vga", "none", "-device", f"VGA,xres={W},yres={H}"]
     # The image starts first, before the disks given as QEMU options.
     if os.environ.get("CDROM") == "1":
         args += ["-drive", f"file={disk},format=raw,if=none,id=cd,media=cdrom",

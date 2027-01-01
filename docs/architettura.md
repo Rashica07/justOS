@@ -69,8 +69,9 @@ i lettori CD.
      sistema dopo ancora;
   3. legge la mappa della memoria (E820), copia il font 8×16 del BIOS e
      cerca la tabella RSDP di ACPI;
-  4. sceglie con VBE un modo grafico lineare a 32 bit (preferito
-     1024×768), altrimenti resta in modo testo 80×25;
+  4. sceglie con VBE un modo grafico lineare a 32 bit: la risoluzione che
+     il monitor dichiara (EDID), o la più grande che ci sta; se il monitor
+     non dice niente, 1024×768. Altrimenti resta in modo testo 80×25;
   5. costruisce le tabelle delle pagine, passa in modo lungo a 64 bit e
      salta al kernel con `rdi` = indirizzo fisico della `BootInfo`.
 

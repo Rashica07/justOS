@@ -665,9 +665,11 @@ find_rsdp:
     clc
     ret
 
-; Pick a VBE mode: the monitor's EDID preferred resolution when reported via
-; VBE DDC (INT 10h AX=4F15h), otherwise the largest 32-bit direct-colour LFB
-; mode up to 1920x1200. Without one the kernel keeps the 80x25 text screen.
+; Pick a 32-bit VBE mode: the monitor's EDID preferred resolution when
+; reported via VBE DDC (INT 10h AX=4F15h), or else the largest one within it,
+; up to 1920x1200: BIOSes also offer modes the monitor cannot show. When the
+; monitor does not say: 1024x768, or else the largest up to 1280x1024.
+; Without one the kernel keeps the 80x25 text screen.
 setup_video:
     mov dword [BOOTINFO + BI_FB_KIND], FB_TEXT
     mov dword [BOOTINFO + BI_FB_ADDR], 0xB8000
@@ -681,8 +683,6 @@ setup_video:
     mov es, ax
 
     ; Try VBE DDC to read the monitor's 128-byte EDID into ES:0x400.
-    mov word [pref_w], 0
-    mov word [pref_h], 0
     mov ax, 0x4F15
     mov bx, 0x0001                  ; Read EDID
     xor cx, cx                      ; controller 0
@@ -707,7 +707,29 @@ setup_video:
     shl ax, 4
     mov al, byte [es:0x43B]          ; vertical active low byte
     mov [pref_h], ax
+    cmp ax, 480                     ; nonsense: as if it had not answered
+    jb .no_edid
+    cmp word [pref_w], 640
+    jb .no_edid
+    mov ax, [pref_w]                ; the largest mode to take instead
+    cmp ax, 1920
+    jbe .width_ok
+    mov ax, 1920
+.width_ok:
+    mov [max_w], ax
+    mov ax, [pref_h]
+    cmp ax, 1200
+    jbe .height_ok
+    mov ax, 1200
+.height_ok:
+    mov [max_h], ax
+    jmp .size_known
 .no_edid:
+    mov word [pref_w], 1024
+    mov word [pref_h], 768
+.size_known:
+    mov ax, VBE_SEG                 ; should the BIOS have changed it
+    mov es, ax
 
     xor di, di
     mov dword [es:0], 0x32454256    ; "VBE2"
@@ -745,8 +767,6 @@ setup_video:
     jne .next_mode
     mov ax, [es:0x200 + 0x12]       ; width
     mov bx, [es:0x200 + 0x14]       ; height
-    cmp word [pref_w], 0
-    je .not_preferred
     cmp ax, [pref_w]
     jne .not_preferred
     cmp bx, [pref_h]
@@ -755,9 +775,9 @@ setup_video:
     mov [best_mode], cx
     jmp .chosen
 .not_preferred:
-    cmp ax, 1920
+    cmp ax, [max_w]
     ja .next_mode
-    cmp bx, 1200
+    cmp bx, [max_h]
     ja .next_mode
     movzx eax, ax
     movzx ebx, bx
@@ -920,6 +940,8 @@ mode_list_seg   dw 0
 cur_mode        dw 0
 pref_w          dw 0
 pref_h          dw 0
+max_w           dw 1280             ; if the monitor does not say
+max_h           dw 1024
 best_mode       dw 0
 best_area       dd 0
 slot_lba        dd 0
