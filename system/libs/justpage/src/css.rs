@@ -61,6 +61,8 @@ pub enum Comb {
     Child,
     Next,
     After,
+    /// From a `::part()` to the element whose shadow root has it.
+    Host,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -90,6 +92,7 @@ enum Pseudo {
     Has(Vec<(Comb, Selector)>),
     Host(Vec<Selector>),
     Slotted(Vec<Selector>),
+    Part(Vec<Atom>),
     Root,
     Empty,
     Hover,
@@ -244,6 +247,7 @@ struct Index {
     /// The `:host` rules, by the tag of the host.
     hosts: BTreeMap<Atom, Vec<u32>>,
     slotted: Vec<u32>,
+    parts: Vec<u32>,
 }
 
 #[derive(Default)]
@@ -261,7 +265,7 @@ pub struct Match {
     pub part: Part,
 }
 
-const NO_LAYER: u16 = 0x7FFF;
+const NO_LAYER: u16 = 0x3FFF;
 
 pub fn strip_comments(css: &str) -> String {
     let mut out = String::with_capacity(css.len());
@@ -572,6 +576,10 @@ impl Sheets {
                 ix.hosts.entry(r.scope).or_default().push(i);
                 continue;
             }
+            if has(|p| matches!(p, Pseudo::Part(_))) {
+                ix.parts.push(i);
+                continue;
+            }
             if has(|p| matches!(p, Pseudo::Slotted(_))) {
                 ix.slotted.push(i);
                 continue;
@@ -614,7 +622,15 @@ impl Sheets {
             for &i in list.into_iter().flatten() {
                 let r = &self.rules[i as usize];
                 if hits(dom, n, &r.selector, r.scope) && r.conds.iter().all(|c| if let Cond::Container(q) = c { container(q, dom, n, env) } else { true }) {
-                    let key = (r.layer as u64) << 48 | (r.selector.weight as u64) << 24 | r.order as u64;
+                    // The page around a component has the last word on it.
+                    let near = if r.scope == node.scope {
+                        1
+                    } else if r.selector.parts[0].1.pseudos.iter().any(|p| matches!(p, Pseudo::Part(_))) {
+                        2
+                    } else {
+                        0
+                    };
+                    let key = near << 62 | (r.layer as u64) << 48 | (r.selector.weight as u64) << 24 | r.order as u64;
                     out.push(Match { key, rule: i, part: r.selector.part });
                 }
             }
@@ -631,6 +647,9 @@ impl Sheets {
         }
         look(self.index.hosts.get(&node.tag));
         look(Some(&self.index.slotted));
+        if node.scope != 0 && dom.get(n, "part").is_some() {
+            look(Some(&self.index.parts));
+        }
         out.sort_unstable_by_key(|m| m.key);
     }
 }
@@ -932,6 +951,11 @@ pub fn parse_selector(s: &str, atoms: &mut Atoms, deep: u32) -> Option<Selector>
                         "after" => part = Part::After,
                         "placeholder" | "-webkit-input-placeholder" => part = Part::Placeholder,
                         "marker" => part = Part::Marker,
+                        "part" => {
+                            parts.push((comb, core::mem::take(&mut c)));
+                            comb = Comb::Host;
+                            c.pseudos.push(Pseudo::Part(args.split_ascii_whitespace().map(|a| atoms.of(a)).collect()));
+                        }
                         "slotted" => {
                             let l = parse_list(args, atoms, deep);
                             weight += heaviest(&l);
@@ -1115,7 +1139,7 @@ fn hits(dom: &Dom, n: NodeId, s: &Selector, scope: Atom) -> bool {
     let node = dom.node(n);
     if node.scope != scope {
         // Only `:host` and `::slotted` reach out of their root.
-        let out = s.parts[0].1.pseudos.iter().any(|p| matches!(p, Pseudo::Host(_) | Pseudo::Slotted(_)));
+        let out = s.parts[0].1.pseudos.iter().any(|p| matches!(p, Pseudo::Host(_) | Pseudo::Slotted(_) | Pseudo::Part(_)));
         if !out {
             return false;
         }
@@ -1152,7 +1176,31 @@ fn outer_hits(dom: &Dom, n: NodeId, s: &Selector, i: usize, scope: Atom) -> bool
             }
             false
         }
+        Comb::Host => part_of(dom, n, &s.parts[i - 1].1, scope).is_some_and(|p| compound_hits(dom, p, c, scope) && outer_hits(dom, p, s, i + 1, scope)),
     }
+}
+
+/// The element whose shadow root has `n`.
+fn host(dom: &Dom, n: NodeId) -> Option<NodeId> {
+    let scope = dom.node(n).scope;
+    core::iter::successors(dom.parent(n), |p| dom.parent(*p)).find(|p| scope != 0 && dom.node(*p).shadow && dom.node(*p).tag == scope)
+}
+
+/// The element that the rules of `scope` know `n` by, as the part `c` asks for.
+fn part_of(dom: &Dom, n: NodeId, c: &Compound, scope: Atom) -> Option<NodeId> {
+    let wanted = c.pseudos.iter().find_map(|p| if let Pseudo::Part(l) = p { Some(l) } else { None })?;
+    let mut names: Vec<&str> = dom.get(n, "part")?.split_ascii_whitespace().collect();
+    let own = dom.node(n).scope == scope;
+    let mut at = host(dom, n)?;
+    while !own && dom.node(at).scope != scope {
+        let given = dom.get(at, "exportparts")?;
+        names = given.split(',').filter_map(|e| {
+            let (from, to) = e.split_once(':').unwrap_or((e, e));
+            names.contains(&from.trim()).then(|| to.trim())
+        }).collect();
+        at = host(dom, at)?;
+    }
+    wanted.iter().all(|w| names.contains(&dom.atoms.name(*w))).then_some(at)
 }
 
 fn compound_hits(dom: &Dom, n: NodeId, c: &Compound, scope: Atom) -> bool {
@@ -1221,7 +1269,9 @@ fn pseudo_hits(dom: &Dom, n: NodeId, p: &Pseudo, scope: Atom) -> bool {
             _ => below(dom, n, s, *k == Comb::Child, scope),
         }),
         Pseudo::Host(l) => node.shadow && node.tag == scope && (l.is_empty() || l.iter().any(|s| selector_hits(dom, n, s, scope))),
-        Pseudo::Slotted(l) => dom.parent(n).is_some_and(|p| dom.tag(p) == "slot" && dom.node(p).scope == scope) && l.iter().any(|s| selector_hits(dom, n, s, scope)),
+        Pseudo::Slotted(l) => core::iter::successors(dom.parent(n), |p| dom.parent(*p)).take_while(|p| dom.tag(*p) == "slot").any(|p| dom.node(p).scope == scope) && l.iter().any(|s| selector_hits(dom, n, s, scope)),
+        // Whose it is, is asked on the way to its host.
+        Pseudo::Part(_) => dom.get(n, "part").is_some(),
         Pseudo::Root => node.parent.is_none(),
         Pseudo::Empty => node.kids.is_empty(),
         Pseudo::Hover => dom.hover.contains(&n),
