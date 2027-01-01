@@ -35,6 +35,12 @@ pub const SSB_IDLOW: u32 = 0x0FF8;
 /// Core Identification High register.
 pub const SSB_IDHIGH: u32 = 0x0FFC;
 
+/// 802.11 core generic IRQ reason register.
+pub const GEN_IRQ_REASON: u32 = 0x0020;
+/// 802.11 core radio hardware-enable (RF-kill) status, high 32-bit register (rev >= 3: bit 16).
+pub const RADIO_HWENABLED_HI: u32 = 0x0158;
+/// 802.11 core radio hardware-enable (RF-kill) status, low 16-bit register (older cores: bit 4).
+pub const RADIO_HWENABLED_LO: u32 = 0x049A;
 /// 802.11 core MAC control register.
 pub const MAC_CTL: u32 = 0x0120;
 /// `MAC_CTL`: enable G-PHY / 802.11g mode.

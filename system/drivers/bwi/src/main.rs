@@ -10,8 +10,8 @@
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
-    CORE_80211, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN,
-    SSB_TMSLOW_80211_PHY_RESET,
+    CORE_80211, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE,
+    SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -182,6 +182,24 @@ fn probe(dev: &DeviceInfo) -> Status {
                 }
             }
             let _ = phy::set_channel(&io, 1);
+            let phy_ver_post = io.read16(phy::PHY_VER);
+            let phy_radio_post = io.read16(phy::PHY_RADIO);
+            let rf_hi = io.read32(RADIO_HWENABLED_HI);
+            let rf_lo = io.read16(RADIO_HWENABLED_LO);
+            let irq_reason = io.read32(GEN_IRQ_REASON);
+            let phy_post = phy::probe(&io);
+            justdrv::info!(
+                "stage 7b: post-fw phy_ver={:#06x} phy_radio={:#06x} rf_hi={:#010x} rf_lo={:#06x} irq={:#010x} PHY type={} rev={} Radio {:04x} rev {}",
+                phy_ver_post,
+                phy_radio_post,
+                rf_hi,
+                rf_lo,
+                irq_reason,
+                phy_post.phy_type,
+                phy_post.phy_rev,
+                phy_post.radio_id,
+                phy_post.radio_rev
+            );
             justdrv::info!("stage 7: PSM microcode & initvals uploaded, tuned ch 1; DMA TX/RX + wifi_register pending hardware test");
         }
     } else {
