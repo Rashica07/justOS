@@ -28,6 +28,14 @@ pub const SSB_TMSLOW_80211_PHY_CLKEN: u32 = 0x0008_0000;
 pub const SSB_TMSLOW_80211_PHY_RESET: u32 = 0x0004_0000;
 /// Target State High register inside a core's configuration block.
 pub const SSB_TMSHIGH: u32 = 0x0F9C;
+/// Clock Control and Status register (PMU/PLL clock gating for the core).
+pub const SSB_CLKCTLST: u32 = 0x01E0;
+/// `SSB_CLKCTLST`: force ALP (low-power) clock request.
+pub const SSB_CLKCTLST_FORCEALP: u32 = 0x0000_0001;
+/// `SSB_CLKCTLST`: force HT (high-throughput / fast) clock request.
+pub const SSB_CLKCTLST_FORCEHT: u32 = 0x0000_0002;
+/// `SSB_CLKCTLST`: HT clock is available and stable.
+pub const SSB_CLKCTLST_HAVEHT: u32 = 0x0002_0000;
 /// Initiator / Target State Low register.
 pub const SSB_TMSTATELOW: u32 = 0x0F90;
 /// Core Identification Low register.

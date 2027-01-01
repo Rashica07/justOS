@@ -10,8 +10,9 @@
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
-    CORE_80211, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE,
-    SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET,
+    CORE_80211, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_CLKCTLST,
+    SSB_CLKCTLST_FORCEALP, SSB_CLKCTLST_FORCEHT, SSB_CLKCTLST_HAVEHT, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN,
+    SSB_TMSLOW_80211_PHY_RESET,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -122,6 +123,19 @@ fn probe(dev: &DeviceInfo) -> Status {
         let win_rb = pci.read32(PCI_BAR0_WIN);
         let tmslow_rb = io.read32(SSB_TMSLOW);
 
+        // Request ALP + HT fast clock before touching MAC/PHY registers.
+        let clk_before = io.read32(SSB_CLKCTLST);
+        if clk_before != u32::MAX {
+            io.write32(SSB_CLKCTLST, clk_before | SSB_CLKCTLST_FORCEALP | SSB_CLKCTLST_FORCEHT);
+            for _ in 0..10 {
+                if io.read32(SSB_CLKCTLST) & SSB_CLKCTLST_HAVEHT != 0 {
+                    break;
+                }
+                io.delay_us(1000);
+            }
+        }
+        let clk_after = io.read32(SSB_CLKCTLST);
+
         // Enable G-PHY mode in MAC_CTL before reading PHY_VER / RADIO registers.
         let mac_ctl = io.read32(MAC_CTL);
         if mac_ctl != u32::MAX {
@@ -132,11 +146,13 @@ fn probe(dev: &DeviceInfo) -> Status {
 
         let phy_info = phy::probe(&io);
         justdrv::info!(
-            "stage 5: 802.11 core rev {} enabled={}, win={:#010x}, tmslow={:#010x}, mac_ctl={:#010x}, phy_ver={:#06x}, PHY type={} rev={}, Radio {:04x} rev {}",
+            "stage 5: 802.11 core rev {} enabled={}, win={:#010x}, tmslow={:#010x}, clk={:#010x}->{:#010x}, mac_ctl={:#010x}, phy_ver={:#06x}, PHY type={} rev={}, Radio {:04x} rev {}",
             core.rev,
             ssb::core_is_enabled(&io, core.base),
             win_rb,
             tmslow_rb,
+            clk_before,
+            clk_after,
             mac_ctl_rb,
             phy_ver_raw,
             phy_info.phy_type,
