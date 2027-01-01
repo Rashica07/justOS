@@ -2,7 +2,7 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
-## justOS 1.2 beta
+## justOS 1.1 beta
 
 Point apre molti più siti, e il Negozio ha un catalogo vero.
 
