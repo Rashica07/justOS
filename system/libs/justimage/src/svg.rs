@@ -940,6 +940,28 @@ fn over(to: &mut u32, rgb: u32, a: u32) {
     *to = out << 24 | mix(16) | mix(8) | mix(0);
 }
 
+/// What base64 says, whatever else is between.
+fn unbase(s: &str) -> Vec<u8> {
+    let (mut out, mut held, mut bits) = (Vec::with_capacity(s.len() * 3 / 4), 0u32, 0);
+    for b in s.bytes() {
+        let v = match b {
+            b'A'..=b'Z' => b - b'A',
+            b'a'..=b'z' => b - b'a' + 26,
+            b'0'..=b'9' => b - b'0' + 52,
+            b'+' | b'-' => 62,
+            b'/' | b'_' => 63,
+            _ => continue,
+        };
+        held = held << 6 | u32::from(v);
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((held >> bits) as u8);
+        }
+    }
+    out
+}
+
 // ---- The document ----
 
 /// What a shape inherits from the elements around it.
@@ -1181,7 +1203,10 @@ impl Doc {
             return;
         }
         let device = |polygons: Vec<Vec<Point>>| -> Vec<Vec<Point>> { polygons.into_iter().map(|p| p.into_iter().map(|p| m.apply(p)).collect()).collect() };
-        if let Some(paint) = self.paint(&style.fill, style, m, bounds) {
+        if let Some(id) = self.pattern(&style.fill) {
+            let polygons = device(path.subs.iter().map(|s| s.points.clone()).collect());
+            self.tiles(id, style, m, bounds, &polygons);
+        } else if let Some(paint) = self.paint(&style.fill, style, m, bounds) {
             let polygons = device(path.subs.iter().map(|s| s.points.clone()).collect());
             fill(&mut self.px, self.w, self.h, &polygons, style.even_odd, &paint, style.opacity * style.fill_opacity);
         }
@@ -1192,6 +1217,115 @@ impl Doc {
                 fill(&mut self.px, self.w, self.h, &polygons, false, &paint, style.opacity * style.stroke_opacity);
             }
         }
+    }
+
+    /// The pattern `value` names.
+    fn pattern(&self, value: &str) -> Option<usize> {
+        let id = self.by_id(value.trim().strip_prefix("url(")?.split(')').next()?.trim_matches(['"', '\'']))?;
+        (self.nodes[id].name == "pattern" && self.masks < 40).then_some(id)
+    }
+
+    /// Fills `polygons` with the tiles of the pattern `id`.
+    fn tiles(&mut self, id: usize, style: &Style, m: Matrix, b: [f64; 4], polygons: &[Vec<Point>]) {
+        self.masks += 1;
+        let (bw, bh) = (b[2] - b[0], b[3] - b[1]);
+        let boxed = |doc: &Doc, name: &str, other: bool| doc.nodes[id].attr(name).map_or(other, |v| v == "objectBoundingBox");
+        let (vw, vh) = self.view;
+        let (x, y, w, h);
+        if boxed(self, "patternUnits", true) {
+            let v = |name: &str| self.number(id, name, 1.0).unwrap_or(0.0);
+            (x, y, w, h) = (b[0] + v("x") * bw, b[1] + v("y") * bh, v("width") * bw, v("height") * bh);
+        } else {
+            let v = |name: &str, whole: f64| self.number(id, name, whole).unwrap_or(0.0);
+            (x, y, w, h) = (v("x", vw), v("y", vh), v("width", vw), v("height", vh));
+        }
+        if !(w > 0.0 && h > 0.0) {
+            return;
+        }
+        let m = self.nodes[id].attr("patternTransform").map_or(m, |t| m.then(transform(t)));
+        let scaled = boxed(self, "patternContentUnits", false);
+        let first = ((b[0] - x) / w, (b[1] - y) / h);
+        let last = ((b[2] - x) / w, (b[3] - y) / h);
+        let down = |v: f64| justmath::floor(v + 1e-6) as i64;
+        let plain = Style { fill: "black".into(), stroke: "none".into(), stroke_width: 1.0, cap: Cap::Butt, join: Join::Miter(4.0), dash: Vec::new(), dash_from: 0.0, even_odd: false, fill_opacity: 1.0, stroke_opacity: 1.0, opacity: 1.0, color: style.color, hidden: false };
+        let inside = self.style(id, &plain);
+        let blank = alloc::vec![0; self.px.len()];
+        let under = core::mem::replace(&mut self.px, blank);
+        let old = self.view;
+        let mut left = 400;
+        for j in down(first.1)..=down(last.1 - 2e-6) {
+            for i in down(first.0)..=down(last.0 - 2e-6) {
+                left -= 1;
+                if left < 0 {
+                    break;
+                }
+                let at = m.then(translate(x + i as f64 * w, y + j as f64 * h));
+                let at = if self.nodes[id].attr("viewBox").is_some() {
+                    at.then(self.fit(id, (w, h)))
+                } else if scaled {
+                    at.then(Matrix { a: bw, d: bh, ..IDENTITY })
+                } else {
+                    at.then(translate(-x, -y))
+                };
+                for k in self.nodes[id].children.clone() {
+                    self.draw(k, &inside, at, 20);
+                }
+                self.view = old;
+            }
+        }
+        let tile = core::mem::replace(&mut self.px, under);
+        let (px, w, share) = (&mut self.px, self.w, style.opacity * style.fill_opacity);
+        scan(w, self.h, polygons, style.even_odd, &mut |y, from, cover| {
+            for (i, cov) in cover.iter().enumerate().filter(|(_, c)| **c >= 0.002) {
+                let p = tile[y * w + from + i];
+                let a = f64::from(p >> 24) * share * f64::from(*cov);
+                over(&mut px[y * w + from + i], p & 0xFF_FFFF, (a + 0.5) as u32);
+            }
+        });
+    }
+
+    /// Draws a picture that the file holds, in the box `to`.
+    fn image(&mut self, node: usize, m: Matrix, to: [f64; 4], opacity: f64) {
+        let n = &self.nodes[node];
+        let Some(data) = n.attr("href").or_else(|| n.attr("xlink:href")).and_then(|v| v.trim().strip_prefix("data:")?.split_once("base64,")).map(|v| unbase(v.1)) else { return };
+        if sniff(&data) || self.masks >= 40 {
+            return;
+        }
+        self.masks += 1;
+        let Some(c) = crate::decode(&data) else { return };
+        let (mut w, mut h) = (c.pixel_width().max(1) as usize, c.pixel_height().max(1) as usize);
+        let mut src: Vec<u32> = (0..h).flat_map(|y| (0..w).map(move |x| (x, y))).map(|(x, y)| c.pixel(x as i32, y as i32)).collect();
+        let [x, y, mut bw, mut bh] = to;
+        (bw, bh) = (if bw > 0.0 { bw } else { w as f64 }, if bh > 0.0 { bh } else { h as f64 });
+        let (sx, sy) = (bw / w as f64, bh / h as f64);
+        let (kx, ky) = if n.attr("preserveAspectRatio").is_some_and(|v| v.trim() == "none") { (sx, sy) } else { (sx.min(sy), sx.min(sy)) };
+        let (ox, oy) = (x + (bw - kx * w as f64) / 2.0, y + (bh - ky * h as f64) / 2.0);
+        let mut m = m.then(translate(ox, oy)).then(Matrix { a: kx, d: ky, ..IDENTITY });
+        // Halved while much larger than it shows.
+        while m.stretch() < 0.5 && w > 1 && h > 1 {
+            let (nw, nh) = (w / 2, h / 2);
+            let mut half = Vec::with_capacity(nw * nh);
+            for y in 0..nh {
+                for x in 0..nw {
+                    let four = [src[2 * y * w + 2 * x], src[2 * y * w + 2 * x + 1], src[(2 * y + 1) * w + 2 * x], src[(2 * y + 1) * w + 2 * x + 1]];
+                    let a: u32 = four.iter().map(|p| p >> 24).sum();
+                    let mix = |s: u32| (four.iter().map(|p| (p >> s & 255) * (p >> 24)).sum::<u32>() / a.max(1)) << s;
+                    half.push((a / 4) << 24 | mix(16) | mix(8) | mix(0));
+                }
+            }
+            m = m.then(Matrix { a: w as f64 / nw as f64, d: h as f64 / nh as f64, ..IDENTITY });
+            (src, w, h) = (half, nw, nh);
+        }
+        let Some(back) = m.invert() else { return };
+        let corners = [(0.0, 0.0), (w as f64, 0.0), (w as f64, h as f64), (0.0, h as f64)].map(|p| m.apply(p)).to_vec();
+        let (px, pw) = (&mut self.px, self.w);
+        scan(pw, self.h, &[corners], false, &mut |y, from, cover| {
+            for (i, cov) in cover.iter().enumerate().filter(|(_, c)| **c >= 0.002) {
+                let p = back.apply(((from + i) as f64 + 0.5, y as f64 + 0.5));
+                let p = src[(p.1.max(0.0) as usize).min(h - 1) * w + (p.0.max(0.0) as usize).min(w - 1)];
+                over(&mut px[y * pw + from + i], p & 0xFF_FFFF, (f64::from(p >> 24) * opacity * f64::from(*cov) + 0.5) as u32);
+            }
+        });
     }
 
     /// Draws a node through its mask and its clip path, if it has them.
@@ -1244,6 +1378,13 @@ impl Doc {
         }
     }
 
+    /// Makes what `node` shows fill `size`, through its view box.
+    fn fit(&mut self, node: usize, size: Point) -> Matrix {
+        let (m, view) = fitted(&self.nodes[node], size);
+        self.view = view;
+        m
+    }
+
     fn draw_whole(&mut self, node: usize, above: &Style, m: Matrix, depth: usize) {
         self.visited += 1;
         if depth > 32 || self.visited > MAX_NODES {
@@ -1262,11 +1403,21 @@ impl Doc {
         let mut path = Path::new(0.2 / m.stretch().max(1e-6));
         match self.nodes[node].name.as_str() {
             "g" | "a" | "svg" | "switch" | "symbol" => {
+                let inner = depth > 0 && self.nodes[node].name == "svg";
+                let old = self.view;
+                let m = if inner {
+                    let at = translate(v(self, "x", vw), v(self, "y", vh));
+                    let size = (self.number(node, "width", vw).unwrap_or(vw), self.number(node, "height", vh).unwrap_or(vh));
+                    m.then(at).then(self.fit(node, size))
+                } else {
+                    m
+                };
                 for child in self.nodes[node].children.clone() {
                     if self.nodes[child].name != "symbol" {
                         self.draw(child, &style, m, depth + 1);
                     }
                 }
+                self.view = old;
                 return;
             }
             "use" => {
@@ -1274,7 +1425,24 @@ impl Doc {
                 let to = n.attr("href").or_else(|| n.attr("xlink:href")).and_then(|r| self.by_id(r));
                 if let Some(to) = to {
                     let m = m.then(translate(v(self, "x", vw), v(self, "y", vh)));
-                    self.draw(to, &style, m, depth + 8);
+                    let (w, h) = (self.number(node, "width", vw), self.number(node, "height", vh));
+                    match self.nodes[to].name.as_str() {
+                        "symbol" => {
+                            let old = self.view;
+                            let size = (w.or(self.number(to, "width", vw)).unwrap_or(vw), h.or(self.number(to, "height", vh)).unwrap_or(vh));
+                            let m = m.then(self.fit(to, size));
+                            self.draw(to, &style, m, depth + 8);
+                            self.view = old;
+                        }
+                        _ => self.draw(to, &style, m, depth + 8),
+                    }
+                }
+                return;
+            }
+            "image" => {
+                let to = [v(self, "x", vw), v(self, "y", vh), v(self, "width", vw), v(self, "height", vh)];
+                if !style.hidden {
+                    self.image(node, m, to, style.opacity);
                 }
                 return;
             }
@@ -1361,24 +1529,28 @@ fn view_of(root: &Node) -> Option<Vec<f64>> {
     root.attr("viewBox").map(numbers).filter(|v| v.len() == 4 && v[2] > 0.0 && v[3] > 0.0)
 }
 
+/// The view box of `node`, fitted into `w` by `h` and placed there, and its
+/// size.
+fn fitted(node: &Node, (w, h): Point) -> (Matrix, Point) {
+    let Some(v) = view_of(node) else { return (IDENTITY, (w, h)) };
+    let (sx, sy) = (w / v[2], h / v[3]);
+    let how = node.attr("preserveAspectRatio").map_or("", str::trim);
+    let (sx, sy) = match how {
+        p if p.starts_with("none") => (sx, sy),
+        p if p.ends_with("slice") => (sx.max(sy), sx.max(sy)),
+        _ => (sx.min(sy), sx.min(sy)),
+    };
+    let share = |least: &str, most: &str| if how.contains(least) { 0.0 } else if how.contains(most) { 1.0 } else { 0.5 };
+    let at = translate((w - v[2] * sx) * share("xMin", "xMax"), (h - v[3] * sy) * share("YMin", "YMax"));
+    (at.then(Matrix { a: sx, d: sy, ..IDENTITY }).then(translate(-v[0], -v[1])), (v[2], v[3]))
+}
+
 fn render(nodes: Vec<Node>, w: f64, h: f64, scale: f64) -> Option<Canvas> {
     let root = *nodes[0].children.iter().find(|&&c| nodes[c].name == "svg")?;
-    let view_box = view_of(&nodes[root]);
     let (pw, ph) = ((ceil(w * scale - 1e-6) as usize).clamp(1, 4096), (ceil(h * scale - 1e-6) as usize).clamp(1, 4096));
 
-    // The view box, fitted into the picture and centred.
-    let mut m = Matrix { a: scale, d: scale, ..IDENTITY };
-    let mut view = (w, h);
-    if let Some(v) = &view_box {
-        let (sx, sy) = (w * scale / v[2], h * scale / v[3]);
-        let (sx, sy) = match nodes[root].attr("preserveAspectRatio") {
-            Some(p) if p.trim().starts_with("none") => (sx, sy),
-            _ => (sx.min(sy), sx.min(sy)),
-        };
-        let centre = translate((w * scale - v[2] * sx) / 2.0, (h * scale - v[3] * sy) / 2.0);
-        m = centre.then(Matrix { a: sx, d: sy, ..IDENTITY }).then(translate(-v[0], -v[1]));
-        view = (v[2], v[3]);
-    }
+    let (m, view) = fitted(&nodes[root], (w, h));
+    let m = Matrix { a: scale, d: scale, ..IDENTITY }.then(m);
 
     let mut rules = Vec::new();
     for n in nodes.iter().filter(|n| n.name == "style") {
@@ -1430,6 +1602,19 @@ mod tests {
     /// The pixel under the point (x, y) of the 32 by 32 drawing.
     fn at(c: &Canvas, x: usize, y: usize) -> u32 {
         c.px[(y * 2) * c.w as usize + x * 2]
+    }
+
+    #[test]
+    fn a_symbol_fills_its_place() {
+        let c = draw("<defs><symbol id='s' viewBox='0 -960 960 960'><rect y='-960' width='960' height='960'/></symbol></defs><use href='#s' width='16' height='16'/>");
+        assert!(c.pixel(8, 8) >> 24 > 200);
+        assert_eq!(c.pixel(c.w - 2, c.h - 2) >> 24, 0);
+    }
+
+    #[test]
+    fn patterns_repeat_what_they_hold() {
+        let c = draw("<pattern id='p' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='2' height='4' fill='#f00'/></pattern><rect width='32' height='32' fill='url(#p)'/>");
+        assert_eq!((at(&c, 1, 1), at(&c, 3, 1) >> 24, at(&c, 9, 20)), (0xFFFF_0000, 0, 0xFFFF_0000));
     }
 
     #[test]

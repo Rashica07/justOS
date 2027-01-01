@@ -225,6 +225,8 @@ pub struct Sheets {
     pub frames: BTreeMap<String, crate::motion::Frames>,
     /// The initial values of `@property`.
     pub initial: BTreeMap<Atom, Rc<str>>,
+    /// Those of them that are not inherited, in order.
+    pub lone: Vec<Atom>,
     /// The typefaces the page brings.
     pub typefaces: Vec<FontFace>,
     pub hover: bool,
@@ -490,8 +492,15 @@ impl Sheets {
             }
             "property" => {
                 for d in split(body, b';') {
-                    if let Some(("initial-value", v)) = d.split_once(':').map(|(n, v)| (n.trim(), v.trim())) {
-                        self.initial.insert(atoms.of(what), Rc::from(v));
+                    match d.split_once(':').map(|(n, v)| (n.trim(), v.trim())) {
+                        Some(("initial-value", v)) => _ = self.initial.insert(atoms.of(what), Rc::from(v)),
+                        Some(("inherits", "false")) => {
+                            let a = atoms.of(what);
+                            if let Err(i) = self.lone.binary_search(&a) {
+                                self.lone.insert(i, a);
+                            }
+                        }
+                        _ => {}
                     }
                 }
                 return;

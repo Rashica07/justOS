@@ -5,7 +5,7 @@ use crate::layout::{held, Bx, Control, Id, Kind};
 use crate::style::{Align, Family, Fit, Flow, Fx, Img, Pos, Stop, Style};
 use crate::text::{Face, Meter};
 use justimage::svg;
-use crate::value::{self, Len, CLEAR, CURRENT};
+use crate::value::{self, Len, CLEAR};
 use crate::{Dom, NodeId, Page, Pictures};
 use alloc::collections::BTreeMap;
 use alloc::format;
@@ -90,7 +90,7 @@ fn rect(x: f32, y: f32, w: f32, h: f32) -> Rect {
 }
 
 fn thick(c: u32) -> bool {
-    c >> 24 != 0 && c != CURRENT
+    c >> 24 != 0
 }
 
 /// Left, top, and either right and bottom or width and height.
@@ -773,7 +773,7 @@ impl Painter<'_> {
                 let clip = self.clip;
                 self.clip = clip.intersect(&r);
                 c.with_round_corners(r, rads, |c| self.images(c, s, r));
-                self.clip = clip;
+                self.unclip(c, clip);
             }
         }
         for sh in s.shadows.iter().filter(|sh| sh.inset && sh.blur <= 1.0) {
@@ -1401,7 +1401,7 @@ impl Painter<'_> {
                             self.word(c, s, &face, "…", x + f.x + f.w, base, color);
                         }
                         if s.lines != 0 && thick(color) {
-                            let line = if s.line_color == CURRENT { color } else { s.line_color };
+                            let line = value::settle(s.line_color, color);
                             let h = near(s.size / 16.0).max(1);
                             let mut bar = |dy: f32| c.fill(Rect::new(near(x + f.x), near(base + dy), near(x + f.x + f.w) - near(x + f.x), h), line);
                             if s.lines & 1 != 0 {

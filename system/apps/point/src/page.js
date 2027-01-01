@@ -482,7 +482,7 @@
     const api = {
       setProperty(k, v, important) { put(k, v === null || v === '' ? '' : v + (important === 'important' ? ' !important' : '')); },
       removeProperty(k) { const old = this.getPropertyValue(k); put(k, ''); return old; },
-      getPropertyValue(k) { return (read().get(k) || '').replace(/\s*!important$/, ''); },
+      getPropertyValue(k) { const v = (read().get(k) || '').replace(/\s*!important$/, ''); return k.startsWith('--') || !v.includes('.') || v.includes('url(') ? v : v.replace(/(^|[\s,(+-])\.(?=\d)/g, '$10.'); },
       getPropertyPriority(k) { return /!important$/.test(read().get(k) || '') ? 'important' : ''; },
       item: i => [...read().keys()][i] || '',
       parentRule: null,
@@ -500,6 +500,14 @@
       has: (t, k) => k in t || (typeof k === 'string' && /^[a-zA-Z-]+$/.test(k)),
     });
   }
+  class CSSRule {}
+  class CSSStyleRule extends CSSRule {}
+  class CSSGroupingRule extends CSSRule {}
+  class CSSMediaRule extends CSSGroupingRule {}
+  class CSSSupportsRule extends CSSGroupingRule {}
+  class CSSKeyframesRule extends CSSRule {}
+  class CSSFontFaceRule extends CSSRule {}
+  class CSSImportRule extends CSSRule {}
   class CSSStyleSheet {
     constructor() { this.cssRules = []; this.disabled = false; this.media = list([]); this._owner = null; }
     get rules() { return this.cssRules; }
@@ -516,7 +524,8 @@
   }
   function rule(cssText, parentStyleSheet) {
     const at = cssText.indexOf('{');
-    const r = { cssText, parentStyleSheet, type: cssText[0] === '@' ? (/^@media/.test(cssText) ? 4 : /^@(-webkit-)?keyframes/.test(cssText) ? 7 : 5) : 1, selectorText: at < 0 ? '' : cssText.slice(0, at).trim() };
+    const r = ({ cssText, parentStyleSheet, parentRule: null, type: cssText[0] === '@' ? (/^@media/.test(cssText) ? 4 : /^@(-webkit-)?keyframes/.test(cssText) ? 7 : 5) : 1, selectorText: at < 0 ? '' : cssText.slice(0, at).trim() });
+    Object.setPrototypeOf(r, (r.type === 1 ? CSSStyleRule : r.type === 4 ? CSSMediaRule : r.type === 7 ? CSSKeyframesRule : CSSRule).prototype);
     if (r.type === 1) {
       let body = cssText.slice(at + 1, cssText.lastIndexOf('}'));
       r.style = styleOf(() => body, v => { body = v; r.cssText = r.selectorText + '{' + v + '}'; parentStyleSheet._changed(); });
@@ -1163,7 +1172,7 @@
 
   class HTMLStyleElement extends HTMLElement {
     get sheet() {
-      if (!this.isConnected) return null;
+      if (!(this.getRootNode({ composed: true }) instanceof Document)) return null;
       const source = this.textContent;
       if (!this._sheet) { this._sheet = new CSSStyleSheet(); this._sheet._owner = this; this._source = null; }
       if (this._source !== source) { this._source = source; this._sheet.cssRules = splitRules(source).map(t => rule(t, this._sheet)); this._sheet._text = source; }
@@ -4704,6 +4713,46 @@
     for (const k in n) { if (!has(n, k)) break; if (k.startsWith('__reactProps$')) { for (const p in n[k]) if (HANDLERS.test(p)) return true; break; } }
     return false;
   }
+  // A drawing, with the symbols it takes from elsewhere in the page or from
+  // other files put inside it.
+  const symbols = new Map();       // the address of a file → what it holds
+  function symbol(ref, svg) {
+    const [file, id] = ref.split('#');
+    if (!id) return null;
+    if (!file) return document.getElementById(id);
+    const url = resolve(file);
+    const got = symbols.get(url);
+    if (Array.isArray(got)) { got.push(svg); return null; }
+    if (got !== undefined) return got && got.get(id) || null;
+    symbols.set(url, [svg]);
+    const come = m => { const all = symbols.get(url); symbols.set(url, m); for (const e of all) touch(e); };
+    fetch(url).then(r => r.ok ? r.text() : '').then(t => {
+      const m = new Map();
+      for (const n of parseHTML(t, new SVGElement('svg'))) if (n instanceof Element) for (const e of [n, ...gather(n, e => !!e.attrs.id)]) if (!m.has(e.attrs.id)) m.set(e.attrs.id, e);
+      come(m);
+    }).catch(() => come(null));
+    return null;
+  }
+  function drawing(svg) {
+    let text = serialize(svg);
+    if (!text.includes('<use')) return text;
+    const inside = new Set(gather(svg, e => !!e.attrs.id).map(e => e.attrs.id));
+    let defs = '';
+    const look = (top, deep) => {
+      for (const u of gather(top, e => e.localName === 'use')) {
+        const ref = u.attrs.href || u.attrs['xlink:href'] || '', id = ref.split('#')[1];
+        if (!id || inside.has(id) || deep > 4) continue;
+        const e = symbol(ref, svg);
+        if (!e) continue;
+        inside.add(id);
+        defs += serialize(e);
+        look(e, deep + 1);
+      }
+    };
+    look(svg, 0);
+    text = text.replace(/(<use\b[^>]*?\shref=")[^"#]+#/g, '$1#').replace(/(<use\b[^>]*?\sxlink:href=")[^"#]+#/g, '$1#');
+    return defs ? text.replace(/<\/svg>$/, '<defs>' + defs + '</defs></svg>') : text;
+  }
   const listens = n => !!n && !!n._on && [...CLICKS].some(t => n._on[t] && n._on[t].length);
   let sent = new Set();            // the elements Point has
   let everywhere = false;          // whether someone above listens for clicks
@@ -4720,7 +4769,7 @@
     const own = clickable(node);
     if (own || inside || node instanceof Control || tag === 'summary' || ((everywhere || tag === 'a' || tag === 'label') && (tag === 'a' || tag === 'label' || attrs.role === 'button' || attrs.tabindex !== undefined || attrs['data-action'] !== undefined)))
       { attrs['data-jc'] = String(id); byId.set(id, node); }
-    if (tag === 'svg') { return ['svg', attrs, [serialize(node)], id]; }
+    if (tag === 'svg') { return ['svg', attrs, [drawing(node)], id]; }
     if (tag === 'canvas') { if (node._made) attrs['data-film'] = 'film:' + id; return [tag, attrs, [], id]; }
     if (node instanceof HTMLImageElement) node._dump(attrs);
     if (node instanceof HTMLInputElement) { if (ticked(node)) { if (node.checked) attrs.checked = ''; else delete attrs.checked; } else if (node.type === 'file') { const f = node.files; attrs.value = f.length > 1 ? f[0].name + ' +' + (f.length - 1) : f.length ? f[0].name : ''; } else if (node._value !== undefined) attrs.value = node._value; }
@@ -5794,10 +5843,23 @@
   class NodeList { static [Symbol.hasInstance](v) { return Array.isArray(v) && typeof v.item === 'function'; } }
   NodeList.prototype.forEach = Array.prototype.forEach;
   class HTMLCollection { static [Symbol.hasInstance](v) { return Array.isArray(v) && typeof v.namedItem === 'function'; } }
+  const cookieStore = new EventTarget();
+  {
+    const all = () => document.cookie.split(/; */).filter(Boolean).map(c => { const i = c.indexOf('='); return { name: i < 0 ? '' : c.slice(0, i), value: c.slice(i + 1) }; });
+    const named = (o, v) => typeof o === 'object' && o ? o : { name: o, value: v };
+    Object.assign(cookieStore, {
+      onchange: null,
+      getAll: async o => { const n = named(o).name; return n === undefined ? all() : all().filter(c => c.name === String(n)); },
+      get: async o => all().find(c => c.name === String(named(o).name)) || null,
+      set: async (o, v) => { const c = named(o, v); document.cookie = `${c.name}=${c.value}; path=${c.path || '/'}; SameSite=${c.sameSite || 'Strict'}` + (c.domain ? `; domain=${c.domain}` : '') + (c.expires != null ? `; expires=${new Date(c.expires).toUTCString()}` : ''); },
+      delete: async o => { const c = named(o); document.cookie = `${c.name}=; path=${c.path || '/'}; max-age=0` + (c.domain ? `; domain=${c.domain}` : ''); },
+    });
+  }
   Object.assign(window, kinds, interfaces, {
+    cookieStore,
     window, self: window, top: window, parent: window, frames: window, globalThis: window, closed: false, opener: null, name: '', length: 0, origin: '', isSecureContext: true, crossOriginIsolated: false, frameElement: null, event: undefined, devicePixelRatio: 1, screenX: 0, screenY: 0, screenLeft: 0, screenTop: 0,
     document, EventTarget, Animation, KeyframeEffect, AnimationEffect: KeyframeEffect, DocumentTimeline: class DocumentTimeline { }, Window, Node, Element, HTMLElement, SVGElement, SVGSVGElement: SVGElement, SVGGraphicsElement: SVGElement, SVGPathElement: SVGElement, MathMLElement: SVGElement, CharacterData, Text, Comment, CDATASection: Text, DocumentFragment: Fragment, ShadowRoot, Document, HTMLDocument: Document, XMLDocument: Document, DocumentType: class DocumentType { }, Attr, XPathEvaluator, XPathResult: { ORDERED_NODE_ITERATOR_TYPE: 5, ORDERED_NODE_SNAPSHOT_TYPE: 7, FIRST_ORDERED_NODE_TYPE: 9 }, NodeList, HTMLCollection, NamedNodeMap: class NamedNodeMap { }, DOMTokenList, DOMException, DOMRect, DOMRectReadOnly: DOMRect, DOMParser, XMLSerializer, Range, Selection, DataTransfer, DataTransferItem, DataTransferItemList, StaticRange: Range, NodeFilter, TreeWalker, NodeIterator: TreeWalker,
-    CSSStyleDeclaration, CSSStyleSheet, StyleSheet: CSSStyleSheet, CSSRule: class CSSRule { }, CSS, customElements, CustomElementRegistry: class CustomElementRegistry { },
+    CSSStyleDeclaration, CSSStyleSheet, StyleSheet: CSSStyleSheet, CSSRule, CSSStyleRule, CSSGroupingRule, CSSMediaRule, CSSSupportsRule, CSSKeyframesRule, CSSFontFaceRule, CSSImportRule, CSS, customElements, CustomElementRegistry: class CustomElementRegistry { },
     MediaSource, SourceBuffer, MediaError, TextTrack, CanvasRenderingContext2D, OffscreenCanvasRenderingContext2D, ImageBitmapRenderingContext, CanvasGradient, CanvasPattern, TextMetrics, Path2D, ImageData, ImageBitmap, createImageBitmap, OffscreenCanvas, MediaStream, DOMMatrix, DOMMatrixReadOnly: DOMMatrix, WebKitCSSMatrix: DOMMatrix, DOMPoint, DOMPointReadOnly: DOMPoint, DOMQuad, Image, Audio, Option,
     visualViewport: Object.defineProperties(new EventTarget(), { width: { get: () => view.width }, height: { get: () => view.height }, pageTop: { get: () => view.scroll || 0 }, pageLeft: { get: () => view.left || 0 }, offsetTop: { value: 0 }, offsetLeft: { value: 0 }, scale: { value: 1 } }),
     MutationObserver, IntersectionObserver, ResizeObserver, PerformanceObserver, IntersectionObserverEntry, MediaQueryList, MediaQueryListEvent,
@@ -5830,6 +5892,7 @@
     if (document.readyState !== 'loading') return;
     const step = s => { document.readyState = s; document.dispatchEvent(new Event('readystatechange')); };
     step('interactive');
+    for (const e of gather(document, e => e.localName === 'link')) if (!e._ran && e.attrs.href && /\b(stylesheet|preload)\b/i.test(e.attrs.rel || '')) { e._ran = true; later(e, 'load'); }
     document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
     timer(() => { step('complete'); window.dispatchEvent(new Event('load')); window.dispatchEvent(new kinds.PageTransitionEvent('pageshow')); }, 1, false, []);
   }

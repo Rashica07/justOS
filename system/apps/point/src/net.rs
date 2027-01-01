@@ -164,6 +164,8 @@ struct Job {
     hops: u8,
     /// Asking the other site whether it allows the request.
     probe: bool,
+    /// It was lost once on the way and asked again.
+    again: bool,
     pending: Option<Pending>,
 }
 
@@ -360,7 +362,7 @@ impl Net {
         let net = Net {
             jar,
             jar_changed: false,
-            agent: String::from("Mozilla/5.0 (X11; Linux x86_64) Point/0.4"),
+            agent: String::from("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Point/0.4"),
             languages: String::from("it,en;q=0.8"),
             jobs: Vec::new(),
             ready: Vec::new(),
@@ -441,7 +443,7 @@ impl Net {
         }
         let other = !ask.origin.is_empty() && origin(&ask.url) != ask.origin;
         let probe = other && !simple(&ask);
-        self.jobs.push(Job { url: ask.url.clone(), ask, hops: 0, probe, pending: None });
+        self.jobs.push(Job { url: ask.url.clone(), ask, hops: 0, probe, again: false, pending: None });
     }
 
     fn kept(&mut self, url: &str) -> Option<Got> {
@@ -577,6 +579,17 @@ impl Net {
     }
 
     fn came(&mut self, mut j: Job, r: justrt::Result<Reply>) -> Option<Done> {
+        let lost = match &r {
+            Ok(r) => r.status == 0 && !r.headers.iter().any(|(k, v)| k == sys::HTTP_ERROR && ["not configured", "host not found", "no address"].iter().any(|w| v.contains(w))),
+            Err(e) => !matches!(e, justrt::Error::Denied | justrt::Error::Timeout),
+        };
+        if lost && !j.again && (j.probe || j.ask.method == "GET") {
+            // Asking twice for a page does no harm, and often it is there.
+            j.again = true;
+            j.pending = None;
+            self.jobs.push(j);
+            return None;
+        }
         let end = |j: &Job, got| Some(Done { tab: j.ask.tab, want: j.ask.want, url: j.ask.url.clone(), got });
         let r = match r {
             Ok(r) => r,

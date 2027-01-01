@@ -277,7 +277,9 @@ impl Page {
         l.element(root, 0, &mut sink);
         l.finish_sink(sink);
         l.frame(top, w);
-        l.lay(top, w, None, Some(h));
+        // Shares of a height are of the window; the page is as tall as it is.
+        l.lay(top, w, Some(h), Some(h));
+        l.b[top].h = l.b[top].inside.1;
         l.hang(top, w, h);
         finish(&mut l.b);
         let mut all = l.b;
@@ -720,10 +722,10 @@ impl Lay<'_> {
                 let mut text = text.replace("currentColor", &hex).replace("currentcolor", &hex);
                 // What CSS says goes for the whole picture.
                 let mut extra = String::new();
-                if let Some(f) = s.fill {
+                if let Some(f) = s.fill.map(|f| s.shade(f)) {
                     extra.push_str(&if f == 0 { String::from(" fill=\"none\"") } else { format!(" fill=\"#{:06x}\"", f & 0xFF_FFFF) });
                 }
-                if let Some(f) = s.stroke {
+                if let Some(f) = s.stroke.map(|f| s.shade(f)) {
                     extra.push_str(&if f == 0 { String::from(" stroke=\"none\"") } else { format!(" stroke=\"#{:06x}\"", f & 0xFF_FFFF) });
                 }
                 if !extra.is_empty() && text.starts_with("<svg") {
@@ -764,30 +766,18 @@ impl Lay<'_> {
 
     fn rows(&mut self, table: Id, n: NodeId, group: usize, rows: &mut [Vec<Id>; 3], captions: &mut Vec<Id>) {
         // Cells with no row around them share one.
-        let mut loose: Option<(Id, Vec<Id>)> = None;
+        let mut loose: Vec<NodeId> = Vec::new();
         for i in 0..self.dom.node(n).kids.len() {
             let k = self.dom.node(n).kids[i];
             let Some(looks) = self.dom.node(k).looks.clone() else {
-                let text = &self.dom.node(k).text;
-                if text.trim().is_empty() {
-                    continue;
-                }
-                let (row, mut cells) = loose.take().unwrap_or_else(|| (self.plain_row(table), Vec::new()));
-                cells.push(self.cell(row, k));
-                loose = Some((row, cells));
+                loose.push(k);
                 continue;
             };
             let s = looks.own;
-            let mut end = |l: &mut Self, loose: &mut Option<(Id, Vec<Id>)>| {
-                if let Some((row, cells)) = loose.take() {
-                    l.b[row].kids = cells;
-                    rows[group].push(row);
-                }
-            };
             match s.display {
                 Display::None | Display::Column => {}
                 Display::RowGroup | Display::HeadGroup | Display::FootGroup => {
-                    end(self, &mut loose);
+                    self.loose(table, &mut loose, &mut rows[group]);
                     let g = match s.display {
                         Display::HeadGroup => 0,
                         Display::FootGroup => 2,
@@ -796,23 +786,14 @@ impl Lay<'_> {
                     self.rows(table, k, g, rows, captions);
                 }
                 Display::Row => {
-                    end(self, &mut loose);
+                    self.loose(table, &mut loose, &mut rows[group]);
                     let row = self.new_box(Some(k), s.clone(), table);
                     let holds = s.pos != Pos::Static;
                     if holds {
                         self.holders.push((row, 1.0));
                     }
-                    let mut cells = Vec::new();
-                    for j in 0..self.dom.node(k).kids.len() {
-                        let c = self.dom.node(k).kids[j];
-                        let node = self.dom.node(c);
-                        match &node.looks {
-                            Some(l) if l.own.display == Display::None => {}
-                            Some(_) => cells.push(self.cell(row, c)),
-                            None if node.text.trim().is_empty() => {}
-                            None => cells.push(self.cell(row, c)),
-                        }
-                    }
+                    let kids = self.dom.node(k).kids.clone();
+                    let mut cells = self.cells_of(row, &kids);
                     if holds {
                         self.holders.pop();
                     }
@@ -825,17 +806,49 @@ impl Lay<'_> {
                     self.element(k, 0, &mut sink);
                     captions.append(&mut sink.kids);
                 }
-                _ => {
-                    let (row, mut cells) = loose.take().unwrap_or_else(|| (self.plain_row(table), Vec::new()));
-                    cells.push(self.cell(row, k));
-                    loose = Some((row, cells));
-                }
+                _ => loose.push(k),
             }
         }
-        if let Some((row, cells)) = loose {
+        self.loose(table, &mut loose, &mut rows[group]);
+    }
+
+    /// A row for what has none around it.
+    fn loose(&mut self, table: Id, nodes: &mut Vec<NodeId>, rows: &mut Vec<Id>) {
+        let nodes = core::mem::take(nodes);
+        if nodes.iter().any(|&n| !self.blank(n)) {
+            let row = self.plain_row(table);
+            let mut cells = self.cells_of(row, &nodes);
+            cells.append(&mut self.b[row].kids);
             self.b[row].kids = cells;
-            rows[group].push(row);
+            rows.push(row);
         }
+    }
+
+    fn blank(&self, n: NodeId) -> bool {
+        let n = self.dom.node(n);
+        n.looks.is_none() && n.text.trim().is_empty()
+    }
+
+    /// The cells of a row: what is between two of them shares one.
+    fn cells_of(&mut self, row: Id, nodes: &[NodeId]) -> Vec<Id> {
+        let mut out = Vec::new();
+        let mut i = 0;
+        let is = |l: &Self, n: NodeId| l.dom.node(n).looks.as_ref().map(|l| l.own.display);
+        while i < nodes.len() {
+            if self.blank(nodes[i]) || is(self, nodes[i]) == Some(Display::None) {
+                i += 1;
+                continue;
+            }
+            let from = i;
+            i += 1;
+            if is(self, nodes[from]) != Some(Display::Cell) {
+                while i < nodes.len() && is(self, nodes[i]) != Some(Display::Cell) {
+                    i += 1;
+                }
+            }
+            out.push(self.cell(row, &nodes[from..i]));
+        }
+        out
     }
 
     fn plain_row(&mut self, table: Id) -> Id {
@@ -843,7 +856,8 @@ impl Lay<'_> {
         self.new_box(None, Rc::new(s), table)
     }
 
-    fn cell(&mut self, row: Id, n: NodeId) -> Id {
+    fn cell(&mut self, row: Id, nodes: &[NodeId]) -> Id {
+        let n = nodes[0];
         let is = self.dom.node(n).looks.as_ref().is_some_and(|l| l.own.display == Display::Cell);
         let id = if is {
             let mut sink = Sink { id: row, kids: Vec::new(), run: None, laid: true };
@@ -856,7 +870,9 @@ impl Lay<'_> {
             let s = Style { display: Display::Cell, ..self.b[row].style.child() };
             let id = self.new_box(None, Rc::new(s), row);
             let mut sink = Sink { id, kids: Vec::new(), run: None, laid: false };
-            self.element(n, 0, &mut sink);
+            for &n in nodes {
+                self.element(n, 0, &mut sink);
+            }
             self.finish_sink(sink);
             id
         });
@@ -900,6 +916,8 @@ impl Lay<'_> {
         let extra = if self.b[id].style.border_box { 0.0 } else { self.across(id) };
         match l {
             Len::Auto => None,
+            // What a picture holds is the picture.
+            Len::Min | Len::Max | Len::Fit if matches!(self.b[id].kind, Kind::Picture(..)) => None,
             Len::Min => Some(self.around(id).0),
             Len::Max => Some(self.around(id).1),
             Len::Fit => {
@@ -982,7 +1000,21 @@ impl Lay<'_> {
             Kind::Table => {
                 let cols = self.columns(id);
                 let gaps = if s.collapse { 0.0 } else { s.spacing.0 * (cols.len() + 1) as f32 };
-                (cols.iter().map(|c| c.0).sum::<f32>() + gaps, cols.iter().map(|c| c.1).sum::<f32>() + gaps)
+                // A column with a share wants a table in which it is that.
+                let (mut most, mut share, mut rest) = (cols.iter().map(|c| c.1).sum::<f32>(), 0.0f32, 0.0f32);
+                for c in &cols {
+                    let p = c.2.min(100.0 - share);
+                    if p > 0.0 {
+                        most = most.max(c.1 * 100.0 / p);
+                        share += p;
+                    } else {
+                        rest += c.1;
+                    }
+                }
+                if rest > 0.0 && share > 0.0 && share < 99.9 {
+                    most = most.max(rest * 100.0 / (100.0 - share));
+                }
+                (cols.iter().map(|c| c.0).sum::<f32>() + gaps, most.min(1e5) + gaps)
             }
             Kind::Grid => self.grid_widths(id),
             kind => {
@@ -1053,12 +1085,17 @@ impl Lay<'_> {
 
     /// The size of a picture's border box.
     fn picture(&mut self, id: Id, bw: Option<f32>, bh: Option<f32>) -> (f32, f32) {
+        self.picture_as(id, bw, bh, None)
+    }
+
+    /// The same, `set` wide if that is already settled.
+    fn picture_as(&mut self, id: Id, bw: Option<f32>, bh: Option<f32>, set: Option<f32>) -> (f32, f32) {
         let Kind::Picture(name, nw, nh, ratio) = &self.b[id].kind else { return (0.0, 0.0) };
         let (nw, nh, svg) = (*nw, *nh, name.starts_with("svg:"));
         let s = self.b[id].style.clone();
         let ratio = s.aspect.or(*ratio).filter(|r| *r > 0.0);
         let (ex, ey) = (self.across(id), self.down(id));
-        let w = self.wide(id, &s.w, bw);
+        let w = set.or_else(|| self.wide(id, &s.w, bw));
         let h = self.tall(id, &s.h, bh);
         let by_w = |w: f32| ratio.map(|r| (w - ex) / r + ey);
         let by_h = |h: f32| ratio.map(|r| (h - ey) * r + ex);
@@ -1073,7 +1110,7 @@ impl Lay<'_> {
                 None => ex,
             },
         };
-        let held = self.hold_w(id, ww, bw);
+        let held = if set.is_some() { ww } else { self.hold_w(id, ww, bw) };
         let changed = held != ww;
         ww = held;
         let mut hh = match h {
@@ -1196,7 +1233,7 @@ impl Lay<'_> {
                 self.control(id, c).1
             }
             Kind::Picture(..) => {
-                let (_, ph) = self.picture(id, Some(w), base);
+                let (_, ph) = self.picture_as(id, Some(w), base, Some(w));
                 ph - ey
             }
             Kind::Flex => self.flex(id, iw, ih),
@@ -1224,6 +1261,15 @@ impl Lay<'_> {
             Some(v) => v,
             None => self.hold_h(id, inner + ey, base),
         };
+        // A least or a most height is as good as a height for what is
+        // centred, stretched or shrunk in it.
+        if set.is_none() && (full - inner - ey).abs() > 0.01 {
+            match self.b[id].kind {
+                Kind::Flex => _ = self.flex(id, iw, Some(full - ey)),
+                Kind::Grid if full > inner + ey => _ = self.grid(id, iw, Some(full - ey)),
+                _ => {}
+            }
+        }
         self.b[id].h = full;
         if self.centers(id) && full > inner + ey {
             self.shift(id, (full - inner - ey) / 2.0);
@@ -1287,7 +1333,7 @@ impl Lay<'_> {
     /// left over. `ox`, `oy` is where the insides start among the floats.
     fn blocks(&mut self, id: Id, iw: f32, ih: Option<f32>, floats: &mut Floats, ox: f32, oy: f32) -> (f32, Touching) {
         let e = self.b[id].edge;
-        let center = self.b[id].style.text_align == Align::Center && self.b[id].node.is_some_and(|n| self.dom.tag(n) == "center");
+        let center = self.b[id].style.text_align == Align::Center && self.b[id].node.is_some_and(|n| self.centred(n));
         let mut y = 0.0;
         let mut carry = Touching::default();
         // The first margin is already outside.
@@ -1328,8 +1374,13 @@ impl Lay<'_> {
             if closed {
                 (lo, hi) = floats.room(oy + ky, 1.0, ox, ox + iw);
                 if hi - lo < iw {
-                    let need = self.outer(k).0;
+                    let least = self.outer(k).0;
                     self.frame(k, iw);
+                    // A width of its own does not give way.
+                    let need = match self.wide(k, &s.w, Some(iw)) {
+                        Some(w) => self.hold_w(k, w, Some(iw)) + self.b[k].side(1) + self.b[k].side(3),
+                        None => least,
+                    };
                     while hi - lo < need.min(iw) - 0.01 {
                         let Some(n) = floats.next_edge(oy + ky) else { break };
                         ky = n - oy;
@@ -1363,6 +1414,23 @@ impl Lay<'_> {
             carry.add(self.b[k].side(2));
         }
         (y, carry)
+    }
+
+    /// Whether HTML, and not CSS, asks for what is in `n` to be in the middle:
+    /// blocks are then, not only text.
+    fn centred(&self, mut n: NodeId) -> bool {
+        loop {
+            let d = self.dom.node(n);
+            if d.looks.as_ref().is_none_or(|l| l.own.text_align != Align::Center) {
+                return false;
+            }
+            let tag = self.dom.tag(n);
+            if tag == "center" || matches!(tag, "div" | "td" | "th" | "tr" | "tbody") && self.dom.get(n, "align").is_some_and(|a| a.eq_ignore_ascii_case("center") || a.eq_ignore_ascii_case("middle")) {
+                return true;
+            }
+            let Some(up) = d.parent else { return false };
+            n = up;
+        }
     }
 
     /// How wide a block is in `room`, and where it starts.
@@ -2423,6 +2491,21 @@ impl Lay<'_> {
                 (None, Some(z)) => start + room - z - size - m1.unwrap_or(0.0),
                 _ => mark + m0.unwrap_or(0.0),
             };
+            // In a flex box or a grid, where the only child would be.
+            let p = &self.b[self.b[self.b[k].spans.0].parent];
+            if matches!(p.kind, Kind::Flex | Kind::Grid) && self.b[k].spans.0 != 0 {
+                let ps = &p.style;
+                let (fw, fh) = (p.w - p.edge[1] - p.edge[3] - w - m[1].unwrap_or(0.0) - m[3].unwrap_or(0.0), p.h - p.edge[0] - p.edge[2] - h - m[0].unwrap_or(0.0) - m[2].unwrap_or(0.0));
+                let or = |a: Align, b: Align| if a == Align::Auto { b } else { a };
+                let cross = or(s.align_self, ps.align_items);
+                let (ax, ay) = match p.kind {
+                    Kind::Grid => (or(s.justify_self, ps.justify_items), cross),
+                    _ if ps.column => (cross, ps.justify),
+                    _ => (ps.justify, cross),
+                };
+                mark.0 += spread(ax, fw, 1).0;
+                mark.1 += spread(ay, fh, 1).0;
+            }
             self.b[k].x = along(l, r, m[3], m[1], w, bw, mark.0, b[3]);
             self.b[k].y = along(t, bo, m[0], m[2], h, bh, mark.1, b[0]);
         }

@@ -66,7 +66,7 @@ props! {
     BackgroundSize "background-size"; BackgroundRepeat "background-repeat"; BackgroundClip "background-clip", "-webkit-background-clip"; BackgroundOther "background-attachment", "background-origin", "background-blend-mode";
     MaskImage "mask-image", "-webkit-mask-image"; Mask "mask", "-webkit-mask"; MaskSize "mask-size", "-webkit-mask-size"; MaskOther "mask-repeat", "-webkit-mask-repeat", "mask-composite"; MaskPosition "mask-position", "-webkit-mask-position";
     BoxShadow "box-shadow", "-webkit-box-shadow"; Transform "transform", "-webkit-transform"; TransformOrigin "transform-origin"; Translate "translate"; Scale "scale"; Rotate "rotate";
-    Flex "flex", "-webkit-flex"; FlexGrow "flex-grow"; FlexShrink "flex-shrink"; FlexBasis "flex-basis"; FlexDirection "flex-direction"; FlexWrap "flex-wrap"; FlexFlow "flex-flow"; Order "order";
+    Flex "flex", "-webkit-flex"; FlexGrow "flex-grow"; FlexShrink "flex-shrink"; FlexBasis "flex-basis"; FlexDirection "flex-direction", "-webkit-box-orient"; FlexWrap "flex-wrap"; FlexFlow "flex-flow"; Order "order";
     JustifyContent "justify-content"; AlignItems "align-items"; AlignContent "align-content"; AlignSelf "align-self"; JustifyItems "justify-items"; JustifySelf "justify-self";
     PlaceContent "place-content"; PlaceItems "place-items"; PlaceSelf "place-self";
     Gap "gap", "grid-gap"; RowGap "row-gap", "grid-row-gap"; ColumnGap "column-gap", "grid-column-gap";
@@ -675,7 +675,7 @@ impl Style {
 
     /// `c`, or the text's color.
     pub fn shade(&self, c: u32) -> u32 {
-        if c == CURRENT { self.color } else { c }
+        value::settle(c, self.color)
     }
 
     /// The width of the border on side `i`.
@@ -862,12 +862,12 @@ impl Style {
             P::Custom | P::Ignored | P::All => {}
             P::Color => {
                 if let Some(c) = color(v) {
-                    self.color = if c == CURRENT { cx.parent.color } else { c };
+                    self.color = value::settle(c, cx.parent.color);
                 }
             }
             P::TextFillColor => {
                 if let Some(c) = color(v) {
-                    self.color = if c == CURRENT { self.color } else { c };
+                    self.color = value::settle(c, self.color);
                 }
             }
             P::FontSize => self.font_size(v, cx),
@@ -883,9 +883,9 @@ impl Style {
             P::LineHeight => {
                 if v == "normal" {
                     self.line = Line::Normal;
-                } else if let Some(n) = num(v).filter(|_| !v.ends_with('%')) {
+                } else if let Some(n) = num(v).filter(|n| !v.ends_with('%') && *n >= 0.0) {
                     self.line = Line::By(n);
-                } else if let Some(l) = len(v, u) {
+                } else if let Some(l) = len(v, u).filter(|l| !l.auto()) {
                     self.line = Line::Px(l.px(self.size));
                 }
             }
@@ -1230,8 +1230,8 @@ impl Style {
             P::LineClamp => self.clamp = num(v).unwrap_or(0.0) as u32,
             P::Content => self.content = content(v),
             P::TableLayout => self.fixed_table = v == "fixed",
-            P::Fill => self.fill = if v == "none" { Some(CLEAR) } else { color(v).map(|c| self.shade(c)) },
-            P::Stroke => self.stroke = if v == "none" { Some(CLEAR) } else { color(v).map(|c| self.shade(c)) },
+            P::Fill => self.fill = if v == "none" { Some(CLEAR) } else { color(v) },
+            P::Stroke => self.stroke = if v == "none" { Some(CLEAR) } else { color(v) },
             P::Clip => self.hidden_clip = v.replace("px", "").replace([',', ' '], "").starts_with("rect(0000") || v.replace("px", "").replace([',', ' '], "").starts_with("rect(1111"),
             P::ClipPath => self.hidden_clip = matches!(v, "inset(50%)" | "inset(100%)" | "circle(0)" | "polygon(0 0,0 0,0 0,0 0)"),
             P::Animation | P::AnimationName | P::AnimationFill | P::AnimationDuration | P::AnimationDelay | P::AnimationEase | P::AnimationCount | P::AnimationWay | P::AnimationState | P::Transition | P::TransitionProperty | P::TransitionDuration | P::TransitionDelay | P::TransitionEase => {
@@ -1436,7 +1436,7 @@ impl Style {
     }
 
     fn direction(&mut self, v: &str) {
-        self.column = v.starts_with("column");
+        self.column = v.starts_with("column") || matches!(v, "vertical" | "block-axis");
         self.reverse = v.ends_with("reverse");
     }
 
@@ -2030,7 +2030,7 @@ pub fn resolve(v: &str, vars: Option<&Vars>, initial: &BTreeMap<Atom, Rc<str>>, 
 pub const NONE: &str = "\0";
 
 /// Gives `s` the custom properties among `all`.
-pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, atoms: &Atoms) {
+pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, lone: &[Atom], atoms: &Atoms) {
     let mut own: Vec<(Atom, Rc<str>)> = Vec::new();
     for d in all.iter().filter(|d| d.prop == Prop::Custom) {
         match own.binary_search_by_key(&d.var, |v| v.0) {
@@ -2038,11 +2038,23 @@ pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, a
             Err(i) => own.insert(i, (d.var, d.value.clone())),
         }
     }
-    own.retain(|(_, v)| !matches!(&**v, "inherit" | "unset"));
+    own.retain(|(n, v)| &**v != "inherit" && (&**v != "unset" || lone.binary_search(n).is_ok()));
+    // What the parent has and does not hand down.
+    if !lone.is_empty() {
+        if let Some(p) = &s.vars.0 {
+            for (n, v) in p.own.iter().filter(|(n, v)| &**v != NONE && lone.binary_search(n).is_ok()) {
+                if let Err(i) = own.binary_search_by_key(n, |v| v.0) {
+                    if !all.iter().any(|d| d.prop == Prop::Custom && d.var == *n) {
+                        own.insert(i, (*n, Rc::from(NONE)));
+                    }
+                }
+            }
+        }
+    }
     if own.is_empty() {
         return;
     }
-    for (_, v) in own.iter_mut().filter(|(_, v)| &**v == "initial") {
+    for (_, v) in own.iter_mut().filter(|(_, v)| matches!(&**v, "initial" | "unset")) {
         *v = Rc::from(NONE);
     }
     let parent = s.vars.0.clone();

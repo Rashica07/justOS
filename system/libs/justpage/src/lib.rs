@@ -318,7 +318,7 @@ fn rebased(css: &str, base: &str) -> String {
         if link.starts_with("data:") || link.starts_with('#') {
             out.push_str(&if quote.is_none() { link.replace('"', "%22") } else { link.replace('"', "\\\"") });
         } else {
-            out.push_str(&absolute(base, link));
+            out.push_str(&absolute(base, link).replace('"', "%22"));
         }
         out.push('"');
         rest = if quote.is_some() { rest[b + 1..].trim_start() } else { &rest[b..] };
@@ -722,7 +722,7 @@ impl Page {
     fn computed(&self, list: &[&Decl], mut s: Style, parent: &Style, root: f32) -> Style {
         let atoms = &self.dom.atoms;
         let initial = &self.sheets.initial;
-        style::define(&mut s, list, initial, atoms);
+        style::define(&mut s, list, initial, &self.sheets.lone, atoms);
         let ua = s.clone();
         let cx = Ctx { parent, ua: &ua, root, vw: self.env.w / 100.0, vh: self.env.h / 100.0, px: self.env.zoom };
         // The size of the text first: other lengths follow it.
@@ -994,7 +994,11 @@ impl Page {
             self.sheets_of.clear();
             self.styled = false;
         }
-        let Some(root) = self.root else { return false };
+        let Some(root) = self.root else {
+            // Nothing of what was shown before is left.
+            self.boxes = Boxes::default();
+            return false;
+        };
         if !self.styled {
             self.read_sheets();
             self.restyle(root);

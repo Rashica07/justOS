@@ -3,7 +3,7 @@
 
 use crate::css::Decl;
 use crate::style::{Fit, Fx, Line, Move, Prop, Shadow, Style};
-use crate::value::{self, split, words, Calc, Len, CURRENT};
+use crate::value::{self, split, words, Calc, Len};
 use alloc::boxed::Box;
 use alloc::collections::BTreeMap;
 use alloc::rc::Rc;
@@ -736,8 +736,8 @@ fn solid(s: &Style) -> Style {
     let mut s = s.clone();
     let ink = s.color;
     let own = |c: &mut u32| {
-        if *c == CURRENT {
-            *c = ink;
+        if value::is_current(*c) {
+            *c = value::settle(*c, ink);
         }
     };
     own(&mut s.bg);

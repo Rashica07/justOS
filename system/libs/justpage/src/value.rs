@@ -491,6 +491,25 @@ pub fn unescape(s: &str) -> String {
 
 /// `currentColor`: no real color has this value.
 pub const CURRENT: u32 = 1;
+
+/// `currentColor` with only `share` of its opacity. Kept as a clear color
+/// too: the share that is lost is where red would be.
+fn current(share: f32) -> u32 {
+    CURRENT | (255 - round(share.clamp(0.0, 1.0) * 255.0) as u32) << 16
+}
+
+pub fn is_current(c: u32) -> bool {
+    c >> 24 == 0 && c & 0xFFFF == CURRENT
+}
+
+/// `c`, where `currentColor` is `now`.
+pub fn settle(c: u32, now: u32) -> u32 {
+    match c {
+        CURRENT => now,
+        c if is_current(c) => fade(now, (255 - (c >> 16)) as f32 / 255.0),
+        c => c,
+    }
+}
 pub const CLEAR: u32 = 0;
 
 pub fn argb(r: f32, g: f32, b: f32, a: f32) -> u32 {
@@ -566,8 +585,11 @@ fn color_call(name: &str, args: &str) -> Option<u32> {
             _ => (0.5, 0.5),
         };
         // The current color fading out: its place is kept, the share is lost.
-        if a == CURRENT || b == CURRENT {
-            return Some(CURRENT);
+        match (is_current(a), is_current(b)) {
+            (true, true) => return Some(CURRENT),
+            (true, _) => return Some(if b == CLEAR { current(p) } else { CURRENT }),
+            (_, true) => return Some(if a == CLEAR { current(q) } else { CURRENT }),
+            _ => {}
         }
         let part = |c: u32, sh: u32| ((c >> sh) & 255) as f32;
         let (wa, wb) = (part(a, 24) * p, part(b, 24) * q);
@@ -583,7 +605,7 @@ fn color_call(name: &str, args: &str) -> Option<u32> {
         let mut w = words(from).into_iter();
         let c = color(w.next()?)?;
         let alpha = from.rsplit_once('/').and_then(|(_, a)| num(a)).unwrap_or(1.0);
-        return Some(if c == CURRENT { c } else { fade(c, alpha) });
+        return Some(if is_current(c) { current(alpha) } else { fade(c, alpha) });
     } else {
         args
     };

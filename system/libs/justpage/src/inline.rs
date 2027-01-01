@@ -422,7 +422,7 @@ pub fn lines(l: &mut Lay<'_>, me: Id, run: &mut Run, width: f32, base_h: Option<
                         i += 1;
                         continue;
                     }
-                    if !space && st.break_any && x + w > right - left && wraps(st) {
+                    if !space && st.break_any && x + w > right - left + 0.01 && wraps(st) {
                         // As many letters as fit.
                         let st = st.clone();
                         let face = l.meter.face(&st);
