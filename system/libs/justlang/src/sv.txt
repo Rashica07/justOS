@@ -8113,3 +8113,6 @@ Sökmotor
 
 Per le parole scritte nella barra degli indirizzi di Point
 För ord som skrivs i adressfältet i Point
+
+Istruzione
+Utbildning

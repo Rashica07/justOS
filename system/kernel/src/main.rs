@@ -11,6 +11,7 @@
 extern crate alloc;
 
 mod acpi;
+mod appstream;
 mod appupdate;
 mod apt;
 mod arch;

@@ -166,6 +166,7 @@
     },
     {
       "id": "justchords",
+      "icon": "https://raw.githubusercontent.com/justapps-it/JustChords/HEAD/justos/assets/icon.png",
       "name": "JustChords",
       "category": "Multimedia",
       "developer": "JustApps",
@@ -187,6 +188,7 @@
     },
     {
       "id": "justclip",
+      "icon": "https://raw.githubusercontent.com/justapps-it/JustClip/HEAD/justos/assets/icon.png",
       "name": "JustClip",
       "category": "Multimedia",
       "developer": "JustApps",
@@ -235,6 +237,7 @@
     },
     {
       "id": "justconvert",
+      "icon": "https://raw.githubusercontent.com/justapps-it/JustConvert/HEAD/justos/assets/icon.png",
       "name": "JustConvert",
       "category": "Strumenti",
       "developer": "JustApps",
@@ -256,6 +259,7 @@
     },
     {
       "id": "justcode",
+      "icon": "https://raw.githubusercontent.com/justapps-it/JustCode/HEAD/justos/assets/icon.png",
       "name": "JustCode",
       "category": "Sviluppatori",
       "developer": "JustApps",

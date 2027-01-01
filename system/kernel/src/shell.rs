@@ -2194,7 +2194,7 @@ impl Shell {
             }
             return;
         }
-        let Some(app) = crate::store::catalog().into_iter().find(|a| a.id == name || a.command == name) else {
+        let Some(app) = crate::store::catalog().into_iter().find(|a| a.id == name || a.command == name).or_else(|| crate::appstream::apps().iter().find(|a| a.id == name || a.deb == name).cloned()) else {
             println!("{ERR}no package named {name}{RESET} {DIM}(type install){RESET}");
             return;
         };

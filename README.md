@@ -140,7 +140,6 @@ Copyright (C) 2026 Matthias Peterlini <https://matthiaspeterlini.tech>\
 Copyright (C) 2026 Andrea Di Giorgi <https://andreadigiorgi.tech>
 
 justOS is free software under the GNU GPL, version 3 or later
-([LICENSE](LICENSE)). Fonts, symbols, wallpaper photos and Store icons come
-from third parties under their own licenses: see
-`system/kernel/assets/LICENSES.md`, `rootfs/system/gui/wallpapers/CREDITS.txt`
-and `rootfs/system/store-icons/README.md`.
+([LICENSE](LICENSE)). Fonts, symbols and wallpaper photos come from
+third parties under their own licenses: see `system/kernel/assets/LICENSES.md`
+and `rootfs/system/gui/wallpapers/CREDITS.txt`.

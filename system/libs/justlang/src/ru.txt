@@ -8151,3 +8151,6 @@ Motore di ricerca
 
 Per le parole scritte nella barra degli indirizzi di Point
 Для слов, введённых в адресной строке Point
+
+Istruzione
+Образование

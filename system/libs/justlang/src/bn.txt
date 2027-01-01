@@ -7943,3 +7943,6 @@ Motore di ricerca
 
 Per le parole scritte nella barra degli indirizzi di Point
 Point-এর ঠিকানা বারে লেখা শব্দের জন্য
+
+Istruzione
+শিক্ষা

@@ -886,11 +886,19 @@ lo hanno. In cima all'elenco un gruppo di pulsanti (*Tutte*, *Windows*,
 app che vengono da lì, e la pagina di un'app ha la colonna *Provenienza*. Android si riconosce dalla categoria `android` o dall'etichetta
 `android`/`apk` della scheda.
 
-Le app del catalogo che vengono dai pacchetti Linux (LibreOffice, GIMP,
-Inkscape, Blender, Thunderbird…) hanno la loro icona vera: justOS la porta
-con sé in `sys:/system/store-icons/<id>.qoi` (presa dai pacchetti di Ubuntu,
-fonti e licenze nel README della cartella). Quelle che non ne hanno una, come
-i programmi per il Terminale, restano una tessera con le iniziali.
+Oltre alle app scelte (`store-catalog.json`) il Negozio elenca tutti i
+programmi con una finestra dell'archivio Debian, circa duemila, da
+**AppStream**, il catalogo ufficiale di Debian (`kernel/src/appstream.rs`,
+letto da `justdeb::appstream`): nome, descrizione nella lingua del sistema,
+autore, licenza, icona e immagini. L'elenco viene da `appstream.debian.org`
+via HTTPS, si riprende ogni tre giorni o quando cambia la lingua, e resta in
+`sys:/var/cache/justos-store/programs`. Serve solo a mostrare: installare
+passa da `deb get`, cioè dall'archivio firmato.
+
+Le icone non stanno in justOS: si scaricano quando servono, tre alla volta,
+la prima volta che si vedono, e poi restano in
+`sys:/var/cache/justos-store/icons`. Le app che non ne hanno una, come i
+programmi per il Terminale, hanno una tessera con le iniziali.
 
 ## Schermo e suono
 

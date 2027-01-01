@@ -8113,3 +8113,6 @@ Zoekmachine
 
 Per le parole scritte nella barra degli indirizzi di Point
 Voor woorden in de adresbalk van Point
+
+Istruzione
+Onderwijs

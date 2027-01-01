@@ -7943,3 +7943,6 @@ Motore di ricerca
 
 Per le parole scritte nella barra degli indirizzi di Point
 用於在 Point 網址列輸入的字詞
+
+Istruzione
+教育

@@ -36,7 +36,7 @@ const SECTIONS: [(&str, &str, u32); 12] = [
     ("Sviluppatori", "code", ui::tint::GREY),
     ("Strumenti", "wrench", ui::tint::YELLOW),
     ("Internet", "globe", ui::tint::TEAL),
-    ("Windows", "app-window", ui::tint::BLUE),
+    ("Istruzione", "graduation-cap", ui::tint::BLUE),
     ("GitHub", "git-fork", ui::tint::PURPLE),
     ("Installate", "download", ui::tint::GREEN),
     ("Aggiornamenti", "refresh-cw", ui::tint::GREEN),
@@ -168,8 +168,7 @@ impl Item {
             5 => cat == "Sviluppatori",
             6 => cat == "Strumenti",
             7 => cat == "Internet",
-            8 => self.platform() == Platform::Windows,
-            INSTALLED => self.installed().is_some(),
+            8 => cat == "Istruzione",
             _ => false,
         }
     }
@@ -201,6 +200,8 @@ enum Link {
 
 static LINK: IrqLock<Link> = IrqLock::new(Link::Idle);
 static CATALOG_READY: IrqLock<bool> = IrqLock::new(false);
+/// Whether Debian's list may still change.
+static CATALOG_LOADING: IrqLock<bool> = IrqLock::new(false);
 
 /// A picture of an app at work, for its page: being fetched, ready (at
 /// [`SHOT_H`] units high, sharp at scale 2), or not to be had.
@@ -339,12 +340,23 @@ pub struct Store {
 }
 
 fn load_items() -> Vec<Item> {
-    // The big programs of Debian's archive first, then justOS's own.
-    let (big, other): (Vec<_>, Vec<_>) = store::catalog().into_iter().partition(|a| !a.deb.is_empty() || !a.tarball.is_empty());
+    // The chosen programs of Debian's archive first, then justOS's own, then
+    // the rest of the archive.
+    let chosen = store::catalog();
+    let n = chosen.len();
+    let mut all = crate::appstream::with_archive(chosen);
+    let rest = all.split_off(n);
+    let (big, other): (Vec<_>, Vec<_>) = all.into_iter().partition(|a| !a.deb.is_empty() || !a.tarball.is_empty());
     let mut v: Vec<Item> = big.into_iter().map(Item::Remote).collect();
     v.extend(store::available().into_iter().map(Item::Local));
-    v.extend(other.into_iter().map(Item::Remote));
+    v.extend(other.into_iter().chain(rest).map(Item::Remote));
     v
+}
+
+impl Drop for Store {
+    fn drop(&mut self) {
+        crate::appstream::forget();
+    }
 }
 
 impl Store {
@@ -458,8 +470,14 @@ impl Store {
 
     pub fn new() -> Store {
         *CATALOG_READY.lock() = false;
+        *CATALOG_LOADING.lock() = true;
         crate::task::spawn("store-catalog", || {
             let _ = store::refresh_catalog();
+            *CATALOG_READY.lock() = true;
+            if let Err(e) = crate::appstream::refresh() {
+                crate::warn!("store", "{e}");
+            }
+            *CATALOG_LOADING.lock() = false;
             *CATALOG_READY.lock() = true;
         });
         Store {
@@ -488,6 +506,7 @@ impl Store {
     }
 
     fn shown(&self) -> Vec<usize> {
+        let here: Vec<String> = if self.section == INSTALLED && self.search.is_empty() { store::installed_all().into_iter().map(|p| p.id).collect() } else { Vec::new() };
         (0..self.items.len())
             .filter(|&i| {
                 let it = &self.items[i];
@@ -498,7 +517,13 @@ impl Store {
                     4 => it.origin().is_none(),
                     _ => true,
                 };
-                origin_ok && if self.search.is_empty() { it.in_section(self.section) } else { it.matches(&self.search) }
+                origin_ok && if !self.search.is_empty() {
+                    it.matches(&self.search)
+                } else if self.section == INSTALLED {
+                    here.iter().any(|h| h == it.id())
+                } else {
+                    it.in_section(self.section)
+                }
             })
             .collect()
     }
@@ -635,10 +660,15 @@ impl Store {
         }
     }
 
-    /// Draws an app's icon: its own picture once installed, else a tile in
-    /// its colour with its initials.
+    /// Draws an app's icon: its own picture, fetched the first time it is
+    /// shown; until then, or without one, a tile in its colour with its
+    /// initials.
     fn draw_icon(c: &mut Canvas, it: &Item, size: i32, x: i32, y: i32) {
-        if let Some(icon) = store::icon(it.id()) {
+        let icon = store::icon(it.id()).or_else(|| match it {
+            Item::Remote(a) if !a.icon.is_empty() => crate::appstream::icon(&a.id, &a.icon),
+            _ => None,
+        });
+        if let Some(icon) = icon {
             res::draw_icon(c, &icon, size, x, y);
         } else {
             match it {
@@ -1306,7 +1336,13 @@ impl Store {
             ),
             Item::Remote(a) => (
                 installed.as_ref().map(|p| p.version.clone()).filter(|v| !v.is_empty()).unwrap_or_else(|| String::from(justlang::pick("Ultima", "Latest", "Neueste", "Mais recente"))),
-                String::from(if a.github.is_empty() { "—" } else { "GitHub" }),
+                String::from(if !a.github.is_empty() {
+                    "GitHub"
+                } else if !a.deb.is_empty() {
+                    "Debian"
+                } else {
+                    "—"
+                }),
                 if a.license.is_empty() { String::from("—") } else { a.license.clone() },
                 // Programs with a window: justScript's, Windows' and Android's,
                 // and Linux's that come with a .desktop file.
@@ -1424,7 +1460,9 @@ impl Store {
             body.push_str(&format!("\n\nÈ disponibile la versione {} (hai la {}).", u.version, u.current));
         }
         if let Item::Remote(a) = it {
-            body.push_str(&format!("\n\nSi usa nel Terminale con il comando «{}».", a.command));
+            if a.desktop.is_empty() {
+                body.push_str(&format!("\n\nSi usa nel Terminale con il comando «{}».", a.command));
+            }
             if a.platform == Platform::Windows {
                 body.push_str("\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.");
             }
@@ -1587,7 +1625,7 @@ impl App for Store {
                     m::item("Sviluppatori", "code", m::ctrl(K::Char('6'))),
                     m::item("Strumenti", "wrench", m::ctrl(K::Char('7'))),
                     m::item("Internet", "globe", m::ctrl(K::Char('8'))),
-                    m::item("Windows", "app-window", m::ctrl(K::Char('9'))),
+                    m::item("Istruzione", "graduation-cap", m::ctrl(K::Char('9'))),
                     m::item("Installate", "download", m::ctrl(K::Char('0'))),
                     m::item("Aggiornamenti", "refresh-cw", m::ctrl(K::Char('u')))
                 ]
@@ -2051,10 +2089,12 @@ impl App for Store {
     fn tick(&mut self) -> bool {
         if core::mem::take(&mut *CATALOG_READY.lock()) {
             self.items = load_items();
-            self.note.clear();
+            if !*CATALOG_LOADING.lock() {
+                self.note.clear();
+            }
             return true;
         }
         // Updates change from the service's thread; a page fades in.
-        ui::page_moving(self.page_at) || (matches!(self.view, View::Page(_)) && shots_loading()) || matches!(self.view, View::GitHub) || self.section == UPDATES || self.on_link_page() || appupdate::pending_count() > 0
+        ui::page_moving(self.page_at) || (matches!(self.view, View::Page(_)) && shots_loading()) || matches!(self.view, View::GitHub) || self.section == UPDATES || self.on_link_page() || appupdate::pending_count() > 0 || crate::appstream::icons_loading()
     }
 }

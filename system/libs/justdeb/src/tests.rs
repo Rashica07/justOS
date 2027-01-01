@@ -498,7 +498,7 @@ Package: stray\nStatus: install ok installed\nVersion: 1\nArchitecture: amd64\n\
 fn appstream_programs() {
     use crate::appstream::{compact, read};
     let yaml = "---\nFile: DEP-11\nMediaBaseUrl: https://media.example/trixie\n---\nType: font\nID: x\nPackage: fonts-x\n---\nType: desktop-application\nID: org.gimp.GIMP\nPackage: gimp\nName:\n  C: GIMP\nSummary:\n  de: 'Bilder ''malen'''\n  C: Paint\n    pictures\n  it: \"Crea \\u00E8 \\\n    modifica\"\nDescription:\n  C: >-\n    <p>One &amp;\n    two</p>\n\n    <ul>\n      <li>three</li>\n    </ul>\nDeveloper:\n  name:\n    C: The team\nProjectLicense: GPL-3.0+\nCategories:\n- Graphics\n- 2DGraphics\nKeywords:\n  C:\n  - Paint\n  fr:\n  - peindre\nIcon:\n  cached:\n  - name: gimp.png\n    width: 64\n  remote:\n  - url: a/64.png\n    width: 64\n  - url: a/128.png\n    width: 128\n  stock: gimp\nLaunchable:\n  desktop-id:\n  - gimp.desktop\nScreenshots:\n- default: true\n  thumbnails:\n  - url: s/big.png\n    width: 1248\n  - url: s/mid.png\n    width: 624\n  source-image:\n    url: s/orig.png\n    width: 1920\n";
-    let it = read(&compact(yaml, "it"));
+    let it = read(&compact(yaml, "it", &|_| None));
     assert_eq!(it.len(), 1);
     let a = &it[0];
     assert_eq!((a.package.as_str(), a.desktop.as_str(), a.name.as_str()), ("gimp", "gimp.desktop", "GIMP"));
@@ -508,8 +508,12 @@ fn appstream_programs() {
     assert_eq!((a.categories.as_str(), a.keywords.as_str()), ("Graphics 2DGraphics", "paint,"));
     assert_eq!(a.icon, "https://media.example/trixie/a/128.png");
     assert_eq!(a.screenshots, "https://media.example/trixie/s/mid.png");
-    assert_eq!(read(&compact(yaml, "de"))[0].summary, "Bilder 'malen'");
-    assert_eq!(read(&compact(yaml, "fr"))[0].summary, "Paint pictures");
+    assert_eq!(read(&compact(yaml, "de", &|_| None))[0].summary, "Bilder 'malen'");
+    assert_eq!(read(&compact(yaml, "fr", &|_| None))[0].summary, "Paint pictures");
+    // An icon the index gives no address of.
+    let yaml = yaml.replace("  remote:\n  - url: a/64.png\n    width: 64\n  - url: a/128.png\n    width: 128\n", "");
+    let v = read(&compact(&yaml, "it", &|id| (id == "org.gimp.GIMP").then(|| "o/gimp/1".into())));
+    assert_eq!(v[0].icon, "https://media.example/trixie/o/gimp/1/icons/64x64/gimp.png");
 }
 
 /// The real file, when there is one: `DEP11=Components-amd64.yml`.
@@ -518,7 +522,7 @@ fn appstream_programs() {
 fn appstream_real() {
     let text = std::fs::read_to_string(std::env::var("DEP11").unwrap()).unwrap();
     let t = std::time::Instant::now();
-    let c = crate::appstream::compact(&text, "it");
+    let c = crate::appstream::compact(&text, "it", &|_| None);
     let v = crate::appstream::read(&c);
     std::println!("{} programs, {} KiB, {:?}", v.len(), c.len() / 1024, t.elapsed());
     for p in ["gimp", "krita", "vlc", "0ad", "gnome-calculator"] {

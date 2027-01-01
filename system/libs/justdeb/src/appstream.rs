@@ -26,7 +26,7 @@ pub struct App {
     pub categories: String,
     /// Words to find it by, lower-case, apart by commas.
     pub keywords: String,
-    /// Addresses; the icon's is empty when the archive has only small ones.
+    /// Its address.
     pub icon: String,
     /// Apart by spaces.
     pub screenshots: String,
@@ -238,12 +238,14 @@ fn address(base: &str, url: &str) -> String {
     }
 }
 
-fn program(doc: &str, base: &str, lang: &str) -> Option<App> {
+fn program(doc: &str, base: &str, lang: &str, folder: &dyn Fn(&str) -> Option<String>) -> Option<App> {
     if !doc.lines().any(|l| l == "Type: desktop-application") {
         return None;
     }
     let lines: Vec<&str> = doc.lines().collect();
     let mut app = App::default();
+    let mut id = String::new();
+    let mut small = "";
     let mut i = 0;
     while i < lines.len() {
         let l = lines[i];
@@ -253,6 +255,7 @@ fn program(doc: &str, base: &str, lang: &str) -> Option<App> {
         let Some((key, value)) = key_of(l) else { continue };
         match key {
             "Merge" => return None,
+            "ID" => id = scalar(value, &[]),
             "Package" => app.package = scalar(value, &[]),
             "ProjectLicense" => app.license = scalar(value, inside),
             "Name" => app.name = localized(inside, 2, lang),
@@ -298,6 +301,7 @@ fn program(doc: &str, base: &str, lang: &str) -> Option<App> {
                         app.icon = address(base, p.0);
                     }
                 }
+                small = inside.iter().find_map(|l| l.trim_start().strip_prefix("- name: ")).unwrap_or("");
             }
             "Screenshots" => {
                 let mut shots = Vec::new();
@@ -305,7 +309,9 @@ fn program(doc: &str, base: &str, lang: &str) -> Option<App> {
                     let n = inside[k + 1..].iter().take_while(|l| !l.starts_with("- ")).count();
                     let one = &inside[k..k + 1 + n];
                     let Some(at) = one.iter().position(|l| l.trim_start_matches("- ").trim() == "thumbnails:") else { continue };
-                    let thumbs = pictures(&one[at + 1..]);
+                    let mut thumbs = pictures(&one[at + 1..]);
+                    // justOS does not read JPEG XL.
+                    thumbs.retain(|p| !p.0.ends_with(".jxl"));
                     // The source's own size comes last; the store shows
                     // them some 700 pixels wide.
                     if let Some(p) = thumbs.iter().filter(|p| p.1 >= 600).min_by_key(|p| p.1).or(thumbs.first()) {
@@ -318,12 +324,21 @@ fn program(doc: &str, base: &str, lang: &str) -> Option<App> {
             _ => {}
         }
     }
+    // Only small ones, which the index does not give the address of: they
+    // are 64 pixels wide, in the program's folder.
+    if app.icon.is_empty() && !small.is_empty() {
+        if let Some(f) = folder(&id) {
+            app.icon = alloc::format!("{base}/{f}/icons/64x64/{}", scalar(small, &[]));
+        }
+    }
     (!app.package.is_empty() && !app.desktop.is_empty() && !app.name.is_empty()).then_some(app)
 }
 
 /// The programs with a window of a `Components` file, in `lang` (a code of
 /// justOS's languages) where they speak it: a line each, for [`read`].
-pub fn compact(yaml: &str, lang: &str) -> String {
+/// `folder` says where a program's pictures are, by its ID (the archive's
+/// `CID-Index`).
+pub fn compact(yaml: &str, lang: &str, folder: &dyn Fn(&str) -> Option<String>) -> String {
     let mut out = String::new();
     let mut base = "";
     for doc in yaml.split("\n---\n") {
@@ -331,7 +346,7 @@ pub fn compact(yaml: &str, lang: &str) -> String {
             base = b.trim().trim_end_matches('/');
             continue;
         }
-        let Some(a) = program(doc, base, lang) else { continue };
+        let Some(a) = program(doc, base, lang, folder) else { continue };
         let fields = [&a.package, &a.desktop, &a.name, &a.summary, &a.description, &a.developer, &a.license, &a.categories, &a.keywords, &a.icon, &a.screenshots];
         for (n, f) in fields.into_iter().enumerate() {
             if n > 0 {

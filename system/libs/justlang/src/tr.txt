@@ -8113,3 +8113,6 @@ Arama motoru
 
 Per le parole scritte nella barra degli indirizzi di Point
 Point'in adres çubuğuna yazılan sözcükler için
+
+Istruzione
+Eğitim

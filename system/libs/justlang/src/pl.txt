@@ -8151,3 +8151,6 @@ Wyszukiwarka
 
 Per le parole scritte nella barra degli indirizzi di Point
 Dla słów wpisanych w pasku adresu Pointa
+
+Istruzione
+Edukacja

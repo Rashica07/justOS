@@ -8151,3 +8151,6 @@ Vyhľadávač
 
 Per le parole scritte nella barra degli indirizzi di Point
 Pre slová napísané v paneli s adresou Pointu
+
+Istruzione
+Vzdelávanie

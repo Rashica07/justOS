@@ -299,16 +299,13 @@ pub fn icon(id: &str) -> Option<String> {
     if path(&file).is_ok_and(|p| fs::exists(&p)) {
         return Some(format!("@{file}"));
     }
-    // A program of this computer's store, then the pictures justOS carries
-    // for the catalog's apps (rootfs/system/store-icons, see its README).
-    [format!("{STORE}/{id}/icon.qoi"), format!("{ICONS}/{id}.qoi")]
-        .into_iter()
-        .find(|file| path(file).is_ok_and(|p| fs::exists(&p)))
-        .map(|file| format!("@{file}"))
+    // A program of this computer's store, else one fetched before.
+    let file = format!("{STORE}/{id}/icon.qoi");
+    if path(&file).is_ok_and(|p| fs::exists(&p)) {
+        return Some(format!("@{file}"));
+    }
+    crate::appstream::icon_here(id)
 }
-
-/// The pictures of the catalog's apps, by id.
-const ICONS: &str = "sys:/system/store-icons";
 
 /// Installs a package from this computer.
 pub fn install(id: &str) -> Result<PackageInfo, Error> {
@@ -373,6 +370,8 @@ pub struct CatalogApp {
     /// What "Apri" types in the terminal.
     pub open: String,
     pub color: u32,
+    /// Where its icon is (http(s)); the store fetches it.
+    pub icon: String,
     pub tags: Vec<String>,
     pub featured: bool,
     /// Debian's packages to install (apart by spaces; the first is the
@@ -429,6 +428,7 @@ fn parse_catalog(v: &Value) -> Vec<CatalogApp> {
                 file: a.get("file").str().to_string(),
                 open: a.get("open").as_str().unwrap_or(&command).to_string(),
                 color: parse_color(a.get("color").str()),
+                icon: a.get("icon").str().to_string(),
                 tags: a.get("tags").as_array().iter().filter_map(|t| t.as_str().map(String::from)).collect(),
                 featured: a.get("featured").as_bool().unwrap_or(false),
                 deb: a.get("deb").str().to_string(),
@@ -1504,16 +1504,16 @@ fn save(app: &CatalogApp, version: &str, url: &str, program: &[u8]) -> Result<()
 }
 
 /// The picture a program brings for its icon (QOI, 128 x 128): a
-/// justScript project's `assets/icon.png`, else the one justOS carries for
-/// the catalog's app (`rootfs/system/store-icons`). `None`: make one.
+/// justScript project's `assets/icon.png`, else the one the catalog gives
+/// the address of. `None`: make one.
 fn own_icon(app: &CatalogApp, program: &[u8]) -> Option<Vec<u8>> {
     let from_project = (app.platform == Platform::Script)
         .then(|| justzip::unzip(program))
         .flatten()
         .and_then(|files| files.into_iter().find(|f| f.name == "assets/icon.png"))
-        .and_then(|f| justimage::decode(&f.data))
-        .map(|img| crate::gui::qoi::encode(&img.scaled(128, 128)));
-    from_project.or_else(|| fs::read_file(&path(&format!("{ICONS}/{}.qoi", app.id)).ok()?).ok())
+        .map(|f| f.data);
+    let picture = from_project.or_else(|| crate::appstream::icon_bytes(&app.id, &app.icon))?;
+    justimage::decode(&picture).map(|img| crate::gui::qoi::encode(&img.scaled(128, 128)))
 }
 
 /// A catalog entry for a GitHub project picked from a search.
@@ -1536,7 +1536,7 @@ pub fn app_from_repo(repo: &GhRepo, platform: Platform) -> CatalogApp {
 }
 
 /// A colour for a generated icon, picked from the name.
-fn color_for(name: &str) -> u32 {
+pub fn color_for(name: &str) -> u32 {
     let hash = name.bytes().fold(7u32, |h, b| h.wrapping_mul(31).wrapping_add(b as u32));
     let palette = [0xFF3B_82F6, 0xFFE0_662E, 0xFF10_B981, 0xFF8B_5CF6, 0xFFEF_4444, 0xFF0E_A5E9, 0xFFF5_9E0B, 0xFFEC_4899];
     palette[(hash % palette.len() as u32) as usize]
