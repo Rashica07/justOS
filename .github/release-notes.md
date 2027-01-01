@@ -13,6 +13,7 @@ Point apre molti più siti, e il Negozio ha un catalogo vero.
 - **Negozio**: oltre alle app scelte ci sono circa duemila programmi, dal catalogo ufficiale di Debian, con descrizioni nella tua lingua, immagini e licenza. Le icone si scaricano quando servono, non sono più dentro justOS. C'è la nuova categoria *Istruzione*.
 - **Pacchetti .deb**: se un pacchetto chiede una versione più nuova di un componente già installato, justOS lo aggiorna insieme invece di fermarsi.
 - **Avvio dal BIOS**: justOS parte nella risoluzione dello schermo, se il BIOS la offre, invece che sempre in 1024×768.
+- **Portatili con grafica Intel GM45**: niente più righe sullo schermo per un secondo all'avvio e quando si cambia risoluzione. Non ancora provato sul portatile.
 - **Aggiornarsi da una chiavetta**: la barra dice quando la chiavetta porta una versione più nuova, e un clic apre la pagina con *Installa*.
 
 ### Da sapere

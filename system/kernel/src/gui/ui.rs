@@ -1374,10 +1374,11 @@ impl Looper {
                     Ok(()) => {
                         self.cursor.set_scale(d.scale());
                         view.resized(d.width(), d.height());
-                        self.damage_all(d);
                     }
                     Err(e) => crate::warn!("gui", "{}x{}: {e}", mode.width, mode.height),
                 }
+                // Also if it was refused: the driver may have emptied the screen.
+                self.damage_all(d);
             }
             if super::take_scale_request() {
                 self.cursor.hide(d);

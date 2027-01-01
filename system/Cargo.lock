@@ -260,7 +260,7 @@ dependencies = [
 
 [[package]]
 name = "intelgpu"
-version = "0.13.2"
+version = "0.13.3"
 dependencies = [
  "justdrv",
 ]

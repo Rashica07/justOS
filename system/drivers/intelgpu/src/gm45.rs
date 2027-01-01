@@ -258,9 +258,11 @@ impl Panel {
 
     /// Shows a picture as large as the panel, from the start of the surface
     /// the firmware chose, or the firmware's. The scaler changes only with
-    /// the pipe off: the screen goes dark and comes back. On failure the
-    /// picture there was is put back.
-    pub fn show(&self, io: &impl Io, native: bool) -> Result<(), &'static str> {
+    /// the pipe off: the screen goes dark and comes back. `blank` runs in
+    /// the dark and empties the picture's memory: its rows are laid out for
+    /// the other size and would be seen as lines until the next drawing.
+    /// On failure the mode there was is put back (the picture is blank).
+    pub fn show(&self, io: &impl Io, native: bool, blank: impl FnOnce()) -> Result<(), &'static str> {
         let before = save(io);
         let mut s = save(io);
         let values = if native {
@@ -271,6 +273,8 @@ impl Panel {
         for (r, v) in picture(self.pipe).into_iter().zip(values) {
             s.set(r, v);
         }
+        off(io);
+        blank();
         restore(io, &s).inspect_err(|_| {
             let _ = restore(io, &before);
         })
@@ -539,7 +543,13 @@ mod tests {
         let before = state(&c);
         let p = panel(&c).unwrap();
         assert_eq!((p.width, p.height, p.pitch(), p.is_native(&c)), (1600, 900, 6400, false));
-        p.show(&c, true).unwrap();
+        // The picture is emptied once, where nobody sees it.
+        let dark = core::cell::Cell::new(0);
+        let blank = || {
+            assert!(!lit(&c) && c.get(PP_CONTROL) & PP_TARGET_ON == 0 && c.get(DSPCNTR + STEP) & ON == 0);
+            dark.set(dark.get() + 1);
+        };
+        p.show(&c, true, blank).unwrap();
         assert!(p.is_native(&c));
         assert_eq!((c.get(PFIT_CONTROL), c.get(PLANE[1] + STEP)), (0, 6400));
         assert_eq!(c.get(PLANE[3] + STEP), 899 << 16 | 1599);
@@ -549,7 +559,8 @@ mod tests {
         c.cut_power();
         restore(&c, &s).unwrap();
         assert!(p.is_native(&c));
-        p.show(&c, false).unwrap();
+        p.show(&c, false, blank).unwrap();
+        assert_eq!(dark.get(), 2);
         same(&c, &before);
         quiet(&c);
     }
