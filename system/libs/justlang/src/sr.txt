@@ -8107,3 +8107,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 није могуће сачувати {}: {}
+
+Motore di ricerca
+Претраживач
+
+Per le parole scritte nella barra degli indirizzi di Point
+За речи уписане у траку за адресу у Point-у

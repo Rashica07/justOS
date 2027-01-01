@@ -8145,3 +8145,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 не вдається зберегти {}: {}
+
+Motore di ricerca
+Пошукова система
+
+Per le parole scritte nella barra degli indirizzi di Point
+Для слів, введених в адресному рядку Point

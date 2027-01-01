@@ -8107,3 +8107,9 @@ failiarhiiv on rikutud
 
 non riesco a salvare {}: {}
 ei saa salvestada {}: {}
+
+Motore di ricerca
+Otsingumootor
+
+Per le parole scritte nella barra degli indirizzi di Point
+Pointi aadressiribale kirjutatud sõnade jaoks

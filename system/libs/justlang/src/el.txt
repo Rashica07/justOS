@@ -8145,3 +8145,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 αδύνατη η αποθήκευση του {}: {}
+
+Motore di ricerca
+Μηχανή αναζήτησης
+
+Per le parole scritte nella barra degli indirizzi di Point
+Για λέξεις που γράφονται στη γραμμή διευθύνσεων του Point

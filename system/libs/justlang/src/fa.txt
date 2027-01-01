@@ -8107,3 +8107,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 ذخیرهٔ {} ممکن نیست: {}
+
+Motore di ricerca
+موتور جستجو
+
+Per le parole scritte nella barra degli indirizzi di Point
+برای واژه‌هایی که در نوار نشانی Point نوشته می‌شوند

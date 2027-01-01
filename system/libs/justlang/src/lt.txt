@@ -8145,3 +8145,9 @@ failų archyvas sugadintas
 
 non riesco a salvare {}: {}
 nepavyksta įrašyti {}: {}
+
+Motore di ricerca
+Paieškos sistema
+
+Per le parole scritte nella barra degli indirizzi di Point
+Žodžiams, įrašytiems „Point“ adreso juostoje

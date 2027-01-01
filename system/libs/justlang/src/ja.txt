@@ -7937,3 +7937,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 {}を保存できません: {}
+
+Motore di ricerca
+検索エンジン
+
+Per le parole scritte nella barra degli indirizzi di Point
+Point のアドレスバーに入力した言葉に使います

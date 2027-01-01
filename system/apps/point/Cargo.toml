@@ -26,6 +26,7 @@ justjson.workspace = true
 justhttp.workspace = true
 justzip.workspace = true
 justlang.workspace = true
+justshell.workspace = true
 
 [lints]
 workspace = true

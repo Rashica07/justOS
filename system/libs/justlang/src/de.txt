@@ -7912,3 +7912,8 @@ das Dateiarchiv ist beschädigt
 non riesco a salvare {}: {}
 {} kann nicht gespeichert werden: {}
 
+Motore di ricerca
+Suchmaschine
+
+Per le parole scritte nella barra degli indirizzi di Point
+Für Wörter in der Adressleiste von Point

@@ -7937,3 +7937,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 לא ניתן לשמור את {}: {}
+
+Motore di ricerca
+מנוע חיפוש
+
+Per le parole scritte nella barra degli indirizzi di Point
+למילים שנכתבות בשורת הכתובת של Point

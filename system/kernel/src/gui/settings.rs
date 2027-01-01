@@ -109,6 +109,8 @@ pub struct Settings {
     pub language: justlang::Lang,
     /// What websites take this computer for ([`justshell::webid::NAMES`]).
     pub web_as: usize,
+    /// The search engine ([`justshell::webid::SEARCH`]).
+    pub search: usize,
 }
 
 impl Default for Settings {
@@ -157,6 +159,7 @@ impl Default for Settings {
             features: String::new(),
             language: justlang::Lang::En,
             web_as: 0,
+            search: 0,
         }
     }
 }
@@ -287,6 +290,7 @@ fn load() -> Settings {
             "bar" => s.bar_autohide = v == "autohide",
             "profiles" => s.profiles = v.split(',').map(str::trim).filter(|p| !p.is_empty()).map(String::from).collect(),
             "web-as" => s.web_as = justshell::webid::index(v),
+            "search" => s.search = justshell::webid::engine(v),
             "features" => s.features = String::from(v),
             "language" => language = justlang::Lang::from_code(v),
             k if k.starts_with("open-") => s.open_with.push((String::from(&k[5..]), String::from(v.trim()))),
@@ -321,6 +325,7 @@ pub fn get() -> Settings {
         if s.web_as != 0 {
             tell_browsers(s.web_as);
         }
+        tell_search(s.search);
         apply(&s);
         *cur = Some(s);
     }
@@ -335,6 +340,17 @@ fn web_key(i: usize) -> &'static str {
 /// Point's `User-Agent`.
 pub fn point_agent() -> String {
     justshell::webid::point(web_key(get().web_as))
+}
+
+/// Tells Point the search engine.
+fn tell_search(engine: usize) {
+    let key = justshell::webid::SEARCH[engine].0;
+    let Ok(p) = fs::abs(justshell::webid::SEARCH_FILE) else { return };
+    if fs::read_file(&p).map_or(engine != 0, |had| had != key.as_bytes()) {
+        if let Err(e) = fs::write_file(&p, key.as_bytes()) {
+            crate::warn!("gui", "cannot write {p}: {e}");
+        }
+    }
 }
 
 /// Writes what the Linux browsers read when they start: Firefox its
@@ -363,8 +379,11 @@ fn tell_browsers(web_as: usize) {
 pub fn update(f: impl FnOnce(&mut Settings)) {
     let _guard = UPDATE_LOCK.lock();
     let mut s = get();
-    let web_as = s.web_as;
+    let (web_as, search) = (s.web_as, s.search);
     f(&mut s);
+    if s.search != search {
+        tell_search(s.search);
+    }
     if s.web_as != web_as {
         tell_browsers(s.web_as);
     }
@@ -452,6 +471,9 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     if s.web_as != 0 {
         text.push_str(&format!("web-as={}\n", web_key(s.web_as)));
+    }
+    if s.search != 0 {
+        text.push_str(&format!("search={}\n", justshell::webid::SEARCH[s.search].0));
     }
     if !s.features.is_empty() {
         text.push_str(&format!("features={}\n", clean(&s.features)));

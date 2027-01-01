@@ -8107,3 +8107,9 @@ failu arhīvs ir bojāts
 
 non riesco a salvare {}: {}
 neizdodas saglabāt {}: {}
+
+Motore di ricerca
+Meklētājprogramma
+
+Per le parole scritte nella barra degli indirizzi di Point
+Vārdiem, kas ierakstīti Point adreses joslā

@@ -38,7 +38,6 @@ use tab::{Act, How, Tab};
 
 justrt::main!(main);
 
-const SEARCH: &str = "https://html.duckduckgo.com/html/?q=";
 const MAX_TABS: usize = 8;
 const BAR: i32 = 48;
 const STRIP: i32 = 36;
@@ -82,7 +81,7 @@ fn address(typed: &str) -> String {
         let plain = name == "localhost" || name.chars().all(|c| c.is_ascii_digit() || c == '.');
         return format!("{}://{t}", if plain { "http" } else { "https" });
     }
-    let mut out = String::from(SEARCH);
+    let mut out = String::from(pages::engine().2);
     for b in t.bytes() {
         match b {
             b' ' => out.push('+'),
@@ -680,7 +679,7 @@ impl App {
             return;
         }
         let mut seen: Vec<&str> = Vec::new();
-        let mut items = vec![Item { text: l.string(), icon: icon(if address(&typed).starts_with(SEARCH) { "search" } else { "globe" }), pick: Pick::Go(address(&l.string())) }];
+        let mut items = vec![Item { text: l.string(), icon: icon(if address(&typed).starts_with(pages::engine().2) { "search" } else { "globe" }), pick: Pick::Go(address(&l.string())) }];
         // Those whose address begins so, before those that hold it.
         for begins in [true, false] {
             for (marked, p) in self.store.bookmarks.iter().map(|p| (true, p)).chain(self.store.history.iter().map(|p| (false, p))) {

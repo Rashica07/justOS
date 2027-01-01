@@ -8107,3 +8107,9 @@ filarkivet är skadat
 
 non riesco a salvare {}: {}
 kan inte spara {}: {}
+
+Motore di ricerca
+Sökmotor
+
+Per le parole scritte nella barra degli indirizzi di Point
+För ord som skrivs i adressfältet i Point

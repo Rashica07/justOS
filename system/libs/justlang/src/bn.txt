@@ -7937,3 +7937,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 {} 􀏰􀎙􀑸􀑎 􀎔􀎨 􀏈􀐀 􀏭: {}
+
+Motore di ricerca
+সার্চ ইঞ্জিন
+
+Per le parole scritte nella barra degli indirizzi di Point
+Point-এর ঠিকানা বারে লেখা শব্দের জন্য

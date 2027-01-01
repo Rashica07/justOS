@@ -8107,3 +8107,9 @@ el archivo comprimido está dañado
 
 non riesco a salvare {}: {}
 no se puede guardar {}: {}
+
+Motore di ricerca
+Buscador
+
+Per le parole scritte nella barra degli indirizzi di Point
+Para las palabras escritas en la barra de direcciones de Point

@@ -8107,3 +8107,9 @@ tiedostoarkisto on vioittunut
 
 non riesco a salvare {}: {}
 tiedoston {} tallennus ei onnistu: {}
+
+Motore di ricerca
+Hakukone
+
+Per le parole scritte nella barra degli indirizzi di Point
+Pointin osoiteriville kirjoitetuille sanoille

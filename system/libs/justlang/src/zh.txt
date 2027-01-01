@@ -7937,3 +7937,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 无法保存 {}：{}
+
+Motore di ricerca
+搜索引擎
+
+Per le parole scritte nella barra degli indirizzi di Point
+用于在 Point 地址栏输入的词语

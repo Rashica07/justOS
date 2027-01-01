@@ -8,6 +8,23 @@ use alloc::string::String;
 /// one's: download pages then offer programs that Wine may run.
 pub const NAMES: [(&str, &str); 4] = [("windows", "Windows"), ("mac", "Mac"), ("linux", "Linux"), ("android", "Android")];
 
+/// The search engines: key, name and address, up to the words.
+pub const SEARCH: [(&str, &str, &str); 5] = [
+    ("duckduckgo", "DuckDuckGo", "https://html.duckduckgo.com/html/?q="),
+    ("google", "Google", "https://www.google.com/search?q="),
+    ("bing", "Bing", "https://www.bing.com/search?q="),
+    ("ecosia", "Ecosia", "https://www.ecosia.org/search?q="),
+    ("brave", "Brave", "https://search.brave.com/search?q="),
+];
+
+/// Where the settings leave the key of the one chosen, for Point to read.
+pub const SEARCH_FILE: &str = "sys:/system/gui/search";
+
+/// Where a key is in [`SEARCH`] (an unknown one: the first).
+pub fn engine(key: &str) -> usize {
+    SEARCH.iter().position(|s| s.0 == key.trim()).unwrap_or(0)
+}
+
 /// Where a name is in [`NAMES`] (an unknown one: Windows).
 pub fn index(key: &str) -> usize {
     NAMES.iter().position(|(k, _)| *k == key).unwrap_or(0)

@@ -8107,3 +8107,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 не може да се запише {}: {}
+
+Motore di ricerca
+Търсачка
+
+Per le parole scritte nella barra degli indirizzi di Point
+За думите, написани в адресната лента на Point

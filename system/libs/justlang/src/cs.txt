@@ -8145,3 +8145,9 @@ archiv souborů je poškozený
 
 non riesco a salvare {}: {}
 nelze uložit {}: {}
+
+Motore di ricerca
+Vyhledávač
+
+Per le parole scritte nella barra degli indirizzi di Point
+Pro slova napsaná v adresním řádku Pointu

@@ -8107,3 +8107,9 @@ arhiv datotek je poškodovan
 
 non riesco a salvare {}: {}
 ni mogoče shraniti {}: {}
+
+Motore di ricerca
+Iskalnik
+
+Per le parole scritte nella barra degli indirizzi di Point
+Za besede, vpisane v naslovno vrstico Pointa

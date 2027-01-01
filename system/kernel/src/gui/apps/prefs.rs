@@ -442,6 +442,7 @@ enum Ctl {
     Bar,
     /// What websites take this computer for.
     WebAs,
+    Search,
     /// The address from DHCP (on) or by hand.
     IpAuto,
     /// Field `i` of the address by hand and "Salva".
@@ -1289,7 +1290,8 @@ impl Prefs {
                     })
                     .collect();
                 let web = row("I siti vedono questo PC come", "Dal prossimo avvio del browser", Ctl::WebAs);
-                vec![card(rows), card(vec![web])]
+                let search = row("Motore di ricerca", "Per le parole scritte nella barra degli indirizzi di Point", Ctl::Search);
+                vec![card(rows), card(vec![search, web])]
             }
             Section::Bluetooth => self.bt_cards(),
             Section::Keyboard => vec![card(vec![row(L_LAYOUT, "Le lettere e i simboli dei tasti", Ctl::Layout)])],
@@ -1564,6 +1566,7 @@ impl Prefs {
             ),
             Ctl::Theme => (vec!["Scuro", "Chiaro", "Automatico"], if s.auto_theme { 2 } else { s.light as usize }),
             Ctl::BootIntro => (vec!["Classico", "Notte", "Minimale", "Logo"], (s.boot_intro as usize).min(3)),
+            Ctl::Search => (justshell::webid::SEARCH.iter().map(|n| n.1).collect(), s.search),
             Ctl::WebAs => (justshell::webid::NAMES.iter().map(|n| n.1).collect(), s.web_as),
             Ctl::Bar => (vec!["Sempre visibile", "Si nasconde"], usize::from(s.bar_autohide)),
             Ctl::OpenKind(i) => {
@@ -1631,7 +1634,7 @@ impl Prefs {
             }
             Ctl::Volume => (inner.min(300), 26),
             Ctl::Accent => (ACCENTS.len() as i32 * (DOT + DOT_GAP) - DOT_GAP, DOT + 8),
-            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Search | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
             Ctl::Go(..) => (CHEVRON, CHEVRON),
             Ctl::WifiState => {
                 let connected = self.wifi.as_ref().is_some_and(|s| s.state != justwifi::sta::State::Idle);
@@ -1776,7 +1779,7 @@ impl Prefs {
             Ctl::Monitors => monitor_tiles(r).iter().map(|t| t.1).collect(),
             Ctl::Volume => vec![volume_bar(r).grow(8)],
             Ctl::Accent => (0..ACCENTS.len() as i32).map(|i| Rect::new(r.x + i * (DOT + DOT_GAP), r.y + (r.h - DOT) / 2, DOT, DOT)).collect(),
-            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Search | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
             Ctl::Wallpapers => {
                 let (sh, _) = text::metrics(Font::Small);
                 let (cols, tw, th) = thumb_grid(r.w);
@@ -2155,7 +2158,7 @@ impl Prefs {
                 ui::kit().icon(c, icon, 18, r.x, r.y + (r.h - 18) / 2, ui::text_dim());
                 ui::slider(c, volume_bar(r), v * 10);
             }
-            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => {
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::DisplayOffBat | Ctl::DisplayOffAc | Ctl::SleepAfterBat | Ctl::SleepAfterAc | Ctl::Fluidity | Ctl::Theme | Ctl::BootIntro | Ctl::Bar | Ctl::WebAs | Ctl::Search | Ctl::Lens | Ctl::OpenKind(_) => {
                 let (labels, sel) = Self::choices(&p.row.ctl);
                 ui::segmented(c, r, &labels, sel);
             }
@@ -2607,6 +2610,7 @@ impl Prefs {
             Ctl::DisplayOffAc => settings::update(|s| s.display_off_ac = DISPLAY_OFF[k].0),
             Ctl::SleepAfterBat => settings::update(|s| s.sleep_after_battery = SLEEP_AFTER[k].0),
             Ctl::SleepAfterAc => settings::update(|s| s.sleep_after_ac = SLEEP_AFTER[k].0),
+            Ctl::Search => settings::update(|s| s.search = k),
             Ctl::WebAs => settings::update(|s| s.web_as = k),
             Ctl::Bar => settings::update(|s| s.bar_autohide = k == 1),
             // Every window is drawn again in the new theme.

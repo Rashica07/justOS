@@ -8145,3 +8145,9 @@ archiwum plików jest uszkodzone
 
 non riesco a salvare {}: {}
 nie można zapisać {}: {}
+
+Motore di ricerca
+Wyszukiwarka
+
+Per le parole scritte nella barra degli indirizzi di Point
+Dla słów wpisanych w pasku adresu Pointa

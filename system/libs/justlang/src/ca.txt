@@ -8107,3 +8107,9 @@ l'arxiu de fitxers està malmès
 
 non riesco a salvare {}: {}
 no es pot desar {}: {}
+
+Motore di ricerca
+Motor de cerca
+
+Per le parole scritte nella barra degli indirizzi di Point
+Per a les paraules escrites a la barra d'adreces de Point

@@ -85,6 +85,12 @@ pub fn bookmarks(store: &Store) -> String {
     whole("Segnalibri", &format!("<h1>{}</h1>{b}", tr("Segnalibri")))
 }
 
+/// The search engine chosen in the system's settings: key, name, address.
+pub fn engine() -> (&'static str, &'static str, &'static str) {
+    use justshell::webid::{engine, SEARCH, SEARCH_FILE};
+    SEARCH[justrt::fs::read_to_string(SEARCH_FILE).map_or(0, |k| engine(&k))]
+}
+
 pub fn settings(store: &Store) -> String {
     let row = |what: &str, on: bool, name: &str, about: &str| {
         format!("<a class=row href=\"{OWN}{what}\"><span class=g><span class=t>{}</span><span class=u>{}</span></span><span class=\"sw{}\"><i></i></span></a>", escape(&tr(name)), escape(&tr(about)), if on { " on" } else { "" })
@@ -96,6 +102,7 @@ pub fn settings(store: &Store) -> String {
         b.push_str(&row(&format!("extension/{i}"), e.on, if i == 0 { "Blocco della pubblicità" } else { &e.name }, &e.about));
     }
     b.push_str(&format!("</div><h2>{}</h2><a class=b href=\"{OWN}forget\">{}</a><a class=b href=\"{OWN}clear\">{}</a>", tr("Dati"), tr("Cancella cookie, dati dei siti e cache"), tr("Cancella la cronologia")));
+    b.push_str(&format!("<h2>{}</h2><p class=u>{} ({})</p>", tr("Motore di ricerca"), engine().1, tr("Impostazioni")));
     b.push_str(&format!("<p class=u style=\"white-space:normal\">{}</p>", tr("Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.")));
     whole("Impostazioni", &b)
 }

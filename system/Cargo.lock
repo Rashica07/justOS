@@ -672,6 +672,7 @@ dependencies = [
  "justmedia",
  "justpage",
  "justrt",
+ "justshell",
  "justtls",
  "justui",
  "justzip",

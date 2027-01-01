@@ -8107,3 +8107,9 @@ kho nén tệp bị hỏng
 
 non riesco a salvare {}: {}
 không lưu được {}: {}
+
+Motore di ricerca
+Công cụ tìm kiếm
+
+Per le parole scritte nella barra degli indirizzi di Point
+Cho các từ được nhập vào thanh địa chỉ của Point

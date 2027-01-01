@@ -8052,3 +8052,8 @@ the file archive is damaged
 non riesco a salvare {}: {}
 cannot save {}: {}
 
+Motore di ricerca
+Search engine
+
+Per le parole scritte nella barra degli indirizzi di Point
+For words typed in Point's address bar

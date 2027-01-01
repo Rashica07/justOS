@@ -8107,3 +8107,9 @@ a fájlarchívum sérült
 
 non riesco a salvare {}: {}
 nem menthető: {}: {}
+
+Motore di ricerca
+Keresőmotor
+
+Per le parole scritte nella barra degli indirizzi di Point
+A Point címsorába írt szavakhoz

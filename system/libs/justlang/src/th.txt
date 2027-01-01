@@ -7937,3 +7937,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 􀀃􀀷􀁿􀀗 {} 􀀀􀁉􀀀􀀮: {}
+
+Motore di ricerca
+เครื่องมือค้นหา
+
+Per le parole scritte nella barra degli indirizzi di Point
+สำหรับคำที่พิมพ์ในแถบที่อยู่ของ Point

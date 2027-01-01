@@ -8107,3 +8107,9 @@ filarkivet er beskadiget
 
 non riesco a salvare {}: {}
 kan ikke gemme {}: {}
+
+Motore di ricerca
+Søgemaskine
+
+Per le parole scritte nella barra degli indirizzi di Point
+Til ord skrevet i adresselinjen i Point

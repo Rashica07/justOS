@@ -8107,3 +8107,9 @@ arsip file rusak
 
 non riesco a salvare {}: {}
 tidak bisa menyimpan {}: {}
+
+Motore di ricerca
+Mesin pencari
+
+Per le parole scritte nella barra degli indirizzi di Point
+Untuk kata yang ditulis di bilah alamat Point

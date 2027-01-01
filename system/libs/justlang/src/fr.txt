@@ -8107,3 +8107,9 @@ l'archive des fichiers est endommagée
 
 non riesco a salvare {}: {}
 impossible d'enregistrer {} : {}
+
+Motore di ricerca
+Moteur de recherche
+
+Per le parole scritte nella barra degli indirizzi di Point
+Pour les mots saisis dans la barre d'adresse de Point

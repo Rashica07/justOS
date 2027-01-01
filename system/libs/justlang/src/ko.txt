@@ -7937,3 +7937,9 @@ l'archivio dei file è danneggiato
 
 non riesco a salvare {}: {}
 {}을(를) 저장할 수 없음: {}
+
+Motore di ricerca
+검색 엔진
+
+Per le parole scritte nella barra degli indirizzi di Point
+Point 주소창에 입력한 단어에 사용

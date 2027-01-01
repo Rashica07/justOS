@@ -8107,3 +8107,9 @@ dosya arşivi bozuk
 
 non riesco a salvare {}: {}
 {} kaydedilemiyor: {}
+
+Motore di ricerca
+Arama motoru
+
+Per le parole scritte nella barra degli indirizzi di Point
+Point'in adres çubuğuna yazılan sözcükler için

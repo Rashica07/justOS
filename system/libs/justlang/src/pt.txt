@@ -6446,3 +6446,8 @@ o arquivo de ficheiros está danificado
 non riesco a salvare {}: {}
 não é possível guardar {}: {}
 
+Motore di ricerca
+Motor de busca
+
+Per le parole scritte nella barra degli indirizzi di Point
+Para as palavras escritas na barra de endereços do Point
