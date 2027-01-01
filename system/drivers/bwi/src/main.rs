@@ -10,9 +10,9 @@
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
-    CORE_80211, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_CLKCTLST,
-    SSB_CLKCTLST_FORCEALP, SSB_CLKCTLST_FORCEHT, SSB_CLKCTLST_HAVEHT, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN,
-    SSB_TMSLOW_80211_PHY_RESET,
+    CC_CAPABILITIES, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO,
+    SSB_CLKCTLST, SSB_CLKCTLST_FORCEALP, SSB_CLKCTLST_FORCEHT, SSB_CLKCTLST_HAVEHT, SSB_ENUM_BASE, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE,
+    SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -110,6 +110,38 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     if let Some(core) = dot11 {
+        // Request ALP + HT fast clock on ChipCommon (0x18000000), not the 802.11 core.
+        io.set_window(SSB_ENUM_BASE);
+        let cc_caps = io.read32(CC_CAPABILITIES);
+        let cc_gpio_in = io.read32(0x0060);
+        let cc_gpio_out = io.read32(0x0064);
+        let cc_clk_before = io.read32(SSB_CLKCTLST);
+        if cc_clk_before != u32::MAX {
+            io.write32(SSB_CLKCTLST, cc_clk_before | SSB_CLKCTLST_FORCEALP | SSB_CLKCTLST_FORCEHT);
+            for _ in 0..10 {
+                if io.read32(SSB_CLKCTLST) & SSB_CLKCTLST_HAVEHT != 0 {
+                    break;
+                }
+                io.delay_us(1000);
+            }
+        }
+        let cc_clk_after = io.read32(SSB_CLKCTLST);
+        let pcie_tmslow = if let Some(pcie) = bp.find(CORE_PCIE) {
+            io.set_window(pcie.base);
+            io.read32(SSB_TMSLOW)
+        } else {
+            0
+        };
+        justdrv::info!(
+            "stage 4b: cc_caps={:#010x} gpio_in={:#010x} gpio_out={:#010x} cc_clk={:#010x}->{:#010x} pcie_tmslow={:#010x}",
+            cc_caps,
+            cc_gpio_in,
+            cc_gpio_out,
+            cc_clk_before,
+            cc_clk_after,
+            pcie_tmslow
+        );
+
         // Enable 802.11 core in G-mode with PHY clock on and pulse PHY reset high then low.
         ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_GMODE | SSB_TMSLOW_80211_PHY_CLKEN | SSB_TMSLOW_80211_PHY_RESET);
         io.delay_us(50);
@@ -123,19 +155,6 @@ fn probe(dev: &DeviceInfo) -> Status {
         let win_rb = pci.read32(PCI_BAR0_WIN);
         let tmslow_rb = io.read32(SSB_TMSLOW);
 
-        // Request ALP + HT fast clock before touching MAC/PHY registers.
-        let clk_before = io.read32(SSB_CLKCTLST);
-        if clk_before != u32::MAX {
-            io.write32(SSB_CLKCTLST, clk_before | SSB_CLKCTLST_FORCEALP | SSB_CLKCTLST_FORCEHT);
-            for _ in 0..10 {
-                if io.read32(SSB_CLKCTLST) & SSB_CLKCTLST_HAVEHT != 0 {
-                    break;
-                }
-                io.delay_us(1000);
-            }
-        }
-        let clk_after = io.read32(SSB_CLKCTLST);
-
         // Enable G-PHY mode in MAC_CTL before reading PHY_VER / RADIO registers.
         let mac_ctl = io.read32(MAC_CTL);
         if mac_ctl != u32::MAX {
@@ -146,19 +165,32 @@ fn probe(dev: &DeviceInfo) -> Status {
 
         let phy_info = phy::probe(&io);
         justdrv::info!(
-            "stage 5: 802.11 core rev {} enabled={}, win={:#010x}, tmslow={:#010x}, clk={:#010x}->{:#010x}, mac_ctl={:#010x}, phy_ver={:#06x}, PHY type={} rev={}, Radio {:04x} rev {}",
+            "stage 5: 802.11 core rev {} enabled={}, win={:#010x}, tmslow={:#010x}, mac_ctl={:#010x}, phy_ver={:#06x}, PHY type={} rev={}, Radio {:04x} rev {}",
             core.rev,
             ssb::core_is_enabled(&io, core.base),
             win_rb,
             tmslow_rb,
-            clk_before,
-            clk_after,
             mac_ctl_rb,
             phy_ver_raw,
             phy_info.phy_type,
             phy_info.phy_rev,
             phy_info.radio_id,
             phy_info.radio_rev
+        );
+        justdrv::info!(
+            "stage 5b: dump [000]={:#010x} [020]={:#010x} [120]={:#010x} [158]={:#010x} [160]={:#010x} [380]={:#010x} [3c0]={:#010x} [3e0]={:#010x} [3f4]={:#010x} [3f8]={:#010x} [498]={:#010x} [f90]={:#010x}",
+            io.read32(0x0000),
+            io.read32(0x0020),
+            io.read32(0x0120),
+            io.read32(0x0158),
+            io.read32(0x0160),
+            io.read32(0x0380),
+            io.read32(0x03c0),
+            io.read32(0x03e0),
+            io.read32(0x03f4),
+            io.read32(0x03f8),
+            io.read32(0x0498),
+            io.read32(0x0f90)
         );
     }
 
