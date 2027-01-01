@@ -2,20 +2,30 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
-## justOS 1.0 beta
+## justOS 1.2 beta
 
-La prima beta della 1.0. justOS si installa su un PC vero e ha la sua scrivania, i file, il Wi-Fi, l'audio, il Negozio, il browser Point, le app Android, i programmi Linux e, installando Wine dal Negozio, molti di quelli Windows. Si aggiorna da solo, con la versione di prima sempre pronta se qualcosa non va.
+Point apre molti più siti, e il Negozio ha un catalogo vero.
 
-Ha tutto quello che c'è nella 0.27.0 (qui sotto): anche le 40 lingue e l'avvio dalle chiavette che si bloccavano. In più justOS distingue una beta dalla versione definitiva: quando uscirà la 1.0, sarà proposta anche a chi ha la beta.
+### Novità
 
-### È una beta
+- **Point (il browser)**: Google funziona, con i risultati e i siti collegati. Molti siti che restavano bianchi o rotti ora si vedono: pagine fatte di componenti (`shadow DOM`, `::part`), query dei contenitori, `clip-path`, pagine che usano vecchie librerie JavaScript. Cambiare una pagina già aperta è più veloce.
+- **Motore di ricerca**: si sceglie in *Impostazioni*.
+- **Negozio**: oltre alle app scelte ci sono circa duemila programmi, dal catalogo ufficiale di Debian, con descrizioni nella tua lingua, immagini e licenza. Le icone si scaricano quando servono, non sono più dentro justOS. C'è la nuova categoria *Istruzione*.
+- **Pacchetti .deb**: se un pacchetto chiede una versione più nuova di un componente già installato, justOS lo aggiorna insieme invece di fermarsi.
 
-- L'abbiamo usata per lo più in macchina virtuale; il PC vero su cui la proviamo di più è un Dell Inspiron 1750. Molti driver, soprattutto di schede video e Wi-Fi recenti, sono scritti ma non ancora provati sull'hardware.
-- In Point mancano WebGL, WebAssembly e i video WebM: alcuni siti non funzionano. Nel Negozio ci sono altri browser.
-- La sospensione non parte se un dispositivo non sa riaccendersi da solo.
-- **Fai una copia dei tuoi file prima di installarla**, e se qualcosa non va [scrivicelo](https://github.com/justapps-it/justOS/issues).
+### Da sapere
+
+- **È una beta**: l'abbiamo usata per lo più in macchina virtuale; il PC vero su cui la proviamo di più è un Dell Inspiron 1750. Molti driver, soprattutto di schede video e Wi-Fi recenti, sono scritti ma non ancora provati sull'hardware. **Fai una copia dei tuoi file prima di installarla.**
+- In Point mancano WebGL, WebAssembly e i video WebM: alcuni siti non funzionano ancora.
+- Stare nel catalogo di Debian non vuol dire che un programma sia stato provato su justOS: alcuni non partiranno. Steam, che è a 32 bit, no.
+- Alcune icone e immagini del catalogo sono in un formato (JPEG XL) che justOS non legge: al loro posto c'è una tessera con le iniziali.
+- Se qualcosa non va, [scrivicelo](https://github.com/justapps-it/justOS/issues).
 
 Dalla 0.24 in poi si aggiorna con *Installa* in *Info sistema*.
+
+## justOS 1.0 beta
+
+La prima beta della 1.0: le 40 lingue, l'avvio dalle chiavette che si bloccavano, e justOS che distingue una beta dalla versione definitiva.
 
 ## Novità della 0.27.0
 

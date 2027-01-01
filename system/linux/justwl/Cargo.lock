@@ -4,11 +4,11 @@ version = 4
 
 [[package]]
 name = "justdk"
-version = "1.0.0-beta"
+version = "1.2.0-beta"
 
 [[package]]
 name = "justgfx"
-version = "1.0.0-beta"
+version = "1.2.0-beta"
 dependencies = [
  "justlang",
  "justmath",
@@ -16,18 +16,18 @@ dependencies = [
 
 [[package]]
 name = "justlang"
-version = "1.0.0-beta"
+version = "1.2.0-beta"
 dependencies = [
  "justzip",
 ]
 
 [[package]]
 name = "justmath"
-version = "1.0.0-beta"
+version = "1.2.0-beta"
 
 [[package]]
 name = "justwl"
-version = "1.0.0-beta"
+version = "1.2.0-beta"
 dependencies = [
  "justdk",
  "justgfx",
@@ -35,4 +35,4 @@ dependencies = [
 
 [[package]]
 name = "justzip"
-version = "1.0.0-beta"
+version = "1.2.0-beta"

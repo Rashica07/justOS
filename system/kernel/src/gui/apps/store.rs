@@ -1302,9 +1302,10 @@ impl Store {
             ct.y + 102,
             &text::fit(
                 Font::Body,
-                &match it {
-                    Item::Remote(a) if !a.size.is_empty() => format!("{} · {} · {}", it.developer(), it.category(), a.size),
-                    _ => format!("{} · {}", it.developer(), it.category()),
+                &{
+                    let category = justlang::tr(&it.category()).into_owned();
+                    let size = if let Item::Remote(a) = it { a.size.clone() } else { String::new() };
+                    [it.developer().to_string(), category, size].into_iter().filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" · ")
                 },
                 ct.w - 300,
             ),

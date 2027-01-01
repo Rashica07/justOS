@@ -11,7 +11,7 @@ on:
       tag:
         description: "Tag of the release (made on the chosen branch if it does not exist)"
         required: true
-        default: "v1.0.0-beta"
+        default: "v1.2.0-beta"
       at:
         description: "When it comes out, within 5 hours and a half (2027-01-01T00:00:00+01:00); empty: at once"
         default: ""

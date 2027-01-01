@@ -3,7 +3,7 @@
 # bare metal.
 [package]
 name = "justwl"
-version = "1.0.0-beta"
+version = "1.2.0-beta"
 edition = "2021"
 publish = false
 authors = ["Matthias Peterlini"]
