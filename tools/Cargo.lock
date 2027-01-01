@@ -4,19 +4,19 @@ version = 4
 
 [[package]]
 name = "justdk"
-version = "1.1.0-beta"
+version = "1.0.0-beta.1"
 
 [[package]]
 name = "justfs"
-version = "1.1.0-beta"
+version = "1.0.0-beta.1"
 
 [[package]]
 name = "justjson"
-version = "1.1.0-beta"
+version = "1.0.0-beta.1"
 
 [[package]]
 name = "justtls"
-version = "1.1.0-beta"
+version = "1.0.0-beta.1"
 
 [[package]]
 name = "justtool"
@@ -31,4 +31,4 @@ dependencies = [
 
 [[package]]
 name = "justzip"
-version = "1.1.0-beta"
+version = "1.0.0-beta.1"
