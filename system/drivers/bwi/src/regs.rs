@@ -28,6 +28,14 @@ pub const SSB_TMSLOW_80211_PHY_CLKEN: u32 = 0x0008_0000;
 pub const SSB_TMSLOW_80211_PHY_RESET: u32 = 0x0004_0000;
 /// Target State High register inside a core's configuration block.
 pub const SSB_TMSHIGH: u32 = 0x0F9C;
+/// ChipCommon system clock control register (rev >= 3, pre-PMU clock/PLL mode).
+pub const CC_SYSCLKCTL: u32 = 0x00C0;
+/// `CC_SYSCLKCTL`: enable idle low-power mode (clear for fast mode).
+pub const CC_SYSCLKCTL_IDLPEN: u32 = 0x0000_0001;
+/// `CC_SYSCLKCTL`: force PLL on (`ForcePLLOn`).
+pub const CC_SYSCLKCTL_PLLEN: u32 = 0x0000_0004;
+/// ChipCommon clock state status register (rev >= 3).
+pub const CC_CLKSTSTR: u32 = 0x00C4;
 /// Clock Control and Status register (PMU/PLL clock gating for the core).
 pub const SSB_CLKCTLST: u32 = 0x01E0;
 /// `SSB_CLKCTLST`: force ALP (low-power) clock request.

@@ -10,8 +10,8 @@
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
-    CC_CAPABILITIES, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_AWAKE, MAC_CTL_GMODE, MAC_CTL_HWPS, PCI_BAR0_WIN, RADIO_HWENABLED_HI,
-    RADIO_HWENABLED_LO, SSB_CLKCTLST, SSB_CLKCTLST_FORCEALP, SSB_CLKCTLST_FORCEHT, SSB_CLKCTLST_HAVEHT, SSB_ENUM_BASE, SSB_TMSLOW,
+    CC_CAPABILITIES, CC_CLKSTSTR, CC_SYSCLKCTL, CC_SYSCLKCTL_IDLPEN, CC_SYSCLKCTL_PLLEN, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL,
+    MAC_CTL_AWAKE, MAC_CTL_GMODE, MAC_CTL_HWPS, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_ENUM_BASE, SSB_TMSLOW,
     SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC,
 };
 use bwi_hw::ssb::Backplane;
@@ -110,22 +110,20 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     if let Some(core) = dot11 {
-        // Request ALP + HT fast clock on ChipCommon (0x18000000), not the 802.11 core.
+        // Power up ChipCommon rev 17 (pre-PMU, PCTL) fast clock via CC_SYSCLKCTL (0x00C0).
         io.set_window(SSB_ENUM_BASE);
         let cc_caps = io.read32(CC_CAPABILITIES);
         let cc_gpio_in = io.read32(0x0060);
         let cc_gpio_out = io.read32(0x0064);
-        let cc_clk_before = io.read32(SSB_CLKCTLST);
-        if cc_clk_before != u32::MAX {
-            io.write32(SSB_CLKCTLST, cc_clk_before | SSB_CLKCTLST_FORCEALP | SSB_CLKCTLST_FORCEHT);
-            for _ in 0..10 {
-                if io.read32(SSB_CLKCTLST) & SSB_CLKCTLST_HAVEHT != 0 {
-                    break;
-                }
-                io.delay_us(1000);
-            }
+        let cc_sysclk_before = io.read32(CC_SYSCLKCTL);
+        if cc_sysclk_before != u32::MAX {
+            let fast = (cc_sysclk_before & !CC_SYSCLKCTL_IDLPEN) | CC_SYSCLKCTL_PLLEN;
+            io.write32(CC_SYSCLKCTL, fast);
+            let _ = io.read32(CC_SYSCLKCTL);
+            io.delay_us(2000);
         }
-        let cc_clk_after = io.read32(SSB_CLKCTLST);
+        let cc_sysclk_after = io.read32(CC_SYSCLKCTL);
+        let cc_clkststr = io.read32(CC_CLKSTSTR);
         let pcie_tmslow = if let Some(pcie) = bp.find(CORE_PCIE) {
             io.set_window(pcie.base);
             io.read32(SSB_TMSLOW)
@@ -133,12 +131,13 @@ fn probe(dev: &DeviceInfo) -> Status {
             0
         };
         justdrv::info!(
-            "stage 4b: cc_caps={:#010x} gpio_in={:#010x} gpio_out={:#010x} cc_clk={:#010x}->{:#010x} pcie_tmslow={:#010x}",
+            "stage 4b: cc_caps={:#010x} gpio_in={:#010x} gpio_out={:#010x} sysclk={:#010x}->{:#010x} clkst={:#010x} pcie_tmslow={:#010x}",
             cc_caps,
             cc_gpio_in,
             cc_gpio_out,
-            cc_clk_before,
-            cc_clk_after,
+            cc_sysclk_before,
+            cc_sysclk_after,
+            cc_clkststr,
             pcie_tmslow
         );
 
