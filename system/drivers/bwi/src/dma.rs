@@ -101,9 +101,136 @@ impl RingCursor {
     }
 }
 
+/// Size of a Broadcom `b43` FW4 RX frame header preceding the 802.11 frame.
+pub const RX_HDR_FW4_LEN: usize = 30;
+/// Offset of the 802.11 frame inside a `b43` FW4 TX header buffer.
+pub const TX_HDR_FW4_LEN: usize = 104;
+
+/// Decoded metadata from a `b43` FW4 RX frame header (first 30 bytes of an RX buffer).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RxHeader {
+    pub frame_len: u16,
+    pub rssi_dbm: i8,
+    pub channel: u8,
+}
+
+impl RxHeader {
+    /// Parses the leading `RX_HDR_FW4_LEN` bytes of an RX DMA buffer.
+    pub fn parse(buf: &[u8]) -> Option<Self> {
+        let hdr = buf.get(..RX_HDR_FW4_LEN)?;
+        let frame_len = u16::from_le_bytes([hdr[0], hdr[1]]);
+        let rssi_raw = hdr[6];
+        let rssi_dbm = (rssi_raw as i16 - 95).clamp(-128, 0) as i8;
+        let chan_stat = u16::from_le_bytes([hdr[10], hdr[11]]);
+        let channel = ((chan_stat >> 3) & 0xFF) as u8;
+        Some(Self { frame_len, rssi_dbm, channel })
+    }
+}
+
+/// Returns the MMIO base offset for 32-bit DMA engine `engine`.
+pub const fn engine_base(engine: u32) -> u32 {
+    DMA32_BASE + engine * DMA32_STRIDE
+}
+
+/// Resets and enables a 32-bit DMA RX engine with ring base physical address `ring_phys`.
+pub fn enable_rx<T: crate::Io>(io: &T, engine: u32, ring_phys: u32) {
+    let base = engine_base(engine);
+    io.write32(base + DMA32_RXCTL, 0);
+    io.write32(base + DMA32_RXRING, ring_phys);
+    io.write32(base + DMA32_RXCTL, DMA_CTL_ENABLE | DMA_CTL_PARITY_DISABLE);
+}
+
+/// Resets and enables a 32-bit DMA TX engine with ring base physical address `ring_phys`.
+pub fn enable_tx<T: crate::Io>(io: &T, engine: u32, ring_phys: u32) {
+    let base = engine_base(engine);
+    io.write32(base + DMA32_TXCTL, 0);
+    io.write32(base + DMA32_TXRING, ring_phys);
+    io.write32(base + DMA32_TXCTL, DMA_CTL_ENABLE | DMA_CTL_PARITY_DISABLE);
+}
+
+/// Updates the TX producer index (byte offset past the last queued descriptor).
+pub fn kick_tx<T: crate::Io>(io: &T, engine: u32, byte_offset: u32) {
+    io.write32(engine_base(engine) + DMA32_TXINDEX, byte_offset);
+}
+
+/// Updates the RX consumer/replenish index (byte offset past the last posted descriptor).
+pub fn kick_rx<T: crate::Io>(io: &T, engine: u32, byte_offset: u32) {
+    io.write32(engine_base(engine) + DMA32_RXINDEX, byte_offset);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use core::cell::Cell;
+
+    struct FakeDmaIo {
+        rx_ctl: Cell<u32>,
+        rx_ring: Cell<u32>,
+        rx_idx: Cell<u32>,
+        tx_ctl: Cell<u32>,
+        tx_ring: Cell<u32>,
+        tx_idx: Cell<u32>,
+    }
+
+    impl crate::Io for FakeDmaIo {
+        fn read32(&self, _offset: u32) -> u32 {
+            0
+        }
+        fn read16(&self, _offset: u32) -> u16 {
+            0
+        }
+        fn write32(&self, offset: u32, val: u32) {
+            match offset {
+                o if o == DMA32_BASE + DMA32_RXCTL => self.rx_ctl.set(val),
+                o if o == DMA32_BASE + DMA32_RXRING => self.rx_ring.set(val),
+                o if o == DMA32_BASE + DMA32_RXINDEX => self.rx_idx.set(val),
+                o if o == DMA32_BASE + DMA32_TXCTL => self.tx_ctl.set(val),
+                o if o == DMA32_BASE + DMA32_TXRING => self.tx_ring.set(val),
+                o if o == DMA32_BASE + DMA32_TXINDEX => self.tx_idx.set(val),
+                _ => {}
+            }
+        }
+        fn write16(&self, _offset: u32, _val: u16) {}
+        fn set_window(&self, _addr: u32) {}
+        fn delay_us(&self, _us: u32) {}
+    }
+
+    #[test]
+    fn rx_header_should_decode_len_rssi_and_channel() {
+        let mut buf = [0u8; RX_HDR_FW4_LEN + 24];
+        buf[0..2].copy_from_slice(&128u16.to_le_bytes());
+        buf[6] = 40; // 40 - 95 = -55 dBm
+        buf[10..12].copy_from_slice(&(6u16 << 3).to_le_bytes());
+
+        let hdr = RxHeader::parse(&buf).expect("valid rx header");
+        assert_eq!(hdr.frame_len, 128);
+        assert_eq!(hdr.rssi_dbm, -55);
+        assert_eq!(hdr.channel, 6);
+        assert_eq!(RxHeader::parse(&buf[..10]), None);
+    }
+
+    #[test]
+    fn dma_enable_and_kick_should_program_engine_registers() {
+        let io = FakeDmaIo {
+            rx_ctl: Cell::new(0),
+            rx_ring: Cell::new(0),
+            rx_idx: Cell::new(0),
+            tx_ctl: Cell::new(0),
+            tx_ring: Cell::new(0),
+            tx_idx: Cell::new(0),
+        };
+        enable_rx(&io, 0, 0x0040_0000);
+        enable_tx(&io, 0, 0x0041_0000);
+        kick_rx(&io, 0, 64);
+        kick_tx(&io, 0, 16);
+
+        assert_eq!(io.rx_ring.get(), 0x0040_0000);
+        assert_eq!(io.rx_ctl.get(), DMA_CTL_ENABLE | DMA_CTL_PARITY_DISABLE);
+        assert_eq!(io.rx_idx.get(), 64);
+        assert_eq!(io.tx_ring.get(), 0x0041_0000);
+        assert_eq!(io.tx_ctl.get(), DMA_CTL_ENABLE | DMA_CTL_PARITY_DISABLE);
+        assert_eq!(io.tx_idx.get(), 16);
+    }
 
     #[test]
     fn desc32_should_encode_flags_and_length() {

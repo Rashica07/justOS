@@ -9,7 +9,7 @@
 
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
-use bwi_hw::regs::{CORE_80211, PCI_BAR0_WIN, SSB_TMSLOW_80211_PHY_CLKEN};
+use bwi_hw::regs::{CORE_80211, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, SSB_TMSLOW, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET};
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
 use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
@@ -106,15 +106,36 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     if let Some(core) = dot11 {
-        ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_PHY_CLKEN);
+        // Enable 802.11 core with PHY clock on and pulse PHY reset high then low.
+        ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_PHY_CLKEN | SSB_TMSLOW_80211_PHY_RESET);
+        io.delay_us(50);
+        let tmslow_on = io.read32(SSB_TMSLOW) & !SSB_TMSLOW_80211_PHY_RESET;
+        io.write32(SSB_TMSLOW, tmslow_on);
+        io.delay_us(50);
+
         // Switch BAR0 back to the 802.11 core before reading PHY/Radio registers
         // (sprom::read_and_parse leaves PCI_BAR0_WIN pointing at ChipCommon).
         io.set_window(core.base);
+        let win_rb = pci.read32(PCI_BAR0_WIN);
+        let tmslow_rb = io.read32(SSB_TMSLOW);
+
+        // Enable G-PHY mode in MAC_CTL before reading PHY_VER / RADIO registers.
+        let mac_ctl = io.read32(MAC_CTL);
+        if mac_ctl != u32::MAX {
+            io.write32(MAC_CTL, mac_ctl | MAC_CTL_GMODE);
+        }
+        let mac_ctl_rb = io.read32(MAC_CTL);
+        let phy_ver_raw = io.read16(phy::PHY_VER);
+
         let phy_info = phy::probe(&io);
         justdrv::info!(
-            "stage 5: 802.11 core rev {} enabled={}, PHY type={} rev={}, Radio {:04x} rev {}",
+            "stage 5: 802.11 core rev {} enabled={}, win={:#010x}, tmslow={:#010x}, mac_ctl={:#010x}, phy_ver={:#06x}, PHY type={} rev={}, Radio {:04x} rev {}",
             core.rev,
             ssb::core_is_enabled(&io, core.base),
+            win_rb,
+            tmslow_rb,
+            mac_ctl_rb,
+            phy_ver_raw,
             phy_info.phy_type,
             phy_info.phy_rev,
             phy_info.radio_id,

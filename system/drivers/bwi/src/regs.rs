@@ -35,6 +35,10 @@ pub const SSB_IDHIGH: u32 = 0x0FFC;
 
 /// 802.11 core MAC control register.
 pub const MAC_CTL: u32 = 0x0120;
+/// `MAC_CTL`: enable G-PHY / 802.11g mode.
+pub const MAC_CTL_GMODE: u32 = 0x8000_0000;
+/// `MAC_CTL`: enable MAC engine.
+pub const MAC_CTL_ENABLED: u32 = 0x0000_0001;
 /// 802.11 core MAC command register.
 pub const MAC_CMD: u32 = 0x0124;
 /// 802.11 core PSM object memory control (address/bank).
