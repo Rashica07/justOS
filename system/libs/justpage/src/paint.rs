@@ -553,7 +553,8 @@ impl Painter<'_> {
             }
         }
         let masked = s.mask != Img::None;
-        if turn.is_none() && (self.ghost || opacity >= 0.996 && !masked && s.filter.is_empty()) {
+        let cut = s.cut.clone().filter(|_| !(s.hidden_clip && s.out_of_flow()));
+        if turn.is_none() && (self.ghost || opacity >= 0.996 && !masked && cut.is_none() && s.filter.is_empty()) {
             self.context(c, id, x, y);
             return;
         }
@@ -591,6 +592,10 @@ impl Painter<'_> {
         if !ghost {
             for f in &s.filter {
                 filtered(&mut sheet, *f, &s);
+            }
+            if let Some(k) = cut {
+                let line: Vec<(f32, f32)> = k.outline(bw, bh).into_iter().map(|p| (p.0 + x - part.x as f32, p.1 + y - part.y as f32)).collect();
+                crate::clip::cut(&mut sheet, &line);
             }
         }
         let alpha = near(opacity.min(1.0) * 255.0) as u32;
@@ -667,6 +672,7 @@ impl Painter<'_> {
             at = b[at].parent;
         }
         let old = self.clip;
+        let mut rounds: Vec<(Rect, [i32; 4])> = Vec::new();
         let (mut px, mut py) = (x, y);
         if b[i].style.pos == Pos::Fixed {
             let a = self.look.area;
@@ -680,6 +686,10 @@ impl Painter<'_> {
                 if from != 0 && f.clips() {
                     let r = rect(px, py, f.w, f.h);
                     self.clip = self.clip.intersect(&r);
+                    let rads = radii(&f.style, r);
+                    if rads.iter().any(|v| *v > 2) {
+                        rounds.push((r, rads));
+                    }
                     if f.scrolls() {
                         view = r;
                     }
@@ -709,14 +719,25 @@ impl Painter<'_> {
         let moved = b[i].style.moved();
         if !self.clip.is_empty() && (moved || self.seen(i, px, py) || !b[i].layers.is_empty()) {
             self.apply(c);
-            if b[i].context() {
-                self.layer(c, i, px, py);
-            } else {
-                self.own(c, i, px, py);
-                self.insides(c, i, px, py);
-            }
+            self.rounded(c, &rounds, i, px, py);
         }
         self.unclip(c, old);
+    }
+
+    /// Paints `i` inside the round corners of what is around it.
+    fn rounded(&mut self, c: &mut Canvas, rounds: &[(Rect, [i32; 4])], i: Id, x: f32, y: f32) {
+        if let Some(((r, rads), rest)) = rounds.split_first() {
+            if self.ghost {
+                self.rounded(c, rest, i, x, y);
+            } else {
+                c.with_round_corners(*r, *rads, |c| self.rounded(c, rest, i, x, y));
+            }
+        } else if self.b[i].context() {
+            self.layer(c, i, x, y);
+        } else {
+            self.own(c, i, x, y);
+            self.insides(c, i, x, y);
+        }
     }
 
     /// The background, the border and the shadows of a box.

@@ -74,7 +74,7 @@ props! {
     GridAutoColumns "grid-auto-columns"; GridAutoRows "grid-auto-rows"; GridAutoFlow "grid-auto-flow"; GridArea "grid-area"; GridColumn "grid-column"; GridRow "grid-row";
     GridColumnStart "grid-column-start"; GridColumnEnd "grid-column-end"; GridRowStart "grid-row-start"; GridRowEnd "grid-row-end";
     ObjectFit "object-fit"; ObjectPosition "object-position"; AspectRatio "aspect-ratio"; VerticalAlign "vertical-align"; TextOverflow "text-overflow";
-    LineClamp "-webkit-line-clamp", "line-clamp"; Content "content"; TableLayout "table-layout"; Fill "fill"; Stroke "stroke"; Filter "filter", "-webkit-filter"; BackdropFilter "backdrop-filter", "-webkit-backdrop-filter"; ScrollbarWidth "scrollbar-width"; Clip "clip"; ClipPath "clip-path";
+    LineClamp "-webkit-line-clamp", "line-clamp"; Content "content"; TableLayout "table-layout"; Fill "fill"; Stroke "stroke"; Filter "filter", "-webkit-filter"; BackdropFilter "backdrop-filter", "-webkit-backdrop-filter"; ScrollbarWidth "scrollbar-width"; Clip "clip"; ClipPath "clip-path"; Container "container"; ContainerType "container-type"; ContainerName "container-name";
     Animation "animation", "-webkit-animation"; AnimationName "animation-name", "-webkit-animation-name"; AnimationFill "animation-fill-mode", "-webkit-animation-fill-mode";
     AnimationDuration "animation-duration", "-webkit-animation-duration"; AnimationDelay "animation-delay", "-webkit-animation-delay"; AnimationEase "animation-timing-function", "-webkit-animation-timing-function";
     AnimationCount "animation-iteration-count", "-webkit-animation-iteration-count"; AnimationWay "animation-direction", "-webkit-animation-direction"; AnimationState "animation-play-state", "-webkit-animation-play-state";
@@ -430,6 +430,14 @@ pub struct Style {
     pub content: Option<Vec<Piece>>,
     pub fixed_table: bool,
     pub hidden_clip: bool,
+    pub cut: Option<Rc<crate::clip::Shape>>,
+    /// Whether what is inside may ask how large it is: 1 for the width alone.
+    pub holds: u8,
+    pub holds_name: Option<Rc<str>>,
+    /// The size of the container it is in, and of the one its children are
+    /// in: zero for the window.
+    pub held: (f32, f32),
+    pub hold: (f32, f32),
     pub motion: Option<Rc<crate::motion::Motion>>,
     /// It is on its way to another look.
     pub moving: bool,
@@ -553,6 +561,11 @@ impl Default for Style {
             content: None,
             fixed_table: false,
             hidden_clip: false,
+            cut: None,
+            holds: 0,
+            holds_name: None,
+            held: (0.0, 0.0),
+            hold: (0.0, 0.0),
             motion: None,
             moving: false,
             columns: 0,
@@ -618,6 +631,8 @@ impl Style {
         self.stroke = p.stroke;
         self.vars = p.vars.clone();
         self.accent = p.accent;
+        self.held = p.hold;
+        self.hold = p.hold;
     }
 
     /// Whether what is inside an element looks the same with either.
@@ -658,11 +673,13 @@ impl Style {
         a.accent = o.accent;
         a.motion = o.motion.clone();
         a.moving = o.moving;
+        a.cut = o.cut.clone();
         a == *o
     }
 
     pub fn units(&self, cx: &Ctx<'_>) -> Units {
-        Units { em: self.size, rem: cx.root, vw: cx.vw, vh: cx.vh, px: cx.px }
+        let part = |v: f32, or: f32| if v > 0.0 { v / 100.0 } else { or };
+        Units { em: self.size, rem: cx.root, vw: cx.vw, vh: cx.vh, px: cx.px, cw: part(self.held.0, cx.vw), ch: part(self.held.1, cx.vh) }
     }
 
     pub fn out_of_flow(&self) -> bool {
@@ -848,7 +865,8 @@ impl Style {
             P::VerticalAlign => take!(valign),
             P::Fill => take!(fill),
             P::Animation | P::AnimationName | P::Transition => take!(motion),
-            P::Clip | P::ClipPath => take!(hidden_clip),
+            P::Clip | P::ClipPath => take!(hidden_clip, cut),
+            P::Container | P::ContainerType | P::ContainerName => take!(holds, holds_name),
             _ => {}
         }
     }
@@ -1233,7 +1251,23 @@ impl Style {
             P::Fill => self.fill = if v == "none" { Some(CLEAR) } else { color(v) },
             P::Stroke => self.stroke = if v == "none" { Some(CLEAR) } else { color(v) },
             P::Clip => self.hidden_clip = v.replace("px", "").replace([',', ' '], "").starts_with("rect(0000") || v.replace("px", "").replace([',', ' '], "").starts_with("rect(1111"),
-            P::ClipPath => self.hidden_clip = matches!(v, "inset(50%)" | "inset(100%)" | "circle(0)" | "polygon(0 0,0 0,0 0,0 0)"),
+            P::ClipPath => {
+                self.hidden_clip = matches!(v, "inset(50%)" | "inset(100%)" | "circle(0)" | "polygon(0 0,0 0,0 0,0 0)");
+                self.cut = crate::clip::shape(v, u).map(Rc::new);
+            }
+            P::Container => {
+                let (name, kind) = v.split_once('/').unwrap_or((v, ""));
+                self.set(P::ContainerName, name.trim(), u, cx);
+                self.set(P::ContainerType, kind.trim(), u, cx);
+            }
+            P::ContainerName => self.holds_name = (v != "none").then(|| Rc::from(v)),
+            P::ContainerType => {
+                self.holds = match words(v).into_iter().find(|w| matches!(*w, "size" | "inline-size")) {
+                    Some("size") => 2,
+                    Some(_) => 1,
+                    None => 0,
+                }
+            }
             P::Animation | P::AnimationName | P::AnimationFill | P::AnimationDuration | P::AnimationDelay | P::AnimationEase | P::AnimationCount | P::AnimationWay | P::AnimationState | P::Transition | P::TransitionProperty | P::TransitionDuration | P::TransitionDelay | P::TransitionEase => {
                 Rc::make_mut(self.motion.get_or_insert_with(Default::default)).set(prop, v);
             }
@@ -1259,7 +1293,7 @@ impl Style {
             "xxx-large" => 48.0 * cx.px,
             "smaller" => p / 1.2,
             "larger" => p * 1.2,
-            v => match len(v, &Units { em: p, rem: cx.root, vw: cx.vw, vh: cx.vh, px: cx.px }) {
+            v => match len(v, &Units { em: p, ..self.units(cx) }) {
                 Some(l) => l.at(p).unwrap_or(p),
                 None => return,
             },
@@ -1324,7 +1358,7 @@ impl Style {
         for (i, w) in all.iter().enumerate() {
             let (size, line) = w.split_once('/').map_or((*w, None), |(a, b)| (a, Some(b)));
             let is_size = !num(size).is_some_and(|n| n >= 1.0 && size.len() == 3)
-                && (len(size, &Units { em: 1.0, rem: 1.0, vw: 1.0, vh: 1.0, px: 1.0 }).is_some_and(|l| !l.auto()) || matches!(size, "medium" | "small" | "large" | "smaller" | "larger" | "x-large" | "xx-large" | "x-small" | "xx-small"));
+                && (len(size, &Units { em: 1.0, rem: 1.0, vw: 1.0, vh: 1.0, px: 1.0, cw: 1.0, ch: 1.0 }).is_some_and(|l| !l.auto()) || matches!(size, "medium" | "small" | "large" | "smaller" | "larger" | "x-large" | "xx-large" | "x-small" | "xx-small"));
             if is_size {
                 self.font_size(size, cx);
                 let mut rest = i + 1;
@@ -2042,7 +2076,7 @@ pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, l
     // What the parent has and does not hand down.
     if !lone.is_empty() {
         if let Some(p) = &s.vars.0 {
-            for (n, v) in p.own.iter().filter(|(n, v)| &**v != NONE && lone.binary_search(n).is_ok()) {
+            for (n, _) in p.own.iter().filter(|(n, v)| &**v != NONE && lone.binary_search(n).is_ok()) {
                 if let Err(i) = own.binary_search_by_key(n, |v| v.0) {
                     if !all.iter().any(|d| d.prop == Prop::Custom && d.var == *n) {
                         own.insert(i, (*n, Rc::from(NONE)));

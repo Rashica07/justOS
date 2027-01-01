@@ -262,6 +262,18 @@ pub fn origin(url: &str) -> &str {
     url[from..].find(['/', '?', '#']).map_or(url, |i| &url[..from + i])
 }
 
+/// Whether two addresses are of the same owner, as far as names tell.
+fn same_site(a: &str, b: &str) -> bool {
+    let end = |u| {
+        let h = host(u);
+        let dots: Vec<usize> = h.rmatch_indices('.').map(|(i, _)| i).collect();
+        // `co.uk` and the like are nobody's.
+        let n = if dots.len() > 1 && dots[0] - dots[1] <= 4 { 2 } else { 1 };
+        dots.get(n).map_or(h, |i| &h[i + 1..])
+    };
+    end(a) == end(b)
+}
+
 pub fn host(url: &str) -> &str {
     let o = origin(url);
     let h = &o[o.find("://").map_or(0, |i| i + 3)..];
@@ -562,6 +574,25 @@ impl Net {
             }));
         }
         h.push(("Accept-Language", &self.languages));
+        if !j.probe {
+            // What kind of request it is: some sites take one without for a
+            // machine's.
+            let (dest, mode) = match a.want {
+                Want::Doc | Want::Save => ("document", "navigate"),
+                Want::Css => ("style", "no-cors"),
+                Want::Script | Want::Added(_) => ("script", if a.origin.is_empty() { "no-cors" } else { "cors" }),
+                Want::Fetch(_) => ("empty", "cors"),
+                Want::Picture | Want::Icon => ("image", "no-cors"),
+                Want::Font => ("font", "cors"),
+                Want::Film(..) => ("video", "no-cors"),
+            };
+            h.push(("Sec-Fetch-Dest", dest));
+            h.push(("Sec-Fetch-Mode", mode));
+            h.push(("Sec-Fetch-Site", if a.page.is_empty() { "none" } else if origin(&a.page) == origin(&j.url) { "same-origin" } else if same_site(&a.page, &j.url) { "same-site" } else { "cross-site" }));
+            if mode == "navigate" {
+                h.push(("Upgrade-Insecure-Requests", "1"));
+            }
+        }
         if other || (!a.origin.is_empty() && a.method != "GET") {
             h.push(("Origin", &a.origin));
         }

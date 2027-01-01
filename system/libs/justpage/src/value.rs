@@ -13,6 +13,9 @@ pub struct Units {
     pub rem: f32,
     pub vw: f32,
     pub vh: f32,
+    /// Hundredths of the nearest container.
+    pub cw: f32,
+    pub ch: f32,
     /// How large a pixel of CSS is: the page's zoom.
     pub px: f32,
 }
@@ -168,10 +171,14 @@ fn dimension(n: f32, unit: &str, u: &Units) -> Option<(f32, f32)> {
         "%" => return Some((0.0, n)),
         "em" => n * u.em,
         "rem" | "rlh" => n * u.rem,
-        "vw" | "dvw" | "svw" | "lvw" | "vi" | "cqw" | "cqi" => n * u.vw,
-        "vh" | "dvh" | "svh" | "lvh" | "vb" | "cqh" | "cqb" => n * u.vh,
-        "vmin" | "cqmin" => n * small,
-        "vmax" | "cqmax" => n * u.vw.max(u.vh),
+        "vw" | "dvw" | "svw" | "lvw" | "vi" => n * u.vw,
+        "cqw" | "cqi" => n * u.cw,
+        "vh" | "dvh" | "svh" | "lvh" | "vb" => n * u.vh,
+        "cqh" | "cqb" => n * u.ch,
+        "vmin" => n * small,
+        "cqmin" => n * u.cw.min(u.ch),
+        "cqmax" => n * u.cw.max(u.ch),
+        "vmax" => n * u.vw.max(u.vh),
         "ch" => n * u.em * 0.55,
         "ex" => n * u.em * 0.5,
         "lh" => n * u.em * 1.3,
@@ -223,7 +230,7 @@ pub fn num(s: &str) -> Option<f32> {
             _ => None,
         };
     }
-    let u = Units { em: 16.0, rem: 16.0, vw: 10.0, vh: 7.0, px: 1.0 };
+    let u = Units { em: 16.0, rem: 16.0, vw: 10.0, vh: 7.0, px: 1.0, cw: 10.0, ch: 7.0 };
     s.contains('(').then(|| calc(s, &u)).flatten().filter(Calc::number).map(|c| c.at(0.0))
 }
 

@@ -230,12 +230,24 @@ pub struct Sheets {
     /// The typefaces the page brings.
     pub typefaces: Vec<FontFace>,
     pub hover: bool,
+    /// Some `:has()` reaches where [`Sheets::asks`] does not look.
     pub has: bool,
+    /// The parts of selectors with a `:has()`, and for which roots.
+    anchors: Vec<(Compound, Atom)>,
     index: Index,
 }
 
+/// What is looked up first: the rules of each scope.
 #[derive(Default)]
 struct Index {
+    scopes: BTreeMap<Atom, Names>,
+    /// The `:host` rules, by the tag of the host.
+    hosts: BTreeMap<Atom, Vec<u32>>,
+    slotted: Vec<u32>,
+}
+
+#[derive(Default)]
+struct Names {
     ids: BTreeMap<Atom, Vec<u32>>,
     classes: BTreeMap<Atom, Vec<u32>>,
     tags: BTreeMap<Atom, Vec<u32>>,
@@ -522,7 +534,16 @@ impl Sheets {
                 continue;
             }
             self.hover |= uses(&selector, &|p| matches!(p, Pseudo::Hover | Pseudo::Active));
-            self.has |= uses(&selector, &|p| matches!(p, Pseudo::Has(_)));
+            let has = |p: &Pseudo| matches!(p, Pseudo::Has(_));
+            for (_, c) in &selector.parts {
+                if c.pseudos.iter().any(|p| has(p) || within(p, &has)) {
+                    self.anchors.push((c.clone(), at.scope));
+                    self.has |= c.pseudos.iter().any(|p| match p {
+                        Pseudo::Not(l) | Pseudo::Is(l) | Pseudo::Host(l) | Pseudo::Slotted(l) => l.iter().any(|s| s.parts.len() > 1 && uses(s, &has)),
+                        _ => false,
+                    });
+                }
+            }
             let order = self.rules.len() as u32;
             self.rules.push(Rule { selector, decls: decls.clone(), layer, order, conds: at.conds.clone(), scope: at.scope });
         }
@@ -536,7 +557,8 @@ impl Sheets {
             let holds = *known.entry(Rc::as_ptr(&r.conds) as usize).or_insert_with(|| {
                 r.conds.iter().all(|c| match c {
                     Cond::Media(m) => media(m, env),
-                    Cond::Container(m) => container(m, env),
+                    // Each element has its own: asked when it matches.
+                    Cond::Container(_) => true,
                     Cond::Off => false,
                 })
             });
@@ -545,6 +567,16 @@ impl Sheets {
             }
             let first = &r.selector.parts[0].1;
             let i = i as u32;
+            let has = |test: fn(&Pseudo) -> bool| first.pseudos.iter().any(test);
+            if has(|p| matches!(p, Pseudo::Host(_))) {
+                ix.hosts.entry(r.scope).or_default().push(i);
+                continue;
+            }
+            if has(|p| matches!(p, Pseudo::Slotted(_))) {
+                ix.slotted.push(i);
+                continue;
+            }
+            let ix = ix.scopes.entry(r.scope).or_default();
             if first.id != 0 {
                 ix.ids.entry(first.id).or_default().push(i);
             } else if let Some(c) = first.classes.first() {
@@ -558,27 +590,47 @@ impl Sheets {
         self.index = ix;
     }
 
+    /// Which of the `:has()` of the page hold for `n`, as one number: when
+    /// it changes, `n` and what is in and after it look different.
+    pub fn asks(&self, dom: &Dom, n: NodeId) -> u32 {
+        let mut all = 0u32;
+        for (i, (c, scope)) in self.anchors.iter().enumerate() {
+            if compound_hits(dom, n, c, *scope) {
+                all ^= (i as u32 + 1).wrapping_mul(0x9E37_79B1);
+            }
+        }
+        all
+    }
+
+    pub fn asking(&self) -> bool {
+        !self.anchors.is_empty()
+    }
+
     /// The rules `n` matches, weakest first.
-    pub fn matches(&self, dom: &Dom, n: NodeId, out: &mut Vec<Match>) {
+    pub fn matches(&self, dom: &Dom, n: NodeId, env: &Env, out: &mut Vec<Match>) {
         out.clear();
         let node = dom.node(n);
         let mut look = |list: Option<&Vec<u32>>| {
             for &i in list.into_iter().flatten() {
                 let r = &self.rules[i as usize];
-                if hits(dom, n, &r.selector, r.scope) {
+                if hits(dom, n, &r.selector, r.scope) && r.conds.iter().all(|c| if let Cond::Container(q) = c { container(q, dom, n, env) } else { true }) {
                     let key = (r.layer as u64) << 48 | (r.selector.weight as u64) << 24 | r.order as u64;
                     out.push(Match { key, rule: i, part: r.selector.part });
                 }
             }
         };
-        look(Some(&self.index.rest));
-        look(self.index.tags.get(&node.tag));
-        for c in &node.classes {
-            look(self.index.classes.get(c));
+        if let Some(ix) = self.index.scopes.get(&node.scope) {
+            look(Some(&ix.rest));
+            look(ix.tags.get(&node.tag));
+            for c in &node.classes {
+                look(ix.classes.get(c));
+            }
+            if node.id != 0 {
+                look(ix.ids.get(&node.id));
+            }
         }
-        if node.id != 0 {
-            look(self.index.ids.get(&node.id));
-        }
+        look(self.index.hosts.get(&node.tag));
+        look(Some(&self.index.slotted));
         out.sort_unstable_by_key(|m| m.key);
     }
 }
@@ -677,20 +729,38 @@ pub fn media(query: &str, env: &Env) -> bool {
     })
 }
 
-/// A container is taken to be as large as the window.
-fn container(query: &str, env: &Env) -> bool {
+/// Whether the nearest container `n` is in answers `query`.
+fn container(query: &str, dom: &Dom, n: NodeId, env: &Env) -> bool {
     let from = query.find('(').unwrap_or(0);
     // `style(…)` and `scroll-state(…)` are not known.
     let head = query[..from].trim_end();
     if head.ends_with("style") || head.ends_with("state") {
         return false;
     }
-    media(&query[from..], env)
+    let (name, rest) = match head.split_once(' ') {
+        _ if head.is_empty() || head == "not" => ("", query),
+        Some((name, _)) => (name, query[name.len()..].trim_start()),
+        None => (head, &query[from..]),
+    };
+    // Only some know how tall they are.
+    let least = if ["height", "block-size", "aspect", "orient"].iter().any(|w| rest.contains(w)) { 2 } else { 1 };
+    let mut at = dom.parent(n);
+    while let Some(k) = at {
+        if let Some(l) = &dom.node(k).looks {
+            let s = &l.own;
+            if s.holds >= least && (name.is_empty() || s.holds_name.as_ref().is_some_and(|h| h.split(' ').any(|h| h == name))) {
+                let size = if s.hold.0 > 0.0 { s.hold } else { (env.w, env.h) };
+                return media(rest, &Env { w: size.0, h: size.1, ..*env });
+            }
+        }
+        at = dom.parent(k);
+    }
+    false
 }
 
 fn feature(f: &str, env: &Env) -> bool {
     let env = &Env { w: env.w / env.zoom, h: env.h / env.zoom, ..*env };
-    let u = Units { em: 16.0, rem: 16.0, vw: env.w / 100.0, vh: env.h / 100.0, px: 1.0 };
+    let u = Units { em: 16.0, rem: 16.0, vw: env.w / 100.0, vh: env.h / 100.0, px: 1.0, cw: env.w / 100.0, ch: env.h / 100.0 };
     let size = |s: &str| value::len(s, &u).and_then(|l| l.at(0.0)).or_else(|| value::num(s));
     let actual = |name: &str| match name {
         "width" | "device-width" | "inline-size" => Some(env.w),
@@ -1029,14 +1099,15 @@ fn formula(s: &str) -> Option<(i32, i32)> {
 }
 
 fn uses(s: &Selector, test: &dyn Fn(&Pseudo) -> bool) -> bool {
-    s.parts.iter().flat_map(|(_, c)| &c.pseudos).any(|p| {
-        test(p)
-            || match p {
-                Pseudo::Not(l) | Pseudo::Is(l) | Pseudo::Host(l) | Pseudo::Slotted(l) => l.iter().any(|s| uses(s, test)),
-                Pseudo::Has(l) => l.iter().any(|(_, s)| uses(s, test)),
-                _ => false,
-            }
-    })
+    s.parts.iter().flat_map(|(_, c)| &c.pseudos).any(|p| test(p) || within(p, test))
+}
+
+fn within(p: &Pseudo, test: &dyn Fn(&Pseudo) -> bool) -> bool {
+    match p {
+        Pseudo::Not(l) | Pseudo::Is(l) | Pseudo::Host(l) | Pseudo::Slotted(l) => l.iter().any(|s| uses(s, test)),
+        Pseudo::Has(l) => l.iter().any(|(_, s)| uses(s, test)),
+        _ => false,
+    }
 }
 
 /// Whether `n` matches a rule for the shadow roots of `scope` (0: the page).

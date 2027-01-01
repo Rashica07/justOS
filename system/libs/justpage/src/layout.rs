@@ -85,7 +85,7 @@ impl Bx {
     /// Whether its insides are painted together, apart from the rest.
     pub fn context(&self) -> bool {
         let s = &self.style;
-        s.opacity < 1.0 || self.fade < 1.0 || s.moved() || s.pos == Pos::Fixed || s.pos == Pos::Sticky || s.z.is_some() || !matches!(s.mask, crate::style::Img::None) || !s.filter.is_empty()
+        s.opacity < 1.0 || self.fade < 1.0 || s.moved() || s.pos == Pos::Fixed || s.pos == Pos::Sticky || s.z.is_some() || !matches!(s.mask, crate::style::Img::None) || s.cut.is_some() || !s.filter.is_empty()
     }
 
     pub fn scrolls(&self) -> bool {
@@ -1197,7 +1197,11 @@ impl Lay<'_> {
         let iw = (w - ex).max(0.0);
         let set = h.or_else(|| self.tall(id, &s.h, base).map(|v| self.hold_h(id, v, base)));
         let set = set.or_else(|| s.aspect.filter(|_| s.h.auto() && !matches!(self.b[id].kind, Kind::Picture(..))).map(|r| self.hold_h(id, w / r, base)));
-        let ih = set.map(|v| (v - ey).max(0.0));
+        let mut ih = set.map(|v| (v - ey).max(0.0));
+        if ih.is_none() && s.display == Display::Inline && matches!(self.b[id].kind, Kind::Block) {
+            // An inline element around blocks is not what they measure by.
+            ih = base;
+        }
         let mut out = Touching::default();
         let mut inside_w = iw;
         let (news, closed) = (s.columns > 1 && self.b[id].kids.len() > 1, self.closed(id));
@@ -2815,7 +2819,7 @@ fn measure(b: &mut [Bx], id: Id, layers: &mut Vec<Id>) {
         let p = &b[b[id].parent];
         matches!(p.kind, Kind::Flex | Kind::Grid) && s.z.is_some()
     };
-    let context = id == 0 || b[id].context() && (s.pos != Pos::Static || s.opacity < 1.0 || b[id].fade < 1.0 || laid || !s.filter.is_empty() || !matches!(s.mask, crate::style::Img::None));
+    let context = id == 0 || b[id].context() && (s.pos != Pos::Static || s.opacity < 1.0 || b[id].fade < 1.0 || laid || !s.filter.is_empty() || !matches!(s.mask, crate::style::Img::None) || s.cut.is_some());
     b[id].layered = id != 0 && (context || s.pos != Pos::Static);
     // Before what is in it.
     if b[id].layered {

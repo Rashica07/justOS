@@ -9,6 +9,7 @@ extern crate alloc;
 #[cfg(test)]
 extern crate std;
 
+pub(crate) mod clip;
 pub mod board;
 pub mod caret;
 pub mod css;
@@ -72,6 +73,10 @@ pub struct Node {
     pub shadow: bool,
     at: usize,
     pub(crate) looks: Option<Looks>,
+    /// How large it is inside, for a container.
+    pub(crate) room: Option<(f32, f32)>,
+    /// The `:has()` that held when it was styled.
+    asked: u32,
 }
 
 impl Node {
@@ -203,8 +208,28 @@ impl Dom {
         self.free.push(n);
     }
 
-    /// Builds what `[tag, attributes, children, key]` or a string describe.
+    /// Takes what `v` keeps out of where it is, not to be dropped with it.
+    fn keep(&mut self, v: &Value) {
+        for k in v.at(2).as_array() {
+            match k.as_i64().and_then(|k| self.by_key(k as u32)) {
+                Some(n) => {
+                    if let Some(p) = self.nodes[n].parent {
+                        self.nodes[p].kids.retain(|k| *k != n);
+                    }
+                }
+                None => self.keep(k),
+            }
+        }
+    }
+
+    /// Builds what `[tag, attributes, children, key]` or a string describe;
+    /// a number among the children is an element that stays as it is.
     fn build(&mut self, v: &Value, parent: Option<NodeId>, at: usize, scope: Atom, deep: u32) -> NodeId {
+        // One the page has kept, by its key.
+        if let Some(k) = v.as_i64().and_then(|k| self.by_key(k as u32)) {
+            (self.nodes[k].parent, self.nodes[k].at) = (parent, at);
+            return k;
+        }
         let Value::Arr(parts) = v else {
             return self.add(Node { text: String::from(v.str()), parent, at, scope, ..Node::default() });
         };
@@ -226,7 +251,7 @@ impl Dom {
             tag
         } else if scope != 0 && self.atoms.name(tag) == "slot" {
             let mut up = parent;
-            while let Some(p) = up.filter(|p| !self.nodes[*p].shadow) {
+            while let Some(p) = up.filter(|p| !self.nodes[*p].shadow || self.nodes[*p].tag != scope) {
                 up = self.nodes[p].parent;
             }
             up.map_or(0, |p| self.nodes[p].scope)
@@ -341,7 +366,8 @@ pub struct Page {
     /// CSS of the program's own: what it hides.
     pub extra: String,
     sheets: Sheets,
-    sheets_of: String,
+    /// What `sheets` was read from; nothing when that is no longer so.
+    sheets_of: Option<Vec<Source>>,
     styled: bool,
     boxed: bool,
     pub(crate) boxes: Boxes,
@@ -362,6 +388,18 @@ pub struct Page {
     pub(crate) spots: core::cell::RefCell<BTreeMap<usize, paint::Spot>>,
 }
 
+/// A stylesheet of the page: its address, or its text; the media it is for,
+/// and the tag of the element whose shadow root has it.
+type Source = (Option<String>, String, String, Atom);
+
+/// What came of reading the stylesheets again.
+enum Read {
+    Same,
+    /// Only rules for the shadow roots of these tags.
+    More(Vec<Atom>),
+    New,
+}
+
 impl Page {
     pub fn new(fonts: Option<&'static Fonts>) -> Page {
         Page {
@@ -373,7 +411,7 @@ impl Page {
             files: BTreeMap::new(),
             extra: String::new(),
             sheets: Sheets::default(),
-            sheets_of: String::from("?"),
+            sheets_of: None,
             styled: false,
             boxed: false,
             boxes: Boxes::default(),
@@ -419,6 +457,8 @@ impl Page {
     /// element new attributes (null: takes one away): `[key, 0, {…}]`.
     pub fn patch(&mut self, pieces: &Value) {
         let mut around: Vec<NodeId> = Vec::new();
+        let mut tops: Vec<NodeId> = Vec::new();
+        let mut sheets = false;
         for p in pieces.as_array() {
             if let Value::Obj(attrs) = p.at(2) {
                 let Some(n) = p.at(0).as_i64().and_then(|k| self.dom.by_key(k as u32)) else { continue };
@@ -437,6 +477,8 @@ impl Page {
                 (n.parent, n.at, n.scope)
             };
             let focus = self.dom.focus.map(|f| self.dom.node(f).key);
+            self.dom.keep(p.at(1));
+            sheets |= self.holds_sheets(old);
             self.dom.drop_tree(old);
             let new = self.dom.build(p.at(1), parent, at, scope, 0);
             if self.dom.focus.is_none() {
@@ -446,11 +488,39 @@ impl Page {
                 Some(q) => self.dom.nodes[q].kids[at] = new,
                 None => self.root = Some(new),
             }
+            sheets |= self.holds_sheets(new);
             // What follows a piece may look different because of it.
-            if self.styled {
-                self.restyle(parent.unwrap_or(new));
+            let top = parent.unwrap_or(new);
+            if !tops.contains(&top) {
+                tops.push(top);
             }
             self.boxed = false;
+        }
+        if self.styled && sheets {
+            match self.read_sheets() {
+                Read::Same => {}
+                Read::More(tags) => {
+                    let Some(root) = self.root else { return };
+                    self.dom.gather(root, &mut |d, n| {
+                        if d.node(n).shadow && tags.contains(&d.node(n).tag) && !tops.contains(&n) {
+                            tops.push(n);
+                        }
+                    });
+                }
+                Read::New => self.styled = false,
+            }
+        }
+        if self.styled && !tops.is_empty() {
+            tops.retain(|n| self.dom.node(*n).tag != 0);
+            tops = tops.into_iter().map(|n| self.reach(n)).collect();
+            tops.sort_unstable();
+            tops.dedup();
+            let all = tops.clone();
+            // Those in another of them come with it.
+            tops.retain(|n| !core::iter::successors(self.dom.parent(*n), |k| self.dom.parent(*k)).any(|k| all.contains(&k)));
+            for n in tops {
+                self.restyle(n);
+            }
         }
         if around.len() > 16 {
             around = self.root.into_iter().collect();
@@ -461,6 +531,12 @@ impl Page {
                 self.again(n);
             }
         }
+    }
+
+    fn holds_sheets(&self, n: NodeId) -> bool {
+        let mut any = false;
+        self.dom.gather(n, &mut |d, k| any |= matches!(d.tag(k), "style" | "link"));
+        any
     }
 
     pub fn find(&self, tag: &str) -> Option<NodeId> {
@@ -479,7 +555,7 @@ impl Page {
     // ------------------------------------------------------------- styles
 
     /// The stylesheets of the page: `(address or none, text, media, scope)`.
-    fn sources(&self) -> Vec<(Option<String>, String, String, Atom)> {
+    fn sources(&self) -> Vec<Source> {
         let mut out = Vec::new();
         let Some(r) = self.root else { return out };
         let own = |s: &str| String::from(s);
@@ -548,7 +624,7 @@ impl Page {
     /// The stylesheet at `url` ("" when it can't be had).
     pub fn bring(&mut self, url: &str, css: &str) {
         self.files.insert(String::from(url), String::from(css));
-        self.sheets_of.clear();
+        self.sheets_of = None;
         self.styled = false;
     }
 
@@ -577,17 +653,49 @@ impl Page {
         self.sheets.add(&text, media, scope, &mut self.dom.atoms, &mut Vec::new());
     }
 
-    fn read_sheets(&mut self) {
-        let sources = self.sources();
-        let mut key = String::new();
-        for (u, t, m, s) in &sources {
-            key.push_str(&format!("{}\u{1}{t}\u{1}{m}\u{1}{s}\u{2}", u.as_deref().unwrap_or("")));
+    fn read_sheets(&mut self) -> Read {
+        // Elements of a kind bring the same ones: each is read once.
+        let mut sources: Vec<Source> = Vec::new();
+        let mut seen: BTreeSet<Source> = BTreeSet::new();
+        for s in self.sources() {
+            if s.3 == 0 || seen.insert(s.clone()) {
+                sources.push(s);
+            }
         }
-        key.push_str(&self.extra);
-        if key == self.sheets_of {
-            return;
+        sources.sort_by_key(|s| s.3);
+        if let Some(had) = &self.sheets_of {
+            if *had == sources {
+                return Read::Same;
+            }
+            // New kinds of elements alone do not change how the others look;
+            // the rules of those that are gone do no harm.
+            let of = |list: &[Source], scope: Atom| list.iter().filter(|s| s.3 == scope).cloned().collect::<Vec<_>>();
+            let mut more: Vec<Atom> = sources.iter().map(|s| s.3).filter(|s| *s != 0).collect();
+            more.dedup();
+            let same = of(had, 0) == of(&sources, 0) && more.iter().all(|s| matches!(of(had, *s), h if h.is_empty() || h == of(&sources, *s)));
+            if same {
+                more.retain(|s| !had.iter().any(|h| h.3 == *s));
+                let new: Vec<Source> = sources.into_iter().filter(|s| more.contains(&s.3)).collect();
+                if new.is_empty() {
+                    return Read::Same;
+                }
+                let mut done = BTreeSet::new();
+                for (u, t, m, s) in &new {
+                    self.read_sheet(u.as_deref(), t, m, *s, 0, &mut done);
+                }
+                if self.sheets.typefaces.is_empty() {
+                    if let Some(had) = &mut self.sheets_of {
+                        had.extend(new);
+                        had.sort_by_key(|s| s.3);
+                    }
+                    self.sheets.index(&self.env);
+                    return if more.is_empty() { Read::Same } else { Read::More(more) };
+                }
+                self.sheets_of = None;
+                return self.read_sheets();
+            }
         }
-        self.sheets_of = key;
+        self.sheets_of = Some(sources.clone());
         self.sheets = Sheets::default();
         let extra = self.extra.clone();
         self.sheets.add(&extra, "", 0, &mut self.dom.atoms, &mut Vec::new());
@@ -598,6 +706,7 @@ impl Page {
         self.sheets.index(&self.env);
         let web = core::mem::take(&mut self.sheets.typefaces);
         self.meter.typefaces(web);
+        Read::New
     }
 
     /// The system's typefaces, better than the atlas.
@@ -620,8 +729,28 @@ impl Page {
         self.root.and_then(|r| self.dom.node(r).looks.as_ref()).map_or(16.0, |l| l.own.size)
     }
 
+    /// What to style anew when something changed in `n`: more than that when
+    /// a `:has()` above it holds no more, or does now.
+    fn reach(&self, n: NodeId) -> NodeId {
+        if self.sheets.has {
+            return self.root.unwrap_or(n);
+        }
+        if !self.sheets.asking() {
+            return n;
+        }
+        let changed = |k: NodeId| self.dom.node(k).tag != 0 && self.dom.node(k).asked != self.sheets.asks(&self.dom, k);
+        let (mut top, mut at) = (n, n);
+        while let Some(p) = self.dom.parent(at) {
+            if self.dom.node(p).kids.iter().any(|k| changed(*k)) {
+                top = p;
+            }
+            at = p;
+        }
+        if changed(at) { at } else { top }
+    }
+
     fn restyle(&mut self, n: NodeId) {
-        let n = if self.sheets.has { self.root.unwrap_or(n) } else { n };
+        let n = self.reach(n);
         let above = self.dom.parent(n).and_then(|p| self.dom.node(p).looks.as_ref().map(|l| l.own.clone()));
         let above = above.unwrap_or_else(|| Rc::new(Style { family: style::Family::Serif, size: 16.0 * self.env.zoom, ..Style::default() }));
         let mut found = Vec::new();
@@ -635,6 +764,9 @@ impl Page {
         let looks = self.looks(n, parent, found);
         let own = looks.own.clone();
         self.dom.nodes[n].looks = Some(looks);
+        if self.sheets.asking() {
+            self.dom.nodes[n].asked = self.sheets.asks(&self.dom, n);
+        }
         if own.display == style::Display::None {
             if !self.motions.none() {
                 let mut keys = Vec::new();
@@ -650,7 +782,7 @@ impl Page {
     }
 
     fn looks(&mut self, n: NodeId, parent: &Rc<Style>, found: &mut Vec<Match>) -> Looks {
-        self.sheets.matches(&self.dom, n, found);
+        self.sheets.matches(&self.dom, n, &self.env, found);
         let inline = self.dom.get(n, "style").map(String::from).map(|s| {
             let text = if s.contains("url(") { rebased(&s, &self.base) } else { s };
             css::decls(&text, &mut self.dom.atoms)
@@ -694,6 +826,11 @@ impl Page {
         list.extend(collect(Part::Itself));
         let mut own = self.computed(&list, base, parent, root);
         self.settle(n, &mut own, parent);
+        if own.holds > 0 {
+            // As it came out last; before that, the one around it.
+            let (w, h) = self.dom.node(n).room.unwrap_or((0.0, 0.0));
+            own.hold = (if w > 0.0 { w } else { own.held.0 }, if h > 0.0 && own.holds == 2 { h } else { own.held.1 });
+        }
         if self.dom.has(n, "data-full") {
             own.over_all();
         }
@@ -991,7 +1128,7 @@ impl Page {
         if env != self.env || self.zoomed != env.zoom {
             self.zoomed = env.zoom;
             self.env = env;
-            self.sheets_of.clear();
+            self.sheets_of = None;
             self.styled = false;
         }
         let Some(root) = self.root else {
@@ -1009,6 +1146,18 @@ impl Page {
             return false;
         }
         self.lay_out(root, pictures);
+        // What is in a container may look different now that its size is
+        // known, and change other sizes in turn.
+        for _ in 0..3 {
+            let all = self.containers();
+            if all.is_empty() {
+                break;
+            }
+            for n in all {
+                self.restyle(n);
+            }
+            self.lay_out(root, pictures);
+        }
         self.spots.borrow_mut().clear();
         if !self.motions.none() {
             let dom = &self.dom;
@@ -1016,6 +1165,21 @@ impl Page {
         }
         self.boxed = true;
         true
+    }
+
+    /// Remembers how large the containers came out: those that changed.
+    fn containers(&mut self) -> Vec<NodeId> {
+        let mut out = Vec::new();
+        for b in self.boxes.all.iter().filter(|b| b.style.holds > 0) {
+            let Some(n) = b.node else { continue };
+            let size = ((b.w - b.edge[1] - b.edge[3]).max(0.0), (b.h - b.edge[0] - b.edge[2]).max(0.0));
+            let was = self.dom.node(n).room.unwrap_or((0.0, 0.0));
+            if (was.0 - size.0).abs() > 0.5 || b.style.holds == 2 && (was.1 - size.1).abs() > 0.5 {
+                self.dom.nodes[n].room = Some(size);
+                out.push(n);
+            }
+        }
+        out
     }
 
     /// Something that is not in the document changed its size.
@@ -1062,7 +1226,7 @@ impl Page {
             return false;
         }
         let mut old: Vec<(NodeId, Looks)> = Vec::new();
-        let top = if self.sheets.has { self.root.unwrap_or(n) } else { n };
+        let top = self.reach(n);
         self.dom.gather(top, &mut |d, k| {
             if let Some(l) = &d.node(k).looks {
                 old.push((k, l.clone()));

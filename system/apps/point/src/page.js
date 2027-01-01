@@ -227,14 +227,47 @@
   let changed = new Set();
   // Of these the look of an element hangs, not what is in it: they are told alone.
   const LIGHT = /^(style|class|hidden|aria-.*|data-(?!jc|film|full|shadow|scope|action).*)$/;
+  // The shadow roots whose slots may now show something else: these are told.
+  let shadows = false, slotting = null;
+  function slotted(root) {
+    if (!slotting) {
+      slotting = new Set();
+      Promise.resolve().then(() => {
+        const roots = slotting;
+        slotting = null;
+        for (const r of roots) for (const s of gather(r, e => e.localName === 'slot')) {
+          const has = s.assignedNodes(), had = s._had || NONE;
+          if (has.length === had.length && has.every((n, i) => n === had[i])) continue;
+          s._had = has;
+          s.dispatchEvent(new Event('slotchange', { bubbles: true }));
+        }
+      });
+    }
+    slotting.add(root);
+  }
+  // Nodes came into this one or left it.
+  function reslot(node, nodes) {
+    if (node.shadow) slotted(node.shadow);
+    if (!nodes.some(n => n instanceof Element && (n.localName === 'slot' || gather(n, e => e.localName === 'slot', true).length))) return;
+    const root = node.getRootNode();
+    if (root instanceof ShadowRoot) slotted(root);
+  }
   let tints = new Map();           // element -> the names of its new attributes
   function tint(node, name) {
-    if (!LIGHT.test(name) || node._ns || !sent.has(node._id) || changed.size >= 60) return touch(node);
+    if (name === 'slot' && node.parentNode) {
+      if (node.parentNode.shadow) slotted(node.parentNode.shadow);
+      return touch(node.parentNode);
+    }
+    if (name === 'name' && shadows && node.localName === 'slot') {
+      const root = node.getRootNode();
+      if (root instanceof ShadowRoot) slotted(root);
+    }
+    if (!LIGHT.test(name) || node._ns || !sent.has(node._id) || changed.size >= 400) return touch(node);
     dirty = true;
     const names = tints.get(node);
     if (names) names.add(name); else tints.set(node, new Set([name]));
   }
-  function touch(node) { dirty = true; if (changed.size < 60) changed.add(node); }
+  function touch(node) { dirty = true; if (changed.size < 400) changed.add(node); }
 
   const list = a => { a.item = i => a[i] || null; return a; };
   const named = a => { a.namedItem = n => a.find(e => e.id === n || e.getAttribute('name') === n) || null; return list(a); };
@@ -309,6 +342,7 @@
       const sel = selection._r;
       if (sel) { if (sel._sc === this && sel._so > at) sel._so += fresh.length; if (sel._ec === this && sel._eo > at) sel._eo += fresh.length; }
       touch(this);
+      if (shadows) reslot(this, fresh);
       record(this, 'childList', { addedNodes: fresh, previousSibling: this.childNodes[at - 1] || null, nextSibling: ref || null });
       if ((definitions.size || this._scripts || fresh.some(n => n instanceof Element)) && this.isConnected) for (const n of fresh) arrived(n);
     }
@@ -333,6 +367,7 @@
       this.childNodes.splice(i, 1);
       n.parentNode = null;
       touch(this);
+      if (shadows) reslot(this, [n]);
       record(this, 'childList', { removedNodes: [n], previousSibling: this.childNodes[i - 1] || null, nextSibling: this.childNodes[i] || null });
       if (live) departed(n);
       return n;
@@ -345,7 +380,7 @@
       const sel = selection._r;
       if (sel && this.contains(sel._sc) && (this !== sel._sc || this !== sel._ec)) { sel._sc = sel._ec = this; sel._so = sel._eo = 0; }
       for (const n of old) n.parentNode = null;
-      if (old.length) { touch(this); record(this, 'childList', { removedNodes: old.slice() }); }
+      if (old.length) { touch(this); if (shadows) reslot(this, old); record(this, 'childList', { removedNodes: old.slice() }); }
       if (live) old.forEach(departed);
       this._insert(null, nodes);
     }
@@ -663,11 +698,12 @@
       const root = new ShadowRoot();
       root.host = this; root.mode = o && o.mode || 'open';
       this.shadow = root;
+      shadows = true;
       touch(this);
       return root;
     }
     get shadowRoot() { return this.shadow && this.shadow.mode === 'open' ? this.shadow : null; }
-    get assignedSlot() { return null; }
+    get assignedSlot() { const r = this.parentNode && this.parentNode.shadow; return r && r.mode === 'open' ? slotOf(this) : null; }
     // Where it is in the page: x, y, width, height.
     _box() {
       const got = this.isConnected ? ask(5, this._id) : '';
@@ -1187,6 +1223,8 @@
     get content() { return this._content || (this._content = new Fragment()); }
   }
   tag('HTMLTemplateElement', 'template', null, HTMLTemplateElement);
+  // The slot that shows a child of an element with a shadow root.
+  const slotOf = n => { const name = n.attrs && n.attrs.slot || ''; return gather(n.parentNode.shadow, e => e.localName === 'slot' && (e.attrs.name || '') === name, true)[0] || null; };
   class HTMLSlotElement extends HTMLElement {
     assignedNodes() {
       const root = this.getRootNode();
@@ -3322,7 +3360,8 @@
         }
         if (name === 'tr' && top.localName === 'table') { const b = new CLASS.tbody('tbody'); put(b); stack.push(b); top = b; }
       } else name = CASED_TAGS[name] || name;
-      const el = whole || definitions.size === 0 || !definitions.has(name) ? new (ns ? SVGElement : CLASS[name] || HTMLElement)(name) : make(name);
+      // One of the page's own gets its class when it comes into the page.
+      const el = new (ns ? SVGElement : CLASS[name] || HTMLElement)(name);
       if (ns) el._ns = ns;
       const ends = attributes(inner, el);
       if (!whole) el._ran = name === 'script';
@@ -4530,7 +4569,27 @@
     if (!full) throw new TypeError("Failed to resolve module specifier '" + name + "'");
     return full;
   }
-  const IMPORTS = /\b(?:import|export)\s*(?:[\w$\s{},*]*?\bfrom\s*)?(["'])([^"'\n]+)\1/g;
+  // The names a source imports. The words are looked for first, for the
+  // engine's regular expressions are slow on a long file.
+  const IMPORTS = /\s*(?:[\w$\s{},*]*\bfrom\s*)?(["'])([^"'\n]+)\1/y;
+  const wanting = new Map();       // address -> the addresses it imports
+  function importsOf(url) {
+    let out = wanting.get(url);
+    if (out) return out;
+    const code = sources.get(url), names = new Set();
+    for (const word of ['import', 'export']) {
+      for (let at = code.indexOf(word); at >= 0; at = code.indexOf(word, at + 6)) {
+        if (at && /[\w$.]/.test(code[at - 1]) || /[\w.(:]/.test(code[at + 6])) continue;
+        IMPORTS.lastIndex = at + 6;
+        const m = IMPORTS.exec(code);
+        if (m) names.add(m[2]);
+      }
+    }
+    // A name that only looked like an import is not a mistake of the page.
+    out = [...names].flatMap(n => { try { return [moduleURL(url, n)]; } catch (_) { return []; } });
+    wanting.set(url, out);
+    return out;
+  }
   function fetchSource(url) {
     let p = asked.get(url);
     if (!p) {
@@ -4547,12 +4606,7 @@
     if (seen.has(url)) return;
     seen.add(url);
     await fetchSource(url);
-    const names = new Set();
-    for (const m of sources.get(url).matchAll(IMPORTS)) names.add(m[2]);
-    await Promise.all([...names].map(n => {
-      // A name that only looked like an import is not a mistake of the page.
-      try { return graph(moduleURL(url, n), seen).catch(() => { }); } catch (_) { return null; }
-    }));
+    await Promise.all(importsOf(url).map(u => graph(u, seen).catch(() => { })));
   }
   const importing = async url => { await graph(url, new Set()); return import(url); };
   // `import(…)` in the page's code: the engine wants the source at once.
@@ -4571,7 +4625,15 @@
     if (!code.includes('import')) return code;
     let i = bases.indexOf(base);
     if (i < 0) i = bases.push(base) - 1;
-    return code.replace(/(^|[^\w$.#])import\s*\(/g, (all, c, at) => isMethod(code, at + all.length) ? all : c + '__import(' + i + ',');
+    let out = '', done = 0;
+    for (let at = code.indexOf('import'); at >= 0; at = code.indexOf('import', at + 6)) {
+      let open = at + 6;
+      while (/\s/.test(code[open])) open++;
+      if (code[open] !== '(' || at && /[\w$.#]/.test(code[at - 1]) || isMethod(code, open + 1)) continue;
+      out += code.slice(done, at) + '__import(' + i + ',';
+      done = open + 1;
+    }
+    return out + code.slice(done);
   };
   global.__import = async (base, name) => importing(moduleURL(bases[base], String(name)));
   global.__moduleURL = moduleURL;
@@ -4756,16 +4818,41 @@
   const listens = n => !!n && !!n._on && [...CLICKS].some(t => n._on[t] && n._on[t].length);
   let sent = new Set();            // the elements Point has
   let everywhere = false;          // whether someone above listens for clicks
-  function dump(node, inside) {
+  let old = null;                  // what changed and all around it: the rest is not told again
+  // A child of `of`: its number alone when Point has it there, as it is.
+  const child = (of, k, inside, host) => {
+    if (!(k instanceof Element)) return k._data;
+    const there = old && of._told && of._told.has(k._id);
+    shownNow.add(k._id);
+    if (there && !old.has(k) && of._deep === inside) return k._id;
+    const before = old;
+    if (!there) old = null;
+    const d = host ? shaded(k, host, inside) : dump(k, inside);
+    old = before;
+    return d;
+  };
+  let shownNow = new Set(), bare = false, told = new Set();
+  // The children `from` shows, which Point will know after.
+  function children(of, from, inside, host) {
+    const before = shownNow, out = [];
+    shownNow = new Set();
+    for (const k of from) if (!(k instanceof Comment)) out.push(child(of, k, inside, host));
+    of._told = shownNow; of._deep = inside; shownNow = before;
+    return out;
+  }
+  // The element whose shadow root has `n`.
+  const home = n => { const r = n.getRootNode(); return r instanceof ShadowRoot ? r.host : null; };
+  function dump(node, inside, host) {
     if (node instanceof Text) return node._data;
-    const tag = node.localName;
+    const tag = node.localName, empty = bare;
+    bare = false;
     if (tag === 'script' || tag === 'template' || tag === 'noscript') return [tag, {}, [], 0];
     const attrs = {};
     for (const k in node.attrs) if (!(k[0] === 'o' && k[1] === 'n') && k !== 'data-jc' && k !== 'srcdoc') attrs[k] = node.attrs[k];
     if (node === document.fullscreenElement) attrs['data-full'] = '';
     const id = node._id;
     if (tag === 'iframe') attrs['data-film'] = 'film:' + id;
-    sent.add(id); byId.set(id, node);
+    sent.add(id); byId.set(id, node); told.add(id);
     const own = clickable(node);
     if (own || inside || node instanceof Control || tag === 'summary' || ((everywhere || tag === 'a' || tag === 'label') && (tag === 'a' || tag === 'label' || attrs.role === 'button' || attrs.tabindex !== undefined || attrs['data-action'] !== undefined)))
       { attrs['data-jc'] = String(id); byId.set(id, node); }
@@ -4780,36 +4867,29 @@
     const deep = inside || (own && node.parentNode !== document.body);
     if (node.shadow) {
       attrs['data-shadow'] = '';
-      const kids = [];
       const styles = (node.shadow._sheets || []).map(s => ['style', { 'data-scope': tag }, [s.text], 0]);
-      for (const k of node.shadow.childNodes) if (!(k instanceof Comment)) kids.push(shaded(k, node, deep));
-      return [tag, attrs, [...styles, ...kids], id];
+      return [tag, attrs, [...styles, ...children(node, node.shadow.childNodes, deep, node)], id];
     }
-    return [tag, attrs, inner(node.childNodes, deep), id];
-  }
-  function inner(nodes, inside) {
-    const out = [];
-    for (const k of nodes) if (!(k instanceof Comment)) out.push(dump(k, inside));
-    return out;
+    return [tag, attrs, empty ? [] : children(node, node.childNodes, deep, host || null), id];
   }
   // A piece of a shadow root: its slots show the host's own children.
   function shaded(node, host, inside) {
     if (!(node instanceof Element)) return dump(node, inside);
     if (node.localName === 'slot') {
       const given = node.assignedNodes();
-      return ['slot', Object.assign({}, node.attrs), given.length ? inner(given, inside) : node.childNodes.filter(k => !(k instanceof Comment)).map(k => shaded(k, host, inside)), node._id];
+      sent.add(node._id); byId.set(node._id, node); told.add(node._id);
+      return ['slot', Object.assign({}, node.attrs), given.length ? children(node, given, inside, home(host)) : children(node, node.childNodes, inside, host), node._id];
     }
     const kids = node.childNodes;
     if (node.shadow || node instanceof Control || /^(svg|canvas|style|video|audio|script|template)$/.test(node.localName)) {
-      const d = dump(node, inside);
+      const d = dump(node, inside, host);
       if (node.localName === 'style') d[1]['data-scope'] = host.localName;
       return d;
     }
-    node.childNodes = NONE;
+    bare = true;
     const d = dump(node, inside);
-    node.childNodes = kids;
     const deep = inside || clickable(node);
-    d[2] = kids.filter(k => !(k instanceof Comment)).map(k => shaded(k, host, deep));
+    d[2] = children(node, kids, deep, host);
     return d;
   }
   let looks = '';                  // the styles in the head, as Point has them
@@ -4821,7 +4901,7 @@
   function pieces() {
     if (tints.size > 400) return null;
     for (const n of tints.keys()) if (n.localName === 'link' || n.localName === 'style') return null;
-    if (!sent.size || changed.size >= 60) return null;
+    if (!sent.size || changed.size >= 400) return null;
     const head = document.head, body = document.body, html = document.documentElement;
     const out = new Set();
     for (let n of changed) {
@@ -4830,26 +4910,47 @@
       if (head && head.contains(n)) { if (headLooks() !== looks) return null; continue; }
       let piece = null;
       for (let e = n; e; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) {
-        if (!(e instanceof Element)) { if (e instanceof ShadowRoot) piece = null; continue; }
-        // A picture, a list, something with its own root go as one.
-        if (e._ns || e.localName === 'select' || e.shadow || !sent.has(e._id)) { piece = null; if (sent.has(e._id) && !(e._ns && e.localName !== 'svg')) piece = e; } else if (!piece) piece = e;
+        if (!(e instanceof Element)) continue;
+        // A picture and a list go as one.
+        if (e._ns || e.localName === 'select' || !sent.has(e._id)) { piece = null; if (sent.has(e._id) && !(e._ns && e.localName !== 'svg')) piece = e; } else if (!piece) piece = e;
       }
-      if (!piece || piece === body || piece === html) return null;
-      if (gather(piece, e => e.localName === 'style', true).length || piece.localName === 'style') return null;
+      if (!piece || piece === html) return null;
       out.add(piece);
     }
     const all = [...out].filter(p => { for (let n = p.parentNode; n; n = n.parentNode || (n instanceof ShadowRoot ? n.host : null)) if (out.has(n)) return false; return true; });
-    return all.length > 20 ? null : all;
+    if (all.length > 200) return null;
+    old = new Set();
+    const hosts = new Set();
+    const mark = (e, slots) => {
+      for (; e; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) {
+        // What it is given is shown in its slots.
+        const more = slots && e.shadow && !hosts.has(e);
+        if (!more && old.has(e)) return;
+        old.add(e);
+        if (more) { hosts.add(e); for (const s of gather(e.shadow, k => k.localName === 'slot')) mark(s, true); }
+        slots = !!e.parentNode && !!e.parentNode.shadow;
+      }
+    };
+    for (const n of changed) mark(n, true);
+    return all;
   }
   // What changed in the document since Point last knew, put in `out`.
   function flush(out, whole) {
     const some = whole ? null : pieces();
     everywhere = [window, document, document.body, document.documentElement].some(listens) || !!document.body && document.body.childNodes.some(n => n instanceof Element && (listens(n) || Object.keys(n).some(k => k.startsWith('__reactContainer') || k.startsWith('_reactListening'))));
     if (some) {
-      const seen = n => { for (let e = n; e; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (some.includes(e)) return true; return false; };
-      const light = [];
-      for (const [n, names] of tints) if (n.isConnected && sent.has(n._id) && !seen(n)) { const o = {}; for (const k of names) o[k] = k in n.attrs ? n.attrs[k] : null; light.push([n._id, 0, o]); }
-      if (some.length || light.length) out.patch = some.map(n => { let inside = false; for (let e = n.parentNode; e && e !== document.body; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (e instanceof Element && clickable(e) && e.parentNode !== document.body) { inside = true; break; } return [n._id, dump(n, inside)]; }).concat(light);
+      const light = [], whole = [];
+      told = new Set();
+      // The element whose shadow root shows `n`, unless `n` is given to it.
+      for (const n of some) {
+        let inside = false;
+        for (let e = n.parentNode; e && e !== document.body; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (e instanceof Element && clickable(e) && e.parentNode !== document.body) { inside = true; break; }
+        const host = home(n);
+        whole.push([n._id, host ? shaded(n, host, inside) : dump(n, inside)]);
+      }
+      old = null;
+      for (const [n, names] of tints) if (n.isConnected && sent.has(n._id) && !told.has(n._id)) { const o = {}; for (const k of names) o[k] = k in n.attrs ? n.attrs[k] : null; light.push([n._id, 0, o]); }
+      if (whole.length || light.length) out.patch = whole.concat(light);
     } else {
       { const kept = [...waited].map(id => [id, byId.get(id)]); byId.clear(); sent.clear(); for (const [id, e] of kept) if (e) byId.set(id, e); }
       looks = headLooks();
