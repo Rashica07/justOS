@@ -2417,28 +2417,12 @@ impl Desktop {
             Part::Stick => {
                 self.go(l, BarState::Idle);
                 if let Some((vol, ..)) = self.sh.stick.clone() {
-                    if crate::fs::volume(&vol).is_some() {
-                        let slot_path = format!("{vol}:/justos.slot");
-                        if crate::sysupdate::supported() && crate::fs::abs(&slot_path).is_ok_and(|p| crate::fs::exists(&p)) {
-                            match crate::fs::abs(&slot_path).and_then(|p| crate::fs::read_file(&p)) {
-                                Ok(bytes) => match crate::sysupdate::install(&bytes, &mut |_, _| {}) {
-                                    Ok(msg) => {
-                                        crate::info!("desk", "stick update installed from {slot_path}: {msg}; rebooting");
-                                        crate::acpi::reboot();
-                                    }
-                                    Err(err) => {
-                                        crate::warn!("desk", "stick update failed from {slot_path}: {err}");
-                                        self.show_in_files(l, &format!("{vol}:/"));
-                                    }
-                                },
-                                Err(err) => {
-                                    crate::warn!("desk", "stick update read failed for {slot_path}: {err}");
-                                    self.show_in_files(l, &format!("{vol}:/"));
-                                }
-                            }
-                        } else {
-                            self.show_in_files(l, &format!("{vol}:/"));
-                        }
+                    if crate::update::on_stick(&vol) {
+                        // Where it says the version and has the button.
+                        apps::about_at_updates();
+                        self.open_id(l, "about");
+                    } else if crate::fs::volume(&vol).is_some() {
+                        self.show_in_files(l, &format!("{vol}:/"));
                     }
                 }
             }
@@ -5130,19 +5114,16 @@ impl Desktop {
         if gone && self.sh.bar.state == BarState::Stick {
             self.go(l, BarState::Idle);
         }
-        let Some(mut new) = new.filter(|_| self.sh.bar.state == BarState::Idle && !self.sh.locked) else { return };
-        let has_slot = crate::sysupdate::supported()
-            && crate::fs::abs(&format!("{}:/justos.slot", new.0)).is_ok_and(|p| crate::fs::exists(&p));
-        let stay_ms = if has_slot {
-            new.2 = "Aggiornamento justos.slot — clicca per installare".into();
-            12_000
-        } else {
-            NOTIFY_MS
-        };
-        crate::info!("desk", "stick {} in the bar{}", new.0, if has_slot { " (justos.slot)" } else { "" });
+        // What is on it is known a moment after it came in.
+        if let Some(s) = self.sh.stick.as_mut().filter(|s| s.2 != UPDATE_STICK && crate::update::on_stick(&s.0)) {
+            s.2 = UPDATE_STICK.into();
+            self.damage_bar(l);
+        }
+        let Some(new) = new.filter(|_| self.sh.bar.state == BarState::Idle && !self.sh.locked) else { return };
+        crate::info!("desk", "stick {} in the bar", new.0);
         self.sh.sticks_seen.get_or_insert_with(Vec::new).push(new.0.clone());
         self.sh.stick = Some(new);
-        self.transient(l, BarState::Stick, stay_ms);
+        self.transient(l, BarState::Stick, NOTIFY_MS);
     }
 
     fn draw_stick(&self, c: &mut Canvas, o: (i32, i32)) {
@@ -5167,6 +5148,9 @@ impl Desktop {
         text::draw_right(c, Font::Strong15, bar.x - 12, o.1 + (68 - h) / 2, &format!("{pct} %"), th::t2());
     }
 }
+
+/// Under the name of a stick that brings a newer justOS.
+const UPDATE_STICK: &str = "Aggiornamento sulla chiavetta";
 
 /// The question's buttons in the bar's units: three equal ones in a row,
 /// 16 from the edges and 8 apart.

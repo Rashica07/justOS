@@ -138,6 +138,12 @@ fn on_sticks() -> Option<(Path, String)> {
     best
 }
 
+/// Whether volume `name` is a stick with a newer justOS that waits for the
+/// user to install it.
+pub fn on_stick(name: &str) -> bool {
+    STICK.lock().as_ref().is_some_and(|(file, _)| file.volume == name) && matches!(state(), State::Available(_))
+}
+
 /// A stick or a disk came: if it brings a newer justOS, says so.
 pub fn plugged(volume: &str) {
     let volume = String::from(volume);

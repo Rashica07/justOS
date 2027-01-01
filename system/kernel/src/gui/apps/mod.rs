@@ -44,6 +44,7 @@ use alloc::boxed::Box;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
+pub use about::request_updates as about_at_updates;
 pub use files::{icon_for, Files};
 pub use prefs::{
     request_bluetooth as settings_at_bluetooth, request_look as settings_at_look, request_page as settings_at,

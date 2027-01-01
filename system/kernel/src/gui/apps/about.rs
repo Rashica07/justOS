@@ -21,6 +21,15 @@ use crate::util::Size;
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
+use core::sync::atomic::{AtomicBool, Ordering};
+
+/// The page of updates was asked for from elsewhere.
+static UPDATES_ASKED: AtomicBool = AtomicBool::new(false);
+
+/// Info sistema opens (or turns) at its page of updates.
+pub fn request_updates() {
+    UPDATES_ASKED.store(true, Ordering::Relaxed);
+}
 
 const SIDEBAR: i32 = 230;
 const HEADER: i32 = 70;
@@ -182,7 +191,8 @@ fn report() -> String {
 
 impl About {
     pub fn new() -> About {
-        About { part: 0, hot: None, only_missing: false, sel: None, scroll: 0, note: None, last: Rect::new(0, 0, 0, 0) }
+        let part = if UPDATES_ASKED.swap(false, Ordering::Relaxed) { 4 } else { 0 };
+        About { part, hot: None, only_missing: false, sel: None, scroll: 0, note: None, last: Rect::new(0, 0, 0, 0) }
     }
 
     fn main(area: Rect) -> Rect {
@@ -731,6 +741,10 @@ impl App for About {
     }
 
     fn tick(&mut self) -> bool {
+        if UPDATES_ASKED.swap(false, Ordering::Relaxed) {
+            self.show(4);
+            return true;
+        }
         // The uptime and the memory change every second; the answer about
         // updates comes in.
         matches!(self.part, 0 | 1 | 4) && time::uptime_ms() % 1000 < 100 || self.note.is_some_and(|t| time::uptime_ms() - t < 2000)
