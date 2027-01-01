@@ -53,6 +53,10 @@ pub const RADIO_HWENABLED_LO: u32 = 0x049A;
 pub const MAC_CTL: u32 = 0x0120;
 /// `MAC_CTL`: enable G-PHY / 802.11g mode.
 pub const MAC_CTL_GMODE: u32 = 0x8000_0000;
+/// `MAC_CTL`: keep MAC/PHY awake (do not sleep).
+pub const MAC_CTL_AWAKE: u32 = 0x0400_0000;
+/// `MAC_CTL`: hardware power-saving enable (clear to wake core).
+pub const MAC_CTL_HWPS: u32 = 0x0200_0000;
 /// `MAC_CTL`: enable MAC engine.
 pub const MAC_CTL_ENABLED: u32 = 0x0000_0001;
 /// 802.11 core MAC command register.

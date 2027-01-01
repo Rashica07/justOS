@@ -10,9 +10,9 @@
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
-    CC_CAPABILITIES, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO,
-    SSB_CLKCTLST, SSB_CLKCTLST_FORCEALP, SSB_CLKCTLST_FORCEHT, SSB_CLKCTLST_HAVEHT, SSB_ENUM_BASE, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE,
-    SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET,
+    CC_CAPABILITIES, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_AWAKE, MAC_CTL_GMODE, MAC_CTL_HWPS, PCI_BAR0_WIN, RADIO_HWENABLED_HI,
+    RADIO_HWENABLED_LO, SSB_CLKCTLST, SSB_CLKCTLST_FORCEALP, SSB_CLKCTLST_FORCEHT, SSB_CLKCTLST_HAVEHT, SSB_ENUM_BASE, SSB_TMSLOW,
+    SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -155,10 +155,11 @@ fn probe(dev: &DeviceInfo) -> Status {
         let win_rb = pci.read32(PCI_BAR0_WIN);
         let tmslow_rb = io.read32(SSB_TMSLOW);
 
-        // Enable G-PHY mode in MAC_CTL before reading PHY_VER / RADIO registers.
+        // Enable G-PHY mode and force MAC/PHY awake (clear HWPS) before reading PHY_VER / RADIO registers.
         let mac_ctl = io.read32(MAC_CTL);
         if mac_ctl != u32::MAX {
-            io.write32(MAC_CTL, mac_ctl | MAC_CTL_GMODE);
+            io.write32(MAC_CTL, (mac_ctl | MAC_CTL_GMODE | MAC_CTL_AWAKE) & !MAC_CTL_HWPS);
+            io.delay_us(1000);
         }
         let mac_ctl_rb = io.read32(MAC_CTL);
         let phy_ver_raw = io.read16(phy::PHY_VER);
