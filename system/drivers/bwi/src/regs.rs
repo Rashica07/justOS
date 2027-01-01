@@ -20,6 +20,8 @@ pub const SSB_TMSLOW_REJECT: u32 = 0x0000_0002;
 pub const SSB_TMSLOW_CLOCK: u32 = 0x0001_0000;
 /// Target State Low: force gated clocks.
 pub const SSB_TMSLOW_FGC: u32 = 0x0002_0000;
+/// Target State Low: 802.11 core G-mode (802.11g) enable (`B43_TMSLOW_GMODE`).
+pub const SSB_TMSLOW_80211_GMODE: u32 = 0x2000_0000;
 /// Target State Low: 802.11 core PHY clock enable.
 pub const SSB_TMSLOW_80211_PHY_CLKEN: u32 = 0x0008_0000;
 /// Target State Low: 802.11 core PHY reset.
