@@ -183,17 +183,21 @@ fn probe(dev: &DeviceInfo) -> Status {
             }
             let _ = phy::set_channel(&io, 1);
             let phy_ver_post = io.read16(phy::PHY_VER);
+            let phy_ver32_post = io.read32(phy::PHY_VER);
             let phy_radio_post = io.read16(phy::PHY_RADIO);
             let rf_hi = io.read32(RADIO_HWENABLED_HI);
             let rf_lo = io.read16(RADIO_HWENABLED_LO);
+            let rf_lo32 = io.read32(0x0498);
             let irq_reason = io.read32(GEN_IRQ_REASON);
             let phy_post = phy::probe(&io);
             justdrv::info!(
-                "stage 7b: post-fw phy_ver={:#06x} phy_radio={:#06x} rf_hi={:#010x} rf_lo={:#06x} irq={:#010x} PHY type={} rev={} Radio {:04x} rev {}",
+                "stage 7b: post-fw phy_ver={:#06x} phy_ver32={:#010x} phy_radio={:#06x} rf_hi={:#010x} rf_lo={:#06x} rf_lo32={:#010x} irq={:#010x} PHY type={} rev={} Radio {:04x} rev {}",
                 phy_ver_post,
+                phy_ver32_post,
                 phy_radio_post,
                 rf_hi,
                 rf_lo,
+                rf_lo32,
                 irq_reason,
                 phy_post.phy_type,
                 phy_post.phy_rev,
