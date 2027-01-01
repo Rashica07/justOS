@@ -8,6 +8,21 @@
   const VOID = new Set(words('area base br col embed hr img input link meta source track wbr'));
   const RAW = new Set(words('script style textarea title noscript iframe xmp'));
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  // Old libraries (Prototype) put their own in place of these, and theirs
+  // know nothing of a Map or a Set: Point keeps the language's.
+  const { from } = Array, { keys: keysOf, values: valuesOf } = Object;
+  const listOf = (...a) => from.apply(Array, a);
+  // Nor does the text for Point go through a toJSON of theirs, which would
+  // write a list as a string.
+  const { stringify } = JSON, ROOTS = [Array.prototype, String.prototype, Number.prototype, Object.prototype];
+  const toText = v => {
+    const theirs = ROOTS.map(p => Object.getOwnPropertyDescriptor(p, 'toJSON'));
+    if (!theirs.some(Boolean)) return stringify(v);
+    ROOTS.forEach((p, i) => { if (theirs[i]) delete p.toJSON; });
+    try { return stringify(v); } finally {
+      ROOTS.forEach((p, i) => { if (theirs[i]) Object.defineProperty(p, 'toJSON', theirs[i]); });
+    }
+  };
   const errors = [];
   let dirty = false;
   let nodeCount = 0;
@@ -629,7 +644,7 @@
     setAttributeNS(_, n, v) { this.setAttribute(n, v); }
     hasAttribute(n) { return has(this.attrs, this._name(n)); }
     hasAttributeNS(_, n) { return this.hasAttribute(n); }
-    hasAttributes() { return Object.keys(this.attrs).length > 0; }
+    hasAttributes() { return keysOf(this.attrs).length > 0; }
     removeAttribute(n) {
       n = this._name(n);
       if (!has(this.attrs, n)) return;
@@ -643,12 +658,12 @@
       if (on) { if (!this.hasAttribute(n)) this.setAttribute(n, ''); } else this.removeAttribute(n);
       return on;
     }
-    getAttributeNames() { return Object.keys(this.attrs); }
+    getAttributeNames() { return keysOf(this.attrs); }
     getAttributeNode(n) { n = this._name(n); return has(this.attrs, n) ? this.attributes.find(a => a.name === n) : null; }
     setAttributeNode(a) { this.setAttribute(a.name, a.value); return null; }
     get attributes() {
       const el = this;
-      const a = Object.keys(this.attrs).map(name => ({
+      const a = keysOf(this.attrs).map(name => ({
         name, localName: name, nodeName: name, nodeType: 2, namespaceURI: null, specified: true, ownerElement: el,
         get value() { return el.attrs[name]; }, set value(v) { el.setAttribute(name, v); },
         get nodeValue() { return el.attrs[name]; }, set nodeValue(v) { el.setAttribute(name, v); },
@@ -990,7 +1005,7 @@
         set: (_, k, v) => { el.setAttribute(name(k), v); return true; },
         has: (_, k) => has(el.attrs, name(k)),
         deleteProperty: (_, k) => { el.removeAttribute(name(k)); return true; },
-        ownKeys: () => Object.keys(el.attrs).filter(n => n.startsWith('data-')).map(n => camel(n.slice(5))),
+        ownKeys: () => keysOf(el.attrs).filter(n => n.startsWith('data-')).map(n => camel(n.slice(5))),
         getOwnPropertyDescriptor: (_, k) => has(el.attrs, name(k)) ? { value: el.attrs[name(k)], enumerable: true, configurable: true, writable: true } : undefined,
       }));
     }
@@ -1260,7 +1275,7 @@
       if (this.required && (this.type === 'checkbox' ? !this.checked : s === '')) v.valueMissing = true;
       if (s && this.type === 'email' && !/^[^\s@]+@[^\s@]+$/.test(s)) v.typeMismatch = true;
       if (s && this.attrs.pattern) { try { if (!new RegExp('^(?:' + this.attrs.pattern + ')$', 'u').test(s)) v.patternMismatch = true; } catch (_) { } }
-      v.valid = !Object.keys(v).length;
+      v.valid = !keysOf(v).length;
       return Object.assign({ badInput: false, customError: false, patternMismatch: false, rangeOverflow: false, rangeUnderflow: false, stepMismatch: false, tooLong: false, tooShort: false, typeMismatch: false, valueMissing: false }, v);
     }
     get validationMessage() { return this._error || (this.validity.valid ? '' : 'Please check this field.'); }
@@ -1444,7 +1459,7 @@
       case 'function': case 'symbol': return no();
     }
     if (v === null) return v;
-    if (Array.isArray(v)) return Array.from(v, go);
+    if (Array.isArray(v)) return listOf(v, go);
     if (v instanceof Date) return { $: 'd', v: +v };
     if (v instanceof RegExp) return { $: 'r', v: v.source, f: v.flags };
     if (v instanceof ArrayBuffer) return { $: 'b', v: bin(new Uint8Array(v)) };
@@ -1459,7 +1474,7 @@
       return { $: 'p', v: v._pass };
     }
     if (v instanceof Node || v === window) return no();
-    const o = Object.fromEntries(Object.keys(v).map(k => [k, go(v[k])]));
+    const o = Object.fromEntries(keysOf(v).map(k => [k, go(v[k])]));
     return '$' in o ? { $: 'o', v: Object.entries(o) } : o;
   }
   function unpacked(v, from, got) {
@@ -1483,7 +1498,7 @@
       default: return Object.fromEntries(v.v.map(([k, x]) => [k, go(x)]));
     }
   }
-  const mailTo = (to, data, where, port, passed) => mails.push({ to, at: where, port, data: JSON.stringify([packed(data, to), (passed || []).filter(p => p instanceof MessagePort).map(p => packed(p, to))]) });
+  const mailTo = (to, data, where, port, passed) => mails.push({ to, at: where, port, data: toText([packed(data, to), (passed || []).filter(p => p instanceof MessagePort).map(p => packed(p, to))]) });
   // The window of a page Point runs elsewhere.
   function farWindow(to, more) {
     const w = {
@@ -1550,7 +1565,7 @@
         }
       }
       if (blank && this._doc) {
-        const d = this._doc, now = (d.head && d.head.childNodes.length) || (d.body && (d.body.childNodes.length || Object.keys(d.body.attrs).length)) ? d.documentElement.outerHTML : '';
+        const d = this._doc, now = (d.head && d.head.childNodes.length) || (d.body && (d.body.childNodes.length || keysOf(d.body.attrs).length)) ? d.documentElement.outerHTML : '';
         if (now !== this._said) { this._said = now; frameDo.push({ id, do: 'go', html: now, name }); }
       }
     }
@@ -3099,7 +3114,7 @@
     outdent: h => { same(() => { for (const b of blocks(h)) { const q = around(b.parentNode, h, e => e.localName === 'blockquote'); if (q) q.replaceWith(...q.childNodes.slice()); } }); return true; },
   };
   const aligned = (h, v) => { for (const b of blocks(h)) b.style.textAlign = v; return true; };
-  for (const n of [...Object.keys(STYLES), ...Object.keys(LOOK), 'removeformat', 'unlink', 'createlink']) CHANGES[n] = (h, v) => format(n, v, h);
+  for (const n of [...keysOf(STYLES), ...keysOf(LOOK), 'removeformat', 'unlink', 'createlink']) CHANGES[n] = (h, v) => format(n, v, h);
   function command(name, value) {
     name = String(name).toLowerCase();
     if (COMMANDS[name]) return COMMANDS[name](value);
@@ -3776,8 +3791,8 @@
     has(k) { return has(this.map, String(k).toLowerCase()); }
     getSetCookie() { return []; }
     forEach(f, self) { for (const k in this.map) f.call(self, this.map[k], k, this); }
-    keys() { return Object.keys(this.map).values(); }
-    values() { return Object.values(this.map).values(); }
+    keys() { return keysOf(this.map).values(); }
+    values() { return valuesOf(this.map).values(); }
     entries() { return Object.entries(this.map).values(); }
     [Symbol.iterator]() { return this.entries(); }
   }
@@ -4681,7 +4696,7 @@
   }
   let quiet = false;               // the user wants no scripts
   function planScripts() {
-    if (quiet) { for (const e of gather(document, () => true)) for (const k of Object.keys(e.attrs)) if (k.startsWith('on')) delete e.attrs[k]; return; }
+    if (quiet) { for (const e of gather(document, () => true)) for (const k of keysOf(e.attrs)) if (k.startsWith('on')) delete e.attrs[k]; return; }
     const late = [], last = [];
     for (const s of document.scripts) {
       const kind = kindOf(s);
@@ -4771,7 +4786,7 @@
   const HANDLERS = /^on(Click|MouseDown|MouseUp|PointerDown|PointerUp)$/;
   function clickable(n) {
     if (n.onclick || n.attrs.onclick || n.onmousedown || n.onpointerdown || n.__click || n.$$click || n.__mousedown || n.__pointerdown) return true;
-    if (n._on) for (const t of CLICKS) if (n._on[t] && n._on[t].length) return !Object.keys(n).some(k => k.startsWith('_reactListening') || k.startsWith('__reactContainer'));
+    if (n._on) for (const t of CLICKS) if (n._on[t] && n._on[t].length) return !keysOf(n).some(k => k.startsWith('_reactListening') || k.startsWith('__reactContainer'));
     for (const k in n) { if (!has(n, k)) break; if (k.startsWith('__reactProps$')) { for (const p in n[k]) if (HANDLERS.test(p)) return true; break; } }
     return false;
   }
@@ -4937,7 +4952,7 @@
   // What changed in the document since Point last knew, put in `out`.
   function flush(out, whole) {
     const some = whole ? null : pieces();
-    everywhere = [window, document, document.body, document.documentElement].some(listens) || !!document.body && document.body.childNodes.some(n => n instanceof Element && (listens(n) || Object.keys(n).some(k => k.startsWith('__reactContainer') || k.startsWith('_reactListening'))));
+    everywhere = [window, document, document.body, document.documentElement].some(listens) || !!document.body && document.body.childNodes.some(n => n instanceof Element && (listens(n) || keysOf(n).some(k => k.startsWith('__reactContainer') || k.startsWith('_reactListening'))));
     if (some) {
       const light = [], whole = [];
       told = new Set();
@@ -4970,7 +4985,7 @@
     if (dirty && spent < 3000) {
       const start = Date.now(), out = {};
       flush(out, false);
-      if (out.dom || out.patch) host(4, JSON.stringify(out));
+      if (out.dom || out.patch) host(4, toText(out));
       const got = host(what, String(about));
       spent += Date.now() - start;
       return got ? fromUtf8(got) : null;
@@ -4988,7 +5003,7 @@
     if (frameDo.length) out.frames = frameDo.splice(0);
     if (toCopy !== null) { out.copy = toCopy; toCopy = null; }
     const live = selection._live, a = live && placeOf(selection.anchorNode, selection.anchorOffset), b = a && placeOf(selection.focusNode, selection.focusOffset);
-    const mark = b ? JSON.stringify([a, b, writes()]) : '';
+    const mark = b ? toText([a, b, writes()]) : '';
     if (mark !== marked) { marked = mark; out.caret = mark ? JSON.parse(mark) : false; }
     if (mails.length) out.mail = mails.splice(0);
     if (ups.length) out.up = ups.splice(0).pop();
@@ -5011,7 +5026,7 @@
     if (dirty || whole) flush(out, whole);
     spent = 0;
     out.places = measured;
-    return JSON.stringify(out);
+    return toText(out);
   }
 
   // ---- Everything else a page expects to find ----
@@ -5044,7 +5059,7 @@
     if (v instanceof Blob || v instanceof MessagePort || v instanceof CryptoKey || v instanceof OffscreenCanvas) return v;
     if (v instanceof EventTarget || v instanceof Response || v instanceof ReadableStream) throw new DOMException('The object could not be cloned', 'DataCloneError');
     const o = keep(Array.isArray(v) ? new to.Array(v.length) : new to.Object());
-    for (const k of Object.keys(v)) o[k] = of(v[k]);
+    for (const k of keysOf(v)) o[k] = of(v[k]);
     return o;
   }
   class MessagePort extends EventTarget {
@@ -5084,7 +5099,7 @@
     if (typeof v === 'string' || typeof v === 'number' && v === v) return v;
     if (v instanceof Date && +v === +v) return new Date(+v);
     if (v instanceof ArrayBuffer || ArrayBuffer.isView(v)) return bytesOf(v).slice().buffer;
-    if (Array.isArray(v) && (deep || 0) < 100) return Array.from(v, x => keyOf(x, (deep || 0) + 1));
+    if (Array.isArray(v) && (deep || 0) < 100) return listOf(v, x => keyOf(x, (deep || 0) + 1));
     return badData('The parameter is not a valid key.');
   }
   const rankOf = k => typeof k === 'number' ? 0 : k instanceof Date ? 1 : typeof k === 'string' ? 2 : Array.isArray(k) ? 4 : 3;
@@ -5126,7 +5141,7 @@
   // The data: name -> { name, version, stores: name -> { path, auto, next, rows, indexes }, open, queue }
   const bases_ = new Map();
   const kept = name => { const b = host(11, name); if (!b) return null; try { return JSON.parse(plainText(b)); } catch (_) { return null; } };
-  const keepAs = (name, v) => { if (!host(12, name + '\0' + (v === null ? '' : JSON.stringify(v)))) report('indexedDB: not saved'); };
+  const keepAs = (name, v) => { if (!host(12, name + '\0' + (v === null ? '' : toText(v)))) report('indexedDB: not saved'); };
   let allNames = null;             // name -> version, of those on the disk
   const known = () => allNames || (allNames = new Map(kept('list') || []));
   const newStore = (path, auto) => ({ path, auto, next: 1, rows: [], indexes: new Map() });
@@ -5424,7 +5439,7 @@
     transaction(names, mode) {
       if (this._shut) badData('The connection is closed.', 'InvalidStateError');
       if (this._tx) badData('The version is changing.', 'InvalidStateError');
-      names = typeof names === 'string' ? [names] : [...new Set(Array.from(names, String))];
+      names = typeof names === 'string' ? [names] : [...new Set(listOf(names, String))];
       if (!names.length) badData('No stores.', 'InvalidAccessError');
       for (const n of names) if (!this._base.stores.has(n)) badData("No object store '" + n + "'.", 'NotFoundError');
       if (mode !== undefined && mode !== 'readonly' && mode !== 'readwrite') throw new TypeError('Not a mode: ' + mode);
@@ -5512,7 +5527,7 @@
   // An answer at once: the page waits. Null when there is none.
   function waitFor(url, o) {
     if (blobs.has(url)) return { status: 200, url, headers: { 'content-type': blobs.get(url).type }, bytes: blobs.get(url)._held.bytes };
-    const b = host(10, JSON.stringify(Object.assign({ url, method: 'GET' }, o)));
+    const b = host(10, toText(Object.assign({ url, method: 'GET' }, o)));
     if (!b) return null;
     let at = 0;
     const line = () => { const end = b.indexOf(10, at), s = plainText(b.subarray(at, end)); at = end + 1; return s; };
@@ -5937,7 +5952,7 @@
   class XPathEvaluator {
     createExpression(text) {
       const starts = [...String(text).matchAll(/starts-with\(name\(\), *["']([^"']+)["']\)/g)].map(m => m[1]);
-      return { evaluate(root) { const found = starts.length ? gather(root, e => e !== root && Object.keys(e.attrs).some(k => starts.some(b => k.startsWith(b)))) : []; let i = 0; return { iterateNext: () => found[i++] || null, snapshotLength: found.length, snapshotItem: n => found[n] || null, singleNodeValue: found[0] || null }; } };
+      return { evaluate(root) { const found = starts.length ? gather(root, e => e !== root && keysOf(e.attrs).some(k => starts.some(b => k.startsWith(b)))) : []; let i = 0; return { iterateNext: () => found[i++] || null, snapshotLength: found.length, snapshotItem: n => found[n] || null, singleNodeValue: found[0] || null }; } };
     }
     evaluate(text, root) { return this.createExpression(text).evaluate(root); }
   }
@@ -6029,7 +6044,7 @@
       planScripts();
       for (const i of gather(document, e => e instanceof HTMLImageElement)) i._load();
       dirty = true;
-      return JSON.stringify([...queue.filter(s => s.attrs.src), ...gather(document, e => e.localName === 'link' && e.attrs.rel === 'modulepreload')].map(s => resolve(s.attrs.src || s.attrs.href)));
+      return toText([...queue.filter(s => s.attrs.src), ...gather(document, e => e.localName === 'link' && e.attrs.rel === 'modulepreload')].map(s => resolve(s.attrs.src || s.attrs.href)));
     },
     // Runs the next of the page's scripts. "" when there are no more, else
     // the address of the one whose source must be passed to `source`.
@@ -6037,7 +6052,7 @@
       const s = queue[0];
       if (!s) return '""';
       if (kindOf(s) === 'module') { queue.shift(); modules = modules.then(() => runModule(s)); return 'true'; }
-      if (s.attrs.src) return JSON.stringify(resolve(s.attrs.src));
+      if (s.attrs.src) return toText(resolve(s.attrs.src));
       queue.shift();
       runCode(s.textContent, 'inline', s);
       return 'true';
@@ -6100,7 +6115,7 @@
             proceed = b.form.dispatchEvent(new SubmitEvent('submit', { bubbles: true, cancelable: true, submitter: b, isTrusted: true }));
         }
       }
-      return JSON.stringify({ proceed });
+      return toText({ proceed });
     },
     // A click and all that follows from it: links, forms, boxes to tick.
     press(id, x, y, apart) {
@@ -6213,7 +6228,7 @@
       let proceed = true;
       frames = 0;
       if (el) { focus(el); const [on, up] = key(el, 'Enter'); proceed = on; settleEdit(null); up(); }
-      return JSON.stringify({ proceed });
+      return toText({ proceed });
     },
     travel(n) { travel(n); return ''; },
     // The files chosen: each with its bytes in `__in`, then that they are all.
