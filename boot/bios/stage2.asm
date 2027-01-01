@@ -665,8 +665,9 @@ find_rsdp:
     clc
     ret
 
-; Pick a VBE mode: 1024x768x32 if offered, otherwise the largest 32-bit mode
-; up to 1280x1024. Without one the kernel keeps the 80x25 text screen.
+; Pick a VBE mode: the monitor's EDID preferred resolution when reported via
+; VBE DDC (INT 10h AX=4F15h), otherwise the largest 32-bit direct-colour LFB
+; mode up to 1920x1200. Without one the kernel keeps the 80x25 text screen.
 setup_video:
     mov dword [BOOTINFO + BI_FB_KIND], FB_TEXT
     mov dword [BOOTINFO + BI_FB_ADDR], 0xB8000
@@ -678,6 +679,36 @@ setup_video:
     push es
     mov ax, VBE_SEG
     mov es, ax
+
+    ; Try VBE DDC to read the monitor's 128-byte EDID into ES:0x400.
+    mov word [pref_w], 0
+    mov word [pref_h], 0
+    mov ax, 0x4F15
+    mov bx, 0x0001                  ; Read EDID
+    xor cx, cx                      ; controller 0
+    xor dx, dx                      ; block 0
+    mov di, 0x400
+    int 0x10
+    cmp ax, 0x004F
+    jne .no_edid
+    cmp dword [es:0x400], 0xFFFFFF00 ; EDID header bytes 0..3
+    jne .no_edid
+    cmp dword [es:0x404], 0x00FFFFFF ; EDID header bytes 4..7
+    jne .no_edid
+    cmp word [es:0x436], 0           ; detailed timing 0 pixel clock must be non-zero
+    je .no_edid
+    movzx ax, byte [es:0x43A]        ; horizontal active upper nibble (bits 7..4)
+    and ax, 0x00F0
+    shl ax, 4
+    mov al, byte [es:0x438]          ; horizontal active low byte
+    mov [pref_w], ax
+    movzx ax, byte [es:0x43D]        ; vertical active upper nibble (bits 7..4)
+    and ax, 0x00F0
+    shl ax, 4
+    mov al, byte [es:0x43B]          ; vertical active low byte
+    mov [pref_h], ax
+.no_edid:
+
     xor di, di
     mov dword [es:0], 0x32454256    ; "VBE2"
     mov ax, 0x4F00
@@ -714,17 +745,19 @@ setup_video:
     jne .next_mode
     mov ax, [es:0x200 + 0x12]       ; width
     mov bx, [es:0x200 + 0x14]       ; height
-    cmp ax, 1024
+    cmp word [pref_w], 0
+    je .not_preferred
+    cmp ax, [pref_w]
     jne .not_preferred
-    cmp bx, 768
+    cmp bx, [pref_h]
     jne .not_preferred
     mov cx, [cur_mode]
     mov [best_mode], cx
     jmp .chosen
 .not_preferred:
-    cmp ax, 1280
+    cmp ax, 1920
     ja .next_mode
-    cmp bx, 1024
+    cmp bx, 1200
     ja .next_mode
     movzx eax, ax
     movzx ebx, bx
@@ -885,6 +918,8 @@ chunk           dw 0                ; sectors per read
 dword_shift     db 0                ; sector size in dwords, as a shift
 mode_list_seg   dw 0
 cur_mode        dw 0
+pref_w          dw 0
+pref_h          dw 0
 best_mode       dw 0
 best_area       dd 0
 slot_lba        dd 0
