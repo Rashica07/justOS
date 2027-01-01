@@ -9,7 +9,10 @@
 
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
-use bwi_hw::regs::{CORE_80211, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, SSB_TMSLOW, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET};
+use bwi_hw::regs::{
+    CORE_80211, MAC_CTL, MAC_CTL_GMODE, PCI_BAR0_WIN, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN,
+    SSB_TMSLOW_80211_PHY_RESET,
+};
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
 use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
@@ -106,8 +109,8 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     if let Some(core) = dot11 {
-        // Enable 802.11 core with PHY clock on and pulse PHY reset high then low.
-        ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_PHY_CLKEN | SSB_TMSLOW_80211_PHY_RESET);
+        // Enable 802.11 core in G-mode with PHY clock on and pulse PHY reset high then low.
+        ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_GMODE | SSB_TMSLOW_80211_PHY_CLKEN | SSB_TMSLOW_80211_PHY_RESET);
         io.delay_us(50);
         let tmslow_on = io.read32(SSB_TMSLOW) & !SSB_TMSLOW_80211_PHY_RESET;
         io.write32(SSB_TMSLOW, tmslow_on);
