@@ -12,7 +12,7 @@ use bwi_hw::phy;
 use bwi_hw::regs::{
     CC_CAPABILITIES, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL, MAC_CTL_AWAKE, MAC_CTL_GMODE, MAC_CTL_HWPS, PCI_BAR0_WIN, RADIO_HWENABLED_HI,
     RADIO_HWENABLED_LO, SSB_CLKCTLST, SSB_CLKCTLST_FORCEALP, SSB_CLKCTLST_FORCEHT, SSB_CLKCTLST_HAVEHT, SSB_ENUM_BASE, SSB_TMSLOW,
-    SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET,
+    SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -142,12 +142,22 @@ fn probe(dev: &DeviceInfo) -> Status {
             pcie_tmslow
         );
 
-        // Enable 802.11 core in G-mode with PHY clock on and pulse PHY reset high then low.
+        // Match Linux b43_ssb_wireless_core_reset:
+        // 1. Enable core in G-mode with PHY clock on and PHY held in reset; wait 2 ms for PLL.
         ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_GMODE | SSB_TMSLOW_80211_PHY_CLKEN | SSB_TMSLOW_80211_PHY_RESET);
-        io.delay_us(50);
-        let tmslow_on = io.read32(SSB_TMSLOW) & !SSB_TMSLOW_80211_PHY_RESET;
+        io.delay_us(2000);
+        // 2. Assert force-gated clocks (FGC) while taking PHY out of reset.
+        let mut tmslow_on = io.read32(SSB_TMSLOW);
+        tmslow_on |= SSB_TMSLOW_FGC;
+        tmslow_on &= !SSB_TMSLOW_80211_PHY_RESET;
         io.write32(SSB_TMSLOW, tmslow_on);
-        io.delay_us(50);
+        let _ = io.read32(SSB_TMSLOW);
+        io.delay_us(1000);
+        // 3. Drop FGC so PHY runs on its normal clock.
+        tmslow_on &= !SSB_TMSLOW_FGC;
+        io.write32(SSB_TMSLOW, tmslow_on);
+        let _ = io.read32(SSB_TMSLOW);
+        io.delay_us(1000);
 
         // Switch BAR0 back to the 802.11 core before reading PHY/Radio registers
         // (sprom::read_and_parse leaves PCI_BAR0_WIN pointing at ChipCommon).
