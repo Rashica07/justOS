@@ -24,6 +24,7 @@
 //! still load on older kernels.
 
 use crate::abi::{DeviceInfo, BUS_I2C, BUS_PCI, BUS_PLATFORM, BUS_USB};
+use alloc::vec::Vec;
 
 /// A hardware matching rule (`match = ...`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -260,6 +261,37 @@ impl<'a> Manifest<'a> {
     }
 }
 
+/// What came of giving a device to a driver package.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Outcome {
+    /// The module did not start: it asks for services this kernel does not
+    /// have yet, or it is damaged.
+    NotStarted,
+    /// The driver looked at the device and did not take it.
+    Declined,
+    /// It drives the device now.
+    Taken,
+}
+
+/// Gives a device to `packages` (the driver's name and the package), best
+/// first, until one takes it; returns whether one did. Older versions of a
+/// driver get their turn only as long as the newer ones do not start: once
+/// a driver has looked at the device, the others of its name are skipped.
+pub fn first_taker<'n, T>(packages: impl IntoIterator<Item = (&'n str, T)>, mut give: impl FnMut(T) -> Outcome) -> bool {
+    let mut declined: Vec<&str> = Vec::new();
+    for (name, package) in packages {
+        if declined.iter().any(|d| d.eq_ignore_ascii_case(name)) {
+            continue;
+        }
+        match give(package) {
+            Outcome::Taken => return true,
+            Outcome::Declined => declined.push(name),
+            Outcome::NotStarted => {}
+        }
+    }
+    false
+}
+
 /// Compares two `major.minor.patch` versions numerically.
 pub fn compare_versions(a: &str, b: &str) -> core::cmp::Ordering {
     let mut a = a.split('.');
@@ -368,5 +400,39 @@ mod tests {
         assert_eq!(compare_versions("1.10.0", "1.9.3"), Greater);
         assert_eq!(compare_versions("1.0", "1.0.0"), Equal);
         assert_eq!(compare_versions("0.9", "1"), Less);
+    }
+
+    /// Gives a device to `packages` and says in which order they got it.
+    fn turns(packages: &[(&str, &str, Outcome)]) -> (std::vec::Vec<std::string::String>, bool) {
+        let mut asked = std::vec::Vec::new();
+        let taken = first_taker(packages.iter().map(|p| (p.0, p)), |(name, version, outcome)| {
+            asked.push(std::format!("{name} {version}"));
+            *outcome
+        });
+        (asked, taken)
+    }
+
+    #[test]
+    fn an_older_version_gets_its_turn_when_the_newer_does_not_start() {
+        use Outcome::*;
+        // A newer driver in the store asks for a newer kernel: the copy that
+        // came with this system drives the device.
+        let (asked, taken) = turns(&[("ahci", "1.3.0", NotStarted), ("ahci", "1.2.0", Taken), ("ahci", "1.1.0", Taken)]);
+        assert_eq!(asked, ["ahci 1.3.0", "ahci 1.2.0"]);
+        assert!(taken);
+        // None of them starts: another driver still gets its turn.
+        let (asked, taken) = turns(&[("ahci", "1.3.0", NotStarted), ("AHCI", "1.2.0", NotStarted), ("other", "1.0.0", Taken)]);
+        assert_eq!(asked, ["ahci 1.3.0", "AHCI 1.2.0", "other 1.0.0"]);
+        assert!(taken);
+    }
+
+    #[test]
+    fn a_driver_that_declined_is_not_asked_again() {
+        use Outcome::*;
+        let (asked, taken) =
+            turns(&[("bwi", "0.2.0", Declined), ("b43", "1.0.0", Declined), ("BWI", "0.1.0", Taken), ("bwi", "0.1.0", Taken)]);
+        assert_eq!(asked, ["bwi 0.2.0", "b43 1.0.0"]);
+        assert!(!taken);
+        assert_eq!(turns(&[]), (std::vec::Vec::new(), false));
     }
 }

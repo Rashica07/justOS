@@ -32,7 +32,7 @@ use crate::fs::{self, Path};
 use crate::sync::Mutex;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use justdk::manifest::{compare_versions, Manifest};
+use justdk::manifest::{compare_versions, first_taker, Manifest, Outcome};
 use justdk::package::Package;
 use justdk::{DriverEntry, DriverInfo, Status, ABI_VERSION, DRIVER_MAGIC, E_BUSY, E_NODEV, OK};
 
@@ -164,7 +164,8 @@ impl Manager {
         self.loaded.iter().position(|l| l.name.eq_ignore_ascii_case(name))
     }
 
-    /// Packages that match a device, best first.
+    /// Packages that match a device, best first. A driver can be there more
+    /// than once: the older versions are for when the newest does not start.
     fn candidates(&self, dev: &justdk::DeviceInfo) -> Vec<(u32, PackageEntry)> {
         let mut c: Vec<(u32, PackageEntry)> =
             self.packages.iter().filter_map(|p| p.manifest().score(dev).map(|s| (s, p.clone()))).collect();
@@ -172,17 +173,6 @@ impl Manager {
             b.0.cmp(&a.0)
                 .then_with(|| compare_versions(b.1.manifest().version(), a.1.manifest().version()))
                 .then_with(|| b.1.origin.cmp(&a.1.origin))
-        });
-        // One entry per driver name: the best version of it.
-        let mut seen: Vec<String> = Vec::new();
-        c.retain(|(_, p)| {
-            let n = p.manifest().name().to_ascii_lowercase();
-            if seen.contains(&n) {
-                false
-            } else {
-                seen.push(n);
-                true
-            }
         });
         c
     }
@@ -209,8 +199,14 @@ impl Manager {
             let entry: DriverEntry = core::mem::transmute::<u64, DriverEntry>(image.entry);
             entry(&api::KERNEL_API)
         };
+        if info.is_null() {
+            // The package's ABI version is right, so it is the table of
+            // services that is too short for it (see `justdrv::init`).
+            image.unload();
+            return Err(alloc::format!("{name} {}: the driver needs a newer justOS than this one", pkg.manifest().version()));
+        }
         // SAFETY: a non-null DriverInfo lives in the module's image.
-        let valid = !info.is_null() && unsafe { (*info).magic == DRIVER_MAGIC && (*info).abi_version == ABI_VERSION };
+        let valid = unsafe { (*info).magic == DRIVER_MAGIC && (*info).abi_version == ABI_VERSION };
         if !valid {
             image.unload();
             return Err(alloc::format!("{name}: the module did not start (wrong ABI or corrupt image)"));
@@ -263,13 +259,13 @@ impl Manager {
                 crate::info!("drivers", "{} ({}) was asleep: woken", d.description(), d.location());
             }
             let mut last_error = None;
-            for (_, pkg) in candidates {
-                let idx = match self.load(&pkg) {
+            let taken = first_taker(candidates.iter().map(|(_, p)| (p.manifest().name(), p)), |pkg| {
+                let idx = match self.load(pkg) {
                     Ok(i) => i,
                     Err(e) => {
                         crate::warn!("drivers", "{e}");
                         last_error = Some(e);
-                        continue;
+                        return Outcome::NotStarted;
                     }
                 };
                 // SAFETY: probe of a loaded module, with a valid device.
@@ -282,9 +278,7 @@ impl Manager {
                     l.used = true;
                     dev::set_driver(d.info.id, Some(&l.name));
                     crate::info!("drivers", "{} {} installed for {} ({})", l.name, l.version, d.description(), d.location());
-                    bound += 1;
-                    last_error = None;
-                    break;
+                    return Outcome::Taken;
                 } else if status != E_NODEV {
                     quiet(&d.info);
                     let e = alloc::format!("{} could not start the device: {}", self.loaded[idx].name, justdk::status_name(status));
@@ -297,6 +291,11 @@ impl Manager {
                     quiet(&d.info);
                     last_error.get_or_insert_with(|| alloc::format!("{} did not take the device (see log)", self.loaded[idx].name));
                 }
+                Outcome::Declined
+            });
+            if taken {
+                bound += 1;
+                last_error = None;
             }
             dev::set_problem(d.info.id, last_error);
         }

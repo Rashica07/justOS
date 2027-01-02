@@ -38,7 +38,9 @@ Per ogni dispositivo senza driver, il gestore:
    pacchetto di avvio;
 3. carica il modulo (una volta sola, anche se serve a più dispositivi) e
    chiama `probe` sul dispositivo. Se `probe` rifiuta, prova il candidato
-   successivo.
+   successivo. Se invece il modulo non parte (per esempio un driver del
+   magazzino che chiede un justOS più recente, dopo un ritorno al sistema
+   precedente), prova la versione più vecchia dello stesso driver.
 
 Questo succede in tre momenti:
 
