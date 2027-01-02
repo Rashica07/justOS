@@ -11,8 +11,8 @@ use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
     CC_CAPABILITIES, CC_CLKSTSTR, CC_SYSCLKCTL, CC_SYSCLKCTL_IDLPEN, CC_SYSCLKCTL_PLLEN, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL,
-    MAC_CTL_AWAKE, MAC_CTL_GMODE, MAC_CTL_HWPS, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_ENUM_BASE, SSB_TMSLOW,
-    SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC,
+    MAC_CTL_AWAKE, MAC_CTL_GMODE, MAC_CTL_HWPS, MAC_CTL_IHR_ENABLED, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_ENUM_BASE,
+    SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -141,19 +141,20 @@ fn probe(dev: &DeviceInfo) -> Status {
             pcie_tmslow
         );
 
-        // Match Linux b43_ssb_wireless_core_reset:
+        // Match Linux b43_ssb_wireless_core_reset + b43_phy_take_out_of_reset:
         // 1. Enable core in G-mode with PHY clock on and PHY held in reset; wait 2 ms for PLL.
         ssb::core_enable(&io, core.base, SSB_TMSLOW_80211_GMODE | SSB_TMSLOW_80211_PHY_CLKEN | SSB_TMSLOW_80211_PHY_RESET);
         io.delay_us(2000);
-        // 2. Assert force-gated clocks (FGC) while taking PHY out of reset.
+        // 2. Assert FGC while clearing both PHY_RESET and PHY_CLKEN (0x20030000); wait 1 ms.
         let mut tmslow_on = io.read32(SSB_TMSLOW);
         tmslow_on |= SSB_TMSLOW_FGC;
-        tmslow_on &= !SSB_TMSLOW_80211_PHY_RESET;
+        tmslow_on &= !(SSB_TMSLOW_80211_PHY_RESET | SSB_TMSLOW_80211_PHY_CLKEN);
         io.write32(SSB_TMSLOW, tmslow_on);
         let _ = io.read32(SSB_TMSLOW);
         io.delay_us(1000);
-        // 3. Drop FGC so PHY runs on its normal clock.
+        // 3. Clear FGC and enable PHY_CLKEN (0x20050000); wait 1 ms.
         tmslow_on &= !SSB_TMSLOW_FGC;
+        tmslow_on |= SSB_TMSLOW_80211_PHY_CLKEN;
         io.write32(SSB_TMSLOW, tmslow_on);
         let _ = io.read32(SSB_TMSLOW);
         io.delay_us(1000);
@@ -164,10 +165,10 @@ fn probe(dev: &DeviceInfo) -> Status {
         let win_rb = pci.read32(PCI_BAR0_WIN);
         let tmslow_rb = io.read32(SSB_TMSLOW);
 
-        // Enable G-PHY mode and force MAC/PHY awake (clear HWPS) before reading PHY_VER / RADIO registers.
+        // Enable G-PHY mode, internal hardware registers (IHR_ENABLED), and wake MAC/PHY before probing PHY_VER.
         let mac_ctl = io.read32(MAC_CTL);
         if mac_ctl != u32::MAX {
-            io.write32(MAC_CTL, (mac_ctl | MAC_CTL_GMODE | MAC_CTL_AWAKE) & !MAC_CTL_HWPS);
+            io.write32(MAC_CTL, (mac_ctl | MAC_CTL_GMODE | MAC_CTL_IHR_ENABLED | MAC_CTL_AWAKE) & !MAC_CTL_HWPS);
             io.delay_us(1000);
         }
         let mac_ctl_rb = io.read32(MAC_CTL);

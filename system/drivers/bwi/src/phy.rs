@@ -5,11 +5,12 @@ use crate::Io;
 /// 802.11 core MMIO registers for indirect PHY & Radio access.
 pub const PHY_VER: u32 = 0x03E0;
 pub const PHY_RADIO: u32 = 0x03E2;
-pub const PHY_ADDR: u32 = 0x03F8;
-pub const PHY_DATA: u32 = 0x03FC;
 pub const RADIO_CTL: u32 = 0x03F6;
+pub const RADIO_CTL_ID: u16 = 0x0001;
 pub const RADIO_DATA_HI: u32 = 0x03F8;
 pub const RADIO_DATA_LO: u32 = 0x03FA;
+pub const PHY_ADDR: u32 = 0x03FC;
+pub const PHY_DATA: u32 = 0x03FE;
 
 /// Radio 2050 channel register.
 pub const RADIO2050_CHANNEL: u16 = 0x0043;
@@ -33,8 +34,8 @@ pub struct PhyInfo {
 /// Reads PHY version and Radio 2050 ID registers from the 802.11 core.
 pub fn probe<T: Io>(io: &T) -> PhyInfo {
     let ver = io.read16(PHY_VER);
-    // Write 0x0000 to RADIO_CTL to read radio ID words.
-    io.write16(RADIO_CTL, 0x0000);
+    // Write B43_RADIOCTL_ID (0x0001) to RADIO_CTL to read radio ID words.
+    io.write16(RADIO_CTL, RADIO_CTL_ID);
     let lo = io.read16(RADIO_DATA_LO);
     let hi = io.read16(RADIO_DATA_HI);
     let id_raw = ((hi as u32) << 16) | (lo as u32);
@@ -151,5 +152,20 @@ mod tests {
         assert_eq!(io.phy_data.get(), 6);
         assert_eq!(io.radio_ctl.get(), RADIO2050_CHANNEL);
         assert_eq!(io.radio_lo.get(), 6);
+    }
+
+    #[test]
+    fn register_constants_should_match_linux_b43_literals() {
+        use crate::regs::{MAC_CTL_IHR_ENABLED, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET};
+        assert_eq!(SSB_TMSLOW_80211_GMODE, 0x2000_0000);
+        assert_eq!(SSB_TMSLOW_80211_PHY_CLKEN, 0x0004_0000);
+        assert_eq!(SSB_TMSLOW_80211_PHY_RESET, 0x0008_0000);
+        assert_eq!(MAC_CTL_IHR_ENABLED, 0x0000_0400);
+        assert_eq!(PHY_ADDR, 0x03FC);
+        assert_eq!(PHY_DATA, 0x03FE);
+        assert_eq!(RADIO_CTL, 0x03F6);
+        assert_eq!(RADIO_CTL_ID, 0x0001);
+        assert_eq!(RADIO_DATA_HI, 0x03F8);
+        assert_eq!(RADIO_DATA_LO, 0x03FA);
     }
 }

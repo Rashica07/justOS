@@ -22,10 +22,10 @@ pub const SSB_TMSLOW_CLOCK: u32 = 0x0001_0000;
 pub const SSB_TMSLOW_FGC: u32 = 0x0002_0000;
 /// Target State Low: 802.11 core G-mode (802.11g) enable (`B43_TMSLOW_GMODE`).
 pub const SSB_TMSLOW_80211_GMODE: u32 = 0x2000_0000;
-/// Target State Low: 802.11 core PHY clock enable.
-pub const SSB_TMSLOW_80211_PHY_CLKEN: u32 = 0x0008_0000;
-/// Target State Low: 802.11 core PHY reset.
-pub const SSB_TMSLOW_80211_PHY_RESET: u32 = 0x0004_0000;
+/// Target State Low: 802.11 core PHY clock enable (`B43_TMSLOW_PHYCLKEN`).
+pub const SSB_TMSLOW_80211_PHY_CLKEN: u32 = 0x0004_0000;
+/// Target State Low: 802.11 core PHY reset (`B43_TMSLOW_PHYRESET`).
+pub const SSB_TMSLOW_80211_PHY_RESET: u32 = 0x0008_0000;
 /// Target State High register inside a core's configuration block.
 pub const SSB_TMSHIGH: u32 = 0x0F9C;
 /// ChipCommon system clock control register (rev >= 3, pre-PMU clock/PLL mode).
@@ -65,6 +65,8 @@ pub const MAC_CTL_GMODE: u32 = 0x8000_0000;
 pub const MAC_CTL_AWAKE: u32 = 0x0400_0000;
 /// `MAC_CTL`: hardware power-saving enable (clear to wake core).
 pub const MAC_CTL_HWPS: u32 = 0x0200_0000;
+/// `MAC_CTL`: enable internal hardware register access (`B43_MACCTL_IHR_ENABLED`).
+pub const MAC_CTL_IHR_ENABLED: u32 = 0x0000_0400;
 /// `MAC_CTL`: enable MAC engine.
 pub const MAC_CTL_ENABLED: u32 = 0x0000_0001;
 /// 802.11 core MAC command register.
