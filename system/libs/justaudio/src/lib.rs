@@ -14,6 +14,7 @@
 extern crate alloc;
 
 mod aiff;
+mod au;
 mod flac;
 mod mp3;
 mod tags;
@@ -93,6 +94,7 @@ impl Info {
 enum Kind {
     Wav(wav::Wav),
     Aiff(aiff::Aiff),
+    Au(au::Au),
     Mp3(alloc::boxed::Box<mp3::Mp3>),
     Flac(alloc::boxed::Box<flac::Flac>),
 }
@@ -119,6 +121,8 @@ impl<S: Source> Decoder<S> {
             Kind::Wav(wav::Wav::open(&mut src, start, &mut info)?)
         } else if head.starts_with(b"FORM") && (head.ends_with(b"AIFF") || head.ends_with(b"AIFC")) {
             Kind::Aiff(aiff::Aiff::open(&mut src, start, head.ends_with(b"AIFC"), &mut info)?)
+        } else if head.starts_with(b".snd") {
+            Kind::Au(au::Au::open(&mut src, start, &mut info)?)
         } else {
             Kind::Mp3(alloc::boxed::Box::new(mp3::Mp3::open(&mut src, start, &mut info)?))
         };
@@ -138,6 +142,7 @@ impl<S: Source> Decoder<S> {
         match &mut self.kind {
             Kind::Wav(d) => d.next(&mut self.src, out),
             Kind::Aiff(d) => d.next(&mut self.src, out),
+            Kind::Au(d) => d.next(&mut self.src, out),
             Kind::Mp3(d) => d.next(&mut self.src, out),
             Kind::Flac(d) => d.next(&mut self.src, out),
         }
@@ -148,6 +153,7 @@ impl<S: Source> Decoder<S> {
         match &mut self.kind {
             Kind::Wav(d) => d.seek(frame),
             Kind::Aiff(d) => d.seek(frame),
+            Kind::Au(d) => d.seek(frame),
             Kind::Mp3(d) => d.seek(&mut self.src, frame),
             Kind::Flac(d) => d.seek(&mut self.src, frame),
         }
