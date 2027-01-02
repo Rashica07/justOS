@@ -5,6 +5,8 @@ use crate::Io;
 /// 802.11 core MMIO registers for indirect PHY & Radio access.
 pub const PHY_VER: u32 = 0x03E0;
 pub const PHY_RADIO: u32 = 0x03E2;
+/// Current channel reported to the running PSM microcode (`B43_MMIO_CHANNEL`).
+pub const MMIO_CHANNEL: u32 = 0x03F0;
 pub const RADIO_CTL: u32 = 0x03F6;
 pub const RADIO_CTL_ID: u16 = 0x0001;
 pub const RADIO_DATA_HI: u32 = 0x03F8;
@@ -19,6 +21,10 @@ pub const GPHY_RF_CHANNEL: u16 = 0x0008;
 
 /// 2.4 GHz 802.11b/g channels supported by BCM4311/BCM4312.
 pub const CHANNELS_2G: [u8; 13] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+
+/// Broadcom Radio 2050 synthesizer channel codes for 2.4 GHz channels 1..=14
+/// (`b43_radio_channel_codes_bg` from Linux `b43/phy_g.c`).
+pub const RADIO_CHANNEL_CODES_BG: [u8; 14] = [12, 17, 22, 27, 32, 37, 42, 47, 52, 57, 62, 67, 72, 84];
 
 /// Decoded PHY & Radio identity from the 802.11 core.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -61,15 +67,19 @@ pub fn write<T: Io>(io: &T, reg: u16, val: u16) {
     io.write16(PHY_DATA, val);
 }
 
-/// Tunes Radio 2050 + G-PHY to 2.4 GHz channel `ch` (1..=13).
+/// Tunes Radio 2050 + G-PHY to 2.4 GHz channel `ch` (1..=13) using
+/// `b43_radio_channel_codes_bg` and informs the running PSM via `MMIO_CHANNEL`.
 pub fn set_channel<T: Io>(io: &T, ch: u8) -> bool {
+    let Some(&code) = RADIO_CHANNEL_CODES_BG.get((ch as usize).wrapping_sub(1)) else {
+        return false;
+    };
     if !(1..=13).contains(&ch) {
         return false;
     }
-    // Radio 2050 channel frequency word: 2407 + 5 * ch MHz, encoded as channel index.
     write(io, GPHY_RF_CHANNEL, ch as u16);
+    io.write16(MMIO_CHANNEL, ch as u16);
     io.write16(RADIO_CTL, RADIO2050_CHANNEL);
-    io.write16(RADIO_DATA_LO, ch as u16);
+    io.write16(RADIO_DATA_LO, code as u16);
     io.delay_us(50);
     true
 }
@@ -151,7 +161,7 @@ mod tests {
         assert_eq!(io.phy_addr.get(), GPHY_RF_CHANNEL);
         assert_eq!(io.phy_data.get(), 6);
         assert_eq!(io.radio_ctl.get(), RADIO2050_CHANNEL);
-        assert_eq!(io.radio_lo.get(), 6);
+        assert_eq!(io.radio_lo.get(), 37); // b43_radio_channel_codes_bg[5]
     }
 
     #[test]
