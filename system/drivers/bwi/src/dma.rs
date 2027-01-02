@@ -2,6 +2,13 @@
 
 /// Base MMIO offset of DMA engine `0` (32-bit descriptor mode, 0x200 + 0x20 * engine).
 pub const DMA32_BASE: u32 = 0x0200;
+/// Client-mode SSB-to-PCI DMA translation window offset (`SSB_PCI_DMA`, 1 GiB).
+pub const SSB_PCI_DMA: u32 = 0x4000_0000;
+
+/// Translates a host 32-bit physical address into the SSB PCI DMA window.
+pub const fn dma_addr(phys: u32) -> u32 {
+    phys | SSB_PCI_DMA
+}
 /// Stride between consecutive DMA engines.
 pub const DMA32_STRIDE: u32 = 0x20;
 

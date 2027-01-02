@@ -116,7 +116,7 @@ unsafe extern "C" fn wifi_send_cb(ctx: *mut c_void, frame: *const u8, len: usize
         return E_INVAL;
     };
 
-    let phys = (r.tx_bufs.phys() as u32).wrapping_add(buf_off as u32);
+    let phys = dma::dma_addr((r.tx_bufs.phys() as u32).wrapping_add(buf_off as u32));
     let desc = DmaDesc32::new(phys, total as u16, true, true, true, slot + 1 == RING_DESC_COUNT);
     // SAFETY: `tx_ring` holds `RING_DESC_COUNT` `DmaDesc32` entries.
     unsafe {
@@ -187,7 +187,7 @@ extern "C" fn rx_poll_thread(ctx: *mut c_void) {
                     justdrv::wifi_receive(r.radio_id, frame, ch, hdr.rssi_dbm);
                 }
             }
-            let phys = (r.rx_bufs.phys() as u32).wrapping_add(buf_off as u32);
+            let phys = dma::dma_addr((r.rx_bufs.phys() as u32).wrapping_add(buf_off as u32));
             let desc = DmaDesc32::new(phys, FRAME_BUF_SIZE as u16, true, true, true, tail + 1 == RING_DESC_COUNT);
             // SAFETY: `rx_ring` holds `RING_DESC_COUNT` `DmaDesc32` entries.
             unsafe {
@@ -229,7 +229,7 @@ fn start_stage8(dev_id: u32, bar_base: u64, mac: [u8; 6]) -> Status {
 
     // Arm all RX descriptors.
     for i in 0..RING_DESC_COUNT {
-        let phys = (rx_bufs.phys() as u32).wrapping_add((i * FRAME_BUF_SIZE) as u32);
+        let phys = dma::dma_addr((rx_bufs.phys() as u32).wrapping_add((i * FRAME_BUF_SIZE) as u32));
         let desc = DmaDesc32::new(phys, FRAME_BUF_SIZE as u16, true, true, true, i + 1 == RING_DESC_COUNT);
         // SAFETY: `rx_ring` has `RING_DESC_COUNT` entries.
         unsafe {
@@ -237,8 +237,8 @@ fn start_stage8(dev_id: u32, bar_base: u64, mac: [u8; 6]) -> Status {
         }
     }
 
-    dma::enable_rx(&io, 0, rx_ring.phys() as u32);
-    dma::enable_tx(&io, 0, tx_ring.phys() as u32);
+    dma::enable_rx(&io, 0, dma::dma_addr(rx_ring.phys() as u32));
+    dma::enable_tx(&io, 0, dma::dma_addr(tx_ring.phys() as u32));
     dma::kick_rx(&io, 0, ((RING_DESC_COUNT - 1) * core::mem::size_of::<DmaDesc32>()) as u32);
 
     // Clear any stale IRQ flags and enable generic IRQ mask before starting PSM/MAC.
