@@ -16,6 +16,7 @@ mod jpeg;
 mod jpeg_enc;
 mod png;
 pub mod svg;
+mod tga;
 mod webp;
 pub mod yuv;
 
@@ -46,6 +47,8 @@ pub fn decode(data: &[u8]) -> Option<Canvas> {
         ico::decode(data)
     } else if svg::sniff(data) {
         svg::decode(data)
+    } else if tga::sniff(data) {
+        tga::decode(data)
     } else {
         None
     }
@@ -68,6 +71,9 @@ pub fn size(data: &[u8]) -> Option<(u32, u32)> {
     }
     if ico::sniff(data) {
         return ico::size(data);
+    }
+    if tga::sniff(data) {
+        return tga::size(data);
     }
     None
 }
