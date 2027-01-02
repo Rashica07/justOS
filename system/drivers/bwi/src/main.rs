@@ -18,8 +18,9 @@ use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
     CC_CAPABILITIES, CC_CLKSTSTR, CC_SYSCLKCTL, CC_SYSCLKCTL_IDLPEN, CC_SYSCLKCTL_PLLEN, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL,
-    MAC_CTL_AWAKE, MAC_CTL_ENABLED, MAC_CTL_GMODE, MAC_CTL_HWPS, MAC_CTL_IHR_ENABLED, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO,
-    SSB_ENUM_BASE, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC,
+    MAC_CTL_AWAKE, MAC_CTL_ENABLED, MAC_CTL_GMODE, MAC_CTL_HWPS, MAC_CTL_IHR_ENABLED, MAC_CTL_PROMISC, MAC_CTL_PSM_RUN, PCI_BAR0_WIN,
+    RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_ENUM_BASE, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN,
+    SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -164,6 +165,8 @@ extern "C" fn rx_poll_thread(ctx: *mut c_void) {
     // SAFETY: `ctx` is a leaked `BwiRadio`.
     let r = unsafe { &*(ctx as *const BwiRadio) };
     let desc_sz = core::mem::size_of::<DmaDesc32>();
+    let mut rx_frames = 0u64;
+    let mut ticks = 0u32;
     loop {
         let status = r.io.read32(dma::engine_base(0) + dma::DMA32_RXSTATUS);
         let hw_slot = dma::current_desc_slot(status, RING_DESC_COUNT);
@@ -177,6 +180,10 @@ extern "C" fn rx_poll_thread(ctx: *mut c_void) {
                 if flen >= 10 && RX_HDR_FW4_LEN + flen <= FRAME_BUF_SIZE {
                     let frame = &buf[RX_HDR_FW4_LEN..RX_HDR_FW4_LEN + flen];
                     let ch = if (1..=13).contains(&hdr.channel) { hdr.channel } else { r.channel.load(Ordering::Relaxed) };
+                    rx_frames += 1;
+                    if rx_frames == 1 || rx_frames.is_multiple_of(50) {
+                        justdrv::info!("stage 8: rx frame #{rx_frames} len={flen} ch={ch} rssi={}", hdr.rssi_dbm);
+                    }
                     justdrv::wifi_receive(r.radio_id, frame, ch, hdr.rssi_dbm);
                 }
             }
@@ -190,6 +197,12 @@ extern "C" fn rx_poll_thread(ctx: *mut c_void) {
             tail = (tail + 1) % RING_DESC_COUNT;
             r.rx_tail.store(tail, Ordering::Relaxed);
             dma::kick_rx(&r.io, 0, (tail * desc_sz) as u32);
+        }
+        ticks = ticks.wrapping_add(1);
+        if ticks == 400 || ticks == 2000 {
+            let mac_ctl = r.io.read32(MAC_CTL);
+            let irq = r.io.read32(GEN_IRQ_REASON);
+            justdrv::info!("stage 8: poll tick={ticks} rx={rx_frames} rx_status={status:#010x} mac_ctl={mac_ctl:#010x} irq={irq:#010x}");
         }
         justdrv::sleep_ms(5);
     }
@@ -229,7 +242,11 @@ fn start_stage8(dev_id: u32, bar_base: u64, mac: [u8; 6]) -> Status {
     dma::kick_rx(&io, 0, ((RING_DESC_COUNT - 1) * core::mem::size_of::<DmaDesc32>()) as u32);
 
     let mac_ctl = io.read32(MAC_CTL);
-    io.write32(MAC_CTL, (mac_ctl | MAC_CTL_GMODE | MAC_CTL_IHR_ENABLED | MAC_CTL_AWAKE | MAC_CTL_ENABLED) & !MAC_CTL_HWPS);
+    let mac_on = (mac_ctl | MAC_CTL_GMODE | MAC_CTL_IHR_ENABLED | MAC_CTL_AWAKE | MAC_CTL_PROMISC | MAC_CTL_PSM_RUN | MAC_CTL_ENABLED)
+        & !MAC_CTL_HWPS;
+    io.write32(MAC_CTL, mac_on);
+    let mac_on_rb = io.read32(MAC_CTL);
+    justdrv::info!("stage 8: mac_ctl={mac_on_rb:#010x} (PSM_RUN + PROMISC + ENABLED)");
 
     let radio_box = Box::new(BwiRadio {
         io,

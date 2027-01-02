@@ -67,6 +67,10 @@ pub const MAC_CTL_AWAKE: u32 = 0x0400_0000;
 pub const MAC_CTL_HWPS: u32 = 0x0200_0000;
 /// `MAC_CTL`: enable internal hardware register access (`B43_MACCTL_IHR_ENABLED`).
 pub const MAC_CTL_IHR_ENABLED: u32 = 0x0000_0400;
+/// `MAC_CTL`: accept all frames (`B43_MACCTL_PROMISC`) so scan sees beacons and probe responses.
+pub const MAC_CTL_PROMISC: u32 = 0x0100_0000;
+/// `MAC_CTL`: run PSM microcode (`B43_MACCTL_PSM_RUN`).
+pub const MAC_CTL_PSM_RUN: u32 = 0x0000_0002;
 /// `MAC_CTL`: enable MAC engine.
 pub const MAC_CTL_ENABLED: u32 = 0x0000_0001;
 /// 802.11 core MAC command register.
