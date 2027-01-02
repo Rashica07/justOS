@@ -105,6 +105,59 @@ impl RingCursor {
 pub const RX_HDR_FW4_LEN: usize = 30;
 /// Offset of the 802.11 frame inside a `b43` FW4 TX header buffer.
 pub const TX_HDR_FW4_LEN: usize = 104;
+/// Number of descriptors in the TX and RX rings.
+pub const RING_DESC_COUNT: usize = 16;
+/// Size of each DMA TX/RX frame buffer in bytes.
+pub const FRAME_BUF_SIZE: usize = 2048;
+
+/// `b43_txhdr_fw4` MAC control flags: use 1 Mbps OFDM/CCK auto-fallback and wait for ACK on unicast.
+const TX_MAC_CTL_LONG_RETRY: u32 = 0x0000_0008;
+const TX_MAC_CTL_ACK: u32 = 0x0000_0001;
+/// `b43_txhdr_fw4` PHY control flag: OFDM/CCK G-band modulation.
+const TX_PHY_CTL_MOD_CCK: u16 = 0x0000;
+
+/// Builds a minimal `b43_txhdr_fw4` header followed by `frame` inside `out`.
+///
+/// Returns the total byte count to pass to DMA (`TX_HDR_FW4_LEN + frame.len()`),
+/// or `None` if `frame` is empty or `out` is too small.
+pub fn build_tx_frame_fw4(out: &mut [u8], frame: &[u8], cookie: u16) -> Option<usize> {
+    if frame.is_empty() {
+        return None;
+    }
+    let total = TX_HDR_FW4_LEN.checked_add(frame.len())?;
+    let dst = out.get_mut(..total)?;
+    dst[..TX_HDR_FW4_LEN].fill(0);
+
+    // Offset 0x00: mac_ctl (u32 LE) — request ACK for non-multicast destination address.
+    let is_multicast = frame.get(4).is_some_and(|b| b & 0x01 != 0);
+    let mut mac_ctl = TX_MAC_CTL_LONG_RETRY;
+    if !is_multicast {
+        mac_ctl |= TX_MAC_CTL_ACK;
+    }
+    dst[0x00..0x04].copy_from_slice(&mac_ctl.to_le_bytes());
+
+    // Offset 0x04: mac_bcnt (u16 LE) — frame length including placeholder FCS.
+    let bcnt = (frame.len() as u16).saturating_add(4);
+    dst[0x04..0x06].copy_from_slice(&bcnt.to_le_bytes());
+
+    // Offset 0x06: phy_ctl (u16 LE).
+    dst[0x06..0x08].copy_from_slice(&TX_PHY_CTL_MOD_CCK.to_le_bytes());
+
+    // Offset 0x10: cookie (u16 LE) identifying the ring slot for TX status matching.
+    dst[0x10..0x12].copy_from_slice(&cookie.to_le_bytes());
+
+    dst[TX_HDR_FW4_LEN..total].copy_from_slice(frame);
+    Some(total)
+}
+
+/// Decodes the hardware's current descriptor slot index from `DMA32_RXSTATUS`.
+pub fn current_desc_slot(status: u32, desc_count: usize) -> usize {
+    if desc_count == 0 {
+        return 0;
+    }
+    let byte_off = (status & DESC_CTL_LEN_MASK) as usize;
+    (byte_off / core::mem::size_of::<DmaDesc32>()) % desc_count
+}
 
 /// Decoded metadata from a `b43` FW4 RX frame header (first 30 bytes of an RX buffer).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -230,6 +283,26 @@ mod tests {
         assert_eq!(io.tx_ring.get(), 0x0041_0000);
         assert_eq!(io.tx_ctl.get(), DMA_CTL_ENABLE | DMA_CTL_PARITY_DISABLE);
         assert_eq!(io.tx_idx.get(), 16);
+    }
+
+    #[test]
+    fn build_tx_frame_fw4_should_write_header_and_payload() {
+        let mut out = [0xAAu8; TX_HDR_FW4_LEN + 16];
+        let frame = [0x80u8, 0x00, 0x00, 0x00, 0x02, 0x11, 0x22, 0x33, 0x44, 0x55];
+        let total = build_tx_frame_fw4(&mut out, &frame, 0x0007).expect("valid tx frame");
+        assert_eq!(total, TX_HDR_FW4_LEN + frame.len());
+        assert_eq!(u32::from_le_bytes(out[0..4].try_into().unwrap()), TX_MAC_CTL_LONG_RETRY | TX_MAC_CTL_ACK);
+        assert_eq!(u16::from_le_bytes(out[4..6].try_into().unwrap()), (frame.len() as u16) + 4);
+        assert_eq!(u16::from_le_bytes(out[0x10..0x12].try_into().unwrap()), 0x0007);
+        assert_eq!(&out[TX_HDR_FW4_LEN..total], &frame);
+        assert_eq!(build_tx_frame_fw4(&mut out, &[], 0), None);
+    }
+
+    #[test]
+    fn current_desc_slot_should_wrap_by_descriptor_size() {
+        assert_eq!(current_desc_slot(0, 16), 0);
+        assert_eq!(current_desc_slot(24, 16), 3);
+        assert_eq!(current_desc_slot(16 * 8 + 16, 16), 2);
     }
 
     #[test]
