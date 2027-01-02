@@ -17,6 +17,8 @@ pub struct Guid(pub u32, pub u16, pub u16, pub [u8; 8]);
 pub const LOADED_IMAGE_PROTOCOL: Guid = Guid(0x5B1B31A1, 0x9562, 0x11D2, [0x8E, 0x3F, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B]);
 pub const SIMPLE_FILE_SYSTEM_PROTOCOL: Guid = Guid(0x964E5B22, 0x6459, 0x11D2, [0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B]);
 pub const GRAPHICS_OUTPUT_PROTOCOL: Guid = Guid(0x9042A9DE, 0x23DC, 0x4A38, [0x96, 0xFB, 0x7A, 0xDE, 0xD0, 0x80, 0x51, 0x6A]);
+pub const EDID_ACTIVE_PROTOCOL: Guid = Guid(0xBD8C1056, 0x9F36, 0x44EC, [0x92, 0xA8, 0xA6, 0x33, 0x7F, 0x81, 0x79, 0x86]);
+pub const EDID_DISCOVERED_PROTOCOL: Guid = Guid(0x1C0C34F6, 0xD380, 0x41FA, [0xA0, 0x49, 0x8A, 0xD0, 0x6C, 0x1A, 0x66, 0xAA]);
 pub const ACPI_20_TABLE: Guid = Guid(0x8868E871, 0xE4F1, 0x11D3, [0xBC, 0x22, 0x00, 0x80, 0xC7, 0x3C, 0x88, 0x81]);
 pub const ACPI_10_TABLE: Guid = Guid(0xEB9D2D30, 0x2D88, 0x11D3, [0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D]);
 
@@ -149,7 +151,7 @@ pub struct BootServices {
     pub close_protocol: Unused,
     pub open_protocol_information: Unused,
     pub protocols_per_handle: Unused,
-    pub locate_handle_buffer: Unused,
+    pub locate_handle_buffer: unsafe extern "efiapi" fn(u32, *const Guid, *mut c_void, *mut usize, *mut *mut Handle) -> Status,
     pub locate_protocol: unsafe extern "efiapi" fn(*const Guid, *mut c_void, *mut *mut c_void) -> Status,
 }
 
@@ -184,6 +186,17 @@ pub struct File {
     pub get_info: Unused,
     pub set_info: Unused,
     pub flush: unsafe extern "efiapi" fn(*mut File) -> Status,
+}
+
+/// `locate_handle_buffer`: the handles that have a protocol.
+pub const BY_PROTOCOL: u32 = 2;
+
+/// What a monitor says of itself: EDID_ACTIVE_PROTOCOL and
+/// EDID_DISCOVERED_PROTOCOL have this same shape.
+#[repr(C)]
+pub struct Edid {
+    pub size: u32,
+    pub bytes: *const u8,
 }
 
 pub const PIXEL_RGB: u32 = 0;

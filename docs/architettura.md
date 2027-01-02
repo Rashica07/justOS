@@ -84,7 +84,11 @@ passi del loader BIOS con i servizi del firmware:
 1. dalla partizione da cui è stato avviato (Loaded Image + Simple File
    System) sceglie lo slot da `JUSTOS/BOOT.CTL` e lo carica; su un CD live
    legge invece `KERNEL.BIN`, `BOOTPACK.IMG` e `SYSTEM.IMG`;
-2. sceglie un modo grafico con il Graphics Output Protocol;
+2. sceglie un modo grafico con il Graphics Output Protocol: se il firmware
+   dà l'EDID del monitor, il più grande con le sue proporzioni (fino a
+   1920×1200, o quello del monitor se è l'unico), così l'immagine non è
+   stirata. Altrimenti tiene quello del firmware, o 1024×768 se è più
+   piccolo (`justi2c::edid`);
 3. prende l'RSDP dalla tabella di configurazione;
 4. costruisce le tabelle delle pagine, legge la mappa della memoria e la
    converte nel formato E820, poi chiama `ExitBootServices`;

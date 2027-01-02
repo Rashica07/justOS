@@ -6,9 +6,21 @@ version = 4
 name = "just-uefi"
 version = "0.1.0"
 dependencies = [
+ "justi2c",
  "justtls",
 ]
 
 [[package]]
+name = "justdk"
+version = "1.0.0-beta.1"
+
+[[package]]
+name = "justi2c"
+version = "1.0.0-beta.1"
+dependencies = [
+ "justdk",
+]
+
+[[package]]
 name = "justtls"
-version = "0.22.0"
+version = "1.0.0-beta.1"

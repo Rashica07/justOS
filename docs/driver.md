@@ -1127,8 +1127,9 @@ della scheda non funzionano.
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
 `fbgeneric` non cambia risoluzione: tiene il modo scelto dal firmware. Il
-loader UEFI sceglie un modo grande del GOP (non più 1024x768 fisso), così
-anche sulle schede vere lo schermo è nitido.
+loader UEFI sceglie un modo del GOP con le proporzioni del monitor, se il
+firmware ne dà l'EDID (vedi [architettura](architettura.md)), così anche
+sulle schede vere l'immagine non è stirata.
 
 Il pulsante di accensione, la batteria, l'alimentatore, il coperchio e le
 temperature dei portatili non hanno un driver: li gestisce il kernel

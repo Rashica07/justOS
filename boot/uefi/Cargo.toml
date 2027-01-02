@@ -14,6 +14,7 @@ name = "BOOTX64"
 path = "src/main.rs"
 
 [dependencies]
+justi2c = { path = "../../system/libs/justi2c" }
 justtls = { path = "../../system/libs/justtls" }
 
 [profile.dev]

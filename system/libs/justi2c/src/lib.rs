@@ -3,6 +3,7 @@
 //!
 //! * [`dw`] — the Synopsys DesignWare I²C controller of Intel (LPSS) and
 //!   AMD chipsets, driven by polling.
+//! * [`edid`] — the size of a monitor, and the mode that suits it.
 //! * [`hid`] — HID over I²C (Microsoft's protocol, ACPI id `PNP0C50`):
 //!   descriptors, reset, power, reports.
 //! * [`touch`] — fingers to pointer motion, clicks and scrolling, the way
@@ -19,6 +20,7 @@ extern crate alloc;
 
 pub mod ddcci;
 pub mod dw;
+pub mod edid;
 pub mod hid;
 pub mod touch;
 

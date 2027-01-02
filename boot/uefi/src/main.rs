@@ -39,6 +39,7 @@ use core::mem::{offset_of, size_of};
 use core::ptr::{null_mut, write_bytes};
 use core::sync::atomic::{AtomicBool, AtomicPtr, Ordering};
 use efi::*;
+use justi2c::edid;
 
 const PAGE: u64 = 4096;
 const HUGE: u64 = 2 << 20;
@@ -54,7 +55,6 @@ const BELOW_4G: u64 = 0xFFFF_F000;
 // while updates bring new kernels, and older loaders read new slots.
 const KERNEL_FILE_MAGIC: &[u8; 8] = b"ARCKERN1";
 const BOOT_MAGIC: &[u8; 8] = b"ARCBOOT1";
-const PREFERRED_MODE: (u32, u32) = (1024, 768);
 
 // System slots (see tools/justtool/src/slot.rs).
 const CTL_MAGIC: &[u8; 8] = b"ARCCTL01";
@@ -597,10 +597,53 @@ fn mask_channel(mask: u32) -> (u8, u8) {
     }
 }
 
-/// Keeps the current mode when it is already large (on a real computer the
-/// firmware starts at the panel's native resolution, which justOS cannot change
-/// later without a driver for the card); otherwise switches to the preferred
-/// mode if the display has it. Fills the framebuffer fields of the BootInfo.
+/// The size of the monitor behind `gop`, from the EDID the firmware read.
+/// With several monitors and no way to tell which one it is: `None`.
+fn monitor_size(gop: *mut GraphicsOutput) -> Option<edid::Size> {
+    for guid in [EDID_ACTIVE_PROTOCOL, EDID_DISCOVERED_PROTOCOL] {
+        let (mut count, mut handles) = (0, null_mut());
+        // SAFETY: plain firmware call; the firmware allocates the list.
+        if unsafe { (boot_services().locate_handle_buffer)(BY_PROTOCOL, &guid, null_mut(), &mut count, &mut handles) } != SUCCESS {
+            continue;
+        }
+        let (mut size, mut sure, mut own) = (None, true, None);
+        for n in 0..count {
+            let (mut edid, mut screen) = (null_mut(), null_mut());
+            // SAFETY: `count` handles are in the list. The protocol's bytes
+            // belong to the firmware and stay during boot services.
+            let found = unsafe {
+                let handle = *handles.add(n);
+                if (boot_services().handle_protocol)(handle, &guid, &mut edid) != SUCCESS || edid.is_null() {
+                    continue;
+                }
+                if (boot_services().handle_protocol)(handle, &GRAPHICS_OUTPUT_PROTOCOL, &mut screen) != SUCCESS {
+                    screen = null_mut();
+                }
+                let edid = &*(edid as *const Edid);
+                if edid.size == 0 || edid.bytes.is_null() {
+                    continue;
+                }
+                edid::native_size(core::slice::from_raw_parts(edid.bytes, edid.size as usize))
+            };
+            if found.is_some() && screen as *mut GraphicsOutput == gop {
+                own = found;
+            }
+            sure &= size.is_none() || found.is_none() || size == found;
+            size = size.or(found);
+        }
+        // SAFETY: the list came from the firmware's pool, for us to free.
+        unsafe { (boot_services().free_pool)(handles as *mut u8) };
+        if let Some(size) = own.or(size.filter(|_| sure)) {
+            return Some(size);
+        }
+    }
+    None
+}
+
+/// Chooses the mode (`justi2c::edid`): one that is not stretched on the
+/// monitor, when the firmware says what monitor it is, because justOS cannot
+/// change it later without a driver for the card. Fills the framebuffer
+/// fields of the BootInfo.
 fn setup_screen(info: &mut BootInfo) {
     let mut gop: *mut c_void = null_mut();
     // SAFETY: plain firmware call.
@@ -614,18 +657,15 @@ fn setup_screen(info: &mut BootInfo) {
     unsafe {
         let max = (*(*gop).mode).max_mode;
         let current = &*(*(*gop).mode).info;
-        let large = usable(current) && current.width >= PREFERRED_MODE.0 && current.height >= PREFERRED_MODE.1;
-        for n in 0..if large { 0 } else { max } {
+        let current = usable(current).then_some((current.width, current.height));
+        let modes = (0..max).filter_map(|n| {
             let mut size = 0;
             let mut m: *const ModeInfo = core::ptr::null();
-            if ((*gop).query_mode)(gop, n, &mut size, &mut m) == SUCCESS
-                && usable(&*m)
-                && ((*m).width, (*m).height) == PREFERRED_MODE
-                && n != (*(*gop).mode).mode
-            {
-                ((*gop).set_mode)(gop, n);
-                break;
-            }
+            let known = ((*gop).query_mode)(gop, n, &mut size, &mut m) == SUCCESS && usable(&*m);
+            known.then(|| (n, ((*m).width, (*m).height)))
+        });
+        if let Some(n) = edid::choose_mode(monitor_size(gop), current, modes).filter(|&n| n != (*(*gop).mode).mode) {
+            ((*gop).set_mode)(gop, n);
         }
         let mode = &*(*gop).mode;
         let m = &*mode.info;
