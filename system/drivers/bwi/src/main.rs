@@ -17,10 +17,10 @@ use bwi_hw::dma::{self, DmaDesc32, RxHeader, FRAME_BUF_SIZE, RING_DESC_COUNT, RX
 use bwi_hw::fw::{self, FirmwareSet};
 use bwi_hw::phy;
 use bwi_hw::regs::{
-    CC_CAPABILITIES, CC_CLKSTSTR, CC_SYSCLKCTL, CC_SYSCLKCTL_IDLPEN, CC_SYSCLKCTL_PLLEN, CORE_80211, CORE_PCIE, GEN_IRQ_REASON, MAC_CTL,
-    MAC_CTL_AWAKE, MAC_CTL_ENABLED, MAC_CTL_GMODE, MAC_CTL_HWPS, MAC_CTL_IHR_ENABLED, MAC_CTL_PROMISC, MAC_CTL_PSM_RUN, PCI_BAR0_WIN,
-    RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_ENUM_BASE, SSB_TMSLOW, SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN,
-    SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC,
+    CC_CAPABILITIES, CC_CLKSTSTR, CC_SYSCLKCTL, CC_SYSCLKCTL_IDLPEN, CC_SYSCLKCTL_PLLEN, CORE_80211, CORE_PCIE, GEN_IRQ_MASK, GEN_IRQ_REASON,
+    MAC_CTL, MAC_CTL_AWAKE, MAC_CTL_ENABLED, MAC_CTL_GMODE, MAC_CTL_HWPS, MAC_CTL_IHR_ENABLED, MAC_CTL_PROMISC, MAC_CTL_PSM_RUN,
+    MAC_OBJ_CTL, MAC_OBJ_DATA, MAC_OBJ_SHM, PCI_BAR0_WIN, RADIO_HWENABLED_HI, RADIO_HWENABLED_LO, SSB_ENUM_BASE, SSB_TMSLOW,
+    SSB_TMSLOW_80211_GMODE, SSB_TMSLOW_80211_PHY_CLKEN, SSB_TMSLOW_80211_PHY_RESET, SSB_TMSLOW_FGC, GEN_IRQ_ALL,
 };
 use bwi_hw::ssb::Backplane;
 use bwi_hw::{sprom, ssb, Io};
@@ -241,12 +241,29 @@ fn start_stage8(dev_id: u32, bar_base: u64, mac: [u8; 6]) -> Status {
     dma::enable_tx(&io, 0, tx_ring.phys() as u32);
     dma::kick_rx(&io, 0, ((RING_DESC_COUNT - 1) * core::mem::size_of::<DmaDesc32>()) as u32);
 
+    // Clear any stale IRQ flags and enable generic IRQ mask before starting PSM/MAC.
+    io.write32(GEN_IRQ_REASON, 0xFFFF_FFFF);
+    io.write32(GEN_IRQ_MASK, GEN_IRQ_ALL);
+
     let mac_ctl = io.read32(MAC_CTL);
     let mac_on = (mac_ctl | MAC_CTL_GMODE | MAC_CTL_IHR_ENABLED | MAC_CTL_AWAKE | MAC_CTL_PROMISC | MAC_CTL_PSM_RUN | MAC_CTL_ENABLED)
         & !MAC_CTL_HWPS;
     io.write32(MAC_CTL, mac_on);
+    io.delay_us(2000);
     let mac_on_rb = io.read32(MAC_CTL);
-    justdrv::info!("stage 8: mac_ctl={mac_on_rb:#010x} (PSM_RUN + PROMISC + ENABLED)");
+    // Read shared-memory ucode header written by running ucode5.fw (offset 0 = rev, 1 = patch, 2 = date, 3 = time).
+    io.write32(MAC_OBJ_CTL, MAC_OBJ_SHM);
+    let shm_w0 = io.read32(MAC_OBJ_DATA);
+    io.write32(MAC_OBJ_CTL, MAC_OBJ_SHM | 1);
+    let shm_w1 = io.read32(MAC_OBJ_DATA);
+    let ucode_rev = shm_w0 & 0xFFFF;
+    let ucode_patch = (shm_w0 >> 16) & 0xFFFF;
+    let ucode_date = shm_w1 & 0xFFFF;
+    let ucode_time = (shm_w1 >> 16) & 0xFFFF;
+    justdrv::info!(
+        "stage 8: mac_ctl={mac_on_rb:#010x} irq_mask={:#010x} ucode_rev={ucode_rev:#06x} patch={ucode_patch:#06x} date={ucode_date:#06x} time={ucode_time:#06x}",
+        io.read32(GEN_IRQ_MASK)
+    );
 
     let radio_box = Box::new(BwiRadio {
         io,

@@ -53,6 +53,10 @@ pub const SSB_IDHIGH: u32 = 0x0FFC;
 
 /// 802.11 core generic IRQ reason register.
 pub const GEN_IRQ_REASON: u32 = 0x0020;
+/// 802.11 core generic IRQ mask register.
+pub const GEN_IRQ_MASK: u32 = 0x0024;
+/// `GEN_IRQ_MASK` bits: MAC/TX/RX/ucode interrupts.
+pub const GEN_IRQ_ALL: u32 = 0x0000_FFFF;
 /// 802.11 core radio hardware-enable (RF-kill) status, high 32-bit register (rev >= 3: bit 16).
 pub const RADIO_HWENABLED_HI: u32 = 0x0158;
 /// 802.11 core radio hardware-enable (RF-kill) status, low 16-bit register (older cores: bit 4).
