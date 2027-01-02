@@ -15,6 +15,7 @@ mod ico;
 mod jpeg;
 mod jpeg_enc;
 mod png;
+mod pnm;
 pub mod svg;
 mod webp;
 pub mod yuv;
@@ -46,6 +47,8 @@ pub fn decode(data: &[u8]) -> Option<Canvas> {
         ico::decode(data)
     } else if svg::sniff(data) {
         svg::decode(data)
+    } else if pnm::sniff(data) {
+        pnm::decode(data)
     } else {
         None
     }
@@ -68,6 +71,9 @@ pub fn size(data: &[u8]) -> Option<(u32, u32)> {
     }
     if ico::sniff(data) {
         return ico::size(data);
+    }
+    if pnm::sniff(data) {
+        return pnm::size(data);
     }
     None
 }
